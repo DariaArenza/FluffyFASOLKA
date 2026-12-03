@@ -1,13 +1,13 @@
-// 33_grzyby_tlo.js — Grzybna nieskończoność (BI=3): rysowane tło z porą dnia (noc → dzień co 100 pięter): niebo, gwiazdy, księżyc, słońce, wzgórza z ruinami, wielkie grzyby, mgła, pnie po bokach, świetliki; paleta GLC
+// 33_grzyby_tlo.js — Grzybna nieskończoność (BI=3): tło jak w innych biomach – niebo z porą dnia, przygaszony obrazek z referencji, wzgórza z ruinami i wielkimi grzybami, mgiełki, pnie po bokach, świetliki; paleta GLC
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 // Styl: płasko, ostro, bez rozmyć – poświaty to półprzezroczyste koła, nie filtry.
 const GLC = {
   grass: "#8FD448",
   grassD: "#6DB43C",
   grassL: "#C4EE72",
-  rock: "#5A3E9F",
-  rockD: "#45307F",
-  rockL: "#7357BE",
+  rock: "#7B62C8",
+  rockD: "#5C47A6",
+  rockL: "#9A84DC",
   vine: "#5FAE3F",
   leaf: "#7CCB52",
   stem: "#F3E6F2",
@@ -33,14 +33,16 @@ function glA(c, a) {
 }
 
 // ---------- tło ----------
-// Tło z referencji (img/tlo_grzyby.webp): pełny obrazek, powtarzany w górę z miękkim przejściem
-// (dolny pas każdej kolejnej kopii zanika na górze poprzedniej). Paralaksa GLBG_F. Na starcie widać dół obrazka (rzeka, latarnia).
+// Tło budowane jak w pozostałych biomach: niebo z gradientu → obrazek z referencji (img/tlo_grzyby.webp)
+// przygaszony do GLBG_A i powtarzany w górę z miękkim przejściem → daleka warstwa wzgórz i wielkich grzybów
+// → mgiełka → bliższa warstwa → mgiełka → pnie po bokach. Mgiełki spłaszczają tło, żeby platformy były czytelne.
 const GLBG = new Image();
 GLBG.src = "img/tlo_grzyby.webp";
 const GLBGC = { k: "", a: null, b: null },
   GLBG_F = 0.14,
-  GLBG_OV = 0.13;
-function glRefBack(s) {
+  GLBG_OV = 0.13,
+  GLBG_A = 0.3;
+function glRefBack() {
   const B = GLBG;
   if (!B.complete || !B.naturalWidth) return !1;
   const k = S * dpr,
@@ -67,8 +69,7 @@ function glRefBack(s) {
     y0 = VH - Hs + (-(VH - 110) - camY) * GLBG_F,
     j0 = Math.max(0, Math.floor((y0 - VH) / P0)),
     sn = (v) => Math.round(v * k) / k;
-  ctx.save();
-  ctx.imageSmoothingEnabled = !1;
+  (ctx.save(), (ctx.globalAlpha = GLBG_A), (ctx.imageSmoothingEnabled = !1));
   for (let j = j0; j < j0 + 4; j++) {
     const y = y0 - j * P0;
     if (y > VH) continue;
@@ -76,30 +77,28 @@ function glRefBack(s) {
     ctx.drawImage(j ? GLBGC.b : GLBGC.a, 0, sn(y), W2 / k, H2 / k);
   }
   ctx.restore();
-  // za dnia obrazek nocny delikatnie jaśnieje w kolorach nieba
-  if (s.sun > 0.02) {
-    const g = ctx.createLinearGradient(0, 0, 0, VH);
-    (g.addColorStop(0, glA(s.top, 0.5 * s.sun)), g.addColorStop(1, glA(s.bot, 0.42 * s.sun)), (ctx.fillStyle = g), ctx.fillRect(0, 0, VW, VH));
-  }
   return !0;
 }
+// mgiełka w kolorze pory dnia – oddziela warstwy tła od ścieżki gracza
+function glHaze(s, a) {
+  ((ctx.fillStyle = glA(s.fog, a)), ctx.fillRect(0, 0, VW, VH));
+}
 function glBack(s) {
-  if (glRefBack(s)) return void glFlies(s);
   const g = ctx.createLinearGradient(0, 0, 0, VH);
   (g.addColorStop(0, s.top), g.addColorStop(1, s.bot), (ctx.fillStyle = g), ctx.fillRect(0, 0, VW, VH));
   // gwiazdy
   if (s.star > 0.02) {
     const r = rng(77);
     ctx.fillStyle = "#FFFFFF";
-    for (let i = 0; i < 70; i++) {
+    for (let i = 0; i < 50; i++) {
       const x = r() * VW,
         y = (((r() * 1400 - camY * 0.03) % 1400) + 1400) % 1400,
         z = r();
       if (y > VH) continue;
-      ((ctx.globalAlpha = s.star * (0.35 + 0.45 * (0.5 + 0.5 * Math.sin(T * (1 + 2 * z) + 9 * z)))),
-        z > 0.88
+      ((ctx.globalAlpha = s.star * (0.3 + 0.3 * (0.5 + 0.5 * Math.sin(T * (0.6 + z) + 9 * z)))),
+        z > 0.9
           ? (ctx.fillRect(x - 0.6, y - 3, 1.2, 6), ctx.fillRect(x - 3, y - 0.6, 6, 1.2))
-          : circ(x, y, 0.6 + 1.1 * z));
+          : circ(x, y, 0.6 + 0.9 * z));
     }
     ctx.globalAlpha = 1;
   }
@@ -134,9 +133,12 @@ function glBack(s) {
       circ(x - 8, y - 8, 22),
       (ctx.globalAlpha = 1));
   }
+  glRefBack();
   glLayer(0.08, 620, s.far, s, 1);
+  glHaze(s, 0.16);
   glFogBands(s);
   glLayer(0.22, 520, s.mid, s, 2);
+  glHaze(s, 0.2);
   (glSideTrees(s), glFlies(s));
 }
 // świetliki
@@ -150,7 +152,7 @@ function glFlies(s) {
         x = bx + 18 * Math.sin(T * sp + i),
         y = (((by - camY * 0.4 - 10 * T * sp) % VH) + VH) % VH,
         a = s.fly * (0.5 + 0.5 * Math.sin(T * 2.3 * sp + 3 * i));
-      ((ctx.fillStyle = `rgba(255,236,140,${0.18 * a})`), circ(x, y, 6), (ctx.fillStyle = `rgba(255,240,160,${0.95 * a})`), circ(x, y, 1.8));
+      ((ctx.fillStyle = `rgba(255,214,120,${0.22 * a})`), circ(x, y, 3.6), (ctx.fillStyle = `rgba(255,244,170,${0.95 * a})`), circ(x, y, 1.6));
     }
   }
 }
@@ -164,8 +166,10 @@ function glLayer(f, th, col, s, L) {
       by = off + i * th + th * 0.85,
       cx = r() * VW,
       fl = r() < 0.5;
-    // wzgórze
-    ((ctx.fillStyle = col), ctx.beginPath(), ctx.moveTo(-20, by + 160));
+    // wzgórze (dół zanika, żeby nie było twardej poziomej krawędzi)
+    const hg = ctx.createLinearGradient(0, by - 40, 0, by + 160);
+    (hg.addColorStop(0, col), hg.addColorStop(0.45, col), hg.addColorStop(1, glA(col, 0)));
+    ((ctx.fillStyle = hg), ctx.beginPath(), ctx.moveTo(-20, by + 160));
     const hx = fl ? -0.1 * VW : 0.2 * VW,
       hw = (0.9 + 0.3 * r()) * VW;
     (ctx.lineTo(hx - 20, by + 40),
@@ -203,14 +207,14 @@ function glBigShroom(x, y, h, cw, col, s, L) {
   ((ctx.fillStyle = col), ctx.beginPath(), ctx.moveTo(x - 9, y), ctx.quadraticCurveTo(x - 4, y - h * 0.5, x - 7, y - h));
   (ctx.lineTo(x + 7, y - h), ctx.quadraticCurveTo(x + 4, y - h * 0.5, x + 11, y), ctx.closePath(), ctx.fill());
   const cy = y - h;
-  (ctx.beginPath(), ctx.ellipse(x, cy, cw / 2, cw * 0.3, 0, Math.PI, 0), ctx.lineTo(x + cw / 2, cy), ctx.fill());
-  // świecące blaszki pod kapeluszem
-  const a = s.glow * (L > 1 ? 0.55 : 0.32);
+  // kopulasty kapelusz (nie płaski dysk)
+  (ctx.beginPath(), ctx.ellipse(x, cy + 2, cw / 2, cw * 0.4, 0, Math.PI, 0), ctx.quadraticCurveTo(x, cy + 10, x - cw / 2, cy + 2), ctx.fill());
+  // świecące kropki na kapeluszu i ciepły blask pod spodem
+  const a = s.glow * (L > 1 ? 0.5 : 0.3);
   if (a > 0.03) {
-    ((ctx.strokeStyle = `rgba(246,170,232,${a})`), (ctx.lineWidth = L > 1 ? 1.6 : 1.1), ctx.beginPath());
-    for (let k = -5; k <= 5; k++) (ctx.moveTo(x, cy + 6), ctx.lineTo(x + k * cw * 0.085, cy + 1));
-    (ctx.stroke(), (ctx.fillStyle = `rgba(246,170,232,${0.5 * a})`), ell(x, cy + 1, cw * 0.46, 3.2));
-    ((ctx.fillStyle = `rgba(255,190,240,${0.35 * a})`), ell(x, cy - cw * 0.12, cw * 0.28, cw * 0.08));
+    ((ctx.fillStyle = `rgba(246,170,232,${0.35 * a})`), ell(x, cy + 6, cw * 0.32, 4));
+    ctx.fillStyle = `rgba(255,200,240,${a})`;
+    (circ(x - cw * 0.22, cy - cw * 0.12, cw * 0.04), circ(x + cw * 0.05, cy - cw * 0.28, cw * 0.035), circ(x + cw * 0.25, cy - cw * 0.1, cw * 0.03));
   }
 }
 function glFogBands(s) {
