@@ -214,7 +214,7 @@ function tdUpdEnemies(dt) {
       e.stunCd = def.stun[0];
       TD.rings.push({ k: "stun", x: e.x, y: e.y, r: def.stun[1], t: 0, max: 0.6 });
       tdSfx("stun");
-      for (const w of TD.towers) if (Math.hypot(w.x - e.x, w.y - e.y) < def.stun[1]) w.stun = def.stun[2];
+      for (const w of TD.towers) if (Math.hypot(w.x - e.x, w.y - e.y) < def.stun[1]) (w.stun = def.stun[2]), (w.stunMax = def.stun[2]);
     }
     if (e.d >= e.route.len) {
       e.hp = 0;

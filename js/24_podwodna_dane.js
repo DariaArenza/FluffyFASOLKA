@@ -96,8 +96,8 @@ const TD_EN = {
   fish: { n: "Ławica", hp: 9, sp: 48, gold: 2, r: 6, lives: 1 },
   puff: { n: "Rozdymka", hp: 46, sp: 22, gold: 7, r: 10, lives: 1 },
   jelly: { n: "Meduza", hp: 24, sp: 30, gold: 5, r: 9, lives: 1, fly: 1 },
-  ray: { n: "Płaszczka", hp: 95, sp: 25, gold: 14, r: 13, lives: 3, stun: [6, 70, 1.6] },
-  boss: { n: "Wielka płaszczka", hp: 620, sp: 16, gold: 90, r: 24, lives: 10, stun: [5, 90, 2] },
+  ray: { n: "Płaszczka", hp: 95, sp: 25, gold: 14, r: 13, lives: 3, stun: [7, 70, 1.3] },
+  boss: { n: "Wielka płaszczka", hp: 620, sp: 16, gold: 90, r: 24, lives: 10, stun: [6.5, 85, 1.6] },
 };
 const TD_MINE = { cost: 30, dmg: 55, r: 40 },
   TD_ALG = { cost: 25, slow: 0.55, r: 26 },
@@ -317,6 +317,7 @@ const TD_LEVELS = [
 ];
 // Nagrody-czapki: [poziom, warunek] – "win" pierwsza wygrana, "perf" wygrana bez utraty życia
 const TD_HATS = [
+  { lv: 0, k: "win", id: "rozgwiazda" },
   { lv: 1, k: "win", id: "muszla" },
   { lv: 1, k: "perf", id: "meduzka" },
   { lv: 2, k: "win", id: "nurek" },
