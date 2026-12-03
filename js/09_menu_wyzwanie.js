@@ -18,6 +18,7 @@ const $ = (t) => document.getElementById(t),
         })
         .join("") +
       '<circle cx="15" cy="15" r="3" fill="#E86E9C"/></svg>',
+    '<svg viewBox="0 0 30 30"><path d="M15 28V17M15 21l-6-6V9M15 19l6-6V7M9 13l-3-3M21 11l3-4" stroke="#F58DB8" stroke-width="3.2" stroke-linecap="round" fill="none"/><circle cx="9" cy="8" r="2.2" fill="#F58DB8"/><circle cx="21" cy="6" r="2.2" fill="#F58DB8"/><circle cx="6" cy="9.5" r="2" fill="#F58DB8"/><circle cx="24.5" cy="6.5" r="2" fill="#F58DB8"/><circle cx="25" cy="20" r="2.2" fill="#A9E6FA"/><circle cx="23" cy="25" r="1.4" fill="#A9E6FA"/></svg>',
   ];
 function goBiome(t) {
   try {
@@ -139,6 +140,7 @@ function refreshMenu() {
   $("mkeys").innerHTML = isTouch
     ? "Lewa połowa – ruch · prawa – skok"
     : "← → lub A D – ruch · Spacja, ↑ lub W – skok<br>Esc lub P – menu · Enter – graj";
+  2 === BI && tdMenuInfo();
 }
 function openMenu(t) {
   ((menuMode = t), clearInput());
@@ -207,7 +209,7 @@ function chalFail() {
 }
 function chalPrize() {
   const t = Math.random() < 0.35 ? "l" : "e";
-  let l = HDB.filter((l) => l[2] === t);
+  let l = HDB.filter((l) => l[2] === t && !l[6]);
   const e = l.filter((t) => !HS.disc[t[0]]);
   return (e.length && (l = e), l[Math.floor(Math.random() * l.length)][0]);
 }

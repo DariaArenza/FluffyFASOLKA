@@ -492,6 +492,63 @@ function hatShape(t) {
         ctx.quadraticCurveTo(-22, -46, -34, -30),
         ctx.quadraticCurveTo(-18, -36, -4, -26),
         ctx.fill());
+      break;
+    // Czapki z Podwodnej twierdzy
+    case "shellcrown": {
+      ((ctx.fillStyle = c), rr(-26, -4, 52, 8, 3), ctx.fill());
+      const t = (t, l, r) => {
+        ((ctx.fillStyle = e),
+          ctx.beginPath(),
+          ctx.moveTo(t, l + 0.35 * r),
+          ctx.arc(t, l, r, 1.05 * Math.PI, 1.95 * Math.PI),
+          ctx.closePath(),
+          ctx.fill(),
+          (ctx.fillStyle = o));
+        for (let e = -2; e <= 2; e++)
+          (ctx.save(), ctx.translate(t, l + 0.35 * r), ctx.rotate(0.32 * e), ctx.fillRect(-0.9, -1.1 * r, 1.8, 0.85 * r), ctx.restore());
+        ((ctx.fillStyle = c), ell(t, l + 0.35 * r, 0.3 * r, 0.2 * r));
+      };
+      (t(-17, -5, 10), t(17, -5, 10), t(0, -11, 14), (ctx.fillStyle = o), circ(0, 0, 3.4), circ(-14, 0, 2.6), circ(14, 0, 2.6));
+      break;
+    }
+    case "jelly":
+      ((ctx.strokeStyle = c), (ctx.lineWidth = 3), (ctx.lineCap = "round"));
+      for (const t of [-22, -12, 12, 22]) {
+        (ctx.beginPath(), ctx.moveTo(t, 2));
+        for (let l = 1; l <= 4; l++) ctx.lineTo(t + 2.5 * Math.sin(1.7 * l + t), 2 + 5 * l);
+        ctx.stroke();
+      }
+      (i(28, 24, 2, e),
+        (ctx.fillStyle = c),
+        ell(0, 2, 28, 4),
+        (ctx.fillStyle = o),
+        ell(-10, -12, 6, 4),
+        circ(6, -16, 2.6),
+        circ(14, -8, 2));
+      break;
+    case "diver":
+      (i(26, 30, 2, e),
+        (ctx.fillStyle = o),
+        rr(-27, -2, 54, 6, 3),
+        ctx.fill(),
+        rr(-4, -34, 8, 7, 2),
+        ctx.fill(),
+        circ(-16, -8, 2.2),
+        circ(-21, -1, 2),
+        circ(10, -12, 9.5),
+        (ctx.fillStyle = c),
+        circ(10, -12, 6.8),
+        (ctx.fillStyle = "rgba(255,255,255,.8)"),
+        circ(7.5, -14.5, 2.2),
+        (ctx.fillStyle = "#F6CB7A"),
+        ell(-10, -18, 5, 7, -0.4));
+      break;
+    case "pearl":
+      for (let t = 0; t <= 8; t++) {
+        const l = Math.PI * (1.1 + 0.1 * t);
+        ((ctx.fillStyle = e), circ(26 * Math.cos(l), 8 + 22 * Math.sin(l), 3.3), (ctx.fillStyle = "#fff"), circ(26 * Math.cos(l) - 1, 7 + 22 * Math.sin(l), 1));
+      }
+      ((ctx.fillStyle = c), ctx.beginPath(), ctx.moveTo(0, -8), ctx.arc(0, -16, 11, 1.05 * Math.PI, 1.95 * Math.PI), ctx.closePath(), ctx.fill(), (ctx.fillStyle = e), circ(0, -18, 6), (ctx.fillStyle = o), circ(0, -18, 2.4), (ctx.fillStyle = "#fff"), circ(-2, -20, 1.4));
   }
 }
 function hatPos(t) {

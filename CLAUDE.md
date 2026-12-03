@@ -1,6 +1,6 @@
 # Fasolka – mapa kodu (CLAUDE.md)
 
-Pionowa platformówka HTML o białej myszce w kształcie fasolki. Biomy: Lawendowa wieża (BI=0) i Wiśniowy ogród (BI=1).
+Pionowa platformówka HTML o białej myszce w kształcie fasolki. Biomy: Lawendowa wieża (BI=0), Wiśniowy ogród (BI=1) i Podwodna twierdza (BI=2, tower defense).
 Ten plik czyta Claude na początku pracy. Dzięki niemu otwiera tylko potrzebne pliki zamiast całego kodu.
 
 ## Zasady pracy
@@ -44,10 +44,15 @@ Ten plik czyta Claude na początku pracy. Dzięki niemu otwiera tylko potrzebne 
 | `js/21_statystyki_skorki.js` | licznik serów i podejść, skórki myszki |
 | `js/22_borsuk_handlarz.js` | borsuk-handlarz (VENDOR): mapa, płaszcz, sakiewki, okno handlu |
 | `js/23_piraci_pagoda.js` | poziomy: piracki i pagoda, stalaktyty, beczki, flaga, brama |
+| `js/24_podwodna_dane.js` | Podwodna twierdza: paleta TDC, wieże (TD_TOWERS), wrogowie (TD_EN), trzy mapy (TD_LEVELS), fale (tdWave), czapki-nagrody (TD_HATS), zapis TDS |
+| `js/25_podwodna_logika.js` | Podwodna twierdza: stan TD, trasy, ruch wrogów, strzały, miny, kryształy, fale, koniec gry i nagrody (updateTD) |
+| `js/26_podwodna_wyglad.js` | Podwodna twierdza: tło, skały, ścieżka, dekoracje, wieże, stworzenia, myszka-strażniczka, HUD, wybór mapy, ekran końca (drawTD) |
+| `js/27_podwodna_sterowanie.js` | Podwodna twierdza: dotyk i klawiatura (tdTap, tdKey), menu budowy, panel w menu gry, dźwięki i muzyka |
 | `js/99_start.js` | uruchomienie gry i pętla loop() |
 | `img/tlo_lawenda.webp` | tło z referencji – lawendowy biom (30%, paralaksa) |
 | `img/tlo_wisnia.webp` | tło z referencji – wiśniowy ogród (40%, paralaksa) |
 | `img/kielich.png` | grafika kielicha-platformy w lawendowym biomie |
+| `img/tlo_podwodna.webp` | tło z referencji – Podwodna twierdza (45%, lekki ruch) |
 | `sw.js` | działanie offline, numer wersji |
 | `render.yaml` | ustawienia Render (strona statyczna) |
 
@@ -58,3 +63,5 @@ Ten plik czyta Claude na początku pracy. Dzięki niemu otwiera tylko potrzebne 
 - Tła z referencji (przezroczystość, paralaksa, pamięć podręczna BGC): `drawLavRef` w `11_tlo_paralaksa.js`
 - Kielich-platforma: `drawPetal`; dzwonek-trampolina: `drawBell` – oba w `12_rysowanie_mapy.js`
 - Układ mapy (platformy, sery, przeszkody): `02_poziom_przeszkody.js`, `05_generowanie_mapy.js`
+- Podwodna twierdza (BI=2) to osobny tryb: `update()` i `draw()` od razu oddają sterowanie do `updateTD()` / `drawTD()`, a dotyk i klawisze do `tdTap()` / `tdKey()`. Kod platformówki w tym biomie się nie wykonuje. Mapy projektuje się w przestrzeni 360×640 (`TD_LEVELS` w `24_podwodna_dane.js`).
+- Czapki z 7. polem = 1 w `HDB` to nagrody z Podwodnej twierdzy – nie wypadają ze skrzyń ani wyzwań.

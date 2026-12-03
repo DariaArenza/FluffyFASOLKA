@@ -97,6 +97,7 @@ function startAmbient() {
 }
 function ambientTick() {
   if (!AC || !fallG) return;
+  if (2 === BI) return void tdAmbTick();
   const t = AC.currentTime,
     l = camY + VH / 2;
   let e = 0;
@@ -291,6 +292,7 @@ const MBOX = [
   784, 0, 659, 0, 587, 659, 784, 0, 880, 0, 784, 659, 587, 0, 523, 0, 587, 0, 659, 784, 659, 0, 587, 0,
 ];
 function musicTick() {
+  if (2 === BI) return void tdMusicTick();
   if (AC && musicOn)
     if (SL && "shop4" === SL.style)
       for (; nextNote < AC.currentTime + 0.3;) {

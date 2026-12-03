@@ -5,7 +5,7 @@ var needFar = !0,
 try {
   BI = +localStorage.getItem("fasolka_biome") || 0;
 } catch (t) {}
-(BI >= 0 && BI <= 1) || (BI = 0);
+(BI >= 0 && BI <= 2) || (BI = 0);
 var SK = BI ? "_" + BI : "";
 const BIOMES = [
     {
@@ -31,6 +31,18 @@ const BIOMES = [
       mistDot: "240,150,190",
       mistTxt: "Chmury się podnoszą!",
       hz: "chmurami",
+    },
+    {
+      name: "Podwodna twierdza",
+      side: "#1E3A8C",
+      menu: "rgba(40,90,170,.55)",
+      acc: "#3FB8C9",
+      accD: "#2FA0B4",
+      rib: "#4A7FD0",
+      mist: [200, 236, 255],
+      mistDot: "120,200,235",
+      mistTxt: "",
+      hz: "",
     },
   ],
   BD = BIOMES[BI],
