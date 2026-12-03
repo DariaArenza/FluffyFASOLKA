@@ -1088,3 +1088,12 @@ canvas {
 #loader i:nth-child(3) {
   animation-delay: 0.4s;
 }
+/* Mały numer wersji na dole środkowego panelu menu */
+.ver {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 0.3px;
+  color: #a79bc9;
+  opacity: 0.8;
+}
