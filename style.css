@@ -63,12 +63,15 @@ canvas {
   --rib: #7a5cc7;
 }
 .biomes {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   margin-top: 2px;
 }
 .bio {
-  flex: 1;
+  min-width: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
   display: flex;
   flex-direction: column;
   align-items: center;
