@@ -342,7 +342,13 @@ function renderWardrobe() {
 }),
   document.querySelectorAll(".mtabs button").forEach((t) => (t.onclick = () => setTab(t.dataset.t))),
   ($("bWard").onclick = () => openWardrobe()),
-  ($("bRules").onclick = () => showPop("rulesP")),
+  ($("bRules").onclick = () => {
+    // W Podwodnej twierdzy pokaż zasady tower defense, w pozostałych biomach – platformówki
+    $("rulesPlat").style.display = 2 === BI ? "none" : "";
+    $("rulesTD").style.display = 2 === BI ? "" : "none";
+    showPop("rulesP");
+  }),
+  ($("mver").textContent = "wersja " + GAME_VERSION.replace("fasolka-", "")),
   ($("rulesClose").onclick = () => hidePop("rulesP")),
   ($("bChal").onclick = () => {
     if (!(CHAL || chalLeft() > 0)) {

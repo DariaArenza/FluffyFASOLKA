@@ -7,7 +7,7 @@ Ten plik czyta Claude na początku pracy. Dzięki niemu otwiera tylko potrzebne 
 - Odpowiadaj po polsku.
 - Nie zmieniaj ustalonych rzeczy (wygląd, mechaniki, przezroczystości teł) bez pytania.
 - Grafika: flat-lay, ostra, bez konturu na myszce, bogate mapy z wyraźną hierarchią. Dekoracje nie mogą zasłaniać ścieżki gracza.
-- Po każdej zmianie podbij `VERSION` w `sw.js` (np. `fasolka-2.0.1`), żeby telefony pobrały nową wersję.
+- Po każdej zmianie podbij `VERSION` w `sw.js` (np. `fasolka-2.0.1`), żeby telefony pobrały nową wersję. Ten sam numer wpisz w `GAME_VERSION` w `js/00_podstawy.js` – pokazuje się małymi literami na dole menu.
 - Nowy plik JS dopisz w trzech miejscach: `<script>` w `index.html` (we właściwej kolejności), lista `FILES` w `sw.js` i tabela poniżej.
 
 ## Jak to działa
@@ -67,4 +67,5 @@ Ten plik czyta Claude na początku pracy. Dzięki niemu otwiera tylko potrzebne 
 - Podwodna twierdza jest w widoku 3/4 (jak w referencji): różowe podesty widziane z góry z niską ścianą skały pod spodem (tdIsle z polem top), trasa z płyt leży na podestach, zejścia między piętrami to różowe rampy ze stopniami.
 - Podwodna twierdza ma wyłącznie morski motyw: zamiast trawy i liści – różowy nalot (TDC.crust), pąkle, wodorosty, korale.
 - Podwodna twierdza – dodatki: moc myszki (tdMousePower, dotknięcie myszki lub M, raz na falę, wrogowie w bańce na 3 s), zapowiedź fali (tdWavePreview), pełny zwrot za wieżę sprzedaną w tej samej przerwie (tdRefund), poświata wież na 3. poziomie, żółw/płaszczka w tle (TDamb.big), refleksy na podestach, rozbłysk bramy na starcie fali.
+- Zasady gry (okno `#rulesP` w `index.html`) mają dwie listy: `#rulesPlat` (platformówka) i `#rulesTD` (Podwodna twierdza); przycisk „Zasady gry” pokazuje tę dla aktualnego biomu. Przy zmianie mechaniki zaktualizuj odpowiednią listę.
 - Czapki z 7. polem = 1 w `HDB` to nagrody z Podwodnej twierdzy – nie wypadają ze skrzyń ani wyzwań.
