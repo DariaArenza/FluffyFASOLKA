@@ -338,17 +338,147 @@ function renderShop() {
     x.appendChild(n),
     x.appendChild(s));
 }
+// Okno skrzyni: najpierw krótka animacja na kanwie (skrzynia drży, uchyla się, wylatuje światło
+// w kolorze najrzadszej czapki, czapki obracają się w powietrzu), potem siatka polaroidów.
+// Dotknięcie animacji ją pomija. Rzadka czapka (r/e/l) daje myszce rumieńce (P.blush, 28_dzien_combo.js).
+const RAR_ORD = { c: 0, r: 1, e: 2, l: 3 },
+  RAR_GLOW = { c: "#FFF1C2", r: "#7CC4F2", e: "#B98CF2", l: "#FFC94A" };
+let chestAnim = null;
 function showChest(t, l) {
-  const e = document.querySelector("#chestPop .ms");
-  e && (e.textContent = l || (1 === t.length ? "Znalazłaś czapeczkę!" : `Znalazłaś ${t.length} czapeczki!`));
-  const c = $("chestGrid");
+  const e = document.querySelector("#chestPop .ms"),
+    c = $("chestGrid"),
+    o = $("chestOk"),
+    i = l || (1 === t.length ? "Znalazłaś czapeczkę!" : `Znalazłaś ${t.length} czapeczki!`);
   ((c.innerHTML = ""),
-    t.forEach((t, l) =>
-      c.appendChild(
-        polaroid(t.id, { rot: 4 * (l - 1), noBadges: !0, badge: t.nw ? "NOWA!" : "+1 duplikat" }),
-      ),
-    ),
-    showPop("chestPop"));
+    t.map((t, l) => {
+      const e = polaroid(t.id, { rot: 4 * (l - 1), noBadges: !0, badge: t.nw ? "NOWA!" : "+1 duplikat" }),
+        c = HD[t.id].r;
+      (RAR_ORD[c] >= 2 && (e.style.boxShadow = `0 0 14px ${RAR_GLOW[c]}, 0 1.5px 0 rgba(90,60,120,.18)`),
+        (e.style.animationDelay = 0.12 * l + "s"));
+      return e;
+    }).forEach((t) => c.appendChild(t)));
+  // najrzadsza czapka decyduje o kolorze poświaty i rumieńcach
+  const a = t.reduce((t, l) => Math.max(t, RAR_ORD[HD[l.id].r] || 0), 0),
+    r = ["c", "r", "e", "l"][a];
+  a >= 1 && ((P.blush = 2.2 + 0.8 * a), (P.blushK = 0.55 + 0.15 * a));
+  let x = $("chestAnim");
+  x ||
+    ((x = document.createElement("canvas")),
+    (x.id = "chestAnim"),
+    (x.width = 600),
+    (x.height = 400),
+    c.parentNode.insertBefore(x, c));
+  const n = () => {
+    chestAnim &&
+      ((chestAnim = null),
+      (x.style.display = "none"),
+      e && (e.textContent = i),
+      (c.style.display = ""),
+      c.classList.remove("pop"),
+      void c.offsetWidth,
+      c.classList.add("pop"),
+      (o.style.visibility = ""));
+  };
+  ((x.onclick = n),
+    e && (e.textContent = "Co jest w środku?"),
+    (x.style.display = "block"),
+    (c.style.display = "none"),
+    (o.style.visibility = "hidden"),
+    (chestAnim = { t: 0, ids: t.map((t) => t.id), col: RAR_GLOW[r], rar: a, sp: [], last: performance.now(), done: n, snd: 0 }),
+    showPop("chestPop"),
+    requestAnimationFrame(chestAnimFrame));
+}
+function chestAnimFrame(t) {
+  const l = chestAnim;
+  if (!l) return;
+  if ("flex" !== $("chestPop").style.display) return void (chestAnim = null);
+  const e = Math.min(0.05, (t - l.last) / 1e3);
+  ((l.last = t), (l.t += e));
+  const c = l.t,
+    o = $("chestAnim"),
+    i = ctx;
+  ctx = o.getContext("2d");
+  try {
+    drawChestAnim(l, c, e);
+  } finally {
+    ctx = i;
+  }
+  // dźwięki i wibracje w kluczowych chwilach
+  (0 === l.snd && c > 0.15 && ((l.snd = 1), buzz(10)),
+    1 === l.snd && c > 0.95 && ((l.snd = 2), sfx("crystal"), buzz(20)),
+    2 === l.snd && c > 1.45 && ((l.snd = 3), l.rar >= 2 && sfx("win")));
+  c > 2.9 ? l.done() : requestAnimationFrame(chestAnimFrame);
+}
+function drawChestAnim(t, l, e) {
+  (ctx.setTransform(2, 0, 0, 2, 0, 0), ctx.clearRect(0, 0, 300, 200));
+  const c = 150,
+    o = 172,
+    i = t.col,
+    a = Math.max(0, Math.min(1, (l - 0.9) / 0.4)), // uchylenie wieka 0..1
+    r = Math.max(0, Math.min(1, (l - 1) / 0.5)), // siła światła
+    x = Math.max(0, Math.min(1, (l - 1.3) / 0.9)); // wylot czapek
+  // drżenie narasta, potem skok przy otwarciu
+  let n = 0,
+    s = 0;
+  l < 0.95 && ((n = Math.sin(55 * l) * 3.2 * Math.min(1, l / 0.6)), (s = 0.05 * Math.sin(47 * l) * Math.min(1, l / 0.6)));
+  const f = l > 0.9 && l < 1.15 ? -6 * Math.sin(((l - 0.9) / 0.25) * Math.PI) : 0;
+  // promienie światła w kolorze rzadkości
+  if (r > 0) {
+    (ctx.save(), ctx.translate(c, o - 36), (ctx.globalAlpha = 0.5 * r), (ctx.fillStyle = i));
+    const t = 0.2 * l;
+    for (let l = 0; l < 12; l++) {
+      const e = -Math.PI / 2 + (l - 5.5) * 0.24 + 0.08 * Math.sin(t + l),
+        c = 150 * r * (l % 2 ? 0.8 : 1);
+      (ctx.beginPath(),
+        ctx.moveTo(0, 0),
+        ctx.lineTo(c * Math.cos(e - 0.06), c * Math.sin(e - 0.06)),
+        ctx.lineTo(c * Math.cos(e + 0.06), c * Math.sin(e + 0.06)),
+        ctx.fill());
+    }
+    ctx.restore();
+    const e = ctx.createRadialGradient(c, o - 70, 4, c, o - 70, 90);
+    (e.addColorStop(0, i), e.addColorStop(1, "rgba(255,255,255,0)"), (ctx.globalAlpha = 0.6 * r), (ctx.fillStyle = e), ctx.fillRect(0, 0, 300, 200), (ctx.globalAlpha = 1));
+  }
+  // skrzynia: do otwarcia zamknięta z unoszącym się wiekiem, potem otwarta
+  if ((ctx.save(), ctx.translate(c + n, o + f), ctx.rotate(s), a < 1)) {
+    const t = -22.4;
+    (ctx.save(), ctx.beginPath(), ctx.rect(-50, t, 100, 60), ctx.clip(), drawChest(0, 0, !1), ctx.restore());
+    // szpara ze światłem pod wiekiem
+    a > 0 && ((ctx.fillStyle = i), (ctx.globalAlpha = 0.9), ctx.fillRect(-28, t - 14 * a, 56, 14 * a + 1), (ctx.globalAlpha = 1));
+    (ctx.save(),
+      ctx.translate(-32, t),
+      ctx.rotate(-0.5 * a),
+      ctx.translate(32, -t - 14 * a),
+      ctx.beginPath(),
+      ctx.rect(-50, -60, 100, 60 + t),
+      ctx.clip(),
+      drawChest(0, 0, !1),
+      ctx.restore());
+  } else drawChest(0, 0, !0, 0);
+  ctx.restore();
+  // iskierki
+  if (r > 0 && Math.random() < 0.6 * r)
+    t.sp.push({ x: c + 40 * (Math.random() - 0.5), y: o - 34, vx: 70 * (Math.random() - 0.5), vy: -60 - 80 * Math.random(), a: 1 });
+  for (const l of t.sp) ((l.x += l.vx * e), (l.y += l.vy * e), (l.a -= 0.9 * e));
+  t.sp = t.sp.filter((t) => t.a > 0);
+  for (const l of t.sp) ((ctx.globalAlpha = l.a), (ctx.fillStyle = l.a > 0.5 ? "#fff" : i), circ(l.x, l.y, 1.6));
+  ctx.globalAlpha = 1;
+  // czapki wylatują i obracają się w powietrzu; najrzadsza w środku
+  if (x > 0) {
+    const e = t.ids.slice().sort((t, l) => RAR_ORD[HD[l].r] - RAR_ORD[HD[t].r]),
+      i = [0, -1, 1];
+    e.forEach((t, a) => {
+      const r = i[a] || 0,
+        n = 1 - Math.pow(1 - x, 3),
+        s = c + 78 * r * n,
+        f = o - 40 - (100 - 18 * Math.abs(r)) * n + 3 * Math.sin(3 * l + a),
+        h = Math.cos(9 * (1 - n) + 0.3 * Math.sin(2 * l + a)),
+        d = (0 === a ? 0.62 : 0.48) * (0.4 + 0.6 * n),
+        p = RAR_GLOW[HD[t].r];
+      ((ctx.globalAlpha = 0.55 * n), (ctx.fillStyle = p), circ(s, f - 6, 34 * d + 6), (ctx.globalAlpha = 1));
+      (ctx.save(), ctx.translate(s, f + 10 * d), ctx.scale(d * (Math.abs(h) < 0.08 ? 0.08 : h), d), hatShape(t), ctx.restore());
+    });
+  }
 }
 let chestsOpen = [];
 try {
