@@ -195,6 +195,7 @@ try {
   mistEnabled = "0" !== localStorage.getItem("fasolka_mist");
 } catch (t) {}
 let lead = 0,
+  camF = 2578, // poziom, za którym idzie kamera (ostatnie miejsce, gdzie myszka stała)
   startT = null,
   finalT = 0;
 const cheeses = [

@@ -49,6 +49,7 @@ Ten plik czyta Claude na początku pracy. Dzięki niemu otwiera tylko potrzebne 
 | `js/26_podwodna_wyglad.js` | Podwodna twierdza, część 1: stałe interfejsu (TDUI, TDF, tdTf), tło, ściany i dno, wyspy w stylu lawendowej wieży (tdMakeIsle/tdIsle), ścieżka, morskie dekoracje (korale, gorgonie, ukwiały, gąbki, rurkowce, wodorosty tdFrond), scena (tdScene), brama, kryształ-baza, myszka-strażniczka |
 | `js/26b_podwodna_wieze_hud.js` | Podwodna twierdza, część 2: wieże (tdTower), stworzenia (tdEnemy), algi, zator, ruiny, miny, kryształy energii, pociski, prądy i bąbelki, HUD w stylu starych biomów, menu budowy, wybór mapy, ekran końca, główna funkcja drawTD |
 | `js/27_podwodna_sterowanie.js` | Podwodna twierdza: dotyk i klawiatura (tdTap, tdKey), menu budowy, panel w menu gry, dźwięki i muzyka |
+| `js/28_dzien_combo.js` | wieża dnia (DAILY, modyfikator DMOD i mnożnik dm(), złote sery, seria dni, nagrody), combo serów (CMB, comboHit/comboEnd, HUD), mimika myszki (faceMood, drawFace – oczy, ziewanie, strach, drzemka) |
 | `js/99_start.js` | uruchomienie gry i pętla loop() |
 | `img/tlo_lawenda.webp` | tło z referencji – lawendowy biom (30%, paralaksa) |
 | `img/tlo_wisnia.webp` | tło z referencji – wiśniowy ogród (40%, paralaksa) |
@@ -69,4 +70,5 @@ Ten plik czyta Claude na początku pracy. Dzięki niemu otwiera tylko potrzebne 
 - Podwodna twierdza ma wyłącznie morski motyw: zamiast trawy i liści – różowy nalot (TDC.crust), pąkle, wodorosty, korale.
 - Podwodna twierdza – dodatki: moc myszki (tdMousePower, dotknięcie myszki, przycisk „Bańka!” w dolnym pasku lub M, raz na falę, wrogowie w bańce na 3 s), zapowiedź fali (tdWavePreview), pełny zwrot za wieżę sprzedaną w tej samej przerwie (tdRefund), poświata wież na 3. poziomie, żółw/płaszczka w tle (TDamb.big), refleksy na podestach, rozbłysk bramy na starcie fali, pasek zdrowia bossa w HUD, kółko odliczania ogłuszenia na wieży, przygaszone boki ekranu (tdSideShade). Dźwięki: tdSfx w `27_podwodna_sterowanie.js` (m.in. power, spl, slow, ready, nope, start, fast, win, whale).
 - Zasady gry (okno `#rulesP` w `index.html`) mają dwie listy: `#rulesPlat` (platformówka) i `#rulesTD` (Podwodna twierdza); przycisk „Zasady gry” pokazuje tę dla aktualnego biomu. Przy zmianie mechaniki zaktualizuj odpowiednią listę.
+- Wieża dnia i combo: `28_dzien_combo.js`. Modyfikatory dnia działają przez `dm("g" | "wind" | "mist" | "petal" | "bounce" | "combo")` w `update()` (`10_logika_gry.js`); poza wieżą dnia zwraca 1. Mimika: `drawMouse` woła `drawFace`, a licznik bezczynności `P.idle` liczy się na końcu `update()`.
 - Czapki z 7. polem = 1 w `HDB` to nagrody z Podwodnej twierdzy – nie wypadają ze skrzyń ani wyzwań.

@@ -46,18 +46,7 @@ function drawMouse() {
     (ctx.fillStyle = t.body),
     ctx.fill(BODY),
     skinOverlay(t),
-    (ctx.fillStyle = t.eye || C.ink),
-    o
-      ? ((ctx.strokeStyle = C.ink),
-        (ctx.lineWidth = 3),
-        ctx.beginPath(),
-        ctx.arc(134, 103, 5, 0.2, Math.PI - 0.2),
-        ctx.stroke())
-      : T % 3.4 < 0.12 || a > 0.3
-        ? (rr(129, 103, 11, 3, 1.5), ctx.fill())
-        : (circ(134, 104, 5.5), (ctx.fillStyle = "#fff"), circ(135.8, 102.2, 1.8)),
-    (ctx.fillStyle = "#F7C6CF"),
-    circ(128, 117, 4.5),
+    drawFace(t, o, a), // oczy, buzia i rumieniec – mimika w 28_dzien_combo.js
     (ctx.fillStyle = "#E8798F"),
     circ(151, 113, 5),
     wearing)
@@ -95,7 +84,7 @@ function drawMouse() {
       ctx.quadraticCurveTo(0, -9, -16, -4),
       ctx.fill(),
       ctx.restore()),
-    o)
+    o || (P.idle > 14 && !won))
   ) {
     ((ctx.fillStyle = "rgba(255,255,255,.9)"), (ctx.font = "700 11px Roboto,Helvetica,Arial,sans-serif"));
     for (let t = 0; t < 3; t++) {
@@ -218,6 +207,8 @@ function hud() {
       (ctx.globalAlpha = 1)),
     drawVendorHint(),
     drawChalHud(),
+    drawDailyHud(),
+    drawComboHud(),
     drawTouchPad(),
     drawActUI(),
     T - tipT < 3.2 && !won)
@@ -362,7 +353,10 @@ function draw() {
   for (const t of bouncers) e(t.y - 30, t.y) && drawBouncer(t);
   for (const t of crystals) e(t.y - 30, t.py) && drawCrystal(t);
   for (const t of cheeses)
-    !t.got && e(t.y - 10, t.y + 10) && drawCheese(t.x, t.y + 2 * Math.sin(3 * T + 0.05 * t.x));
+    !t.got &&
+      e(t.y - 20, t.y + 20) &&
+      (t.gold && drawGoldGlow(t.x, t.y + 2 * Math.sin(3 * T + 0.05 * t.x)),
+      drawCheese(t.x, t.y + 2 * Math.sin(3 * T + 0.05 * t.x)));
   for (const t of pends) e(t.ay - 70, t.y + 20) && drawPend(t);
   (drawButterflies(), drawMarker(), P.dead <= 0 && drawMouse());
   for (const t of parts)
