@@ -115,6 +115,7 @@ function resetLevel() {
     (P.shield = 1),
     (won = !1),
     (parts = []),
+    (PAWS.length = GLT.length = 0),
     (ftx.length = 0),
     (camY = 2670 - VH),
     (document.getElementById("ov").style.display = "none"),

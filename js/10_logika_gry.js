@@ -441,7 +441,8 @@ function update(t) {
     (P.sq += (0 - P.sq) * Math.min(1, 12 * t)),
     (bestH = Math.max(bestH, 2600 - P.y)),
     // licznik bezczynności dla mimiki (rozglądanie się, ziewanie, drzemka)
-    (P.idle = P.onG && !e && !c && !P.climb ? (P.idle || 0) + t : 0));
+    (P.idle = P.onG && !e && !c && !P.climb ? (P.idle || 0) + t : 0),
+    trailsUpdate(t)); // ślady ruchu: 29_slady_ruchu.js
 }
 (($("bExport").onclick = () => openSave("ex")),
   ($("bImport").onclick = () => openSave("im")),

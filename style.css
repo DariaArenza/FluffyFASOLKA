@@ -1195,3 +1195,24 @@ canvas {
   color: #a79bc9;
   opacity: 0.8;
 }
+
+/* Skrzynia: animacja otwierania (chestAnimFrame w 14_kolekcja_sklep_skrzynie.js) i wyskakujące polaroidy */
+#chestAnim {
+  display: none;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  cursor: pointer;
+}
+.grid.pop .pol {
+  animation: polIn 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+@keyframes polIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) rotate(var(--rot)) scale(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(var(--rot)) scale(1);
+  }
+}

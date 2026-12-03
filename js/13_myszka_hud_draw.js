@@ -358,7 +358,7 @@ function draw() {
       (t.gold && drawGoldGlow(t.x, t.y + 2 * Math.sin(3 * T + 0.05 * t.x)),
       drawCheese(t.x, t.y + 2 * Math.sin(3 * T + 0.05 * t.x)));
   for (const t of pends) e(t.ay - 70, t.y + 20) && drawPend(t);
-  (drawButterflies(), drawMarker(), P.dead <= 0 && drawMouse());
+  (drawPaws(), drawButterflies(), drawMarker(), drawGlideTrail(), P.dead <= 0 && drawMouse());
   for (const t of parts)
     ((ctx.globalAlpha = Math.max(0, t.life / t.max)), (ctx.fillStyle = t.c), circ(t.x, t.y, t.r));
   ctx.globalAlpha = 1;

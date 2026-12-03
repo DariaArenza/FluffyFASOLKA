@@ -293,23 +293,52 @@ function drawComboHud() {
 // ---------- Mimika myszki ----------
 // Rysuje oczy (i czasem buzię, brew, kropelkę potu) w układzie współrzędnych myszki z drawMouse.
 // t = skórka, o = śpi w menu, a = radość (0..1)
+// Liczniki mimiki (liczone przy rysowaniu, więc działają też w sekretnych poziomach):
+// P.fallTop – najwyższy punkt od oderwania się od ziemi, P.wow – zdziwienie po dużym spadku,
+// P.blush – rumieńce po rzadkiej czapce (P.blushK = siła 0..1).
+function faceTick() {
+  const t = menuOpen || popupOpen ? 0 : dt0;
+  // przeskok (odrodzenie, wejście do pokoju) nie jest spadkiem
+  (null != P.faceY && Math.abs(P.y - P.faceY) > 80 && (P.fallTop = P.y), (P.faceY = P.y));
+  P.onG || P.climb
+    ? (!P.faceG && !P.climb && null != P.fallTop && P.y - P.fallTop > 230 && ((P.wow = 0.9), (P.blink2 = 0)),
+      (P.fallTop = P.y))
+    : (P.fallTop = null == P.fallTop ? P.y : Math.min(P.fallTop, P.y));
+  ((P.faceG = P.onG || !!P.climb),
+    P.wow > 0 && (P.wow -= t),
+    P.blush > 0 && (P.blush -= t));
+}
+function bigFall() {
+  return !P.onG && !P.climb && (P.vy > 560 || (null != P.fallTop && P.y - P.fallTop > 150 && P.vy > 220));
+}
+// mrugnięcie w nieregularnych odstępach (czasem podwójne)
+function blinkNow() {
+  const t = Math.floor(T / 3.1),
+    l = T - 3.1 * t,
+    e = Math.abs((43758.5453 * Math.sin(12.9898 * t + 1)) % 1),
+    c = 0.3 + 2.4 * e;
+  return (l > c && l < c + 0.11) || (e > 0.68 && l > c + 0.22 && l < c + 0.32);
+}
 function faceMood(o, a) {
   if (o || (P.idle > 14 && !won)) return "sleep";
   if (won || a > 0.3) return "happy";
+  if (P.blush > 1.2) return "shy";
   if (P.inv > 0) return "ouch";
   const t = mist.on && !SL && !room && mist.y - (P.y + P.h) < 110;
   if (t) return "scared";
-  if (!P.onG && !P.climb && P.vy > 560) return "fall";
+  if (bigFall()) return "fall";
+  if (P.wow > 0) return "wow";
   if (P.sq > 0.3) return "squint";
   if (P.idle > 5 && (P.idle - 5) % 4.5 < 1.5) return "yawn";
   return "";
 }
 function drawFace(t, o, a) {
+  faceTick();
   const e = faceMood(o, a),
     c = t.eye || C.ink;
   if (((ctx.fillStyle = c), (ctx.strokeStyle = c), (ctx.lineCap = "round"), "sleep" === e))
     ((ctx.lineWidth = 3), ctx.beginPath(), ctx.arc(134, 103, 5, 0.2, Math.PI - 0.2), ctx.stroke());
-  else if ("happy" === e)
+  else if ("happy" === e || "shy" === e)
     ((ctx.lineWidth = 3.2), ctx.beginPath(), ctx.arc(134, 107, 5.5, Math.PI + 0.35, -0.35), ctx.stroke());
   else if ("ouch" === e)
     ((ctx.lineWidth = 2.8),
@@ -340,7 +369,22 @@ function drawFace(t, o, a) {
       ctx.quadraticCurveTo(111, 93, 116, 95 + 2 * Math.sin(5 * T)),
       ctx.quadraticCurveTo(121, 93, 116, 84 + 2 * Math.sin(5 * T)),
       ctx.fill());
-  } else if ("squint" === e || T % 3.4 < 0.12) (rr(129, 103, 11, 3, 1.5), ctx.fill());
+  } else if ("wow" === e) {
+    // zdziwienie po dużym spadku: okrągłe oko, mała źrenica, uniesiona brew, buzia „o”
+    const l = Math.min(1, P.wow / 0.25);
+    ((ctx.fillStyle = "#fff"),
+      circ(134, 103, 6 + 1.5 * l),
+      (ctx.fillStyle = c),
+      circ(134.5, 103, 2.6),
+      (ctx.fillStyle = "#fff"),
+      circ(135.4, 102, 0.9),
+      (ctx.lineWidth = 2.2),
+      ctx.beginPath(),
+      ctx.arc(134, 96, 9, Math.PI + 0.55, -0.55),
+      ctx.stroke(),
+      (ctx.fillStyle = "#4A2E3E"),
+      ell(146, 125, 2.2 + 0.6 * l, 2.8 + 0.8 * l));
+  } else if ("squint" === e || blinkNow()) (rr(129, 103, 11, 3, 1.5), ctx.fill());
   else if ("yawn" === e) {
     const l = Math.sin((Math.PI * ((P.idle - 5) % 4.5)) / 1.5);
     ((ctx.lineWidth = 2.6),
@@ -360,5 +404,18 @@ function drawFace(t, o, a) {
   }
   // rumieniec – mocniejszy przy radości i combo
   const l = "happy" === e || CMB.n >= 3;
-  ((ctx.fillStyle = l ? "#F4A3B8" : "#F7C6CF"), circ(128, 117, l ? 5.5 : 4.5));
+  if (P.blush > 0) {
+    // rumieńce po rzadkiej czapce: większe, mocniejsze, z kreseczkami
+    const t = Math.min(1, P.blush / 0.6) * (P.blushK || 1);
+    ((ctx.fillStyle = "#F7C6CF"),
+      circ(128, 117, 4.5),
+      (ctx.globalAlpha = t),
+      (ctx.fillStyle = "#F29AB2"),
+      ell(127, 117, 8, 5.5),
+      (ctx.strokeStyle = "#E07894"),
+      (ctx.lineWidth = 1.6));
+    for (let l = 0; l < 3; l++)
+      (ctx.beginPath(), ctx.moveTo(121 + 4 * l, 119), ctx.lineTo(124 + 4 * l, 114), ctx.stroke());
+    ctx.globalAlpha = 1;
+  } else ((ctx.fillStyle = l ? "#F4A3B8" : "#F7C6CF"), circ(128, 117, l ? 5.5 : 4.5));
 }

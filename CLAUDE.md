@@ -34,7 +34,7 @@ Ten plik czyta Claude na początku pracy. Dzięki niemu otwiera tylko potrzebne 
 | `js/11_tlo_paralaksa.js` | niebo, pora dnia, dalekie wyspy, paralaksa, obrazki tła z referencji (drawLavRef) |
 | `js/12_rysowanie_mapy.js` | wyspy, dekoracje, pnącza, kolce, dzwonek-trampolina (drawBell), kielich-platforma (drawPetal), ser, kryształy, start/kapliczka, jeż, elementy japońskie (torii, pagoda, latarnie), koło, winda |
 | `js/13_myszka_hud_draw.js` | rysowanie myszki, pierwszy plan, HUD, ekran tytułowy, główna funkcja draw() |
-| `js/14_kolekcja_sklep_skrzynie.js` | rekordy, ulepszenia (UPGS), losowanie czapek, polaroid, album, sklep, okno skrzyni (showChest) |
+| `js/14_kolekcja_sklep_skrzynie.js` | rekordy, ulepszenia (UPGS), losowanie czapek, polaroid, album, sklep, okno skrzyni (showChest) z animacją otwierania (chestAnimFrame/drawChestAnim, poświata w kolorze najrzadszej czapki RAR_GLOW) |
 | `js/15_pokoje_drzwi.js` | wchodzenie do pokoi, drzwi, szyldy, dekoracje pokoi (koi, lotos, latarnie) |
 | `js/16_akcje_skrzynie.js` | przycisk akcji 'Otwórz' (getAct, doAct, drawActUI), wiewiórka, ikony, pad dotykowy, rysowanie skrzyń |
 | `js/17_poziomy_sekretne_logika.js` | sekretne poziomy (SL): klucze, gwiazdki, wejście/wyjście, kamera, rzadka skrzynia |
@@ -49,7 +49,8 @@ Ten plik czyta Claude na początku pracy. Dzięki niemu otwiera tylko potrzebne 
 | `js/26_podwodna_wyglad.js` | Podwodna twierdza, część 1: stałe interfejsu (TDUI, TDF, tdTf), tło, ściany i dno, wyspy w stylu lawendowej wieży (tdMakeIsle/tdIsle), ścieżka, morskie dekoracje (korale, gorgonie, ukwiały, gąbki, rurkowce, wodorosty tdFrond), scena (tdScene), brama, kryształ-baza, myszka-strażniczka |
 | `js/26b_podwodna_wieze_hud.js` | Podwodna twierdza, część 2: wieże (tdTower), stworzenia (tdEnemy), algi, zator, ruiny, miny, kryształy energii, pociski, prądy i bąbelki, HUD w stylu starych biomów, menu budowy, wybór mapy, ekran końca, główna funkcja drawTD |
 | `js/27_podwodna_sterowanie.js` | Podwodna twierdza: dotyk i klawiatura (tdTap, tdKey), menu budowy, panel w menu gry, dźwięki i muzyka |
-| `js/28_dzien_combo.js` | wieża dnia (DAILY, modyfikator DMOD i mnożnik dm(), złote sery, seria dni, nagrody), combo serów (CMB, comboHit/comboEnd, HUD), mimika myszki (faceMood, drawFace – oczy, ziewanie, strach, drzemka) |
+| `js/28_dzien_combo.js` | wieża dnia (DAILY, modyfikator DMOD i mnożnik dm(), złote sery, seria dni, nagrody), combo serów (CMB, comboHit/comboEnd, HUD), mimika myszki (faceMood, drawFace, faceTick – nieregularne mruganie, ziewanie, strach, drzemka, zdziwienie po dużym spadku P.wow, rumieńce po rzadkiej czapce P.blush) |
+| `js/29_slady_ruchu.js` | ślady ruchu: pyłek przy biegu, odciski łapek na platformach (PAWS), smuga przy szybowaniu na listku (GLT); trailsUpdate z update(), drawPaws/drawGlideTrail z draw() |
 | `js/99_start.js` | uruchomienie gry i pętla loop() |
 | `img/tlo_lawenda.webp` | tło z referencji – lawendowy biom (30%, paralaksa) |
 | `img/tlo_wisnia.webp` | tło z referencji – wiśniowy ogród (40%, paralaksa) |
@@ -61,7 +62,7 @@ Ten plik czyta Claude na początku pracy. Dzięki niemu otwiera tylko potrzebne 
 ## Szybkie odnośniki
 - Skok, grawitacja, prędkości: `06_gracz_fizyka.js` (stałe) i `update()` w `10_logika_gry.js`
 - Przycisk „Otwórz” przy skrzyni (opóźnienie ACT_ARM): `16_akcje_skrzynie.js`, dotyk w `08_sterowanie.js`
-- Okno skrzyni i losowanie czapek: `showChest`, `rollHat` w `14_kolekcja_sklep_skrzynie.js`
+- Okno skrzyni i losowanie czapek: `showChest`, `rollHat` w `14_kolekcja_sklep_skrzynie.js`. Przed siatką polaroidów leci ok. 2,9 s animacji na kanwie `#chestAnim` (dotknięcie pomija); rzadka czapka ustawia rumieńce myszki (`P.blush`).
 - Tła z referencji (przezroczystość, paralaksa, pamięć podręczna BGC): `drawLavRef` w `11_tlo_paralaksa.js`
 - Kielich-platforma: `drawPetal`; dzwonek-trampolina: `drawBell` – oba w `12_rysowanie_mapy.js`
 - Układ mapy (platformy, sery, przeszkody): `02_poziom_przeszkody.js`, `05_generowanie_mapy.js`
