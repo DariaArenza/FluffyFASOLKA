@@ -166,18 +166,26 @@ function tdScene() {
     K = tdKeepOut(),
     E = tdEdges(),
     vert = E.filter((e) => e.a[0] === e.b[0]),
-    sc = { isles: [], islets: [], vines: [], deco: [], face: [], rocks: { L: [], R: [] }, fg: [], floor: [] };
+    sc = { bands: [], isles: [], islets: [], vines: [], deco: [], face: [], rocks: { L: [], R: [] }, fg: [], floor: [] };
   // Pasy skał – po ich wierzchu biegnie kamienny chodnik (widok z boku, jak w platformówce)
-  for (const [x0, x1, y] of L.bands) {
+  for (const band of L.bands) {
+    // Podest obejmuje tylko trasę i to, co na nim stoi (z małym zapasem) – zgrabnie, bez pustych końców
+    const y = band[2],
+      xs = [];
+    for (const e of E) if (e.a[1] === y || e.b[1] === y) xs.push(e.a[1] === y ? e.a[0] : e.b[0], e.a[1] === e.b[1] ? e.b[0] : e.a[0]);
+    for (const [px, py] of [...K.big, ...L.mines, ...L.algae.map((g) => [g.x, g.y])]) if (Math.abs(py - y) < 4) xs.push(px);
+    const x0 = band[0] < 0 ? band[0] : Math.max(band[0], Math.min(...xs) - 24),
+      x1 = band[1] > TD_W ? band[1] : Math.min(band[1], Math.max(...xs) + 24);
+    sc.bands.push([x0, x1, y]);
     // Podest w widoku 3/4: szeroki wierzch (na nim trasa) i niska ściana skały pod spodem
-    const t = tdMakeIsle(x0, y - 26, x1 - x0, 58, 14 + 0.01 * (x1 - x0), r, 50);
-    t.top = 40;
+    const t = tdMakeIsle(x0, y - 18, x1 - x0, 46, 16 + 0.01 * (x1 - x0), r, 36);
+    t.top = 28;
     t.ends = 1;
     // Spokojne ozdoby na ścianie skały: rozgwiazdy, muszle i pąkle, z dala od kręgów i schodów
     for (let i = 0; i < 3; i++) {
       const x = x0 + 24 + r() * (x1 - x0 - 48);
       if (x < 14 || x > TD_W - 14 || vert.some((e) => Math.abs(x - e.a[0]) < 28) || K.small.some(([px, py]) => Math.abs(x - px) < 30 && py > y)) continue;
-      sc.face.push({ x, y: y + 27 + 6 * r(), k: i % 3, c: Math.floor(4 * r()) });
+      sc.face.push({ x, y: y + 22 + 4 * r(), k: i % 3, c: Math.floor(4 * r()) });
     }
     sc.isles.push(t);
     // Pnącza-wodorosty pod skałą – nie mogą sięgać kręgów, kryształów ani pionowej ścieżki
@@ -185,16 +193,16 @@ function tdScene() {
       const f = 0.08 + 0.84 * r(),
         x = x0 + (x1 - x0) * f;
       if (x < 8 || x > TD_W - 8 || vert.some((e) => Math.abs(x - e.a[0]) < 30)) continue;
-      const yTop = y + 32 + Math.pow(Math.sin(Math.PI * f), 0.75) * 10;
+      const yTop = y + 27 + Math.pow(Math.sin(Math.PI * f), 0.75) * 10;
       let len = 14 + 30 * r();
       for (const [px, py] of K.small) if (Math.abs(x - px) < 28 && py > yTop) len = Math.min(len, py - 22 - yTop);
       if (len >= 10) sc.vines.push({ x, y: yTop, l: len, ph: 6 * r() });
     }
   }
   // Wysepki pod kręgi, kryształy i zator
-  for (const [x, y] of [...L.pads, ...L.algae.map((a) => a.pad), ...L.crys]) sc.islets.push(Object.assign(tdMakeIsle(x - 21, y - 8, 42, 26, 14, r, 22), { top: 12 }));
-  if (L.jam) sc.islets.push(Object.assign(tdMakeIsle(L.jam.x - 25, L.jam.y - 8, 50, 26, 16, r, 22), { top: 12 }));
-  sc.deco = tdGenDeco(r, K, vert);
+  for (const [x, y] of [...L.pads, ...L.algae.map((a) => a.pad), ...L.crys]) sc.islets.push(Object.assign(tdMakeIsle(x - 19, y - 6, 38, 22, 14, r, 18), { top: 9 }));
+  if (L.jam) sc.islets.push(Object.assign(tdMakeIsle(L.jam.x - 23, L.jam.y - 6, 46, 22, 16, r, 18), { top: 9 }));
+  sc.deco = tdGenDeco(r, K, vert, sc.bands);
   // Skalne ściany po bokach (jak w lawendowej wieży) – głazy z roślinami tylko tam, gdzie nic nie zasłonią
   const busy = (x, y, dy) =>
     [...K.small, ...K.big].some(([px, py]) => Math.abs(px - x) < 70 && Math.abs(py - y) < dy) ||
@@ -213,7 +221,7 @@ function tdScene() {
   return (TD.scene = sc);
 }
 // Dekoracje stoją tylko na górnych krawędziach skał – nigdy na ścieżce ani przy kręgach.
-function tdGenDeco(r, K, vert) {
+function tdGenDeco(r, K, vert, bands) {
   const L = TD.L,
     out = [],
     W = L.deco,
@@ -242,15 +250,15 @@ function tdGenDeco(r, K, vert) {
       for (const k of kinds) if ((v -= k[1]) <= 0) return k;
       return kinds[0];
     };
-  for (const [x0, x1, y] of L.bands) {
-    const top = y - 13; // tylna część podestu, za trasą
+  for (const [x0, x1, y] of bands) {
+    const top = y - 14; // tylny brzeg podestu, za trasą
     for (let x = Math.max(x0, -6) + 10; x < Math.min(x1, TD_W + 6) - 8; x += 12 + 15 * r()) {
       const [k, , h] = pick();
       if (ok(x, top, h)) out.push({ k, x, y: top + 1, s: 0.75 + 0.45 * r(), c: Math.floor(4 * r()), v: r() });
       if (r() < 0.45 && ok(x + 7, top, 10)) out.push({ k: "worms", x: x + 7, y: top, s: 0.7 + 0.3 * r(), c: Math.floor(4 * r()), v: r() });
     }
   }
-  if (L.ruins) out.push({ k: "arch", x: L.ruins.x, y: L.ruins.y - 13, s: 1, c: 0, v: 0 });
+  if (L.ruins) out.push({ k: "arch", x: L.ruins.x, y: L.ruins.y - 14, s: 1, c: 0, v: 0 });
   return out.sort((a, b) => a.y - b.y);
 }
 
@@ -790,16 +798,16 @@ function tdDrawStatic(f) {
       y1 = Math.max(e.a[1], e.b[1]),
       x = e.a[0];
     ctx.fillStyle = TDC.rockD;
-    rr(x - 23, y0, 46, y1 - y0 + 30, 9);
+    rr(x - 17, y0, 34, y1 - y0 + 24, 8);
     ctx.fill();
     ctx.fillStyle = TDC.rock;
-    rr(x - 23, y0, 40, y1 - y0 + 26, 9);
+    rr(x - 17, y0, 29, y1 - y0 + 20, 8);
     ctx.fill();
     ctx.fillStyle = TDC.crustD;
-    rr(x - 24, y0 - 10, 48, y1 - y0 + 31, 10);
+    rr(x - 17, y0 - 6, 34, y1 - y0 + 24, 9);
     ctx.fill();
     ctx.fillStyle = TDC.crust;
-    rr(x - 24, y0 - 12, 48, y1 - y0 + 30, 10);
+    rr(x - 17, y0 - 8, 34, y1 - y0 + 23, 9);
     ctx.fill();
   }
   for (const d of sc.deco) tdDeco(d);
