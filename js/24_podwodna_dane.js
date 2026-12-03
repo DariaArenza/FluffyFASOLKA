@@ -35,7 +35,8 @@ const TDC = {
   gold: "#F7C844",
   ink: "#2E2A36",
 };
-// Wieże: cost – cena w monetach, up – ulepszenia [monety, energia], wartości dla poziomów 1–3.
+// Wieże: cost – cena w monetach, up – ulepszenia [monety, energia], wartości dla poziomów 1–5.
+// fa – farma kryształków (nie strzela, w czasie fali daje energię co gen s). mut: 1 – wieża z mutacji (łączenie dwóch wież).
 const TD_TOWERS = {
   kr: {
     n: "Kryształowa",
@@ -44,10 +45,12 @@ const TD_TOWERS = {
     up: [
       [40, 1],
       [70, 2],
+      [110, 3],
+      [160, 4],
     ],
-    dmg: [16, 28, 46],
-    rng: [95, 105, 115],
-    rate: [0.9, 0.8, 0.7],
+    dmg: [12, 19, 28, 40, 56],
+    rng: [86, 92, 98, 104, 110],
+    rate: [1, 0.92, 0.85, 0.78, 0.72],
   },
   ko: {
     n: "Koralowa",
@@ -56,11 +59,13 @@ const TD_TOWERS = {
     up: [
       [45, 1],
       [75, 2],
+      [115, 3],
+      [165, 4],
     ],
-    dmg: [7, 11, 17],
-    rng: [82, 88, 95],
-    rate: [1.25, 1.1, 1],
-    spl: [26, 30, 34],
+    dmg: [6, 9, 12, 16, 21],
+    rng: [76, 80, 84, 88, 92],
+    rate: [1.3, 1.22, 1.14, 1.07, 1],
+    spl: [24, 27, 30, 33, 36],
   },
   ba: {
     n: "Bąbelkowa",
@@ -69,12 +74,14 @@ const TD_TOWERS = {
     up: [
       [35, 1],
       [60, 2],
+      [95, 3],
+      [140, 4],
     ],
-    dmg: [2, 3, 5],
-    rng: [85, 92, 100],
-    rate: [1.1, 1, 0.9],
-    slow: [0.5, 0.42, 0.34],
-    sd: [1.6, 2, 2.4],
+    dmg: [2, 3, 4, 6, 8],
+    rng: [80, 84, 88, 93, 98],
+    rate: [1.1, 1.05, 1, 0.95, 0.9],
+    slow: [0.55, 0.49, 0.43, 0.38, 0.33],
+    sd: [1.5, 1.8, 2.1, 2.4, 2.7],
   },
   st: {
     n: "Strażnica",
@@ -83,23 +90,134 @@ const TD_TOWERS = {
     up: [
       [50, 1],
       [80, 2],
+      [120, 3],
+      [170, 4],
     ],
-    dmg: [9, 15, 24],
-    rng: [130, 145, 160],
-    rate: [1.5, 1.35, 1.2],
+    dmg: [8, 12, 17, 24, 33],
+    rng: [118, 126, 134, 142, 150],
+    rate: [1.5, 1.42, 1.34, 1.24, 1.14],
+  },
+  fa: {
+    n: "Perłopław",
+    d: "Farma kryształków: nie strzela, ale w czasie fali wyhodowuje energię ◆.",
+    cost: 80,
+    farm: 1,
+    up: [
+      [60, 0],
+      [90, 0],
+      [130, 0],
+      [180, 0],
+    ],
+    gen: [16, 13.5, 11.5, 9.5, 8],
+    dmg: [0, 0, 0, 0, 0],
+    rng: [0, 0, 0, 0, 0],
+    rate: [1, 1, 1, 1, 1],
+  },
+  // ---------- mutacje (łączenie dwóch sąsiednich wież za TD_MERGE energii) ----------
+  dia: {
+    n: "Diamentowa iglica",
+    d: "Mutacja: snajper. Ogromne obrażenia i duży zasięg, przebija pancerz krabów.",
+    mut: 1,
+    up: [
+      [90, 2],
+      [140, 3],
+      [200, 4],
+      [270, 5],
+    ],
+    dmg: [42, 58, 78, 104, 136],
+    rng: [128, 138, 148, 158, 168],
+    rate: [1.6, 1.5, 1.4, 1.3, 1.2],
+  },
+  uk: {
+    n: "Parzący ukwiał",
+    d: "Mutacja: pociski w obszarze zatruwają stwory – tracą zdrowie jeszcze przez 3 s.",
+    mut: 1,
+    up: [
+      [90, 2],
+      [140, 3],
+      [200, 4],
+      [270, 5],
+    ],
+    dmg: [8, 11, 15, 20, 26],
+    rng: [84, 88, 93, 98, 104],
+    rate: [1.2, 1.12, 1.05, 1, 0.95],
+    spl: [30, 33, 36, 39, 42],
+    poi: [5, 7, 10, 13, 17],
+  },
+  wir: {
+    n: "Wir",
+    d: "Mutacja: co chwilę wiruje woda – rani wszystkie stwory w zasięgu (także meduzy) i je spowalnia.",
+    mut: 1,
+    up: [
+      [90, 2],
+      [140, 3],
+      [200, 4],
+      [270, 5],
+    ],
+    dmg: [5, 7, 10, 13, 17],
+    rng: [68, 72, 77, 82, 88],
+    rate: [0.85, 0.8, 0.75, 0.7, 0.65],
+    slow: [0.55, 0.5, 0.45, 0.4, 0.36],
+    sd: [1.1, 1.2, 1.3, 1.4, 1.5],
+  },
+  lm: {
+    n: "Latarnia morska",
+    d: "Mutacja: promień światła przeskakuje między kilkoma stworami naraz.",
+    mut: 1,
+    up: [
+      [90, 2],
+      [140, 3],
+      [200, 4],
+      [270, 5],
+    ],
+    dmg: [15, 21, 28, 37, 48],
+    rng: [136, 146, 156, 166, 176],
+    rate: [1.35, 1.28, 1.2, 1.12, 1.04],
+    chain: [3, 3, 4, 4, 5],
+  },
+  lod: {
+    n: "Lodowy kryształ",
+    d: "Mutacja: lodowy odłamek na chwilę zamraża stwora (wielką płaszczkę tylko spowalnia).",
+    mut: 1,
+    up: [
+      [90, 2],
+      [140, 3],
+      [200, 4],
+      [270, 5],
+    ],
+    dmg: [18, 26, 35, 46, 60],
+    rng: [98, 104, 110, 116, 122],
+    rate: [1.4, 1.34, 1.28, 1.22, 1.16],
+    frz: [0.6, 0.7, 0.8, 0.9, 1],
   },
 };
-const TD_TORD = ["kr", "ko", "ba", "st"];
+// Wieże do zbudowania na pustym kręgu (mutacje powstają tylko z łączenia)
+const TD_TORD = ["kr", "ko", "ba", "st", "fa"];
+const TD_LVMAX = 5;
+// Łączenie: dwie sąsiednie wieże (do TD_MERGE_D px od siebie) za TD_MERGE energii zamieniają się w mutację
+const TD_MERGE = 10,
+  TD_MERGE_D = 125,
+  TD_MIX = { "kr+kr": "dia", "kr+st": "dia", "ko+ko": "uk", "ko+kr": "uk", "ba+ba": "wir", "ba+ko": "wir", "st+st": "lm", "ko+st": "lm", "ba+kr": "lod", "ba+st": "lod" };
+function tdMixOf(a, b) {
+  return TD_MIX[[a, b].sort().join("+")] || null;
+}
 // Wrogowie: hp, sp – prędkość (px/s), gold – nagroda, r – promień, lives – ile żyć zabiera, fly – omija algi i miny,
-// stun – [co ile s, zasięg, czas ogłuszenia wież]
+// stun – [co ile s, zasięg, czas ogłuszenia wież], armor – pancerz (odejmowany od każdego trafienia),
+// slowRes – odporność na spowolnienie (0–1), heal – [zasięg, % zdrowia/s] leczy pobliskie stwory
 const TD_EN = {
   fish: { n: "Ławica", hp: 9, sp: 48, gold: 2, r: 6, lives: 1 },
   puff: { n: "Rozdymka", hp: 46, sp: 22, gold: 7, r: 10, lives: 1 },
   jelly: { n: "Meduza", hp: 24, sp: 30, gold: 5, r: 9, lives: 1, fly: 1 },
+  eel: { n: "Węgorz", hp: 26, sp: 64, gold: 6, r: 8, lives: 1, slowRes: 0.5 },
+  crab: { n: "Krab pancerny", hp: 50, sp: 19, gold: 10, r: 10, lives: 2, armor: 4 },
+  horse: { n: "Konik morski", hp: 40, sp: 24, gold: 10, r: 9, lives: 1, heal: [48, 0.05] },
   ray: { n: "Płaszczka", hp: 95, sp: 25, gold: 14, r: 13, lives: 3, stun: [7, 70, 1.3] },
-  boss: { n: "Wielka płaszczka", hp: 620, sp: 16, gold: 90, r: 24, lives: 10, stun: [6.5, 85, 1.6] },
+  boss: { n: "Wielka płaszczka", hp: 620, sp: 16, gold: 90, r: 24, lives: 10, stun: [6, 85, 1.6], armor: 3 },
 };
-const TD_MINE = { cost: 30, dmg: 55, r: 40 },
+// Kolejność w zapowiedzi fali
+const TD_EORD = ["fish", "eel", "puff", "jelly", "crab", "horse", "ray", "boss"];
+// Miny: dmg rośnie z mapą i falą, trafione stwory są oszołomione (spowolnione) przez stun s
+const TD_MINE = { cost: 30, dmg: 150, r: 50, stun: 2 },
   TD_ALG = { cost: 25, slow: 0.55, r: 26 },
   TD_JAM = 3,
   TD_RUIN = 3;
@@ -112,13 +230,13 @@ const TD_LEVELS = [
     sub: "Łatwa · jedna trasa",
     diff: 1,
     waves: 8,
-    hpMul: 1.2,
-    bossMul: 0.55,
+    hpMul: 2.0,
+    bossMul: 0.6,
     coins: 130,
     lives: 20,
     perWave: 1,
     winBonus: 5,
-    first: [2, 4, 6],
+    first: [2, 4, 6, 3, 5, 6],
     A: [
       [22, 548],
       [300, 548, ""],
@@ -154,10 +272,7 @@ const TD_LEVELS = [
     ],
     algae: [{ x: 180, y: 328, pad: [170, 273] }],
     mines: [],
-    crys: [
-      [336, 383],
-      [24, 273],
-    ],
+    crys: [],
     jam: null,
     ruins: null,
     deco: { coral: 1.2, kelp: 1, ruin: 0.4, crys: 0.5 },
@@ -169,13 +284,13 @@ const TD_LEVELS = [
     sub: "Średnia · prądy, bąbelki, skróty",
     diff: 2,
     waves: 10,
-    hpMul: 2.05,
-    bossMul: 0.8,
-    coins: 150,
+    hpMul: 1.6,
+    bossMul: 0.7,
+    coins: 170,
     lives: 20,
     perWave: 2,
     winBonus: 12,
-    first: [2, 3, 5],
+    first: [2, 3, 5, 4, 5, 6],
     A: [
       [338, 548],
       [200, 548, ""],
@@ -229,10 +344,7 @@ const TD_LEVELS = [
       [240, 438],
       [120, 218],
     ],
-    crys: [
-      [336, 273],
-      [24, 163],
-    ],
+    crys: [],
     jam: { x: 250, y: 383 },
     ruins: { x: 120, y: 328, door: 160 },
     deco: { coral: 0.8, kelp: 0.8, ruin: 1.4, crys: 0.6 },
@@ -244,13 +356,13 @@ const TD_LEVELS = [
     sub: "Trudna · trzy wysokości, boss",
     diff: 3,
     waves: 12,
-    hpMul: 1.75,
+    hpMul: 1.7,
     bossMul: 1,
-    coins: 200,
+    coins: 220,
     lives: 20,
     perWave: 3,
     winBonus: 25,
-    first: [2, 3, 4],
+    first: [2, 3, 4, 3, 4, 5],
     A: [
       [22, 548],
       [180, 548, "+"],
@@ -305,10 +417,7 @@ const TD_LEVELS = [
       [240, 328],
       [190, 218],
     ],
-    crys: [
-      [336, 383],
-      [24, 383],
-    ],
+    crys: [],
     jam: { x: 200, y: 273 },
     ruins: { x: 240, y: 548, door: 196 },
     deco: { coral: 1, kelp: 1.2, ruin: 1, crys: 1.2 },
@@ -328,30 +437,33 @@ function tdRng(t) {
   let l = t >>> 0 || 1;
   return () => ((l = (1664525 * l + 1013904223) >>> 0), l / 4294967296);
 }
-// first: [od której fali rozdymki, meduzy, płaszczki]
+// first: [od której fali rozdymki, meduzy, płaszczki, kraby, węgorze, koniki morskie]
 // Fala n (0..N-1) poziomu L → lista [rodzaj, odstęp w s przed pojawieniem się]
 function tdWave(L, n) {
   const w = n + 1,
     li = L.diff - 1,
     last = w === L.waves,
-    groups = [];
+    groups = [],
+    F = L.first,
+    cnt = (from, step, extra) => (w >= from ? Math.floor((w - from) / step) + 1 + extra : 0);
   const fishG = 1 + Math.floor(w / 2),
-    fishN = 4 + (w > 4 ? li : 0);
-  for (let t = 0; t < fishG; t++) groups.push(Array.from({ length: fishN }, (l, e) => ["fish", 0 === e ? 1.4 : 0.32]));
-  const puffs = w >= L.first[0] ? Math.floor((w - L.first[0]) / 2) + 1 + (w > 5 ? li : 0) : 0;
-  for (let t = 0; t < puffs; t++) groups.push([["puff", 1.3]]);
-  const jel = w >= L.first[1] ? Math.floor((w - L.first[1]) / 2) + 1 + (li > 1 ? 1 : 0) : 0;
-  for (let t = 0; t < jel; t++) groups.push([["jelly", 1.1], ["jelly", 0.6]]);
-  const rays = w >= L.first[2] ? Math.floor((w - L.first[2]) / 3) + 1 + (li > 1 ? 1 : 0) : 0;
-  for (let t = 0; t < rays; t++) groups.push([["ray", 1.8]]);
+    fishN = 5 + (w > 4 ? li + 1 : 0);
+  for (let t = 0; t < fishG; t++) groups.push(Array.from({ length: fishN }, (l, e) => ["fish", 0 === e ? 1.3 : 0.3]));
+  for (let t = cnt(F[0], 2, w > 5 ? li : 0); t > 0; t--) groups.push([["puff", 1.2]]);
+  for (let t = cnt(F[1], 2, li > 1 ? 1 : 0); t > 0; t--) groups.push([["jelly", 1.1], ["jelly", 0.55]]);
+  for (let t = cnt(F[2], 3, li > 1 ? 1 : 0); t > 0; t--) groups.push([["ray", 1.7]]);
+  for (let t = cnt(F[3], 2, 0); t > 0; t--) groups.push([["crab", 1.4], ["crab", 1]]);
+  for (let t = cnt(F[4], 2, 0); t > 0; t--) groups.push(Array.from({ length: 2 + (li > 0 ? 1 : 0) }, (l, e) => ["eel", 0 === e ? 1.2 : 0.4]));
+  // konik morski płynie w środku grupy, którą leczy
+  for (let t = cnt(F[5], 3, 0); t > 0; t--) groups.push([["puff", 1.2], ["horse", 0.5], ["crab", 0.6]]);
   const r = tdRng(97 * (n + 1) + L.seed);
   for (let t = groups.length - 1; t > 0; t--) {
     const l = Math.floor(r() * (t + 1));
     [groups[t], groups[l]] = [groups[l], groups[t]];
   }
   const out = [];
-  for (const t of groups) out.push(...t);
-  last && (out.push(["boss", 2.5]), li > 0 && out.push(["ray", 1.5], ["puff", 1.2]));
+  for (const t of groups) out.push(...t.map((e) => e.slice()));
+  last && (out.push(["boss", 2.5], ["horse", 0.6]), li > 0 && out.push(["ray", 1.5], ["crab", 1], ["puff", 1]));
   out.length && (out[0][1] = 0.6);
   return out;
 }

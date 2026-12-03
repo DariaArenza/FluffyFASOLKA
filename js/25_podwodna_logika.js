@@ -46,7 +46,7 @@ function tdStart(levelIndex) {
     wave: 0,
     lives: L.lives,
     coins: L.coins,
-    en: 1,
+    en: 2,
     towers: [],
     enemies: [],
     shots: [],
@@ -65,7 +65,7 @@ function tdStart(levelIndex) {
     routeA: tdBuildRoute(L.A),
     routeB: tdBuildRoute(L.B),
     st: { ruins: 0, jam: 0, alg: L.algae.map(() => 1), mines: L.mines.map(() => 0) },
-    crys: L.crys.map(([x, y], i) => ({ x, y, ch: 0.4 + 0.3 * i })),
+    merge: null, // wieża wybrana do łączenia (czeka na dotknięcie sąsiedniej)
     res: null,
     power: 1, // moc myszki: bańka dla wszystkich wrogów, raz na falę
     gateFx: 0,
@@ -114,13 +114,13 @@ function tdSpawn(type) {
   const L = TD.L,
     def = TD_EN[type],
     n = TD.wave - 1,
-    mul = type === "boss" ? L.bossMul * L.hpMul * (1 + 0.05 * L.waves) : L.hpMul * (1 + 0.14 * n),
+    mul = type === "boss" ? L.bossMul * L.hpMul * (1 + 0.06 * L.waves) : L.hpMul * (1 + 0.17 * n),
     hp = Math.round(def.hp * mul),
     e = {
       t: type,
       hp,
       max: hp,
-      sp: def.sp * (1 + 0.02 * n),
+      sp: def.sp * (1 + 0.025 * n),
       d: 0,
       seg: 0,
       route: tdCurRoute(),
@@ -132,6 +132,10 @@ function tdSpawn(type) {
       slowF: 1,
       infl: 0,
       inflated: false,
+      poi: 0,
+      poiT: 0,
+      frImm: 0,
+      hcd: 1.5 * Math.random(),
       stunCd: def.stun ? def.stun[0] * 0.6 : 0,
       ph: 6.28 * Math.random(),
       hit: 0,
@@ -162,11 +166,14 @@ function tdStartWave() {
   tdMsg(tip ? "Dotknij myszki, gdy zrobi się groźnie – bańka zatrzyma wrogów!" : TD.wave === TD.L.waves ? "Ostatnia fala!" : "Fala " + TD.wave, tip ? 3.5 : 1.6);
   tdSfx("wave");
 }
-function tdHit(e, dmg) {
+// pierce – ignoruje pancerz (Diamentowa iglica, trucizna, miny); quiet – bez białego błysku (trucizna)
+function tdHit(e, dmg, pierce, quiet) {
   if (e.hp <= 0) return;
+  const arm = TD_EN[e.t].armor;
+  if (arm && !pierce) dmg = Math.max(0.3 * dmg, dmg - arm);
   if (e.infl > 0) dmg *= 0.6;
   e.hp -= dmg;
-  e.hit = 0.12;
+  if (!quiet) e.hit = 0.12;
   // Rozdymka nadmuchuje się raz, gdy straci połowę zdrowia: jest twardsza i wolniejsza przez 3 s.
   if (e.t === "puff" && !e.inflated && e.hp > 0 && e.hp < 0.5 * e.max) {
     e.inflated = true;
@@ -200,16 +207,38 @@ function tdEnemySpeed(e) {
   }
   return sp;
 }
+// Spowolnienie z uwzględnieniem odporności (węgorze spowalniają się o połowę słabiej)
+function tdSlow(e, f, time) {
+  const res = TD_EN[e.t].slowRes || 0;
+  e.slow = Math.max(e.slow, time);
+  e.slowF = Math.min(e.slowF, 1 - (1 - f) * (1 - res));
+}
 function tdUpdEnemies(dt) {
   for (const e of TD.enemies) {
     if (e.hp <= 0) continue;
     e.hit = Math.max(0, e.hit - dt);
+    if (e.frImm > 0) e.frImm -= dt;
+    // trucizna parzącego ukwiału
+    if (e.poiT > 0) {
+      e.poiT -= dt;
+      tdHit(e, e.poi * dt, true, true);
+      if (e.hp <= 0) continue;
+    }
     if (e.slow > 0 && (e.slow -= dt) <= 0) e.slowF = 1;
     if (e.infl > 0) e.infl -= dt;
     if (e.freeze > 0) e.freeze -= dt;
     e.d += tdEnemySpeed(e) * dt;
     tdPosAt(e);
     const def = TD_EN[e.t];
+    // Konik morski leczy stwory wokół siebie (wielką płaszczkę słabiej)
+    if (def.heal) {
+      for (const o of TD.enemies)
+        if (o.hp > 0 && o.hp < o.max && Math.hypot(o.x - e.x, o.y - e.y) < def.heal[0]) o.hp = Math.min(o.max, o.hp + o.max * def.heal[1] * (o.t === "boss" ? 0.2 : 1) * dt);
+      if ((e.hcd -= dt) <= 0) {
+        e.hcd = 1.6;
+        TD.rings.push({ k: "heal", x: e.x, y: e.y, r: def.heal[0], t: 0, max: 0.7 });
+      }
+    }
     // Płaszczki co kilka sekund wysyłają falę, która ogłusza pobliskie wieże.
     if (def.stun && !(e.freeze > 0) && (e.stunCd -= dt) <= 0) {
       e.stunCd = def.stun[0];
@@ -235,12 +264,27 @@ function tdUpdEnemies(dt) {
 function tdFire(w) {
   const range = tdStat(w, "rng"),
     tx = w.x,
-    ty = w.y - 12;
+    ty = w.y - 12,
+    inR = (e) => e.hp > 0 && Math.hypot(e.x - tx, e.y - ty) <= range;
+  // Wir: rani i spowalnia wszystkich w zasięgu naraz
+  if (w.k === "wir") {
+    const list = TD.enemies.filter(inR);
+    if (!list.length) return false;
+    const dmg = tdStat(w, "dmg");
+    for (const e of list) {
+      tdHit(e, dmg);
+      tdSlow(e, tdStat(w, "slow"), tdStat(w, "sd"));
+    }
+    w.anim = 1;
+    TD.rings.push({ k: "wir", x: tx, y: ty + 6, r: range, t: 0, max: 0.55 });
+    tdSfx("slow");
+    return true;
+  }
   // Cel: wróg w zasięgu, który przepłynął największą część trasy.
   let target = null,
     best = -1;
   for (const e of TD.enemies) {
-    if (e.hp <= 0 || Math.hypot(e.x - tx, e.y - ty) > range) continue;
+    if (!inR(e)) continue;
     const prog = e.d / e.route.len;
     if (prog > best) {
       best = prog;
@@ -251,24 +295,49 @@ function tdFire(w) {
   w.aim = Math.atan2(target.y - ty, target.x - tx);
   w.anim = 1;
   const dmg = tdStat(w, "dmg");
-  if (w.k === "kr") {
-    TD.shots.push({ k: "kr", x: tx, y: ty - 6, tgt: target, sp: 280, dmg });
-  } else if (w.k === "ko") {
+  if (w.k === "kr" || w.k === "dia" || w.k === "lod") {
+    TD.shots.push({ k: w.k, x: tx, y: ty - 6, tgt: target, sp: w.k === "dia" ? 430 : 280, dmg, frz: w.k === "lod" ? tdStat(w, "frz") : 0 });
+  } else if (w.k === "ko" || w.k === "uk") {
     const dist = Math.hypot(target.x - tx, target.y - ty);
-    TD.shots.push({ k: "ko", x: tx, y: ty - 4, sx: tx, sy: ty - 4, tx: target.x, ty: target.y, t: 0, dur: Math.max(0.25, dist / 190), dmg, spl: tdStat(w, "spl") });
+    TD.shots.push({ k: w.k, x: tx, y: ty - 4, sx: tx, sy: ty - 4, tx: target.x, ty: target.y, t: 0, dur: Math.max(0.25, dist / 190), dmg, spl: tdStat(w, "spl"), poi: w.k === "uk" ? tdStat(w, "poi") : 0 });
   } else if (w.k === "ba") {
     TD.shots.push({ k: "ba", x: tx, y: ty - 4, tgt: target, sp: 170, dmg, slow: tdStat(w, "slow"), sd: tdStat(w, "sd") });
+  } else if (w.k === "lm") {
+    // Latarnia morska: promień przeskakuje na kolejne najbliższe stwory
+    const hitList = [target],
+      n = tdStat(w, "chain");
+    let cur = target;
+    while (hitList.length < n) {
+      let nx = null,
+        nd = 64;
+      for (const e of TD.enemies) {
+        if (e.hp <= 0 || hitList.includes(e)) continue;
+        const d = Math.hypot(e.x - cur.x, e.y - cur.y);
+        if (d < nd) (nd = d), (nx = e);
+      }
+      if (!nx) break;
+      hitList.push(nx);
+      cur = nx;
+    }
+    let px = tx,
+      py = ty - 16;
+    hitList.forEach((e, i) => {
+      TD.rings.push({ k: "beam", x: px, y: py, x2: e.x, y2: e.y, t: 0, max: 0.3, c: 1 });
+      px = e.x;
+      py = e.y;
+      tdHit(e, dmg * (i ? 0.75 : 1));
+    });
   } else {
     // Strażnica trafia od razu promieniem światła.
     tdHit(target, dmg);
     TD.rings.push({ k: "beam", x: tx, y: ty - 12, x2: target.x, y2: target.y, t: 0, max: 0.25 });
   }
-  tdSfx(w.k);
+  tdSfx({ dia: "kr", lod: "kr", uk: "ko", lm: "st" }[w.k] || w.k);
   return true;
 }
 function tdUpdShots(dt) {
   for (const s of TD.shots) {
-    if (s.k === "ko") {
+    if (s.k === "ko" || s.k === "uk") {
       // Nasiono leci łukiem i wybucha w miejscu celu.
       s.t += dt;
       const f = Math.min(1, s.t / s.dur);
@@ -276,9 +345,13 @@ function tdUpdShots(dt) {
       s.y = s.sy + (s.ty - s.sy) * f - 34 * Math.sin(Math.PI * f);
       if (f >= 1) {
         s.done = true;
-        for (const e of TD.enemies) if (e.hp > 0 && Math.hypot(e.x - s.tx, e.y - s.ty) < s.spl) tdHit(e, s.dmg);
-        TD.rings.push({ k: "spl", x: s.tx, y: s.ty, r: s.spl, t: 0, max: 0.35 });
-        tdFx(s.tx, s.ty, "#F7A8C9", 6);
+        for (const e of TD.enemies)
+          if (e.hp > 0 && Math.hypot(e.x - s.tx, e.y - s.ty) < s.spl) {
+            tdHit(e, s.dmg);
+            if (s.poi) (e.poi = Math.max(e.poi, s.poi)), (e.poiT = 3);
+          }
+        TD.rings.push({ k: "spl", x: s.tx, y: s.ty, r: s.spl, t: 0, max: 0.35, c: s.poi ? "poi" : 0 });
+        tdFx(s.tx, s.ty, s.poi ? "#B6E37A" : "#F7A8C9", 6);
         tdSfx("spl");
       }
       continue;
@@ -293,13 +366,17 @@ function tdUpdShots(dt) {
       dist = Math.hypot(dx, dy);
     if (dist < 6 + TD_EN[e.t].r * 0.5) {
       s.done = true;
-      tdHit(e, s.dmg);
+      tdHit(e, s.dmg, s.k === "dia");
       if (s.k === "ba") {
-        e.slow = Math.max(e.slow, s.sd);
-        e.slowF = Math.min(e.slowF, s.slow);
+        tdSlow(e, s.slow, s.sd);
         tdFx(e.x, e.y, "#CFEFFF", 4, true);
         tdSfx("slow");
-      } else tdFx(e.x, e.y, TDC.crysL, 4);
+      } else if (s.k === "lod") {
+        // zamrożenie, potem chwila odporności – żeby nie dało się zamrozić stwora na stałe
+        if (e.hp > 0 && e.t === "boss") tdSlow(e, 0.6, 1.2);
+        else if (e.hp > 0 && !(e.frImm > 0)) (e.freeze = Math.max(e.freeze || 0, s.frz)), (e.frImm = s.frz + 1.6);
+        tdFx(e.x, e.y, "#E6F9FF", 6, true);
+      } else tdFx(e.x, e.y, s.k === "dia" ? "#EDE6FF" : TDC.crysL, s.k === "dia" ? 8 : 4);
       continue;
     }
     s.x += (dx / dist) * s.sp * dt;
@@ -314,8 +391,13 @@ function tdUpdMines() {
     const near = (e) => e.hp > 0 && !TD_EN[e.t].fly;
     if (!TD.enemies.some((e) => near(e) && Math.hypot(e.x - x, e.y - y) < 20)) return;
     TD.st.mines[i] = 0;
-    const dmg = TD_MINE.dmg * (1 + 0.25 * TD.lv);
-    for (const e of TD.enemies) if (near(e) && Math.hypot(e.x - x, e.y - y) < TD_MINE.r) tdHit(e, dmg);
+    // silna mina: obrażenia rosną z mapą i falą, przebija pancerz, a ocalałe stwory są oszołomione
+    const dmg = TD_MINE.dmg * (1 + 0.3 * TD.lv) * (1 + 0.08 * TD.wave);
+    for (const e of TD.enemies)
+      if (near(e) && Math.hypot(e.x - x, e.y - y) < TD_MINE.r) {
+        tdHit(e, dmg, true);
+        if (e.hp > 0) tdSlow(e, 0.35, TD_MINE.stun);
+      }
     TD.rings.push({ k: "spl", x, y, r: TD_MINE.r, t: 0, max: 0.45, c: "#C59BF2" });
     tdFx(x, y, "#C59BF2", 14);
     tdSfx("boom");
@@ -325,11 +407,6 @@ function tdUpdMines() {
 
 // ---------- przebieg gry ----------
 function tdSim(dt) {
-  for (const c of TD.crys) {
-    const was = c.ch;
-    c.ch = Math.min(1, c.ch + dt / 22);
-    if (was < 1 && c.ch >= 1) tdSfx("ready");
-  }
   for (const w of TD.towers) w.anim = Math.max(0, w.anim - 3 * dt);
   if (TD.mode !== "wave") return;
   if (TD.queue.length && (TD.queueT -= dt) <= 0) {
@@ -344,12 +421,13 @@ function tdSim(dt) {
       w.stun -= dt;
       continue;
     }
-    if ((w.cd -= dt) <= 0) w.cd = tdFire(w) ? tdStat(w, "rate") : 0.05;
+    if (TD_TOWERS[w.k].farm) tdFarm(w, dt);
+    else if ((w.cd -= dt) <= 0) w.cd = tdFire(w) ? tdStat(w, "rate") : 0.05;
   }
   tdUpdShots(dt);
   if (TD.queue.length || TD.enemies.length) return;
   if (TD.wave >= TD.L.waves) return void tdEnd(true);
-  const bonus = 20 + 5 * TD.wave;
+  const bonus = 25 + 6 * TD.wave;
   TD.coins += bonus;
   TD.en += 1;
   TD.mode = "build";
@@ -404,7 +482,7 @@ function tdPay(coins, energy) {
 function tdBuild(x, y, k) {
   const cost = TD_TOWERS[k].cost;
   if (!tdPay(cost, 0)) return;
-  TD.towers.push({ k, x, y, lv: 0, cd: 0.2, stun: 0, aim: -1.57, anim: 0, spent: cost, fresh: cost });
+  TD.towers.push({ k, x, y, lv: 0, cd: 0.2, stun: 0, aim: -1.57, anim: 0, spent: cost, fresh: cost, gen: TD_TOWERS[k].gen ? TD_TOWERS[k].gen[0] : 0 });
   tdFx(x, y - 6, TDC.stoneL, 8);
   tdSfx("build");
 }
@@ -477,14 +555,53 @@ function tdMousePower() {
   tdMsg("Bańka ochronna!", 1.4);
   tdSfx("power");
 }
-function tdCollect(c) {
-  c.ch = 0;
+// Perłopław: w czasie fali co gen s wyhodowuje kryształek energii
+function tdFarm(w, dt) {
+  if ((w.gen -= dt) > 0) return;
+  w.gen = tdStat(w, "gen");
+  w.anim = 1;
   TD.en += 1;
-  tdText(c.x, c.y - 18, "+1", "#BDEFFF");
-  tdFx(c.x, c.y - 8, TDC.crys, 10, true);
+  tdText(w.x, w.y - 30, "+1◆", "#BDEFFF");
+  tdFx(w.x, w.y - 14, TDC.crys, 8, true);
   tdSfx("crys");
 }
-
+// ---------- łączenie wież (mutacje) ----------
+function tdCanMerge(w) {
+  return !!w && !TD_TOWERS[w.k].mut && !TD_TOWERS[w.k].farm;
+}
+// Sąsiednie wieże, z którymi można połączyć wieżę w
+function tdMergeNear(w) {
+  if (!tdCanMerge(w)) return [];
+  return TD.towers.filter((o) => o !== w && tdCanMerge(o) && Math.hypot(o.x - w.x, o.y - w.y) <= TD_MERGE_D);
+}
+function tdMergeStart(w) {
+  TD.menu = null;
+  if (TD.en < TD_MERGE) return void (tdSfx("nope"), tdMsg(`Łączenie kosztuje ${TD_MERGE}◆ energii – zbuduj perłopław`, 2.2));
+  if (!tdMergeNear(w).length) return void (tdSfx("nope"), tdMsg("Obok nie stoi żadna wieża do połączenia", 2));
+  TD.merge = w;
+  tdMsg("Dotknij sąsiedniej wieży, żeby je połączyć", 3);
+  tdSfx("tap");
+}
+function tdMerge(a, b) {
+  const m = tdMixOf(a.k, b.k);
+  TD.merge = null;
+  if (!m || !tdPay(0, TD_MERGE)) return;
+  a.k = m;
+  a.lv = Math.max(a.lv, b.lv);
+  a.spent += b.spent;
+  a.fresh = 0;
+  a.cd = 0.4;
+  a.stun = 0;
+  a.anim = 1;
+  TD.towers = TD.towers.filter((t) => t !== b);
+  TD.rings.push({ k: "power", x: a.x, y: a.y - 14, r: 50, t: 0, max: 0.7 });
+  tdFx(b.x, b.y - 10, TDC.crys, 10, true);
+  tdFx(a.x, a.y - 14, "#F7C6E6", 16, true);
+  tdMsg("Mutacja! Powstał(a): " + TD_TOWERS[m].n, 2.6);
+  TD.joy = 1.5;
+  tdSfx("upg");
+  tdSfx("crys");
+}
 // ---------- pętla ----------
 // Tło: bąbelki, rybki i świecący plankton (niezależne od mapy).
 function tdAmbUpd(dt) {

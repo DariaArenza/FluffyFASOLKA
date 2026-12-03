@@ -8,8 +8,8 @@ function tdTower(w) {
     charge = TD.mode === "wave" && w.cd < 0.3 && !w.stun ? 1 - w.cd / 0.3 : 0;
   ctx.fillStyle = "rgba(40,30,90,.25)";
   ell(x, y + 1, 13, 4.5);
-  // najwyższy poziom: złota poświata i krążąca iskra
-  if (lv === 2) {
+  // wysokie poziomy: złota poświata (od 4.), a na 5. także krążąca iskra
+  if (lv >= 3) {
     const p = 0.5 + 0.5 * Math.sin(2.5 * T + x);
     ctx.fillStyle = `rgba(255,226,140,${0.16 + 0.1 * p})`;
     circ(x, y - 22, 20);
@@ -137,7 +137,7 @@ function tdTower(w) {
       ctx.arc(x, cy, r + 6 * p + 2, 0, 6.283);
       ctx.stroke();
     }
-  } else {
+  } else if (k === "st") {
     // Strażnica: latarnia na kolumnie
     const h = 22 + 4 * lv;
     ctx.fillStyle = TDC.stoneD;
@@ -172,14 +172,14 @@ function tdTower(w) {
       ctx.fillStyle = "#8E6CCB";
       ctx.fillRect(x + 5, y - h + 2, 5, 8);
     }
-  }
-  if (lv === 2) {
+  } else tdTowerMore(w, x, y, k, lv, anim, charge);
+  if (lv === 4) {
     const a = 2.2 * T + x;
     ctx.fillStyle = "#FFF1B8";
     tdStar(x + 15 * Math.cos(a), y - 22 + 6 * Math.sin(a), 2.4);
   }
-  // kropki poziomu
-  ctx.fillStyle = "#FFE79A";
+  // kropki poziomu (mutacje mają fioletowe)
+  ctx.fillStyle = TD_TOWERS[k].mut ? "#E9B8FF" : "#FFE79A";
   for (let i = 0; i < lv; i++) circ(x - 3 * (lv - 1) + 6 * i, y + 5, 1.8);
   // ogłuszenie przez płaszczkę
   if (w.stun > 0) {
@@ -202,6 +202,238 @@ function tdTower(w) {
     ctx.beginPath();
     ctx.arc(x, y + 6, 15, -1.57, -1.57 + 6.283 * left);
     ctx.stroke();
+  }
+}
+// Kamienny cokół wspólny dla nowych wież
+function tdPlinth(x, y, c1, c2) {
+  ctx.fillStyle = c1 || TDC.stoneD;
+  rr(x - 11, y - 9, 22, 10, 3);
+  ctx.fill();
+  ctx.fillStyle = c2 || TDC.stone;
+  rr(x - 11, y - 11, 22, 7, 3);
+  ctx.fill();
+  ctx.fillStyle = TDC.stoneL;
+  rr(x - 9, y - 11, 18, 2, 1);
+  ctx.fill();
+}
+// Perłopław (farma) i wieże z mutacji
+function tdTowerMore(w, x, y, k, lv, anim, charge) {
+  const t = T + x * 0.01;
+  if (k === "fa") {
+    // Perłopław: duży małż na kamieniu, uchyla muszlę, a w środku rośnie kryształek
+    tdPlinth(x, y);
+    const left = w.gen && TD.mode === "wave" ? 1 - w.gen / tdStat(w, "gen") : 0.3,
+      open = 0.25 + 0.35 * Math.max(anim, 0.5 + 0.5 * Math.sin(1.6 * t)) * 0.6 + 0.25 * anim,
+      sw = 13 + lv;
+    ctx.fillStyle = "#E59BC0";
+    ctx.beginPath();
+    ctx.ellipse(x, y - 13, sw, 6, 0, 0, Math.PI);
+    ctx.fill();
+    ctx.fillStyle = "#F6C9DF";
+    ctx.beginPath();
+    ctx.ellipse(x, y - 13, sw - 2, 4.5, 0, 0, Math.PI);
+    ctx.fill();
+    // kryształek rośnie w środku
+    const cs = 3 + 5 * left;
+    ctx.fillStyle = `rgba(169,230,250,${0.35 + 0.4 * left})`;
+    circ(x, y - 16, cs + 4);
+    ctx.fillStyle = TDC.crysD;
+    ctx.beginPath();
+    ctx.moveTo(x, y - 16 - cs * 1.4);
+    ctx.lineTo(x - cs * 0.8, y - 16);
+    ctx.lineTo(x, y - 14);
+    ctx.fill();
+    ctx.fillStyle = TDC.crys;
+    ctx.beginPath();
+    ctx.moveTo(x, y - 16 - cs * 1.4);
+    ctx.lineTo(x + cs * 0.8, y - 16);
+    ctx.lineTo(x, y - 14);
+    ctx.fill();
+    // górna połówka muszli
+    ctx.save();
+    ctx.translate(x, y - 13);
+    ctx.rotate(-open * 0.5);
+    ctx.fillStyle = "#D483AE";
+    ctx.beginPath();
+    ctx.ellipse(sw * 0.15, 0, sw, 8 + lv, 0, Math.PI, 2 * Math.PI);
+    ctx.fill();
+    ctx.strokeStyle = "#F3B6D3";
+    ctx.lineWidth = 1.3;
+    for (const a of [-0.9, -0.35, 0.2, 0.75]) {
+      ctx.beginPath();
+      ctx.moveTo(sw * 0.15, 0);
+      ctx.lineTo(sw * 0.15 + Math.sin(a) * sw * 0.9, -Math.cos(a) * (7 + lv));
+      ctx.stroke();
+    }
+    ctx.restore();
+    if (lv > 1) {
+      ctx.fillStyle = "#FFF6FB";
+      circ(x - sw + 2, y - 11, 1.8);
+      circ(x + sw - 1, y - 11, 1.5);
+    }
+    return;
+  }
+  // poświata mutacji
+  const p = 0.5 + 0.5 * Math.sin(3 * t);
+  if (k === "dia") {
+    // Diamentowa iglica: wysoki fioletowo-biały diament z fasetami
+    tdPlinth(x, y, "#6F64BE", "#9C93D8");
+    const h = 30 + 3 * lv,
+      hw = 7 + 0.5 * lv,
+      cy = y - 14 - h / 2 - 1.5 * Math.sin(2 * t);
+    ctx.fillStyle = `rgba(214,200,255,${0.25 + 0.2 * Math.max(charge, p * 0.5)})`;
+    circ(x, cy, 12 + 5 * charge);
+    ctx.fillStyle = "#9C8BE6";
+    ctx.beginPath();
+    ctx.moveTo(x, cy - h / 2);
+    ctx.lineTo(x - hw, cy - h / 6);
+    ctx.lineTo(x, cy + h / 2);
+    ctx.fill();
+    ctx.fillStyle = "#C3B6F5";
+    ctx.beginPath();
+    ctx.moveTo(x, cy - h / 2);
+    ctx.lineTo(x + hw, cy - h / 6);
+    ctx.lineTo(x, cy + h / 2);
+    ctx.fill();
+    ctx.fillStyle = "#F1ECFF";
+    ctx.beginPath();
+    ctx.moveTo(x, cy - h / 2);
+    ctx.lineTo(x + 3, cy - h / 6);
+    ctx.lineTo(x, cy + h / 8);
+    ctx.fill();
+    ctx.fillStyle = "#B6A6F0";
+    for (const sx of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(x + 9 * sx, y - 10);
+      ctx.lineTo(x + 14 * sx, y - 24);
+      ctx.lineTo(x + 5 * sx, y - 12);
+      ctx.fill();
+    }
+    ctx.fillStyle = "#FFF1B8";
+    tdStar(x + 3, cy - h / 4, 1.6 + p);
+  } else if (k === "uk") {
+    // Parzący ukwiał: różowo-zielone ramiona z trującymi końcówkami
+    ctx.fillStyle = TDC.rockD;
+    ell(x, y - 4, 13, 6);
+    ctx.fillStyle = TDC.rock;
+    ell(x, y - 6, 12, 5);
+    const n = 9,
+      len = 15 + 1.5 * lv + 3 * anim;
+    ctx.lineCap = "round";
+    for (let i = 0; i < n; i++) {
+      const a = -1.57 + (i - (n - 1) / 2) * 0.3 + 0.12 * Math.sin(3 * t + i),
+        ex = x + Math.cos(a) * len,
+        ey = y - 9 + Math.sin(a) * len;
+      ctx.strokeStyle = i % 2 ? "#F58DB8" : "#E86E9C";
+      ctx.lineWidth = 3.6;
+      ctx.beginPath();
+      ctx.moveTo(x + (i - 4) * 1.6, y - 9);
+      ctx.quadraticCurveTo(x + (i - 4) * 3, ey + 4, ex, ey);
+      ctx.stroke();
+      ctx.fillStyle = "#B6E37A";
+      circ(ex, ey, 2.3);
+    }
+    ctx.fillStyle = "#C85A8A";
+    ell(x, y - 10, 6, 3.5);
+    ctx.fillStyle = "#8BCB5E";
+    ell(x, y - 10.5, 3, 1.6);
+  } else if (k === "wir") {
+    // Wir: kamienna misa, w której kręci się spirala wody
+    ctx.fillStyle = TDC.stoneD;
+    ell(x, y - 5, 15, 7);
+    ctx.fillStyle = TDC.stone;
+    ell(x, y - 8, 15, 6.5);
+    ctx.fillStyle = "#5FA8E0";
+    ell(x, y - 8.5, 12, 5);
+    const rot = 4 * t;
+    ctx.strokeStyle = "rgba(230,250,255,.9)";
+    ctx.lineWidth = 1.6;
+    ctx.lineCap = "round";
+    for (let i = 0; i < 3; i++) {
+      ctx.beginPath();
+      for (let s2 = 0; s2 <= 1; s2 += 0.1) {
+        const a = rot + i * 2.09 + s2 * 3.2,
+          r = 2 + 9 * s2;
+        ctx.lineTo(x + Math.cos(a) * r, y - 8.5 + Math.sin(a) * r * 0.42);
+      }
+      ctx.stroke();
+    }
+    // słup wody nad misą
+    const hh = 14 + 2 * lv + 4 * anim;
+    ctx.fillStyle = `rgba(190,236,255,${0.35 + 0.2 * p})`;
+    ctx.beginPath();
+    ctx.moveTo(x - 7, y - 9);
+    ctx.quadraticCurveTo(x - 2 + 3 * Math.sin(5 * t), y - 9 - hh / 2, x - 4, y - 9 - hh);
+    ctx.lineTo(x + 4, y - 9 - hh);
+    ctx.quadraticCurveTo(x + 2 + 3 * Math.sin(5 * t + 1), y - 9 - hh / 2, x + 7, y - 9);
+    ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,.8)";
+    for (let i = 0; i < 3; i++) {
+      const q = (1.3 * t + i / 3) % 1;
+      circ(x + 4 * Math.sin(8 * q + i), y - 10 - hh * q, 1.3);
+    }
+  } else if (k === "lm") {
+    // Latarnia morska: biało-różowa wieża w paski z obracającym się światłem
+    const h = 30 + 3 * lv;
+    ctx.fillStyle = TDC.stoneD;
+    rr(x - 9, y - 6, 18, 7, 2);
+    ctx.fill();
+    ctx.fillStyle = "#FBF4FA";
+    ctx.beginPath();
+    ctx.moveTo(x - 7, y - 4);
+    ctx.lineTo(x - 4.5, y - h);
+    ctx.lineTo(x + 4.5, y - h);
+    ctx.lineTo(x + 7, y - 4);
+    ctx.fill();
+    ctx.fillStyle = "#EE8DB4";
+    for (let i = 0; i < 3; i++) {
+      const y0 = y - 6 - (i + 0.3) * (h / 3.4),
+        f0 = (y - y0) / h;
+      ctx.fillRect(x - 7 + 2.5 * f0, y0 - 4, 14 - 5 * f0, 4);
+    }
+    const cy = y - h - 7,
+      a = 2.2 * t;
+    ctx.fillStyle = `rgba(255,236,170,${0.2 + 0.3 * Math.max(anim, 0.4)})`;
+    ctx.beginPath();
+    ctx.moveTo(x, cy);
+    ctx.arc(x, cy, 26, a - 0.25, a + 0.25);
+    ctx.fill();
+    ctx.fillStyle = `rgba(255,214,130,${0.35 + 0.35 * Math.max(anim, p * 0.5)})`;
+    circ(x, cy, 8 + 3 * anim);
+    ctx.fillStyle = TDC.rockDD;
+    rr(x - 6, cy - 8, 12, 3, 1.5);
+    ctx.fill();
+    ctx.fillStyle = anim > 0.3 ? "#FFF6D0" : TDC.lamp;
+    rr(x - 4, cy - 5, 8, 9, 2);
+    ctx.fill();
+  } else if (k === "lod") {
+    // Lodowy kryształ: błękitne sople wokół lodowego rdzenia
+    tdPlinth(x, y, "#6FA3D6", "#A6CCEE");
+    const cy = y - 26 - 2 * Math.sin(2 * t) - lv;
+    ctx.fillStyle = `rgba(214,246,255,${0.3 + 0.25 * Math.max(charge, p * 0.4)})`;
+    circ(x, cy, 13 + 4 * charge);
+    for (let i = 0; i < 6; i++) {
+      const a = (i * Math.PI) / 3 + 0.4 * t,
+        l2 = 9 + lv;
+      ctx.fillStyle = i % 2 ? "#BFEAFF" : "#E6F9FF";
+      ctx.beginPath();
+      ctx.moveTo(x + Math.cos(a - 0.35) * 3, cy + Math.sin(a - 0.35) * 3);
+      ctx.lineTo(x + Math.cos(a) * l2, cy + Math.sin(a) * l2);
+      ctx.lineTo(x + Math.cos(a + 0.35) * 3, cy + Math.sin(a + 0.35) * 3);
+      ctx.fill();
+    }
+    ctx.fillStyle = "#8FD3F5";
+    circ(x, cy, 4);
+    ctx.fillStyle = "#fff";
+    circ(x - 1.2, cy - 1.2, 1.3);
+    ctx.fillStyle = "#CFEFFF";
+    for (const sx of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(x + 8 * sx, y - 10);
+      ctx.lineTo(x + 11 * sx, y - 20);
+      ctx.lineTo(x + 5 * sx, y - 11);
+      ctx.fill();
+    }
   }
 }
 function tdStar(x, y, r) {
@@ -302,6 +534,106 @@ function tdEnemy(e) {
     ctx.fillStyle = TDC.ink;
     circ(-2.4, -1, 1);
     circ(2.4, -1, 1);
+  } else if (type === "eel") {
+    // Węgorz: długie, falujące ciało w zielono-żółte paski
+    ctx.scale(face, 1);
+    ctx.lineCap = "round";
+    const seg = 7;
+    let px = 7,
+      py = 0;
+    for (let i = 1; i <= seg; i++) {
+      const nx = 7 - i * 3.2,
+        ny = 2.6 * Math.sin(9 * T + e.ph - i * 0.9);
+      ctx.strokeStyle = i % 2 ? "#6FB86A" : "#8FD27A";
+      ctx.lineWidth = 6 - i * 0.55;
+      ctx.beginPath();
+      ctx.moveTo(px, py);
+      ctx.lineTo(nx, ny);
+      ctx.stroke();
+      px = nx;
+      py = ny;
+    }
+    ctx.fillStyle = "#F7E07A";
+    ctx.beginPath();
+    ctx.moveTo(px, py);
+    ctx.lineTo(px - 5, py - 3);
+    ctx.lineTo(px - 4, py + 3);
+    ctx.fill();
+    ctx.fillStyle = "#8FD27A";
+    ell(7, 0, 5, 3.4);
+    ctx.fillStyle = "#F7E07A";
+    ell(6, 1.6, 3.4, 1.2);
+    ctx.fillStyle = "#fff";
+    circ(9, -1, 1.5);
+    ctx.fillStyle = TDC.ink;
+    circ(9.4, -1, 0.8);
+  } else if (type === "crab") {
+    // Krab pancerny: czerwona skorupa z płytkami pancerza i szczypcami
+    const step = Math.sin(10 * T + e.ph);
+    ctx.strokeStyle = "#C2475C";
+    ctx.lineWidth = 1.8;
+    ctx.lineCap = "round";
+    for (const sx of [-1, 1])
+      for (let i = 0; i < 3; i++) {
+        ctx.beginPath();
+        ctx.moveTo(sx * (3 + 2.5 * i), 2);
+        ctx.lineTo(sx * (8 + 2.5 * i), 6 + (i % 2 ? step : -step));
+        ctx.stroke();
+      }
+    for (const sx of [-1, 1]) {
+      ctx.fillStyle = "#E0566F";
+      ell(sx * 11, -5 + (sx > 0 ? step : -step) * 0.8, 4, 3.2, sx * 0.4);
+      ctx.fillStyle = "#F7F0F4";
+      ctx.fillRect(sx * 11 - 0.6, -8.5, 1.2, 3);
+    }
+    ctx.fillStyle = "#C2475C";
+    ell(0, 1, 10, 6.5);
+    ctx.fillStyle = "#E86A7E";
+    ell(0, -0.5, 9, 5.5);
+    // płytki pancerza
+    ctx.fillStyle = "#B8B2D8";
+    rr(-6, -4.5, 12, 4.5, 2);
+    ctx.fill();
+    ctx.fillStyle = "#DCD7F2";
+    rr(-5, -4.5, 10, 1.6, 1);
+    ctx.fill();
+    ctx.fillStyle = "#fff";
+    circ(-2.6, -6.5, 1.8);
+    circ(2.6, -6.5, 1.8);
+    ctx.fillStyle = TDC.ink;
+    circ(-2.6, -6.8, 0.9);
+    circ(2.6, -6.8, 0.9);
+  } else if (type === "horse") {
+    // Konik morski: lecznicza zielona poświata, zawinięty ogon
+    const glow = 0.5 + 0.5 * Math.sin(3 * T + e.ph);
+    ctx.fillStyle = `rgba(170,240,190,${0.18 + 0.14 * glow})`;
+    circ(0, 0, 14);
+    ctx.scale(face, 1);
+    ctx.fillStyle = "#F2B04A";
+    ctx.beginPath();
+    ctx.moveTo(1, -9);
+    ctx.quadraticCurveTo(7, -6, 5, 0);
+    ctx.quadraticCurveTo(3, 6, -2, 8);
+    ctx.quadraticCurveTo(-6, 10, -4, 13);
+    ctx.quadraticCurveTo(-1, 15, 0, 12);
+    ctx.quadraticCurveTo(-3, 11, -1, 9);
+    ctx.quadraticCurveTo(-5, 4, -4, -2);
+    ctx.quadraticCurveTo(-3, -8, 1, -9);
+    ctx.fill();
+    ctx.fillStyle = "#FFD27A";
+    ell(1.5, 0, 2.5, 5);
+    ctx.fillStyle = "#F2B04A";
+    ell(4.5, -9, 5, 3, 0.25);
+    ctx.fillStyle = "#E2903A";
+    for (let i = 0; i < 4; i++) circ(-4.5, -6 + 3.5 * i, 1.4);
+    ctx.fillStyle = "#fff";
+    circ(4, -10, 1.6);
+    ctx.fillStyle = TDC.ink;
+    circ(4.4, -10, 0.85);
+    // mały zielony krzyżyk – leczy
+    ctx.fillStyle = `rgba(120,220,150,${0.6 + 0.4 * glow})`;
+    ctx.fillRect(-1.2, -19, 2.4, 6);
+    ctx.fillRect(-3, -17.2, 6, 2.4);
   } else {
     // płaszczka i boss
     const boss = type === "boss",
@@ -354,6 +686,12 @@ function tdEnemy(e) {
     circ(x, y, r + 4);
     ctx.fillStyle = "rgba(255,255,255,.6)";
     circ(x - 0.5 * r, y - 0.6 * r, 1.8);
+  }
+  if (e.poiT > 0) {
+    ctx.fillStyle = "rgba(182,227,122,.3)";
+    circ(x, y, r + 2);
+    ctx.fillStyle = "rgba(160,215,95,.85)";
+    circ(x + 0.6 * r * Math.sin(5 * T + e.ph), y - r - 2 - 3 * ((2 * T + e.ph) % 1), 1.5);
   }
   if (e.freeze > 0) {
     const a = Math.min(1, e.freeze / 0.4);
@@ -466,32 +804,13 @@ function tdDrawMine(x, y, armed) {
   ctx.fillStyle = "#FF8FB8";
   circ(x, y - 4, 2.2 * p);
 }
-function tdDrawCrystal(c) {
-  const full = c.ch >= 1,
-    p = 0.5 + 0.5 * Math.sin(4 * T);
-  if (full) {
-    ctx.fillStyle = `rgba(169,230,250,${0.3 + 0.25 * p})`;
-    circ(c.x, c.y - 10, 14 + 3 * p);
-  }
-  ctx.globalAlpha = 0.45 + 0.55 * c.ch;
-  tdCrysCluster(c.x, c.y, 1.05);
-  ctx.globalAlpha = 1;
-  if (!full) {
-    ctx.fillStyle = "rgba(30,40,100,.45)";
-    rr(c.x - 9, c.y + 6, 18, 3, 1.5);
-    ctx.fill();
-    ctx.fillStyle = TDC.crys;
-    rr(c.x - 9, c.y + 6, 18 * c.ch, 3, 1.5);
-    ctx.fill();
-  }
-}
 // Zasięg wybranej wieży albo podpowiedź „tu postaw wieżę”
 function tdDrawRange() {
   const m = TD.menu;
   if (m && (m.kind === "pad" || m.kind === "tower")) {
     const opt = m.pick >= 0 && m.opts[m.pick];
     let range = 0;
-    if (m.kind === "tower") range = TD_TOWERS[m.ref.k].rng[m.ref.lv + (opt && opt.id === "up" ? 1 : 0)];
+    if (m.kind === "tower") range = TD_TOWERS[m.ref.k].rng[m.ref.lv + (opt && opt.id === "up" ? 1 : 0)] || 0;
     else if (opt && TD_TOWERS[opt.id]) range = TD_TOWERS[opt.id].rng[0];
     if (range) {
       ctx.fillStyle = "rgba(200,240,255,.14)";
@@ -527,10 +846,66 @@ function tdDrawRange() {
     ctx.fillRect(pad.x - 1, by - 3.5, 2, 7);
     ctx.globalAlpha = 1;
   }
+  // tryb łączenia: złoty krąg pod wybraną wieżą, pulsujące kręgi i nazwy mutacji nad sąsiadami
+  const a = TD.merge;
+  if (a && TD.towers.includes(a)) {
+    ctx.strokeStyle = "#FFD27A";
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.ellipse(a.x, a.y, 19, 8.5, 0, 0, 6.283);
+    ctx.stroke();
+    ctx.font = TDF(800, 9);
+    ctx.textAlign = "center";
+    for (const b of tdMergeNear(a)) {
+      ctx.strokeStyle = `rgba(233,184,255,${0.5 + 0.5 * p})`;
+      ctx.setLineDash([4, 4]);
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y - 8);
+      ctx.lineTo(b.x, b.y - 8);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.ellipse(b.x, b.y, 18 + 2 * p, 8 + p, 0, 0, 6.283);
+      ctx.stroke();
+      const name = TD_TOWERS[tdMixOf(a.k, b.k)].n,
+        tw = ctx.measureText(name).width + 10;
+      ctx.fillStyle = "rgba(255,253,248,.92)";
+      rr(b.x - tw / 2, b.y + 9, tw, 13, 6.5);
+      ctx.fill();
+      ctx.fillStyle = TDUI.violetD;
+      ctx.fillText(name, b.x, b.y + 18.5);
+    }
+  }
 }
 function tdDrawShots() {
   for (const s of TD.shots) {
-    if (s.k === "kr") {
+    if (s.k === "dia") {
+      ctx.save();
+      ctx.translate(s.x, s.y);
+      ctx.rotate(Math.atan2(s.tgt.y - s.y, s.tgt.x - s.x));
+      ctx.fillStyle = "rgba(214,200,255,.5)";
+      ell(-6, 0, 9, 2.4);
+      ctx.fillStyle = "#F1ECFF";
+      ctx.beginPath();
+      ctx.moveTo(6, 0);
+      ctx.lineTo(0, -3);
+      ctx.lineTo(-5, 0);
+      ctx.lineTo(0, 3);
+      ctx.fill();
+      ctx.restore();
+    } else if (s.k === "lod") {
+      ctx.fillStyle = "rgba(214,246,255,.6)";
+      circ(s.x, s.y, 5);
+      ctx.fillStyle = "#E6F9FF";
+      tdStar(s.x, s.y, 4);
+    } else if (s.k === "uk") {
+      ctx.fillStyle = "#8BCB5E";
+      tdStar(s.x, s.y, 4.5);
+      ctx.fillStyle = "#E86E9C";
+      circ(s.x, s.y, 1.8);
+    } else if (s.k === "kr") {
       ctx.save();
       ctx.translate(s.x, s.y);
       ctx.rotate(8 * T);
@@ -557,7 +932,7 @@ function tdDrawShots() {
   for (const g of TD.rings) {
     const p = g.t / g.max;
     if (g.k === "beam") {
-      ctx.strokeStyle = `rgba(255,236,170,${1 - p})`;
+      ctx.strokeStyle = g.c ? `rgba(255,190,225,${1 - p})` : `rgba(255,236,170,${1 - p})`;
       ctx.lineWidth = 3.5 * (1 - p) + 1;
       ctx.beginPath();
       ctx.moveTo(g.x, g.y);
@@ -566,13 +941,27 @@ function tdDrawShots() {
       ctx.fillStyle = `rgba(255,246,210,${0.8 * (1 - p)})`;
       circ(g.x2, g.y2, 5);
     } else if (g.k === "spl") {
-      ctx.fillStyle = g.c ? `rgba(197,155,242,${0.4 * (1 - p)})` : `rgba(247,168,201,${0.35 * (1 - p)})`;
+      ctx.fillStyle = g.c === "poi" ? `rgba(170,220,110,${0.4 * (1 - p)})` : g.c ? `rgba(197,155,242,${0.4 * (1 - p)})` : `rgba(247,168,201,${0.35 * (1 - p)})`;
       circ(g.x, g.y, g.r * (0.5 + 0.5 * p));
     } else if (g.k === "power") {
       ctx.strokeStyle = `rgba(200,245,255,${0.7 * (1 - p)})`;
       ctx.lineWidth = 6 * (1 - p) + 1;
       ctx.beginPath();
       ctx.arc(g.x, g.y, 20 + g.r * p, 0, 6.283);
+      ctx.stroke();
+    } else if (g.k === "wir") {
+      ctx.strokeStyle = `rgba(200,240,255,${0.55 * (1 - p)})`;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.ellipse(g.x, g.y, g.r * (0.3 + 0.7 * p), g.r * (0.3 + 0.7 * p) * 0.8, 0, 0, 6.283);
+      ctx.stroke();
+      ctx.fillStyle = `rgba(150,210,245,${0.14 * (1 - p)})`;
+      circ(g.x, g.y, g.r * (0.3 + 0.7 * p));
+    } else if (g.k === "heal") {
+      ctx.strokeStyle = `rgba(140,230,160,${0.6 * (1 - p)})`;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(g.x, g.y, g.r * (0.4 + 0.6 * p), 0, 6.283);
       ctx.stroke();
     } else if (g.k === "stun") {
       ctx.strokeStyle = `rgba(200,170,255,${0.8 * (1 - p)})`;
@@ -690,7 +1079,6 @@ function tdDynamic(f) {
   tdGate(L.gate[0], L.gate[1]);
   tdBase(L.base[0], L.base[1]);
   L.mines.forEach(([x, y], i) => tdDrawMine(x, y, st.mines[i]));
-  for (const c of TD.crys) tdDrawCrystal(c);
   tdDrawRange();
   // wieże, stworzenia i myszka – od tyłu do przodu
   const all = [...TD.towers.map((w) => ({ y: w.y, draw: () => tdTower(w) })), ...TD.enemies.map((e) => ({ y: e.y + 0.5, draw: () => tdEnemy(e) })), { y: L.mouse[1] + 0.2, draw: tdGuard }];
@@ -852,11 +1240,12 @@ function tdWavePreview(y) {
   if (!TD.preview || TD.preview.w !== TD.wave) {
     const n = {};
     for (const [t] of tdWave(TD.L, TD.wave)) n[t] = (n[t] || 0) + 1;
-    TD.preview = { w: TD.wave, list: ["fish", "puff", "jelly", "ray", "boss"].filter((t) => n[t]).map((t) => [t, n[t]]) };
+    TD.preview = { w: TD.wave, list: TD_EORD.filter((t) => n[t]).map((t) => [t, n[t]]) };
   }
-  const list = TD.preview.list;
+  const list = TD.preview.list,
+    step = Math.max(34, Math.min(46, (VW - 104) / Math.max(1, list.length)));
   ctx.font = TDF(700, 12);
-  const w = 80 + list.length * 46;
+  const w = 80 + list.length * step;
   ctx.fillStyle = TDUI.chip;
   rr(8, y, w, 32, 16);
   ctx.fill();
@@ -865,14 +1254,14 @@ function tdWavePreview(y) {
   ctx.textBaseline = "middle";
   ctx.fillText("Nadpływa:", 18, y + 16.5);
   list.forEach(([t, c], i) => {
-    const x = 92 + i * 46;
+    const x = 92 + i * step;
     ctx.save();
     ctx.translate(x, y + 16);
-    ctx.scale(t === "boss" ? 0.42 : 0.8, t === "boss" ? 0.42 : 0.8);
+    ctx.scale(t === "boss" ? 0.42 : 0.72, t === "boss" ? 0.42 : 0.72);
     tdEnemy({ t, x: 0, y: t === "jelly" ? 8 : 0, off: 0, dir: 1, ph: 0, k: "b", hp: 1, max: 1, slow: 0, hit: 0 });
     ctx.restore();
     ctx.fillStyle = C.ink;
-    ctx.fillText("×" + c, x + 12, y + 16.5);
+    ctx.fillText("×" + c, x + 10, y + 16.5);
   });
   ctx.textBaseline = "alphabetic";
 }
@@ -1077,7 +1466,7 @@ function tdDrawEnd() {
   ctx.fillRect(0, 0, VW, VH);
   if (R.t < 0.6) return;
   const w = Math.min(VW - 32, 300),
-    h = 236,
+    h = 280,
     x = (VW - w) / 2,
     y = Math.max(80, (VH - h) / 2 - 20);
   ctx.fillStyle = TDUI.shadow;
@@ -1115,12 +1504,16 @@ function tdDrawEnd() {
     ctx.fillText("Nowa czapka: " + R.hats.map((t) => HD[t.id].n).join(", "), VW / 2, ly, w - 20);
   }
   if (!R.win) {
-    const tip = ["Rada: koralowa wieża świetnie radzi sobie z ławicami.", "Rada: otwórz ruiny – wrogowie popłyną pod prąd.", "Rada: bąbelkowa wieża przy kolumnie bąbelków hamuje wrogów."][TD.lv];
+    const tip = [
+      "Rada: perłopław da energię na ulepszenia i łączenie wież.",
+      "Rada: połącz dwie wieże w mutację – kraby nie lubią diamentów.",
+      "Rada: miny przebijają pancerz, a wir rani też meduzy.",
+    ][TD.lv];
     ctx.fillStyle = TDUI.text;
     ctx.font = TDF(700, 11);
     ctx.fillText(tip, VW / 2, ly + 4, w - 20);
   }
-  const by = y + h - 52,
+  const by = y + h - 98,
     next = R.win && TD.lv + 1 < TD_LEVELS.length,
     n = next ? 3 : 2,
     bw = (w - 24 - 8 * (n - 1)) / n;
@@ -1130,6 +1523,8 @@ function tdDrawEnd() {
   tdBtn(bx, by, bw, 38, "Mapy", tdToSelect, { fs: 12 });
   bx += bw + 8;
   if (next) tdBtn(bx, by, bw, 38, "Dalej ▶", () => tdStart(TD.lv + 1), { primary: 1, fs: 12 });
+  // powrót do menu gry
+  tdBtn(x + 12, by + 46, w - 24, 36, "☰ Menu", () => (tdToSelect(), openMenu("start")), { fs: 13 });
 }
 function drawTD() {
   TDui = [];

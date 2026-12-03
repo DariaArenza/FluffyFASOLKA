@@ -3,28 +3,37 @@
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 function tdTowerInfo(k, lv) {
   const t = TD_TOWERS[k],
-    stats =
-      k === "ba"
-        ? `Spowalnia o ${Math.round(100 - 100 * t.slow[lv])}% na ${t.sd[lv]} s · zasięg ${t.rng[lv]}`
-        : k === "ko"
-          ? `Obrażenia ${t.dmg[lv]} w obszarze · zasięg ${t.rng[lv]}`
-          : `Obrażenia ${t.dmg[lv]} · zasięg ${t.rng[lv]} · co ${t.rate[lv]} s`;
-  return t.d + " " + stats + ".";
+    v = (key) => t[key][lv],
+    stats = {
+      ba: () => `Spowalnia o ${Math.round(100 - 100 * v("slow"))}% na ${v("sd")} s · zasięg ${v("rng")}`,
+      ko: () => `Obrażenia ${v("dmg")} w obszarze · zasięg ${v("rng")}`,
+      fa: () => `Daje 1◆ co ${v("gen")} s w czasie fali`,
+      uk: () => `Obrażenia ${v("dmg")} w obszarze + trucizna ${v("poi")}/s · zasięg ${v("rng")}`,
+      wir: () => `Obrażenia ${v("dmg")} wszystkim w zasięgu ${v("rng")} co ${v("rate")} s · spowalnia o ${Math.round(100 - 100 * v("slow"))}%`,
+      lm: () => `Obrażenia ${v("dmg")} · przeskakuje na ${v("chain")} cele · zasięg ${v("rng")}`,
+      lod: () => `Obrażenia ${v("dmg")} · zamraża na ${v("frz")} s · zasięg ${v("rng")}`,
+    }[k];
+  return t.d + " " + (stats ? stats() : `Obrażenia ${v("dmg")} · zasięg ${v("rng")} · co ${v("rate")} s`) + ".";
 }
-// Pozycje n przycisków na łuku nad (albo pod, przy górnej krawędzi) kręgiem
+// Pozycje n przycisków na łuku nad (albo pod, przy górnej krawędzi) kręgiem; cały łuk przesuwa się, żeby zmieścić się na ekranie
 function tdArc(x, y, n) {
   const flip = y < 170 ? -1 : 1,
-    angles = n === 2 ? [-125, -55] : n === 1 ? [-90] : [-160, -113, -67, -20];
-  return angles.map((deg) => {
+    rad = n > 4 ? 60 : n > 3 ? 50 : 46,
+    angles = { 1: [-90], 2: [-125, -55], 3: [-150, -90, -30], 4: [-160, -113, -67, -20], 5: [-174, -132, -90, -48, -6] }[n];
+  const pos = angles.map((deg) => {
     const a = (deg * Math.PI) / 180;
-    return [Math.max(22, Math.min(TD_W - 22, x + 46 * Math.cos(a))), Math.max(34, Math.min(TD_H - 40, y - 10 + 46 * Math.sin(a) * flip))];
+    return [x + rad * Math.cos(a), Math.max(34, Math.min(TD_H - 40, y - 10 + rad * Math.sin(a) * flip))];
   });
+  const lo = Math.min(...pos.map((p) => p[0])),
+    hi = Math.max(...pos.map((p) => p[0])),
+    shift = lo < 22 ? 22 - lo : hi > TD_W - 22 ? TD_W - 22 - hi : 0;
+  return pos.map(([px, py]) => [px + shift, py]);
 }
 // Otwiera menu: kind = pad / tower / alg / jam / ruins / mine. Menu z jedną akcją ma ukrytą opcję wybraną od razu.
 function tdOpen(kind, x, y, ref) {
   const m = { kind, x, y, ref, opts: [], pick: -1, info: ["", ""] };
   if (kind === "pad") {
-    const pos = tdArc(x, y, 4);
+    const pos = tdArc(x, y, TD_TORD.length);
     m.opts = TD_TORD.map((id, i) => {
       const t = TD_TOWERS[id];
       return {
@@ -44,23 +53,46 @@ function tdOpen(kind, x, y, ref) {
     const w = ref,
       t = TD_TOWERS[w.k],
       up = t.up[w.lv],
-      pos = tdArc(x, y, up ? 2 : 1),
+      mix = tdCanMerge(w),
+      pos = tdArc(x, y, (up ? 1 : 0) + (mix ? 1 : 0) + 1),
       back = tdRefund(w);
-    m.info = [`${t.n} · poziom ${w.lv + 1}`, tdTowerInfo(w.k, w.lv)];
+    let slot = 0;
+    m.info = [`${t.n} · poziom ${w.lv + 1}/${TD_LVMAX}`, tdTowerInfo(w.k, w.lv)];
     if (up)
       m.opts.push({
         id: "up",
         ico: "⬆",
-        x: pos[0][0],
-        y: pos[0][1],
-        cost: up[0] + "+" + up[1] + "◆",
+        x: pos[slot][0],
+        y: pos[slot++][1],
+        cost: up[0] + (up[1] ? "+" + up[1] + "◆" : ""),
         okf: () => TD.coins >= up[0] && TD.en >= up[1],
         act: 1,
         btn: "Ulepsz",
-        info: [`Ulepsz do poziomu ${w.lv + 2}`, `Koszt: ${up[0]} monet i ${up[1]} energii. ` + tdTowerInfo(w.k, w.lv + 1)],
+        info: [`Ulepsz do poziomu ${w.lv + 2}/${TD_LVMAX}`, `Koszt: ${up[0]} monet${up[1] ? ` i ${up[1]} energii` : ""}. ` + tdTowerInfo(w.k, w.lv + 1)],
         fn: () => tdUpgrade(w),
       });
-    const p = pos[up ? 1 : 0];
+    if (mix) {
+      const near = tdMergeNear(w),
+        res = [...new Set(near.map((o) => TD_TOWERS[o.k].n + " → " + TD_TOWERS[tdMixOf(w.k, o.k)].n))];
+      m.opts.push({
+        id: "mix",
+        ico: "✦",
+        x: pos[slot][0],
+        y: pos[slot++][1],
+        cost: TD_MERGE + "◆",
+        okf: () => TD.en >= TD_MERGE && near.length > 0,
+        act: 1,
+        btn: "Połącz",
+        info: [
+          "Połącz z sąsiednią wieżą",
+          near.length
+            ? `Za ${TD_MERGE}◆ dwie wieże zmutują w nową (zostaje wyższy poziom). Z: ` + res.join(" · ")
+            : `Postaw obok drugą wieżę – za ${TD_MERGE}◆ zmutują w nową, silniejszą.`,
+        ],
+        fn: () => tdMergeStart(w),
+      });
+    }
+    const p = pos[slot];
     m.opts.push({
       id: "sell",
       ico: "✕",
@@ -133,10 +165,19 @@ function tdTap(x, y) {
     L = TD.L,
     st = TD.st,
     near = (px, py, r) => Math.hypot(mx - px, my - py) < r;
+  const towerHit = (w) => Math.abs(mx - w.x) < 22 && my > w.y - 52 && my < w.y + 10;
+  // tryb łączenia: dotknięcie sąsiedniej wieży łączy, wszystko inne anuluje
+  if (TD.merge) {
+    const a = TD.merge,
+      b = tdMergeNear(a).find(towerHit);
+    TD.merge = null;
+    if (b) return void tdMerge(a, b);
+    if (!towerHit(a)) tdMsg("Łączenie anulowane", 1.2);
+    return;
+  }
   if (TD.mode === "wave" && TD.power && near(L.mouse[0], L.mouse[1] - 10, 24)) return void tdMousePower();
-  for (const c of TD.crys) if (near(c.x, c.y - 8, 22)) return void (c.ch >= 1 ? tdCollect(c) : tdMsg("Kryształ ładuje energię…", 1.4));
   // wieża: cały prostokąt od kręgu do czubka; krąg: także znak „+” nad nim
-  for (const w of TD.towers) if (Math.abs(mx - w.x) < 22 && my > w.y - 52 && my < w.y + 10) return void tdOpen("tower", w.x, w.y, w);
+  for (const w of TD.towers) if (towerHit(w)) return void tdOpen("tower", w.x, w.y, w);
   for (const p of tdPads()) if (!tdTowerAt(p.x, p.y) && Math.abs(mx - p.x) < 24 && my > p.y - 28 && my < p.y + 12) return void tdOpen("pad", p.x, p.y, p);
   for (let i = 0; i < L.algae.length; i++) {
     const a = L.algae[i];
@@ -151,7 +192,8 @@ function tdKey(e) {
   const k = e.code;
   if (k === "Escape" || k === "KeyP") {
     e.preventDefault();
-    if (TD.menu) TD.menu = null;
+    if (TD.merge) TD.merge = null;
+    else if (TD.menu) TD.menu = null;
     else openMenu("pause");
     return;
   }
@@ -183,8 +225,8 @@ function tdMenuInfo() {
     }).join("") +
     TD_HATS.map((h) => `<div class="srow${HS.disc[h.id] ? " ok" : ""}"><span>🎩</span>${HD[h.id] ? HD[h.id].n : h.id}<b>${HS.disc[h.id] ? "✓" : "–"}</b></div>`).join("");
   $("mkeys").innerHTML = isTouch
-    ? "Dotknij kręgu – zbuduj wieżę · dotknij wieży – ulepsz<br>Dotknij myszki w czasie fali – bańka ochronna"
-    : "Klik w krąg – wieża · Spacja – start fali · M – bańka myszki<br>F – szybciej · Esc lub P – menu";
+    ? "Dotknij kręgu – zbuduj wieżę · dotknij wieży – ulepsz lub połącz<br>Dotknij myszki w czasie fali – bańka ochronna"
+    : "Klik w krąg – wieża · klik w wieżę – ulepsz lub połącz<br>Spacja – start fali · M – bańka · F – szybciej · Esc lub P – menu";
 }
 // ---------- dźwięk ----------
 const TDsfxT = {};
