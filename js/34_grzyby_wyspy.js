@@ -2,7 +2,81 @@
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 // Styl: płasko, ostro, bez rozmyć – poświaty to półprzezroczyste koła, nie filtry.
 // ---------- wyspy ----------
+// Platformy to kapelusze grzybów: płaski wierzch (ścieżka czysta), kropki, świecące blaszki od spodu,
+// krótka nóżka z pierścieniem i nitki grzybni. Ziemia startowa zostaje skalna (glIsleRock).
+const GL_CAPS = [
+  { c: "#B48AEE", d: "#8F66D6", l: "#D6BCFA", g: "#FFC2EC" },
+  { c: "#E28BCB", d: "#BE63A8", l: "#F7BFE4", g: "#FFE0A6" },
+  { c: "#9C86EA", d: "#7663CC", l: "#C7B8FA", g: "#A8F0FF" },
+  { c: "#D08BE6", d: "#A967C6", l: "#ECC2F7", g: "#FFC2EC" },
+];
 function glIsle(p, al) {
+  if ("ground" === p.k) return glIsleRock(p, al);
+  const x = p.x,
+    y = p.y,
+    w = p.w,
+    r = rng(p.sd + 3),
+    C = GL_CAPS[Math.floor(r() * GL_CAPS.length)],
+    cx = x + w / 2 + (r() - 0.5) * w * 0.16,
+    th = 9 + Math.min(7, 0.05 * w),
+    sw = Math.max(7, Math.min(15, 0.11 * w)),
+    sl = 20 + Math.min(18, 0.12 * w),
+    gy = y + th,
+    glow = glSkyNow().glow;
+  al < 1 && (ctx.globalAlpha = al);
+  // poświata blaszek (płaskie, półprzezroczyste koła)
+  ((ctx.fillStyle = glA(C.g, 0.1 + 0.12 * glow)), ctx.beginPath(), ctx.ellipse(cx, gy + 4, w * 0.42, 10, 0, 0, 2 * Math.PI), ctx.fill());
+  // nóżka z pierścieniem
+  ((ctx.fillStyle = GLC.stem), ctx.beginPath(), ctx.moveTo(cx - sw / 2, gy), ctx.lineTo(cx + sw / 2, gy));
+  (ctx.quadraticCurveTo(cx + sw * 0.4, gy + sl * 0.6, cx + sw * 0.62, gy + sl), ctx.lineTo(cx - sw * 0.62, gy + sl), ctx.quadraticCurveTo(cx - sw * 0.4, gy + sl * 0.6, cx - sw / 2, gy), ctx.fill());
+  ((ctx.fillStyle = GLC.stemD), ctx.beginPath(), ctx.moveTo(cx + sw * 0.12, gy), ctx.lineTo(cx + sw / 2, gy), ctx.quadraticCurveTo(cx + sw * 0.4, gy + sl * 0.6, cx + sw * 0.62, gy + sl), ctx.lineTo(cx + sw * 0.2, gy + sl), ctx.fill());
+  ((ctx.fillStyle = "#FBF3FB"), ctx.beginPath(), ctx.ellipse(cx, gy + sl * 0.34, sw * 0.78, 3, 0, 0, 2 * Math.PI), ctx.fill());
+  ((ctx.fillStyle = GLC.stemD), ctx.beginPath(), ctx.ellipse(cx, gy + sl * 0.34 + 1.6, sw * 0.7, 1.5, 0, 0, Math.PI), ctx.fill());
+  // nitki grzybni zamiast korzeni
+  const nt = 2 + Math.floor(w / 70);
+  ((ctx.strokeStyle = "rgba(246,236,250,.55)"), (ctx.lineWidth = 1.1));
+  for (let k = 0; k < nt; k++) {
+    const sx = cx + (k / (nt - 1 || 1) - 0.5) * sw * 1.1,
+      len = 8 + 16 * r(),
+      sx2 = sx + (k / (nt - 1 || 1) - 0.5) * 14 + 1.5 * Math.sin(1.3 * T + k + p.sd);
+    (ctx.beginPath(), ctx.moveTo(sx, gy + sl - 1), ctx.quadraticCurveTo(sx, gy + sl + len * 0.6, sx2, gy + sl + len), ctx.stroke());
+    ((ctx.fillStyle = glA(C.g, 0.5 + 0.4 * glow)), circ(sx2, gy + sl + len, 1.5));
+  }
+  // spód kapelusza z blaszkami
+  ((ctx.fillStyle = C.d), ctx.beginPath(), ctx.moveTo(x + 2, y + th * 0.55), ctx.quadraticCurveTo(cx, gy + 9, x + w - 2, y + th * 0.55), ctx.closePath(), ctx.fill());
+  ((ctx.strokeStyle = glA(C.g, 0.45 + 0.45 * glow)), (ctx.lineWidth = 1.2), ctx.beginPath());
+  const ng = Math.floor(w / 9);
+  for (let k = 1; k < ng; k++) {
+    const u = k / ng,
+      gx = x + 4 + (w - 8) * u,
+      by = y + th * 0.6 + 2 * Math.sin(Math.PI * u);
+    (ctx.moveTo(gx, by), ctx.lineTo(cx + (gx - cx) * 0.25, gy + 5));
+  }
+  ctx.stroke();
+  // kapelusz: płaski wierzch, zaokrąglone brzegi
+  ((ctx.fillStyle = C.c), ctx.beginPath(), ctx.moveTo(x, y + th * 0.62), ctx.quadraticCurveTo(x - 1, y - 3, x + 9, y - 3), ctx.lineTo(x + w - 9, y - 3));
+  (ctx.quadraticCurveTo(x + w + 1, y - 3, x + w, y + th * 0.62), ctx.quadraticCurveTo(cx, y + th + 3, x, y + th * 0.62), ctx.fill());
+  // cień po prawej i jasny wierzch
+  ((ctx.fillStyle = C.d), ctx.beginPath(), ctx.moveTo(x + w * 0.7, y + th * 0.72), ctx.quadraticCurveTo(x + w - 2, y + th * 0.6, x + w, y + th * 0.62), ctx.quadraticCurveTo(x + w * 0.85, y + th * 0.9, x + w * 0.7, y + th * 0.72), ctx.fill());
+  ((ctx.fillStyle = C.l), rr(x + 6, y - 3, w - 12, 3.6, 1.8), ctx.fill());
+  // kropki na boku kapelusza (wierzch zostaje czysty)
+  ctx.fillStyle = "#FFF6FB";
+  const ns = 2 + Math.floor(w / 34);
+  for (let k = 0; k < ns; k++) {
+    const u = (k + 0.5 + 0.3 * (r() - 0.5)) / ns;
+    ell(x + 6 + (w - 12) * u, y + 3.5 + 2.5 * r() + 1.5 * Math.sin(Math.PI * u), 2.6 + 2 * r(), 1.5 + r(), 0);
+  }
+  // kępki mchu na brzegach
+  ctx.fillStyle = GLC.grass;
+  (circ(x + 4, y - 1, 3.4), circ(x + 9, y - 2, 2.6), circ(x + w - 4, y - 1, 3.2));
+  ((ctx.fillStyle = GLC.grassL), circ(x + 5, y - 2.4, 1.6), circ(x + w - 5, y - 2.2, 1.4));
+  // drobne grzybki i kwiatki tylko przy brzegach (ścieżka zostaje czysta)
+  (r() < 0.6 && glTiny(x + 8 + 4 * r(), y - 3, r() < 0.5 ? "#F59AD0" : "#9FE3F7", 0.75 + 0.35 * r()), r() < 0.5 && glFlower(x + w - 9 - 3 * r(), y - 3));
+  al < 1 && (ctx.globalAlpha = 1);
+  // co 10 pięter proporczyk z numerem pod kapeluszem
+  p.n > 0 && p.n % 10 == 0 && glPennant(cx, gy + 2, p.n);
+}
+function glIsleRock(p, al) {
   const x = p.x,
     y = p.y,
     w = p.w,
@@ -74,7 +148,7 @@ function glGround(p) {
   // łuk z kryształem (start, jak w referencji) i latarnia
   glArch(268, p.y, 1);
   glLanternPost(334, p.y);
-  glIsle({ k: "ground", x: -OX - 10, y: p.y, w: VW + 20, sd: 1, n: 0 }, 1);
+  glIsleRock({ k: "ground", x: -OX - 10, y: p.y, w: VW + 20, sd: 1, n: 0 }, 1);
   (glTiny(18, p.y - 2, "#F59AD0", 1.3), glTiny(30, p.y - 2, "#B98BF0", 0.9), glTiny(214, p.y - 2, "#F59AD0", 1.1), glFlower(42, p.y - 3), glFlower(200, p.y - 3));
 }
 function glArch(x, y, sc) {

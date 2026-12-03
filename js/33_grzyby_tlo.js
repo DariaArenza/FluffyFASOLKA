@@ -33,7 +33,58 @@ function glA(c, a) {
 }
 
 // ---------- tło ----------
+// Tło z referencji (img/tlo_grzyby.webp): pełny obrazek, powtarzany w górę z miękkim przejściem
+// (dolny pas każdej kolejnej kopii zanika na górze poprzedniej). Paralaksa GLBG_F. Na starcie widać dół obrazka (rzeka, latarnia).
+const GLBG = new Image();
+GLBG.src = "img/tlo_grzyby.webp";
+const GLBGC = { k: "", a: null, b: null },
+  GLBG_F = 0.14,
+  GLBG_OV = 0.13;
+function glRefBack(s) {
+  const B = GLBG;
+  if (!B.complete || !B.naturalWidth) return !1;
+  const k = S * dpr,
+    sc = VW / B.naturalWidth,
+    Hs = B.naturalHeight * sc,
+    W2 = Math.round(VW * k),
+    H2 = Math.round(Hs * k),
+    key = W2 + "|" + H2;
+  if (GLBGC.k !== key) {
+    const mk = () => {
+      const c = document.createElement("canvas");
+      ((c.width = W2), (c.height = H2));
+      const g = c.getContext("2d");
+      return ((g.imageSmoothingEnabled = !0), (g.imageSmoothingQuality = "high"), g.drawImage(B, 0, 0, W2, H2), c);
+    };
+    ((GLBGC.a = mk()), (GLBGC.b = mk()));
+    const g = GLBGC.b.getContext("2d"),
+      ov = H2 * GLBG_OV,
+      gr = g.createLinearGradient(0, H2 - ov, 0, H2);
+    (gr.addColorStop(0, "rgba(0,0,0,0)"), gr.addColorStop(1, "rgba(0,0,0,1)"), (g.globalCompositeOperation = "destination-out"), (g.fillStyle = gr), g.fillRect(0, H2 - ov, W2, ov));
+    GLBGC.k = key;
+  }
+  const P0 = Hs * (1 - GLBG_OV),
+    y0 = VH - Hs + (-(VH - 110) - camY) * GLBG_F,
+    j0 = Math.max(0, Math.floor((y0 - VH) / P0)),
+    sn = (v) => Math.round(v * k) / k;
+  ctx.save();
+  ctx.imageSmoothingEnabled = !1;
+  for (let j = j0; j < j0 + 4; j++) {
+    const y = y0 - j * P0;
+    if (y > VH) continue;
+    if (y + Hs < 0) break;
+    ctx.drawImage(j ? GLBGC.b : GLBGC.a, 0, sn(y), W2 / k, H2 / k);
+  }
+  ctx.restore();
+  // za dnia obrazek nocny delikatnie jaśnieje w kolorach nieba
+  if (s.sun > 0.02) {
+    const g = ctx.createLinearGradient(0, 0, 0, VH);
+    (g.addColorStop(0, glA(s.top, 0.5 * s.sun)), g.addColorStop(1, glA(s.bot, 0.42 * s.sun)), (ctx.fillStyle = g), ctx.fillRect(0, 0, VW, VH));
+  }
+  return !0;
+}
 function glBack(s) {
+  if (glRefBack(s)) return void glFlies(s);
   const g = ctx.createLinearGradient(0, 0, 0, VH);
   (g.addColorStop(0, s.top), g.addColorStop(1, s.bot), (ctx.fillStyle = g), ctx.fillRect(0, 0, VW, VH));
   // gwiazdy
@@ -86,8 +137,10 @@ function glBack(s) {
   glLayer(0.08, 620, s.far, s, 1);
   glFogBands(s);
   glLayer(0.22, 520, s.mid, s, 2);
-  glSideTrees(s);
-  // świetliki
+  (glSideTrees(s), glFlies(s));
+}
+// świetliki
+function glFlies(s) {
   if (s.fly > 0.03) {
     const r = rng(311);
     for (let i = 0; i < 24; i++) {

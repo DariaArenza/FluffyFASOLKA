@@ -33,18 +33,20 @@ function glComboEnd() {
 }
 function glLand(n) {
   const d = n - GL.lastN;
-  (d >= 2 ? ((GL.combo += d), (GL.comboT = 3)) : 0 !== d && GL.combo && glComboEnd(), (GL.lastN = n));
+  (d >= 2 ? ((GL.combo += d), (GL.comboT = 3), GL.combo >= 3 && glSfx("comboUp", GL.combo)) : 0 !== d && GL.combo && glComboEnd(), (GL.lastN = n));
   if (n > GL.fl) {
     const old = GL.fl;
     GL.fl = n;
-    const z = glZone(n);
+    const z = glZone(n),
+      b0 = GL.banner;
     z > GL.zone &&
       ((GL.zone = z), (GL.banner = { s: GL_ZONES[z].ico + " " + GL_ZONES[z].n, sub: "nowa strefa", t: 0 }), glSfx("zone"), buzz(20));
     const sk = Math.min(GL_SKY.length - 1, Math.floor(n / 100));
     Math.floor(n / 100) > Math.floor(old / 100) &&
       ((GL.banner = { s: (sk < 3 ? "🌙 " : sk < 4 ? "🌅 " : "☀️ ") + GL_SKY[sk].n, sub: "piętro " + 100 * Math.floor(n / 100), t: 0 }), glSfx("zone"));
+    GL.banner === b0 && Math.floor(n / 10) > Math.floor(old / 10) && glSfx("ten");
     !GL.newBest && GLS.best > 0 && n > GLS.best && ((GL.newBest = 1), ftx.push({ x: P.x + 12, y: P.y - 30, t: 0, s: "Nowy rekord!" }), glSfx("record"));
-    GL.started || n < 3 || ((GL.started = 1), tip("gl_go", "Grzybnia budzi się – ekran jedzie w górę. Nie daj się złapać mgle!"));
+    GL.started || n < 3 || ((GL.started = 1), glSfx("start"), tip("gl_go", "Grzybnia budzi się – ekran jedzie w górę. Nie daj się złapać mgle!"));
   }
 }
 function glOver(why) {
@@ -57,6 +59,7 @@ function glOver(why) {
     burst(P.x + 12, P.y + 11, 22, "mist" === why ? "#D9C6FF" : "#B04E8A", 180, 300, 60),
     sfx("die"),
     buzz(50));
+  setTimeout(() => glSfx("over"), 450);
   ((GLS.runs = (GLS.runs || 0) + 1), GL.fl > GLS.best && (GLS.best = GL.fl), (GLS.combo = Math.max(GLS.combo || 0, GL.bestCombo)), glSave());
   GL.ch > 0 && addCheese(GL.ch);
 }
@@ -87,6 +90,11 @@ function updateGL(t) {
         ((p.a = p.am * Math.sin(GL.t * p.sp + p.ph)), (nx = p.ax + Math.sin(p.a) * p.len - p.w / 2), (ny = p.ay + Math.cos(p.a) * p.len));
     ((p.dx = nx - p.x), (p.dy = ny - p.y), (p.x = nx), (p.y = ny));
     "eater" === p.k && p.gulp > 0 && (p.gulp -= t);
+    if ("cloud" === p.k) {
+      const on = glCloudOn(p);
+      p.on0 && !on && Math.abs(p.y - P.y) < 220 && glSfx("pop");
+      p.on0 = on;
+    }
   }
   for (const o of GL.objs) {
     o.sq = (o.sq || 0) * Math.max(0, 1 - 8 * t);
@@ -158,9 +166,10 @@ function glPlayer(t) {
   }
   ((P.vy += G * t * (P.vy < 0 && !c && !P.boost ? 2.2 : 1)), P.vy >= 0 && (P.boost = 0));
   if (lift) {
-    ((P.vy -= 2700 * t), (P.vy = Math.max(P.vy, -500)), (P.boost = 1), tip("gl_lift", "Turkusowa chmura unosi w górę!"));
+    (GL.lifting || glSfx("lift"), (P.vy -= 2700 * t), (P.vy = Math.max(P.vy, -500)), (P.boost = 1), tip("gl_lift", "Turkusowa chmura unosi w górę!"));
     Math.random() < 0.4 && parts.push({ x: pcx + 14 * (Math.random() - 0.5), y: P.y + P.h, vx: 0, vy: -80, life: 0.4, max: 0.4, c: "rgba(170,240,245,.85)", r: 2, g: 0 });
   }
+  GL.lifting = lift;
   haze && (P.vy < 0 && (P.vy *= 1 - 2.6 * t), tip("gl_haze", "Szara mgiełka spowalnia – omijaj ją!"));
   ((P.vy = Math.min(P.vy, 780)), (P.x += P.vx * t));
   const wl = 2,
@@ -237,7 +246,7 @@ function glPlayer(t) {
   // pożerający grzyb
   for (const p of GL.plats)
     "eater" === p.k &&
-      (P.onG && P.plat === p ? (p.st += t) : (p.st = Math.max(0, p.st - 2 * t)),
+      (P.onG && P.plat === p ? (p.st < 0.45 && p.st + t >= 0.45 && glSfx("gurgle"), (p.st += t)) : (p.st = Math.max(0, p.st - 2 * t)),
       p.st >= 1 &&
         ((p.st = 0),
         (p.gulp = 0.9),

@@ -158,45 +158,70 @@ function glSfx(t, v) {
                           ? [523, 659, 784, 1046].forEach((f, k) => n(f, 0.2, 0.05, "triangle", 0, 0.06 * k))
                           : "zone" === t
                             ? [392, 494, 587, 784].forEach((f, k) => (n(f, 0.5, 0.045, "triangle", 0, 0.1 * k), n(2 * f, 0.3, 0.012, "sine", 0, 0.1 * k)))
-                            : "record" === t && [659, 784, 988, 1318].forEach((f, k) => n(f, 0.3, 0.05, "triangle", 0, 0.08 * k));
+                            : "record" === t
+                              ? [659, 784, 988, 1318, 1568].forEach((f, k) => (n(f, 0.3, 0.05, "triangle", 0, 0.08 * k), n(2 * f, 0.2, 0.012, "sine", 0, 0.08 * k)))
+                              : "ten" === t
+                                ? (n(1568, 0.5, 0.04, "sine", 0), n(2093, 0.6, 0.03, "sine", 0, 0.09), n(3136, 0.3, 0.008, "sine", 0, 0.09))
+                                : "comboUp" === t
+                                  ? n(523 * Math.pow(2, Math.min(18, v || 0) / 12), 0.14, 0.04, "triangle", 0)
+                                  : "pop" === t
+                                    ? (n(900, 0.08, 0.04, "sine", 300), noiseHit(l, 0.08, 1500, 0.025))
+                                    : "gurgle" === t
+                                      ? [0, 0.08, 0.16].forEach((d, k) => n(140 + 40 * k, 0.07, 0.05, "sine", 90 + 30 * k, d))
+                                      : "lift" === t
+                                        ? (noiseHit(l, 0.45, 1200, 0.04, sfxBus, "bandpass"), n(400, 0.45, 0.03, "sine", 1200))
+                                        : "start" === t
+                                          ? [523, 659, 784, 1046, 784, 1046].forEach((f, k) => n(f, 0.16, 0.05, "triangle", 0, 0.09 * k))
+                                          : "over" === t && [784, 659, 523, 392].forEach((f, k) => n(f, 0.35, 0.05, "triangle", 0.97 * f, 0.16 * k));
 }
-// muzyka: nocą molowa pozytywka, od świtu jaśniejsze akordy
-const GLM_NIGHT = [
-  [220, 261.6, 329.6],
-  [174.6, 220, 261.6],
-  [261.6, 329.6, 392],
-  [196, 246.9, 293.7],
+// muzyka: wesoła, skoczna melodia w C-dur (bas „um-pa”, pizzicato, lekka perkusja).
+// Tempo rośnie z piętrami, w dzień dochodzą dzwoneczki, przy combo – błyszcząca druga melodia.
+const glMf = (m) => 440 * Math.pow(2, (m - 69) / 12);
+// akordy taktów: C G Am F | C F G C
+const GLM_CH = [
+  [48, 52, 55], [43, 47, 50], [45, 48, 52], [41, 45, 48],
+  [48, 52, 55], [41, 45, 48], [43, 47, 50], [48, 52, 55],
 ];
-const GLM_DAY = [
-  [261.6, 329.6, 392],
-  [196, 246.9, 293.7],
-  [220, 261.6, 329.6],
-  [174.6, 220, 261.6],
-];
+// melodia: 8 ósemek na takt (0 = pauza); dwie zwrotki na zmianę
 const GLM_MEL = [
-  [3, 0, 2, 0, 1, 0, 2, 3, 0, 4, 0, 3, 2, 0, 0, 0],
-  [1, 0, 2, 3, 0, 2, 0, 1, 2, 0, 3, 0, 4, 0, 0, 0],
+  [
+    [76, 0, 79, 0, 84, 79, 76, 0], [74, 0, 79, 0, 83, 0, 79, 74], [72, 0, 76, 0, 81, 79, 76, 0], [77, 76, 74, 0, 72, 0, 74, 0],
+    [79, 0, 79, 81, 79, 0, 76, 0], [77, 0, 81, 0, 84, 0, 81, 77], [79, 81, 83, 0, 86, 0, 83, 0], [84, 0, 79, 0, 76, 0, 72, 0],
+  ],
+  [
+    [72, 74, 76, 0, 79, 0, 76, 0], [79, 0, 74, 0, 71, 74, 79, 0], [81, 0, 76, 0, 72, 76, 81, 0], [77, 0, 81, 0, 79, 77, 76, 74],
+    [76, 0, 72, 0, 79, 0, 84, 0], [81, 0, 77, 0, 84, 0, 81, 0], [83, 0, 79, 0, 74, 77, 83, 86], [84, 0, 0, 79, 84, 0, 0, 0],
+  ],
 ];
 function glMusicTick() {
   if (!AC || !musicOn) return;
-  const day = glSkyNow().st >= 3,
-    ch = day ? GLM_DAY : GLM_NIGHT,
-    st = 0.27;
+  const s = glSkyNow(),
+    run = GL.started && !GL.over,
+    st = run ? Math.max(0.17, 0.23 - 0.00015 * GL.fl) : 0.24;
   for (; nextNote < AC.currentTime + 0.3;) {
     const c = nextNote,
-      o = step % 16,
-      i = Math.floor(step / 16) % 4,
-      a = ch[i];
+      o = step % 8,
+      bar = Math.floor(step / 8) % 8,
+      ch = GLM_CH[bar],
+      m = GLM_MEL[Math.floor(step / 64) % 2][bar][o];
     if (!musOff) {
-      (0 === o && a.forEach((f) => noteAt(f, c, 15 * st, 0.012, "sine", 0, musBus, 0.6)),
-        o % 8 == 0 && noteAt(a[0] / 2, c, 1.5, 0.07, "sine", 0, musBus, 0.02),
-        o % 4 == 2 && noteAt(a[1] / 2, c, 0.5, 0.03, "sine", 0, musBus, 0.01));
-      const m = GLM_MEL[Math.floor(step / 64) % 2][o];
+      // bas: pryma na „raz”, kwinta na „trzy”; akord „pa” na słabe części
+      (o === 0 || o === 4) && noteAt(glMf(ch[0] - 12 + (o === 4 ? 7 : 0)), c, 0.32, 0.075, "triangle", 0, musBus, 0.006);
+      (o === 2 || o === 6) && ch.forEach((n) => noteAt(glMf(n + 12), c, 0.14, 0.014, "square", 0, musBus, 0.004));
+      // melodia – pizzicato
       if (m) {
-        const f = a[(m - 1) % 3] * 2 * (m > 3 ? 2 : 1);
-        (noteAt(f, c, 0.7, 0.04, "triangle", 0, musBus, 0.005), noteAt(2 * f, c, 0.35, 0.01, "sine", 0, musBus, 0.005));
+        (noteAt(glMf(m), c, 0.24, 0.045, "triangle", 0, musBus, 0.004), noteAt(glMf(m + 12), c, 0.12, 0.01, "sine", 0, musBus, 0.004));
+        // dzwoneczki w dzień
+        s.sun > 0.3 && o % 2 === 1 && noteAt(glMf(m + 24), c, 0.4, 0.012 * s.sun, "sine", 0, musBus, 0.003);
       }
-      GL.started && !GL.over && o % 2 == 1 && noiseHit(c, 0.04, 6500, 0.012, musBus, "highpass");
+      // błysk przy combo: arpeggio akordu w górze
+      GL.combo >= 3 && run && noteAt(glMf(ch[o % 3] + 36), c + st / 2, 0.15, 0.01, "sine", 0, musBus, 0.003);
+      // perkusja tylko w trakcie biegu
+      if (run) {
+        (o === 0 || o === 4) && noteAt(150, c, 0.12, 0.09, "sine", 45, musBus, 0.003);
+        (o === 2 || o === 6) && noiseHit(c, 0.09, 1800, 0.035, musBus);
+        noiseHit(c + st / 2, 0.03, 7000, o % 2 ? 0.012 : 0.007, musBus, "highpass");
+      }
     }
     ((nextNote += st), step++);
   }
