@@ -97,9 +97,16 @@ function update(t) {
       l.rise > 0 && (l.rise = Math.max(0, l.rise - 2 * t)));
   parts = parts.filter((l) => (l.life -= t) > 0);
   for (const l of parts) ((l.vy += l.g * t), (l.x += l.vx * t), (l.y += l.vy * t));
-  lead += (Math.max(-70, Math.min(30, 0.12 * P.vy)) - lead) * Math.min(1, 3 * t);
-  const l = won ? Math.max(-60, 210 - 0.5 * VH) : Math.max(-260, Math.min(2670 - VH, P.y - 0.56 * VH + lead));
-  ((camY += (l - camY) * Math.min(1, t * (won ? 1.6 : 5))),
+  // Kamera trzyma się poziomu, na którym myszka stoi (camF) – zwykły skok nie przesuwa ekranu.
+  // Rusza dopiero, gdy myszka podejdzie za wysoko (28% od góry, wtedy szybciej), spada poniżej poziomu albo wyląduje wyżej.
+  // Wyprzedzenie w dół (lead) tylko przy prawdziwym spadaniu, nie przy zwykłym skoku.
+  ((P.onG || P.climb || P.dead > 0 || Math.abs(camF - P.y) > VH) && (camF = P.y),
+    P.y > camF && (camF = P.y),
+    (lead += ((P.vy > 600 ? Math.min(40, 0.15 * (P.vy - 600)) : 0) - lead) * Math.min(1, 3 * t)));
+  const l = won
+    ? Math.max(-60, 210 - 0.5 * VH)
+    : Math.max(-260, Math.min(2670 - VH, Math.min(camF - 0.56 * VH + lead, P.y - 0.28 * VH)));
+  ((camY += (l - camY) * Math.min(1, t * (won ? 1.6 : P.y - camY < 0.3 * VH ? 9 : 5))),
     VENDOR &&
       !VENDOR.poof &&
       !SL &&
@@ -121,6 +128,7 @@ function update(t) {
         (P.onG = !1),
         (P.x = cp.x),
         (P.y = cp.y),
+        (camF = cp.y),
         (P.vx = P.vy = 0),
         (mist.y = Math.max(mist.y, cp.y + P.h + 300)))
       )
