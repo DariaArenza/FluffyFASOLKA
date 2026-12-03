@@ -913,13 +913,32 @@ function tdGate(x, y) {
   ctx.strokeStyle = `rgba(160,238,255,${0.6 + 0.4 * pulse})`;
   ctx.lineWidth = 2.2;
   ctx.lineCap = "round";
-  for (let i = 0; i < 3; i++) {
-    const yy = y - 30 + 9 * i;
+  // Płynne fale: gładkie linie przesuwają się w dół przez portal i znikają przy krawędziach
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(x - 15, y + 12);
+  ctx.lineTo(x - 15, y - 28);
+  ctx.arc(x, y - 28, 15, Math.PI, 0);
+  ctx.lineTo(x + 15, y + 12);
+  ctx.closePath();
+  ctx.clip();
+  const span = 48,
+    top = y - 40;
+  for (let i = 0; i < 4; i++) {
+    const p = (0.35 * T + i / 4) % 1,
+      yy = top + span * p,
+      fade = Math.sin(Math.PI * p);
+    ctx.strokeStyle = `rgba(170,240,255,${(0.35 + 0.5 * pulse) * fade})`;
+    ctx.lineWidth = 1.6 + 1.2 * fade;
     ctx.beginPath();
-    ctx.moveTo(x - 9, yy);
-    for (let k = 0; k <= 6; k++) ctx.lineTo(x - 9 + 3 * k, yy + 2.2 * Math.sin(1.6 * k + 4 * T));
+    for (let k = 0; k <= 24; k++) {
+      const px = x - 14 + (28 * k) / 24,
+        py = yy + 2.4 * Math.sin(0.55 * k + 2.2 * T + i * 1.3);
+      k ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+    }
     ctx.stroke();
   }
+  ctx.restore();
   tdArch(x, y + 12, 34, 40, 0);
   ctx.fillStyle = TDC.stoneL;
   rr(x - 6, y - 50, 12, 8, 2);
