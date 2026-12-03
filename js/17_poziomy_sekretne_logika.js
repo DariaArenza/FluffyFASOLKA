@@ -114,12 +114,12 @@ function slDie(t) {
 function rareRes(t) {
   let l = ("cave" === t ? ["piracki", "opaska", "bandana"] : ["kasa", "sakura"]).find((t) => !HS.disc[t]);
   if (!l) {
-    const t = HDB.filter((t) => "l" === t[2] && !HS.disc[t[0]]),
-      e = HDB.filter((t) => "e" === t[2]);
+    const t = HDB.filter((t) => "l" === t[2] && !t[6] && !HS.disc[t[0]]),
+      e = HDB.filter((t) => "e" === t[2] && !t[6]);
     l = t.length ? t[Math.floor(Math.random() * t.length)][0] : e[Math.floor(Math.random() * e.length)][0];
   }
   const e = () => {
-    const t = HDB.filter((t) => t[2] === (Math.random() < 0.55 ? "r" : "e"));
+    const t = HDB.filter((t) => t[2] === (Math.random() < 0.55 ? "r" : "e") && !t[6]);
     return t[Math.floor(Math.random() * t.length)][0];
   };
   return [l, e(), e()].map((t) => ({ id: t, nw: giveHat(t) }));

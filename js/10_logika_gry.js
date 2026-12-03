@@ -38,6 +38,7 @@ function die(t) {
 }
 function update(t) {
   if (((T += t), VEND)) return void (VEND.t += t);
+  if (2 === BI) return void updateTD(t);
   if (menuOpen || popupOpen) {
     for (const l of ftx) l.t += t;
     return;

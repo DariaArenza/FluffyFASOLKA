@@ -34,6 +34,7 @@ const K = { left: 0, right: 0, jump: 0, jp: 0 },
           ("shop" === t && pickFor ? ((pickFor = null), renderShop()) : hidePop(t));
       }))
     );
+  if (2 === BI && !menuOpen) return void tdKey(t);
   if (
     !menuOpen &&
     ("KeyE" === t.code || "Enter" === t.code || "ArrowDown" === t.code || "KeyS" === t.code) &&
@@ -68,6 +69,7 @@ function clearInput() {
 (cv.addEventListener("pointerdown", (t) => {
   if ((t.preventDefault(), startAudio(), menuOpen)) return;
   if (VEND) return void vendTap((t.clientX - GX) / S, t.clientY / S);
+  if (2 === BI) return void tdTap((t.clientX - GX) / S, t.clientY / S);
   if (ACT && actArmed() && !TK.jump) {
     const l = (t.clientX - GX) / S,
       e = t.clientY / S,

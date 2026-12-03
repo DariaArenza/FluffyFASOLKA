@@ -464,6 +464,11 @@ const cheeses = [
     ["op_mieta", "Miętowa opaska", "c", "band", ["#8FD9C2", "#FFFFFF", "#8FD9C2"], "Chłodzi w upał."],
     ["listek", "Listek", "c", "leaf", ["#7CC862", "#5FAA4B", "#4F8F3E"], "Spadł z liany."],
     ["koniczyna", "Koniczynka", "c", "clover", ["#6DBB55", "#4F9A3E", "#4F8F3E"], "Trzy listki szczęścia."],
+    // Czapki z Podwodnej twierdzy (7. pole = 1: tylko jako nagroda, nie wypadają ze skrzyń)
+    ["muszla", "Muszelkowa korona", "e", "shellcrown", ["#FFC2B4", "#F58DB8", "#FFF4EC"], "Za obronę Starych ruin.", 1],
+    ["meduzka", "Kapelusz-meduza", "e", "jelly", ["#D9BDF5", "#B98AF0", "#F3E8FF"], "Za Stare ruiny bez utraty życia.", 1],
+    ["nurek", "Hełm nurka", "l", "diver", ["#E3A84A", "#A9E6FA", "#B77C2E"], "Za obronę Głębiny.", 1],
+    ["perla", "Perłowy diadem", "l", "pearl", ["#FFF4FA", "#F7B6CF", "#A9E6FA"], "Za Głębinę bez utraty życia.", 1],
   ],
   HD = {};
-HDB.forEach((t) => (HD[t[0]] = { id: t[0], n: t[1], r: t[2], t: t[3], c: t[4], d: t[5] }));
+HDB.forEach((t) => (HD[t[0]] = { id: t[0], n: t[1], r: t[2], t: t[3], c: t[4], d: t[5], td: t[6] }));
