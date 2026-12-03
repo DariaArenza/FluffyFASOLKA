@@ -2,7 +2,7 @@
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 // TD.mode: "select" wybór mapy, "build" przerwa między falami, "wave" trwa fala, "win" / "lose" koniec.
 let TD = { mode: "select" };
-const TDamb = { bubbles: [], fish: [], motes: [], ready: false };
+const TDamb = { bubbles: [], fish: [], motes: [], big: null, bigT: 12, ready: false };
 
 // ---------- trasy ----------
 // Zamienia listę punktów [x, y, rodzaj] na trasę z policzoną drogą d od początku.
@@ -67,6 +67,8 @@ function tdStart(levelIndex) {
     st: { ruins: 0, jam: 0, alg: L.algae.map(() => 1), mines: L.mines.map(() => 0) },
     crys: L.crys.map(([x, y], i) => ({ x, y, ch: 0.4 + 0.3 * i })),
     res: null,
+    power: 1, // moc myszki: bańka dla wszystkich wrogów, raz na falę
+    gateFx: 0,
   };
   let seenTip = false;
   try {
@@ -148,7 +150,15 @@ function tdStartWave() {
   TD.queueT = TD.queue.length ? TD.queue[0][1] : 0;
   TD.mode = "wave";
   TD.menu = null;
-  tdMsg(TD.wave === TD.L.waves ? "Ostatnia fala!" : "Fala " + TD.wave, 1.6);
+  TD.power = 1;
+  TD.gateFx = 1;
+  for (const w of TD.towers) w.fresh = 0;
+  tdFx(TD.L.gate[0], TD.L.gate[1] - 16, "#BDEFFF", 14, true);
+  let tip = true;
+  try {
+    tip = !localStorage.getItem("fasolka_td_pow");
+  } catch (err) {}
+  tdMsg(tip ? "Dotknij myszki, gdy zrobi się groźnie – bańka zatrzyma wrogów!" : TD.wave === TD.L.waves ? "Ostatnia fala!" : "Fala " + TD.wave, tip ? 3.5 : 1.6);
   tdSfx("wave");
 }
 function tdHit(e, dmg) {
@@ -174,6 +184,7 @@ function tdHit(e, dmg) {
   if (boss) tdMsg("Wielka płaszczka pokonana!", 2.5);
 }
 function tdEnemySpeed(e) {
+  if (e.freeze > 0) return 0;
   let sp = e.sp;
   if (e.slow > 0) sp *= e.slowF;
   if (e.infl > 0) sp *= 0.7;
@@ -194,11 +205,12 @@ function tdUpdEnemies(dt) {
     e.hit = Math.max(0, e.hit - dt);
     if (e.slow > 0 && (e.slow -= dt) <= 0) e.slowF = 1;
     if (e.infl > 0) e.infl -= dt;
+    if (e.freeze > 0) e.freeze -= dt;
     e.d += tdEnemySpeed(e) * dt;
     tdPosAt(e);
     const def = TD_EN[e.t];
     // Płaszczki co kilka sekund wysyłają falę, która ogłusza pobliskie wieże.
-    if (def.stun && (e.stunCd -= dt) <= 0) {
+    if (def.stun && !(e.freeze > 0) && (e.stunCd -= dt) <= 0) {
       e.stunCd = def.stun[0];
       TD.rings.push({ k: "stun", x: e.x, y: e.y, r: def.stun[1], t: 0, max: 0.6 });
       tdSfx("stun");
@@ -385,7 +397,7 @@ function tdPay(coins, energy) {
 function tdBuild(x, y, k) {
   const cost = TD_TOWERS[k].cost;
   if (!tdPay(cost, 0)) return;
-  TD.towers.push({ k, x, y, lv: 0, cd: 0.2, stun: 0, aim: -1.57, anim: 0, spent: cost });
+  TD.towers.push({ k, x, y, lv: 0, cd: 0.2, stun: 0, aim: -1.57, anim: 0, spent: cost, fresh: cost });
   tdFx(x, y - 6, TDC.stoneL, 8);
   tdSfx("build");
 }
@@ -393,12 +405,18 @@ function tdUpgrade(w) {
   const up = TD_TOWERS[w.k].up[w.lv];
   if (!up || !tdPay(up[0], up[1])) return;
   w.spent += up[0];
+  if (TD.mode === "build") w.fresh = (w.fresh || 0) + up[0];
   w.lv += 1;
   tdFx(w.x, w.y - 14, TDC.crys, 12, true);
   tdSfx("upg");
 }
+// Zwrot przy sprzedaży: 70%, ale monety wydane w tej samej przerwie wracają w całości (cofnięcie pomyłki)
+function tdRefund(w) {
+  const fresh = TD.mode === "build" ? w.fresh || 0 : 0;
+  return Math.round(0.7 * (w.spent - fresh) + fresh);
+}
 function tdSell(w) {
-  const back = Math.round(0.7 * w.spent);
+  const back = tdRefund(w);
   TD.coins += back;
   TD.towers = TD.towers.filter((t) => t !== w);
   TD.menu = null;
@@ -435,6 +453,24 @@ function tdBuyMine(i) {
   TD.st.mines[i] = 1;
   tdSfx("build");
 }
+// Moc myszki-strażniczki: wszyscy wrogowie na 3 s zamknięci w bańkach
+function tdMousePower() {
+  if (TD.mode !== "wave" || !TD.power) return;
+  TD.power = 0;
+  TD.joy = 1.5;
+  const [x, y] = TD.L.mouse;
+  TD.rings.push({ k: "power", x, y: y - 12, r: 420, t: 0, max: 0.8 });
+  for (const e of TD.enemies) if (e.hp > 0) {
+    e.freeze = 3;
+    tdFx(e.x, e.y, "#DFF6FF", 5, true);
+  }
+  try {
+    localStorage.setItem("fasolka_td_pow", "1");
+  } catch (err) {}
+  tdMsg("Bańka ochronna!", 1.4);
+  tdSfx("ba");
+  tdSfx("upg");
+}
 function tdCollect(c) {
   c.ch = 0;
   TD.en += 1;
@@ -460,6 +496,18 @@ function tdAmbUpd(dt) {
     else if (f.x < -30) f.x = TD_W + 30;
   }
   for (const m of A.motes) if ((m.y -= m.v * dt) < -10) m.y = TD_H + 10;
+  // Rzadki gość w tle: żółw albo płaszczka-olbrzym powoli przepływa przez wodę
+  if (!A.big && (A.bigT -= dt) <= 0) {
+    const dir = Math.random() < 0.5 ? 1 : -1;
+    A.big = { x: dir > 0 ? -70 : TD_W + 70, y: 80 + 440 * Math.random(), v: dir * (9 + 5 * Math.random()), k: Math.random() < 0.6 ? "turtle" : "manta", s: 0.9 + 0.4 * Math.random() };
+  }
+  if (A.big) {
+    A.big.x += A.big.v * dt;
+    if (A.big.x < -90 || A.big.x > TD_W + 90) {
+      A.big = null;
+      A.bigT = 35 + 35 * Math.random();
+    }
+  }
 }
 function updateTD(dt) {
   if (menuOpen || popupOpen) return;
@@ -485,6 +533,7 @@ function updateTD(dt) {
   TD.joy = Math.max(0, TD.joy - dt);
   TD.fear = Math.max(0, TD.fear - dt);
   TD.back = Math.max(0, TD.back - dt);
+  TD.gateFx = Math.max(0, TD.gateFx - dt / 1.4);
   // Okienko z nowymi czapkami chwilę po wygranej.
   const R = TD.res;
   if (R && !R.shown && (R.t += dt) > 1.2) {

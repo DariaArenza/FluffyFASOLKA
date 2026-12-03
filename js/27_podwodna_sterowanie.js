@@ -45,7 +45,7 @@ function tdOpen(kind, x, y, ref) {
       t = TD_TOWERS[w.k],
       up = t.up[w.lv],
       pos = tdArc(x, y, up ? 2 : 1),
-      back = Math.round(0.7 * w.spent);
+      back = tdRefund(w);
     m.info = [`${t.n} · poziom ${w.lv + 1}`, tdTowerInfo(w.k, w.lv)];
     if (up)
       m.opts.push({
@@ -69,7 +69,7 @@ function tdOpen(kind, x, y, ref) {
       cost: "+" + back,
       act: 1,
       btn: "Sprzedaj · " + back,
-      info: ["Sprzedaj wieżę", `Odzyskasz ${back} monet. Krąg znów będzie wolny.`],
+      info: ["Sprzedaj wieżę", back === w.spent ? `Postawiona w tej przerwie – odzyskasz wszystkie ${back} monet.` : `Odzyskasz ${back} monet. Krąg znów będzie wolny.`],
       fn: () => tdSell(w),
     });
   } else {
@@ -133,6 +133,7 @@ function tdTap(x, y) {
     L = TD.L,
     st = TD.st,
     near = (px, py, r) => Math.hypot(mx - px, my - py) < r;
+  if (TD.mode === "wave" && TD.power && near(L.mouse[0], L.mouse[1] - 10, 24)) return void tdMousePower();
   for (const c of TD.crys) if (near(c.x, c.y - 8, 22)) return void (c.ch >= 1 ? tdCollect(c) : tdMsg("Kryształ ładuje energię…", 1.4));
   // wieża: cały prostokąt od kręgu do czubka; krąg: także znak „+” nad nim
   for (const w of TD.towers) if (Math.abs(mx - w.x) < 22 && my > w.y - 52 && my < w.y + 10) return void tdOpen("tower", w.x, w.y, w);
@@ -166,6 +167,7 @@ function tdKey(e) {
     if (TD.menu && TD.menu.pick >= 0) tdDoPick();
     else tdStartWave();
   }
+  if (k === "KeyM") tdMousePower();
   if (k === "KeyF") TD.speed = TD.speed === 1 ? 2 : 1;
 }
 // Prawy panel menu gry (Przygoda) w tym biomie
@@ -180,8 +182,8 @@ function tdMenuInfo() {
     }).join("") +
     TD_HATS.map((h) => `<div class="srow${HS.disc[h.id] ? " ok" : ""}"><span>🎩</span>${HD[h.id] ? HD[h.id].n : h.id}<b>${HS.disc[h.id] ? "✓" : "–"}</b></div>`).join("");
   $("mkeys").innerHTML = isTouch
-    ? "Dotknij kręgu – zbuduj wieżę · dotknij wieży – ulepsz<br>▶ Fala – start · x2 – szybciej"
-    : "Klik w krąg – wieża · Spacja – start fali<br>F – szybciej · Esc lub P – menu";
+    ? "Dotknij kręgu – zbuduj wieżę · dotknij wieży – ulepsz<br>Dotknij myszki w czasie fali – bańka ochronna"
+    : "Klik w krąg – wieża · Spacja – start fali · M – bańka myszki<br>F – szybciej · Esc lub P – menu";
 }
 // ---------- dźwięk ----------
 const TDsfxT = {};

@@ -80,6 +80,40 @@ function tdBG() {
 }
 // Rybki w oddali, bąbelki i świecący plankton (w przestrzeni mapy)
 function tdAmbDraw() {
+  const B = TDamb.big;
+  if (B) {
+    ctx.save();
+    ctx.translate(B.x, B.y);
+    ctx.scale(Math.sign(B.v) * B.s, B.s);
+    ctx.fillStyle = "rgba(30,52,130,.2)";
+    if (B.k === "turtle") {
+      const fl = Math.sin(1.6 * T) * 0.5;
+      ell(-4, -9, 12, 4, -0.5 + fl); // płetwy
+      ell(-4, 9, 12, 4, 0.5 - fl);
+      ell(-20, -5, 6, 2.5, -0.4);
+      ell(-20, 5, 6, 2.5, 0.4);
+      ell(0, 0, 20, 13); // skorupa
+      ell(22, 0, 7, 5.5); // głowa
+      ctx.fillStyle = "rgba(60,90,170,.12)";
+      ell(-1, -2, 13, 7.5);
+    } else {
+      const w = Math.sin(1.4 * T) * 6;
+      ctx.beginPath();
+      ctx.moveTo(22, 0);
+      ctx.quadraticCurveTo(4, -10, -6, -34 - w);
+      ctx.quadraticCurveTo(-10, -8, -18, 0);
+      ctx.quadraticCurveTo(-10, 8, -6, 34 + w);
+      ctx.quadraticCurveTo(4, 10, 22, 0);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(30,52,130,.2)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-16, 0);
+      ctx.quadraticCurveTo(-34, 3, -48, -2);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
   ctx.fillStyle = "rgba(34,58,140,.28)";
   for (const f of TDamb.fish) {
     ctx.save();
@@ -958,6 +992,10 @@ function tdGate(x, y) {
   }
   ctx.restore();
   tdArch(x, y + 12, 34, 40, 0);
+  if (TD.gateFx > 0) {
+    ctx.fillStyle = `rgba(190,245,255,${0.45 * TD.gateFx})`;
+    circ(x, y - 16, 18 + 14 * (1 - TD.gateFx));
+  }
   ctx.fillStyle = TDC.stoneL;
   rr(x - 6, y - 50, 12, 8, 2);
   ctx.fill();
@@ -1066,6 +1104,22 @@ function tdGuard() {
     P.sq = 0.25 + 0.1 * Math.sin(30 * T);
     P.face = Math.sin(9 * T) > 0 ? 1 : -1;
   }
+  // gotowa moc: pulsujący krąg i bańka nad głową
+  if (TD.mode === "wave" && TD.power) {
+    const p = 0.5 + 0.5 * Math.sin(4 * T);
+    ctx.fillStyle = `rgba(170,240,255,${0.16 + 0.12 * p})`;
+    circ(x, y - 10, 20 + 2 * p);
+    ctx.strokeStyle = `rgba(220,250,255,${0.5 + 0.4 * p})`;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.arc(x, y - 10, 20 + 2 * p, 0, 6.283);
+    ctx.stroke();
+    const by = y - 38 - 2 * p;
+    ctx.fillStyle = "rgba(205,240,255,.75)";
+    circ(x, by, 6);
+    ctx.fillStyle = "#fff";
+    circ(x - 2, by - 2, 1.6);
+  }
   ctx.save();
   ctx.translate(x + (scared ? 1.5 * Math.sin(40 * T) : 0), y + 2);
   try {
@@ -1082,6 +1136,17 @@ function tdTower(w) {
     charge = TD.mode === "wave" && w.cd < 0.3 && !w.stun ? 1 - w.cd / 0.3 : 0;
   ctx.fillStyle = "rgba(40,30,90,.25)";
   ell(x, y + 1, 13, 4.5);
+  // najwyższy poziom: złota poświata i krążąca iskra
+  if (lv === 2) {
+    const p = 0.5 + 0.5 * Math.sin(2.5 * T + x);
+    ctx.fillStyle = `rgba(255,226,140,${0.16 + 0.1 * p})`;
+    circ(x, y - 22, 20);
+    ctx.strokeStyle = `rgba(255,214,110,${0.55 + 0.3 * p})`;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.ellipse(x, y, 16, 6.5, 0, 0, 6.283);
+    ctx.stroke();
+  }
   if (k === "kr") {
     // Kryształowa: unoszący się kryształ na kamiennym cokole
     ctx.fillStyle = TDC.stoneD;
@@ -1236,6 +1301,11 @@ function tdTower(w) {
       ctx.fillRect(x + 5, y - h + 2, 5, 8);
     }
   }
+  if (lv === 2) {
+    const a = 2.2 * T + x;
+    ctx.fillStyle = "#FFF1B8";
+    tdStar(x + 15 * Math.cos(a), y - 22 + 6 * Math.sin(a), 2.4);
+  }
   // kropki poziomu
   ctx.fillStyle = "#FFE79A";
   for (let i = 0; i < lv; i++) circ(x - 3 * (lv - 1) + 6 * i, y + 5, 1.8);
@@ -1389,6 +1459,18 @@ function tdEnemy(e) {
     circ(x, y, r + 4);
     ctx.fillStyle = "rgba(255,255,255,.6)";
     circ(x - 0.5 * r, y - 0.6 * r, 1.8);
+  }
+  if (e.freeze > 0) {
+    const a = Math.min(1, e.freeze / 0.4);
+    ctx.fillStyle = `rgba(205,240,255,${0.38 * a})`;
+    circ(x, y, r + 7);
+    ctx.strokeStyle = `rgba(235,252,255,${0.8 * a})`;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.arc(x, y, r + 7, 0, 6.283);
+    ctx.stroke();
+    ctx.fillStyle = `rgba(255,255,255,${0.85 * a})`;
+    circ(x - 0.45 * (r + 7), y - 0.45 * (r + 7), 2.2);
   }
   if (e.hit > 0) {
     ctx.fillStyle = `rgba(255,255,255,${3 * e.hit})`;
@@ -1586,6 +1668,12 @@ function tdDrawShots() {
     } else if (g.k === "spl") {
       ctx.fillStyle = g.c ? `rgba(197,155,242,${0.4 * (1 - p)})` : `rgba(247,168,201,${0.35 * (1 - p)})`;
       circ(g.x, g.y, g.r * (0.5 + 0.5 * p));
+    } else if (g.k === "power") {
+      ctx.strokeStyle = `rgba(200,245,255,${0.7 * (1 - p)})`;
+      ctx.lineWidth = 6 * (1 - p) + 1;
+      ctx.beginPath();
+      ctx.arc(g.x, g.y, 20 + g.r * p, 0, 6.283);
+      ctx.stroke();
     } else if (g.k === "stun") {
       ctx.strokeStyle = `rgba(200,170,255,${0.8 * (1 - p)})`;
       ctx.lineWidth = 3;
@@ -1642,6 +1730,18 @@ function tdDynamic(f) {
     st = TD.st,
     sc = tdScene();
   for (const v of sc.vines) tdVine(v);
+  // bardzo delikatne refleksy światła na podestach, wolno wędrujące
+  for (const [x0, x1, y] of sc.bands) {
+    ctx.save();
+    rr(Math.max(x0, -10), y - 22, Math.min(x1, TD_W + 10) - Math.max(x0, -10), 37, 8);
+    ctx.clip();
+    ctx.fillStyle = "rgba(255,255,255,.07)";
+    for (let i = 0; i < 4; i++) {
+      const f = (i * 0.29 + 0.012 * T + y * 0.0013) % 1;
+      ell(x0 + (x1 - x0) * f, y - 4 + 9 * Math.sin(0.5 * T + i * 1.7), 16 + 6 * Math.sin(0.7 * T + i), 6, 0.2 * Math.sin(0.4 * T + i));
+    }
+    ctx.restore();
+  }
   // prądy i bąbelki na aktywnej trasie
   for (const e of tdEdges()) {
     if (!tdEdgeOn(e)) continue;
@@ -1788,6 +1888,7 @@ function tdHUD() {
   tdBtn(VW - 166, y, 44, 36, "x" + TD.speed, () => (TD.speed = TD.speed === 1 ? 2 : 1), { on: TD.speed === 2 });
   if (TD.mode === "build") tdBtn(VW - 116, y - 1 + Math.sin(5 * T), 108, 37, "▶ Fala " + (TD.wave + 1), tdStartWave, { primary: 1 });
   else tdBtn(VW - 116, y, 108, 36, "Trwa fala…", null, { off: 1, fs: 12 });
+  if (TD.mode === "build" && !TD.menu && TD.wave < TD.L.waves) tdWavePreview(y - 40);
   // komunikat w dymku, jak podpowiedzi w pozostałych biomach
   if (TD.msg) {
     const m = TD.msg;
@@ -1804,6 +1905,35 @@ function tdHUD() {
     ctx.textBaseline = "alphabetic";
     ctx.globalAlpha = 1;
   }
+}
+// Zapowiedź następnej fali: małe stworzenia i ich liczba
+function tdWavePreview(y) {
+  if (!TD.preview || TD.preview.w !== TD.wave) {
+    const n = {};
+    for (const [t] of tdWave(TD.L, TD.wave)) n[t] = (n[t] || 0) + 1;
+    TD.preview = { w: TD.wave, list: ["fish", "puff", "jelly", "ray", "boss"].filter((t) => n[t]).map((t) => [t, n[t]]) };
+  }
+  const list = TD.preview.list;
+  ctx.font = TDF(700, 12);
+  const w = 80 + list.length * 46;
+  ctx.fillStyle = TDUI.chip;
+  rr(8, y, w, 32, 16);
+  ctx.fill();
+  ctx.fillStyle = TDUI.sub;
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+  ctx.fillText("Nadpływa:", 18, y + 16.5);
+  list.forEach(([t, c], i) => {
+    const x = 92 + i * 46;
+    ctx.save();
+    ctx.translate(x, y + 16);
+    ctx.scale(t === "boss" ? 0.42 : 0.8, t === "boss" ? 0.42 : 0.8);
+    tdEnemy({ t, x: 0, y: t === "jelly" ? 8 : 0, off: 0, dir: 1, ph: 0, k: "b", hp: 1, max: 1, slow: 0, hit: 0 });
+    ctx.restore();
+    ctx.fillStyle = C.ink;
+    ctx.fillText("×" + c, x + 12, y + 16.5);
+  });
+  ctx.textBaseline = "alphabetic";
 }
 // Menu budowy wokół kręgu / wieży i panel z opisem nad dolnym paskiem
 function tdMenuDraw(f) {
