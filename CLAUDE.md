@@ -46,7 +46,8 @@ Ten plik czyta Claude na początku pracy. Dzięki niemu otwiera tylko potrzebne 
 | `js/23_piraci_pagoda.js` | poziomy: piracki i pagoda, stalaktyty, beczki, flaga, brama |
 | `js/24_podwodna_dane.js` | Podwodna twierdza: paleta TDC, wieże (TD_TOWERS), wrogowie (TD_EN), trzy mapy (TD_LEVELS), fale (tdWave), czapki-nagrody (TD_HATS), zapis TDS |
 | `js/25_podwodna_logika.js` | Podwodna twierdza: stan TD, trasy, ruch wrogów, strzały, miny, kryształy, fale, koniec gry i nagrody (updateTD) |
-| `js/26_podwodna_wyglad.js` | Podwodna twierdza: tło, ściany i dno, wyspy w stylu lawendowej wieży (tdMakeIsle/tdIsle), ścieżka, morskie dekoracje (korale, gorgonie, ukwiały, gąbki, rurkowce, wodorosty tdFrond), wieże, stworzenia, myszka-strażniczka, HUD w stylu starych biomów, wybór mapy, ekran końca (drawTD) |
+| `js/26_podwodna_wyglad.js` | Podwodna twierdza, część 1: stałe interfejsu (TDUI, TDF, tdTf), tło, ściany i dno, wyspy w stylu lawendowej wieży (tdMakeIsle/tdIsle), ścieżka, morskie dekoracje (korale, gorgonie, ukwiały, gąbki, rurkowce, wodorosty tdFrond), scena (tdScene), brama, kryształ-baza, myszka-strażniczka |
+| `js/26b_podwodna_wieze_hud.js` | Podwodna twierdza, część 2: wieże (tdTower), stworzenia (tdEnemy), algi, zator, ruiny, miny, kryształy energii, pociski, prądy i bąbelki, HUD w stylu starych biomów, menu budowy, wybór mapy, ekran końca, główna funkcja drawTD |
 | `js/27_podwodna_sterowanie.js` | Podwodna twierdza: dotyk i klawiatura (tdTap, tdKey), menu budowy, panel w menu gry, dźwięki i muzyka |
 | `js/99_start.js` | uruchomienie gry i pętla loop() |
 | `img/tlo_lawenda.webp` | tło z referencji – lawendowy biom (30%, paralaksa) |
