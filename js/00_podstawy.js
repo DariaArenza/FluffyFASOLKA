@@ -1,0 +1,124 @@
+// 00_podstawy.js — płótno, skalowanie ekranu, jakość grafiki, biomy (BIOMES), paleta kolorów C
+// Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
+var needFar = !0,
+  BI = 0;
+try {
+  BI = +localStorage.getItem("fasolka_biome") || 0;
+} catch (t) {}
+(BI >= 0 && BI <= 1) || (BI = 0);
+var SK = BI ? "_" + BI : "";
+const BIOMES = [
+    {
+      name: "Lawendowa wieża",
+      side: "#3E3672",
+      menu: "rgba(78,60,150,.58)",
+      acc: "#8F73D6",
+      accD: "#8266CC",
+      rib: "#7A5CC7",
+      mist: [232, 222, 255],
+      mistDot: "181,151,232",
+      mistTxt: "Mgła się podnosi!",
+      hz: "mgłą",
+    },
+    {
+      name: "Wiśniowy ogród",
+      side: "#5A3A6E",
+      menu: "rgba(150,72,135,.52)",
+      acc: "#E07AA8",
+      accD: "#D0689A",
+      rib: "#D9669A",
+      mist: [255, 234, 245],
+      mistDot: "240,150,190",
+      mistTxt: "Chmury się podnoszą!",
+      hz: "chmurami",
+    },
+  ],
+  BD = BIOMES[BI],
+  cv = document.getElementById("c");
+let ctx = cv.getContext("2d");
+const W = 360;
+let S = 1,
+  VW = 360,
+  VH = 640,
+  OX = 0,
+  dpr = 1,
+  GX = 0,
+  GW = 360;
+const BIOME = { side: BD.side, menu: BD.menu };
+let lastIW = 0,
+  lastIH = 0;
+function resize() {
+  ((needFar = !0), (dpr = Math.max(1, Math.min(2, devicePixelRatio || 1) * QUAL)));
+  const t = Math.max(200, innerWidth || document.documentElement.clientWidth || 360),
+    l = Math.max(300, innerHeight || document.documentElement.clientHeight || 640);
+  ((lastIW = innerWidth),
+    (lastIH = innerHeight),
+    t / l > 0.62
+      ? ((GW = Math.min(t, (9 * l) / 16)), (S = GW / W), (VW = W), (VH = l / S), (GX = (t - GW) / 2))
+      : ((S = Math.min(t / W, l / 560)), (VW = t / S), (VH = l / S), (GX = 0), (GW = t)),
+    (OX = (VW - W) / 2));
+  const e = document.getElementById("pauseBtn");
+  e && (e.style.right = GX + 10 + "px");
+  const c = document.getElementById("menuBtn");
+  (c && (c.style.right = GX + 50 + "px"),
+    (cv.width = Math.round(t * dpr)),
+    (cv.height = Math.round(l * dpr)),
+    (cv.style.width = t + "px"),
+    (cv.style.height = l + "px"));
+}
+let QUAL = 1;
+try {
+  QUAL = Math.max(0.6, Math.min(1, +localStorage.getItem("fasolka_q") || 1));
+} catch (t) {}
+let ftE = 16,
+  slowT = 0,
+  qDropped = 0;
+(addEventListener("resize", resize), resize());
+const isTouch = "ontouchstart" in window || navigator.maxTouchPoints > 0;
+isTouch && document.body.classList.add("touch");
+const C = {
+  sky1: "#6C99E2",
+  sky2: "#AFCFF7",
+  ray: "rgba(255,255,255,.07)",
+  far: "#A3C2F2",
+  far2: "#95B7EE",
+  cloud: "#C4DBF8",
+  mid: "#84A5E3",
+  midTop: "#9DC6C0",
+  midFall: "#BFE2FA",
+  nb: "#6E8FD8",
+  nbTop: "#7FB5A8",
+  wall: "#433F7A",
+  wallL: "#4E4A8D",
+  wallB: "#4C4888",
+  wallBL: "#5E5AA3",
+  wMoss: "#5FA47F",
+  rock: "#55519A",
+  rockL: "#6662AE",
+  rockD: "#48448A",
+  grass: "#8ED36B",
+  grassL: "#B6E78E",
+  grassD: "#6CBB54",
+  vine: "#4E9E62",
+  vleaf: "#6CC07A",
+  lw1: "#3F8F86",
+  lw2: "#56A898",
+  lw3: "#2E6E74",
+  lw4: "#2A5F6A",
+  lav: "#B597E8",
+  lavD: "#9479D6",
+  stem: "#4F8F6E",
+  wood: "#9A6648",
+  woodD: "#6E4434",
+  rope: "#C9A27E",
+  cheese: "#F7C844",
+  cheeseD: "#E3A52C",
+  crys: "#A9DDF8",
+  crysL: "#E2F5FF",
+  spike: "#B9A4E8",
+  spikeD: "#9C88D2",
+  shroom: "#B79AE0",
+  ink: "#2E2A36",
+  stone: "#7D7AA8",
+  stoneL: "#9693C0",
+};

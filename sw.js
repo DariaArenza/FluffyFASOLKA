@@ -1,6 +1,42 @@
 // Fasolka – działanie offline. Zmień numer wersji przy każdej aktualizacji gry.
-const VERSION = 'fasolka-1.3.3';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/favicon.png'];
+const VERSION = 'fasolka-2.0.0';
+const FILES = [
+  './',
+  './index.html',
+  './style.css',
+  './manifest.webmanifest',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/favicon.png',
+  './img/tlo_lawenda.webp',
+  './img/tlo_wisnia.webp',
+  './img/kielich.png',
+  './js/00_podstawy.js',
+  './js/01_ksztalty_rosliny.js',
+  './js/02_poziom_przeszkody.js',
+  './js/03_czapki_dane.js',
+  './js/04_stan_zapis.js',
+  './js/05_generowanie_mapy.js',
+  './js/06_gracz_fizyka.js',
+  './js/07_dzwieki_muzyka.js',
+  './js/08_sterowanie.js',
+  './js/09_menu_wyzwanie.js',
+  './js/10_logika_gry.js',
+  './js/11_tlo_paralaksa.js',
+  './js/12_rysowanie_mapy.js',
+  './js/13_myszka_hud_draw.js',
+  './js/14_kolekcja_sklep_skrzynie.js',
+  './js/15_pokoje_drzwi.js',
+  './js/16_akcje_skrzynie.js',
+  './js/17_poziomy_sekretne_logika.js',
+  './js/18_poziomy_sekretne_wyglad.js',
+  './js/19_wisnia_rysunki.js',
+  './js/20_sklep_mapa.js',
+  './js/21_statystyki_skorki.js',
+  './js/22_borsuk_handlarz.js',
+  './js/23_piraci_pagoda.js',
+  './js/99_start.js'
+];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)))));

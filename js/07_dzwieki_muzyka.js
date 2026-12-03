@@ -1,0 +1,340 @@
+// 07_dzwieki_muzyka.js — dźwięki (sfx), muzyka obu biomów, tło dźwiękowe, wibracje
+// Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
+let AC = null,
+  master = null,
+  sfxBus = null,
+  musBus = null,
+  ambBus = null,
+  musicOn = !1,
+  nextNote = 0,
+  step = 0,
+  sfxOff = !1,
+  musOff = !1,
+  ambOff = !1;
+try {
+  ((sfxOff = "0" === localStorage.getItem("fasolka_sfx")),
+    (musOff = "0" === localStorage.getItem("fasolka_mus")),
+    (ambOff = "0" === localStorage.getItem("fasolka_amb")));
+} catch (t) {}
+function applyBuses() {
+  if (!AC) return;
+  const t = AC.currentTime;
+  (sfxBus.gain.setTargetAtTime(sfxOff ? 0 : 1, t, 0.05),
+    musBus.gain.setTargetAtTime(musOff ? 0 : 1, t, 0.15),
+    ambBus.gain.setTargetAtTime(ambOff ? 0 : 1, t, 0.15));
+}
+function startAudio() {
+  if (!AC)
+    try {
+      ((AC = new (window.AudioContext || window.webkitAudioContext)()),
+        (master = AC.createGain()),
+        (master.gain.value = 0.85),
+        master.connect(AC.destination),
+        (sfxBus = AC.createGain()),
+        (musBus = AC.createGain()),
+        (ambBus = AC.createGain()),
+        [sfxBus, musBus, ambBus].forEach((t) => t.connect(master)));
+    } catch (t) {
+      return;
+    }
+  ("suspended" === AC.state && AC.resume(),
+    musicOn || ((musicOn = !0), (nextNote = AC.currentTime + 0.2), startAmbient(), applyBuses()));
+}
+function noteAt(t, l, e, c, o, i, a, r) {
+  if (!AC) return;
+  const x = AC.createOscillator(),
+    n = AC.createGain();
+  ((x.type = o || "sine"),
+    x.frequency.setValueAtTime(t, l),
+    i && x.frequency.exponentialRampToValueAtTime(i, l + e),
+    n.gain.setValueAtTime(1e-4, l),
+    n.gain.exponentialRampToValueAtTime(c, l + (r || 0.012)),
+    n.gain.exponentialRampToValueAtTime(1e-4, l + e),
+    x.connect(n),
+    n.connect(a || sfxBus),
+    x.start(l),
+    x.stop(l + e + 0.05));
+}
+let fallG = null,
+  windG = null,
+  windF = null,
+  noiseW = null;
+function startAmbient() {
+  try {
+    const t = AC.sampleRate,
+      l = AC.createBuffer(1, 2 * t, t),
+      e = l.getChannelData(0);
+    let c = 0;
+    for (let t = 0; t < e.length; t++) ((c = (c + 0.02 * (2 * Math.random() - 1)) / 1.02), (e[t] = 3.5 * c));
+    noiseW = AC.createBuffer(1, 2 * t, t);
+    const o = noiseW.getChannelData(0);
+    for (let t = 0; t < o.length; t++) o[t] = 2 * Math.random() - 1;
+    const i = AC.createBufferSource();
+    ((i.buffer = l), (i.loop = !0));
+    const a = AC.createBiquadFilter();
+    ((a.type = "lowpass"),
+      (a.frequency.value = 1100),
+      (fallG = AC.createGain()),
+      (fallG.gain.value = 0),
+      i.connect(a),
+      a.connect(fallG),
+      fallG.connect(ambBus),
+      i.start());
+    const r = AC.createBufferSource();
+    ((r.buffer = noiseW),
+      (r.loop = !0),
+      (windF = AC.createBiquadFilter()),
+      (windF.type = "bandpass"),
+      (windF.frequency.value = 600),
+      (windF.Q.value = 0.9),
+      (windG = AC.createGain()),
+      (windG.gain.value = 0),
+      r.connect(windF),
+      windF.connect(windG),
+      windG.connect(ambBus),
+      r.start());
+  } catch (t) {}
+}
+function ambientTick() {
+  if (!AC || !fallG) return;
+  const t = AC.currentTime,
+    l = camY + VH / 2;
+  let e = 0;
+  for (const t of sideFalls) {
+    const c = l < t.y ? t.y - l : l > t.y + t.h ? l - (t.y + t.h) : 0;
+    e += Math.max(0, 1 - c / 380);
+  }
+  fallG.gain.setTargetAtTime(0.11 * Math.min(1, e) * (menuOpen ? 0.5 : 1), t, 0.3);
+  let c = 0;
+  if (!menuOpen)
+    for (const t of winds) {
+      const l = windState(t);
+      P.y < t.y0 + 120 && P.y > t.y1 - 120 && (c = Math.max(c, 2 === l ? 1 : 1 === l ? 0.3 : 0));
+    }
+  (windG.gain.setTargetAtTime(0.09 * c, t, 0.15),
+    windF.frequency.setTargetAtTime(480 + 520 * c + 120 * Math.sin(3 * T), t, 0.2));
+}
+function noiseHit(t, l, e, c, o, i) {
+  if (!noiseW) return;
+  const a = AC.createBufferSource();
+  a.buffer = noiseW;
+  const r = AC.createBiquadFilter();
+  ((r.type = i || "bandpass"), (r.frequency.value = e), (r.Q.value = 1.2));
+  const x = AC.createGain();
+  (x.gain.setValueAtTime(c, t),
+    x.gain.exponentialRampToValueAtTime(1e-4, t + l),
+    a.connect(r),
+    r.connect(x),
+    x.connect(o || sfxBus),
+    a.start(t, Math.random()),
+    a.stop(t + l + 0.02));
+}
+function sfx(t) {
+  if (!AC || sfxOff) return;
+  const l = AC.currentTime;
+  "jump" === t
+    ? noteAt(420, l, 0.14, 0.1, "triangle", 720)
+    : "land" === t
+      ? noteAt(150, l, 0.09, 0.12, "sine", 90)
+      : "cheese" === t
+        ? (noteAt(880, l, 0.1, 0.08, "triangle"), noteAt(1320, l + 0.07, 0.14, 0.08, "triangle"))
+        : "crystal" === t
+          ? [660, 880, 1100, 1320].forEach((t, e) => noteAt(t, l + 0.06 * e, 0.25, 0.07, "sine"))
+          : "bounce" === t
+            ? noteAt(220, l, 0.28, 0.13, "sine", 700)
+            : "hog" === t
+              ? (noteAt(1300, l, 0.09, 0.05, "square", 1800),
+                noteAt(1500, l + 0.1, 0.09, 0.04, "square", 2e3))
+              : "crack" === t
+                ? (noiseHit(l, 0.14, 2400, 0.12),
+                  noiseHit(l + 0.05, 0.2, 900, 0.08),
+                  noteAt(320, l, 0.25, 0.05, "triangle", 140))
+                : "die" === t
+                  ? noteAt(520, l, 0.4, 0.1, "triangle", 150)
+                  : "win" === t &&
+                    [523, 659, 784, 1046, 1318].forEach((t, e) =>
+                      noteAt(t, l + 0.12 * e, 0.5, 0.08, "triangle"),
+                    );
+}
+const N = {
+    G3: 196,
+    A3: 220,
+    B3: 246.94,
+    C4: 261.63,
+    D4: 293.66,
+    E4: 329.63,
+    G4: 392,
+    A4: 440,
+    B4: 493.88,
+    C5: 523.25,
+    D5: 587.33,
+    E5: 659.25,
+    Fs5: 739.99,
+    G5: 783.99,
+    _: 0,
+  },
+  CHORDS = [
+    [N.G4, N.B4, N.D5],
+    [N.D4, 369.99, N.A4],
+    [N.E4, N.G4, N.B4],
+    [N.C4, N.E4, N.G4],
+  ],
+  ROOT = [N.G3, 146.83, 164.81, 130.81],
+  MEL = [
+    [
+      [N.D5, N.B4, N.G4, N.B4, N.D5, N.E5, N.D5, 0],
+      [N.Fs5, N.E5, N.D5, N.A4, N.D5, N.E5, N.Fs5, 0],
+      [N.G5, N.E5, N.B4, N.E5, N.G5, N.Fs5, N.E5, N.D5],
+      [N.E5, N.C5, N.G4, N.C5, N.E5, N.D5, N.C5, N.B4],
+    ],
+    [
+      [N.G4, N.B4, N.D5, N.G5, N.D5, N.B4, N.D5, N.E5],
+      [N.D5, N.A4, N.D5, N.Fs5, N.E5, N.D5, N.A4, 0],
+      [N.E5, N.G5, N.E5, N.B4, N.G4, N.B4, N.E5, N.G5],
+      [N.G5, N.E5, N.C5, N.E5, N.D5, 0, N.B4, N.A4],
+    ],
+  ];
+let STEP = 0.27;
+function flute(t, l, e, c) {
+  if (!AC) return;
+  const o = AC.createOscillator(),
+    i = AC.createGain(),
+    a = AC.createOscillator(),
+    r = AC.createGain();
+  ((o.type = "sine"),
+    o.frequency.setValueAtTime(0.97 * t, l),
+    o.frequency.exponentialRampToValueAtTime(t, l + 0.18),
+    (a.frequency.value = 5.2),
+    r.gain.setValueAtTime(0, l),
+    r.gain.linearRampToValueAtTime(0.014 * t, l + 0.5 * e),
+    a.connect(r),
+    r.connect(o.frequency),
+    i.gain.setValueAtTime(1e-4, l),
+    i.gain.exponentialRampToValueAtTime(c, l + 0.3),
+    i.gain.setValueAtTime(c, l + 0.7 * e),
+    i.gain.exponentialRampToValueAtTime(1e-4, l + e),
+    o.connect(i),
+    i.connect(musBus),
+    o.start(l),
+    a.start(l),
+    o.stop(l + e + 0.05),
+    a.stop(l + e + 0.05),
+    noiseHit(l, 0.35, 1.5 * t, 0.018, musBus));
+}
+1 === BI &&
+  ((STEP = 0.19),
+  CHORDS.splice(
+    0,
+    4,
+    [440, 523.25, 659.25],
+    [349.23, 440, 523.25],
+    [293.66, 349.23, 440],
+    [329.63, 415.3, 493.88],
+  ),
+  ROOT.splice(0, 4, 110, 87.31, 146.83, 82.41),
+  MEL.splice(
+    0,
+    2,
+    [
+      [659.25, 523.25, 440, 523.25, 659.25, 880, 659.25, 0],
+      [698.46, 659.25, 523.25, 440, 523.25, 698.46, 659.25, 0],
+      [587.33, 698.46, 880, 698.46, 587.33, 440, 587.33, 0],
+      [659.25, 493.88, 415.3, 493.88, 659.25, 830.61, 659.25, 493.88],
+    ],
+    [
+      [880, 659.25, 523.25, 659.25, 880, 987.77, 880, 0],
+      [698.46, 523.25, 440, 523.25, 698.46, 880, 698.46, 0],
+      [587.33, 440, 349.23, 440, 587.33, 698.46, 587.33, 0],
+      [493.88, 659.25, 830.61, 659.25, 493.88, 415.3, 329.63, 0],
+    ],
+  ));
+const KOTO = [
+    [329.63, 493.88, 523.25, 659.25],
+    [220, 329.63, 349.23, 440],
+    [246.94, 329.63, 440, 493.88],
+    [174.61, 261.63, 329.63, 349.23],
+  ],
+  KPAT = [0, 1, 2, 3, 2, 1, 2, 0],
+  SHAKU = [659.25, 523.25, 493.88, 440, 493.88, 659.25, 698.46, 659.25, 587.33, 523.25, 493.88, 329.63],
+  SKM = [
+    [
+      587.33, 0, 659.25, 783.99, 880, 0, 783.99, 659.25, 587.33, 0, 493.88, 587.33, 659.25, 0, 0, 0, 783.99,
+      0, 880, 783.99, 659.25, 0, 587.33, 493.88, 440, 0, 493.88, 587.33, 587.33, 0, 0, 0,
+    ],
+    [
+      880, 0, 987.77, 880, 783.99, 0, 659.25, 783.99, 880, 0, 783.99, 659.25, 587.33, 0, 659.25, 0, 493.88, 0,
+      587.33, 659.25, 783.99, 0, 659.25, 587.33, 493.88, 0, 440, 493.88, 587.33, 0, 0, 0,
+    ],
+  ],
+  SKB = [146.83, 196, 220, 164.81];
+function sakuraStep(t, l) {
+  if (musOff) return;
+  const e = l % 8,
+    c = Math.floor(l / 8) % 4,
+    o = Math.floor(l / 32) % 2,
+    i = l % 32,
+    a = SKB[c],
+    r = SKM[o][i];
+  r &&
+    (noteAt(1.02 * r, t, 0.42, 0.055, "triangle", r, musBus, 0.002),
+    noteAt(2 * r, t, 0.12, 0.01, "sine", 0, musBus, 0.002));
+  const x = [a, 1.5 * a, 2 * a, 1.5 * a][e % 4];
+  (e % 2 == 0 && noteAt(1.02 * x, t, 0.5, 0.03, "triangle", x, musBus, 0.002),
+    (3 !== e && 7 !== e) || noteAt(2 * a, t, 0.09, 0.018, "square", 0, musBus, 0.002),
+    (0 !== e && 4 !== e) || noteAt(72, t, 0.35, 0.17, "sine", 38, musBus, 0.003),
+    6 === e && c % 2 == 1 && noteAt(72, t, 0.25, 0.1, "sine", 40, musBus, 0.003),
+    (2 !== e && 6 !== e) || noiseHit(t, 0.04, 4200, 0.03, musBus),
+    0 === i && noteAt(1760, t, 1.2, 0.012, "sine", 0, musBus, 0.004),
+    1 === o && 16 === i && flute(1174.66, t, 6 * STEP, 0.03));
+}
+const MBOX = [
+  784, 0, 659, 0, 587, 659, 784, 0, 880, 0, 784, 659, 587, 0, 523, 0, 587, 0, 659, 784, 659, 0, 587, 0,
+];
+function musicTick() {
+  if (AC && musicOn)
+    if (SL && "shop4" === SL.style)
+      for (; nextNote < AC.currentTime + 0.3;) {
+        const t = MBOX[step % MBOX.length];
+        (!musOff &&
+          t &&
+          (noteAt(t, nextNote, 0.9, 0.05, "sine", 0, musBus, 0.003),
+          noteAt(2 * t, nextNote, 0.35, 0.018, "triangle", 0, musBus, 0.002)),
+          musOff || step % 8 != 0 || noteAt(196, nextNote, 1.4, 0.035, "sine", 0, musBus, 0.01),
+          (nextNote += 0.26),
+          step++);
+      }
+    else if (1 !== BI)
+      for (; nextNote < AC.currentTime + 0.3;) {
+        const t = nextNote,
+          l = Math.floor(step / 8) % 4,
+          e = step % 8,
+          c = Math.floor(step / 32) % 2;
+        if (!musOff) {
+          const o = MEL[c][l][e];
+          (o &&
+            (1 === BI
+              ? noteAt(1.03 * o, t, 0.6, 0.065, "triangle", o, musBus, 0.004)
+              : noteAt(o, t, 0.42, 0.05, "triangle", 0, musBus, 0.008),
+            noteAt(2 * o, t, 0.18, 0.008, "sine", 0, musBus, 0.005)),
+            (0 !== e && 4 !== e) || noteAt(ROOT[l], t, 0.55, 0.075, "sine", 0, musBus, 0.01),
+            6 === e && noteAt(1.5 * ROOT[l], t, 0.3, 0.05, "sine", 0, musBus, 0.01),
+            0 === e && CHORDS[l].forEach((l) => noteAt(l, t, 8 * STEP, 0.014, "sine", 0, musBus, 0.25)),
+            1 === BI
+              ? ((0 !== e && 5 !== e) || noteAt(92, t, 0.45, 0.16, "sine", 46, musBus, 0.004),
+                (3 !== e && 7 !== e) || noteAt(150, t, 0.16, 0.06, "sine", 80, musBus, 0.003),
+                2 === e && noiseHit(t, 0.06, 3200, 0.02, musBus),
+                0 === e &&
+                  step % 32 == 16 &&
+                  noteAt(4 * ROOT[l], t, 1.8, 0.022, "sine", 4 * ROOT[l] * 1.01, musBus, 0.3))
+              : (e % 2 == 1 && noiseHit(t, 0.05, 7e3, 0.025, musBus, "highpass"),
+                4 === e && noiseHit(t, 0.09, 1800, 0.03, musBus)));
+        }
+        ((nextNote += STEP), step++);
+      }
+    else for (; nextNote < AC.currentTime + 0.3;) (sakuraStep(nextNote, step), (nextNote += STEP), step++);
+}
+function buzz(t) {
+  try {
+    navigator.vibrate && navigator.vibrate(t);
+  } catch (t) {}
+}

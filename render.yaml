@@ -11,3 +11,12 @@ services:
       - path: /index.html
         name: Cache-Control
         value: no-cache
+      - path: /js/*
+        name: Cache-Control
+        value: no-cache
+      - path: /style.css
+        name: Cache-Control
+        value: no-cache
+      - path: /img/*
+        name: Cache-Control
+        value: no-cache

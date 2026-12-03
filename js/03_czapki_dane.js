@@ -1,0 +1,523 @@
+// 03_czapki_dane.js — lista czapek, ich kształty i zapis posiadanych czapek
+// Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
+const HATN = HDB.length;
+function hatShape(t) {
+  const l = HD[t];
+  if (!l) return;
+  const [e, c, o] = l.c,
+    i = (t, l, e, c) => {
+      ((ctx.fillStyle = c),
+        ctx.beginPath(),
+        ctx.ellipse(0, e, t, l, 0, Math.PI, 6.283),
+        ctx.closePath(),
+        ctx.fill());
+    };
+  switch (l.t) {
+    case "pin":
+      ((ctx.strokeStyle = "#6A3F55"),
+        (ctx.lineWidth = 4),
+        (ctx.lineCap = "round"),
+        ctx.beginPath(),
+        ctx.moveTo(-24, 14),
+        ctx.lineTo(18, -6),
+        ctx.stroke(),
+        blossom(4, -4, 16, e, o),
+        blossom(-16, 6, 10, c, "#F38DB5"),
+        (ctx.fillStyle = "#F7C844"),
+        circ(18, -6, 4));
+      break;
+    case "wreath": {
+      ctx.fillStyle = "#6DBB55";
+      for (let t = 0; t < 7; t++) {
+        const l = Math.PI * (1.05 + 0.15 * t);
+        ell(34 * Math.cos(l), 10 + 12 * Math.sin(l), 8, 4, l + 1.57);
+      }
+      const t = [e, c, o];
+      for (let l = 0; l < 6; l++) {
+        const e = Math.PI * (1.12 + 0.152 * l),
+          c = 34 * Math.cos(e),
+          o = 10 + 12 * Math.sin(e);
+        ctx.fillStyle = t[l % 3];
+        for (let t = 0; t < 5; t++) {
+          const l = 1.2566 * t;
+          circ(c + 5 * Math.cos(l), o + 5 * Math.sin(l), 4.2);
+        }
+        ((ctx.fillStyle = "#F7C844"), circ(c, o, 3.4));
+      }
+      break;
+    }
+    case "bow":
+      ((ctx.fillStyle = e),
+        ell(-14, 0, 14, 10, 0.25),
+        ell(14, 0, 14, 10, -0.25),
+        (ctx.fillStyle = c),
+        ell(-6, 12, 5, 10, 0.5),
+        ell(6, 12, 5, 10, -0.5),
+        circ(0, 0, 7),
+        (ctx.fillStyle = o),
+        ell(-16, -3, 5, 3, 0.25));
+      break;
+    case "acorn":
+      ((ctx.fillStyle = "#6E4434"),
+        rr(-3, -24, 6, 12, 3),
+        ctx.fill(),
+        i(27, 19, 4, e),
+        (ctx.fillStyle = o),
+        rr(-28, 1, 56, 7, 3.5),
+        ctx.fill(),
+        (ctx.fillStyle = c));
+      for (let t = 0; t < 5; t++) circ(7 * t - 14, (t % 2) * 4 - 6, 2);
+      break;
+    case "beanie":
+      (i(28, 26, 2, e), (ctx.strokeStyle = c), (ctx.lineWidth = 2));
+      for (let t = -2; t <= 2; t++)
+        (ctx.beginPath(), ctx.moveTo(9 * t, 0), ctx.quadraticCurveTo(7 * t, -12, 4 * t, -22), ctx.stroke());
+      ((ctx.fillStyle = c), rr(-30, -3, 60, 11, 5.5), ctx.fill(), (ctx.fillStyle = o), circ(0, -27, 8));
+      break;
+    case "cap":
+      (i(26, 22, 2, e),
+        (ctx.fillStyle = c),
+        ell(26, 1, 18, 5),
+        circ(0, -20, 3),
+        (ctx.fillStyle = o),
+        ell(-8, -12, 6, 3, -0.4));
+      break;
+    case "flower":
+      ((ctx.fillStyle = o), ell(-12, 2, 10, 4, -0.4));
+      for (let t = 0; t < 5; t++) {
+        const l = 1.2566 * t - 1.57;
+        ((ctx.fillStyle = e), ell(4 + 10 * Math.cos(l), 10 * Math.sin(l) - 8, 8, 6, l));
+      }
+      ((ctx.fillStyle = c), circ(4, -8, 5));
+      break;
+    case "band":
+      (ctx.save(),
+        ctx.beginPath(),
+        ctx.ellipse(0, 6, 32, 12, 0, Math.PI, 6.283),
+        (ctx.lineWidth = 8),
+        (ctx.strokeStyle = e),
+        ctx.stroke(),
+        ctx.setLineDash([6, 6]),
+        (ctx.strokeStyle = c),
+        ctx.stroke(),
+        ctx.setLineDash([3, 9]),
+        (ctx.strokeStyle = o),
+        ctx.stroke(),
+        ctx.restore());
+      break;
+    case "leaf":
+      ((ctx.fillStyle = e),
+        ctx.beginPath(),
+        ctx.moveTo(-22, 6),
+        ctx.quadraticCurveTo(-18, -30, 26, -26),
+        ctx.quadraticCurveTo(14, 8, -22, 6),
+        ctx.fill(),
+        (ctx.strokeStyle = c),
+        (ctx.lineWidth = 2.4),
+        ctx.beginPath(),
+        ctx.moveTo(-24, 8),
+        ctx.quadraticCurveTo(0, -8, 24, -24),
+        ctx.stroke(),
+        (ctx.strokeStyle = o),
+        (ctx.lineWidth = 3),
+        ctx.beginPath(),
+        ctx.moveTo(-24, 8),
+        ctx.lineTo(-30, 14),
+        ctx.stroke());
+      break;
+    case "clover":
+      ((ctx.strokeStyle = o),
+        (ctx.lineWidth = 3),
+        ctx.beginPath(),
+        ctx.moveTo(0, 6),
+        ctx.quadraticCurveTo(-4, -6, 2, -14),
+        ctx.stroke(),
+        (ctx.fillStyle = e));
+      for (let t = 0; t < 3; t++) {
+        const l = 1.2 * (t - 1) - 1.57;
+        circ(2 + 9 * Math.cos(l), 9 * Math.sin(l) - 18, 8);
+      }
+      ((ctx.fillStyle = c), circ(2, -18, 3));
+      break;
+    case "beret":
+      ((ctx.fillStyle = e),
+        ell(-2, -6, 32, 13, -0.15),
+        (ctx.fillStyle = c),
+        ell(-2, -1, 30, 6, -0.15),
+        (ctx.fillStyle = e),
+        circ(-4, -19, 3.5));
+      break;
+    case "mushroom":
+      ((ctx.fillStyle = o),
+        rr(-24, -4, 48, 8, 4),
+        ctx.fill(),
+        i(32, 28, -2, e),
+        (ctx.fillStyle = c),
+        circ(-12, -14, 5),
+        circ(6, -22, 4),
+        circ(16, -10, 4.5),
+        circ(-2, -6, 3));
+      break;
+    case "strawberry":
+      ((ctx.fillStyle = e),
+        ctx.beginPath(),
+        ctx.moveTo(-22, -6),
+        ctx.quadraticCurveTo(-20, -34, 0, -36),
+        ctx.quadraticCurveTo(20, -34, 22, -6),
+        ctx.quadraticCurveTo(0, 6, -22, -6),
+        ctx.fill(),
+        (ctx.fillStyle = o));
+      for (let t = 0; t < 7; t++) ell((t % 4) * 8 - 12 + (t > 3 ? 4 : 0), (t > 3 ? 10 : 0) - 24, 1.5, 2.2);
+      ctx.fillStyle = c;
+      for (let t = 0; t < 4; t++) ell(6 * t - 9, -35, 6, 3, 0.5 * (t - 1.5));
+      break;
+    case "cherry":
+      ((ctx.strokeStyle = c),
+        (ctx.lineWidth = 2.4),
+        ctx.beginPath(),
+        ctx.moveTo(-10, -2),
+        ctx.quadraticCurveTo(-6, -26, 6, -30),
+        ctx.moveTo(12, 2),
+        ctx.quadraticCurveTo(10, -20, 6, -30),
+        ctx.stroke(),
+        (ctx.fillStyle = o),
+        ell(14, -30, 9, 4, -0.4),
+        (ctx.fillStyle = e),
+        circ(-10, 0, 9),
+        circ(12, 4, 9),
+        (ctx.fillStyle = "rgba(255,255,255,.6)"),
+        circ(-13, -3, 2.4),
+        circ(9, 1, 2.4));
+      break;
+    case "chef":
+      ((ctx.fillStyle = e),
+        circ(-14, -22, 12),
+        circ(0, -30, 14),
+        circ(14, -22, 12),
+        rr(-20, -16, 40, 18, 4),
+        ctx.fill(),
+        (ctx.strokeStyle = c),
+        (ctx.lineWidth = 2),
+        ctx.beginPath(),
+        ctx.moveTo(-20, -4),
+        ctx.lineTo(20, -4),
+        ctx.stroke(),
+        (ctx.fillStyle = o),
+        circ(14, -8, 2.4));
+      break;
+    case "santa":
+      ((ctx.fillStyle = e),
+        ctx.beginPath(),
+        ctx.moveTo(-24, 0),
+        ctx.lineTo(24, 0),
+        ctx.quadraticCurveTo(20, -30, 4, -34),
+        ctx.quadraticCurveTo(26, -34, 32, -18),
+        ctx.lineTo(28, -16),
+        ctx.quadraticCurveTo(14, -28, -4, -24),
+        ctx.closePath(),
+        ctx.fill(),
+        (ctx.fillStyle = c),
+        rr(-28, -6, 56, 10, 5),
+        ctx.fill(),
+        circ(31, -17, 6));
+      break;
+    case "pumpkin":
+      ((ctx.fillStyle = e),
+        ell(-9, -12, 12, 16),
+        ell(9, -12, 12, 16),
+        ell(0, -12, 12, 17),
+        (ctx.strokeStyle = o),
+        (ctx.lineWidth = 1.6),
+        ctx.beginPath(),
+        ctx.moveTo(-6, -26),
+        ctx.lineTo(-6, 2),
+        ctx.moveTo(6, -26),
+        ctx.lineTo(6, 2),
+        ctx.stroke(),
+        (ctx.fillStyle = c),
+        rr(-2, -34, 5, 9, 2),
+        ctx.fill(),
+        ell(8, -31, 6, 3, -0.3));
+      break;
+    case "heart":
+      ((ctx.fillStyle = e),
+        ctx.beginPath(),
+        ctx.moveTo(0, 4),
+        ctx.bezierCurveTo(-30, -12, -18, -36, 0, -22),
+        ctx.bezierCurveTo(18, -36, 30, -12, 0, 4),
+        ctx.fill(),
+        (ctx.fillStyle = c),
+        ell(-10, -20, 5, 3, -0.6));
+      break;
+    case "party":
+      ((ctx.fillStyle = e),
+        ctx.beginPath(),
+        ctx.moveTo(-18, 2),
+        ctx.lineTo(18, 2),
+        ctx.lineTo(0, -40),
+        ctx.closePath(),
+        ctx.fill(),
+        ctx.save(),
+        ctx.clip(),
+        (ctx.fillStyle = c));
+      for (let t = -3; t < 3; t++)
+        (ctx.beginPath(),
+          ctx.moveTo(-30, 14 * -t),
+          ctx.lineTo(30, 14 * -t - 18),
+          ctx.lineTo(30, 14 * -t - 12),
+          ctx.lineTo(-30, 14 * -t + 6),
+          ctx.fill());
+      (ctx.restore(), (ctx.fillStyle = o), circ(0, -41, 6));
+      break;
+    case "straw":
+      ((ctx.fillStyle = e),
+        ell(0, 0, 40, 8),
+        rr(-19, -20, 38, 22, 9),
+        ctx.fill(),
+        (ctx.fillStyle = c),
+        rr(-19, -7, 38, 6, 2),
+        ctx.fill(),
+        (ctx.strokeStyle = o),
+        (ctx.lineWidth = 1));
+      for (let t = -3; t <= 3; t++)
+        (ctx.beginPath(), ctx.moveTo(11 * t, -2), ctx.lineTo(12 * t, 3), ctx.stroke());
+      break;
+    case "sailor":
+      ((ctx.fillStyle = e),
+        rr(-22, -16, 44, 18, 8),
+        ctx.fill(),
+        ell(0, -16, 24, 6),
+        (ctx.fillStyle = c),
+        rr(-22, -4, 44, 7, 3),
+        ctx.fill(),
+        ell(18, 3, 14, 4),
+        (ctx.fillStyle = o),
+        circ(0, -10, 3));
+      break;
+    case "lemon":
+      ((ctx.fillStyle = c),
+        circ(0, -14, 20),
+        (ctx.fillStyle = o),
+        circ(0, -14, 17),
+        (ctx.fillStyle = e),
+        circ(0, -14, 15),
+        (ctx.strokeStyle = o),
+        (ctx.lineWidth = 2));
+      for (let t = 0; t < 8; t++) {
+        const l = 0.785 * t;
+        (ctx.beginPath(),
+          ctx.moveTo(0, -14),
+          ctx.lineTo(14 * Math.cos(l), 14 * Math.sin(l) - 14),
+          ctx.stroke());
+      }
+      break;
+    case "crown":
+      ((ctx.fillStyle = e),
+        ctx.beginPath(),
+        ctx.moveTo(-26, 2),
+        ctx.lineTo(-26, -20),
+        ctx.lineTo(-14, -8),
+        ctx.lineTo(0, -28),
+        ctx.lineTo(14, -8),
+        ctx.lineTo(26, -20),
+        ctx.lineTo(26, 2),
+        ctx.closePath(),
+        ctx.fill(),
+        (ctx.fillStyle = "#E3A52C"),
+        rr(-26, -4, 52, 7, 2),
+        ctx.fill(),
+        (ctx.fillStyle = c),
+        circ(0, -1, 3.4),
+        circ(-15, -1, 2.6),
+        circ(15, -1, 2.6),
+        (ctx.fillStyle = o),
+        circ(0, -28, 3.2),
+        circ(-26, -20, 2.6),
+        circ(26, -20, 2.6));
+      break;
+    case "halo":
+      ((ctx.fillStyle = "rgba(255,236,150,.35)"),
+        ell(0, -32, 32, 11),
+        (ctx.strokeStyle = e),
+        (ctx.lineWidth = 6),
+        ctx.beginPath(),
+        ctx.ellipse(0, -32, 26, 8, 0, 0, 6.283),
+        ctx.stroke(),
+        (ctx.strokeStyle = o),
+        (ctx.lineWidth = 2),
+        ctx.beginPath(),
+        ctx.ellipse(-4, -34, 18, 5, 0, 3.6, 5.2),
+        ctx.stroke());
+      break;
+    case "witch":
+      ((ctx.fillStyle = e),
+        ell(0, 0, 38, 7),
+        ctx.beginPath(),
+        ctx.moveTo(-18, -2),
+        ctx.lineTo(18, -2),
+        ctx.quadraticCurveTo(10, -26, 16, -34),
+        ctx.quadraticCurveTo(30, -40, 34, -50),
+        ctx.quadraticCurveTo(10, -46, 0, -30),
+        ctx.quadraticCurveTo(-8, -16, -18, -2),
+        ctx.fill(),
+        (ctx.fillStyle = c),
+        rr(-18, -9, 36, 6, 2),
+        ctx.fill(),
+        (ctx.fillStyle = o),
+        ctx.beginPath());
+      for (let t = 0; t < 10; t++) {
+        const l = t % 2 ? 2.6 : 6,
+          e = 0.628 * t - 1.57;
+        ctx.lineTo(Math.cos(e) * l - 6, Math.sin(e) * l - 22);
+      }
+      (ctx.closePath(), ctx.fill());
+      break;
+    case "top":
+      ((ctx.fillStyle = e),
+        ell(0, 0, 30, 6),
+        rr(-18, -38, 36, 38, 4),
+        ctx.fill(),
+        (ctx.fillStyle = c),
+        rr(-18, -12, 36, 7, 1),
+        ctx.fill(),
+        (ctx.fillStyle = "rgba(255,255,255,.16)"),
+        rr(-14, -34, 6, 20, 3),
+        ctx.fill(),
+        (ctx.fillStyle = o),
+        circ(12, -9, 2.2));
+      break;
+    case "antlers":
+      ((ctx.strokeStyle = e), (ctx.lineWidth = 5), (ctx.lineCap = "round"));
+      for (const t of [-1, 1])
+        (ctx.beginPath(),
+          ctx.moveTo(8 * t, 2),
+          ctx.quadraticCurveTo(18 * t, -14, 24 * t, -36),
+          ctx.moveTo(16 * t, -14),
+          ctx.lineTo(30 * t, -20),
+          ctx.moveTo(21 * t, -26),
+          ctx.lineTo(12 * t, -38),
+          ctx.stroke());
+      ((ctx.fillStyle = o), ell(-26, -36, 6, 3, -0.6), blossom(26, -38, 5, "#FFFFFF", "#F7C844"));
+      break;
+    case "cloud":
+      ctx.fillStyle = c;
+      for (let t = 0; t < 4; t++) ell(12 * t - 18, ((7 * t) % 10) - 6, 1.8, 3.2);
+      ((ctx.fillStyle = o),
+        circ(-14, -22, 11),
+        circ(14, -22, 11),
+        (ctx.fillStyle = e),
+        circ(-12, -26, 12),
+        circ(4, -32, 15),
+        circ(18, -24, 10),
+        rr(-24, -26, 48, 12, 6),
+        ctx.fill());
+      break;
+    case "star":
+      ((ctx.fillStyle = "rgba(255,236,150,.4)"), circ(4, -18, 22), (ctx.fillStyle = e), ctx.beginPath());
+      for (let t = 0; t < 10; t++) {
+        const l = t % 2 ? 8 : 18,
+          e = 0.628 * t - 1.57;
+        ctx.lineTo(4 + Math.cos(e) * l, Math.sin(e) * l - 18);
+      }
+      (ctx.closePath(), ctx.fill(), (ctx.fillStyle = o), ctx.beginPath(), ctx.moveTo(4, -18));
+      for (let t = 0; t < 5; t++) {
+        const l = t % 2 ? 8 : 18,
+          e = 0.628 * t - 1.57;
+        ctx.lineTo(4 + Math.cos(e) * l, Math.sin(e) * l - 18);
+      }
+      (ctx.closePath(), ctx.fill(), (ctx.fillStyle = c), circ(-1, -23, 2.6));
+      break;
+    case "tricorn":
+      ((ctx.fillStyle = e),
+        ctx.beginPath(),
+        ctx.moveTo(-36, 2),
+        ctx.quadraticCurveTo(-30, -30, 0, -26),
+        ctx.quadraticCurveTo(30, -30, 36, 2),
+        ctx.quadraticCurveTo(0, -8, -36, 2),
+        ctx.fill(),
+        (ctx.strokeStyle = c),
+        (ctx.lineWidth = 2.4),
+        ctx.beginPath(),
+        ctx.moveTo(-34, 0),
+        ctx.quadraticCurveTo(0, -10, 34, 0),
+        ctx.stroke(),
+        mouseSkull(0, -16, 0.55));
+      break;
+    case "patch":
+      ((ctx.strokeStyle = e),
+        (ctx.lineWidth = 3),
+        ctx.beginPath(),
+        ctx.moveTo(-24, -4),
+        ctx.quadraticCurveTo(4, 0, 24, 22),
+        ctx.stroke(),
+        (ctx.fillStyle = e),
+        ell(22, 25, 8, 7, 0.3),
+        (ctx.fillStyle = c),
+        ell(20, 23, 3, 2, 0.3));
+      break;
+    case "bandana":
+      (i(28, 22, 4, e), (ctx.fillStyle = c));
+      for (let t = 0; t < 6; t++) circ(7 * t - 18, (t % 2) * 6 - 8, 2.4);
+      ((ctx.fillStyle = o),
+        rr(-29, 0, 58, 7, 3.5),
+        ctx.fill(),
+        (ctx.fillStyle = e),
+        ell(-30, 8, 8, 5, 0.6),
+        ell(-34, 14, 6, 4, 1.1));
+      break;
+    case "kasa":
+      ((ctx.fillStyle = e),
+        ctx.beginPath(),
+        ctx.moveTo(-40, 4),
+        ctx.lineTo(0, -30),
+        ctx.lineTo(40, 4),
+        ctx.quadraticCurveTo(0, -2, -40, 4),
+        ctx.fill(),
+        (ctx.strokeStyle = c),
+        (ctx.lineWidth = 1.2));
+      for (let t = -3; t <= 3; t++)
+        (ctx.beginPath(), ctx.moveTo(0, -30), ctx.lineTo(12 * t, 0), ctx.stroke());
+      ((ctx.fillStyle = o), rr(-14, -8, 28, 4, 2), ctx.fill(), blossom(16, -10, 5, "#F7B6CF", "#E86E9C"));
+      break;
+    case "helmet":
+      (i(28, 28, 2, e),
+        (ctx.fillStyle = "#C9CEDC"),
+        ell(-8, -14, 7, 10, -0.3),
+        (ctx.fillStyle = c),
+        rr(4, -14, 24, 5, 2.5),
+        ctx.fill(),
+        (ctx.fillStyle = o),
+        ctx.beginPath(),
+        ctx.moveTo(-4, -26),
+        ctx.quadraticCurveTo(-22, -46, -34, -30),
+        ctx.quadraticCurveTo(-18, -36, -4, -26),
+        ctx.fill());
+  }
+}
+function hatPos(t) {
+  const l = HD[t] && HD[t].t;
+  return "wreath" === l
+    ? [110, 76]
+    : "bow" === l || "pin" === l || "flower" === l || "band" === l || "heart" === l || "clover" === l
+      ? [114, 72]
+      : [112, 80];
+}
+const HATS = {};
+HDB.forEach((t) => (HATS[t[0]] = t[1]));
+const hatItems = [
+  { id: "wianek", x: 12, y: 748, got: !1 },
+  { id: "kokardka", x: 348, y: 1468, got: !1 },
+  { id: "zoladz", x: 150, y: 640, got: !1 },
+];
+let owned = [],
+  wearing = null;
+try {
+  ((owned = JSON.parse(localStorage.getItem("fasolka_hats") || "[]")),
+    (wearing = localStorage.getItem("fasolka_hat") || null));
+} catch (t) {}
+function saveHats() {
+  try {
+    (localStorage.setItem("fasolka_hats", JSON.stringify(owned)),
+      localStorage.setItem("fasolka_hat", wearing || ""));
+  } catch (t) {}
+}

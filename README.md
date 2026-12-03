@@ -1,4 +1,4 @@
-# Fasolka – wersja online 1.0.0
+# Fasolka – wersja online 2.0.0
 
 Wspinaczkowa gra platformowa o myszce Fasolce. Biomy: **Lawendowa wieża** i **Wiśniowy ogród**.
 
@@ -6,7 +6,11 @@ Wspinaczkowa gra platformowa o myszce Fasolce. Biomy: **Lawendowa wieża** i **W
 
 | Plik | Do czego służy |
 |---|---|
-| `index.html` | cała gra |
+| `index.html` | strona gry – ładuje pliki z `js/` |
+| `style.css` | wygląd menu i okien |
+| `js/` | kod gry podzielony tematami (opis w `CLAUDE.md`) |
+| `img/` | tła i kielich |
+| `CLAUDE.md` | mapa kodu dla Claude |
 | `manifest.webmanifest` | pozwala dodać grę do ekranu telefonu jak aplikację |
 | `sw.js` | gra działa też bez internetu po pierwszym otwarciu |
 | `icons/` | ikona gry (telefon, karta przeglądarki) |
@@ -16,7 +20,7 @@ Wspinaczkowa gra platformowa o myszce Fasolce. Biomy: **Lawendowa wieża** i **W
 
 1. Na GitHubie: **New repository** → nazwa np. `fasolka` → **Create repository**.
 2. Kliknij **uploading an existing file** (albo **Add file → Upload files**).
-3. Przeciągnij **zawartość** folderu (`index.html`, `manifest.webmanifest`, `sw.js`, `render.yaml`, `README.md` i cały folder `icons`) – nie sam folder `fasolka-online`.
+3. Przeciągnij **zawartość** folderu (wszystkie pliki oraz foldery `js`, `img` i `icons`) – nie sam folder `fasolka-online`.
 4. **Commit changes**.
 
 ## Uruchomienie na Render
@@ -33,7 +37,7 @@ Strona statyczna na Render jest darmowa i nie usypia się jak serwer gry – otw
 
 ## Aktualizacja gry
 
-1. Wgraj nowy `index.html` na GitHub (**Add file → Upload files**, nadpisze stary).
+1. Wgraj zmienione pliki na GitHub (**Add file → Upload files**, nadpiszą stare). Przy pracy w Claude Code dzieje się to samo.
 2. W pliku `sw.js` zmień numer wersji w linijce `const VERSION = 'fasolka-1.0.0';` (np. na `1.0.1`) i też go wgraj.
 3. Render sam opublikuje nową wersję.
 

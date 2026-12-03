@@ -1,0 +1,60 @@
+# Fasolka – mapa kodu (CLAUDE.md)
+
+Pionowa platformówka HTML o białej myszce w kształcie fasolki. Biomy: Lawendowa wieża (BI=0) i Wiśniowy ogród (BI=1).
+Ten plik czyta Claude na początku pracy. Dzięki niemu otwiera tylko potrzebne pliki zamiast całego kodu.
+
+## Zasady pracy
+- Odpowiadaj po polsku.
+- Nie zmieniaj ustalonych rzeczy (wygląd, mechaniki, przezroczystości teł) bez pytania.
+- Grafika: flat-lay, ostra, bez konturu na myszce, bogate mapy z wyraźną hierarchią. Dekoracje nie mogą zasłaniać ścieżki gracza.
+- Po każdej zmianie podbij `VERSION` w `sw.js` (np. `fasolka-2.0.1`), żeby telefony pobrały nową wersję.
+- Nowy plik JS dopisz w trzech miejscach: `<script>` w `index.html` (we właściwej kolejności), lista `FILES` w `sw.js` i tabela poniżej.
+
+## Jak to działa
+- Zwykłe skrypty (bez modułów) ładowane po kolei z `index.html`. Wszystkie zmienne i funkcje są globalne, więc **kolejność plików ma znaczenie**: kod uruchamiany od razu może używać tylko tego, co jest w plikach wcześniejszych. Funkcje wywoływane później (rysowanie, przyciski, klawisze) mogą być w dowolnym pliku.
+- Gra startuje w `js/99_start.js`, a pętla `loop()` co klatkę wywołuje `update()` z `10_logika_gry.js` i `draw()` z `13_myszka_hud_draw.js`.
+- Kod powstał z wersji zminifikowanej, dlatego zmienne wewnątrz funkcji mają krótkie nazwy (t, l, e, c). Nazwy funkcji i zmiennych globalnych są czytelne.
+
+## Pliki
+| Plik | Co zawiera |
+|---|---|
+| `index.html` | układ menu i okien (HTML), kolejność ładowania skryptów, mały skrypt błędów i rejestracja trybu offline |
+| `style.css` | wygląd menu, okien, przycisków |
+| `js/00_podstawy.js` | płótno, skalowanie ekranu, jakość grafiki, biomy (BIOMES), paleta kolorów C |
+| `js/01_ksztalty_rosliny.js` | pomocnicze kształty (rr, circ, ell) i drobne rośliny: lawenda, kwiatki, paprocie, wisteria, trawa |
+| `js/02_poziom_przeszkody.js` | platformy, huśtawki, kolce, trampoliny, kielichy-platformy (petals), windy, koła, liny, jeże, wiatr, mgła, wyzwanie, sery i kryształy |
+| `js/03_czapki_dane.js` | lista czapek, ich kształty i zapis posiadanych czapek |
+| `js/04_stan_zapis.js` | stan menu, podpowiedzi, zapis i wczytywanie postępu, reset poziomu |
+| `js/05_generowanie_mapy.js` | budowanie wiśniowego ogrodu, generowanie mapy, warstwy paralaksy, motyle, ptaki, drzewa i wodospady po bokach |
+| `js/06_gracz_fizyka.js` | myszka P, grawitacja, skok, prędkości, kamera camY, cząsteczki |
+| `js/07_dzwieki_muzyka.js` | dźwięki (sfx), muzyka obu biomów, tło dźwiękowe, wibracje |
+| `js/08_sterowanie.js` | klawiatura i dotyk |
+| `js/09_menu_wyzwanie.js` | menu, zmiana biomu, przełączniki, tryb wyzwania, szafa, kod zapisu |
+| `js/10_logika_gry.js` | cząsteczki (burst), śmierć, główna aktualizacja gry update(), wygrana |
+| `js/11_tlo_paralaksa.js` | niebo, pora dnia, dalekie wyspy, paralaksa, obrazki tła z referencji (drawLavRef) |
+| `js/12_rysowanie_mapy.js` | wyspy, dekoracje, pnącza, kolce, dzwonek-trampolina (drawBell), kielich-platforma (drawPetal), ser, kryształy, start/kapliczka, jeż, elementy japońskie (torii, pagoda, latarnie), koło, winda |
+| `js/13_myszka_hud_draw.js` | rysowanie myszki, pierwszy plan, HUD, ekran tytułowy, główna funkcja draw() |
+| `js/14_kolekcja_sklep_skrzynie.js` | rekordy, ulepszenia (UPGS), losowanie czapek, polaroid, album, sklep, okno skrzyni (showChest) |
+| `js/15_pokoje_drzwi.js` | wchodzenie do pokoi, drzwi, szyldy, dekoracje pokoi (koi, lotos, latarnie) |
+| `js/16_akcje_skrzynie.js` | przycisk akcji 'Otwórz' (getAct, doAct, drawActUI), wiewiórka, ikony, pad dotykowy, rysowanie skrzyń |
+| `js/17_poziomy_sekretne_logika.js` | sekretne poziomy (SL): klucze, gwiazdki, wejście/wyjście, kamera, rzadka skrzynia |
+| `js/18_poziomy_sekretne_wyglad.js` | wygląd sekretnych poziomów: jaskinia wrzosowa, komnata, ogród koi, jaskinie, dekoracje |
+| `js/19_wisnia_rysunki.js` | wiśniowy ogród: pasy, wzór seigaiha, wyspy, czerwony most, wiatraczek, klify, boki |
+| `js/20_sklep_mapa.js` | budynek sklepu na mapie: wnętrze, zewnątrz, rośliny, dekoracje, witryna |
+| `js/21_statystyki_skorki.js` | licznik serów i podejść, skórki myszki |
+| `js/22_borsuk_handlarz.js` | borsuk-handlarz (VENDOR): mapa, płaszcz, sakiewki, okno handlu |
+| `js/23_piraci_pagoda.js` | poziomy: piracki i pagoda, stalaktyty, beczki, flaga, brama |
+| `js/99_start.js` | uruchomienie gry i pętla loop() |
+| `img/tlo_lawenda.webp` | tło z referencji – lawendowy biom (30%, paralaksa) |
+| `img/tlo_wisnia.webp` | tło z referencji – wiśniowy ogród (40%, paralaksa) |
+| `img/kielich.png` | grafika kielicha-platformy w lawendowym biomie |
+| `sw.js` | działanie offline, numer wersji |
+| `render.yaml` | ustawienia Render (strona statyczna) |
+
+## Szybkie odnośniki
+- Skok, grawitacja, prędkości: `06_gracz_fizyka.js` (stałe) i `update()` w `10_logika_gry.js`
+- Przycisk „Otwórz” przy skrzyni (opóźnienie ACT_ARM): `16_akcje_skrzynie.js`, dotyk w `08_sterowanie.js`
+- Okno skrzyni i losowanie czapek: `showChest`, `rollHat` w `14_kolekcja_sklep_skrzynie.js`
+- Tła z referencji (przezroczystość, paralaksa, pamięć podręczna BGC): `drawLavRef` w `11_tlo_paralaksa.js`
+- Kielich-platforma: `drawPetal`; dzwonek-trampolina: `drawBell` – oba w `12_rysowanie_mapy.js`
+- Układ mapy (platformy, sery, przeszkody): `02_poziom_przeszkody.js`, `05_generowanie_mapy.js`

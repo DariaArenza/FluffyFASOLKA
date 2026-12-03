@@ -1,0 +1,42 @@
+// 99_start.js — uruchomienie gry i pętla loop()
+// Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
+((hasSave = loadProgress()), openMenu("start"));
+try {
+  placeVendor();
+} catch (t) {}
+let last = performance.now();
+function loop(t) {
+  if (
+    ((innerWidth === lastIW && innerHeight === lastIH) || resize(), !(isFinite(VH) && isFinite(VW) && S > 0))
+  )
+    return void requestAnimationFrame(loop);
+  const l = Math.max(0, t - last),
+    e = Math.min(0.1, l / 1e3);
+  ((last = t), menuOpen && drawMenuMouse(), (dt0 = Math.min(0.033, e)));
+  const c = Math.max(1, Math.ceil(e / 0.017));
+  for (let t = 0; t < c; t++) update(e / c);
+  if ((draw(), l < 250 && !menuOpen && !popupOpen && "visible" === document.visibilityState))
+    if (((ftE += 0.05 * (l - ftE)), ftE > 26 && QUAL > 0.61)) {
+      if (((slowT += l / 1e3), slowT > 1.5)) {
+        ((qDropped = 1), (QUAL = Math.max(0.6, QUAL - 0.2)), (slowT = 0), (ftE = 16));
+        try {
+          localStorage.setItem("fasolka_q", QUAL);
+        } catch (t) {}
+        resize();
+      }
+    } else if (ftE < 13 && QUAL < 1 && !qDropped) {
+      if (((slowT -= l / 1e3), slowT < -6)) {
+        ((QUAL = Math.min(1, QUAL + 0.2)), (slowT = 0));
+        try {
+          localStorage.setItem("fasolka_q", QUAL);
+        } catch (t) {}
+        resize();
+      }
+    } else slowT = Math.max(0, slowT - l / 2e3);
+  (musicTick(), ambientTick(), requestAnimationFrame(loop));
+}
+requestAnimationFrame(loop);
+{
+  const t = document.getElementById("loader");
+  t && ((t.style.opacity = "0"), setTimeout(() => t.remove(), 450));
+}
