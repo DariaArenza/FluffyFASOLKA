@@ -11,9 +11,10 @@ const TDC = {
   rockL: "#6F64BE",
   rockD: "#463C8C",
   rockDD: "#352D70",
-  moss: "#5CCBAA",
-  mossL: "#92E5BC",
-  mossD: "#3FA58E",
+  // nalot z krasnorostów (różowy „mech” morski) na skałach
+  crust: "#E59AC4",
+  crustL: "#F7C9E0",
+  crustD: "#C47AAE",
   path: "#DCD6F4",
   pathL: "#EDE9FC",
   pathE: "#B6ACE0",

@@ -3,74 +3,77 @@
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 function tdTowerInfo(k, lv) {
   const t = TD_TOWERS[k],
-    l = "ba" === k
-      ? `Spowalnia o ${Math.round(100 - 100 * t.slow[lv])}% na ${t.sd[lv]} s · zasięg ${t.rng[lv]}`
-      : "ko" === k
-        ? `Obrażenia ${t.dmg[lv]} w obszarze · zasięg ${t.rng[lv]}`
-        : `Obrażenia ${t.dmg[lv]} · zasięg ${t.rng[lv]} · co ${t.rate[lv]} s`;
-  return t.d + " " + l + ".";
+    stats =
+      k === "ba"
+        ? `Spowalnia o ${Math.round(100 - 100 * t.slow[lv])}% na ${t.sd[lv]} s · zasięg ${t.rng[lv]}`
+        : k === "ko"
+          ? `Obrażenia ${t.dmg[lv]} w obszarze · zasięg ${t.rng[lv]}`
+          : `Obrażenia ${t.dmg[lv]} · zasięg ${t.rng[lv]} · co ${t.rate[lv]} s`;
+  return t.d + " " + stats + ".";
 }
+// Pozycje n przycisków na łuku nad (albo pod, przy górnej krawędzi) kręgiem
 function tdArc(x, y, n) {
-  const t = y < 170 ? -1 : 1,
-    l = 2 === n ? [-125, -55] : 1 === n ? [-90] : [-160, -113, -67, -20];
-  return l.map((l) => {
-    const e = (l * Math.PI) / 180;
-    return [Math.max(22, Math.min(TD_W - 22, x + 46 * Math.cos(e))), Math.max(34, Math.min(TD_H - 40, y - 10 + 46 * Math.sin(e) * t))];
+  const flip = y < 170 ? -1 : 1,
+    angles = n === 2 ? [-125, -55] : n === 1 ? [-90] : [-160, -113, -67, -20];
+  return angles.map((deg) => {
+    const a = (deg * Math.PI) / 180;
+    return [Math.max(22, Math.min(TD_W - 22, x + 46 * Math.cos(a))), Math.max(34, Math.min(TD_H - 40, y - 10 + 46 * Math.sin(a) * flip))];
   });
 }
+// Otwiera menu: kind = pad / tower / alg / jam / ruins / mine. Menu z jedną akcją ma ukrytą opcję wybraną od razu.
 function tdOpen(kind, x, y, ref) {
   const m = { kind, x, y, ref, opts: [], pick: -1, info: ["", ""] };
-  if ("pad" === kind) {
-    const t = tdArc(x, y, 4);
-    ((m.opts = TD_TORD.map((l, e) => {
-      const c = TD_TOWERS[l];
+  if (kind === "pad") {
+    const pos = tdArc(x, y, 4);
+    m.opts = TD_TORD.map((id, i) => {
+      const t = TD_TOWERS[id];
       return {
-        id: l,
-        x: t[e][0],
-        y: t[e][1],
-        cost: String(c.cost),
-        okf: () => TD.coins >= c.cost,
+        id,
+        x: pos[i][0],
+        y: pos[i][1],
+        cost: String(t.cost),
+        okf: () => TD.coins >= t.cost,
         act: 1,
-        btn: "Zbuduj · " + c.cost,
-        info: [c.n + " wieża", tdTowerInfo(l, 0)],
-        fn: () => tdBuild(x, y, l),
+        btn: "Zbuduj · " + t.cost,
+        info: [t.n + " wieża", tdTowerInfo(id, 0)],
+        fn: () => tdBuild(x, y, id),
       };
-    })),
-      (m.info = ["Kamienny krąg", "Wybierz wieżę. Dotknij jej jeszcze raz albo przycisku, aby zbudować."]));
-  } else if ("tower" === kind) {
-    const t = ref,
-      l = TD_TOWERS[t.k],
-      e = l.up[t.lv],
-      c = tdArc(x, y, e ? 2 : 1),
-      o = Math.round(0.7 * t.spent);
-    ((m.info = [`${l.n} · poziom ${t.lv + 1}`, tdTowerInfo(t.k, t.lv)]),
-      e &&
-        m.opts.push({
-          id: "up",
-          ico: "⬆",
-          x: c[0][0],
-          y: c[0][1],
-          cost: e[0] + "+" + e[1] + "◆",
-          okf: () => TD.coins >= e[0] && TD.en >= e[1],
-          act: 1,
-          btn: "Ulepsz",
-          info: [`Ulepsz do poziomu ${t.lv + 2}`, `Koszt: ${e[0]} monet i ${e[1]} energii. ` + tdTowerInfo(t.k, t.lv + 1)],
-          fn: () => tdUpgrade(t),
-        }),
+    });
+    m.info = ["Kamienny krąg", "Wybierz wieżę. Dotknij jej jeszcze raz albo przycisku, aby zbudować."];
+  } else if (kind === "tower") {
+    const w = ref,
+      t = TD_TOWERS[w.k],
+      up = t.up[w.lv],
+      pos = tdArc(x, y, up ? 2 : 1),
+      back = Math.round(0.7 * w.spent);
+    m.info = [`${t.n} · poziom ${w.lv + 1}`, tdTowerInfo(w.k, w.lv)];
+    if (up)
       m.opts.push({
-        id: "sell",
-        ico: "✕",
-        x: c[e ? 1 : 0][0],
-        y: c[e ? 1 : 0][1],
-        cost: "+" + o,
-        okf: () => !0,
+        id: "up",
+        ico: "⬆",
+        x: pos[0][0],
+        y: pos[0][1],
+        cost: up[0] + "+" + up[1] + "◆",
+        okf: () => TD.coins >= up[0] && TD.en >= up[1],
         act: 1,
-        btn: "Sprzedaj · " + o,
-        info: ["Sprzedaj wieżę", `Odzyskasz ${o} monet. Krąg znów będzie wolny.`],
-        fn: () => tdSell(t),
-      }));
+        btn: "Ulepsz",
+        info: [`Ulepsz do poziomu ${w.lv + 2}`, `Koszt: ${up[0]} monet i ${up[1]} energii. ` + tdTowerInfo(w.k, w.lv + 1)],
+        fn: () => tdUpgrade(w),
+      });
+    const p = pos[up ? 1 : 0];
+    m.opts.push({
+      id: "sell",
+      ico: "✕",
+      x: p[0],
+      y: p[1],
+      cost: "+" + back,
+      act: 1,
+      btn: "Sprzedaj · " + back,
+      info: ["Sprzedaj wieżę", `Odzyskasz ${back} monet. Krąg znów będzie wolny.`],
+      fn: () => tdSell(w),
+    });
   } else {
-    const t = {
+    const [title, text, btn, okf, fn] = {
       alg: [
         "Gęste algi",
         `Spowalniają wrogów (oprócz meduz). Wycięcie kosztuje ${TD_ALG.cost} monet i odsłania nowy krąg pod wieżę.`,
@@ -84,7 +87,7 @@ function tdOpen(kind, x, y, ref) {
         `Uruchom mechanizm za ${TD_RUIN} energii: brama się otworzy, a wrogowie popłyną dłuższą drogą pod prąd.`,
         `Otwórz · ${TD_RUIN}◆`,
         () => TD.en >= TD_RUIN,
-        tdToggleRuins,
+        tdOpenRuins,
       ],
       mine: [
         "Rafa-mina",
@@ -94,70 +97,90 @@ function tdOpen(kind, x, y, ref) {
         () => tdBuyMine(ref),
       ],
     }[kind];
-    ((m.info = [t[0], t[1]]),
-      m.opts.push({ hidden: 1, x, y, act: 1, btn: t[2], okf: t[3], info: [t[0], t[1]], fn: t[4] }),
-      (m.pick = 0));
+    m.info = [title, text];
+    m.opts.push({ hidden: 1, x, y, act: 1, btn, okf, info: [title, text], fn });
+    m.pick = 0;
   }
-  ((TD.menu = m), tdSfx("tap"));
+  TD.menu = m;
+  tdSfx("tap");
 }
-function tdPick(t) {
-  const l = TD.menu;
-  l && (l.pick === t ? tdDoPick() : ((l.pick = t), tdSfx("tap")));
+function tdPick(i) {
+  const m = TD.menu;
+  if (!m) return;
+  if (m.pick === i) tdDoPick();
+  else {
+    m.pick = i;
+    tdSfx("tap");
+  }
 }
 function tdDoPick() {
-  const t = TD.menu;
-  if (!t || t.pick < 0) return;
-  const l = t.opts[t.pick];
-  l && l.fn && l.fn();
+  const m = TD.menu,
+    o = m && m.pick >= 0 && m.opts[m.pick];
+  if (o && o.fn) o.fn();
 }
+// Dotyk/klik w punkcie ekranu (x, y)
 function tdTap(x, y) {
   if (popupOpen) return;
-  for (let t = TDui.length - 1; t >= 0; t--) {
-    const l = TDui[t];
-    if (x >= l.x && x <= l.x + l.w && y >= l.y && y <= l.y + l.h) return void (l.fn && l.fn());
+  // przyciski interfejsu – od narysowanego najpóźniej
+  for (let i = TDui.length - 1; i >= 0; i--) {
+    const b = TDui[i];
+    if (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) return void (b.fn && b.fn());
   }
-  if (!TD.L || ("build" !== TD.mode && "wave" !== TD.mode)) return;
+  if (!TD.L || (TD.mode !== "build" && TD.mode !== "wave")) return;
   const f = tdTf(),
-    dx = (x - f.mx) / f.sc,
-    dy = (y - f.my) / f.sc,
+    mx = (x - f.mx) / f.sc,
+    my = (y - f.my) / f.sc,
     L = TD.L,
     st = TD.st,
-    near = (t, l, e) => Math.hypot(dx - t, dy - l) < e;
-  for (const t of TD.crys) if (near(t.x, t.y - 8, 22)) return void (t.ch >= 1 ? tdCollect(t) : tdMsg("Kryształ ładuje energię…", 1.4));
-  for (const t of TD.towers) if (near(t.x, t.y - 12, 19)) return void tdOpen("tower", t.x, t.y, t);
-  for (const t of tdPads()) if (!tdTowerAt(t.x, t.y) && near(t.x, t.y - 4, 20)) return void tdOpen("pad", t.x, t.y, t);
-  for (let t = 0; t < L.algae.length; t++) {
-    const l = L.algae[t];
-    if (st.alg[t] && (near(l.x, l.y - 6, 22) || near(l.pad[0], l.pad[1] - 6, 22))) return void tdOpen("alg", l.pad[0], l.pad[1], t);
+    near = (px, py, r) => Math.hypot(mx - px, my - py) < r;
+  for (const c of TD.crys) if (near(c.x, c.y - 8, 22)) return void (c.ch >= 1 ? tdCollect(c) : tdMsg("Kryształ ładuje energię…", 1.4));
+  for (const w of TD.towers) if (near(w.x, w.y - 12, 19)) return void tdOpen("tower", w.x, w.y, w);
+  for (const p of tdPads()) if (!tdTowerAt(p.x, p.y) && near(p.x, p.y - 4, 20)) return void tdOpen("pad", p.x, p.y, p);
+  for (let i = 0; i < L.algae.length; i++) {
+    const a = L.algae[i];
+    if (st.alg[i] && (near(a.x, a.y - 6, 22) || near(a.pad[0], a.pad[1] - 6, 22))) return void tdOpen("alg", a.pad[0], a.pad[1], i);
   }
   if (L.jam && !st.jam && near(L.jam.x, L.jam.y - 6, 22)) return void tdOpen("jam", L.jam.x, L.jam.y, null);
   if (L.ruins && !st.ruins && (near(L.ruins.door, L.ruins.y - 4, 20) || near(L.ruins.x, L.ruins.y - 24, 24))) return void tdOpen("ruins", L.ruins.x, L.ruins.y, null);
-  for (let t = 0; t < L.mines.length; t++) if (!st.mines[t] && near(L.mines[t][0], L.mines[t][1], 16)) return void tdOpen("mine", L.mines[t][0], L.mines[t][1], t);
+  for (let i = 0; i < L.mines.length; i++) if (!st.mines[i] && near(L.mines[i][0], L.mines[i][1], 16)) return void tdOpen("mine", L.mines[i][0], L.mines[i][1], i);
   TD.menu = null;
 }
 function tdKey(e) {
-  const t = e.code;
-  if ("Escape" === t || "KeyP" === t) return (e.preventDefault(), void (TD.menu ? (TD.menu = null) : openMenu("pause")));
-  if (!TD.L) return void ("Enter" === t && (e.preventDefault(), tdStart(Math.min(TDS.unl, TD_LEVELS.length) - 1)));
-  ("Space" === t || "Enter" === t) && (e.preventDefault(), TD.menu && TD.menu.pick >= 0 ? tdDoPick() : tdStartWave());
-  "KeyF" === t && (TD.speed = 1 === TD.speed ? 2 : 1);
+  const k = e.code;
+  if (k === "Escape" || k === "KeyP") {
+    e.preventDefault();
+    if (TD.menu) TD.menu = null;
+    else openMenu("pause");
+    return;
+  }
+  if (!TD.L) {
+    if (k === "Enter") {
+      e.preventDefault();
+      tdStart(Math.min(TDS.unl, TD_LEVELS.length) - 1);
+    }
+    return;
+  }
+  if (k === "Space" || k === "Enter") {
+    e.preventDefault();
+    if (TD.menu && TD.menu.pick >= 0) tdDoPick();
+    else tdStartWave();
+  }
+  if (k === "KeyF") TD.speed = TD.speed === 1 ? 2 : 1;
 }
 // Prawy panel menu gry (Przygoda) w tym biomie
 function tdMenuInfo() {
-  ["chalWrap", "rstWrap"].forEach((t) => $(t) && ($(t).style.display = "none"));
-  $("bMist") && ($("bMist").style.display = "none");
-  const t = TDS.won.filter(Boolean).length,
-    l = [];
-  (l.push(`<span class="tag">🔱 ${t}/3 map</span>`),
-    l.push(`<span class="tag">${ICO.hat}${discCount()}/${HATN}</span>`),
-    ($("minfo").innerHTML = l.join("")),
-    ($("msec").innerHTML = TD_LEVELS.map((t, l) => {
-      const e = TDS.won[l];
-      return `<div class="srow${e ? " ok" : ""}"><span>${["🪸", "🏛️", "🌊"][l]}</span>${t.name}<b>${e ? (TDS.perf[l] ? "★" : "✓") : (TDS.best[l] || 0) + "/" + t.waves}</b></div>`;
-    }).join("") + TD_HATS.map((t) => `<div class="srow${HS.disc[t.id] ? " ok" : ""}"><span>🎩</span>${HD[t.id] ? HD[t.id].n : t.id}<b>${HS.disc[t.id] ? "✓" : "–"}</b></div>`).join("")),
-    ($("mkeys").innerHTML = isTouch
-      ? "Dotknij kręgu – zbuduj wieżę · dotknij wieży – ulepsz<br>▶ Fala – start · x2 – szybciej"
-      : "Klik w krąg – wieża · Spacja – start fali<br>F – szybciej · Esc lub P – menu"));
+  for (const id of ["chalWrap", "rstWrap", "bMist"]) if ($(id)) $(id).style.display = "none";
+  const won = TDS.won.filter(Boolean).length;
+  $("minfo").innerHTML = `<span class="tag">🔱 ${won}/3 map</span><span class="tag">${ICO.hat}${discCount()}/${HATN}</span>`;
+  $("msec").innerHTML =
+    TD_LEVELS.map((L, i) => {
+      const ok = TDS.won[i];
+      return `<div class="srow${ok ? " ok" : ""}"><span>${["🪸", "🏛️", "🌊"][i]}</span>${L.name}<b>${ok ? (TDS.perf[i] ? "★" : "✓") : (TDS.best[i] || 0) + "/" + L.waves}</b></div>`;
+    }).join("") +
+    TD_HATS.map((h) => `<div class="srow${HS.disc[h.id] ? " ok" : ""}"><span>🎩</span>${HD[h.id] ? HD[h.id].n : h.id}<b>${HS.disc[h.id] ? "✓" : "–"}</b></div>`).join("");
+  $("mkeys").innerHTML = isTouch
+    ? "Dotknij kręgu – zbuduj wieżę · dotknij wieży – ulepsz<br>▶ Fala – start · x2 – szybciej"
+    : "Klik w krąg – wieża · Spacja – start fali<br>F – szybciej · Esc lub P – menu";
 }
 // ---------- dźwięk ----------
 const TDsfxT = {};
