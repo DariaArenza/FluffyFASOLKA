@@ -543,6 +543,32 @@ function hatShape(t) {
         (ctx.fillStyle = "#F6CB7A"),
         ell(-10, -18, 5, 7, -0.4));
       break;
+    case "starfish": {
+      // rozgwiazda przypięta z boku jak spinka, z perełką w środku
+      const st = (x, y, R, rot, col) => {
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        for (let k = 0; k < 10; k++) {
+          const a = rot + (Math.PI * k) / 5,
+            rr2 = k % 2 ? R * 0.45 : R;
+          ctx.lineTo(x + rr2 * Math.cos(a), y + rr2 * Math.sin(a));
+        }
+        ctx.closePath();
+        ctx.fill();
+      };
+      st(4, -4, 17, -1.2, e);
+      ctx.fillStyle = o;
+      for (let k = 0; k < 5; k++) {
+        const a = -1.2 + (2 * Math.PI * k) / 5;
+        circ(4 + 8 * Math.cos(a), -4 + 8 * Math.sin(a), 1.6);
+      }
+      st(-15, 7, 8, -0.9, c);
+      ctx.fillStyle = "#fff";
+      circ(4, -4, 3.2);
+      ctx.fillStyle = "#F7D6E6";
+      circ(5, -3, 1.4);
+      break;
+    }
     case "pearl":
       for (let t = 0; t <= 8; t++) {
         const l = Math.PI * (1.1 + 0.1 * t);
@@ -555,7 +581,7 @@ function hatPos(t) {
   const l = HD[t] && HD[t].t;
   return "wreath" === l
     ? [110, 76]
-    : "bow" === l || "pin" === l || "flower" === l || "band" === l || "heart" === l || "clover" === l
+    : "bow" === l || "pin" === l || "starfish" === l || "flower" === l || "band" === l || "heart" === l || "clover" === l
       ? [114, 72]
       : [112, 80];
 }

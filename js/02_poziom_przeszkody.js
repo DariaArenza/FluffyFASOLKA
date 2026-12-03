@@ -465,6 +465,7 @@ const cheeses = [
     ["listek", "Listek", "c", "leaf", ["#7CC862", "#5FAA4B", "#4F8F3E"], "Spadł z liany."],
     ["koniczyna", "Koniczynka", "c", "clover", ["#6DBB55", "#4F9A3E", "#4F8F3E"], "Trzy listki szczęścia."],
     // Czapki z Podwodnej twierdzy (7. pole = 1: tylko jako nagroda, nie wypadają ze skrzyń)
+    ["rozgwiazda", "Spinka-rozgwiazda", "r", "starfish", ["#FFB58A", "#F58DB8", "#FFF1E4"], "Za obronę Rafy koralowej.", 1],
     ["muszla", "Muszelkowa korona", "e", "shellcrown", ["#FFC2B4", "#F58DB8", "#FFF4EC"], "Za obronę Starych ruin.", 1],
     ["meduzka", "Kapelusz-meduza", "e", "jelly", ["#D9BDF5", "#B98AF0", "#F3E8FF"], "Za Stare ruiny bez utraty życia.", 1],
     ["nurek", "Hełm nurka", "l", "diver", ["#E3A84A", "#A9E6FA", "#B77C2E"], "Za obronę Głębiny.", 1],

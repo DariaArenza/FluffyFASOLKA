@@ -1318,6 +1318,18 @@ function tdTower(w) {
       const a = 4 * T + 2.09 * i;
       tdStar(x + 10 * Math.cos(a), y - 34 + 3 * Math.sin(a), 2.6);
     }
+    // kółko odliczania: ile jeszcze wieża będzie ogłuszona
+    const left = Math.min(1, w.stun / (w.stunMax || 1.6));
+    ctx.strokeStyle = "rgba(255,255,255,.55)";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(x, y + 6, 15, 0, 6.283);
+    ctx.stroke();
+    ctx.strokeStyle = "#FFD27A";
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.arc(x, y + 6, 15, -1.57, -1.57 + 6.283 * left);
+    ctx.stroke();
   }
 }
 function tdStar(x, y, r) {
@@ -1387,7 +1399,13 @@ function tdEnemy(e) {
     ctx.fillStyle = "#E86E9C";
     ell(0.75 * r, 0.25 * r, 1.8, 1.2);
   } else if (type === "jelly") {
-    ctx.strokeStyle = "#C7A5EE";
+    // jasna, pulsująca poświata – meduza nie ginie na lawendowym tle
+    const glow = 0.5 + 0.5 * Math.sin(3 * T + e.ph);
+    ctx.fillStyle = `rgba(214,246,255,${0.22 + 0.12 * glow})`;
+    circ(0, 1, 15 + 1.5 * glow);
+    ctx.fillStyle = `rgba(240,252,255,${0.3 + 0.12 * glow})`;
+    circ(0, 0, 11.5);
+    ctx.strokeStyle = "#EAD9FF";
     ctx.lineWidth = 1.6;
     ctx.lineCap = "round";
     for (let i = -3; i <= 3; i += 2) {
@@ -1396,10 +1414,15 @@ function tdEnemy(e) {
       for (let k = 1; k <= 4; k++) ctx.lineTo(1.8 * i + 1.6 * Math.sin(4 * T + k + i + e.ph), 2 + 3 * k);
       ctx.stroke();
     }
-    ctx.fillStyle = "rgba(217,189,245,.92)";
+    ctx.fillStyle = "rgba(217,189,245,.97)";
     ctx.beginPath();
     ctx.ellipse(0, 2, 9 + 0.8 * wob, 9, 0, Math.PI, 2 * Math.PI);
     ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,.85)";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.ellipse(0, 2, 9 + 0.8 * wob, 9, 0, 1.15 * Math.PI, 1.85 * Math.PI);
+    ctx.stroke();
     ctx.fillStyle = "#C9A6EE";
     ell(0, 2, 9 + 0.8 * wob, 2);
     ctx.fillStyle = "rgba(255,255,255,.55)";
@@ -1477,13 +1500,18 @@ function tdEnemy(e) {
     circ(x, y, r);
   }
   if (e.hp < e.max) {
-    const w = type === "boss" ? 40 : 16,
-      by = y - r - (type === "jelly" ? 6 : 7);
-    ctx.fillStyle = "rgba(30,30,80,.45)";
-    rr(x - w / 2, by, w, 3.2, 1.6);
+    const boss = type === "boss",
+      w = boss ? 48 : 18,
+      h = boss ? 6 : 4,
+      by = y - r - (type === "jelly" ? 7 : 8) - (boss ? 6 : 0);
+    ctx.fillStyle = "rgba(255,255,255,.75)";
+    rr(x - w / 2 - 1, by - 1, w + 2, h + 2, (h + 2) / 2);
     ctx.fill();
-    ctx.fillStyle = e.hp / e.max > 0.35 ? "#8EE6A8" : "#FF8FA8";
-    rr(x - w / 2, by, (w * Math.max(0, e.hp)) / e.max, 3.2, 1.6);
+    ctx.fillStyle = "rgba(30,30,80,.45)";
+    rr(x - w / 2, by, w, h, h / 2);
+    ctx.fill();
+    ctx.fillStyle = e.hp / e.max > 0.35 ? "#5FD08A" : "#FF7F9C";
+    rr(x - w / 2, by, Math.max(h, (w * Math.max(0, e.hp)) / e.max), h, h / 2);
     ctx.fill();
   }
 }
@@ -1706,6 +1734,20 @@ function tdDrawShots() {
   }
   ctx.globalAlpha = 1;
 }
+// Lekkie przygaszenie ozdób przy bokach ekranu, żeby stworzenia na trasie bardziej się wyróżniały
+// (kryształy energii i wszystko, co ruchome, rysuje się później – zostają jasne)
+function tdSideShade(f) {
+  const w = (f.mx + 46 * f.sc) | 0;
+  if (w <= 0) return;
+  for (const left of [true, false]) {
+    const x0 = left ? 0 : VW,
+      g = ctx.createLinearGradient(x0, 0, left ? w : VW - w, 0);
+    g.addColorStop(0, "rgba(29,44,120,.24)");
+    g.addColorStop(1, "rgba(29,44,120,0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(left ? 0 : VW - w, 0, w, VH);
+  }
+}
 // Liście przy krawędziach ekranu (pierwszy plan, jak w lawendowej wieży)
 function tdForeground(f) {
   const sc = tdScene();
@@ -1871,6 +1913,30 @@ function tdHUD() {
   tdChip(10, 10, 62, "heart", String(TD.lives));
   tdChip(78, 10, 76, "coin", String(TD.coins));
   tdChip(160, 10, 56, "en", String(TD.en));
+  // pasek zdrowia Wielkiej płaszczki, gdy jest na mapie
+  const boss = TD.enemies.find((e) => e.t === "boss" && e.hp > 0);
+  if (boss) {
+    const bx = 10,
+      bw = VW - 20,
+      by = 46;
+    ctx.fillStyle = TDUI.chip;
+    rr(bx, by, bw, 22, 11);
+    ctx.fill();
+    ctx.fillStyle = TDUI.text;
+    ctx.font = TDF(800, 11);
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText("Wielka płaszczka", bx + 10, by + 11.5);
+    const tx = bx + 112,
+      tw = bw - 122;
+    ctx.fillStyle = "rgba(30,30,80,.25)";
+    rr(tx, by + 7, tw, 8, 4);
+    ctx.fill();
+    ctx.fillStyle = boss.hp / boss.max > 0.35 ? TDUI.violet : TDUI.warn;
+    rr(tx, by + 7, Math.max(8, (tw * boss.hp) / boss.max), 8, 4);
+    ctx.fill();
+    ctx.textBaseline = "alphabetic";
+  }
   // dolny pasek
   const y = VH - 48;
   tdBtn(8, y, 62, 36, TD.back > 0 ? "Na pewno?" : "Mapy", () => (TD.back > 0 ? tdToSelect() : (TD.back = 2.5)), { fs: TD.back > 0 ? 11 : 13 });
@@ -1887,7 +1953,9 @@ function tdHUD() {
   ctx.fillText(TD.mode === "wave" ? `wrogów: ${TD.enemies.length + TD.queue.length}` : "przerwa", 104, y + 29);
   tdBtn(VW - 166, y, 44, 36, "x" + TD.speed, () => (TD.speed = TD.speed === 1 ? 2 : 1), { on: TD.speed === 2 });
   if (TD.mode === "build") tdBtn(VW - 116, y - 1 + Math.sin(5 * T), 108, 37, "▶ Fala " + (TD.wave + 1), tdStartWave, { primary: 1 });
-  else tdBtn(VW - 116, y, 108, 36, "Trwa fala…", null, { off: 1, fs: 12 });
+  // w czasie fali: moc myszki (bańka dla wszystkich wrogów, raz na falę)
+  else if (TD.mode === "wave" && TD.power) tdBtn(VW - 116, y - 1 + 0.8 * Math.sin(4 * T), 108, 37, "Bańka!", tdMousePower, { violet: 1 });
+  else tdBtn(VW - 116, y, 108, 36, TD.mode === "wave" ? "Bańka użyta" : "Trwa fala…", null, { off: 1, fs: 12 });
   if (TD.mode === "build" && !TD.menu && TD.wave < TD.L.waves) tdWavePreview(y - 40);
   // komunikat w dymku, jak podpowiedzi w pozostałych biomach
   if (TD.msg) {
@@ -1896,12 +1964,13 @@ function tdHUD() {
     ctx.font = TDF(700, 13);
     const w = Math.min(VW - 16, ctx.measureText(m.s).width + 32);
     ctx.fillStyle = TDUI.card;
-    rr((VW - w) / 2, 48, w, 30, 15);
+    const my = boss ? 74 : 48; // pod paskiem bossa
+    rr((VW - w) / 2, my, w, 30, 15);
     ctx.fill();
     ctx.fillStyle = TDUI.title;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText(m.s, VW / 2, 63.5, VW - 30);
+    ctx.fillText(m.s, VW / 2, my + 15.5, VW - 30);
     ctx.textBaseline = "alphabetic";
     ctx.globalAlpha = 1;
   }
@@ -2201,6 +2270,7 @@ function drawTD() {
   ctx.restore();
   if (!TD.L) return void tdDrawSelect();
   tdStatic(f);
+  tdSideShade(f);
   ctx.save();
   ctx.translate(f.mx, f.my);
   ctx.scale(f.sc, f.sc);
