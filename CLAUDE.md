@@ -44,8 +44,8 @@ Ten plik czyta Claude na początku pracy. Dzięki niemu otwiera tylko potrzebne 
 | `js/21_statystyki_skorki.js` | licznik serów i podejść, skórki myszki |
 | `js/22_borsuk_handlarz.js` | borsuk-handlarz (VENDOR): mapa, płaszcz, sakiewki, okno handlu |
 | `js/23_piraci_pagoda.js` | poziomy: piracki i pagoda, stalaktyty, beczki, flaga, brama |
-| `js/24_podwodna_dane.js` | Podwodna twierdza: paleta TDC, wieże (TD_TOWERS), wrogowie (TD_EN), trzy mapy (TD_LEVELS), fale (tdWave), czapki-nagrody (TD_HATS), zapis TDS |
-| `js/25_podwodna_logika.js` | Podwodna twierdza: stan TD, trasy, ruch wrogów, strzały, miny, kryształy, fale, koniec gry i nagrody (updateTD) |
+| `js/24_podwodna_dane.js` | Podwodna twierdza: paleta TDC, wieże (TD_TOWERS, 5 poziomów; perłopław `fa` i mutacje z `mut: 1`), tabela łączenia (TD_MIX, tdMixOf), wrogowie (TD_EN, m.in. pancerz, leczenie), trzy mapy (TD_LEVELS), fale (tdWave), czapki-nagrody (TD_HATS), zapis TDS |
+| `js/25_podwodna_logika.js` | Podwodna twierdza: stan TD, trasy, ruch wrogów (trucizna, leczenie konika), strzały, miny, farma energii (tdFarm), łączenie wież (tdMergeStart/tdMerge), fale, koniec gry i nagrody (updateTD) |
 | `js/26_podwodna_wyglad.js` | Podwodna twierdza, część 1: stałe interfejsu (TDUI, TDF, tdTf), tło, ściany i dno, wyspy w stylu lawendowej wieży (tdMakeIsle/tdIsle), ścieżka, morskie dekoracje (korale, gorgonie, ukwiały, gąbki, rurkowce, wodorosty tdFrond), scena (tdScene), brama, kryształ-baza, myszka-strażniczka |
 | `js/26b_podwodna_wieze_hud.js` | Podwodna twierdza, część 2: wieże (tdTower), stworzenia (tdEnemy), algi, zator, ruiny, miny, kryształy energii, pociski, prądy i bąbelki, HUD w stylu starych biomów, menu budowy, wybór mapy, ekran końca, główna funkcja drawTD |
 | `js/27_podwodna_sterowanie.js` | Podwodna twierdza: dotyk i klawiatura (tdTap, tdKey), menu budowy, panel w menu gry, dźwięki i muzyka |
@@ -73,4 +73,6 @@ Ten plik czyta Claude na początku pracy. Dzięki niemu otwiera tylko potrzebne 
 - Zasady gry (okno `#rulesP` w `index.html`) mają dwie listy: `#rulesPlat` (platformówka) i `#rulesTD` (Podwodna twierdza); przycisk „Zasady gry” pokazuje tę dla aktualnego biomu. Przy zmianie mechaniki zaktualizuj odpowiednią listę.
 - Strona menu „Dodatkowe tryby” (`.mpan.mX`, zakładka „✨ Tryby”) zbiera tryby, które nie zmieniają mapy ani nie wprowadzają nowej mechaniki (wieża dnia, wyzwanie czaszki) – każdy z krótkim opisem. Nowe takie tryby dopisuj tam, nie na stronę Graj. Biomy i Podwodna twierdza zostają na stronie Graj.
 - Wieża dnia i combo: `28_dzien_combo.js`. Modyfikatory dnia działają przez `dm("g" | "wind" | "mist" | "petal" | "bounce" | "combo")` w `update()` (`10_logika_gry.js`); poza wieżą dnia zwraca 1. Mimika: `drawMouse` woła `drawFace`, a licznik bezczynności `P.idle` liczy się na końcu `update()`.
+- Podwodna twierdza – energia ◆: +1 za falę i perłopławy (tdFarm, tylko w czasie fali); kryształów do zbierania na mapie już nie ma. Łączenie: wieża → „Połącz” → dotknięcie sąsiedniej (TD.merge), koszt TD_MERGE=10◆, odległość TD_MERGE_D. Mutacje rysuje tdTowerMore w `26b`.
+- Ekran wygranej platformówki (`#ov`) ma przycisk `#winMenu`, ekran końca TD – przycisk „☰ Menu”.
 - Czapki z 7. polem = 1 w `HDB` to nagrody z Podwodnej twierdzy – nie wypadają ze skrzyń ani wyzwań.

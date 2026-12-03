@@ -119,6 +119,55 @@ const SKINS = [
     kimono: 1,
   },
   {
+    id: "mieta",
+    n: "Miętowa pianka",
+    d: "Chłodne, miętowe futerko jak lody pistacjowe.",
+    p: 180,
+    body: "#CDEFE0",
+    ear: "#B5E3CF",
+    inner: "#F2B3C0",
+    tail: "#9ED8BE",
+    feet: "#F2B3C0",
+    belly: "#E9F8F0",
+  },
+  {
+    id: "tygrys",
+    n: "Tygrysek",
+    d: "Pomarańczowe futro w ciemne paski. Groźna, ale tylko z wyglądu.",
+    p: 280,
+    body: "#F2A659",
+    ear: "#E08E44",
+    inner: "#F7C0B0",
+    tail: "#E08E44",
+    feet: "#F7C0A6",
+    belly: "#FBE3C6",
+    stripes: "#5A3A2E",
+  },
+  {
+    id: "truskawka",
+    n: "Truskaweczka",
+    d: "Czerwona jak truskawka, z pestkami i zielonym listkiem.",
+    p: 260,
+    body: "#F0607A",
+    ear: "#E04E69",
+    inner: "#FFC2CF",
+    tail: "#E04E69",
+    feet: "#FFB0C0",
+    seeds: "#FFE9A0",
+  },
+  {
+    id: "panda",
+    n: "Panda",
+    d: "Biało-czarna jak mała panda z bambusowego lasu.",
+    p: 320,
+    body: "#F7F5F2",
+    ear: "#3E3A48",
+    inner: "#5A5566",
+    tail: "#3E3A48",
+    feet: "#3E3A48",
+    panda: "#3E3A48",
+  },
+  {
     id: "zlota",
     n: "Złota legenda",
     d: "Najrzadsza skórka – lśni jak złoty ser!",
@@ -168,39 +217,90 @@ function skinOverlay(t) {
     ctx.restore();
   }
   if (t.kimono) {
+    // Kimono okrywa tylko tułów (od kołnierza do tyłu), żeby wzór nie wchodził na buzię i oczy
+    const KIM = new Path2D("M40 60 L112 70 C104 92 102 114 112 150 L40 150 Z");
+    (ctx.save(), ctx.clip(BODY), ctx.clip(KIM), (ctx.fillStyle = "#E9799A"), ctx.fillRect(40, 60, 90, 90));
+    // kwiaty wiśni na materiale
+    for (const [t, l, e] of [
+      [72, 100, 1],
+      [92, 90, 0.8],
+      [80, 124, 0.9],
+      [100, 116, 0.7],
+      [66, 120, 0.7],
+    ]) {
+      ctx.fillStyle = "#FBD3E0";
+      for (let c = 0; c < 5; c++) {
+        const o = 1.2566 * c - 1.57;
+        circ(t + 3.4 * e * Math.cos(o), l + 3.4 * e * Math.sin(o), 2.4 * e);
+      }
+      ((ctx.fillStyle = "#F2C14E"), circ(t, l, 1.2 * e));
+    }
+    // obi: szeroki pas w talii z cienkim złotym sznurkiem
+    ((ctx.fillStyle = "#B8304A"),
+      ctx.fillRect(84, 60, 13, 90),
+      (ctx.fillStyle = "#F2C14E"),
+      ctx.fillRect(89.5, 60, 2.2, 90),
+      ctx.restore());
+    // biały kołnierz wzdłuż przodu kimona
     (ctx.save(),
       ctx.clip(BODY),
-      (ctx.fillStyle = "#C8344C"),
+      (ctx.strokeStyle = "#FFF6F2"),
+      (ctx.lineWidth = 5),
+      (ctx.lineCap = "round"),
       ctx.beginPath(),
-      ctx.moveTo(60, 112),
-      ctx.lineTo(160, 100),
-      ctx.lineTo(160, 116),
-      ctx.lineTo(60, 128),
-      ctx.closePath(),
-      ctx.fill(),
-      (ctx.fillStyle = "#F2C14E"),
+      ctx.moveTo(112, 70),
+      ctx.bezierCurveTo(104, 92, 102, 114, 112, 150),
+      ctx.stroke(),
+      (ctx.strokeStyle = "#B8304A"),
+      (ctx.lineWidth = 1.6),
       ctx.beginPath(),
-      ctx.moveTo(60, 118),
-      ctx.lineTo(160, 106),
-      ctx.lineTo(160, 109),
-      ctx.lineTo(60, 121),
-      ctx.closePath(),
-      ctx.fill());
-    for (const [t, l] of [
-      [78, 94],
-      [118, 90],
-      [96, 136],
-      [132, 130],
-      [70, 140],
+      ctx.moveTo(109, 70),
+      ctx.bezierCurveTo(101, 92, 99, 114, 109, 150),
+      ctx.stroke(),
+      ctx.restore());
+  }
+  if (t.stripes) {
+    // tygrysie paski na grzbiecie
+    (ctx.save(), ctx.clip(BODY), (ctx.fillStyle = t.stripes));
+    for (const [x, w] of [
+      [70, 5],
+      [84, 6],
+      [99, 6],
+      [114, 5],
     ]) {
-      ctx.fillStyle = "#F2A6BC";
-      for (let e = 0; e < 5; e++) {
-        const c = 1.2566 * e;
-        circ(t + 3.6 * Math.cos(c), l + 3.6 * Math.sin(c), 2.6);
-      }
-      ((ctx.fillStyle = "#F2C14E"), circ(t, l, 1.4));
+      ctx.beginPath();
+      ctx.moveTo(x - w, 78);
+      ctx.quadraticCurveTo(x + 4, 96, x - 2, 112);
+      ctx.lineTo(x + 2, 112);
+      ctx.quadraticCurveTo(x + 8, 96, x + w, 78);
+      ctx.closePath();
+      ctx.fill();
     }
     ctx.restore();
+  }
+  if (t.seeds) {
+    // truskawkowe pestki i zielony listek na czubku
+    (ctx.save(), ctx.clip(BODY), (ctx.fillStyle = t.seeds));
+    for (const [x, y] of [
+      [72, 98],
+      [86, 92],
+      [100, 98],
+      [78, 112],
+      [94, 110],
+      [110, 118],
+      [70, 124],
+      [86, 126],
+      [102, 130],
+      [118, 128],
+    ])
+      ell(x, y, 1.3, 2, 0.3);
+    ctx.restore();
+    ctx.fillStyle = "#6CBF5A";
+    for (const a of [-0.7, 0, 0.7]) ell(84 + 9 * Math.sin(a), 84 - 4 * Math.cos(a), 6, 2.6, a + 1.57);
+  }
+  if (t.panda) {
+    // czarna łatka wokół oka i czarne „siodełko” na plecach
+    (ctx.save(), ctx.clip(BODY), (ctx.fillStyle = t.panda), ell(134, 104, 11, 9.5, 0.3), ell(80, 96, 22, 16, -0.2), ctx.restore());
   }
   if (
     (t.spots &&

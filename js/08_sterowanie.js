@@ -121,4 +121,8 @@ function clearInput() {
   }),
   (document.getElementById("again").onclick = () => {
     (resetLevel(), (playT = T));
+  }),
+  // po ukończeniu biomu: powrót do menu (poziom zaczyna się od nowa, jak przy „Jeszcze raz”)
+  (document.getElementById("winMenu").onclick = () => {
+    (resetLevel(), openMenu("start"));
   }));
