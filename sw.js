@@ -1,5 +1,5 @@
 // Fasolka – działanie offline. Zmień numer wersji przy każdej aktualizacji gry.
-const VERSION = 'fasolka-2.1.9';
+const VERSION = 'fasolka-2.1.10';
 const FILES = [
   './',
   './index.html',
@@ -39,6 +39,7 @@ const FILES = [
   './js/24_podwodna_dane.js',
   './js/25_podwodna_logika.js',
   './js/26_podwodna_wyglad.js',
+  './js/26b_podwodna_wieze_hud.js',
   './js/27_podwodna_sterowanie.js',
   './js/99_start.js'
 ];
