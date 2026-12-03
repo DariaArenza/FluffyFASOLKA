@@ -75,6 +75,7 @@ function tdStart(levelIndex) {
     seenTip = !!localStorage.getItem("fasolka_td_tip");
     localStorage.setItem("fasolka_td_tip", "1");
   } catch (err) {}
+  tdSfx("start");
   tdMsg(seenTip ? L.name + " – postaw wieże i zacznij falę!" : "Dotknij kamiennego kręgu, aby postawić wieżę", 4);
 }
 function tdToSelect() {
@@ -278,6 +279,7 @@ function tdUpdShots(dt) {
         for (const e of TD.enemies) if (e.hp > 0 && Math.hypot(e.x - s.tx, e.y - s.ty) < s.spl) tdHit(e, s.dmg);
         TD.rings.push({ k: "spl", x: s.tx, y: s.ty, r: s.spl, t: 0, max: 0.35 });
         tdFx(s.tx, s.ty, "#F7A8C9", 6);
+        tdSfx("spl");
       }
       continue;
     }
@@ -296,6 +298,7 @@ function tdUpdShots(dt) {
         e.slow = Math.max(e.slow, s.sd);
         e.slowF = Math.min(e.slowF, s.slow);
         tdFx(e.x, e.y, "#CFEFFF", 4, true);
+        tdSfx("slow");
       } else tdFx(e.x, e.y, TDC.crysL, 4);
       continue;
     }
@@ -322,7 +325,11 @@ function tdUpdMines() {
 
 // ---------- przebieg gry ----------
 function tdSim(dt) {
-  for (const c of TD.crys) c.ch = Math.min(1, c.ch + dt / 22);
+  for (const c of TD.crys) {
+    const was = c.ch;
+    c.ch = Math.min(1, c.ch + dt / 22);
+    if (was < 1 && c.ch >= 1) tdSfx("ready");
+  }
   for (const w of TD.towers) w.anim = Math.max(0, w.anim - 3 * dt);
   if (TD.mode !== "wave") return;
   if (TD.queue.length && (TD.queueT -= dt) <= 0) {
@@ -378,7 +385,7 @@ function tdEnd(win) {
   TD.shots = [];
   if (win) {
     TD.joy = 99;
-    sfx("win");
+    tdSfx("win");
   } else {
     TD.fear = 99;
     tdSfx("lose");
@@ -387,8 +394,8 @@ function tdEnd(win) {
 
 // ---------- akcje gracza ----------
 function tdPay(coins, energy) {
-  if (TD.coins < coins) return void tdMsg("Za mało monet", 1.4), false;
-  if (TD.en < energy) return void tdMsg(energy > 1 ? `Potrzeba ${energy} energii – zbieraj kryształy` : "Za mało energii – zbieraj kryształy", 1.8), false;
+  if (TD.coins < coins) return void (tdMsg("Za mało monet", 1.4), tdSfx("nope")), false;
+  if (TD.en < energy) return void tdSfx("nope"), void tdMsg(energy > 1 ? `Potrzeba ${energy} energii – zbieraj kryształy` : "Za mało energii – zbieraj kryształy", 1.8), false;
   TD.coins -= coins;
   TD.en -= energy;
   TD.menu = null;
@@ -468,8 +475,7 @@ function tdMousePower() {
     localStorage.setItem("fasolka_td_pow", "1");
   } catch (err) {}
   tdMsg("Bańka ochronna!", 1.4);
-  tdSfx("ba");
-  tdSfx("upg");
+  tdSfx("power");
 }
 function tdCollect(c) {
   c.ch = 0;
@@ -499,6 +505,7 @@ function tdAmbUpd(dt) {
   // Rzadki gość w tle: żółw albo płaszczka-olbrzym powoli przepływa przez wodę
   if (!A.big && (A.bigT -= dt) <= 0) {
     const dir = Math.random() < 0.5 ? 1 : -1;
+    tdSfx("whale");
     A.big = { x: dir > 0 ? -70 : TD_W + 70, y: 80 + 440 * Math.random(), v: dir * (9 + 5 * Math.random()), k: Math.random() < 0.6 ? "turtle" : "manta", s: 0.9 + 0.4 * Math.random() };
   }
   if (A.big) {

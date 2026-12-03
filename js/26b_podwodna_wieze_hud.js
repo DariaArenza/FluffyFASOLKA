@@ -823,7 +823,7 @@ function tdHUD() {
   ctx.fillStyle = TDUI.sub;
   ctx.font = TDF(600, 10);
   ctx.fillText(TD.mode === "wave" ? `wrogów: ${TD.enemies.length + TD.queue.length}` : "przerwa", 104, y + 29);
-  tdBtn(VW - 166, y, 44, 36, "x" + TD.speed, () => (TD.speed = TD.speed === 1 ? 2 : 1), { on: TD.speed === 2 });
+  tdBtn(VW - 166, y, 44, 36, "x" + TD.speed, () => ((TD.speed = TD.speed === 1 ? 2 : 1), tdSfx("fast")), { on: TD.speed === 2 });
   if (TD.mode === "build") tdBtn(VW - 116, y - 1 + Math.sin(5 * T), 108, 37, "▶ Fala " + (TD.wave + 1), tdStartWave, { primary: 1 });
   // w czasie fali: moc myszki (bańka dla wszystkich wrogów, raz na falę)
   else if (TD.mode === "wave" && TD.power) tdBtn(VW - 116, y - 1 + 0.8 * Math.sin(4 * T), 108, 37, "Bańka!", tdMousePower, { violet: 1 });
