@@ -52,7 +52,7 @@ Ten plik czyta Claude na początku pracy. Dzięki niemu otwiera tylko potrzebne 
 | `img/tlo_lawenda.webp` | tło z referencji – lawendowy biom (30%, paralaksa) |
 | `img/tlo_wisnia.webp` | tło z referencji – wiśniowy ogród (40%, paralaksa) |
 | `img/kielich.png` | grafika kielicha-platformy w lawendowym biomie |
-| `img/tlo_podwodna.webp` | tło z referencji – Podwodna twierdza (45%, lekki ruch) |
+| `img/tlo_podwodna.webp` | tło z referencji – Podwodna twierdza (35%, lekki ruch) |
 | `sw.js` | działanie offline, numer wersji |
 | `render.yaml` | ustawienia Render (strona statyczna) |
 
@@ -64,6 +64,6 @@ Ten plik czyta Claude na początku pracy. Dzięki niemu otwiera tylko potrzebne 
 - Kielich-platforma: `drawPetal`; dzwonek-trampolina: `drawBell` – oba w `12_rysowanie_mapy.js`
 - Układ mapy (platformy, sery, przeszkody): `02_poziom_przeszkody.js`, `05_generowanie_mapy.js`
 - Podwodna twierdza (BI=2) to osobny tryb: `update()` i `draw()` od razu oddają sterowanie do `updateTD()` / `drawTD()`, a dotyk i klawisze do `tdTap()` / `tdKey()`. Kod platformówki w tym biomie się nie wykonuje. Mapy projektuje się w przestrzeni 360×640 (`TD_LEVELS` w `24_podwodna_dane.js`).
-- Podwodna twierdza jest w widoku z boku jak platformówka: trasa to kamienny chodnik na wierzchu skał (TD_WALK px pod linią trasy), stworzenia płyną nad nim (tdLift), pionowe odcinki to schody na filarach.
+- Podwodna twierdza jest w widoku 3/4 (jak w referencji): różowe podesty widziane z góry z niską ścianą skały pod spodem (tdIsle z polem top), trasa z płyt leży na podestach, zejścia między piętrami to różowe rampy ze stopniami.
 - Podwodna twierdza ma wyłącznie morski motyw: zamiast trawy i liści – różowy nalot (TDC.crust), pąkle, wodorosty, korale.
 - Czapki z 7. polem = 1 w `HDB` to nagrody z Podwodnej twierdzy – nie wypadają ze skrzyń ani wyzwań.

@@ -19,9 +19,9 @@ function tdBuildRoute(points) {
 function tdCurRoute() {
   return TD.st.ruins && TD.routeB ? TD.routeB : TD.routeA;
 }
-// Stworzenia płyną tuż nad chodnikiem: środek uniesiony o tyle (meduzy unoszą się same).
+// Stworzenia płyną tuż nad płytami trasy: środek uniesiony o tyle (meduzy unoszą się same).
 function tdLift(type) {
-  return TD_EN[type].fly ? 0 : Math.round(TD_EN[type].r * 0.7);
+  return TD_EN[type].fly ? 0 : Math.round(TD_EN[type].r * 0.4);
 }
 // Ustawia x, y wroga oraz rodzaj odcinka (k), na którym jest, według przebytej drogi e.d.
 function tdPosAt(e) {

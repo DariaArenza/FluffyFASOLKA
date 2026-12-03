@@ -90,8 +90,6 @@ const TD_TOWERS = {
   },
 };
 const TD_TORD = ["kr", "ko", "ba", "st"];
-// Chodnik leży tyle pikseli poniżej linii trasy (stworzenia płyną nad nim)
-const TD_WALK = 10;
 // Wrogowie: hp, sp – prędkość (px/s), gold – nagroda, r – promień, lives – ile żyć zabiera, fly – omija algi i miny,
 // stun – [co ile s, zasięg, czas ogłuszenia wież]
 const TD_EN = {
