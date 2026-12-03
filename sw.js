@@ -12,6 +12,7 @@ const FILES = [
   './img/tlo_wisnia.webp',
   './img/kielich.png',
   './img/tlo_podwodna.webp',
+  './img/tlo_grzyby.webp',
   './js/00_podstawy.js',
   './js/01_ksztalty_rosliny.js',
   './js/02_poziom_przeszkody.js',
