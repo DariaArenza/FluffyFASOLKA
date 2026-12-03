@@ -33,6 +33,7 @@ function die(t) {
       burst(P.x + 12, P.y + 11, 18, "mist" === t ? "#E6DCFF" : "#B04E8A", 170, 300, 60),
       sfx("die"),
       buzz(40),
+      comboEnd(!1),
       CHAL && "mist" === t && chalFail());
   }
 }
@@ -49,7 +50,7 @@ function update(t) {
       trans.t >= 0.25 && !trans.done && ((trans.done = 1), "fn" === trans.dir && trans.fn()),
       void (trans.t >= 0.5 && (trans = null))
     );
-  if (SL) return void updateSL(t);
+  if (SL) return ((P.idle = 0), void updateSL(t));
   (P.inv > 0 && (P.inv -= t), updateHogs(t));
   for (const t of lifts) {
     const l = t.y0 + (t.y1 - t.y0) * (0.5 - 0.5 * Math.cos(T * t.sp + t.ph));
@@ -175,7 +176,7 @@ function update(t) {
     const l = blowers.some(
       (t) => Math.abs(P.x + P.w / 2 - t.x) < 15 && P.y + P.h <= t.y + 2 && P.y + P.h > t.y - t.h,
     );
-    ((P.vy += G * t * (P.vy < 0 && !c && !l ? 2.2 : 1)),
+    ((P.vy += G * dm("g") * t * (P.vy < 0 && !c && !l ? 2.2 : 1)),
       (P.vy = Math.min(P.vy, 780)),
       (P.glide = 0),
       up("glide") && c && !P.onG && P.vy > 85 && ((P.vy = 85), (P.glide = 1)));
@@ -224,7 +225,7 @@ function update(t) {
     for (const l of winds)
       P.y < l.y0 &&
         P.y > l.y1 &&
-        (2 === windState(l) && (P.x += 62 * l.dir * t * (P.onG ? 0.55 : 1)),
+        (2 === windState(l) && (P.x += 62 * dm("wind") * l.dir * t * (P.onG ? 0.55 : 1)),
         tip("wind", "Wiatr! Białe smugi pokazują, skąd wieje"));
     let o = edgeL(P.y) - 6,
       i = edgeR(P.y) - P.w + 6;
@@ -260,7 +261,7 @@ function update(t) {
         t.petal &&
           "ok" === t.st &&
           ((t.st = "shake"),
-          (t.tm = up("light") ? 1.4 : 0.6),
+          (t.tm = (up("light") ? 1.4 : 0.6) * dm("petal")),
           tip("petal", "Płatek zaraz spadnie – skacz dalej!")));
     }
   }
@@ -324,7 +325,7 @@ function update(t) {
       P.y + P.h <= t.y - 6 &&
       P.x + P.w > t.x - 18 &&
       P.x < t.x + 18 &&
-      ((P.vy = t.v || -830),
+      ((P.vy = (t.v || -830) * dm("bounce")),
       (P.onG = !1),
       (t.sq = 1),
       t.bell && tip("bell", "Kwiat wybija wyżej niż grzyb!"),
@@ -360,25 +361,26 @@ function update(t) {
       tip("shophint", "Na lewo stoi domek wiewiórki – idź w lewo, by zajrzeć do sklepu!"),
     o !== nearSq && ((nearSq = o), ($("shopBtn").style.display = "none")),
     mistEnabled && !mist.on && P.y < 2520 && tip("mist", BD.mistTxt.replace("!", "") + " – wspinaj się!"),
-    (mistEnabled || CHAL) && !mist.on && P.y < 2520 && (mist.on = !0),
+    (mistEnabled || CHAL || DAILY) && !mist.on && P.y < 2520 && (mist.on = !0),
     mist.on)
   ) {
     const l = Math.max(0, (2600 - mist.y) / 2390);
-    ((mist.y -= (9 + 9 * l) * t * (up("calm") ? 0.7 : 1) * (CHAL ? 1.9 : 1)),
+    ((mist.y -= (9 + 9 * l) * t * (up("calm") ? 0.7 : 1) * (CHAL ? 1.9 : 1) * dm("mist")),
       (mist.y = Math.min(mist.y, P.y + VH * (CHAL ? 0.8 : 0.92))),
       P.y + P.h > mist.y + 14 && die("mist"));
   }
   const i = P.x + P.w / 2,
     a = P.y + P.h / 2;
-  up("mag") && magPull(cheeses, i, a, t);
+  (up("mag") && magPull(cheeses, i, a, t), comboTick(t));
   for (const t of cheeses)
     !t.got &&
       Math.abs(t.x - i) < 17 &&
       Math.abs(t.y - a) < 19 &&
       ((t.got = !0),
-      addRun(1),
-      burst(t.x, t.y, 10, "#FFE27A", 110, 150, 30),
-      sfx("cheese"),
+      addRun(t.gold ? 3 : 1),
+      burst(t.x, t.y, t.gold ? 22 : 10, "#FFE27A", 110, 150, 30),
+      comboHit(t),
+      t.gold && (goldSfx(), ftx.push({ x: t.x, y: t.y - 20, t: 0, s: `Złoty ser ${goldGot()}/${DAILY_GOLD}` })),
       buzz(10),
       (P.joy = 0.45),
       P.onG && (P.sq = -0.35),
@@ -409,7 +411,7 @@ function update(t) {
       (cp.x === l.x && cp.y === l.y) || ((cp = l), saveProgress());
     }
   if (Math.abs(goal.x - i) < 22 && Math.abs(goal.y - a) < 42) {
-    if (((won = !0), (bloomT = T), (finalT = runT), CHAL)) {
+    if (((won = !0), (bloomT = T), (finalT = runT), comboEnd(!0), dailyFinish(), CHAL)) {
       setChalOn(!1);
       try {
         localStorage.removeItem("fasolka_chal" + SK);
@@ -429,7 +431,9 @@ function update(t) {
   }
   ((P.runPh += Math.abs(P.vx) * t * 0.09),
     (P.sq += (0 - P.sq) * Math.min(1, 12 * t)),
-    (bestH = Math.max(bestH, 2600 - P.y)));
+    (bestH = Math.max(bestH, 2600 - P.y)),
+    // licznik bezczynności dla mimiki (rozglądanie się, ziewanie, drzemka)
+    (P.idle = P.onG && !e && !c && !P.climb ? (P.idle || 0) + t : 0));
 }
 (($("bExport").onclick = () => openSave("ex")),
   ($("bImport").onclick = () => openSave("im")),
@@ -527,7 +531,7 @@ function showWin() {
       (!c || l < c) && (localStorage.setItem("fasolka_best" + SK, l), (c = l)));
   } catch (t) {}
   ((document.getElementById("stats").innerHTML =
-    `<div class="stars">${e.map((t) => (t ? "★" : '<span class="off">★</span>')).join("")}</div><div class="tags"><span class="tag">${ICO.cheese}${t}/${cheeses.length}</span><span class="tag">${ICO.clock}${l} s</span>${c ? `<span class="tag">★ rekord ${c} s</span>` : ""}</div><div class="pack">🎒 Do mysiego plecaka: <b>+${WONC}</b> sera · razem <b>${CHW}</b></div><div class="keys">★ meta · ★ cały ser · ★ czas < ${TIME_GOAL} s${runAssist ? " (bez podwójnego skoku i tarczy)" : ""}</div>`),
+    `<div class="stars">${e.map((t) => (t ? "★" : '<span class="off">★</span>')).join("")}</div><div class="tags"><span class="tag">${ICO.cheese}${t}/${cheeses.length}</span><span class="tag">${ICO.clock}${l} s</span>${c ? `<span class="tag">★ rekord ${c} s</span>` : ""}</div><div class="pack">🎒 Do mysiego plecaka: <b>+${WONC}</b> sera · razem <b>${CHW}</b>${CMB.best >= 3 ? ` · najlepsze combo x${CMB.best}` : ""}</div>${dailyWinHtml()}<div class="keys">★ meta · ★ cały ser · ★ czas < ${TIME_GOAL} s${runAssist ? " (bez podwójnego skoku i tarczy)" : ""}</div>`),
     ($("nextB").style.display = ""),
     ($("nextB").innerHTML =
       BI < BIOMES.length - 1

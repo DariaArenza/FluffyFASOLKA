@@ -102,6 +102,9 @@ function refreshMenu() {
   try {
     refreshChal();
   } catch (t) {}
+  try {
+    refreshDaily();
+  } catch (t) {}
   (($("bPlay").querySelector("span").textContent =
     "start" !== menuMode ? "Wróć do gry" : hasSave ? "Kontynuuj" : "Graj"),
     ($("rstWrap").style.display = "start" !== menuMode || hasSave ? "" : "none"),

@@ -80,6 +80,9 @@ function loadProgress() {
 function resetLevel() {
   (clearSave(),
     setChalOn(!1),
+    setDailyOn(0),
+    (CMB.n = CMB.left = CMB.best = 0),
+    (P.idle = 0),
     (chalFailing = 0),
     cheeses.forEach((t) => (t.got = !1)),
     crystals.forEach((t) => (t.got = !1)),

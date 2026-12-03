@@ -1034,6 +1034,38 @@ canvas {
   border-color: #2e2248;
   justify-content: center;
 }
+.btn.daily {
+  width: 100%;
+  margin-top: 8px;
+  background: linear-gradient(135deg, #f7c844, #f0a35a);
+  color: #5a3a12;
+  border-color: #d98f2c;
+  justify-content: center;
+}
+.btn.daily .ic {
+  background: rgba(255, 255, 255, 0.35);
+}
+.btn.daily.arm {
+  background: #d9577e;
+  border-color: #b04a6a;
+  color: #fff;
+}
+.btn.daily.lock {
+  background: #e8d9a8;
+  border-color: #d8c48a;
+  color: #8a6a2a;
+  cursor: default;
+}
+.dwin {
+  margin: 8px 0 4px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: #fff4d6;
+  color: #7a5414;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: center;
+}
 .btn.chal .ic {
   background: rgba(255, 255, 255, 0.14);
 }
