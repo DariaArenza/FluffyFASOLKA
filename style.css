@@ -718,6 +718,7 @@ canvas {
 }
 .mgrid {
   display: flex;
+  flex-wrap: wrap;
   gap: 18px;
   align-items: stretch;
   justify-content: center;
@@ -883,7 +884,7 @@ canvas {
   border: 0;
   background: transparent;
   border-radius: 999px;
-  padding: 8px 12px;
+  padding: 8px 9px;
   font:
     800 12.5px -apple-system,
     Roboto,
@@ -1079,6 +1080,71 @@ canvas {
   border-color: #a79cbd;
   color: #fff;
   cursor: default;
+}
+/* strona „Dodatkowe tryby” */
+.card.side.mX .ribbon.sm {
+  width: 200px;
+}
+.mintro {
+  font-size: 12px;
+  color: #6e6490;
+  line-height: 1.4;
+  text-align: center;
+}
+.mode {
+  margin-top: 10px;
+  padding: 9px 10px 8px;
+  border-radius: 14px;
+  background: #f6f1fc;
+  text-align: left;
+}
+.mode.daily {
+  background: #fff4d6;
+}
+.mode .mh {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mode .mh i {
+  font-style: normal;
+  font-size: 16px;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-radius: 9px;
+}
+.mode .mh b {
+  font-size: 13.5px;
+  color: #5b4a8e;
+}
+.mode.daily .mh b {
+  color: #8a5a12;
+}
+.mode p {
+  margin: 6px 0 0;
+  font-size: 11.5px;
+  color: #6e6490;
+  line-height: 1.38;
+}
+.mode.daily p {
+  color: #7a5414;
+}
+.btn.daily,
+.btn.chal {
+  font-size: 12.5px;
+  padding: 4px 12px 4px 4px;
+  gap: 6px;
+}
+.btn.daily .ic,
+.btn.chal .ic {
+  width: 22px;
+  height: 22px;
+  font-size: 12px;
 }
 .cinfo {
   font-size: 11px;

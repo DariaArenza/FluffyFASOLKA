@@ -173,6 +173,7 @@ function tdKey(e) {
 // Prawy panel menu gry (Przygoda) w tym biomie
 function tdMenuInfo() {
   for (const id of ["chalWrap", "rstWrap", "bMist"]) if ($(id)) $(id).style.display = "none";
+  if ($("modesTD")) $("modesTD").style.display = "";
   const won = TDS.won.filter(Boolean).length;
   $("minfo").innerHTML = `<span class="tag">🔱 ${won}/3 map</span><span class="tag">${ICO.hat}${discCount()}/${HATN}</span>`;
   $("msec").innerHTML =

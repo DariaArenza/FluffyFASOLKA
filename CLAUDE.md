@@ -18,7 +18,7 @@ Ten plik czyta Claude na początku pracy. Dzięki niemu otwiera tylko potrzebne 
 ## Pliki
 | Plik | Co zawiera |
 |---|---|
-| `index.html` | układ menu i okien (HTML), kolejność ładowania skryptów, mały skrypt błędów i rejestracja trybu offline |
+| `index.html` | układ menu i okien (HTML; menu ma 4 strony: Ustawienia, Graj, Przygoda, Dodatkowe tryby), kolejność ładowania skryptów, mały skrypt błędów i rejestracja trybu offline |
 | `style.css` | wygląd menu, okien, przycisków |
 | `js/00_podstawy.js` | płótno, skalowanie ekranu, jakość grafiki, biomy (BIOMES), paleta kolorów C |
 | `js/01_ksztalty_rosliny.js` | pomocnicze kształty (rr, circ, ell) i drobne rośliny: lawenda, kwiatki, paprocie, wisteria, trawa |
@@ -70,5 +70,6 @@ Ten plik czyta Claude na początku pracy. Dzięki niemu otwiera tylko potrzebne 
 - Podwodna twierdza ma wyłącznie morski motyw: zamiast trawy i liści – różowy nalot (TDC.crust), pąkle, wodorosty, korale.
 - Podwodna twierdza – dodatki: moc myszki (tdMousePower, dotknięcie myszki, przycisk „Bańka!” w dolnym pasku lub M, raz na falę, wrogowie w bańce na 3 s), zapowiedź fali (tdWavePreview), pełny zwrot za wieżę sprzedaną w tej samej przerwie (tdRefund), poświata wież na 3. poziomie, żółw/płaszczka w tle (TDamb.big), refleksy na podestach, rozbłysk bramy na starcie fali, pasek zdrowia bossa w HUD, kółko odliczania ogłuszenia na wieży, przygaszone boki ekranu (tdSideShade). Dźwięki: tdSfx w `27_podwodna_sterowanie.js` (m.in. power, spl, slow, ready, nope, start, fast, win, whale).
 - Zasady gry (okno `#rulesP` w `index.html`) mają dwie listy: `#rulesPlat` (platformówka) i `#rulesTD` (Podwodna twierdza); przycisk „Zasady gry” pokazuje tę dla aktualnego biomu. Przy zmianie mechaniki zaktualizuj odpowiednią listę.
+- Strona menu „Dodatkowe tryby” (`.mpan.mX`, zakładka „✨ Tryby”) zbiera tryby, które nie zmieniają mapy ani nie wprowadzają nowej mechaniki (wieża dnia, wyzwanie czaszki) – każdy z krótkim opisem. Nowe takie tryby dopisuj tam, nie na stronę Graj. Biomy i Podwodna twierdza zostają na stronie Graj.
 - Wieża dnia i combo: `28_dzien_combo.js`. Modyfikatory dnia działają przez `dm("g" | "wind" | "mist" | "petal" | "bounce" | "combo")` w `update()` (`10_logika_gry.js`); poza wieżą dnia zwraca 1. Mimika: `drawMouse` woła `drawFace`, a licznik bezczynności `P.idle` liczy się na końcu `update()`.
 - Czapki z 7. polem = 1 w `HDB` to nagrody z Podwodnej twierdzy – nie wypadają ze skrzyń ani wyzwań.
