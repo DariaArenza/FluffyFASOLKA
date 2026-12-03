@@ -1,6 +1,6 @@
 # Fasolka – mapa kodu (CLAUDE.md)
 
-Pionowa platformówka HTML o białej myszce w kształcie fasolki. Biomy: Lawendowa wieża (BI=0), Wiśniowy ogród (BI=1) i Podwodna twierdza (BI=2, tower defense).
+Pionowa platformówka HTML o białej myszce w kształcie fasolki. Biomy: Lawendowa wieża (BI=0), Wiśniowy ogród (BI=1) i Podwodna twierdza (BI=2, tower defense) i Grzybna nieskończoność (BI=3, skakanie bez końca jak Icy Tower).
 Ten plik czyta Claude na początku pracy. Dzięki niemu otwiera tylko potrzebne pliki zamiast całego kodu.
 
 ## Zasady pracy
@@ -51,6 +51,13 @@ Ten plik czyta Claude na początku pracy. Dzięki niemu otwiera tylko potrzebne 
 | `js/27_podwodna_sterowanie.js` | Podwodna twierdza: dotyk i klawiatura (tdTap, tdKey), menu budowy, panel w menu gry, dźwięki i muzyka |
 | `js/28_dzien_combo.js` | wieża dnia (DAILY, modyfikator DMOD i mnożnik dm(), złote sery, seria dni, nagrody), combo serów (CMB, comboHit/comboEnd, HUD), mimika myszki (faceMood, drawFace, faceTick – nieregularne mruganie, ziewanie, strach, drzemka, zdziwienie po dużym spadku P.wow, rumieńce po rzadkiej czapce P.blush) |
 | `js/29_slady_ruchu.js` | ślady ruchu: pyłek przy biegu, odciski łapek na platformach (PAWS), smuga przy szybowaniu na listku (GLT); trailsUpdate z update(), drawPaws/drawGlideTrail z draw() |
+| `js/30_grzyby_dane.js` | Grzybna nieskończoność: siły trampolin GL_TRV, serca, strefy GL_ZONES (glZone), pory dnia nieba GL_SKY i mieszanie palety glSky, zapis rekordu GLS (`fasolka_gl`) |
+| `js/31_grzyby_generator.js` | Grzybna nieskończoność: stan GL, glReset, generator rzędów (glRow – typy platform i przeszkód, wymuszona nauka nowej mechaniki na starcie strefy, „duże skoki” p.big/p.bx), glGen (dokładanie i sprzątanie) |
+| `js/32_grzyby_logika.js` | Grzybna nieskończoność: updateGL, fizyka myszki glPlayer (kopia stałych z 06), trampoliny/sprężyna/wybuch/pożeracz, przeszkody glHazards, kule glBalls, serca glHurt, piętra i combo glLand, kamera z auto-przewijaniem i mgła, koniec glOver, ekran końca glTap/glKey, menu glMenuInfo |
+| `js/33_grzyby_tlo.js` | Grzybna nieskończoność: paleta GLC, rysowane tło z porą dnia (gwiazdy, księżyc, słońce, wzgórza z ruinami, wielkie grzyby, mgła, pnie z latarniami i kryształami, świetliki) |
+| `js/34_grzyby_wyspy.js` | Grzybna nieskończoność: wyspy (glIsle), proporczyki co 10 pięter, start z łukiem i latarnią, huśtawka, chmura, znikająca platforma, pożerający grzyb |
+| `js/35_grzyby_przeszkody.js` | Grzybna nieskończoność: grzyb (glShroom), trampoliny, sprężyna, trujący grzyb, kłapiąca roślina, pnącze, wybuchowy grzyb, kolczasta kula, wznosząca chmura/mgiełka/rój (glAir), mgła zarodników (glMist) |
+| `js/36_grzyby_hud_dzwiek.js` | Grzybna nieskończoność: HUD, ekran końca (glEnd), główna funkcja drawGL, dźwięki glSfx, muzyka glMusicTick (noc moll → dzień dur), otoczenie glAmbTick (świerszcze/ptaki) |
 | `js/99_start.js` | uruchomienie gry i pętla loop() |
 | `img/tlo_lawenda.webp` | tło z referencji – lawendowy biom (30%, paralaksa) |
 | `img/tlo_wisnia.webp` | tło z referencji – wiśniowy ogród (40%, paralaksa) |
@@ -74,5 +81,6 @@ Ten plik czyta Claude na początku pracy. Dzięki niemu otwiera tylko potrzebne 
 - Strona menu „Dodatkowe tryby” (`.mpan.mX`, zakładka „✨ Tryby”) zbiera tryby, które nie zmieniają mapy ani nie wprowadzają nowej mechaniki (wieża dnia, wyzwanie czaszki) – każdy z krótkim opisem. Nowe takie tryby dopisuj tam, nie na stronę Graj. Biomy i Podwodna twierdza zostają na stronie Graj.
 - Wieża dnia i combo: `28_dzien_combo.js`. Modyfikatory dnia działają przez `dm("g" | "wind" | "mist" | "petal" | "bounce" | "combo")` w `update()` (`10_logika_gry.js`); poza wieżą dnia zwraca 1. Mimika: `drawMouse` woła `drawFace`, a licznik bezczynności `P.idle` liczy się na końcu `update()`.
 - Podwodna twierdza – energia ◆: +1 za falę i perłopławy (tdFarm, tylko w czasie fali); kryształów do zbierania na mapie już nie ma. Łączenie: wieża → „Połącz” → dotknięcie sąsiedniej (TD.merge), koszt TD_MERGE=10◆, odległość TD_MERGE_D. Mutacje rysuje tdTowerMore w `26b`.
+- Grzybna nieskończoność (BI=3) to osobny tryb jak Podwodna twierdza: `update()`/`draw()` oddają sterowanie do `updateGL()`/`drawGL()`, muzyka do `glMusicTick`. Ruch i skok są wspólne (K/TK z `08_sterowanie.js`), ale na ekranie końca dotyk i klawisze idą do `glTap`/`glKey`. Świat: ziemia startowa na y = 0, w górę y maleje; piętro = numer rzędu `p.n`. Ulepszenia wiewiórki tu nie działają, nie ma sekretów ani borsuka. Tło jest rysowane w kodzie (bez obrazka); kolory zmieniają się co 100 pięter (GL_SKY, przejście przez ostatnie 20 pięter setki). Ser z biegu trafia do plecaka w `glOver`.
 - Ekran wygranej platformówki (`#ov`) ma przycisk `#winMenu`, ekran końca TD – przycisk „☰ Menu”.
 - Czapki z 7. polem = 1 w `HDB` to nagrody z Podwodnej twierdzy – nie wypadają ze skrzyń ani wyzwań.
