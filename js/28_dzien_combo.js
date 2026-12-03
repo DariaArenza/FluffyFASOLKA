@@ -220,7 +220,7 @@ function sparkle(t, l, e) {
 }
 try {
   const t = +localStorage.getItem("fasolka_daily" + SK) || 0;
-  t && 2 !== BI && setDailyOn(t);
+  t && BI < 2 && setDailyOn(t);
 } catch (t) {}
 
 // ---------- Combo serów ----------

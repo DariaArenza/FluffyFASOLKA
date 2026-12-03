@@ -1,13 +1,13 @@
 // 00_podstawy.js — płótno, skalowanie ekranu, jakość grafiki, biomy (BIOMES), paleta kolorów C
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 // Wersja gry widoczna w menu – zawsze ta sama co VERSION w sw.js
-const GAME_VERSION = "fasolka-2.4.1";
+const GAME_VERSION = "fasolka-2.5.0";
 var needFar = !0,
   BI = 0;
 try {
   BI = +localStorage.getItem("fasolka_biome") || 0;
 } catch (t) {}
-(BI >= 0 && BI <= 2) || (BI = 0);
+(BI >= 0 && BI <= 3) || (BI = 0);
 var SK = BI ? "_" + BI : "";
 const BIOMES = [
     {
@@ -45,6 +45,18 @@ const BIOMES = [
       mistDot: "120,200,235",
       mistTxt: "",
       hz: "",
+    },
+    {
+      name: "Grzybna nieskończoność",
+      side: "#1B1745",
+      menu: "rgba(58,40,128,.6)",
+      acc: "#B27BEA",
+      accD: "#9A66D6",
+      rib: "#8C5BD0",
+      mist: [217, 198, 255],
+      mistDot: "200,160,240",
+      mistTxt: "Zarodniki tuż-tuż!",
+      hz: "zarodnikami",
     },
   ],
   BD = BIOMES[BI],

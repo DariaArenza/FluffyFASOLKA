@@ -35,6 +35,7 @@ const K = { left: 0, right: 0, jump: 0, jp: 0 },
       }))
     );
   if (2 === BI && !menuOpen) return void tdKey(t);
+  if (3 === BI && !menuOpen && GL.over) return void glKey(t);
   if (
     !menuOpen &&
     ("KeyE" === t.code || "Enter" === t.code || "ArrowDown" === t.code || "KeyS" === t.code) &&
@@ -70,6 +71,7 @@ function clearInput() {
   if ((t.preventDefault(), startAudio(), menuOpen)) return;
   if (VEND) return void vendTap((t.clientX - GX) / S, t.clientY / S);
   if (2 === BI) return void tdTap((t.clientX - GX) / S, t.clientY / S);
+  if (3 === BI && GL.over) return void glTap((t.clientX - GX) / S, t.clientY / S);
   if (ACT && actArmed() && !TK.jump) {
     const l = (t.clientX - GX) / S,
       e = t.clientY / S,

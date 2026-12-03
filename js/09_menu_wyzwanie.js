@@ -19,6 +19,7 @@ const $ = (t) => document.getElementById(t),
         .join("") +
       '<circle cx="15" cy="15" r="3" fill="#E86E9C"/></svg>',
     '<svg viewBox="0 0 30 30"><path d="M15 28V17M15 21l-6-6V9M15 19l6-6V7M9 13l-3-3M21 11l3-4" stroke="#F58DB8" stroke-width="3.2" stroke-linecap="round" fill="none"/><circle cx="9" cy="8" r="2.2" fill="#F58DB8"/><circle cx="21" cy="6" r="2.2" fill="#F58DB8"/><circle cx="6" cy="9.5" r="2" fill="#F58DB8"/><circle cx="24.5" cy="6.5" r="2" fill="#F58DB8"/><circle cx="25" cy="20" r="2.2" fill="#A9E6FA"/><circle cx="23" cy="25" r="1.4" fill="#A9E6FA"/></svg>',
+    '<svg viewBox="0 0 30 30"><circle cx="15" cy="13" r="12" fill="#B98BF0" opacity=".25"/><rect x="12" y="14" width="6" height="12" rx="3" fill="#F3E6F2"/><path d="M3 15a12 10 0 0 1 24 0z" fill="#F59AD0"/><path d="M15 5a12 10 0 0 1 12 10H15z" fill="#DB74B4"/><circle cx="9" cy="11" r="1.8" fill="#fff"/><circle cx="16" cy="8.5" r="1.4" fill="#fff"/><circle cx="21" cy="12" r="1.2" fill="#fff"/><path d="M6 27h18" stroke="#8FD448" stroke-width="3" stroke-linecap="round"/></svg>',
   ];
 function goBiome(t) {
   try {
@@ -61,8 +62,9 @@ function setAudio(t, l) {
     let e = null;
     try {
       e = localStorage.getItem("fasolka_best" + (l ? "_" + l : ""));
+      3 === l && (e = JSON.parse(localStorage.getItem("fasolka_gl") || "{}").best || null);
     } catch (t) {}
-    return `<button class="bio${l === BI ? " on" : ""}" data-i="${l}">${BIO_ICO[l]}<span>${t.name}</span><small>${e ? "rekord " + e + " s" : l === BI ? "tutaj jesteś" : 0 === l ? "pierwszy biom" : "nowy!"}</small></button>`;
+    return `<button class="bio${l === BI ? " on" : ""}" data-i="${l}">${BIO_ICO[l]}<span>${t.name}</span><small>${e ? "rekord " + e + (3 === l ? " pięter" : " s") : l === BI ? "tutaj jesteś" : 0 === l ? "pierwszy biom" : "nowy!"}</small></button>`;
   }).join("")),
   document.querySelectorAll(".bio").forEach(
     (t) =>
@@ -144,6 +146,7 @@ function refreshMenu() {
     ? "Lewa połowa – ruch · prawa – skok"
     : "← → lub A D – ruch · Spacja, ↑ lub W – skok<br>Esc lub P – menu · Enter – graj";
   2 === BI && tdMenuInfo();
+  3 === BI && glMenuInfo();
 }
 function openMenu(t) {
   ((menuMode = t), clearInput());
@@ -347,8 +350,9 @@ function renderWardrobe() {
   ($("bWard").onclick = () => openWardrobe()),
   ($("bRules").onclick = () => {
     // W Podwodnej twierdzy pokaż zasady tower defense, w pozostałych biomach – platformówki
-    $("rulesPlat").style.display = 2 === BI ? "none" : "";
+    $("rulesPlat").style.display = BI < 2 ? "" : "none";
     $("rulesTD").style.display = 2 === BI ? "" : "none";
+    $("rulesGL").style.display = 3 === BI ? "" : "none";
     showPop("rulesP");
   }),
   ($("mver").textContent = "wersja " + GAME_VERSION.replace("fasolka-", "")),

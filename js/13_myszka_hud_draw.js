@@ -314,6 +314,7 @@ function draw() {
   )
     return (drawVend(), void ctx.restore());
   if (2 === BI) return (drawTD(), void ctx.restore());
+  if (3 === BI) return (drawGL(), void ctx.restore());
   if (SL) return (drawSL(), drawTrans(), void ctx.restore());
   (drawBG(),
     1 === BI && ((ctx.fillStyle = "rgba(96,64,72,.10)"), ctx.fillRect(0, 0, VW, VH)),
