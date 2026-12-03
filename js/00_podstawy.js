@@ -80,6 +80,9 @@ function resize() {
 }
 let QUAL = 1;
 try {
+  // Jednorazowo przywróć pełną jakość (wcześniej raz obniżona zostawała na zawsze)
+  "2" !== localStorage.getItem("fasolka_qv") &&
+    (localStorage.removeItem("fasolka_q"), localStorage.setItem("fasolka_qv", "2"));
   QUAL = Math.max(0.6, Math.min(1, +localStorage.getItem("fasolka_q") || 1));
 } catch (t) {}
 let ftE = 16,
