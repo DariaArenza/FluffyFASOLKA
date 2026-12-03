@@ -168,7 +168,7 @@ function tdKey(e) {
     else tdStartWave();
   }
   if (k === "KeyM") tdMousePower();
-  if (k === "KeyF") TD.speed = TD.speed === 1 ? 2 : 1;
+  if (k === "KeyF") (TD.speed = TD.speed === 1 ? 2 : 1), tdSfx("fast");
 }
 // Prawy panel menu gry (Przygoda) w tym biomie
 function tdMenuInfo() {
@@ -232,6 +232,38 @@ function tdSfx(t) {
                                       : "lose" === t
                                         ? [440, 370, 311, 247].forEach((t, l) => n(t, 0.45, 0.06, "triangle", 0, 0.16 * l))
                                         : "tap" === t && n(660, 0.05, 0.03, "sine", 880);
+  // ---- dodatkowe dźwięki (czytelniej jako osobny słownik) ----
+  const more = {
+    // moc myszki: miękkie „wsss” i wznoszące się bąbelki
+    power: () => {
+      noiseHit(l, 0.5, 1800, 0.05);
+      n(220, 0.6, 0.06, "sine", 660);
+      [784, 988, 1175, 1568].forEach((f, i) => n(f, 0.18, 0.04, "sine", 1.5 * f, 0.12 + 0.07 * i));
+    },
+    // nasiono koralowe spada: mokry plusk
+    spl: () => (noiseHit(l, 0.12, 900, 0.05), n(180, 0.12, 0.04, "sine", 90)),
+    // bąbelek trafia i oblepia wroga
+    slow: () => (n(500, 0.1, 0.035, "sine", 1100), n(900, 0.08, 0.02, "sine", 1500, 0.05)),
+    // kryształ energii naładowany – cichy dzwoneczek
+    ready: () => (n(1568, 0.3, 0.025, "sine"), n(2093, 0.35, 0.018, "sine", 0, 0.08)),
+    // za mało monet / energii
+    nope: () => (n(260, 0.12, 0.05, "triangle", 220), n(196, 0.16, 0.05, "triangle", 170, 0.1)),
+    // wybór mapy / start obrony
+    start: () => [392, 523, 659].forEach((f, i) => (n(f, 0.35, 0.05, "triangle", 0, 0.09 * i), n(2 * f, 0.2, 0.012, "sine", 0, 0.09 * i))),
+    // przełączenie szybkości
+    fast: () => n(TD.speed === 2 ? 520 : 780, 0.1, 0.04, "sine", TD.speed === 2 ? 1040 : 390),
+    // podwodna fanfara wygranej
+    win: () => {
+      [523, 659, 784, 1046, 784, 1046, 1318].forEach((f, i) => n(f, i > 4 ? 0.6 : 0.25, 0.055, "triangle", 0, 0.11 * i));
+      [1568, 2093, 2637].forEach((f, i) => n(f, 0.4, 0.015, "sine", 0, 0.8 + 0.1 * i));
+    },
+    // śpiew wieloryba w oddali, gdy przepływa żółw albo wielka płaszczka
+    whale: () => {
+      n(196, 1.6, 0.03, "sine", 147, 0);
+      n(233, 1.4, 0.022, "sine", 294, 1.2);
+    },
+  }[t];
+  more && more();
 }
 const TDM_CH = [
     [146.83, 220, 261.63, 349.23],
