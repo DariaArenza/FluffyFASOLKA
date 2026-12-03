@@ -19,6 +19,10 @@ function tdBuildRoute(points) {
 function tdCurRoute() {
   return TD.st.ruins && TD.routeB ? TD.routeB : TD.routeA;
 }
+// Stworzenia płyną tuż nad chodnikiem: środek uniesiony o tyle (meduzy unoszą się same).
+function tdLift(type) {
+  return TD_EN[type].fly ? 0 : Math.round(TD_EN[type].r * 0.7);
+}
 // Ustawia x, y wroga oraz rodzaj odcinka (k), na którym jest, według przebytej drogi e.d.
 function tdPosAt(e) {
   const pts = e.route.pts;
@@ -27,7 +31,7 @@ function tdPosAt(e) {
     b = pts[e.seg + 1],
     f = Math.max(0, Math.min(1, (e.d - a.d) / Math.max(1e-4, b.d - a.d)));
   e.x = a.x + (b.x - a.x) * f;
-  e.y = a.y + (b.y - a.y) * f;
+  e.y = a.y + (b.y - a.y) * f - tdLift(e.t);
   e.k = b.k;
   e.dir = Math.sign(b.x - a.x);
 }

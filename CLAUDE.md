@@ -64,5 +64,6 @@ Ten plik czyta Claude na początku pracy. Dzięki niemu otwiera tylko potrzebne 
 - Kielich-platforma: `drawPetal`; dzwonek-trampolina: `drawBell` – oba w `12_rysowanie_mapy.js`
 - Układ mapy (platformy, sery, przeszkody): `02_poziom_przeszkody.js`, `05_generowanie_mapy.js`
 - Podwodna twierdza (BI=2) to osobny tryb: `update()` i `draw()` od razu oddają sterowanie do `updateTD()` / `drawTD()`, a dotyk i klawisze do `tdTap()` / `tdKey()`. Kod platformówki w tym biomie się nie wykonuje. Mapy projektuje się w przestrzeni 360×640 (`TD_LEVELS` w `24_podwodna_dane.js`).
+- Podwodna twierdza jest w widoku z boku jak platformówka: trasa to kamienny chodnik na wierzchu skał (TD_WALK px pod linią trasy), stworzenia płyną nad nim (tdLift), pionowe odcinki to schody na filarach.
 - Podwodna twierdza ma wyłącznie morski motyw: zamiast trawy i liści – różowy nalot (TDC.crust), pąkle, wodorosty, korale.
 - Czapki z 7. polem = 1 w `HDB` to nagrody z Podwodnej twierdzy – nie wypadają ze skrzyń ani wyzwań.

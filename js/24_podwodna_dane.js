@@ -12,9 +12,9 @@ const TDC = {
   rockD: "#463C8C",
   rockDD: "#352D70",
   // nalot z krasnorostów (różowy „mech” morski) na skałach
-  crust: "#E59AC4",
-  crustL: "#F7C9E0",
-  crustD: "#C47AAE",
+  crust: "#D99BCB",
+  crustL: "#EFC8E2",
+  crustD: "#B97FB0",
   path: "#DCD6F4",
   pathL: "#EDE9FC",
   pathE: "#B6ACE0",
@@ -46,7 +46,7 @@ const TD_TOWERS = {
       [70, 2],
     ],
     dmg: [16, 28, 46],
-    rng: [72, 80, 90],
+    rng: [95, 105, 115],
     rate: [0.9, 0.8, 0.7],
   },
   ko: {
@@ -58,7 +58,7 @@ const TD_TOWERS = {
       [75, 2],
     ],
     dmg: [7, 11, 17],
-    rng: [58, 62, 68],
+    rng: [82, 88, 95],
     rate: [1.25, 1.1, 1],
     spl: [26, 30, 34],
   },
@@ -71,7 +71,7 @@ const TD_TOWERS = {
       [60, 2],
     ],
     dmg: [2, 3, 5],
-    rng: [62, 68, 74],
+    rng: [85, 92, 100],
     rate: [1.1, 1, 0.9],
     slow: [0.5, 0.42, 0.34],
     sd: [1.6, 2, 2.4],
@@ -85,11 +85,13 @@ const TD_TOWERS = {
       [80, 2],
     ],
     dmg: [9, 15, 24],
-    rng: [110, 125, 140],
+    rng: [130, 145, 160],
     rate: [1.5, 1.35, 1.2],
   },
 };
 const TD_TORD = ["kr", "ko", "ba", "st"];
+// Chodnik leży tyle pikseli poniżej linii trasy (stworzenia płyną nad nim)
+const TD_WALK = 10;
 // Wrogowie: hp, sp – prędkość (px/s), gold – nagroda, r – promień, lives – ile żyć zabiera, fly – omija algi i miny,
 // stun – [co ile s, zasięg, czas ogłuszenia wież]
 const TD_EN = {
@@ -169,7 +171,7 @@ const TD_LEVELS = [
     sub: "Średnia · prądy, bąbelki, skróty",
     diff: 2,
     waves: 10,
-    hpMul: 1.55,
+    hpMul: 2.05,
     bossMul: 0.8,
     coins: 150,
     lives: 20,
@@ -244,7 +246,7 @@ const TD_LEVELS = [
     sub: "Trudna · trzy wysokości, boss",
     diff: 3,
     waves: 12,
-    hpMul: 1.5,
+    hpMul: 1.75,
     bossMul: 1,
     coins: 200,
     lives: 20,

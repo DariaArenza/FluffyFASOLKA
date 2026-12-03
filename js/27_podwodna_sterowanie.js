@@ -134,8 +134,9 @@ function tdTap(x, y) {
     st = TD.st,
     near = (px, py, r) => Math.hypot(mx - px, my - py) < r;
   for (const c of TD.crys) if (near(c.x, c.y - 8, 22)) return void (c.ch >= 1 ? tdCollect(c) : tdMsg("Kryształ ładuje energię…", 1.4));
-  for (const w of TD.towers) if (near(w.x, w.y - 12, 19)) return void tdOpen("tower", w.x, w.y, w);
-  for (const p of tdPads()) if (!tdTowerAt(p.x, p.y) && near(p.x, p.y - 4, 20)) return void tdOpen("pad", p.x, p.y, p);
+  // wieża: cały prostokąt od kręgu do czubka; krąg: także znak „+” nad nim
+  for (const w of TD.towers) if (Math.abs(mx - w.x) < 22 && my > w.y - 52 && my < w.y + 10) return void tdOpen("tower", w.x, w.y, w);
+  for (const p of tdPads()) if (!tdTowerAt(p.x, p.y) && Math.abs(mx - p.x) < 24 && my > p.y - 28 && my < p.y + 12) return void tdOpen("pad", p.x, p.y, p);
   for (let i = 0; i < L.algae.length; i++) {
     const a = L.algae[i];
     if (st.alg[i] && (near(a.x, a.y - 6, 22) || near(a.pad[0], a.pad[1] - 6, 22))) return void tdOpen("alg", a.pad[0], a.pad[1], i);
