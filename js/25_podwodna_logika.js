@@ -78,6 +78,7 @@ function tdStart(levelIndex) {
     seenTip = !!localStorage.getItem("fasolka_td_tip");
     localStorage.setItem("fasolka_td_tip", "1");
   } catch (err) {}
+  tdVendPlan(); // borsuk-nurek w jednej z przerw (56)
   tdSfx("start");
   rapTd("start");
   tdMsg(seenTip ? L.name + " – postaw wieże i zacznij falę!" : "Dotknij kamiennego kręgu, aby postawić wieżę", 4);
@@ -174,6 +175,7 @@ function tdStartWave() {
   TD.mode = "wave";
   TD.menu = null;
   TD.power = 1;
+  tdVendBye(0); // borsuk odpływa, gdy zaczyna się fala (56)
   TD.gateFx = 1;
   for (const w of TD.towers) (w.fresh = 0), (w.fn = 0);
   TD.fpool = 0;
@@ -592,6 +594,7 @@ function tdSim(dt) {
   TD.mode = "build";
   TD.shots = [];
   TD.joy = 1;
+  TD.wave === TD.vdW && tdVendCome(); // w tej przerwie podpływa borsuk (56)
   for (const w of TD.towers) w.stun = 0;
   tdMsg(`Fala pokonana! +${bonus} monet, ` + (enGot ? "+1 energii" : `energia pełna (${TD_EN_MAX}◆)`), 2.6);
   tdSfx("clear");
@@ -817,6 +820,7 @@ function updateTD(dt) {
   if (tdInfoPaused()) return;
   tdAmbUpd(dt);
   if (!TD.L) return;
+  tdVendUpd(dt); // borsuk-nurek (56)
   // przyspieszenie ×2/×4: kilka zwykłych kroków na klatkę (pociski nie przeskakują celów)
   if (TD.mode === "wave") {
     if (TD.speed > 1) rapTd("fast", dt);
