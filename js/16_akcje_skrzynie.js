@@ -434,3 +434,72 @@ function drawChest(t, l, e, c) {
     r(4, -64, 1.6 + 0.8 * o),
     ctx.restore());
 }
+
+// Wiewiórka w nowych biomach (sklepikarka na polanie w grzybach, nurek w twierdzy) – proste płaskie kształty jak myszka i borsuk.
+// (x, y) = miejsce pod łapkami, s = skala, patrzy w lewo. o.happy – oczko-łuk (uśmiech).
+// Głowa ma środek w (-6, -26) i mieści się w kuli o promieniu 16 – tam rysuje się hełm nurka (tdDiver w 26d).
+const SQ = { fur: "#DE8A48", furD: "#C2703A", cream: "#F8E1C0", ear: "#F2A9A0", eye: "#2E2A36", nose: "#6E3B2E" };
+function sqNew(x, y, s, o) {
+  o = o || {};
+  const C = SQ;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(s, s);
+  // ogon – jeden kształt, lekko się kołysze
+  ctx.save();
+  ctx.translate(4, -6);
+  ctx.rotate(CALM ? 0 : 0.06 * Math.sin(1.6 * T));
+  ctx.translate(-4, 6);
+  ctx.fillStyle = C.fur;
+  ctx.beginPath();
+  ctx.moveTo(2, -4);
+  ctx.bezierCurveTo(26, -2, 32, -20, 26, -34);
+  ctx.bezierCurveTo(22, -43, 13, -55, -1, -41); // spiczasty czubek zawinięty do przodu
+  ctx.bezierCurveTo(8, -47, 14, -38, 10, -28);
+  ctx.bezierCurveTo(8, -20, 4, -13, 0, -9);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+  // tylne ucho, tułów, stopa, brzuszek
+  ctx.fillStyle = C.furD;
+  ell(-1.5, -35, 2.6, 4.5, 0.25);
+  ctx.fillStyle = C.fur;
+  ell(-2, -11, 10, 11);
+  ctx.fillStyle = C.furD;
+  ell(-6, -1, 6, 2.2);
+  ctx.fillStyle = C.cream;
+  ell(-6.5, -10.5, 5, 7.5);
+  // żołądź w łapce
+  ctx.fillStyle = "#D9A25A";
+  ell(-11, -9, 3.4, 4);
+  ctx.fillStyle = "#8A5A3A";
+  ctx.beginPath();
+  ctx.arc(-11, -11.4, 3.8, Math.PI, 0);
+  ctx.fill();
+  ctx.fillStyle = C.fur;
+  ell(-8.5, -9.5, 2.2, 2.6);
+  // głowa
+  ctx.fillStyle = C.fur;
+  circ(-6, -26, 8.5);
+  ell(-8, -35, 2.8, 4.8, -0.15);
+  ctx.fillStyle = C.ear;
+  ell(-8, -34.5, 1.3, 2.8, -0.15);
+  ctx.fillStyle = C.cream;
+  ell(-11.5, -22.5, 5, 4);
+  // oczko, nosek, rumieniec
+  ctx.fillStyle = C.eye;
+  if (o.happy) {
+    ctx.strokeStyle = C.eye;
+    ctx.lineWidth = 1.3;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.arc(-9.6, -26.4, 1.9, Math.PI * 1.15, Math.PI * 1.85);
+    ctx.stroke();
+  } else if (!CALM && Math.sin(1.3 * T + 0.7) > 0.985) (rr(-11.6, -26.8, 3.6, 1, 0.5), ctx.fill());
+  else (circ(-9.8, -26.6, 1.8), (ctx.fillStyle = "#fff"), circ(-10.4, -27.3, 0.6));
+  ctx.fillStyle = C.nose;
+  circ(-16, -23.6, 1.3);
+  ctx.fillStyle = "rgba(255,130,130,.4)";
+  ell(-8, -22, 2, 1.2);
+  ctx.restore();
+}
