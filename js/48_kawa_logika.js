@@ -86,6 +86,7 @@ function kwStart(i) {
   };
   for (const k in KWK) KWK[k] = 0;
   kwSideReset();
+  kwTrailReset();
   kwBgLoad(i);
   rapKw("start");
 }
@@ -270,7 +271,8 @@ function kwKill(e) {
     P2 = KW_PAL[e.v] || KW.pal;
   e.dead = 1;
   KW.kills++;
-  kwBurst(e.x, e.y, d.r > 12 ? 14 : 7, [P2.b, P2.c, P2.bL, KWC.eye], 170);
+  kwBurst(e.x, e.y, d.r > 12 ? 10 : 5, [P2.b, P2.c, P2.bL, KWC.eye], 170);
+  kwSplat(e.x, e.y, P2, d.r);
   KW.fx.push({ x: e.x, y: e.y, vx: 0, vy: 0, life: 0.35, max: 0.35, c: "#FFFFFF", r: d.r * 1.4, k: "pop" });
   for (let i = 0; i < d.bean; i++) Math.random() < 0.5 && KW.picks.push({ k: "bean", x: e.x + kwR(-8, 8), y: e.y, vx: kwR(-50, 50), vy: kwR(-90, -30), t: 0 });
   if (d.gold) (KW.picks.push({ k: "gold", x: e.x, y: e.y, vx: 0, vy: -40, t: 0 }), kwSfx("gold"));

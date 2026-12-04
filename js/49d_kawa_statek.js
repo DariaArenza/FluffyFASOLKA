@@ -146,6 +146,14 @@ function kwFx() {
       ((ctx.strokeStyle = glA(f.c, 0.8 * u)), (ctx.lineWidth = 2.5 * u + 0.5), ctx.beginPath(), ctx.arc(f.x, f.y, f.r * (1.4 - u * 0.6), 0, 6.283), ctx.stroke());
       continue;
     }
+    if ("splat" === f.k) {
+      kwSplatDraw(f, u);
+      continue;
+    }
+    if ("drop" === f.k) {
+      kwDropDraw(f, u);
+      continue;
+    }
     ctx.globalAlpha = Math.min(1, 1.6 * u);
     "star" === f.k ? kwSpark(f.x, f.y, 2.6 * f.r, f.c) : "steam" === f.k ? ((ctx.fillStyle = glA(f.c, 0.7)), circ(f.x, f.y, f.r * (2.6 - 1.4 * u))) : ((ctx.fillStyle = f.c), circ(f.x, f.y, f.r * (0.4 + 0.6 * u)));
     ctx.globalAlpha = 1;

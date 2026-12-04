@@ -236,22 +236,28 @@ function drawKW() {
   KWui = [];
   kwSky();
   kwRefBack();
+  kwVista();
   kwFarIsles();
   kwSteamClouds(0);
+  kwRays();
+  kwDrift();
   kwCalmCenter();
   kwSides();
   kwSteamClouds(1);
+  kwVignette();
   if ("select" === KW.mode) {
     ((ctx.fillStyle = "rgba(70,40,70,.18)"), ctx.fillRect(0, 0, VW, VH));
     return void kwDrawSelect();
   }
   ctx.save();
   KW.shake > 0 && !CALM && ctx.translate(6 * KW.shake * Math.sin(T * 70), 5 * KW.shake * Math.cos(T * 60));
+  kwShadows();
   kwJets();
   kwPicks();
   kwBossDraw();
-  for (const e of KW.en) e.st !== "wait" && kwEnemy(e);
+  for (const e of KW.en) e.st !== "wait" && (kwEnemy(e), kwHitGlow(e));
   kwBullets();
+  kwTrail();
   KW.pl.hp > 0 || KW.mode === "win" ? kwShip() : 0;
   kwShots();
   kwDrops();
