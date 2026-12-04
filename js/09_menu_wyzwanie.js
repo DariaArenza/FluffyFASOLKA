@@ -58,7 +58,7 @@ function bioRecord(l) {
   try {
     if (2 === l) {
       const w = typeof TDS !== "undefined" ? TDS.won.filter(Boolean).length : 0;
-      return w ? `${w}/3 map` : "";
+      return w ? `${w}/${TD_LEVELS.length} map` : "";
     }
     if (3 === l) {
       const b = JSON.parse(localStorage.getItem("fasolka_gl") || "{}").best;

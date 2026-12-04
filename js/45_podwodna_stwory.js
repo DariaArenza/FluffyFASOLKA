@@ -9,7 +9,13 @@ const TD_EN_INFO = {
   crab: "Pancerz odejmuje się od każdego trafienia (zostaje min. 30% ciosu). Przebicie pancerza go omija.",
   horse: "Leczy stwory wokół siebie (5% zdrowia na sekundę, bossa słabiej).",
   ray: "Co kilka sekund ogłusza pobliskie wieże.",
-  boss: "Ogłusza wieże, ma pancerz i leczy go konik morski. Płynie na samym końcu ostatniej fali.",
+  boss: "Ogłusza wieże, ma pancerz i leczy go konik morski. Płynie na końcu ostatniej fali (na dłuższych mapach także w połowie).",
+  shrimp: "Malutka i szybka. Wypływa z rozbitej muszli raka pustelnika.",
+  shark: "Przy połowie zdrowia wpada w szał i płynie prawie dwa razy szybciej – dobijaj go od razu.",
+  hermit: "Ma pancerz z muszli. Gdy zginie, wypuszcza 3 krewetki.",
+  octo: "Przy połowie zdrowia wypuszcza chmurę atramentu – wieże nie widzą stworów w środku. Wir, miny i Latarnia morska działają.",
+  turtle: "Bardzo wytrzymały. Co kilka sekund chowa się w skorupę: stoi, ale dostaje tylko 25% obrażeń.",
+  kraken: "Największy stwór głębin: gruby pancerz, ogłusza wieże mackami i dwa razy chowa się w atramencie.",
 };
 // Ikonki: stwory narysowane tą samą funkcją co w grze (tdEnemy) na małej kanwie, zapamiętane jako obrazki
 const TD_EN_IMG = {};
@@ -21,7 +27,8 @@ function tdBestIco(t) {
   try {
     ctx = c.getContext("2d");
     ctx.translate(32, t === "jelly" ? 30 : 36);
-    ctx.scale(t === "boss" ? 0.95 : 1.7, t === "boss" ? 0.95 : 1.7);
+    const sc = TD_EN[t].boss ? 0.95 : 1.7;
+    ctx.scale(sc, sc);
     tdEnemy({ t, x: 0, y: t === "jelly" ? 6 : 0, off: 0, dir: 1, ph: 0, k: "b", hp: 1, max: 1, slow: 0, hit: 0 });
     TD_EN_IMG[t] = c.toDataURL();
   } catch (e) {
@@ -44,7 +51,7 @@ function tdBestFirst(L, li) {
 // Statystyki stwora t w fali o indeksie n (0..waves-1) – te same wzory co tdSpawn
 function tdBestStats(L, t, n) {
   const d = TD_EN[t],
-    mul = t === "boss" ? L.bossMul * L.hpMul * (1 + 0.06 * L.waves) : L.hpMul * (1 + 0.17 * n);
+    mul = tdHpMul(L, t, n);
   return { hp: Math.round(d.hp * mul), sp: Math.round(d.sp * (1 + 0.025 * n)), arm: d.armor || 0, lives: d.lives, gold: d.gold };
 }
 function tdBestHTML() {
@@ -64,6 +71,9 @@ function tdBestHTML() {
         extra = [];
       if (d.slowRes) extra.push(`odporność na spowolnienie ${Math.round(d.slowRes * 100)}%`);
       if (d.heal) extra.push(`leczy w promieniu ${d.heal[0]}`);
+      if (d.ink) extra.push(`atrament w promieniu ${d.ink[0]} na ${String(d.ink[1]).replace(".", ",")} s`);
+      if (d.shell) extra.push(`skorupa co ${d.shell[0]} s na ${String(d.shell[1]).replace(".", ",")} s`);
+      if (d.split) extra.push(`po śmierci ${d.split[1]} × ${TD_EN[d.split[0]].n.toLowerCase()}`);
       if (d.stun) extra.push(`ogłusza co ${d.stun[0]} s na ${String(d.stun[2]).replace(".", ",")} s (promień ${d.stun[1]})`);
       const tag = now[t] ? `<em>×${now[t]} w tej fali</em>` : `<em class="later">nie w tej fali</em>`;
       return `<div class="bRow${now[t] ? "" : " dim"}"><div class="bTop"><img class="bIco" src="${tdBestIco(t)}" alt=""><b>${d.n}</b>${tag}</div><div class="bStats"><span title="Zdrowie">❤️ ${s.hp}</span><span title="Pancerz">🛡️ ${s.arm || "–"}</span><span title="Szybkość">💨 ${s.sp}</span><span title="Ile żyć zabiera">💔 ${s.lives}</span><span title="Nagroda">🪙 ${s.gold}</span></div><div class="bTxt">${TD_EN_INFO[t]}${extra.length ? " <i>(" + extra.join(", ") + ")</i>" : ""}</div></div>`;

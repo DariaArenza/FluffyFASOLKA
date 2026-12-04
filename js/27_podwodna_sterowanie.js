@@ -226,11 +226,11 @@ function tdMenuInfo() {
   for (const id of ["chalWrap", "rstWrap", "bMist", "modesIntro"]) if ($(id)) $(id).style.display = "none";
   if ($("modesTD")) $("modesTD").style.display = "";
   const won = TDS.won.filter(Boolean).length;
-  $("minfo").innerHTML = `<span class="tag">🔱 ${won}/3 map</span><span class="tag">${ICO.hat}${discCount()}/${HATN}</span>`;
+  $("minfo").innerHTML = `<span class="tag">🔱 ${won}/${TD_LEVELS.length} map</span><span class="tag">${ICO.hat}${discCount()}/${HATN}</span>`;
   $("msec").innerHTML =
     TD_LEVELS.map((L, i) => {
       const ok = TDS.won[i];
-      return `<div class="srow${ok ? " ok" : ""}"><span>${["🪸", "🏛️", "🌊"][i]}</span>${L.name}<b>${ok ? (TDS.perf[i] ? "★" : "✓") : (TDS.best[i] || 0) + "/" + L.waves}</b></div>`;
+      return `<div class="srow${ok ? " ok" : ""}"><span>${["🪸", "🏛️", "🌊", "🌿", "🐙"][i] || "🌊"}</span>${L.name}<b>${ok ? (TDS.perf[i] ? "★" : "✓") : (TDS.best[i] || 0) + "/" + L.waves}</b></div>`;
     }).join("") +
     TD_HATS.map((h) => `<div class="srow${HS.disc[h.id] ? " ok" : ""}"><span>🎩</span>${HD[h.id] ? HD[h.id].n : h.id}<b>${HS.disc[h.id] ? "✓" : "–"}</b></div>`).join("");
   $("mkeys").innerHTML = isTouch
@@ -257,6 +257,8 @@ function tdSfx(t) {
             ? (n(700, 0.08, 0.05, "sine", 1400), n(1100, 0.06, 0.03, "sine", 1800, 0.04))
             : "puff" === t
               ? n(200, 0.25, 0.06, "sine", 420)
+              : "ink" === t
+                ? (n(150, 0.35, 0.06, "sine", 70), noiseHit(l, 0.3, 300, 0.05))
               : "bossdie" === t
                 ? ([392, 523, 659, 784].forEach((t, l) => n(t, 0.4, 0.07, "triangle", 0, 0.08 * l)), noiseHit(l, 0.4, 600, 0.08))
                 : "boss" === t
@@ -333,7 +335,7 @@ function tdMusicTick() {
   if (!AC || !musicOn) return;
   const t = 0.28,
     l = TD.L && "wave" === TD.mode,
-    e = l && TD.enemies.some((t) => "boss" === t.t);
+    e = l && TD.enemies.some((t) => TD_EN[t.t].boss);
   for (; nextNote < AC.currentTime + 0.3;) {
     const c = nextNote,
       o = step % 16,

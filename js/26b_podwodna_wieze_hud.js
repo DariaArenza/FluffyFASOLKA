@@ -1,13 +1,22 @@
 // 26b_podwodna_wieze_hud.js — Podwodna twierdza, część 2: wieże (tdTower, mutacje tdTowerMore), stworzenia (tdEnemy), algi, ruiny, zator, miny. Stałe wspólne (TDUI, TDF, TDui, tdTf) są w 26_podwodna_wyglad.js
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 function tdTower(w) {
-  const { x, y, k, lv } = w,
+  const { x, y, k } = w,
+    lvR = w.lv,
+    // kształt wieży rośnie do 5. poziomu, potem już tylko trochę (żeby wieża nie zasłaniała mapy)
+    lv = lvR <= 4 ? lvR : 4 + 0.35 * (lvR - 4),
+    master = lvR >= TD_LVMAX - 1,
     anim = w.anim,
     charge = TD.mode === "wave" && w.cd < 0.3 && !w.stun ? 1 - w.cd / 0.3 : 0;
   ctx.fillStyle = "rgba(40,30,90,.25)";
   ell(x, y + 1, 13, 4.5);
-  // wysokie poziomy: złota poświata (od 4.), a na 5. także krążąca iskra
-  if (lv >= 3) {
+  // wysokie poziomy: złota poświata (od 4.), od 5. krążąca iskra, na 8. (mistrz) tęczowa aureola
+  if (master) {
+    const p = 0.5 + 0.5 * Math.sin(2 * T + x);
+    ctx.fillStyle = `rgba(214,190,255,${0.2 + 0.1 * p})`;
+    circ(x, y - 22, 25);
+  }
+  if (lvR >= 3) {
     const p = 0.5 + 0.5 * Math.sin(2.5 * T + x);
     ctx.fillStyle = `rgba(255,226,140,${0.16 + 0.1 * p})`;
     circ(x, y - 22, 20);
@@ -171,14 +180,31 @@ function tdTower(w) {
       ctx.fillRect(x + 5, y - h + 2, 5, 8);
     }
   } else tdTowerMore(w, x, y, k, lv, anim, charge);
-  if (lv === 4) {
-    const a = 2.2 * T + x;
-    ctx.fillStyle = "#FFF1B8";
+  // iskry krążące wokół wieży: jedna od 5. poziomu, dwie od 7., trzy kolorowe u mistrza
+  const sparks = master ? 3 : lvR >= 6 ? 2 : lvR >= 4 ? 1 : 0;
+  for (let i = 0; i < sparks; i++) {
+    const a = 2.2 * T + x + (i * 6.283) / sparks;
+    ctx.fillStyle = master ? ["#FFF1B8", "#BDEFFF", "#F7C6E6"][i] : "#FFF1B8";
     tdStar(x + 15 * Math.cos(a), y - 22 + 6 * Math.sin(a), 2.4);
   }
-  // kropki poziomu (mutacje mają fioletowe)
+  // kropki poziomu (mutacje mają fioletowe); od 6. poziomu ciaśniej, a mistrz ma złotą koronkę
   ctx.fillStyle = TD_TOWERS[k].mut ? "#E9B8FF" : "#FFE79A";
-  for (let i = 0; i < lv; i++) circ(x - 3 * (lv - 1) + 6 * i, y + 5, 1.8);
+  if (master) {
+    ctx.fillStyle = "#FFD45E";
+    ctx.beginPath();
+    ctx.moveTo(x - 7, y + 8);
+    ctx.lineTo(x - 7, y + 2);
+    ctx.lineTo(x - 3.5, y + 5);
+    ctx.lineTo(x, y + 0.5);
+    ctx.lineTo(x + 3.5, y + 5);
+    ctx.lineTo(x + 7, y + 2);
+    ctx.lineTo(x + 7, y + 8);
+    ctx.closePath();
+    ctx.fill();
+  } else {
+    const st = lvR > 4 ? 4.4 : 6;
+    for (let i = 0; i < lvR; i++) circ(x - (st / 2) * (lvR - 1) + st * i, y + 5, lvR > 4 ? 1.5 : 1.8);
+  }
   // ogłuszenie przez płaszczkę
   if (w.stun > 0) {
     ctx.fillStyle = "rgba(70,60,120,.35)";
@@ -632,6 +658,8 @@ function tdEnemy(e) {
     ctx.fillStyle = `rgba(120,220,150,${0.6 + 0.4 * glow})`;
     ctx.fillRect(-1.2, -19, 2.4, 6);
     ctx.fillRect(-3, -17.2, 6, 2.4);
+  } else if (TD_NEW_EN[type]) {
+    TD_NEW_EN[type](e, face, wob);
   } else {
     // płaszczka i boss
     const boss = type === "boss",
@@ -679,6 +707,11 @@ function tdEnemy(e) {
   }
   ctx.restore();
   const r = TD_EN[type].r * (type === "puff" && e.inflated ? 1.35 : 1);
+  // rekin w szale: czerwona, pulsująca poświata
+  if (e.rage) {
+    ctx.fillStyle = `rgba(255,120,130,${0.18 + 0.1 * Math.sin(10 * T + e.ph)})`;
+    circ(x, y, r + 5);
+  }
   if (e.slow > 0) {
     ctx.fillStyle = "rgba(200,240,255,.32)";
     circ(x, y, r + 4);
@@ -708,7 +741,7 @@ function tdEnemy(e) {
     circ(x, y, r);
   }
   if (e.hp < e.max) {
-    const boss = type === "boss",
+    const boss = !!TD_EN[type].boss,
       w = boss ? 48 : 18,
       h = boss ? 6 : 4,
       by = y - r - (type === "jelly" ? 7 : 8) - (boss ? 6 : 0);
