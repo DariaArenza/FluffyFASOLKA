@@ -200,7 +200,7 @@ function glShopBuy(o) {
 }
 // wiewiórka prowadząca sklepik: siedzi na ławce (po przeciwnej stronie niż domek) i patrzy w stronę baniek
 function glSqX(p) {
-  return p.house < 0 ? p.x + p.w - 36 : p.x + 36;
+  return p.house < 0 ? p.x + p.w - 43 : p.x + 43;
 }
 function glSquirrel(p) {
   const here = P.onG && P.plat === p,

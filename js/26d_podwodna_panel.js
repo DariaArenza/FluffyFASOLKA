@@ -296,7 +296,7 @@ function tdDiver(f, m) {
     pop = 1 - Math.pow(1 - a, 3),
     o = m.pick >= 0 ? m.opts[m.pick] : null,
     flip = !!o && o.x > m.x,
-    s = 0.62 * f.sc * pop;
+    s = 0.78 * f.sc * pop;
   if (s <= 0) return;
   ctx.save();
   ctx.translate(f.mx + m.x * f.sc, f.my + (m.y + 4) * f.sc);
