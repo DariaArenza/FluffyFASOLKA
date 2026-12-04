@@ -14,7 +14,7 @@ const KWV = { trail: [], tt: 0, last: 0 };
 function kwVista() {
   const sp = KW_SIDE[KWBG.si],
     st = KW_STAGES[KWBG.si],
-    fog = (c, u) => glMixAny(c, sp.fog, u);
+    fog = (c, u) => glMixAny(c, sp.fog, u * 0.55); // mgła słabsza – widoki mają być wyraźne
   // daleka warstwa (wolna paralaksa) – w okresie 1300 px dwa widoki, na zmianę z lewej i prawej
   for (let i = 0; i < 2; i++) {
     const [y, n] = kwLay(i * 650, 0.14, 1300, 260);
@@ -24,7 +24,7 @@ function kwVista() {
     const side = (i + n) % 2 ? 1 : -1,
       x = side < 0 ? VW * (0.1 + 0.08 * r()) : VW * (0.9 - 0.08 * r());
     ctx.save();
-    ctx.globalAlpha = 0.62;
+    ctx.globalAlpha = 0.9;
     KW_VISTA[st.img] && KW_VISTA[st.img](x, y, side, r, sp, fog);
     ctx.restore();
   }
@@ -267,4 +267,48 @@ function kwVignette() {
     g = ctx.createRadialGradient(VW / 2, VH * 0.55, Math.min(VW, VH) * 0.45, VW / 2, VH * 0.55, Math.max(VW, VH) * 0.75);
   (g.addColorStop(0, glA(st.sky[0], 0)), g.addColorStop(1, glA(st.sky[0], 0.32)));
   ((ctx.fillStyle = g), ctx.fillRect(0, 0, VW, VH));
+}
+
+// ---------- rozbryzg kremu przy pokonaniu stworka ----------
+// Wołane z kwKill (48): plama kremu w kolorach stworka, która rozlewa się i znika, oraz krople rozlatujące się na boki.
+// Ruch kropli liczy wspólna pętla KW.fx w updateKW; rysuje kwFx (49d) przez kwSplatDraw / kwDropDraw.
+function kwSplat(x, y, P2, r) {
+  const n = CALM ? 4 : 8,
+    lobes = [];
+  for (let i = 0; i < 12; i++) lobes.push(i % 2 ? 0.62 + 0.12 * Math.random() : 1 + 0.45 * Math.random()); // na zmianę wypustki i wcięcia
+  KW.fx.push({ x, y, vx: 0, vy: 0, life: 0.55, max: 0.55, c: P2.c, c2: P2.cD, c3: P2.b, r: r * 1.1, k: "splat", lobes, rot: Math.random() * 6.283 });
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * 6.283 + Math.random() * 0.5,
+      v = 120 + 120 * Math.random();
+    KW.fx.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 40, life: 0.5 + 0.25 * Math.random(), max: 0.75, c: i % 3 ? P2.c : P2.b, r: 2.4 + 2.4 * Math.random(), k: "drop" });
+  }
+}
+function kwSplatDraw(f, u) {
+  const R = f.r * (0.55 + 0.6 * (1 - u) ** 0.5),
+    a = Math.min(1, 1.8 * u);
+  (ctx.save(), ctx.translate(f.x, f.y), ctx.rotate(f.rot), (ctx.globalAlpha = 0.95 * a));
+  // gładka plama: punkty na okręgu o różnych promieniach połączone łukami przez środki odcinków
+  const blob = (sc) => {
+    const pts = f.lobes.map((l, i) => {
+      const an = (i / f.lobes.length) * 6.283;
+      return [Math.cos(an) * R * sc * l, Math.sin(an) * R * sc * l];
+    });
+    ctx.beginPath();
+    const L = pts.length,
+      mid = (i) => [(pts[i % L][0] + pts[(i + 1) % L][0]) / 2, (pts[i % L][1] + pts[(i + 1) % L][1]) / 2];
+    ctx.moveTo(...mid(0));
+    for (let i = 1; i <= L; i++) ctx.quadraticCurveTo(pts[i % L][0], pts[i % L][1], ...mid(i));
+    (ctx.closePath(), ctx.fill());
+  };
+  ((ctx.fillStyle = f.c3), blob(1.08), (ctx.fillStyle = f.c2), blob(0.9), (ctx.fillStyle = f.c), blob(0.74));
+  ((ctx.fillStyle = "rgba(255,255,255,.7)"), ell(-R * 0.28, -R * 0.26, R * 0.2, R * 0.1, -0.6), circ(R * 0.2, -R * 0.36, R * 0.06));
+  ctx.restore();
+}
+function kwDropDraw(f, u) {
+  const sp = Math.hypot(f.vx, f.vy),
+    st = Math.min(2.4, 1 + sp / 160);
+  (ctx.save(), ctx.translate(f.x, f.y), ctx.rotate(Math.atan2(f.vy, f.vx)), (ctx.globalAlpha = Math.min(1, 1.6 * u)));
+  ((ctx.fillStyle = f.c), ell(0, 0, f.r * st, f.r * (0.4 + 0.6 * u)));
+  ((ctx.fillStyle = "rgba(255,255,255,.6)"), circ(f.r * 0.3, -f.r * 0.25, f.r * 0.3));
+  ctx.restore();
 }

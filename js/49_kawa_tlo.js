@@ -173,8 +173,8 @@ function kwSides() {
     }
 }
 function kwLedge(side, y, r, sp) {
-  const w = 52 + 40 * r(),
-    dep = 54 + 46 * r(),
+  const w = 62 + 46 * r(),
+    dep = 62 + 52 * r(),
     cream = sp.waffle || r() < 0.45,
     fall = r() < 0.22,
     nP = 1 + Math.floor(2.2 * r()),
