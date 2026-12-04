@@ -61,6 +61,17 @@ function glReset() {
     shop: [],
     shield: 0,
     jb: 1,
+    // statystyki biegu, magnes, duch rekordu (40)
+    rt: 0,
+    chN: 0,
+    gm: 0,
+    gold: 0,
+    buys: 0,
+    mag: 0,
+    shopSel: null,
+    bestY: null,
+    bestX: null,
+    combo0: GLS.combo || 0,
   });
   Object.assign(P, {
     x: 70,
@@ -114,21 +125,24 @@ function glRow() {
   const gap = pv.big || 74 + 16 * d + 8 * Math.random(),
     y = GL.top - gap;
   const o = [["isle", 10]];
+  GLS.best > 0 && n === GLS.best && (GL.bestY = y);
   (o.push(["tramp", n < 40 ? 6 : 3]),
     z >= 1 && o.push(["poison", 4], ["move", 4]),
     z >= 2 && o.push(["swing", 4], ["vine", 3]),
     z >= 3 && o.push(["cloud", 3], ["fade", 3], ["lift", 2], ["haze", 1.5]),
     z >= 4 && o.push(["snap", 3], ["eater", 2.5], ["spring", 2], ["boom", 2.5], ["swarm", 1.2]));
-  let k = GL.force.length ? GL.force.shift() : glPick(o);
-  // po dużym skoku (trampolina, sprężyna, chmura) zawsze spokojne lądowanie
-  pv.big && "isle" !== k && "tramp" !== k && "move" !== k && (k = "isle");
+  const forced = GL.force.length > 0;
+  let k = forced ? GL.force.shift() : glPick(o);
+  // po dużym skoku (trampolina, sprężyna, chmura) zawsze spokojne lądowanie;
+  // wymuszona nauka mechaniki nie przepada – wraca do kolejki na następny rząd
+  pv.big && "isle" !== k && "tramp" !== k && "move" !== k && (forced && GL.force.unshift(k), (k = "isle"));
   // co 100 pięter polana-przystanek (bez przeszkód); wymuszona nauka strefy przesuwa się o rząd
   if (n % 100 == 0) {
     "isle" !== k && GL.force.unshift(k);
     const p = glGladeRow(n, y);
     p.big = 0;
     GL.cheeses.push({ x: p.x + p.w * 0.5, y: y - 26, got: 0 });
-    glShopMake(p);
+    (n === GLS.best && (GL.bestX = p.x + p.w / 2), glShopMake(p));
     return (glExtras(p, pv, "glade", n, -1), (GL.last = p), void (GL.top = y));
   }
   let w = Math.max(66, 150 - 72 * d + glR(-16, 16));
@@ -198,6 +212,7 @@ function glRow() {
     hz >= 0 && Math.abs(cx - (p.x + hz)) < 34 && (cx = p.x + (hz < w / 2 ? w - 18 : 18));
     "swing" !== k && "move" !== k && GL.cheeses.push({ x: cx, y: y - 26, got: 0 });
   }
+  n === GLS.best && (GL.bestX = p.x + p.w / 2);
   glExtras(p, pv, k, n, hz);
   // rozwidlenie trasy i złota ćma (31c)
   n > 18 && n % 100 > 2 && ("isle" === k || "tramp" === k || "poison" === k) && Math.random() < 0.13 && glFork(p, n);

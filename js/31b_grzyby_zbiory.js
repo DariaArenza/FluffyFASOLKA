@@ -51,6 +51,12 @@ function glExtrasUpdate(t) {
     pcy = P.y + P.h / 2;
   for (const c of GL.picks) {
     if (c.got) continue;
+    // magnes ze sklepiku przyciąga zarodniki
+    if (GL.mag && "spore" === c.k) {
+      const dx = pcx - c.x,
+        dy = pcy - c.y;
+      Math.hypot(dx, dy) < GL_MAG_R && ((c.x += dx * Math.min(1, 7 * t)), (c.y += dy * Math.min(1, 7 * t)));
+    }
     const x = c.p ? c.p.x + c.ox : c.x,
       y = c.p ? c.p.y - 10 : c.y;
     if ("star" === c.k) {
@@ -67,6 +73,7 @@ function glExtrasUpdate(t) {
       GL.sp % GL_SPORE_CH == 0 && (GL.ch++, ftx.push({ x: pcx, y: P.y - 30, t: 0, s: GL_SPORE_CH + " zarodników = +1 ser" }), sfx("cheese"));
       tip("gl_spore", "Świecące zarodniki pokazują trasę skoku. Co " + GL_SPORE_CH + " = +1 ser!");
     } else if ("gold" === c.k) {
+      GL.gold++;
       GL.hearts < GL_HEARTS
         ? (GL.hearts++, ftx.push({ x: pcx, y: P.y - 30, t: 0, s: "+1 serce" }))
         : ((GL.ch += 3), ftx.push({ x: pcx, y: P.y - 30, t: 0, s: "+3 sera" }));
