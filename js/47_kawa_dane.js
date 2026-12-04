@@ -51,9 +51,9 @@ const KW_STAGES = [
     sky: ["#7C5C9E", "#B88FB8", "#F1C9C4"],
     pal: "kawa",
     mix: "zlo",
-    hp: 1,
-    fire: 1,
-    dive: 1,
+    hp: 1.2,
+    fire: 1.2,
+    dive: 1.15,
     boss: "mlynek",
     diff: 1,
   },
@@ -64,9 +64,9 @@ const KW_STAGES = [
     sky: ["#8A5FA8", "#D49AC2", "#FBD3DA"],
     pal: "roz",
     mix: "kawa",
-    hp: 1.15,
-    fire: 1.12,
-    dive: 1.1,
+    hp: 1.4,
+    fire: 1.35,
+    dive: 1.3,
     boss: "cupcake",
     diff: 2,
   },
@@ -77,9 +77,9 @@ const KW_STAGES = [
     sky: ["#7A5590", "#C48FAE", "#F6CDB8"],
     pal: "zlo",
     mix: "roz",
-    hp: 1.3,
-    fire: 1.22,
-    dive: 1.2,
+    hp: 1.6,
+    fire: 1.5,
+    dive: 1.45,
     boss: "latte",
     diff: 3,
   },
@@ -90,9 +90,9 @@ const KW_STAGES = [
     sky: ["#5E4C94", "#9C82C8", "#E2C6EC"],
     pal: "fio",
     mix: "mie",
-    hp: 1.45,
-    fire: 1.32,
-    dive: 1.3,
+    hp: 1.8,
+    fire: 1.65,
+    dive: 1.6,
     boss: "ekspres",
     diff: 4,
   },
@@ -103,9 +103,9 @@ const KW_STAGES = [
     sky: ["#231C55", "#4E3C8C", "#9C7CC6"],
     pal: "mie",
     mix: "fio",
-    hp: 1.6,
-    fire: 1.42,
-    dive: 1.4,
+    hp: 2,
+    fire: 1.8,
+    dive: 1.75,
     boss: "krol",
     diff: 5,
   },
@@ -209,15 +209,15 @@ const KW_WDEF = [
 const KW_HP = 3, // serca na start
   KW_HPMAX = 5,
   KW_LVMAX = 5, // poziomy broni
-  KW_LVNEED = [0, 6, 10, 14, 18], // ziarna potrzebne na kolejny poziom broni (z 1. na 2. – 6 itd.)
+  KW_LVNEED = [0, 8, 12, 16, 20], // ziarna potrzebne na kolejny poziom broni (z 1. na 2. – 8 itd.)
   KW_MAXBEANS = 15, // na najwyższym poziomie: tyle ziaren = +1 ser
   KW_FIRE = 0.25, // odstęp strzałów w sekundach
   KW_BSPD = 620, // prędkość ziaren gracza
   KW_SPD = 270, // prędkość statku z klawiatury
-  KW_INV = 2, // nietykalność po trafieniu (s)
+  KW_INV = 1.5, // nietykalność po trafieniu (s)
   KW_POW0 = 1, // ładunki „Wybuchu espresso” na start etapu
   KW_POWMAX = 3,
-  KW_DROP = 0.06; // szansa na bonus z pokonanego stworka (plus jeden pewny „niosący” stworek w fali)
+  KW_DROP = 0.045; // szansa na bonus z pokonanego stworka (plus jeden pewny „niosący” stworek w fali)
 // Bonusy: t – czas działania (s, 0 = do wykorzystania), w – waga losowania, ico – rysunek ikonki (kwIco w 49e)
 const KW_BON = {
   dbl: { n: "Podwójne espresso", sub: "dwa dodatkowe strumienie", t: 10, w: 5 },
@@ -248,6 +248,8 @@ const KW_HATS = [
 // ---------- tryb „Podwójne espresso” ----------
 // Dostępny dla etapu po zwykłej wygranej. Mnożniki trudności (zdrowie stworków, ostrzał, nurkowanie, prędkość pocisków,
 // zdrowie bossa) i nagrody w serze. Zapis: KWS.hwon / KWS.hbest, przełącznik na ekranie wyboru: KWS.hm.
+// mnożnik zdrowia bossów w zwykłym trybie (tryb trudny mnoży jeszcze przez KW_HARD.boss)
+const KW_BOSS_HP = 1.3;
 const KW_HARD = { hp: 1.5, fire: 1.35, dive: 1.25, shot: 1.12, boss: 1.35, cheese: 1.5 };
 // ---------- muzyka etapów ----------
 // tr – przesunięcie tonacji (półtony), st – długość ósemki (s), lead – głos melodii (kwLeadNote w 50:

@@ -142,8 +142,8 @@ function kwInfoEnHTML() {
   const rows = ks
     .map((k) => {
       const d = KW_EN[k],
-        hp = Math.max(1, Math.round(d.hp * st.hp * (1 + 0.04 * (wv - 1)))),
-        sh = d.sh ? infoSt("lv", "🎯", "~" + kwN(d.fr / (st.fire * (1 + 0.05 * wv))) + " s", KWI_SHOT[d.sh]) : infoSt("lv", "🎯", "–", "nie strzela"),
+        hp = Math.max(1, Math.round(d.hp * st.hp * (1 + 0.06 * (wv - 1)))),
+        sh = d.sh ? infoSt("lv", "🎯", "~" + kwN(d.fr / (st.fire * (1 + 0.07 * wv))) + " s", KWI_SHOT[d.sh]) : infoSt("lv", "🎯", "–", "nie strzela"),
         dv = infoSt("sp", "🪂", d.dv ? (d.dv >= 1.4 ? "często" : d.dv >= 0.8 ? "czasem" : "rzadko") : "–", "nurkuje"),
         tag = now[k] ? `<em>w tej fali</em>` : `<em class="later">${first[k] <= wv ? "nie w tej fali" : "od fali " + first[k]}</em>`;
       return `<div class="bRow${now[k] ? "" : " dim"}"><div class="bTop">${kwiAv(kwiEn(k, st.pal))}<b>${d.n}</b>${tag}</div><div class="bStats">${infoSt("hp", "❤️", hp, "zdrowie")}${infoSt("arm", "🛡️", "–", "pancerz")}${sh}${dv}${infoSt("gd", "🫘", d.bean || "–", "ziarna")}</div><div class="bTxt">${KWI_EN[k] || ""}</div></div>`;
@@ -151,7 +151,7 @@ function kwInfoEnHTML() {
     .join("");
   const BK = st.boss,
     BD = KW_BOSS[BK],
-    bhp = Math.round(BD.hp * (KW.hard ? KW_HARD.boss : 1));
+    bhp = Math.round(BD.hp * KW_BOSS_HP * (KW.hard ? KW_HARD.boss : 1));
   const boss = `<div class="bRow${KW.boss ? "" : " dim"}"><div class="bTop">${kwiAv(kwiBoss(BK))}<b>${BD.n}</b><em class="${KW.boss ? "" : "later"}">${KW.boss ? "teraz" : "fala " + KW_WAVES}</em></div><div class="bStats">${infoSt("hp", "❤️", bhp, "zdrowie")}${infoSt("arm", "🛡️", "–", "pancerz")}${infoSt("lv", "⚡", 3, "fazy")}</div><div class="bTxt">Co 1/3 zdrowia wpada w złość: nowe ataki i więcej pocisków, a w ostatniej fazie przywołuje pomocników (${KW_EN[BD.min].n.toLowerCase()}). Przy każdej zmianie fazy wypada bonus, a co kilkanaście trafień ziarno.</div></div>`;
   return `<div class="bLeg">Zdrowie = ile ziaren trzeba trafić. 🎯 – co ile sekund strzela i czym.</div><div class="bH">👾 Stworki etapu</div>${rows}<div class="bH">👑 Boss etapu</div>${boss}<div class="bNote">Stworki nie mają pancerza – każde ziarno zabiera 1 zdrowia. Z każdą falą mają trochę więcej zdrowia i strzelają częściej${KW.hard ? ". W Podwójnym espresso mają ×1,5 zdrowia" : ""}. Zderzenie ze stworkiem zabiera serce (stworek dostaje 2 obrażenia).</div>`;
 }

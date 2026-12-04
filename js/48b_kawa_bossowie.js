@@ -13,7 +13,7 @@ const KW_BOSS = {
 };
 function kwBossStart(k) {
   const D = KW_BOSS[k],
-    hp = Math.round(D.hp * (KW.hard ? KW_HARD.boss : 1));
+    hp = Math.round(D.hp * KW_BOSS_HP * (KW.hard ? KW_HARD.boss : 1));
   KW.boss = { k, n: D.n, x: VW / 2, y: -140, by: Math.min(190, VH * 0.24), hp, max: hp, hw: D.hw, hh: D.hh, ph: 0, t: 0, at: 2.2, ent: 2.2, act: null, ai: 0, hit: 0, mx: 0, dmgB: 0, dead: 0 };
 }
 function kwBossHit(d) {
