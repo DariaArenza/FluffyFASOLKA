@@ -1,4 +1,4 @@
-// Podwodna twierdza: opis stworów pod przyciskiem restartu (#bestBtn → okienko #bestP).
+// Podwodna twierdza: opis stworów pod przyciskiem restartu (#bestBtn → okienko #bestP), druga zakładka – łączenie wież (tdMixHTML).
 // Pokazuje zdrowie, pancerz, szybkość, ile żyć zabiera, nagrodę i umiejętności – liczone dla bieżącej
 // (w czasie fali) albo następnej fali (w przerwie), więc dane rosną razem z falami.
 const TD_EN_INFO = {
@@ -38,7 +38,45 @@ function tdBestIco(t) {
   }
   return TD_EN_IMG[t];
 }
-let TDbest = { open: false, key: "", first: null, firstLv: -1 };
+// Ikonki wież (do zakładki Łączenie): wieża na 3. poziomie narysowana przez tdTower
+const TD_TW_IMG = {};
+function tdTowerIco(k) {
+  if (TD_TW_IMG[k] !== undefined) return TD_TW_IMG[k];
+  const c = document.createElement("canvas"),
+    keep = ctx;
+  c.width = c.height = 64;
+  try {
+    ctx = c.getContext("2d");
+    ctx.translate(32, 56);
+    ctx.scale(0.88, 0.88);
+    tdTower({ k, x: 0, y: 0, lv: 2, anim: 0, cd: 1, stun: 0, aim: -1.57, gen: 1 });
+    TD_TW_IMG[k] = c.toDataURL();
+  } catch (e) {
+    TD_TW_IMG[k] = "";
+  } finally {
+    ctx = keep;
+  }
+  return TD_TW_IMG[k];
+}
+// Zakładka „Łączenie”: jakie pary wież dają którą mutację i co ona robi (z TD_MIX i TD_TOWERS)
+function tdMixHTML() {
+  const ico = (k) => `<img class="bIco" src="${tdTowerIco(k)}" alt="">`,
+    nm = (k) => TD_TOWERS[k].n,
+    muts = Object.keys(TD_TOWERS).filter((k) => TD_TOWERS[k].mut);
+  const rows = muts
+    .map((m) => {
+      const pairs = Object.keys(TD_MIX)
+        .filter((p) => TD_MIX[p] === m)
+        .map((p) => p.split("+"))
+        .map(([a, b]) => `<div class="bPair">${ico(a)}${ico(b)}<span>${a === b ? "2 × " + nm(a) : nm(a) + " + " + nm(b)}</span></div>`)
+        .join("");
+      const d = TD_TOWERS[m].d.replace(/^Mutacja:\s*/, "");
+      return `<div class="bRow"><div class="bTop">${ico(m)}<b>${nm(m)}</b></div>${pairs}<div class="bTxt">${d.charAt(0).toUpperCase() + d.slice(1)}</div></div>`;
+    })
+    .join("");
+  return `<div class="bLeg">Dotknij wieży → „Połącz” → dotknij sąsiedniej wieży na <b>tym samym poziomie</b>. Koszt: ${TD_MERGE}◆. Obie wieże zmieniają się w mutację na tym samym poziomie. Perłopławu i mutacji nie da się łączyć.</div>${rows}`;
+}
+let TDbest = { open: false, key: "", first: null, firstLv: -1, tab: 0 };
 // Od której fali pojawia się każdy stwór na tej mapie (liczone raz na mapę)
 function tdBestFirst(L, li) {
   if (TDbest.firstLv === li && TDbest.first) return TDbest.first;
@@ -79,7 +117,10 @@ function tdBestHTML() {
       return `<div class="bRow${now[t] ? "" : " dim"}"><div class="bTop"><img class="bIco" src="${tdBestIco(t)}" alt=""><b>${d.n}</b>${tag}</div><div class="bStats"><span title="Zdrowie">❤️ ${s.hp}</span><span title="Pancerz">🛡️ ${s.arm || "–"}</span><span title="Szybkość">💨 ${s.sp}</span><span title="Ile żyć zabiera">💔 ${s.lives}</span><span title="Nagroda">🪙 ${s.gold}</span></div><div class="bTxt">${TD_EN_INFO[t]}${extra.length ? " <i>(" + extra.join(", ") + ")</i>" : ""}</div></div>`;
     })
     .join("");
-  return `<div class="bHead"><b>Stwory</b><span>${head}</span><button id="bestX" aria-label="Zamknij">✕</button></div><div class="bLeg">❤️ zdrowie · 🛡️ pancerz · 💨 szybkość · 💔 zabiera żyć · 🪙 nagroda</div>${rows}${soon}<div class="bNote">Z każdą falą stwory mają więcej zdrowia i płyną trochę szybciej.</div>`;
+  return `<div class="bHead"><b>Stwory</b><span>${head}</span><button id="bestX" aria-label="Zamknij">✕</button></div>${tdBestTabs()}<div class="bLeg">❤️ zdrowie · 🛡️ pancerz · 💨 szybkość · 💔 zabiera żyć · 🪙 nagroda</div>${rows}${soon}<div class="bNote">Z każdą falą stwory mają więcej zdrowia i płyną trochę szybciej.</div>`;
+}
+function tdBestTabs() {
+  return `<div class="bTabs"><button data-t="0" class="${TDbest.tab ? "" : "on"}">🐟 Stwory</button><button data-t="1" class="${TDbest.tab ? "on" : ""}">✦ Łączenie wież</button></div>`;
 }
 function tdBestTick() {
   const b = $("bestBtn"),
@@ -95,11 +136,14 @@ function tdBestTick() {
     return;
   }
   p.style.display = "block";
-  const key = TD.lv + ":" + TD.wave + ":" + TD.mode;
+  const key = TDbest.tab ? "mix" : TD.lv + ":" + TD.wave + ":" + TD.mode;
   if (key !== TDbest.key) {
     TDbest.key = key;
-    p.innerHTML = tdBestHTML();
+    p.innerHTML = TDbest.tab
+      ? `<div class="bHead"><b>Łączenie wież</b><span>mutacje</span><button id="bestX" aria-label="Zamknij">✕</button></div>${tdBestTabs()}${tdMixHTML()}`
+      : tdBestHTML();
     $("bestX").onclick = () => ((TDbest.open = false), tdBestTick());
+    for (const t of p.querySelectorAll(".bTabs button")) t.onclick = () => ((TDbest.tab = +t.dataset.t), (p.scrollTop = 0), tdBestTick());
   }
 }
 (() => {
