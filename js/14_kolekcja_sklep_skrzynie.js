@@ -22,7 +22,14 @@ function saveHS() {
 }
 function giveHat(t) {
   const l = !HS.disc[t];
-  return ((HS.disc[t] = 1), (HS.cnt[t] = (HS.cnt[t] || 0) + 1), delete HS.traded[t], saveHS(), l);
+  return (
+    (HS.disc[t] = 1),
+    (HS.cnt[t] = (HS.cnt[t] || 0) + 1),
+    delete HS.traded[t],
+    saveHS(),
+    l && setTimeout(() => setsCheck(), 3500),
+    l
+  );
 }
 function discCount() {
   return Object.keys(HS.disc).length;
@@ -156,7 +163,7 @@ function showPop(t) {
 }
 function hidePop(t) {
   (($(t).style.display = "none"),
-    (popupOpen = ["album", "shop", "chestPop", "wardrobe", "saveP", "rulesP"].some(
+    (popupOpen = ["album", "shop", "chestPop", "wardrobe", "saveP", "rulesP", "setP", "photoP"].some(
       (t) => "flex" === $(t).style.display,
     )),
     popupOpen || menuOpen || (playT = T - 8));
@@ -165,6 +172,7 @@ let albPage = 0,
   albSel = null;
 const PER = 9;
 function openAlbum() {
+  (seenSet("alb", discCount()), setsCheck());
   ((albSel = null), renderAlbum(), showPop("album"));
 }
 function renderAlbum() {
@@ -181,8 +189,10 @@ function renderAlbum() {
         }),
         l.appendChild(c));
     }),
-    ($("albPg").textContent = `${albPage + 1} / ${t}`));
+    ($("albPg").textContent = `${albPage + 1} / ${t}`),
+    setsBar());
   const e = $("albDet");
+  if (albSel && albSel.startsWith("set:")) return void (e.innerHTML = setDetHtml(albSel.slice(4)));
   if (!albSel)
     return void (e.innerHTML = '<span class="hint">Dotknij zdjęcia, aby zobaczyć szczegóły</span>');
   const c = HD[albSel],
@@ -348,7 +358,7 @@ function showChest(t, l) {
   const e = document.querySelector("#chestPop .ms"),
     c = $("chestGrid"),
     o = $("chestOk"),
-    i = l || (1 === t.length ? "Znalazłaś czapeczkę!" : `Znalazłaś ${t.length} czapeczki!`);
+    i = l || (1 === t.length ? "Nowa czapeczka!" : `Masz ${t.length} czapeczki!`);
   ((c.innerHTML = ""),
     t.map((t, l) => {
       const e = polaroid(t.id, { rot: 4 * (l - 1), noBadges: !0, badge: t.nw ? "NOWA!" : "+1 duplikat" }),
@@ -386,7 +396,7 @@ function showChest(t, l) {
     (o.style.visibility = "hidden"),
     (chestAnim = { t: 0, ids: t.map((t) => t.id), col: RAR_GLOW[r], rar: a, sp: [], last: performance.now(), done: n, snd: 0 }),
     showPop("chestPop"),
-    requestAnimationFrame(chestAnimFrame));
+    CALM ? n() : requestAnimationFrame(chestAnimFrame));
 }
 function chestAnimFrame(t) {
   const l = chestAnim;

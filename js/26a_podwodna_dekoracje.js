@@ -499,7 +499,7 @@ function tdGate(x, y) {
   }
   ctx.restore();
   tdArch(x, y + 12, 34, 40, 0);
-  if (TD.gateFx > 0) {
+  if (TD.gateFx > 0 && !CALM) {
     ctx.fillStyle = `rgba(190,245,255,${0.45 * TD.gateFx})`;
     circ(x, y - 16, 18 + 14 * (1 - TD.gateFx));
   }

@@ -748,6 +748,27 @@ function tdDrawEnd() {
   // powrót do menu gry
   tdBtn(x + 12, by + 46, w - 24, 36, "☰ Menu", () => (tdToSelect(), openMenu("start")), { fs: 13 });
 }
+// promienie światła przez wodę: kilka ukośnych, bardzo przezroczystych smug z góry (nie zasłaniają trasy)
+function tdRays() {
+  const H = VH * 0.85;
+  ctx.save();
+  for (let k = 0; k < 5; k++) {
+    const sw = CALM ? 0 : Math.sin(0.25 * T + 1.7 * k),
+      x = VW * (0.08 + 0.21 * k) + 18 * sw,
+      w = 26 + 14 * ((k * 7) % 3),
+      a = 0.15 + 0.06 * (CALM ? 0.5 : 0.5 + 0.5 * Math.sin(0.6 * T + k)),
+      g = ctx.createLinearGradient(0, 0, 0, H);
+    (g.addColorStop(0, `rgba(235,250,255,${a})`), g.addColorStop(1, "rgba(235,250,255,0)"), (ctx.fillStyle = g));
+    (ctx.beginPath(),
+      ctx.moveTo(x, 0),
+      ctx.lineTo(x + w, 0),
+      ctx.lineTo(x + w + 0.35 * H + 30, H),
+      ctx.lineTo(x + 0.35 * H - 10, H),
+      ctx.closePath(),
+      ctx.fill());
+  }
+  ctx.restore();
+}
 function drawTD() {
   TDui = [];
   const f = tdTf();
@@ -759,6 +780,7 @@ function drawTD() {
   ctx.restore();
   if (!TD.L) return void tdDrawSelect();
   tdStatic(f);
+  tdRays();
   tdSideShade(f);
   ctx.save();
   ctx.translate(f.mx, f.my);
