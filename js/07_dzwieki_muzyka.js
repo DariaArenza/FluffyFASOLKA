@@ -2,6 +2,7 @@
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 let AC = null,
   master = null,
+  masterC = null,
   sfxBus = null,
   musBus = null,
   ambBus = null,
@@ -11,6 +12,10 @@ let AC = null,
   sfxOff = !1,
   musOff = !1,
   ambOff = !1;
+// Głośność kanałów (muzyka była za cicho). Kompresor w startAudio pilnuje, żeby nie trzeszczało.
+const SFX_VOL = 1.8,
+  MUS_VOL = 2.6,
+  AMB_VOL = 1.6;
 try {
   ((sfxOff = "0" === localStorage.getItem("fasolka_sfx")),
     (musOff = "0" === localStorage.getItem("fasolka_mus")),
@@ -19,17 +24,24 @@ try {
 function applyBuses() {
   if (!AC) return;
   const t = AC.currentTime;
-  (sfxBus.gain.setTargetAtTime(sfxOff ? 0 : 1, t, 0.05),
-    musBus.gain.setTargetAtTime(musOff ? 0 : 1, t, 0.15),
-    ambBus.gain.setTargetAtTime(ambOff ? 0 : 1, t, 0.15));
+  (sfxBus.gain.setTargetAtTime(sfxOff ? 0 : SFX_VOL, t, 0.05),
+    musBus.gain.setTargetAtTime(musOff ? 0 : MUS_VOL, t, 0.15),
+    ambBus.gain.setTargetAtTime(ambOff ? 0 : AMB_VOL, t, 0.15));
 }
 function startAudio() {
   if (!AC)
     try {
       ((AC = new (window.AudioContext || window.webkitAudioContext)()),
         (master = AC.createGain()),
-        (master.gain.value = 0.85),
-        master.connect(AC.destination),
+        (master.gain.value = 1),
+        (masterC = AC.createDynamicsCompressor()),
+        masterC.threshold.setValueAtTime(-12, 0),
+        masterC.knee.setValueAtTime(10, 0),
+        masterC.ratio.setValueAtTime(6, 0),
+        masterC.attack.setValueAtTime(0.004, 0),
+        masterC.release.setValueAtTime(0.2, 0),
+        master.connect(masterC),
+        masterC.connect(AC.destination),
         (sfxBus = AC.createGain()),
         (musBus = AC.createGain()),
         (ambBus = AC.createGain()),
