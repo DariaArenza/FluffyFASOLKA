@@ -416,7 +416,7 @@ function tdAddEn(n) {
   TD.en += a;
   return a;
 }
-const TD_MERGE = 5,
+const TD_MERGE = 8,
   TD_MERGE_D = 150,
   // Każda para daje inną mutację. Mutacje z zasięgiem na całą mapę (dia, lm, wul, gej) wymagają Strażnicy.
   TD_MIX = { "kr+kr": "jez", "kr+st": "dia", "ko+ko": "uk", "ko+kr": "grad", "ba+ba": "wir", "ba+ko": "gab", "st+st": "lm", "ko+st": "wul", "ba+kr": "lod", "ba+st": "gej" };
