@@ -141,6 +141,13 @@ function tdOpen(kind, x, y, ref) {
         () => TD.en >= TD_RUIN,
         tdOpenRuins,
       ],
+      chest: [
+        "Skrzynia kapitana Prozura",
+        `Zatopiona skrzynia z wraku. Otwórz ją za ${TD_CHEST}◆ – w środku ${tdChestGold()} monet (im późniejsza fala, tym więcej).`,
+        `Otwórz · ${TD_CHEST}◆`,
+        () => TD.en >= TD_CHEST,
+        () => tdOpenChest(ref),
+      ],
       mine: [
         "Rafa-mina",
         `Pułapka przy ścieżce za ${TD_MINE.cost} monet. Wybucha, gdy ktoś podpłynie (meduzy przelatują górą).`,
@@ -208,6 +215,8 @@ function tdTap(x, y) {
   if (L.jam && !st.jam && near(L.jam.x, L.jam.y - 6, 22)) return void tdOpen("jam", L.jam.x, L.jam.y, null);
   if (L.ruins && !st.ruins && (near(L.ruins.door, L.ruins.y - 4, 20) || near(L.ruins.x, L.ruins.y - 24, 24))) return void tdOpen("ruins", L.ruins.x, L.ruins.y, null);
   for (let i = 0; i < L.mines.length; i++) if (!st.mines[i] && near(L.mines[i][0], L.mines[i][1], 16)) return void tdOpen("mine", L.mines[i][0], L.mines[i][1], i);
+  const ch = L.chests || [];
+  for (let i = 0; i < ch.length; i++) if (!st.chests[i] && near(ch[i][0], ch[i][1] - 10, 22)) return void tdOpen("chest", ch[i][0], ch[i][1], i);
   TD.menu = null;
 }
 function tdKey(e) {
@@ -245,7 +254,7 @@ function tdMenuInfo() {
   $("msec").innerHTML =
     TD_LEVELS.map((L, i) => {
       const ok = TDS.won[i];
-      return `<div class="srow${ok ? " ok" : ""}"><span>${["🪸", "🏛️", "🌊", "🌿", "🐙"][i] || "🌊"}</span>${L.name}<b>${ok ? (TDS.perf[i] ? "★" : "✓") : (TDS.best[i] || 0) + "/" + L.waves}</b></div>`;
+      return `<div class="srow${ok ? " ok" : ""}"><span>${["🪸", "🏛️", "🌊", "🌿", "🐙", "⚓"][i] || "🌊"}</span>${L.name}<b>${ok ? (TDS.perf[i] ? "★" : "✓") : (TDS.best[i] || 0) + "/" + L.waves}</b></div>`;
     }).join("") +
     TD_HATS.map((h) => `<div class="srow${HS.disc[h.id] ? " ok" : ""}"><span>🎩</span>${HD[h.id] ? HD[h.id].n : h.id}<b>${HS.disc[h.id] ? "✓" : "–"}</b></div>`).join("");
   $("mkeys").innerHTML = isTouch

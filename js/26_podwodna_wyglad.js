@@ -192,7 +192,7 @@ function tdKeepOut() {
   const L = TD.L;
   return {
     small: [...L.pads, ...L.crys, ...L.algae.map((a) => a.pad), ...(L.jam ? [[L.jam.x, L.jam.y]] : [])],
-    big: [L.gate, L.base, L.mouse, ...(L.ruins ? [[L.ruins.x, L.ruins.y]] : [])],
+    big: [L.gate, L.base, L.mouse, ...(L.ruins ? [[L.ruins.x, L.ruins.y]] : []), ...(L.chests || [])],
   };
 }
 function tdScene() {
@@ -279,6 +279,19 @@ function tdGenDeco(r, K, vert, bands) {
       ["sponge", 0.8, 16],
       ["sbush", 1, 18],
       ["shell", 0.6, 6],
+      // mapa wraku: ozdoby z zatopionego statku (rysuje tdWreckDeco w 26g)
+      ...(W.wreck
+        ? [
+            ["barrel", 1.3 * W.wreck, 18],
+            ["crate", 1 * W.wreck, 18],
+            ["coins", 0.8 * W.wreck, 8],
+            ["bottle", 0.5 * W.wreck, 14],
+            ["anchor", 0.45 * W.wreck, 30],
+            ["cannon", 0.45 * W.wreck, 14],
+            ["wheel", 0.35 * W.wreck, 24],
+            ["post", 0.35 * W.wreck, 30],
+          ]
+        : []),
     ],
     total = kinds.reduce((s, k) => s + k[1], 0),
     pick = () => {

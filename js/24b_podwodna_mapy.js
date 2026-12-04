@@ -368,6 +368,75 @@ const TD_LEVELS = [
     deco: { coral: 0.7, kelp: 0.6, ruin: 1, crys: 1.6 },
     seed: 67,
   },
+  {
+    // Zatopiony statek kapitana Prozura: trasa z desek pokładu, wrak w tle, maszt z flagą, skrzynie skarbów (chests)
+    id: "wrak",
+    name: "Podwodny Skarb Prozura",
+    sub: "Trudna · wrak statku i skrzynie skarbów",
+    diff: 3,
+    req: 2, // odblokowuje ją wygrana na mapie 3 (Głębina), a nie poprzednia na liście
+    waves: 30,
+    hpMul: 2.0,
+    bossMul: 1,
+    coins: 170,
+    lives: 20,
+    perWave: 3,
+    winBonus: 30,
+    mid: [[15, "boss"]],
+    final: ["boss"],
+    first: [2, 3, 4, 3, 4, 5, 7, 9, 10, 6],
+    A: [
+      [338, 548],
+      [120, 548, ""],
+      [120, 438, "s"],
+      [300, 438, "+"],
+      [300, 328, "s"],
+      [60, 328, ""],
+      [60, 218, "s"],
+      [240, 218, "-"],
+      [240, 118, "b"],
+      [150, 118, ""],
+    ],
+    B: null,
+    bands: [
+      [30, 400, 548],
+      [30, 330, 438],
+      [30, 330, 328],
+      [30, 330, 218],
+      [30, 300, 118],
+    ],
+    gate: [338, 548],
+    base: [116, 118],
+    mouse: [62, 118],
+    pads: [
+      [50, 493],
+      [190, 493],
+      [270, 493],
+      [70, 383],
+      [160, 383],
+      [240, 383],
+      [130, 273],
+      [230, 273],
+      [175, 163],
+      [305, 163],
+    ],
+    algae: [{ x: 250, y: 328, pad: [310, 273] }],
+    mines: [
+      [200, 548],
+      [150, 218],
+    ],
+    crys: [],
+    // skrzynie kapitana Prozura: [x, y] na podeście obok trasy; otwierane za TD_CHEST◆, w środku monety (tdChestGold)
+    chests: [
+      [72, 548],
+      [295, 218],
+    ],
+    jam: null,
+    ruins: null,
+    wreck: 1, // ozdoby wraku (26g)
+    deco: { coral: 0.6, kelp: 0.7, ruin: 0.2, crys: 0.4, wreck: 1 },
+    seed: 83,
+  },
 ];
 // Nagrody-czapki: [poziom, warunek] – "win" pierwsza wygrana, "perf" wygrana bez utraty życia
 const TD_HATS = [
@@ -379,6 +448,8 @@ const TD_HATS = [
   { lv: 3, k: "win", id: "td_las" },
   { lv: 4, k: "win", id: "td_kraken" },
   { lv: 4, k: "perf", id: "td_atrament" },
+  { lv: 5, k: "win", id: "td_prozur" },
+  { lv: 5, k: "perf", id: "td_doblon" },
 ];
 // Prosty, powtarzalny generator liczb losowych (dekoracje i kolejność fal są zawsze takie same)
 function tdRng(t) {
@@ -493,13 +564,23 @@ function tdWave(L, n) {
   return out;
 }
 // Zapis postępu: unl – ile map odblokowanych, best – najwięcej pokonanych fal, won/perf – wygrane / bez straty życia
-let TDS = { unl: 1, best: [0, 0, 0, 0, 0], won: [0, 0, 0, 0, 0], perf: [0, 0, 0, 0, 0] };
+let TDS = { unl: 1, best: [0, 0, 0, 0, 0, 0], won: [0, 0, 0, 0, 0, 0], perf: [0, 0, 0, 0, 0, 0] };
 try {
   const t = JSON.parse(localStorage.getItem("fasolka_td") || "null");
   t && t.best && (TDS = Object.assign(TDS, t));
 } catch (t) {}
 // Wygrana mapa odblokowuje następną – także mapy dodane później (np. Las wodorostów po starej wygranej Głębinie)
 TDS.won.forEach((w, i) => w && (TDS.unl = Math.max(TDS.unl, Math.min(TD_LEVELS.length, i + 2))));
+// Czy mapa i jest odblokowana: kolejne po wygranej poprzedniej, a mapa z polem req – po wygranej mapy req
+function tdLvOpen(i) {
+  const L = TD_LEVELS[i];
+  return i < TDS.unl || (L.req !== undefined && !!TDS.won[L.req]);
+}
+// Skrzynia skarbów (mapa wraku): koszt w energii i monety w środku – im później, tym więcej
+const TD_CHEST = 2;
+function tdChestGold() {
+  return 60 + 15 * TD.wave;
+}
 function tdSave() {
   try {
     localStorage.setItem("fasolka_td", JSON.stringify(TDS));

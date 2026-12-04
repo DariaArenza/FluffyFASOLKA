@@ -67,7 +67,7 @@ function tdStart(levelIndex) {
     back: 0,
     routeA: tdBuildRoute(L.A),
     routeB: tdBuildRoute(L.B),
-    st: { ruins: 0, jam: 0, alg: L.algae.map(() => 1), mines: L.mines.map(() => 0) },
+    st: { ruins: 0, jam: 0, alg: L.algae.map(() => 1), mines: L.mines.map(() => 0), chests: (L.chests || []).map(() => 0) },
     merge: null, // wieża wybrana do łączenia (czeka na dotknięcie sąsiedniej)
     res: null,
     power: 1, // moc myszki: bańka dla wszystkich wrogów, raz na falę
@@ -746,6 +746,21 @@ function tdOpenRuins() {
   tdFx(TD.L.ruins.x, TD.L.ruins.y - 20, TDC.crys, 16, true);
   tdMsg("Ruiny otwarte – wrogowie płyną dłuższą drogą!", 2.6);
   tdSfx("upg");
+}
+// Skrzynia kapitana Prozura (mapa wraku): za TD_CHEST◆ monety – tym więcej, im późniejsza fala
+function tdOpenChest(i) {
+  if (TD.st.chests[i] || !tdPay(0, TD_CHEST)) return;
+  const [x, y] = TD.L.chests[i],
+    gold = tdChestGold();
+  TD.st.chests[i] = 1;
+  TD.coins += gold;
+  tdText(x, y - 30, "+" + gold, "#FFD24A");
+  tdFx(x, y - 14, "#FFD45E", 16);
+  tdFx(x, y - 10, "#F7C844", 10, true);
+  tdMsg("Skarb Prozura! +" + gold + " monet", 2.2);
+  TD.joy = 1.5;
+  tdSfx("crys");
+  tdSfx("coin");
 }
 function tdBuyMine(i) {
   if (TD.st.mines[i] || !tdPay(TD_MINE.cost, 0)) return;

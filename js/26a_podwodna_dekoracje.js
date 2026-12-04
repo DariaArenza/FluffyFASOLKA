@@ -322,6 +322,8 @@ function tdDeco(d) {
       return tdWorms(x, y, s, c);
     case "arch":
       return tdArch(x, y, 30, 26, 1);
+    default:
+      return tdWreckDeco(d); // ozdoby wraku (26g)
   }
 }
 // Nieruchoma część mapy – rysowana raz do pamięci podręcznej
@@ -331,6 +333,7 @@ function tdDrawStatic(f) {
     sc = tdScene();
   tdWalls(f);
   tdFloor(f);
+  if (L.wreck) tdWreckBack(); // wrak w tle, maszt z flagą i dziób statku (26g)
   for (const t of sc.isles) tdIsle(t);
   // Zejścia między piętrami: różowa rampa opadająca po skale (jak w widoku 3/4 z referencji)
   for (const e of E) {
