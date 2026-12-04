@@ -14,7 +14,7 @@ function tdTowerInfo(k, lv) {
       fa: () => `Daje 1◆ co ${v("gen")} s w czasie fali`,
       uk: () => `Obrażenia ${v("dmg")} w obszarze + trucizna ${v("poi")}/s · zasięg ${v("rng")}`,
       wir: () => `Obrażenia ${v("dmg")} wszystkim w zasięgu ${v("rng")} co ${v("rate")} s · spowalnia o ${pc(v("slow"))}%`,
-      lm: () => `Obrażenia ${v("dmg")} · przeskakuje na ${v("chain")} cele · zasięg ${v("rng")}`,
+      lm: () => `Obrażenia ${v("dmg")} · przeskakuje na ${v("chain")} cele · zasięg: ${rg()}`,
       lod: () => `Obrażenia ${v("dmg")} · zamraża na ${v("frz")} s · zasięg ${v("rng")}`,
     }[k];
   // Zapowiedź najbliższej umiejętności (3. i 5. poziom)

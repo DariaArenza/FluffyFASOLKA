@@ -140,7 +140,7 @@ const TD_TOWERS = {
   // ---------- mutacje (łączenie dwóch sąsiednich wież za TD_MERGE energii) ----------
   dia: {
     n: "Diamentowa iglica",
-    d: "Mutacja: super-snajper. Największe obrażenia w grze, strzela na całą mapę i zawsze przebija pancerz.",
+    d: "Mutacja: super-snajper. Największe obrażenia w grze, strzela na całą mapę, zawsze przebija pancerz, a diament rozpryskuje się na stwory obok.",
     mut: 1,
     up: [
       [90, 2],
@@ -151,6 +151,7 @@ const TD_TOWERS = {
     dmg: [58, 80, 106, 138, 180],
     rng: [TD_ALL, TD_ALL, TD_ALL, TD_ALL, TD_ALL],
     rate: [1.8, 1.7, 1.6, 1.5, 1.4],
+    blast: [26, 28, 30, 33, 36],
   },
   uk: {
     n: "Parzący ukwiał",
@@ -186,7 +187,7 @@ const TD_TOWERS = {
   },
   lm: {
     n: "Latarnia morska",
-    d: "Mutacja: promień światła przeskakuje między kilkoma stworami naraz.",
+    d: "Mutacja: promień światła sięga całej mapy i przeskakuje między kilkoma stworami naraz.",
     mut: 1,
     up: [
       [90, 2],
@@ -194,9 +195,9 @@ const TD_TOWERS = {
       [200, 4],
       [270, 5],
     ],
-    dmg: [18, 25, 34, 45, 60],
-    rng: [140, 150, 162, 174, 188],
-    rate: [1.35, 1.28, 1.2, 1.12, 1.04],
+    dmg: [11, 15, 20, 27, 36],
+    rng: [TD_ALL, TD_ALL, TD_ALL, TD_ALL, TD_ALL],
+    rate: [1.7, 1.6, 1.5, 1.4, 1.3],
     chain: [3, 3, 4, 4, 5],
   },
   lod: {

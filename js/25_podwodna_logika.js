@@ -300,7 +300,8 @@ function tdFire(w) {
       if (w.k === "ba") return (e.slow > 0 ? 0 : 2) + prog;
       return prog;
     };
-  const cand = TD.enemies.filter(inR).map((e) => [score(e), e]);
+  // Stwory, które i tak zginą od pocisków już w locie (e.pend), wybierane są dopiero na końcu – bez marnowania strzałów
+  const cand = TD.enemies.filter(inR).map((e) => [score(e) - ((e.pend || 0) >= e.hp ? 1e6 : 0), e]);
   if (!cand.length) return false;
   cand.sort((a, b) => b[0] - a[0]);
   const target = cand[0][1];
@@ -310,9 +311,9 @@ function tdFire(w) {
   if (w.k === "kr") {
     // Kryształowa: od 3. poziomu strzela w kilka stworów naraz
     const n = tdStat(w, "multi");
-    for (let i = 0; i < Math.min(n, cand.length); i++) TD.shots.push({ k: "kr", x: tx, y: ty - 6, tgt: cand[i][1], src: w, sp: 300, dmg });
+    for (let i = 0; i < Math.min(n, cand.length); i++) tdShot({ k: "kr", x: tx, y: ty - 6, tgt: cand[i][1], src: w, sp: 300, dmg });
   } else if (w.k === "dia" || w.k === "lod") {
-    TD.shots.push({ k: w.k, x: tx, y: ty - 6, tgt: target, src: w, sp: w.k === "dia" ? 430 : 280, dmg, frz: w.k === "lod" ? tdStat(w, "frz") : 0 });
+    tdShot({ k: w.k, x: tx, y: ty - 6, tgt: target, src: w, sp: w.k === "dia" ? 520 : 280, dmg, frz: w.k === "lod" ? tdStat(w, "frz") : 0, bl: w.k === "dia" ? tdStat(w, "blast") : 0 });
   } else if (w.k === "ko" || w.k === "uk") {
     const dist = Math.hypot(target.x - tx, target.y - ty);
     TD.shots.push({ k: w.k, x: tx, y: ty - 4, sx: tx, sy: ty - 4, tx: target.x, ty: target.y, t: 0, dur: Math.max(0.25, dist / 190), src: w, dmg, spl, poi: w.k === "uk" ? tdStat(w, "poi") : 0, ks: w.k === "ko" ? tdStat(w, "kslow") : 0 });
@@ -363,6 +364,11 @@ function tdFire(w) {
   tdSfx({ dia: "kr", lod: "kr", uk: "ko", lm: "st" }[w.k] || w.k);
   return true;
 }
+// Pocisk w jeden cel: zapamiętuje obrażenia „w drodze”, żeby inne wieże nie celowały w stwora, który i tak zginie
+function tdShot(s) {
+  s.tgt.pend = (s.tgt.pend || 0) + s.dmg;
+  TD.shots.push(s);
+}
 function tdUpdShots(dt) {
   for (const s of TD.shots) {
     if (s.k === "ko" || s.k === "uk") {
@@ -395,7 +401,13 @@ function tdUpdShots(dt) {
       dist = Math.hypot(dx, dy);
     if (dist < 6 + TD_EN[e.t].r * 0.5) {
       s.done = true;
+      e.pend = Math.max(0, (e.pend || 0) - s.dmg);
       tdHit(e, s.dmg, s.k === "dia", false, s.src);
+      // Diamentowa iglica: odłamki ranią stwory obok (połowa obrażeń)
+      if (s.bl) {
+        for (const o of TD.enemies) if (o !== e && o.hp > 0 && Math.hypot(o.x - e.x, o.y - e.y) < s.bl) tdHit(o, s.dmg / 2, true, false, s.src);
+        TD.rings.push({ k: "spl", x: e.x, y: e.y, r: s.bl, t: 0, max: 0.35, c: "boom" });
+      }
       if (s.k === "ba") {
         // od 3. poziomu bańka pęka i spowalnia też stwory obok; na 5. stwory w bańce są osłabione
         for (const o of TD.enemies)
