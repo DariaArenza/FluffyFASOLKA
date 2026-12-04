@@ -25,7 +25,7 @@ function kwBossHit(d) {
   const ph = B.hp / B.max > 0.66 ? 0 : B.hp / B.max > 0.33 ? 1 : 2;
   if (ph > B.ph) {
     ((B.ph = ph), (B.at = 1.2), (B.act = null), (B.ai = 0));
-    (kwDropBonus(B.x, B.y + 40), kwRing(B.x, B.y, "#FFE6B8", 0.6, 120), (CALM || (KW.shake = 0.3)), kwSfx("boss"));
+    (kwDropBonus(B.x, B.y + 40), kwRing(B.x, B.y, "#FFE6B8", 0.6, 120), (CALM || (KW.shake = 0.3)), kwSfx("phase"));
     KW.banner = { s: ph > 1 ? "Ostatnia faza!" : "Boss się złości!", sub: "", t: 0.6, boss: 1 };
   }
   if (B.hp <= 0) {

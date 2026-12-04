@@ -24,7 +24,7 @@ function glEvStart() {
   GL.ev = { k, dir, f1: GL.fl + 12 + Math.floor(5 * Math.random()), t: 0, a: 0 };
   GL.evLast = k;
   const E = GL_EVS[k];
-  ((GL.banner = { s: E.ico + " " + E.n, sub: "wind" === k ? (dir < 0 ? "wieje w lewo ←" : "wieje w prawo →") : E.sub, t: 0 }), glSfx("zone"), buzz(15));
+  ((GL.banner = { s: E.ico + " " + E.n, sub: "wind" === k ? (dir < 0 ? "wieje w lewo ←" : "wieje w prawo →") : E.sub, t: 0 }), glSfx({ rain: "evRain", wind: "evWind", dark: "evDark" }[k] || "zone"), buzz(15));
 }
 function glEvUpdate(t) {
   const e = GL.ev;
@@ -192,11 +192,11 @@ function glShopBuy(o) {
   const S = glShopItem(o.k),
     x = o.p.x + o.ox,
     y = o.p.y + o.oy;
-  if (!glShopOk(o.k)) return void (ftx.push({ x, y: y - 26, t: 0, s: "heart" === o.k ? "Serca pełne" : "Już masz" }), glSfx("pop"));
-  if (GL.ch < S.c) return void (ftx.push({ x, y: y - 26, t: 0, s: "Brakuje sera (" + S.c + ")" }), glSfx("pop"), buzz(10));
+  if (!glShopOk(o.k)) return void (ftx.push({ x, y: y - 26, t: 0, s: "heart" === o.k ? "Serca pełne" : "Już masz" }), glSfx("nope"));
+  if (GL.ch < S.c) return void (ftx.push({ x, y: y - 26, t: 0, s: "Brakuje sera (" + S.c + ")" }), glSfx("nope"), buzz(10));
   ((GL.ch -= S.c), (o.got = 1), GL.buys++);
   "heart" === o.k ? GL.hearts++ : "shield" === o.k ? (GL.shield = 1) : "magnet" === o.k ? (GL.mag = 1) : (GL.jb = Math.min(1.12, GL.jb + 0.06));
-  (ftx.push({ x, y: y - 26, t: 0, s: "+" + S.n + "!" }), burst(x, y, 16, "#FFE27A", 140, 160, 30), glSfx("gold"), buzz(15), (P.joy = 0.8));
+  (ftx.push({ x, y: y - 26, t: 0, s: "+" + S.n + "!" }), burst(x, y, 16, "#FFE27A", 140, 160, 30), glSfx("buy"), buzz(15), (P.joy = 0.8));
 }
 function glShopUpd(t) {
   for (const o of GL.shop)
@@ -240,7 +240,7 @@ function glShieldDraw() {
 function glShieldHit() {
   if (!GL.shield) return !1;
   ((GL.shield = 0), (P.inv = 1.2), (P.vy = -260), (P.onG = !1), (P.plat = null));
-  (burst(P.x + 12, P.y + 11, 16, "#A8EEFF", 150, 200, 30), glSfx("pop"), buzz(20), ftx.push({ x: P.x + 12, y: P.y - 30, t: 0, s: "Tarcza!" }));
+  (burst(P.x + 12, P.y + 11, 16, "#A8EEFF", 150, 200, 30), glSfx("shield"), buzz(20), ftx.push({ x: P.x + 12, y: P.y - 30, t: 0, s: "Tarcza!" }));
   return !0;
 }
 // małe ikonki pod sercami: tarcza, skok, wydarzenie
