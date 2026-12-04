@@ -1709,3 +1709,7 @@ canvas {
   background: var(--accD);
   box-shadow: 0 1px 0 rgba(62, 54, 114, 0.45);
 }
+/* Dolne „Zamknij” schowane – zastępuje je krzyżyk .cardX (który je klika) */
+#setClose, #rapClose, #wardClose, #phClose, #rulesClose, #saveClose, #albClose, #shopClose {
+  display: none;
+}

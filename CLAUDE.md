@@ -29,7 +29,7 @@ Ten plik czyta Claude na początku pracy. Dzięki niemu otwiera tylko potrzebne 
 | `js/06_gracz_fizyka.js` | myszka P, grawitacja, skok, prędkości, kamera camY, cząsteczki |
 | `js/07_dzwieki_muzyka.js` | dźwięki (sfx), muzyka obu biomów, tło dźwiękowe, wibracje; audioWake – wyciszenie w tle i wznowienie dźwięku po powrocie do karty/aplikacji |
 | `js/08_sterowanie.js` | klawiatura i dotyk |
-| `js/09_menu_wyzwanie.js` | menu, zmiana biomu, krzyżyk ✕ w rogu okienek (`.cardX` – klika ich przycisk Zamknij; nowe okienko dopisz do listy na końcu pliku), strona Biomy (renderBiomes: BIO_MINI, BIO_DESC, grupy BIO_GROUPS), karta biomu na stronie Graj (#curBio), przełączniki, tryb wyzwania, szafa, kod zapisu |
+| `js/09_menu_wyzwanie.js` | menu, zmiana biomu, krzyżyk ✕ w rogu okienek (`.cardX` – klika ich przycisk Zamknij, który jest schowany w `style.css`; nowe okienko dopisz do listy na końcu pliku i do reguły w CSS), strona Biomy (renderBiomes: BIO_MINI, BIO_DESC, grupy BIO_GROUPS), karta biomu na stronie Graj (#curBio), przełączniki, tryb wyzwania, szafa, kod zapisu |
 | `js/10_logika_gry.js` | cząsteczki (burst), śmierć, główna aktualizacja gry update(), wygrana |
 | `js/11_tlo_paralaksa.js` | niebo, pora dnia, dalekie wyspy, paralaksa, obrazki tła z referencji (drawLavRef) |
 | `js/12_rysowanie_mapy.js` | rysowanie mapy, cz. 1: wyspy, dekoracje, pnącza, liny, huśtawki, ściany, kolce, dzwonek-trampolina (drawBell), kielich-platforma (drawPetal), wiatr, mgła, ser (drawCheese), kryształy, start/kapliczka |
