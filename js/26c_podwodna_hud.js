@@ -8,7 +8,11 @@ function tdDrawRange() {
     let range = 0;
     if (m.kind === "tower") range = TD_TOWERS[m.ref.k].rng[m.ref.lv + (opt && opt.id === "up" ? 1 : 0)] || 0;
     else if (opt && TD_TOWERS[opt.id]) range = TD_TOWERS[opt.id].rng[0];
-    if (range) {
+    if (range >= TD_ALL) {
+      // zasięg na całą mapę: zamiast koła lekka poświata całej planszy
+      ctx.fillStyle = "rgba(200,240,255,.08)";
+      ctx.fillRect(0, 0, TD_W, TD_H);
+    } else if (range) {
       ctx.fillStyle = "rgba(200,240,255,.14)";
       circ(m.x, m.y - 12, range);
       ctx.strokeStyle = "rgba(220,248,255,.6)";
@@ -137,7 +141,7 @@ function tdDrawShots() {
       ctx.fillStyle = `rgba(255,246,210,${0.8 * (1 - p)})`;
       circ(g.x2, g.y2, 5);
     } else if (g.k === "spl") {
-      ctx.fillStyle = g.c === "poi" ? `rgba(170,220,110,${0.4 * (1 - p)})` : g.c === "bub" ? `rgba(190,235,255,${0.4 * (1 - p)})` : g.c ? `rgba(197,155,242,${0.4 * (1 - p)})` : `rgba(247,168,201,${0.35 * (1 - p)})`;
+      ctx.fillStyle = g.c === "poi" ? `rgba(170,220,110,${0.4 * (1 - p)})` : g.c === "bub" ? `rgba(190,235,255,${0.4 * (1 - p)})` : g.c === "boom" ? `rgba(255,226,150,${0.5 * (1 - p)})` : g.c ? `rgba(197,155,242,${0.4 * (1 - p)})` : `rgba(247,168,201,${0.35 * (1 - p)})`;
       circ(g.x, g.y, g.r * (0.5 + 0.5 * p));
     } else if (g.k === "power") {
       ctx.strokeStyle = `rgba(200,245,255,${0.7 * (1 - p)})`;

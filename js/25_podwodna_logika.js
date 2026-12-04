@@ -347,9 +347,17 @@ function tdFire(w) {
     // Strażnica (snajper) trafia od razu promieniem światła; od 3. poziomu przebija pancerz, na 5. co 3. strzał podwójnie.
     const cr = tdStat(w, "crit"),
       crit = cr && (w.sh = (w.sh || 0) + 1) % cr === 0;
-    tdHit(target, crit ? 2 * dmg : dmg, !!tdStat(w, "pierce"), false, w);
-    TD.rings.push({ k: "beam", x: tx, y: ty - 12, x2: target.x, y2: target.y, t: 0, max: crit ? 0.4 : 0.3 });
-    tdFx(target.x, target.y, crit ? "#FFE79A" : "#FFF3C4", crit ? 10 : 5);
+    const hit = crit ? 2 * dmg : dmg,
+      pierce = !!tdStat(w, "pierce"),
+      bl = tdStat(w, "blast"),
+      ex = target.x,
+      ey = target.y;
+    tdHit(target, hit, pierce, false, w);
+    // wybuch jak z armaty: stwory tuż obok celu dostają połowę obrażeń
+    for (const o of TD.enemies) if (o !== target && o.hp > 0 && Math.hypot(o.x - ex, o.y - ey) < bl) tdHit(o, hit / 2, pierce, false, w);
+    TD.rings.push({ k: "beam", x: tx, y: ty - 12, x2: ex, y2: ey, t: 0, max: crit ? 0.45 : 0.35 });
+    TD.rings.push({ k: "spl", x: ex, y: ey, r: bl, t: 0, max: 0.35, c: "boom" });
+    tdFx(ex, ey, crit ? "#FFE79A" : "#FFF3C4", crit ? 14 : 9);
     if (crit) tdText(target.x, target.y - 16, "×2", "#FFE07A");
   }
   tdSfx({ dia: "kr", lod: "kr", uk: "ko", lm: "st" }[w.k] || w.k);

@@ -39,6 +39,8 @@ const TDC = {
 // multi – ile celów naraz, kslow – spowolnienie od kolców, bspl – zasięg pękającej bańki, weak – premia do obrażeń na stwory w bańce,
 // pierce – przebija pancerz, crit – co który strzał podwójny; lv3/lv5 – opis umiejętności odblokowanej na tym poziomie.
 // fa – farma kryształków (nie strzela, w czasie fali daje energię co gen s). mut: 1 – wieża z mutacji (łączenie dwóch wież).
+// Zasięg „cała mapa” (Strażnica, Diamentowa iglica)
+const TD_ALL = 999;
 const TD_TOWERS = {
   // Każda wieża ma swoją rolę i dwa progi: na 3. i 5. poziomie dostaje nową umiejętność (opis: lv3, lv5).
   // Kryształowa – szybkostrzelna. Celuje w stwora najbliżej kryształu. Słaba na pancerz (małe trafienia).
@@ -99,20 +101,21 @@ const TD_TOWERS = {
     lv3: "bańka pęka i spowalnia też stwory obok",
     lv5: "stwory w bańce dostają o 25% więcej obrażeń od wszystkich wież",
   },
-  // Strażnica – snajper. Ogromny zasięg, rzadki i bardzo mocny strzał w najsilniejszego stwora.
+  // Strażnica – armata. Strzela na całą mapę (TD_ALL), rzadko i bardzo mocno w najsilniejszego stwora; wybuch rani też stwory obok.
   st: {
     n: "Strażnica",
-    d: "Snajper: promień z latarni sięga przez pół mapy i trafia najsilniejszego stwora. Strzela rzadko, ale bardzo mocno.",
-    cost: 70,
+    d: "Armata: strzela na całą mapę w najsilniejszego stwora. Rzadko, ale bardzo mocno – wybuch rani też stwory tuż obok.",
+    cost: 85,
     up: [
-      [55, 1],
-      [85, 2],
-      [125, 3],
-      [175, 4],
+      [60, 1],
+      [95, 2],
+      [140, 3],
+      [190, 4],
     ],
-    dmg: [30, 44, 62, 85, 115],
-    rng: [150, 162, 174, 188, 204],
-    rate: [2.2, 2.1, 2, 1.9, 1.8],
+    dmg: [32, 46, 64, 88, 120],
+    rng: [TD_ALL, TD_ALL, TD_ALL, TD_ALL, TD_ALL],
+    rate: [2.8, 2.7, 2.6, 2.5, 2.4],
+    blast: [20, 22, 24, 26, 30],
     pierce: [0, 0, 1, 1, 1],
     crit: [0, 0, 0, 0, 3],
     lv3: "przebija pancerz krabów",
@@ -137,7 +140,7 @@ const TD_TOWERS = {
   // ---------- mutacje (łączenie dwóch sąsiednich wież za TD_MERGE energii) ----------
   dia: {
     n: "Diamentowa iglica",
-    d: "Mutacja: super-snajper. Największe obrażenia w grze i zasięg na pół mapy, zawsze przebija pancerz.",
+    d: "Mutacja: super-snajper. Największe obrażenia w grze, strzela na całą mapę i zawsze przebija pancerz.",
     mut: 1,
     up: [
       [90, 2],
@@ -146,7 +149,7 @@ const TD_TOWERS = {
       [270, 5],
     ],
     dmg: [58, 80, 106, 138, 180],
-    rng: [160, 172, 184, 198, 214],
+    rng: [TD_ALL, TD_ALL, TD_ALL, TD_ALL, TD_ALL],
     rate: [1.8, 1.7, 1.6, 1.5, 1.4],
   },
   uk: {
