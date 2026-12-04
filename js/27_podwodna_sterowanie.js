@@ -346,7 +346,7 @@ function tdSfx(t) {
 // 16 kroków (szesnastki) na takt, forma A A B A' (16 taktów) w G-dur: A: G – Em – C – D, B: C – D – Bm – Em.
 // Melodię gra steel drum (mPan z 07), bas idzie rytmem tresillo (3+3+2), akordy steel drumów na „i”.
 // Warstwy rosną z grą: menu – spokojna laguna (bez bębnów), budowa – groove z shakerem, fala – stopa, bongosy,
-// marimba i bąbelki; boss – e-moll (Em – C – Am – H7), szybciej, kotły i bas ósemkami.
+// i bąbelki; boss – e-moll (Em – C – Am – H7), szybciej, kotły i bas ósemkami.
 // Nuty melodii: [krok, MIDI, długość w krokach].
 const TDM = {
   ch: { A: [[55, 59, 62], [52, 55, 59], [52, 55, 60], [50, 54, 57]], B: [[52, 55, 60], [50, 54, 57], [50, 54, 59], [52, 55, 59]] },
@@ -428,7 +428,6 @@ function tdMusicTick() {
           (o === 4 || o === 12) && noiseHit(c, 0.05, 2600, 0.04, musBus); // rimshot
           (o === 3 || o === 7 || o === 11) && mBongo(t, 0.035, 1);
           (o === 14 || o === 15) && mBongo(t, 0.04, 0);
-          (o === 5 || o === 13) && mMarimba(mF(ch[(bar + (o > 8)) % 3] + 24), t, 0.022);
         }
         // bąbelki co drugi takt
         bar % 2 && o === 15 && [0, 1, 2].forEach((k) => tdBubble(c + k * 0.05, 0.012));
