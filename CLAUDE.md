@@ -71,12 +71,14 @@ Ten plik czyta Claude na początku pracy. Dzięki niemu otwiera tylko potrzebne 
 | `js/38_grzyby_sciany.js` | Grzybna nieskończoność: grube ściany po bokach (glWalls) – jasny brzeg z mchem, półki z grzybkami, kwitnące pnącza, wodospady zarodników, okienka domków, huby, latarnie, kryształy; glMixAny (miesza kolory hex i rgb) |
 | `js/39_grzyby_strefy.js` | Grzybna nieskończoność: palety stref GL_ZPAL (glZPal – płynne przejście przez GL_ZBLEND pięter, glUsePal podmienia GLC na czas rysowania wyspy), kształty wysp glIsle: skała (glIsleBody z 34), kapelusz grzyba glIsleCap, pień z korzeniami glIsleRoot, kryształowa półka glIsleCrys (wagi `sh` w palecie strefy), dodatki stref na wyspach (glZoneBack, glZoneFx), glRn (rng bez pierwszego, zawsze małego wyniku) |
 | `js/40_grzyby_duch_statystyki.js` | Grzybna nieskończoność: duch rekordu (glGhost – kropkowana linia, proporczyk i myszka-duch na piętrze GLS.best; GL.bestY/bestX ustawia glRow) i kafelki statystyk biegu na ekranie końca (glEndStats: czas GL.rt, combo, sery GL.chN, zarodniki, gwiazdki, złote ćmy GL.gm) |
+| `js/41_instalacja.js` | okienko „Pobrać Fasolkę?” (#instBox, style na końcu `style.css`): Android/Chrome – przycisk Pobierz wywołuje systemową instalację (beforeinstallprompt), iPhone/Safari – wskazówka „Udostępnij → Do ekranu początkowego”; nie pokazuje się w zainstalowanej aplikacji, po „Nie teraz” wraca po 3 dniach (`fasolka_inst`) |
 | `js/99_start.js` | uruchomienie gry i pętla loop() |
 | `img/tlo_lawenda.webp` | tło z referencji – lawendowy biom (30%, paralaksa) |
 | `img/tlo_wisnia.webp` | tło z referencji – wiśniowy ogród (40%, paralaksa) |
 | `img/kielich.png` | grafika kielicha-platformy w lawendowym biomie |
 | `img/tlo_grzyby.webp` | tło z referencji – Grzybna nieskończoność (30%, zapętlone, paralaksa) |
 | `img/tlo_podwodna.webp` | tło z referencji – Podwodna twierdza (35%, lekki ruch) |
+| `icons/fasolka-*.png` | ikony aplikacji. Przy zmianie ikony nadaj plikom **nowe nazwy** (i popraw je w `manifest.webmanifest`, `index.html`, `sw.js`) – telefony z zainstalowaną grą wtedy szybciej zauważają nową ikonę |
 | `sw.js` | działanie offline, numer wersji |
 | `render.yaml` | ustawienia Render (strona statyczna) |
 
