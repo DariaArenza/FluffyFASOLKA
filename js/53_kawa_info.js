@@ -12,6 +12,10 @@ function kwInfoOn() {
 function kwInfoPause() {
   return KWinfo.open && kwInfoOn();
 }
+function kwInfoClose() {
+  KWinfo.open = false;
+  kwInfoTick();
+}
 // ---------- ikonki rysowane tymi samymi funkcjami co w grze ----------
 const KWI_IMG = {};
 function kwInfoIco(key, draw) {
@@ -173,7 +177,7 @@ function kwInfoTick() {
   KWinfo.key = key;
   const sc = p.scrollTop;
   const sub = `${KW.st.n}${KW.hard ? " · Podwójne espresso" : ""} · fala ${Math.max(1, KW.wave)}/${KW_WAVES}`;
-  p.innerHTML = `<div class="bHead"><b>${KWinfo.tab ? "Stwory" : "Broń"}</b><span><i>${sub}</i></span><button id="kwiX" aria-label="Zamknij">✕</button></div>${kwInfoTabs()}<div class="bPause">⏸ Gra stoi, dopóki czytasz</div>${KWinfo.tab ? kwInfoEnHTML() : kwInfoGunHTML()}`;
+  p.innerHTML = `<div class="bHead"><b>${KWinfo.tab ? "Stwory" : "Broń"}</b><span><i>${sub}</i></span><button id="kwiX" aria-label="Zamknij">✕</button></div>${kwInfoTabs()}<div class="bPause">⏸ Gra stoi, dopóki czytasz – dotknij gry, żeby wrócić</div>${KWinfo.tab ? kwInfoEnHTML() : kwInfoGunHTML()}`;
   p.scrollTop = sc;
   $("kwiX").onclick = () => ((KWinfo.open = false), kwInfoTick());
   for (const t of p.querySelectorAll(".bTabs button")) t.onclick = () => ((KWinfo.tab = +t.dataset.t), kwInfoTick(), (p.scrollTop = 0));

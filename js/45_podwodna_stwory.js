@@ -126,8 +126,16 @@ function tdBestHTML() {
   const cur = rows ? `<div class="bH">${TD.mode === "wave" ? "W tej fali i wcześniej" : "Znane stwory"}</div>${rows}` : "";
   return `<div class="bHead"><b>Stwory</b><span><i>${head}</i></span><button id="bestX" aria-label="Zamknij">✕</button></div>${tdBestTabs()}${tdBestPause()}${cur}${soon}<div class="bNote">Z każdą falą stwory mają więcej zdrowia i płyną trochę szybciej.</div>`;
 }
+// czy gra stoi przez otwarte okienko (fala trwa) – wtedy dotyk mapy i klawisze nic nie budują (tdTap/tdKey w `27`)
+function tdInfoPaused() {
+  return TDbest.open && TD.mode === "wave" && $("bestP").style.display === "block";
+}
+function tdInfoClose() {
+  TDbest.open = false;
+  tdBestTick();
+}
 function tdBestPause() {
-  return TD.mode === "wave" ? `<div class="bPause">⏸ Gra stoi, dopóki czytasz</div>` : "";
+  return TD.mode === "wave" ? `<div class="bPause">⏸ Gra stoi, dopóki czytasz – dotknij mapy, żeby wrócić</div>` : "";
 }
 function tdBestTabs() {
   return `<div class="bTabs"><button data-t="0" class="${TDbest.tab ? "" : "on"}">🐟 Stwory</button><button data-t="1" class="${TDbest.tab ? "on" : ""}">✦ Łączenie wież</button></div>`;

@@ -167,6 +167,8 @@ function tdDoPick() {
 // Dotyk/klik w punkcie ekranu (x, y)
 function tdTap(x, y) {
   if (popupOpen) return;
+  // pauza przez okienko opisu stworów (`45`): dotknięcie gry tylko zamyka okienko, niczego nie buduje
+  if (tdInfoPaused()) return void tdInfoClose();
   // przyciski interfejsu – od narysowanego najpóźniej
   for (let i = TDui.length - 1; i >= 0; i--) {
     const b = TDui[i];
@@ -204,6 +206,7 @@ function tdTap(x, y) {
 }
 function tdKey(e) {
   const k = e.code;
+  if (tdInfoPaused()) return void (k === "Escape" && (e.preventDefault(), tdInfoClose()));
   if (k === "Escape" || k === "KeyP") {
     e.preventDefault();
     if (TD.merge) TD.merge = null;

@@ -5,6 +5,8 @@
 
 // ---------- dotyk i mysz ----------
 function kwDown(x, y, id) {
+  // pauza przez okienko „i” (`53`): dotknięcie gry tylko zamyka okienko (bez Wybuchu espresso i bez ruchu)
+  if (kwInfoPause()) return void kwInfoClose();
   for (const b of KWui) if (x > b.x && x < b.x + b.w && y > b.y && y < b.y + b.h) return void b.fn();
   if ("play" !== KW.mode) return;
   KW.drag = { id, fx: x, fy: y, sx: KW.pl.x, sy: KW.pl.y };
@@ -22,6 +24,7 @@ const KW_KEYS = { ArrowLeft: "l", KeyA: "l", ArrowRight: "r", KeyD: "r", ArrowUp
 function kwKey(e, down) {
   const m = KW_KEYS[e.code];
   if (!down) return void (m && (KWK[m] = 0));
+  if (kwInfoPause()) return void ("Escape" === e.code && (e.preventDefault(), kwInfoClose()));
   if (m) return (e.preventDefault(), void (KWK[m] = 1));
   const c = e.code;
   if ("play" === KW.mode) {
