@@ -324,6 +324,10 @@ function tdDeco(d) {
       return tdArch(x, y, 30, 26, 1);
     case "gcrys":
       return tdPzCrys(x, y, 0.75 * s);
+    case "pebble":
+    case "cbush":
+    case "pstar":
+      return tdPzDeco(d); // ozdoby Skarbu Prozura (26h)
     default:
       return tdWreckDeco(d); // ozdoby wraku (26g)
   }
@@ -365,7 +369,7 @@ function tdDrawStatic(f) {
     ctx.fill();
   }
   for (const d of sc.deco) tdDeco(d);
-  if (!pz) for (const d of sc.face) tdFaceDeco(d);
+  for (const d of sc.face) (pz ? tdPzFace : tdFaceDeco)(d);
   for (const t of sc.islets) isle(t);
   for (const p of tdPads()) (pz ? tdPzPad : tdPadDisk)(p.x, p.y);
   // Trasa z kamiennych płyt leżąca na podestach; dolny cień daje grubość płyt. Nieaktywna trasa jest przygaszona.

@@ -1,12 +1,11 @@
 // 26h_podwodna_prozur.js — Podwodna twierdza, część 8: wygląd mapy „Podwodny Skarb Prozura” (pole look: "pz" w TD_LEVELS).
-// Płaska grafika bez cieni, wzorowana na referencji: granatowa głębia z miękkimi pasmami światła (gradienty, bez kresek),
-// dalekie skały i rafy, meduza; fioletowe podesty ze złotym piaskiem, kapiącym brzegiem i wyrytymi spiralami (tdPzIsle),
+// Płaska grafika bez cieni, wzorowana na referencji: granatowa głębia, obraz z wrakiem w 30% krycia, animowana poświata z góry
+// i miękkie pasma światła (gradienty, bez kresek), meduza; fioletowe podesty ze złotym piaskiem, kapiącym brzegiem i wyrytymi spiralami (tdPzIsle),
 // złote kręgi pod wieże (tdPzPad), złote kryształy (tdPzCrys), flaga z muszlą (tdPzFlag), łuk z latarniami i złotym kryształem
-// zamiast zwykłego serca twierdzy (tdPzBase), piaszczyste dno ze szczątkami statku (tdPzFloor).
+// zamiast zwykłego serca twierdzy (tdPzBase), piaszczyste dno z koralami (tdPzFloor), gęste ozdoby podestów (tdPzDeco, tdPzFace).
 // Wołane z tdBG (26), tdDrawStatic/tdDeco/tdBase (26a) i drawTD (26c), gdy TD.L.look === "pz".
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 
-const PZBG = { k: "", cv: null }; // nieruchoma część tła narysowana raz
 const PZ = {
   far: "#24479C", // dalekie skały
   farL: "#2B55AC",
@@ -23,141 +22,72 @@ function tdPzOn() {
 }
 
 // ---------- tło ----------
+// Gradient głębi, obraz z referencji (TD.L.bg) w 30% krycia, animowana poświata z powierzchni i pasma światła
 function tdPzBG() {
   const f = tdTf(),
-    k = S * dpr,
-    W2 = Math.round(VW * k),
-    H2 = Math.round(VH * k),
-    key = W2 + "|" + H2 + "|" + VW + "|" + VH;
-  if (PZBG.k !== key) {
-    PZBG.cv = PZBG.cv || document.createElement("canvas");
-    PZBG.cv.width = W2;
-    PZBG.cv.height = H2;
-    const main = ctx;
-    ctx = PZBG.cv.getContext("2d");
-    ctx.setTransform(k, 0, 0, k, 0, 0);
-    try {
-      tdPzBack(f);
-    } catch (err) {
-      console.error(err);
-    }
-    ctx = main;
-    PZBG.k = key;
-  }
-  ctx.save();
-  ctx.setTransform(dpr, 0, 0, dpr, GX * dpr, 0);
-  ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(PZBG.cv, 0, 0, W2 / dpr, H2 / dpr);
-  ctx.restore();
-  ctx.save();
-  ctx.translate(f.mx, f.my);
-  ctx.scale(f.sc, f.sc);
-  tdPzRays(f);
-  tdPzJelly(40, 62, 1, 0);
-  tdPzJelly(318, 300, 0.7, 2.1);
-  ctx.restore();
-}
-// Nieruchome tło: gradient głębi, poświata z powierzchni, warstwy dalekich skał z rafami, ławica ryb
-function tdPzBack(f) {
-  const g = ctx.createLinearGradient(0, 0, 0, VH);
+    g = ctx.createLinearGradient(0, 0, 0, VH);
   g.addColorStop(0, "#2D6FC2");
   g.addColorStop(0.3, "#2153A6");
   g.addColorStop(0.7, "#183B86");
   g.addColorStop(1, "#122A68");
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, VW, VH);
+  tdBgPic(0.3); // obrazek z wrakiem (26)
+  tdPzGlow(f);
+  ctx.save();
   ctx.translate(f.mx, f.my);
   ctx.scale(f.sc, f.sc);
-  const x0 = -f.mx / f.sc - 30,
-    x1 = TD_W + f.mx / f.sc + 30,
-    y0 = -f.my / f.sc - 30,
-    y1 = (VH - f.my) / f.sc + 30,
-    r = tdRng(911);
-  // poświata pod powierzchnią
-  const gl = ctx.createRadialGradient(190, y0 - 20, 0, 190, y0 - 20, 300);
-  gl.addColorStop(0, "rgba(150,220,255,.55)");
-  gl.addColorStop(0.5, "rgba(110,190,250,.2)");
-  gl.addColorStop(1, "rgba(110,190,250,0)");
-  ctx.fillStyle = gl;
-  ctx.fillRect(x0, y0, x1 - x0, 360);
-  // daleka warstwa: łagodne wzgórza i skalne kolumny na środku (bardzo blade)
-  ctx.fillStyle = "#1F4597";
-  ctx.beginPath();
-  ctx.moveTo(x0, y1);
-  for (let x = x0; x <= x1; x += 10) ctx.lineTo(x, 470 + 26 * Math.sin(0.021 * x + 0.6) + 14 * Math.sin(0.063 * x));
-  ctx.lineTo(x1, y1);
-  ctx.fill();
-  for (const [cx, w, top] of [
-    [118, 46, 300],
-    [212, 34, 360],
-    [268, 52, 250],
-  ]) {
-    ctx.fillStyle = "#21489B";
-    rr(cx - w / 2, top, w, 640 - top, 16);
-    ctx.fill();
-    ctx.fillStyle = "#2650A4";
-    rr(cx - w / 2, top, w * 0.4, 640 - top, 14);
-    ctx.fill();
-  }
-  // skały po bokach – dwie warstwy (dalsza jaśniejsza), na nich sylwetki raf
-  for (const [col, colL, reach, step] of [
-    [PZ.far, PZ.farL, 92, 70],
-    [PZ.mid, PZ.midL, 52, 58],
-  ]) {
-    for (const side of [-1, 1]) {
-      const ex = side < 0 ? x0 : x1;
-      for (let y = y0 + 10 * r(); y < y1; y += step + 40 * r()) {
-        const w = Math.abs(ex - (side < 0 ? 0 : TD_W)) + reach * (0.55 + 0.6 * r()),
-          h = 60 + 70 * r(),
-          bx = side < 0 ? ex : ex - w;
-        ctx.fillStyle = col;
-        rr(bx, y, w, h, 18);
-        ctx.fill();
-        // jaśniejszy wierzch półki
-        ctx.fillStyle = colL;
-        rr(bx, y, w, 9, 6);
-        ctx.fill();
-        // rafa na półce (sylwetka w kolorze wierzchu)
-        if (r() < 0.75) {
-          const cx = side < 0 ? bx + w - 14 - 20 * r() : bx + 14 + 20 * r();
-          if (r() < 0.5) tdCoral(cx, y + 2, 1 + 0.6 * r(), colL, r());
-          else tdFan(cx, y + 2, 0.9 + 0.5 * r(), colL, r());
-        }
-      }
-    }
-  }
-  // ławica ryb w oddali, pod powierzchnią
-  ctx.fillStyle = "#1D4596";
-  for (let i = 0; i < 9; i++) {
-    const fx = 150 + 120 * r(),
-      fy = 40 + 70 * r(),
-      s = 0.7 + 0.5 * r();
-    ell(fx, fy, 8 * s, 3 * s);
-    ctx.beginPath();
-    ctx.moveTo(fx - 6 * s, fy);
-    ctx.lineTo(fx - 12 * s, fy - 4 * s);
-    ctx.lineTo(fx - 12 * s, fy + 4 * s);
-    ctx.fill();
-  }
+  tdPzRays(f);
+  tdPzJelly(318, 300, 0.7, 2.1);
+  ctx.restore();
 }
-// Pasma światła: szerokie, miękkie klinki od poświaty – gradient do zera, bez ostrych krawędzi
+// Poświata pod powierzchnią („luna” z góry): miękki, oddychający blask i jaśniejsze jądro, lekko wędrujące
+function tdPzGlow(f) {
+  const m = CALM ? 0 : 1,
+    cx = f.mx + f.sc * (190 + m * 14 * Math.sin(0.09 * T)),
+    br = 1 + m * 0.12 * Math.sin(0.6 * T) + m * 0.05 * Math.sin(1.7 * T),
+    R = f.sc * 330 * br;
+  ctx.save();
+  ctx.scale(1, 0.62); // spłaszczona – jak światło rozlane pod taflą
+  const g = ctx.createRadialGradient(cx, 0, 0, cx, 0, R);
+  g.addColorStop(0, "rgba(200,245,255,.75)");
+  g.addColorStop(0.18, "rgba(140,220,255,.5)");
+  g.addColorStop(0.5, "rgba(90,180,245,.18)");
+  g.addColorStop(1, "rgba(90,180,245,0)");
+  ctx.fillStyle = g;
+  ctx.fillRect(cx - R, 0, 2 * R, R);
+  ctx.restore();
+  // drgające jasne plamki tafli
+  if (m)
+    for (let i = 0; i < 5; i++) {
+      const x = cx + f.sc * (-90 + 45 * i + 10 * Math.sin(0.7 * T + 2 * i)),
+        a = 0.12 + 0.1 * Math.sin(1.3 * T + 1.7 * i),
+        rx = f.sc * (26 + 8 * Math.sin(0.9 * T + i));
+      const gg = ctx.createRadialGradient(x, 0, 0, x, 0, rx);
+      gg.addColorStop(0, `rgba(235,252,255,${a})`);
+      gg.addColorStop(1, "rgba(235,252,255,0)");
+      ctx.fillStyle = gg;
+      ctx.fillRect(x - rx, 0, 2 * rx, rx);
+    }
+}
+// Pasma światła: szerokie, miękkie klinki z poświaty – gradient do zera, bez ostrych kresek; wolno się kołyszą i oddychają
 function tdPzRays(f) {
   const m = CALM ? 0 : 1,
-    sx = 190,
-    sy = -f.my / f.sc - 120,
-    H = 470;
-  for (let i = 0; i < 6; i++) {
-    const ang = -0.42 + 0.17 * i + m * 0.03 * Math.sin(0.2 * T + 1.7 * i),
-      wd = 0.05 + 0.03 * ((i * 7) % 3),
-      a = 0.09 + 0.03 * ((i * 5) % 3) + m * 0.025 * Math.sin(0.5 * T + 2.3 * i),
+    sx = 190 + m * 14 * Math.sin(0.09 * T),
+    sy = -f.my / f.sc - 90,
+    H = 520;
+  for (let i = 0; i < 7; i++) {
+    const ang = -0.48 + 0.16 * i + m * 0.04 * Math.sin(0.17 * T + 1.7 * i),
+      wd = 0.045 + 0.03 * ((i * 7) % 3) + m * 0.01 * Math.sin(0.4 * T + i),
+      a = 0.12 + 0.04 * ((i * 5) % 3) + m * 0.06 * Math.sin(0.45 * T + 2.3 * i),
       L = (H - sy) / Math.cos(ang),
       g = ctx.createLinearGradient(0, sy, 0, H);
-    g.addColorStop(0, `rgba(170,228,255,${a})`);
-    g.addColorStop(0.55, `rgba(150,215,255,${a * 0.45})`);
+    g.addColorStop(0, `rgba(185,235,255,${a})`);
+    g.addColorStop(0.5, `rgba(150,215,255,${a * 0.4})`);
     g.addColorStop(1, "rgba(150,215,255,0)");
     ctx.fillStyle = g;
     ctx.beginPath();
-    ctx.moveTo(sx + Math.sin(ang) * 12, sy);
+    ctx.moveTo(sx + Math.sin(ang) * 14, sy);
     ctx.lineTo(sx + Math.sin(ang - wd) * L, H);
     ctx.lineTo(sx + Math.sin(ang + wd) * L, H);
     ctx.closePath();
@@ -463,7 +393,7 @@ function tdPzFlag() {
   ell(x, y, 9, 3);
 }
 
-// ---------- dno: piaszczyste wydmy ze szczątkami statku ----------
+// ---------- dno: piaszczyste wydmy z koralami ----------
 function tdPzFloor(f) {
   const bottom = (VH - f.my) / f.sc + 10,
     x0 = -f.mx / f.sc - 20,
@@ -476,10 +406,10 @@ function tdPzFloor(f) {
   for (let x = x0; x <= x1; x += 8) ctx.lineTo(x, yAt(x + 60) - 10);
   ctx.lineTo(x1, bottom);
   ctx.fill();
-  // szczątki statku: złamany kadłub po prawej, kłoda-armata po lewej
-  tdPzHull(292, 612);
-  tdPzCannon(112, 606);
   tdCoral(36, 608, 1.3, TDC.coral1, 0.31);
+  tdPzBush(110, 606, 1.2, 0.2);
+  tdPzBush(292, 610, 1.3, 0.6);
+  tdSponge(318, 610, 1.1, 2);
   tdCoral(342, 606, 1.1, TDC.coral4, 0.77);
   tdKelp(168, 610, 0.9, 0.4);
   tdPzCrys(206, 610, 1.1);
@@ -508,76 +438,6 @@ function tdPzFloor(f) {
     ell(x, yAt(x) + 12 + (x % 3) * 4, 10 + (x % 4) * 2, 1.6);
   }
 }
-function tdPzHull(x, y) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(-0.16);
-  ctx.fillStyle = "#5C3626";
-  ctx.beginPath();
-  ctx.moveTo(-46, 6);
-  ctx.lineTo(-40, -22);
-  ctx.lineTo(-24, -18);
-  ctx.lineTo(-16, -30);
-  ctx.lineTo(-4, -24);
-  ctx.lineTo(10, -34);
-  ctx.lineTo(40, -26);
-  ctx.quadraticCurveTo(52, -6, 44, 8);
-  ctx.closePath();
-  ctx.fill();
-  ctx.fillStyle = "#7A4A34";
-  ctx.beginPath();
-  ctx.moveTo(-42, 4);
-  ctx.lineTo(-38, -18);
-  ctx.lineTo(-24, -14);
-  ctx.lineTo(-16, -26);
-  ctx.lineTo(-4, -20);
-  ctx.lineTo(10, -30);
-  ctx.lineTo(37, -23);
-  ctx.quadraticCurveTo(47, -6, 40, 6);
-  ctx.closePath();
-  ctx.fill();
-  // deski
-  ctx.fillStyle = "#653D2B";
-  for (const yy of [-12, -4, 3]) ctx.fillRect(-38, yy, 80, 2);
-  // reling
-  ctx.fillStyle = "#8F5C40";
-  rr(8, -34, 34, 4, 2);
-  ctx.fill();
-  for (const xx of [12, 22, 32]) ctx.fillRect(xx, -30, 2.4, 6);
-  // bulaj z mosiężną obręczą
-  ctx.fillStyle = "#C9A052";
-  circ(18, -12, 6);
-  ctx.fillStyle = "#2A3270";
-  circ(18, -12, 4);
-  ctx.fillStyle = "#C9A052";
-  ctx.fillRect(17.3, -16, 1.4, 8);
-  ctx.fillRect(14, -12.7, 8, 1.4);
-  // mech
-  ctx.fillStyle = TDC.kelp;
-  rr(-4, -22, 16, 3, 1.5);
-  ctx.fill();
-  rr(-2, -21, 3, 8, 1.5);
-  ctx.fill();
-  ctx.restore();
-}
-function tdPzCannon(x, y) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(-0.25);
-  ctx.fillStyle = "#6B4430";
-  rr(-30, -6, 42, 11, 5.5);
-  ctx.fill();
-  ctx.fillStyle = "#8A5A3E";
-  rr(-30, -6, 42, 3.5, 2);
-  ctx.fill();
-  ctx.fillStyle = "#C9A052";
-  rr(10, -9, 8, 17, 3);
-  ctx.fill();
-  ctx.fillStyle = "#3A2A30";
-  ell(18, -0.5, 2.6, 6);
-  ctx.restore();
-}
-
 // ---------- serce twierdzy: kamienny łuk z latarniami i złotym kryształem ----------
 function tdPzBase(x, y) {
   const hp = TD.lives / TD.L.lives,
@@ -738,4 +598,89 @@ function tdPzBase(x, y) {
       ctx.fillStyle = `rgba(255,240,180,${Math.sin(Math.PI * q)})`;
       tdStar(x - 12 + 12 * i, cy - 18 - 14 * q, 2);
     }
+}
+
+// ---------- gęste ozdoby podestów ----------
+// Na tylnym brzegu (z tdGenDeco): kamyki z muszelką, kępa korali, rozgwiazda
+function tdPzDeco(d) {
+  const { x, y, s, c, v } = d;
+  if (d.k === "pebble") return tdPzPebbles(x, y, s, c);
+  if (d.k === "cbush") return tdPzBush(x, y, s, v);
+  // rozgwiazda leżąca na piasku i muszelka obok
+  ctx.fillStyle = ["#FF9E7A", "#F7A43C", "#E57AB0", "#FFC857"][c];
+  tdStar(x, y - 2.5 * s, 4.2 * s);
+  ctx.fillStyle = "rgba(255,255,255,.45)";
+  circ(x, y - 2.5 * s, 1 * s);
+  tdShell(x + 7 * s, y, 0.6 * s, 0);
+}
+function tdPzPebbles(x, y, s, c) {
+  const cols = [
+    ["#6D60B8", "#8A7ED0"],
+    ["#5B6EB8", "#7C8ED4"],
+    ["#C98A3A", "#E6AE5A"],
+    ["#7E62B0", "#9D84CC"],
+  ][c];
+  for (const [dx, rx, ry] of [
+    [-4, 4.5, 3.4],
+    [3, 3.4, 2.6],
+    [8, 2.4, 1.9],
+  ]) {
+    ctx.fillStyle = cols[0];
+    ell(x + dx * s, y - ry * s, rx * s, ry * s);
+    ctx.fillStyle = cols[1];
+    ell(x + (dx - 0.8) * s, y - ry * s * 1.35, rx * 0.55 * s, ry * 0.4 * s);
+  }
+}
+// Kępa korali: kilka gałązek w różnych kolorach i ukwiał z przodu
+function tdPzBush(x, y, s, v) {
+  const C = [TDC.coral1, TDC.coral2, TDC.coral4, TDC.coral3],
+    i = Math.floor(v * 4) % 4;
+  tdCoral(x - 6 * s, y, 0.75 * s, C[i], v);
+  tdCoral(x + 6 * s, y, 0.65 * s, C[(i + 1) % 4], (v + 0.37) % 1);
+  tdFan(x, y, 0.55 * s, C[(i + 2) % 4], (v + 0.61) % 1);
+  tdAnemone(x + 1 * s, y + 0.5, 0.55 * s, C[(i + 3) % 4]);
+}
+// Ściana skały: rozgwiazdy, muszle, pąkle, małe złote kryształy, ukwiały i zwisające kępki – w rzędzie między spiralami
+function tdPzFace(d) {
+  const { x, y, c, v } = d;
+  switch (d.k) {
+    case 0:
+      ctx.fillStyle = ["#FF9E7A", "#F7A43C", "#E57AB0", "#FFC857"][c];
+      tdStar(x, y, 4.2);
+      ctx.fillStyle = "rgba(255,255,255,.4)";
+      circ(x, y, 1);
+      return;
+    case 1:
+      return tdShell(x, y + 3, 0.75, 0);
+    case 2:
+      // pąkle
+      for (const [dx, dy, r] of [
+        [0, 0, 2.6],
+        [4.5, 1.5, 2],
+        [-3.5, 2.5, 1.8],
+      ]) {
+        ctx.fillStyle = TDC.rockDD;
+        circ(x + dx, y + dy, r);
+        ctx.fillStyle = "#E9D9FF";
+        circ(x + dx, y + dy - 0.4, r * 0.45);
+      }
+      return;
+    case 3:
+      return tdPzCrys(x, y + 5, 0.45);
+    case 4:
+      // kępka wodorostu zwisająca ze skały
+      return tdFrond(x, y - 4, 12 + 6 * v, Math.PI / 2 + (v - 0.5) * 0.6, 2.6, c % 2 ? TDC.kelp : TDC.kelpD, x);
+    case 5:
+      // świecące kuleczki (perełki) w szczelinie
+      ctx.fillStyle = TDC.rockDD;
+      rr(x - 6, y - 2, 12, 5, 2.5);
+      ctx.fill();
+      for (let i = 0; i < 3; i++) {
+        ctx.fillStyle = ["#FFF1C2", "#E7D6FF", "#BFF2FF"][(c + i) % 3];
+        circ(x - 3.5 + 3.5 * i, y + 0.5, 1.5);
+      }
+      return;
+    default:
+      return tdAnemone(x, y + 4, 0.5, [TDC.coral1, TDC.coral2, TDC.coral4, TDC.coral3][c]);
+  }
 }
