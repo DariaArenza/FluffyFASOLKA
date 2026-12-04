@@ -124,7 +124,7 @@ function tdBestHTML() {
     })
     .join("");
   const cur = rows ? `<div class="bH">${TD.mode === "wave" ? "W tej fali i wcześniej" : "Znane stwory"}</div>${rows}` : "";
-  return `<div class="bHead"><b>Stwory</b><span><i>${head}</i></span><button id="bestX" aria-label="Zamknij">✕</button></div>${tdBestTabs()}${tdBestPause()}${cur}${soon}<div class="bNote">Z każdą falą stwory mają więcej zdrowia i płyną trochę szybciej.</div>`;
+  return `<div class="bHead"><b>Stwory</b><span><i>${head}</i></span><button id="bestX" aria-label="Zamknij">✕</button></div>${tdBestTabs()}${tdBestPause()}<div id="bestBox" class="pgBox">${cur}${soon}<div class="bNote">Z każdą falą stwory mają więcej zdrowia i płyną trochę szybciej.</div></div><div class="rnav" id="bestNav"></div>`;
 }
 // czy gra stoi przez otwarte okienko (fala trwa) – wtedy dotyk mapy i klawisze nic nie budują (tdTap/tdKey w `27`)
 function tdInfoPaused() {
@@ -158,10 +158,11 @@ function tdBestTick() {
   if (key !== TDbest.key) {
     TDbest.key = key;
     p.innerHTML = TDbest.tab
-      ? `<div class="bHead"><b>Łączenie wież</b><span><i>mutacje</i></span><button id="bestX" aria-label="Zamknij">✕</button></div>${tdBestTabs()}${tdBestPause()}${tdMixHTML()}`
+      ? `<div class="bHead"><b>Łączenie wież</b><span><i>mutacje</i></span><button id="bestX" aria-label="Zamknij">✕</button></div>${tdBestTabs()}${tdBestPause()}<div id="bestBox" class="pgBox">${tdMixHTML()}</div><div class="rnav" id="bestNav"></div>`
       : tdBestHTML();
     $("bestX").onclick = () => ((TDbest.open = false), tdBestTick());
-    for (const t of p.querySelectorAll(".bTabs button")) t.onclick = () => ((TDbest.tab = +t.dataset.t), (p.scrollTop = 0), tdBestTick());
+    for (const t of p.querySelectorAll(".bTabs button")) t.onclick = () => ((TDbest.tab = +t.dataset.t), tdBestTick());
+    pgLay("best", 1); // strony zamiast przewijania (55)
   }
 }
 (() => {

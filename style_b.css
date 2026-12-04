@@ -215,7 +215,7 @@
 /* Okienka informacji: #bestP (Podwodna twierdza, js/45) i #kwiP (Kraina kawy, js/53) – wspólny wygląd, kolory przez zmienne */
 #bestP, #kwiP {
   --pc: #8f73d6; --pcL: #efe9fb; --tx: #4b3f78; --mu: #8a7fb0; --card: #ffffff; --bg: rgba(252, 249, 255, 0.97); --bd: #e0d7f3; --av: #f1ecfc;
-  position: fixed; top: 136px; right: 52px; width: min(320px, calc(100vw - 64px)); max-height: calc(100vh - 200px);
+  position: fixed; top: 100px; right: 52px; width: min(320px, calc(100vw - 64px)); max-height: calc(100vh - 164px);
   overflow-y: auto; display: none; z-index: 6; box-sizing: border-box; padding: 12px 10px 10px;
   background: var(--bg); border: 1.5px solid var(--bd); border-radius: 18px;
   box-shadow: 0 8px 22px rgba(67, 63, 122, 0.25); color: var(--tx);
@@ -244,11 +244,11 @@
 :is(#bestP, #kwiP) .bTop em.later { background: #c9bfe6; }
 #kwiP .bTop em { background: var(--pc); }
 #kwiP .bTop em.later { background: #d8c3b4; }
-:is(#bestP, #kwiP) .bStats { display: grid; grid-template-columns: repeat(auto-fit, minmax(50px, 1fr)); gap: 5px; margin: 8px 0 6px; }
+:is(#bestP, #kwiP) .bStats { display: grid; grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); gap: 4px; margin: 8px 0 6px; }
 :is(#bestP, #kwiP) .st { display: flex; flex-direction: column; align-items: center; border-radius: 10px; padding: 4px 2px 3px; background: #f3f0fa; min-width: 0; }
 :is(#bestP, #kwiP) .st i { font-style: normal; font-size: 12px; line-height: 1; }
 :is(#bestP, #kwiP) .st b { font-size: 14px; color: var(--tx); line-height: 1.25; white-space: nowrap; }
-:is(#bestP, #kwiP) .st small { font-size: 9px; color: var(--mu); font-weight: 700; white-space: nowrap; }
+:is(#bestP, #kwiP) .st small { font-size: 8.5px; color: var(--mu); font-weight: 700; line-height: 1.1; text-align: center; }
 :is(#bestP, #kwiP) .st.hp { background: #ffe9ee; }
 :is(#bestP, #kwiP) .st.arm { background: #e8eef7; }
 :is(#bestP, #kwiP) .st.sp { background: #e2f6f4; }
@@ -849,4 +849,125 @@
   --pTx: #7d6252;
   --pAc: #b07a52;
   --pLn: rgba(170, 120, 80, 0.16);
+}
+
+/* Okienka jako książki ze stronami (55_ksiazki_strony.js): Garderoba, sklep wiewiórki, Ustawienia, #bestP, #kwiP.
+   Okładka i kartka jak w Zasadach gry (.card.rbook, .rpaper), strzałki i kropki .rnav. */
+/* Wysokie okienko zaczyna się od góry ekranu (przy align-items: center góra była ucięta i nie dało się do niej przewinąć) */
+.ovl {
+  align-items: flex-start;
+}
+.ovl > * {
+  margin: auto;
+}
+#ov {
+  align-items: flex-start;
+  overflow: auto;
+  padding: 34px 0;
+  box-sizing: border-box;
+}
+#ov > .card {
+  margin: auto;
+}
+.pgHid {
+  display: none !important;
+}
+.pbook .rpaper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pbook .rpaper .rnav {
+  margin-top: 0;
+}
+.pbook .rhead {
+  margin-bottom: 0;
+}
+.pbook .wgrid {
+  margin-top: 0;
+  align-content: start;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+.pbook .wcell {
+  min-width: 0;
+}
+.pbook .wcell canvas {
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 84 / 70;
+}
+.pbook #shopBody {
+  max-height: none;
+  overflow: visible;
+}
+.pbook .rpaper input[type="range"] {
+  touch-action: none;
+}
+#setBox {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+}
+.pgDots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+.pgDots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 4px;
+  background: var(--pAc);
+  opacity: 0.3;
+  transition: width 0.2s;
+}
+.pgDots i.on {
+  width: 18px;
+  opacity: 1;
+}
+.pgN {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--pTi);
+}
+.pgFN {
+  animation: pgInN 0.28s ease-out;
+}
+.pgFP {
+  animation: pgInP 0.28s ease-out;
+}
+@keyframes pgInN {
+  from {
+    opacity: 0;
+    translate: 24px 0;
+  }
+}
+@keyframes pgInP {
+  from {
+    opacity: 0;
+    translate: -24px 0;
+  }
+}
+#bestP,
+#kwiP {
+  --pAc: var(--pc);
+  --covD: #6b56b0;
+  --pTi: var(--tx);
+  --pLn: var(--bd);
+}
+#kwiP {
+  --covD: #94591f;
+}
+#bestP .rnav,
+#kwiP .rnav {
+  touch-action: manipulation;
+}
+#bestP .rarw,
+#kwiP .rarw {
+  width: 40px;
+  height: 32px;
+  border-radius: 12px;
 }

@@ -155,7 +155,7 @@ function kwSlots(form, rows, cols) {
 }
 function kwMakeEn(k, x, y) {
   const d = KW_EN[k],
-    hp = Math.max(1, Math.round(d.hp * KW.st.hp * (1 + 0.04 * (KW.wave - 1))));
+    hp = Math.max(1, Math.round(d.hp * KW.st.hp * (1 + 0.06 * (KW.wave - 1))));
   return { k, x, y, hp, max: hp, st: "wait", t: 0, tw: 0, pt: 0, pd: 1.6, ph: 6.283 * Math.random(), hit: 0, al: 1, ft: d.fr ? kwR(1.2, d.fr) : 0, v: Math.random() < 0.25 ? KW.st.mix : KW.st.pal, sx: x, sy: y, vx: 0, vy: 0, spin: 0 };
 }
 function kwSpawnGroup(g) {
@@ -237,7 +237,7 @@ function kwEnUpd(e, dt) {
   e.al = "fade" === d.mv ? 0.2 + 0.8 * Math.max(0, Math.min(1, 0.5 + 0.9 * Math.sin(1.1 * e.t + e.ph))) : 1;
   // strzały
   if (d.sh && ("form" === e.st || "dive" === e.st || "free" === e.st) && e.y > 20 && e.y < KW.pl.y - 90 && e.al > 0.6) {
-    e.ft -= dt * KW.st.fire * (1 + 0.05 * KW.wave);
+    e.ft -= dt * KW.st.fire * (1 + 0.07 * KW.wave);
     e.ft <= 0 && (kwEnFire(e, d.sh), (e.ft = d.fr * kwR(0.6, 1.4)));
   }
 }
@@ -246,7 +246,7 @@ function kwShot(x, y, vx, vy, k) {
 }
 function kwEnFire(e, k) {
   const S = KW_SHOTS[k],
-    v = S.v * (1 + 0.05 * KW.lv) * (KW.hard ? KW_HARD.shot : 1),
+    v = S.v * (1 + 0.07 * KW.lv) * (KW.hard ? KW_HARD.shot : 1),
     p = KW.pl;
   if ("milk" === k) kwShot(e.x, e.y + 12, Math.max(-60, Math.min(60, (p.x - e.x) * 0.3)), v, k);
   else if ("car" === k) kwShot(e.x, e.y + 14, 0, v, k);
@@ -544,7 +544,7 @@ function updateKW(dt) {
   KW.en = KW.en.filter((e) => !e.dead && !e.gone);
   if ((KW.diveT -= dt) <= 0) {
     kwDive();
-    KW.diveT = Math.max(0.9, (2.9 - 0.12 * KW.wave) / KW.st.dive) * kwR(0.7, 1.3);
+    KW.diveT = Math.max(0.8, (2.5 - 0.13 * KW.wave) / KW.st.dive) * kwR(0.7, 1.3);
   }
   kwSpecial(dt);
   KW.boss && kwBossUpd(dt);
