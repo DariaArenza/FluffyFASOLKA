@@ -433,7 +433,7 @@ const TD_LEVELS = [
     ],
     jam: null,
     ruins: null,
-    bg: "img/tlo_podwodna_wrak.webp", // obraz z referencji w tle (20% przezroczystości – tdPzBG w 26h)
+    bg: "img/tlo_podwodna_wrak.webp", // obraz z referencji w tle (35% krycia – tdPzBG w 26h)
     look: "pz", // własny wygląd: tło rysowane kodem, złoty piasek, łuk z kryształem (26h)
     flag: [282, 118], // maszt z flagą z muszlą na górnym podeście
     // gęste ozdoby: korale, wodorosty i złote kryściały, mało drobiazgów (gap – odstęp, misc – drobne ozdoby, worms – rurkowce, scale – wielkość; pebble/cbush/pstar – 26h)
