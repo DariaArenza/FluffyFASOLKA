@@ -18,6 +18,9 @@ const TD_TCOL = {
   gab: "#B08A12",
   wul: "#C8502A",
   gej: "#2F86C6",
+  rg: "#D8643A",
+  sy: "#B0509E",
+  sk: "#A87812",
 };
 const tdNum = (x) => String(+(+x).toFixed(2)).replace(".", ",");
 // Statystyki wieży k na poziomie lv jako ikonki: {id, i (ikonka), v (tekst)}
@@ -29,8 +32,28 @@ function tdChips(k, lv) {
     pc = (f) => Math.round(100 - 100 * f);
   if (t.farm) {
     add("gen", "◆", "1 co " + tdNum(v("gen")) + " s");
-    add("cap", "🌊", "max " + (lv >= TD_LVMAX - 1 ? TD_FARM_CAP_M : TD_FARM_CAP) + "◆/falę");
+    add("cap", "🌊", "max " + (lv >= TD_LVM - 1 ? TD_FARM_CAP_M : TD_FARM_CAP) + "◆/falę");
     add("pool", "🦪", "razem " + tdFarmPool() + "◆");
+    if (lv >= TD_LVMAX - 1) add("leg", "👑", "+" + Math.round(100 * TD_LEG_D) + "% obok");
+    return out;
+  }
+  if (t.aura) {
+    // Muszla syreny: zasięg aury i to, co dostają wieże obok
+    add("rng", "◎", v("rng"));
+    add("haste", "⏱", "−" + Math.round(100 * v("haste")) + "% czasu");
+    if (v("srng")) add("srng", "↔", "+" + Math.round(100 * v("srng")) + "%");
+    if (v("amp")) add("amp", "⚔", "+" + Math.round(100 * v("amp")) + "%");
+    if (lv >= TD_LVM - 1) add("pierce", "🛡", "przebijają");
+    if (lv >= TD_LVMAX - 1) add("leg", "👑", "+" + Math.round(100 * TD_LEG_D) + "% obok");
+    return out;
+  }
+  if (t.bank) {
+    // Zatopiony skarbiec: wypłata po fali, złoty pył, odsetki
+    add("pay", "🪙", "+" + v("pay") + "/falę");
+    if (v("dust")) add("dust", "✨", "+" + v("dust") + "/stwór");
+    if (v("dust")) add("rng", "◎", v("rng"));
+    if (v("int")) add("int", "%", tdNum(100 * v("int")) + "% ≤" + v("imax"));
+    if (lv >= TD_LVMAX - 1) add("leg", "👑", "+" + Math.round(100 * TD_LEG_D) + "% obok");
     return out;
   }
   if (k !== "ba") add("dmg", "⚔", v("dmg"));
@@ -50,6 +73,8 @@ function tdChips(k, lv) {
   if (v("weak")) add("weak", "💢", "+" + Math.round(100 * v("weak")) + "%");
   if (v("pierce") || k === "dia") add("pierce", "🛡", "przebija");
   if (v("crit")) add("crit", "✖2", "co " + v("crit") + ".");
+  if (v("shred")) add("shred", "🦀", "−" + v("shred") + " pancerza");
+  if (lv >= TD_LVMAX - 1) add("leg", "👑", "legenda");
   return out;
 }
 // Tekst wstążki: następna umiejętność (przy ulepszaniu – ta, którą się odblokuje)
@@ -58,6 +83,7 @@ const TD_SKILLS = [
   [2, "lv3", 3],
   [4, "lv5", 5],
   [7, "lv8", 8],
+  [14, "lv15", 15],
 ];
 function tdNextSkill(k, lv, up) {
   const t = TD_TOWERS[k];

@@ -12,7 +12,7 @@ function tdTowerStats(k, lv) {
       ko: () => `Obrażenia ${v("dmg")} w obszarze ${v("spl")} co ${v("rate")} s · zasięg ${v("rng")}` + (v("kslow") ? ` · spowalnia o ${pc(v("kslow"))}%` : ""),
       ba: () => `Spowalnia o ${pc(v("slow"))}% na ${v("sd")} s · zasięg ${v("rng")}` + (v("bspl") ? " · bańka pęka na sąsiadów" : "") + (v("weak") ? ` · +${Math.round(100 * v("weak"))}% obrażeń` : ""),
       st: () => `Obrażenia ${v("dmg")} co ${v("rate")} s · zasięg: ${rg()}` + (v("pierce") ? " · przebija pancerz" : "") + (v("crit") ? ` · co ${v("crit")}. strzał ×2` : ""),
-      fa: () => `Daje ${lv >= TD_LVMAX - 1 ? 2 : 1}◆ co ${v("gen")} s w czasie fali · najwyżej ${lv >= TD_LVMAX - 1 ? TD_FARM_CAP_M : TD_FARM_CAP}◆ na falę (wszystkie razem ${TD_FARM_POOL}◆, z mistrzem ${TD_FARM_POOL_M}◆)`,
+      fa: () => `Daje ${lv >= TD_LVM - 1 ? 2 : 1}◆ co ${v("gen")} s w czasie fali · najwyżej ${lv >= TD_LVM - 1 ? TD_FARM_CAP_M : TD_FARM_CAP}◆ na falę (wszystkie razem ${TD_FARM_POOL}◆, z mistrzem ${TD_FARM_POOL_M}◆)`,
       uk: () => `Obrażenia ${v("dmg")} w obszarze + trucizna ${v("poi")}/s · zasięg ${v("rng")}`,
       wir: () => `Obrażenia ${v("dmg")} wszystkim w zasięgu ${v("rng")} co ${v("rate")} s · spowalnia o ${pc(v("slow"))}%`,
       lm: () => `Obrażenia ${v("dmg")} · przeskakuje na ${v("chain")} cele · zasięg: ${rg()}`,
@@ -22,6 +22,9 @@ function tdTowerStats(k, lv) {
       gab: () => `Obrażenia ${v("dmg")} w obszarze ${v("spl")} · spowalnia o ${pc(v("kslow"))}% na ${v("sd")} s · zasięg ${v("rng")}`,
       wul: () => `Obrażenia ${v("dmg")} w obszarze ${v("spl")} + oparzenie ${v("poi")}/s co ${v("rate")} s · zasięg: ${rg()}`,
       gej: () => `Obrażenia ${v("dmg")} co ${v("rate")} s · odrzuca o ${v("kb")} · zasięg: ${rg()}`,
+      rg: () => `${v("multi") > 1 ? v("multi") + " rozgwiazdy" : "Rozgwiazda"} po ${v("dmg")} obrażeń tam i z powrotem co ${v("rate")} s · zasięg ${v("rng")}` + (v("shred") ? ` · zdziera ${v("shred")} pancerza` : ""),
+      sy: () => `Wieże w zasięgu ${v("rng")} strzelają o ${Math.round(100 * v("haste"))}% częściej` + (v("srng") ? ` · sięgają o ${Math.round(100 * v("srng"))}% dalej` : "") + (v("amp") ? ` · +${Math.round(100 * v("amp"))}% obrażeń` : "") + (lv >= TD_LVM - 1 ? " · przebijają pancerz" : ""),
+      sk: () => `Po każdej fali +${v("pay")} monet` + (v("dust") ? ` · +${v("dust")} za stwora pokonanego w zasięgu ${v("rng")}` : "") + (v("int") ? ` · odsetki ${tdNum(100 * v("int"))}% monet (najwyżej ${v("imax")})` : ""),
     }[k];
   return stats ? stats() : `Obrażenia ${v("dmg")} · zasięg: ${rg()} · co ${v("rate")} s`;
 }
@@ -29,11 +32,14 @@ function tdTowerStats(k, lv) {
 function tdArc(x, y, n) {
   const flip = y < 170 ? -1 : 1,
     rad = n > 4 ? 60 : n > 3 ? 50 : 46,
-    angles = { 1: [-90], 2: [-125, -55], 3: [-150, -90, -30], 4: [-160, -113, -67, -20], 5: [-174, -132, -90, -48, -6] }[n];
-  const pos = angles.map((deg) => {
+    angles = { 1: [-90], 2: [-125, -55], 3: [-150, -90, -30], 4: [-160, -113, -67, -20], 5: [-174, -132, -90, -48, -6] }[Math.min(n, 4)],
+    // więcej niż 4 przyciski (menu budowy): wewnętrzny łuk 4 przycisków i zewnętrzny z resztą
+    outer = n > 4 ? { 1: [-90], 2: [-120, -60], 3: [-140, -90, -40], 4: [-152, -114, -66, -28] }[n - 4] : [];
+  const at = (deg, r) => {
     const a = (deg * Math.PI) / 180;
-    return [x + rad * Math.cos(a), Math.max(34, Math.min(TD_H - 40, y - 10 + rad * Math.sin(a) * flip))];
-  });
+    return [x + r * Math.cos(a), Math.max(34, Math.min(TD_H - 40, y - 10 + r * Math.sin(a) * flip))];
+  };
+  const pos = [...angles.map((d) => at(d, n > 4 ? 50 : rad)), ...outer.map((d) => at(d, 98))];
   const lo = Math.min(...pos.map((p) => p[0])),
     hi = Math.max(...pos.map((p) => p[0])),
     shift = lo < 22 ? 22 - lo : hi > TD_W - 22 ? TD_W - 22 - hi : 0;
@@ -51,10 +57,10 @@ function tdOpen(kind, x, y, ref) {
         x: pos[i][0],
         y: pos[i][1],
         cost: String(t.cost),
-        okf: () => TD.coins >= t.cost,
+        okf: () => TD.coins >= t.cost && (id !== "sk" || tdBankCount() < TD_SK_MAX),
         act: 1,
         btn: "Zbuduj · " + t.cost,
-        info: { t: t.n + " wieża", k: id, lv: 0 },
+        info: { t: /owa$/.test(t.n) ? t.n + " wieża" : t.n, k: id, lv: 0 },
         fn: () => tdBuild(x, y, id),
       };
     });
@@ -67,7 +73,7 @@ function tdOpen(kind, x, y, ref) {
       pos = tdArc(x, y, (up ? 1 : 0) + (mix ? 1 : 0) + 1),
       back = tdRefund(w);
     let slot = 0;
-    m.info = { t: `${t.n} · poziom ${w.lv + 1}/${TD_LVMAX}`, k: w.k, lv: w.lv, kills: t.farm ? undefined : w.kills || 0 };
+    m.info = { t: `${t.n} · poziom ${w.lv + 1}/${TD_LVMAX}`, k: w.k, lv: w.lv, kills: tdPassive(w.k) ? undefined : w.kills || 0 };
     if (up)
       m.opts.push({
         id: "up",
@@ -326,6 +332,8 @@ function tdSfx(t) {
       [659, 831, 988].forEach((f) => n(f, 0.9, 0.025, "triangle", 0, 0.32));
       noiseHit(l, 0.5, 2200, 0.03);
     },
+    // rzut rozgwiazdy: krótki świst wody
+    rg: () => (noiseHit(l, 0.14, 2200, 0.035), n(520, 0.12, 0.025, "sine", 880)),
     // wieża osiąga 8. poziom (mistrz): krótka fanfara z dzwoneczkiem
     master: () => {
       [392, 523, 659, 784].forEach((f, i) => n(f, i > 2 ? 0.55 : 0.18, 0.05, "triangle", 0, 0.1 * i));

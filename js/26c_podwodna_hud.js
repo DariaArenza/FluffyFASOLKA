@@ -6,7 +6,8 @@ function tdDrawRange() {
   if (m && (m.kind === "pad" || m.kind === "tower")) {
     const opt = m.pick >= 0 && m.opts[m.pick];
     let range = 0;
-    if (m.kind === "tower") range = TD_TOWERS[m.ref.k].rng[m.ref.lv + (opt && opt.id === "up" ? 1 : 0)] || 0;
+    // wieża: zasięg z wzmocnieniem syreny (bR); skarbiec pokazuje zasięg złotego pyłu, syrena – zasięg pieśni
+    if (m.kind === "tower") range = (TD_TOWERS[m.ref.k].rng[m.ref.lv + (opt && opt.id === "up" ? 1 : 0)] || 0) * (TD_TOWERS[m.ref.k].aura || TD_TOWERS[m.ref.k].bank ? 1 : m.ref.bR || 1);
     else if (opt && TD_TOWERS[opt.id]) range = TD_TOWERS[opt.id].rng[0];
     if (range >= TD_ALL) {
       // zasięg na całą mapę: zamiast koła lekka poświata całej planszy
@@ -81,7 +82,21 @@ function tdDrawRange() {
 }
 function tdDrawShots() {
   for (const s of TD.shots) {
-    if (s.k === "dia") {
+    if (s.k === "rg") {
+      // wirująca rozgwiazda z lekką smugą
+      ctx.fillStyle = "rgba(255,190,150,.35)";
+      circ(s.x - s.vx * 6 * (s.back ? -1 : 1), s.y - s.vy * 6 * (s.back ? -1 : 1), 5);
+      ctx.save();
+      ctx.translate(s.x, s.y);
+      ctx.rotate(10 * T);
+      ctx.fillStyle = "#F2874E";
+      tdStar(0, 0, 7);
+      ctx.fillStyle = "#FFC08F";
+      tdStar(0, 0, 4);
+      ctx.fillStyle = "#FFF0DC";
+      circ(0, 0, 1.4);
+      ctx.restore();
+    } else if (s.k === "dia") {
       ctx.save();
       ctx.translate(s.x, s.y);
       ctx.rotate(Math.atan2(s.tgt.y - s.y, s.tgt.x - s.x));
@@ -328,7 +343,7 @@ function tdDynamic(f) {
 // Mała plakietka pod wieżą: czaszka i liczba pokonanych stworów
 function tdKillBadge(w) {
   const n = w.kills || 0;
-  if (!n || TD_TOWERS[w.k].farm) return;
+  if (!n || tdPassive(w.k)) return;
   ctx.font = TDF(800, 8);
   tdSkullTag(w.x - (ctx.measureText("" + n).width + 17) / 2, w.y + 7, "" + n, 1);
 }

@@ -193,9 +193,16 @@ function tdStartWave() {
 }
 // pierce – ignoruje pancerz (Diamentowa iglica, trucizna, miny); quiet – bez białego błysku (trucizna)
 // src – wieża, która zadała cios (liczy pokonane stwory w src.kills)
-function tdHit(e, dmg, pierce, quiet, src) {
+// shred – Rozgwiazda zdziera tyle pancerza na stałe (najwyżej TD_SHRED_MAX). Wzmocnienia z aur (tdAuras): src.bD – mnożnik
+// obrażeń, src.bP – przebijanie pancerza (syrena-mistrz); legenda (15. poziom) zawsze przebija pancerz.
+function tdHit(e, dmg, pierce, quiet, src, shred) {
   if (e.hp <= 0) return;
-  const arm = TD_EN[e.t].armor;
+  if (shred && TD_EN[e.t].armor) e.shr = Math.min(TD_SHRED_MAX, (e.shr || 0) + shred);
+  if (src) {
+    if (src.bD) dmg *= src.bD;
+    if (src.bP || tdLegend(src)) pierce = true;
+  }
+  const arm = Math.max(0, (TD_EN[e.t].armor || 0) - (e.shr || 0));
   if (arm && !pierce) dmg = Math.max(0.3 * dmg, dmg - arm);
   if (e.infl > 0) dmg *= 0.6;
   if (e.wk > 0) dmg *= 1 + (e.wkF || 0);
@@ -227,10 +234,12 @@ function tdHit(e, dmg, pierce, quiet, src) {
   if (src) src.kills = (src.kills || 0) + 1;
   const boss = !!def.boss;
   // słabsi bossowie (mniej zdrowia) dają proporcjonalnie mniej monet
-  const gold = boss && e.gm ? Math.round(def.gold * e.gm) : def.gold;
-  TD.coins += gold;
+  const gold = boss && e.gm ? Math.round(def.gold * e.gm) : def.gold,
+    dust = tdDust(e);
+  TD.coins += gold + dust;
   qEvt("kill", 1);
-  tdText(e.x, e.y - 14, "+" + gold, "#FFE07A");
+  tdText(e.x, e.y - 14, "+" + (gold + dust), dust ? "#FFD24A" : "#FFE07A");
+  if (dust) tdFx(e.x, e.y, "#FFD45E", 4);
   tdFx(e.x, e.y, boss ? "#C9B6F2" : "#DFF6FF", boss ? 26 : 9, true);
   tdSfx(boss ? "bossdie" : "pop");
   TD.joy = Math.max(TD.joy, boss ? 2.5 : 0.5);
@@ -325,7 +334,7 @@ function tdUpdEnemies(dt) {
 
 // ---------- wieże i pociski ----------
 function tdFire(w) {
-  const range = tdStat(w, "rng"),
+  const range = tdStat(w, "rng") * (w.bR || 1),
     tx = w.x,
     ty = w.y - 12,
     master = tdMaster(w),
@@ -368,7 +377,15 @@ function tdFire(w) {
   w.aim = Math.atan2(target.y - ty, target.x - tx);
   w.anim = 1;
   const dmg = tdStat(w, "dmg");
-  if (w.k === "kr" || w.k === "jez") {
+  if (w.k === "rg") {
+    // Rozgwiazda: kilka rozgwiazd wachlarzem (środkowa prosto w cel); każda leci do końca zasięgu i wraca
+    const n = tdStat(w, "multi"),
+      a0 = Math.atan2(target.y - (ty - 6), target.x - tx);
+    for (let i = 0; i < n; i++) {
+      const a = a0 + (i - (n - 1) / 2) * 0.32;
+      TD.shots.push({ k: "rg", boom: 1, x: tx, y: ty - 6, ox: tx, oy: ty - 6, vx: Math.cos(a), vy: Math.sin(a), out: range + 8, back: 0, sp: 250, src: w, dmg, shred: tdStat(w, "shred"), hit: [] });
+    }
+  } else if (w.k === "kr" || w.k === "jez") {
     // Kryształowa: od 3. poziomu strzela w kilka stworów naraz; Kryształowy jeżowiec – od razu w kilka
     const n = tdStat(w, "multi");
     for (let i = 0; i < Math.min(n, cand.length); i++) tdShot({ k: w.k, x: tx, y: ty - 6, tgt: cand[i][1], src: w, sp: w.k === "jez" ? 330 : 300, dmg, pc: master });
@@ -463,7 +480,7 @@ function tdFire(w) {
     tdFx(ex, ey, crit ? "#FFE79A" : "#FFF3C4", crit ? 14 : 9);
     if (crit) tdText(target.x, target.y - 16, "×2", "#FFE07A");
   }
-  tdSfx({ dia: "kr", lod: "kr", jez: "kr", uk: "ko", grad: "ko", gab: "ko", wul: "ko", lm: "st", gej: "slow" }[w.k] || w.k);
+  tdSfx({ dia: "kr", lod: "kr", jez: "kr", uk: "ko", grad: "ko", gab: "ko", wul: "ko", lm: "st", gej: "slow", rg: "rg" }[w.k] || w.k);
   return true;
 }
 // Pocisk w jeden cel: zapamiętuje obrażenia „w drodze”, żeby inne wieże nie celowały w stwora, który i tak zginie
@@ -473,6 +490,32 @@ function tdShot(s) {
 }
 function tdUpdShots(dt) {
   for (const s of TD.shots) {
+    if (s.boom) {
+      // Rozgwiazda: leci prosto do końca zasięgu, potem wraca do wieży. Każdego stwora rani raz w każdą stronę.
+      const step = s.sp * dt;
+      if (!s.back) {
+        s.x += s.vx * step;
+        s.y += s.vy * step;
+        if (Math.hypot(s.x - s.ox, s.y - s.oy) >= s.out) (s.back = 1), (s.hit = []);
+      } else {
+        const dx = s.ox - s.x,
+          dy = s.oy - s.y,
+          d = Math.hypot(dx, dy);
+        if (d < step + 2) {
+          s.done = true;
+          continue;
+        }
+        s.x += (dx / d) * step;
+        s.y += (dy / d) * step;
+      }
+      for (const e of TD.enemies)
+        if (e.hp > 0 && !s.hit.includes(e) && Math.hypot(e.x - s.x, e.y - s.y) < 8 + 0.6 * TD_EN[e.t].r) {
+          s.hit.push(e);
+          tdHit(e, s.dmg, false, false, s.src, s.shred);
+          tdFx(e.x, e.y, "#FFB38A", 3);
+        }
+      continue;
+    }
     if (s.arc) {
       // Nasiono leci łukiem i wybucha w miejscu celu.
       s.t += dt;
@@ -566,6 +609,7 @@ function tdUpdMines() {
 // ---------- przebieg gry ----------
 function tdSim(dt) {
   for (const w of TD.towers) w.anim = Math.max(0, w.anim - 3 * dt);
+  tdAuras();
   if (TD.mode !== "wave") return;
   if (TD.queue.length && (TD.queueT -= dt) <= 0) {
     const q = TD.queue.shift();
@@ -581,14 +625,16 @@ function tdSim(dt) {
       continue;
     }
     if (TD_TOWERS[w.k].farm) tdFarm(w, dt);
-    else if ((w.cd -= dt) <= 0) w.cd = tdFire(w) ? tdStat(w, "rate") : 0.05;
+    else if (tdPassive(w.k)) continue; // syrena i skarbiec nie strzelają
+    else if ((w.cd -= dt) <= 0) w.cd = tdFire(w) ? tdStat(w, "rate") * (w.bC || 1) : 0.05;
   }
   tdUpdShots(dt);
   if (TD.queue.length || TD.enemies.length || TD.add.length) return;
   TD.inks = [];
   qEvt("wave", 1);
   if (TD.wave >= TD.L.waves) return void tdEnd(true);
-  const bonus = tdWaveBonus(TD.L, TD.wave);
+  const bonus = tdWaveBonus(TD.L, TD.wave),
+    bank = tdBankPay();
   TD.coins += bonus;
   const enGot = tdAddEn(1);
   TD.mode = "build";
@@ -596,7 +642,7 @@ function tdSim(dt) {
   TD.joy = 1;
   TD.wave === TD.vdW && tdVendCome(); // w tej przerwie podpływa borsuk (56)
   for (const w of TD.towers) w.stun = 0;
-  tdMsg(`Fala pokonana! +${bonus} monet, ` + (enGot ? "+1 energii" : `energia pełna (${TD_EN_MAX}◆)`), 2.6);
+  tdMsg(`Fala pokonana! +${bonus} monet` + (bank ? ` (+${bank} ze skarbca)` : "") + ", " + (enGot ? "+1 energii" : `energia pełna (${TD_EN_MAX}◆)`), 2.6);
   tdSfx("clear");
 }
 function tdEnd(win) {
@@ -644,6 +690,7 @@ function tdPay(coins, energy) {
 }
 function tdBuild(x, y, k) {
   const cost = TD_TOWERS[k].cost;
+  if (k === "sk" && tdBankCount() >= TD_SK_MAX) return void (tdSfx("nope"), tdMsg(`Najwyżej ${TD_SK_MAX} skarbce na mapie`, 1.8));
   if (!tdPay(cost, 0)) return;
   TD.towers.push({ k, x, y, lv: 0, cd: 0.2, stun: 0, aim: -1.57, anim: 0, spent: cost, fresh: cost, gen: TD_TOWERS[k].gen ? TD_TOWERS[k].gen[0] : 0 });
   tdFx(x, y - 6, TDC.stoneL, 8);
@@ -657,7 +704,8 @@ function tdUpgrade(w) {
   if (TD.mode === "build") w.fresh = (w.fresh || 0) + up[0];
   w.lv += 1;
   tdFx(w.x, w.y - 14, TDC.crys, 12, true);
-  tdSfx(tdMaster(w) ? "master" : "upg");
+  tdSfx(tdLegend(w) || w.lv === TD_LVM - 1 ? "master" : "upg");
+  if (tdLegend(w)) (TD.rings.push({ k: "power", x: w.x, y: w.y - 14, r: TD_LEG_R, t: 0, max: 0.9 }), tdMsg(TD_TOWERS[w.k].n + " – Legenda!", 2.2), (TD.joy = 1.5));
   rapTd("up", w.k);
 }
 // Zwrot przy sprzedaży: 70%, ale monety wydane w tej samej przerwie wracają w całości (cofnięcie pomyłki)
@@ -741,7 +789,7 @@ function tdFarm(w, dt) {
 }
 // ---------- łączenie wież (mutacje) ----------
 function tdCanMerge(w) {
-  return !!w && !TD_TOWERS[w.k].mut && !TD_TOWERS[w.k].farm;
+  return !!w && !TD_TOWERS[w.k].mut && !TD_TOWERS[w.k].nomix && !tdPassive(w.k);
 }
 // Sąsiednie wieże, z którymi można połączyć wieżę w
 function tdMergeNear(w) {
@@ -782,6 +830,64 @@ function tdMerge(a, b) {
   rapTd("merge", m);
   TD.joy = 1.5;
   tdSfx("mutate");
+}
+// ---------- aury i skarbiec (nowe wieże) ----------
+// Liczy wzmocnienia każdej wieży: bC – mnożnik czasu między strzałami, bR – zasięgu, bD – obrażeń, bP – przebija pancerz.
+// Syrena: najsilniejsza w zasięgu (się nie sumują). Legenda (15. poziom): +TD_LEG_D obrażeń wieżom w promieniu TD_LEG_R.
+function tdAuras() {
+  const sy = TD.towers.filter((s) => TD_TOWERS[s.k].aura),
+    leg = TD.towers.filter(tdLegend);
+  for (const w of TD.towers) {
+    let h = 0,
+      r = 0,
+      a = 0,
+      pc = 0,
+      l = 0;
+    if (!tdPassive(w.k)) {
+      for (const s of sy)
+        if (s.stun > 0 ? false : Math.hypot(s.x - w.x, s.y - w.y) <= tdStat(s, "rng")) {
+          h = Math.max(h, tdStat(s, "haste"));
+          r = Math.max(r, tdStat(s, "srng"));
+          a = Math.max(a, tdStat(s, "amp"));
+          if (tdMaster(s)) pc = 1;
+        }
+    }
+    for (const g of leg) if (g !== w && Math.hypot(g.x - w.x, g.y - w.y) <= TD_LEG_R) l = TD_LEG_D;
+    w.bC = 1 - h;
+    w.bR = 1 + r;
+    w.bD = 1 + a + l;
+    w.bP = pc;
+    w.buf = h > 0 || l > 0; // do rysowania nutek / poświaty
+  }
+}
+function tdBankCount() {
+  return TD.towers.filter((w) => TD_TOWERS[w.k].bank).length;
+}
+// Złoty pył: stwór pokonany w zasięgu skarbca (od 3. poziomu) daje dodatkowe monety – liczy się najlepszy skarbiec
+function tdDust(e) {
+  let d = 0;
+  for (const w of TD.towers) if (TD_TOWERS[w.k].bank && Math.hypot(w.x - e.x, w.y - 12 - e.y) <= tdStat(w, "rng")) d = Math.max(d, tdStat(w, "dust"));
+  return d;
+}
+// Wypłata skarbców po fali: każdy płaci swoje, a odsetki (najlepszy skarbiec) liczą się od monet przed wypłatą
+function tdBankPay() {
+  let sum = 0,
+    rate = 0,
+    cap = 0;
+  for (const w of TD.towers) {
+    if (!TD_TOWERS[w.k].bank) continue;
+    const pay = tdStat(w, "pay");
+    sum += pay;
+    if (tdStat(w, "int") > rate) (rate = tdStat(w, "int")), (cap = tdStat(w, "imax"));
+    tdText(w.x, w.y - 34, "+" + pay, "#FFD24A");
+    tdFx(w.x, w.y - 16, "#FFD45E", 8);
+    w.anim = 1;
+  }
+  const inter = Math.min(cap, Math.floor(TD.coins * rate));
+  if (inter > 0) sum += inter;
+  TD.coins += sum;
+  if (sum) tdSfx("coin");
+  return sum;
 }
 // ---------- pętla ----------
 // Tło: bąbelki, rybki i świecący plankton (niezależne od mapy).
