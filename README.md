@@ -45,5 +45,7 @@ Strona statyczna na Render jest darmowa i nie usypia się jak serwer gry – otw
 
 - **Android (Chrome):** menu ⋮ → **Dodaj do ekranu głównego**.
 - **iPhone (Safari):** przycisk udostępniania → **Do ekranu początkowego**.
+- Gra sama pokazuje okienko „Pobrać Fasolkę?” (Android: przycisk Pobierz, iPhone: wskazówka).
+- **Nowa ikona:** Android podmienia ją sam w ciągu ok. doby (czasem pyta o zgodę). iPhone nie aktualizuje ikony – trzeba usunąć grę z ekranu i dodać ponownie.
 
 Zapis postępu, rekordy i czapeczki są przechowywane w przeglądarce każdego gracza.

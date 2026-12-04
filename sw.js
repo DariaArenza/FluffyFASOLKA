@@ -1,13 +1,15 @@
 // Fasolka – działanie offline. Zmień numer wersji przy każdej aktualizacji gry.
-const VERSION = 'fasolka-2.9.1';
+const VERSION = 'fasolka-2.9.2';
 const FILES = [
   './',
   './index.html',
   './style.css',
   './manifest.webmanifest',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/favicon.png',
+  './icons/fasolka-192.png',
+  './icons/fasolka-512.png',
+  './icons/fasolka-maskable-512.png',
+  './icons/fasolka-apple-180.png',
+  './icons/fasolka-favicon.png',
   './img/tlo_lawenda.webp',
   './img/tlo_wisnia.webp',
   './img/kielich.png',
@@ -64,6 +66,7 @@ const FILES = [
   './js/38_grzyby_sciany.js',
   './js/39_grzyby_strefy.js',
   './js/40_grzyby_duch_statystyki.js',
+  './js/41_instalacja.js',
   './js/99_start.js'
 ];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES))); self.skipWaiting(); });
