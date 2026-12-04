@@ -1,6 +1,6 @@
 # Fasolka – mapa kodu (CLAUDE.md)
 
-Pionowa platformówka HTML o białej myszce w kształcie fasolki. Biomy: Lawendowa wieża (BI=0), Wiśniowy ogród (BI=1) i Podwodna twierdza (BI=2, tower defense) i Grzybna nieskończoność (BI=3, skakanie bez końca jak Icy Tower).
+Pionowa platformówka HTML o białej myszce w kształcie fasolki. Biomy: Lawendowa wieża (BI=0), Wiśniowy ogród (BI=1) i Podwodna twierdza (BI=2, tower defense) i Grzybna nieskończoność (BI=3, skakanie bez końca jak Icy Tower) i Kraina kawy (BI=4, pionowa strzelanka w etapach).
 Ten plik czyta Claude na początku pracy. Dzięki niemu otwiera tylko potrzebne pliki zamiast całego kodu.
 
 ## Zasady pracy
@@ -80,12 +80,23 @@ Ten plik czyta Claude na początku pracy. Dzięki niemu otwiera tylko potrzebne 
 | `js/44_duch_wiezy.js` | duch rekordu w Lawendowej wieży i Wiśniowym ogrodzie: ghRec (z update()), ghWin (przy wygranej, tylko pełny bieg bez wieży dnia i wyzwania), ghDraw (z draw()), zapis `fasolka_ghost` + SK |
 | `js/45_podwodna_stwory.js` | Podwodna twierdza: opis stworów i zakładka „Łączenie wież” (tdMixHTML – pary z TD_MIX i opisy mutacji, ikonki tdTowerIco; TDbest.tab) – przycisk `#bestBtn` pod resetem i okienko `#bestP` (style na końcu sekcji #rstBtn w `style.css`); zdrowie, pancerz, szybkość, życia, nagroda i umiejętności liczone dla bieżącej/następnej fali tymi samymi wzorami co tdSpawn (tdBestStats), teksty TD_EN_INFO, ikonki rysowane przez tdEnemy (tdBestIco); odświeżanie tdBestTick co 250 ms |
 | `js/46_raport_gry.js` | raport gry bez internetu (Ustawienia → 📊 Raport gry, okienko `#rapP`): RAP w `fasolka_rap` (pomijany w saveCode), rapTd z `25` (start, build, up, sell, merge, power, leak, fast, end, quit – bieżąca gra RAPC), rapGl z glOver, rapPlDie z die / rapPlWin z wygranej w `10`; rapSummary – czytelne podsumowanie, rapCode – kod `FASOLKA-RAPORT:` + base64 JSON do wklejenia Claude'owi |
+| `js/47_kawa_dane.js` | Kraina kawy: palety etapów KW_PAL, etapy KW_STAGES (5: plantacja, wafle, rzeka karmelu, fabryka, noc – tło `img`, boss, trudność), stwory KW_EN, pociski wrogów KW_SHOTS, fale KW_WDEF (7 fal + boss jako 8.; 4. – karmelowy deszcz KW_RAIN, 6. – złote ziarna KW_GOLD), broń (KW_LVNEED, KW_LVMAX=5), bonusy KW_BON, nagrody KW_WIN, czapki KW_HATS, zapis KWS (`fasolka_kw`) |
+| `js/48_kawa_logika.js` | Kraina kawy: stan KW, kwStart, fale i wejścia stworów (kwSpawnGroup, kwEnUpd, nurkowanie kwDive), strzały gracza (kwFire), statek (kwPlayer, kwHurt), Wybuch espresso (kwPower), bonusy, zderzenia (kwCollide), koniec etapu i nagrody (kwEnd), updateKW |
+| `js/48b_kawa_bossowie.js` | Kraina kawy: bossowie KW_BOSS (fazy co 1/3 zdrowia, ataki), kwBossStart, kwBossHit, kwBossAttack, kwBossUpd (strumienie espresso KW.jets) |
+| `js/49_kawa_tlo.js` | Kraina kawy: tło – obrazek etapu w 32% (KWBG_A, zapętlony), warstwy wysp, chmury pary, spokojny środek (kwCalmCenter), bogate boki z półkami skalnymi (KW_SIDE, kwSides, kwLedge) |
+| `js/49a_kawa_ozdoby.js` | Kraina kawy: ozdoby boków (kwProp: ziarna, liście, kwiaty, wiśnie, latarnie, filiżanki, kawiarka, młynek, worki, kryształy, wafle, cukier, zębatki) |
+| `js/49b_kawa_wrogowie.js` | Kraina kawy: rysunki stworów (kwEnemy, KW_DRAW, oczy kwEyes, skrzydełka kwWings) |
+| `js/49c_kawa_bossowie_wyglad.js` | Kraina kawy: rysunki bossów (KW_BDRAW: młynek, cupcake, latte, ekspres, król cappuccino), strumienie kwJets |
+| `js/49d_kawa_statek.js` | Kraina kawy: statek-filiżanka z myszką (kwShip, kwPilot – drawMouse z czapką i skórką), pociski, bonusy, efekty |
+| `js/49e_kawa_hud.js` | Kraina kawy: HUD (serca, ser, ziarna, pasek fali/bossa), dolny pasek z przyciskiem Wybuchu espresso (KWui), wybór etapu (kwDrawSelect), ekran końca (kwDrawEnd), drawKW |
+| `js/50_kawa_sterowanie_dzwiek.js` | Kraina kawy: dotyk (kwDown/kwMove/kwUp – statek idzie za palcem względnie), klawisze kwKey, kwMenuInfo, dźwięki kwSfx, muzyka kwMusicTick, otoczenie kwAmbTick |
 | `js/99_start.js` | uruchomienie gry i pętla loop() |
 | `img/tlo_lawenda.webp` | tło z referencji – lawendowy biom (30%, paralaksa) |
 | `img/tlo_wisnia.webp` | tło z referencji – wiśniowy ogród (40%, paralaksa) |
 | `img/kielich.png` | grafika kielicha-platformy w lawendowym biomie |
 | `img/tlo_grzyby.webp` | tło z referencji – Grzybna nieskończoność (30%, zapętlone, paralaksa) |
 | `img/mini_*.webp` | małe miniaturki teł (132×132) na kartach strony Biomy w menu |
+| `img/tlo_kawa_*.webp` | tła z referencji – Kraina kawy, osobne dla każdego etapu (32%, zapętlone, paralaksa) |
 | `img/tlo_podwodna.webp` | tło z referencji – Podwodna twierdza (35%, lekki ruch) |
 | `icons/fasolka-*.png` | ikony aplikacji. Przy zmianie ikony nadaj plikom **nowe nazwy** (i popraw je w `manifest.webmanifest`, `index.html`, `sw.js`) – telefony z zainstalowaną grą wtedy szybciej zauważają nową ikonę |
 | `sw.js` | działanie offline, numer wersji |
@@ -117,3 +128,4 @@ Ten plik czyta Claude na początku pracy. Dzięki niemu otwiera tylko potrzebne 
 - Ekran wygranej platformówki (`#ov`) ma przycisk `#winMenu`, ekran końca TD – przycisk „☰ Menu”.
 - Czapki z 7. polem = 1 w `HDB` to nagrody z trybów: Podwodnej twierdzy (TD_HATS) i Grzybnej nieskończoności (`gl_…`, GL_HATS za 100/250/500 pięter) – nie wypadają ze skrzyń ani wyzwań.
 - Grzybna nieskończoność – nazwy funkcji są globalne: nowa funkcja `gl…` nie może powtórzyć istniejącej (np. `glPick` to losowanie w generatorze, rysowanie zbieranych rzeczy to `glPickDraw`).
+- Kraina kawy (BI=4) to osobny tryb jak Grzybna nieskończoność: `update()`/`draw()` oddają sterowanie do `updateKW()`/`drawKW()`, muzyka do `kwMusicTick`, klawisze do `kwKey`, dotyk do `kwDown/kwMove/kwUp` (`08`). Waluta to ser; ziarna kawy działają tylko w biegu (poziom broni, trafienie zabiera 1 poziom). Zasady: lista `#rulesKW` w `index.html`. Zadania dnia: `kwkill`, `kwwave`. Raport: `rapKw` (pole `kw`).

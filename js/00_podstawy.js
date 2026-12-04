@@ -1,13 +1,13 @@
 // 00_podstawy.js — płótno, skalowanie ekranu, jakość grafiki, biomy (BIOMES), paleta kolorów C
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 // Wersja gry widoczna w menu – zawsze ta sama co VERSION w sw.js
-const GAME_VERSION = "fasolka-2.12.19";
+const GAME_VERSION = "fasolka-2.13.0";
 var needFar = !0,
   BI = 0;
 try {
   BI = +localStorage.getItem("fasolka_biome") || 0;
 } catch (t) {}
-(BI >= 0 && BI <= 3) || (BI = 0);
+(BI >= 0 && BI <= 4) || (BI = 0);
 var SK = BI ? "_" + BI : "";
 // „Mniej ruchu” (Ustawienia): mniej cząsteczek, bez błysków i pulsowania, skrzynia bez animacji
 var CALM = 0;
@@ -62,6 +62,18 @@ const BIOMES = [
       mistDot: "200,160,240",
       mistTxt: "Zarodniki tuż-tuż!",
       hz: "zarodnikami",
+    },
+    {
+      name: "Kraina kawy",
+      side: "#4A2E48",
+      menu: "rgba(120,70,90,.56)",
+      acc: "#C98A64",
+      accD: "#B4744E",
+      rib: "#A8664A",
+      mist: [255, 236, 222],
+      mistDot: "220,170,140",
+      mistTxt: "",
+      hz: "",
     },
   ],
   BD = BIOMES[BI],

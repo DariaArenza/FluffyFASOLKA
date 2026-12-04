@@ -20,6 +20,7 @@ const $ = (t) => document.getElementById(t),
       '<circle cx="15" cy="15" r="3" fill="#E86E9C"/></svg>',
     '<svg viewBox="0 0 30 30"><path d="M15 28V17M15 21l-6-6V9M15 19l6-6V7M9 13l-3-3M21 11l3-4" stroke="#F58DB8" stroke-width="3.2" stroke-linecap="round" fill="none"/><circle cx="9" cy="8" r="2.2" fill="#F58DB8"/><circle cx="21" cy="6" r="2.2" fill="#F58DB8"/><circle cx="6" cy="9.5" r="2" fill="#F58DB8"/><circle cx="24.5" cy="6.5" r="2" fill="#F58DB8"/><circle cx="25" cy="20" r="2.2" fill="#A9E6FA"/><circle cx="23" cy="25" r="1.4" fill="#A9E6FA"/></svg>',
     '<svg viewBox="0 0 30 30"><circle cx="15" cy="13" r="12" fill="#B98BF0" opacity=".25"/><rect x="12" y="14" width="6" height="12" rx="3" fill="#F3E6F2"/><path d="M3 15a12 10 0 0 1 24 0z" fill="#F59AD0"/><path d="M15 5a12 10 0 0 1 12 10H15z" fill="#DB74B4"/><circle cx="9" cy="11" r="1.8" fill="#fff"/><circle cx="16" cy="8.5" r="1.4" fill="#fff"/><circle cx="21" cy="12" r="1.2" fill="#fff"/><path d="M6 27h18" stroke="#8FD448" stroke-width="3" stroke-linecap="round"/></svg>',
+    '<svg viewBox="0 0 30 30"><path d="M11 3c-2 2 2 3 0 6M16 3c-2 2 2 3 0 6" stroke="#FFF1DE" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse cx="14" cy="25" rx="11" ry="2.6" fill="#E9D2C2"/><path d="M4 11h20q-1 12-10 12T4 11z" fill="#FFF6EE"/><path d="M4 11h11q0 11-3 12Q5 21 4 11z" fill="#fff"/><path d="M24 13a4 4 0 0 1 0 7" stroke="#F0DDD2" stroke-width="2.4" fill="none"/><ellipse cx="14" cy="11" rx="10" ry="2.4" fill="#A8693F"/><path d="M14 17c-4-2-2-5 0-3.4 2-1.6 4 1.4 0 3.4z" fill="#D2704F"/></svg>',
   ];
 // Zmiana biomu: zasłona w kolorach nowego biomu (te same co ekran ładowania w index.html), potem przeładowanie.
 const BIO_GRAD = [
@@ -27,6 +28,7 @@ const BIO_GRAD = [
   ["#B4527F", "#F0A3C0"],
   ["#1E4F8C", "#5FB7D6"],
   ["#2A2266", "#8A5FC0"],
+  ["#6A3E58", "#D9A07E"],
 ];
 function goBiome(t) {
   try {
@@ -48,11 +50,11 @@ function goBiome(t) {
 }
 // Strona „Biomy” w menu: karty z miniaturką tła, pogrupowane według rodzaju gry.
 // Nowy biom: dopisz miniaturkę do BIO_MINI, opis do BIO_DESC i numer do grupy w BIO_GROUPS.
-const BIO_MINI = ["lawenda", "wisnia", "podwodna", "grzyby"],
-  BIO_DESC = ["wspinaczka przed mgłą", "wspinaczka wśród chmur", "obrona wieżami", "skakanie bez końca"],
+const BIO_MINI = ["lawenda", "wisnia", "podwodna", "grzyby", "kawa"],
+  BIO_DESC = ["wspinaczka przed mgłą", "wspinaczka wśród chmur", "obrona wieżami", "skakanie bez końca", "strzelanka w chmurach pary"],
   BIO_GROUPS = [
     { n: "Wspinaczka", ids: [0, 1] },
-    { n: "Inne gry", ids: [2, 3] },
+    { n: "Inne gry", ids: [2, 3, 4] },
   ];
 function bioRecord(l) {
   try {
@@ -63,6 +65,10 @@ function bioRecord(l) {
     if (3 === l) {
       const b = JSON.parse(localStorage.getItem("fasolka_gl") || "{}").best;
       return b ? `rekord ${b} pięter` : "";
+    }
+    if (4 === l) {
+      const w = typeof KWS !== "undefined" ? KWS.won.filter(Boolean).length : 0;
+      return w ? `${w}/${KW_STAGES.length} etapów` : "";
     }
     const e = localStorage.getItem("fasolka_best" + (l ? "_" + l : ""));
     return e ? `rekord ${e} s` : "";
@@ -217,6 +223,7 @@ function refreshMenu() {
     : "← → lub A D – ruch · Spacja, ↑ lub W – skok<br>Esc lub P – menu · Enter – graj";
   2 === BI && tdMenuInfo();
   3 === BI && glMenuInfo();
+  4 === BI && kwMenuInfo();
   try {
     renderBiomes();
   } catch (t) {}
@@ -431,6 +438,7 @@ $("rstBtn").onclick = (t) => {
   }
   quickRstDisarm();
   if (3 === BI) return void glRestart();
+  if (4 === BI) return void ("play" === KW.mode ? kwStart(KW.lv) : 0);
   if (2 === BI) return void ("build" === TD.mode || "wave" === TD.mode ? tdStart(TD.lv) : 0);
   (resetLevel(), (playT = T));
 };
@@ -458,6 +466,7 @@ $("rstBtn").addEventListener("pointerdown", (t) => t.stopPropagation());
     $("rulesPlat").style.display = BI < 2 ? "" : "none";
     $("rulesTD").style.display = 2 === BI ? "" : "none";
     $("rulesGL").style.display = 3 === BI ? "" : "none";
+    $("rulesKW").style.display = 4 === BI ? "" : "none";
     showPop("rulesP");
   }),
   ($("mver").textContent = "wersja " + GAME_VERSION.replace("fasolka-", "")),

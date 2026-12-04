@@ -2,12 +2,13 @@
 // a w Ustawieniach → „📊 Raport gry” można zobaczyć podsumowanie i skopiować kod raportu.
 // Nic nie jest nigdzie wysyłane – kod trzeba samemu przekazać (np. wkleić Claude'owi do analizy).
 // Zapis: localStorage `fasolka_rap` (nie wchodzi do kodu zapisu gry – saveCode w 09).
-// Wołane z gry: rapTd(...) z 25 (Podwodna twierdza), rapGl z glOver (32), rapPlDie z die / rapPlWin z wygranej (10).
+// Wołane z gry: rapTd(...) z 25 (Podwodna twierdza), rapGl z glOver (32), rapPlDie z die / rapPlWin z wygranej (10),
+// rapKw z 48 (Kraina kawy: start, win, lose, quit).
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 
 const RAP_KEY = "fasolka_rap",
   RAP_MAX = 60; // tyle ostatnich gier każdego trybu trzymamy
-let RAP = { v: 1, od: 0, td: [], gl: [], pl: {} },
+let RAP = { v: 1, od: 0, td: [], gl: [], pl: {}, kw: [] },
   RAPC = null; // bieżąca gra w Podwodnej twierdzy
 try {
   const t = JSON.parse(localStorage.getItem(RAP_KEY) || "null");
@@ -81,6 +82,19 @@ function rapTdDone(res) {
 function rapGl(why) {
   try {
     rapPush(RAP.gl, { d: rapDay(), f: GL.fl || 0, why: why || "", s: Math.round(GL.rt || 0), cb: GL.bestCombo || 0 });
+    rapSave();
+  } catch (t) {}
+}
+
+// ---------- Kraina kawy ----------
+// m – etap, w – fala końca, r – wynik (win/lose/quit), lost – stracone serca, lv – poziom broni, s – czas (s), k – pokonane
+function rapKw(ev) {
+  try {
+    if (ev === "start") return void (KW.rapOn = 1);
+    if (!KW.rapOn || (ev === "quit" && KW.wave < 1)) return;
+    KW.rapOn = 0;
+    RAP.kw || (RAP.kw = []);
+    rapPush(RAP.kw, { d: rapDay(), m: KW.lv, w: KW.wave, r: ev, lost: KW.lost, lv: KW.pl.lv, s: Math.round(KW.rt || 0), k: KW.kills, pw: KW_POW0 - KW.pow });
     rapSave();
   } catch (t) {}
 }
@@ -173,6 +187,17 @@ function rapSummary() {
           .join(", "),
     );
   }
+  // Kraina kawy
+  const kw = RAP.kw || [];
+  out.push("", "☕ KRAINA KAWY – gier: " + kw.length);
+  KW_STAGES.forEach((L, i) => {
+    const g = kw.filter((x) => x.m === i);
+    if (!g.length) return;
+    const win = g.filter((x) => x.r === "win").length,
+      lose = g.filter((x) => x.r === "lose").map((x) => x.w).sort((a, b) => a - b);
+    out.push(`• ${L.name}: ${g.length} gier, ukończone ${win} (${rapPct(win, g.length)})`);
+    lose.length && out.push(`   przegrane na falach: ${lose.join(", ")}`);
+  });
   // platformówka
   [
     [0, "💜 LAWENDOWA WIEŻA"],
@@ -213,7 +238,7 @@ function rapShare() {
 }
 function rapClear() {
   if (!rapArm) return void ((rapArm = 1), ($("rapClr").querySelector("span").textContent = "Na pewno?"));
-  RAP = { v: 1, od: rapDay(), td: [], gl: [], pl: {} };
+  RAP = { v: 1, od: rapDay(), td: [], gl: [], pl: {}, kw: [] };
   rapSave();
   rapOpen();
   $("rapMsg").textContent = "Raport wyczyszczony";
