@@ -12,7 +12,7 @@ function tdTowerStats(k, lv) {
       ko: () => `Obrażenia ${v("dmg")} w obszarze ${v("spl")} co ${v("rate")} s · zasięg ${v("rng")}` + (v("kslow") ? ` · spowalnia o ${pc(v("kslow"))}%` : ""),
       ba: () => `Spowalnia o ${pc(v("slow"))}% na ${v("sd")} s · zasięg ${v("rng")}` + (v("bspl") ? " · bańka pęka na sąsiadów" : "") + (v("weak") ? ` · +${Math.round(100 * v("weak"))}% obrażeń` : ""),
       st: () => `Obrażenia ${v("dmg")} co ${v("rate")} s · zasięg: ${rg()}` + (v("pierce") ? " · przebija pancerz" : "") + (v("crit") ? ` · co ${v("crit")}. strzał ×2` : ""),
-      fa: () => `Daje ${lv >= TD_LVMAX - 1 ? 2 : 1}◆ co ${v("gen")} s w czasie fali · najwyżej ${lv >= TD_LVMAX - 1 ? TD_FARM_CAP_M : TD_FARM_CAP}◆ na falę`,
+      fa: () => `Daje ${lv >= TD_LVMAX - 1 ? 2 : 1}◆ co ${v("gen")} s w czasie fali · najwyżej ${lv >= TD_LVMAX - 1 ? TD_FARM_CAP_M : TD_FARM_CAP}◆ na falę (wszystkie razem ${TD_FARM_POOL}◆, z mistrzem ${TD_FARM_POOL_M}◆)`,
       uk: () => `Obrażenia ${v("dmg")} w obszarze + trucizna ${v("poi")}/s · zasięg ${v("rng")}`,
       wir: () => `Obrażenia ${v("dmg")} wszystkim w zasięgu ${v("rng")} co ${v("rate")} s · spowalnia o ${pc(v("slow"))}%`,
       lm: () => `Obrażenia ${v("dmg")} · przeskakuje na ${v("chain")} cele · zasięg: ${rg()}`,
