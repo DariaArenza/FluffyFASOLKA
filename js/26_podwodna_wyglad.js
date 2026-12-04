@@ -35,6 +35,7 @@ function tdTf() {
 
 // ---------- tło ----------
 function tdBG() {
+  if (TD.L && TD.L.look === "pz") return tdPzBG(); // Skarb Prozura – tło rysowane kodem (26h)
   const g = ctx.createLinearGradient(0, 0, 0, VH);
   g.addColorStop(0, TDC.sky1);
   g.addColorStop(0.45, TDC.sky2);
@@ -199,7 +200,7 @@ function tdKeepOut() {
   const L = TD.L;
   return {
     small: [...L.pads, ...L.crys, ...L.algae.map((a) => a.pad), ...(L.jam ? [[L.jam.x, L.jam.y]] : [])],
-    big: [L.gate, L.base, L.mouse, ...(L.ruins ? [[L.ruins.x, L.ruins.y]] : []), ...(L.chests || [])],
+    big: [L.gate, L.base, L.mouse, ...(L.flag ? [L.flag] : []), ...(L.ruins ? [[L.ruins.x, L.ruins.y]] : []), ...(L.chests || [])],
   };
 }
 function tdScene() {
@@ -268,6 +269,7 @@ function tdGenDeco(r, K, vert, bands) {
   const L = TD.L,
     out = [],
     W = L.deco,
+    M = W.misc == null ? 1 : W.misc, // drobne ozdoby (ukwiały, gąbki, kępki, rurkowce)
     ok = (x, y, h) => {
       for (const e of vert) {
         const y0 = Math.min(e.a[1], e.b[1]),
@@ -282,10 +284,11 @@ function tdGenDeco(r, K, vert, bands) {
       ["coral", 2 * W.coral, 20],
       ["fan", 1 * W.coral, 22],
       ["kelp", 1.4 * W.kelp, 30],
-      ["anem", 1.2, 12],
-      ["sponge", 0.8, 16],
-      ["sbush", 1, 18],
+      ["anem", 1.2 * M, 12],
+      ["sponge", 0.8 * M, 16],
+      ["sbush", 1 * M, 18],
       ["shell", 0.6, 6],
+      ["gcrys", W.gcrys || 0, 22], // złote kryształy (Skarb Prozura, 26h)
       // mapa wraku: ozdoby z zatopionego statku (rysuje tdWreckDeco w 26g)
       ...(W.wreck
         ? [
@@ -308,10 +311,10 @@ function tdGenDeco(r, K, vert, bands) {
     };
   for (const [x0, x1, y] of bands) {
     const top = y - 14; // tylny brzeg podestu, za trasą
-    for (let x = Math.max(x0, -6) + 10; x < Math.min(x1, TD_W + 6) - 8; x += 12 + 15 * r()) {
+    for (let x = Math.max(x0, -6) + 10; x < Math.min(x1, TD_W + 6) - 8; x += (12 + 15 * r()) * (W.gap || 1)) {
       const [k, , h] = pick();
-      if (ok(x, top, h)) out.push({ k, x, y: top + 1, s: 0.75 + 0.45 * r(), c: Math.floor(4 * r()), v: r() });
-      if (r() < 0.45 && ok(x + 7, top, 10)) out.push({ k: "worms", x: x + 7, y: top, s: 0.7 + 0.3 * r(), c: Math.floor(4 * r()), v: r() });
+      if (ok(x, top, h)) out.push({ k, x, y: top + 1, s: (0.75 + 0.45 * r()) * (W.scale || 1), c: Math.floor(4 * r()), v: r() });
+      if (r() < 0.45 * M && ok(x + 7, top, 10)) out.push({ k: "worms", x: x + 7, y: top, s: 0.7 + 0.3 * r(), c: Math.floor(4 * r()), v: r() });
     }
   }
   if (L.ruins) out.push({ k: "arch", x: L.ruins.x, y: L.ruins.y - 14, s: 1, c: 0, v: 0 });

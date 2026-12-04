@@ -322,6 +322,8 @@ function tdDeco(d) {
       return tdWorms(x, y, s, c);
     case "arch":
       return tdArch(x, y, 30, 26, 1);
+    case "gcrys":
+      return tdPzCrys(x, y, 0.75 * s);
     default:
       return tdWreckDeco(d); // ozdoby wraku (26g)
   }
@@ -330,17 +332,25 @@ function tdDeco(d) {
 function tdDrawStatic(f) {
   const L = TD.L,
     E = tdEdges(),
-    sc = tdScene();
-  tdWalls(f);
-  tdFloor(f);
+    sc = tdScene(),
+    pz = L.look === "pz", // Skarb Prozura – własny wygląd (26h)
+    isle = pz ? tdPzIsle : tdIsle;
+  if (!pz) tdWalls(f); // w Prozurze skały po bokach są w tle (26h)
+  if (pz) tdPzFloor(f);
+  else tdFloor(f);
   if (L.wreck) tdWreckBack(); // wrak w tle, maszt z flagą i dziób statku (26g)
-  for (const t of sc.isles) tdIsle(t);
+  if (pz) tdPzFlag();
+  for (const t of sc.isles) isle(t);
   // Zejścia między piętrami: różowa rampa opadająca po skale (jak w widoku 3/4 z referencji)
   for (const e of E) {
     if (e.k !== "s") continue;
     const y0 = Math.min(e.a[1], e.b[1]),
       y1 = Math.max(e.a[1], e.b[1]),
       x = e.a[0];
+    if (pz) {
+      tdPzRamp(x, y0, y1);
+      continue;
+    }
     ctx.fillStyle = TDC.rockD;
     rr(x - 17, y0, 34, y1 - y0 + 24, 8);
     ctx.fill();
@@ -355,9 +365,9 @@ function tdDrawStatic(f) {
     ctx.fill();
   }
   for (const d of sc.deco) tdDeco(d);
-  for (const d of sc.face) tdFaceDeco(d);
-  for (const t of sc.islets) tdIsle(t);
-  for (const p of tdPads()) tdPadDisk(p.x, p.y);
+  if (!pz) for (const d of sc.face) tdFaceDeco(d);
+  for (const t of sc.islets) isle(t);
+  for (const p of tdPads()) (pz ? tdPzPad : tdPadDisk)(p.x, p.y);
   // Trasa z kamiennych płyt leżąca na podestach; dolny cień daje grubość płyt. Nieaktywna trasa jest przygaszona.
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
@@ -514,6 +524,7 @@ function tdGate(x, y) {
 }
 // Kryształ-serce twierdzy; pęka, gdy ubywa żyć
 function tdBase(x, y) {
+  if (TD.L.look === "pz") return tdPzBase(x, y); // łuk ze złotym kryształem (26h)
   const hp = TD.lives / TD.L.lives,
     s = Math.sin(2 * T);
   ctx.fillStyle = "rgba(214,196,248,.28)";

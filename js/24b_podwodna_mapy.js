@@ -433,9 +433,10 @@ const TD_LEVELS = [
     ],
     jam: null,
     ruins: null,
-    wreck: 1, // ozdoby wraku (26g)
-    bg: "img/tlo_podwodna_wrak.webp", // własne tło z referencji (wrak statku)
-    deco: { coral: 0.6, kelp: 0.7, ruin: 0.2, crys: 0.4, wreck: 1 },
+    look: "pz", // własny wygląd: tło rysowane kodem, złoty piasek, łuk z kryształem (26h)
+    flag: [282, 118], // maszt z flagą z muszlą na górnym podeście
+    // rzadsze ozdoby: korale, wodorosty i złote kryściały, mało drobiazgów (gap – odstęp, misc – drobne ozdoby, scale – wielkość)
+    deco: { coral: 1.1, kelp: 0.5, ruin: 0, crys: 0, gcrys: 0.8, misc: 0, gap: 1.45, scale: 1.25 },
     seed: 83,
   },
 ];
