@@ -114,11 +114,12 @@ function tdText(x, y, s, color) {
 
 // ---------- fale i wrogowie ----------
 // from – stwór, z którego wypływa nowy (rak pustelnik → krewetki): ta sama trasa i miejsce
-function tdSpawn(type, from) {
+// mul – mnożnik zdrowia (słabsi dodatkowi bossowie, TD_BOSS_WEAK)
+function tdSpawn(type, from, mul) {
   const L = TD.L,
     def = TD_EN[type],
     n = TD.wave - 1,
-    hp = Math.round(def.hp * tdHpMul(L, type, n)),
+    hp = Math.round(def.hp * tdHpMul(L, type, n) * (mul || 1)),
     e = {
       t: type,
       hp,
@@ -520,7 +521,8 @@ function tdSim(dt) {
   for (const w of TD.towers) w.anim = Math.max(0, w.anim - 3 * dt);
   if (TD.mode !== "wave") return;
   if (TD.queue.length && (TD.queueT -= dt) <= 0) {
-    tdSpawn(TD.queue.shift()[0]);
+    const q = TD.queue.shift();
+    tdSpawn(q[0], null, q[2]);
     TD.queueT = TD.queue.length ? TD.queue[0][1] : 0;
   }
   tdUpdEnemies(dt);
@@ -541,12 +543,12 @@ function tdSim(dt) {
   if (TD.wave >= TD.L.waves) return void tdEnd(true);
   const bonus = 25 + 6 * TD.wave;
   TD.coins += bonus;
-  TD.en += 1;
+  const enGot = tdAddEn(1);
   TD.mode = "build";
   TD.shots = [];
   TD.joy = 1;
   for (const w of TD.towers) w.stun = 0;
-  tdMsg(`Fala pokonana! +${bonus} monet, +1 energii`, 2.6);
+  tdMsg(`Fala pokonana! +${bonus} monet, ` + (enGot ? "+1 energii" : `energia pełna (${TD_EN_MAX}◆)`), 2.6);
   tdSfx("clear");
 }
 function tdEnd(win) {
@@ -672,8 +674,8 @@ function tdFarm(w, dt) {
   if ((w.gen -= dt) > 0) return;
   w.gen = tdStat(w, "gen");
   w.anim = 1;
-  const n = tdMaster(w) ? 2 : 1;
-  TD.en += n;
+  const n = tdAddEn(tdMaster(w) ? 2 : 1);
+  if (!n) return void tdText(w.x, w.y - 30, "max ◆", "#BDEFFF");
   tdText(w.x, w.y - 30, "+" + n + "◆", "#BDEFFF");
   tdFx(w.x, w.y - 14, TDC.crys, 8, true);
   tdSfx("crys");

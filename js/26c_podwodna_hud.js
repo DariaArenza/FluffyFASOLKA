@@ -381,7 +381,7 @@ function tdChip(x, y, w, ico, txt) {
 function tdHUD() {
   tdChip(10, 10, 62, "heart", String(TD.lives));
   tdChip(78, 10, 76, "coin", String(TD.coins));
-  tdChip(160, 10, 56, "en", String(TD.en));
+  tdChip(160, 10, 78, "en", TD.en + "/" + TD_EN_MAX);
   // pasek zdrowia bossa (Wielka płaszczka, Kraken), gdy jest na mapie
   const boss = TD.enemies.find((e) => TD_EN[e.t].boss && e.hp > 0);
   if (boss) {
@@ -425,7 +425,8 @@ function tdHUD() {
   // w czasie fali: moc myszki (bańka dla wszystkich wrogów, raz na falę)
   else if (TD.mode === "wave" && TD.power) tdBtn(VW - 116, y - 1 + 0.8 * Math.sin(4 * T), 108, 37, "Bańka!", tdMousePower, { violet: 1 });
   else tdBtn(VW - 116, y, 108, 36, TD.mode === "wave" ? "Bańka użyta" : "Trwa fala…", null, { off: 1, fs: 12 });
-  if (TD.mode === "build" && !TD.menu && TD.wave < TD.L.waves) tdWavePreview(y - 40);
+  // zapowiedź następnej fali schowana pod okrągłym przyciskiem z lunetą (TD.prevOpen)
+  if (TD.mode === "build" && !TD.menu && TD.wave < TD.L.waves) tdWavePreviewBtn(y);
   // komunikat w dymku, jak podpowiedzi w pozostałych biomach
   if (TD.msg) {
     const m = TD.msg;
@@ -444,14 +445,67 @@ function tdHUD() {
     ctx.globalAlpha = 1;
   }
 }
-// Zapowiedź następnej fali: małe stworzenia i ich liczba
-function tdWavePreview(y) {
+function tdPreviewCalc() {
   if (!TD.preview || TD.preview.w !== TD.wave) {
     const n = {};
     const wv = tdWave(TD.L, TD.wave);
     for (const [t] of wv) n[t] = (n[t] || 0) + 1;
-    TD.preview = { w: TD.wave, th: wv.theme, list: TD_EORD.filter((t) => n[t]).map((t) => [t, n[t]]) };
+    TD.preview = { w: TD.wave, th: wv.theme, n: wv.length, list: TD_EORD.filter((t) => n[t]).map((t) => [t, n[t]]) };
   }
+}
+// Okrągły przycisk z lunetą nad przyciskiem „Mapy”: dotknięcie pokazuje / chowa zapowiedź następnej fali.
+// Plakietka = ile stworów nadpłynie; czerwony „!” przy fali specjalnej albo bossie.
+function tdWavePreviewBtn(barY) {
+  tdPreviewCalc();
+  const r = 20,
+    cx = 8 + r,
+    cy = barY - 10 - r,
+    open = !!TD.prevOpen,
+    th = TD.preview.th;
+  ctx.fillStyle = TDUI.shadow;
+  circ(cx, cy + 2.5, r);
+  ctx.fillStyle = open ? TDUI.violet : TDUI.card;
+  circ(cx, cy, r);
+  // luneta
+  const ink = open ? "#fff" : TDUI.violetD;
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(-0.5);
+  ctx.fillStyle = ink;
+  rr(-11, -4.5, 13, 9, 3);
+  ctx.fill();
+  rr(1, -6, 9, 12, 3);
+  ctx.fill();
+  ctx.fillStyle = open ? TDUI.violet : TDUI.card;
+  ell(10, 0, 1.8, 4);
+  ctx.restore();
+  ctx.strokeStyle = ink;
+  ctx.lineWidth = 2;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(cx - 2, cy + 4);
+  ctx.lineTo(cx - 6, cy + 12);
+  ctx.moveTo(cx - 2, cy + 4);
+  ctx.lineTo(cx + 2, cy + 12);
+  ctx.stroke();
+  // plakietka z liczbą stworów
+  ctx.font = TDF(800, 10);
+  const s = String(TD.preview.n),
+    bw = Math.max(18, ctx.measureText(s).width + 10);
+  ctx.fillStyle = th ? "#FF6F8E" : TDUI.acc;
+  rr(cx + r - bw + 6, cy - r - 4, bw, 16, 8);
+  ctx.fill();
+  ctx.fillStyle = "#fff";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(th ? "!" + s : s, cx + r - bw / 2 + 6, cy - r + 4.5);
+  ctx.textBaseline = "alphabetic";
+  TDui.push({ x: cx - r - 4, y: cy - r - 6, w: 2 * r + 8, h: 2 * r + 10, fn: () => ((TD.prevOpen = !TD.prevOpen), tdSfx("ready")) });
+  if (open) tdWavePreview(cy - r - 44);
+}
+// Zapowiedź następnej fali: małe stworzenia i ich liczba (dotknięcie chowa)
+function tdWavePreview(y) {
+  tdPreviewCalc();
   // przy wielu rodzajach stworów zapowiedź ma dwa rzędy
   const list = TD.preview.list,
     per = Math.max(1, Math.floor((VW - 104) / 36)),
@@ -493,6 +547,7 @@ function tdWavePreview(y) {
     ctx.fillText("×" + c, x + 10, ry + 16.5);
   });
   ctx.textBaseline = "alphabetic";
+  TDui.push({ x: 8, y: y - (th ? 24 : 0), w, h: 32 + 28 * (rows - 1) + (th ? 24 : 0), fn: () => (TD.prevOpen = false) });
 }
 // Menu budowy wokół kręgu / wieży i panel z opisem nad dolnym paskiem
 function tdMenuDraw(f) {

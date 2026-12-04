@@ -308,6 +308,14 @@ function tdMaster(w) {
 }
 // Łączenie: dwie sąsiednie wieże na tym samym poziomie (do TD_MERGE_D px od siebie) za TD_MERGE energii
 // zamieniają się w mutację na tym samym poziomie
+// Limit energii ◆ – więcej nie da się uzbierać
+const TD_EN_MAX = 20;
+// Dodaje energię do limitu TD_EN_MAX, zwraca ile faktycznie weszło
+function tdAddEn(n) {
+  const a = Math.max(0, Math.min(n, TD_EN_MAX - TD.en));
+  TD.en += a;
+  return a;
+}
 const TD_MERGE = 5,
   TD_MERGE_D = 150,
   TD_MIX = { "kr+kr": "dia", "kr+st": "dia", "ko+ko": "uk", "ko+kr": "uk", "ba+ba": "wir", "ba+ko": "wir", "st+st": "lm", "ko+st": "lm", "ba+kr": "lod", "ba+st": "lod" };
@@ -716,6 +724,16 @@ function tdRng(t) {
 // Co 5. fala jest specjalna (TD_THEMES): więcej stworów jednego rodzaju.
 const TD_THEMES = ["Ławica!", "Pancerna fala!", "Szybka fala!", "Fala atramentu!"];
 // Fala n (0..N-1) poziomu L → lista [rodzaj, odstęp w s przed pojawieniem się]; out.theme – nazwa fali specjalnej
+// Ilu bossów płynie w fali w (licząc od 1): od TD_BOSS_FROM co TD_BOSS_EVERY fal, za każdym razem o jednego więcej (do TD_BOSS_MAX).
+// Ostatnia fala ma swoich bossów (final), więc tu się nie liczy.
+const TD_BOSS_FROM = 10,
+  TD_BOSS_EVERY = 3,
+  TD_BOSS_MAX = 4, // najwyżej tylu bossów naraz
+  TD_BOSS_WEAK = 0.55; // dodatkowi bossowie (drugi i kolejni w fali) mają tyle zdrowia co pełny boss
+function tdBossCount(L, w) {
+  if (w < TD_BOSS_FROM || w >= L.waves || (w - TD_BOSS_FROM) % TD_BOSS_EVERY) return 0;
+  return Math.min(TD_BOSS_MAX, (w - TD_BOSS_FROM) / TD_BOSS_EVERY + 1);
+}
 function tdWave(L, n) {
   const w = n + 1,
     li = Math.min(2, L.diff - 1),
@@ -768,6 +786,11 @@ function tdWave(L, n) {
   // boss w środku mapy płynie na końcu swojej fali, z konikiem morskim
   const mid = (L.mid || []).find((m) => m[0] === w);
   if (mid) out.push([mid[1], 2.5], ["horse", 0.6]);
+  // od 10. fali co 3 fale (10, 13, 16…) bossowie – za każdym razem o jednego więcej (boss środka mapy się wlicza)
+  const bossN = tdBossCount(L, w),
+    bossAdd = bossN - (mid ? 1 : 0);
+  // pierwszy boss fali jest pełny, każdy kolejny słabszy (TD_BOSS_WEAK zdrowia)
+  for (let i = 0; i < bossAdd; i++) out.push(i || mid ? ["boss", 3.2, TD_BOSS_WEAK] : ["boss", 2.5], ["horse", 0.6]);
   if (last) {
     (L.final || ["boss"]).forEach((b, i) => out.push([b, i ? 4 : 2.5], ["horse", 0.6]));
     if (li > 0) out.push(["ray", 1.5], ["crab", 1], ["puff", 1]);
@@ -776,7 +799,7 @@ function tdWave(L, n) {
   const tight = Math.max(0.6, 1 - 0.012 * n);
   for (const e of out) e[1] *= tight;
   out.length && (out[0][1] = 0.6);
-  out.theme = mid ? "Boss: " + TD_EN[mid[1]].n + "!" : theme >= 0 ? TD_THEMES[theme] : "";
+  out.theme = bossN > 1 ? `Bossowie: ${bossN}!` : mid ? "Boss: " + TD_EN[mid[1]].n + "!" : bossN ? "Boss: " + TD_EN.boss.n + "!" : theme >= 0 ? TD_THEMES[theme] : "";
   return out;
 }
 // Zapis postępu: unl – ile map odblokowanych, best – najwięcej pokonanych fal, won/perf – wygrane / bez straty życia

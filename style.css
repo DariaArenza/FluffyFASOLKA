@@ -1430,6 +1430,11 @@ canvas {
 #bestP .bStats { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 4px 0 3px; font-size: 12px; color: #4b3f78; }
 #bestP .bTxt { font-size: 11px; line-height: 1.35; color: #6d6198; font-weight: 500; }
 #bestP .bTxt i { color: #8a7fb0; }
+#bestP .bTabs { display: flex; gap: 6px; margin: 2px 0 8px; }
+#bestP .bTabs button { flex: 1; border: 0; border-radius: 10px; padding: 6px 4px; background: #efe9fb; color: #7a5cc7; font: 700 11.5px -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif; cursor: pointer; }
+#bestP .bTabs button.on { background: #8f73d6; color: #fff; }
+#bestP .bPair { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: #4b3f78; margin: 2px 0 0 10px; }
+#bestP .bPair .bIco { width: 22px; height: 22px; }
 #bestP .bNote { font-size: 10.5px; color: #8a7fb0; text-align: center; margin-top: 2px; }
 .setcard .lbl {
   text-align: left;
