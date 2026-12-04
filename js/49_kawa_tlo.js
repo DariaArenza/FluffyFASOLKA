@@ -187,9 +187,7 @@ function kwLedge(side, y, r, sp) {
   fall && kwFall(w - 16, y + 4, dep + 120 + 60 * r(), sp);
   // skała: kilka ścianek z cieniem po stronie odległej od światła
   const tip = w * (0.35 + 0.2 * r());
-  ((ctx.fillStyle = sp.rock), ctx.beginPath(), ctx.moveTo(-10, y), ctx.lineTo(w, y), ctx.lineTo(w - 8, y + dep * 0.35), ctx.lineTo(tip + 10, y + dep * 0.7), ctx.lineTo(tip, y + dep), ctx.lineTo(tip - 12, y + dep * 0.72), ctx.lineTo(-10, y + dep * 0.55), ctx.closePath(), ctx.fill());
-  ((ctx.fillStyle = sp.rockD), ctx.beginPath(), ctx.moveTo(w * 0.55, y + 6), ctx.lineTo(w, y), ctx.lineTo(w - 8, y + dep * 0.35), ctx.lineTo(tip + 10, y + dep * 0.7), ctx.lineTo(tip, y + dep), ctx.lineTo(tip + 2, y + dep * 0.55), ctx.closePath(), ctx.fill());
-  ((ctx.fillStyle = sp.rockL), ctx.beginPath(), ctx.moveTo(-10, y + 8), ctx.lineTo(w * 0.35, y + 8), ctx.lineTo(tip - 12, y + dep * 0.6), ctx.lineTo(-10, y + dep * 0.45), ctx.closePath(), ctx.fill());
+  kwRock(w, y, dep, tip, sp, r);
   // ziarna kawy wtopione w skałę (motyw z referencji)
   r() < 0.6 && kwBean(w * 0.3, y + dep * 0.35, 0.55, 0.5, glMixAny(sp.rockD, "#000000", 0.1), sp.rock);
   // pnącza pod wyspą
@@ -230,16 +228,85 @@ function kwLedge(side, y, r, sp) {
   props.forEach((p, k) => kwProp(p, 10 + ((w - 20) * (k + 0.5)) / nP, top, r, side));
   ctx.restore();
 }
+// wodospad kawy: falująca struga z jaśniejszym środkiem, pianą u góry, rozpryskiem i kroplami
 function kwFall(x, y, h, sp) {
   const night = "noc" === KW_STAGES[KWBG.si].img,
-    c = "#9C6238",
-    g = ctx.createLinearGradient(0, y, 0, y + h);
-  (g.addColorStop(0, glA(c, 0.95)), g.addColorStop(0.75, glA(c, 0.7)), g.addColorStop(1, glA(c, 0)));
-  ((ctx.fillStyle = g), rr(x - 9, y, 18, h, 8), ctx.fill());
-  // jaśniejsze smugi płynące w dół
-  const m = CALM ? 0 : (T * 60) % 24;
-  ctx.fillStyle = glA(night ? "#E9C38E" : "#D9A066", 0.7);
-  for (let yy = y + m - 24; yy < y + h * 0.8; yy += 24) yy > y && (rr(x - 5, yy, 3, 12, 1.5), ctx.fill(), rr(x + 2, yy + 9, 2.4, 9, 1.2), ctx.fill());
+    t = CALM ? 0 : T,
+    c = night ? "#A87850" : "#B8794A",
+    cL = night ? "#F2D6A8" : "#F2C890",
+    W = 12,
+    wav = (yy, k) => Math.sin(yy * 0.05 - t * 4 + k) * 2.2;
+  const g = ctx.createLinearGradient(0, y, 0, y + h);
+  (g.addColorStop(0, glA(c, 0.9)), g.addColorStop(0.6, glA(c, 0.6)), g.addColorStop(1, glA(c, 0)));
+  // struga rozszerza się ku dołowi
+  ((ctx.fillStyle = g), ctx.beginPath(), ctx.moveTo(x - W, y));
+  for (let yy = 0; yy <= h; yy += 8) ctx.lineTo(x - W - yy * 0.05 + wav(y + yy, 0), y + yy);
+  for (let yy = h; yy >= 0; yy -= 8) ctx.lineTo(x + W + yy * 0.05 + wav(y + yy, 2), y + yy);
+  (ctx.closePath(), ctx.fill());
+  // ciemniejszy brzeg po stronie cienia
+  ((ctx.fillStyle = glA("#7A4A30", 0.28)), ctx.beginPath(), ctx.moveTo(x + W * 0.45, y));
+  for (let yy = 0; yy <= h * 0.85; yy += 8) ctx.lineTo(x + W * 0.45 + yy * 0.04 + wav(y + yy, 1), y + yy);
+  for (let yy = h * 0.85; yy >= 0; yy -= 8) ctx.lineTo(x + W + yy * 0.05 + wav(y + yy, 2), y + yy);
+  (ctx.closePath(), ctx.fill());
+  // jasne pasma mleka płynące w dół
+  const m = (t * 70) % 40,
+    g2 = ctx.createLinearGradient(0, y, 0, y + h * 0.85);
+  (g2.addColorStop(0, glA(cL, 0.85)), g2.addColorStop(1, glA(cL, 0)));
+  ((ctx.strokeStyle = g2), (ctx.lineCap = "round"));
+  for (const [dx, lw, ph] of [[-5, 3, 0], [2, 2, 17], [-1, 1.4, 29]]) {
+    ((ctx.lineWidth = lw), ctx.beginPath());
+    for (let yy = m - 40 + ph; yy < h * 0.85; yy += 40) {
+      const y1 = Math.max(0, yy),
+        y2 = Math.min(h * 0.85, yy + 22);
+      y2 > y1 && (ctx.moveTo(x + dx + wav(y + y1, 1), y + y1), ctx.lineTo(x + dx + wav(y + y2, 1), y + y2));
+    }
+    ctx.stroke();
+  }
+  // krople odrywające się od strugi
+  ctx.fillStyle = glA(c, 0.7);
+  for (let k = 0; k < 4; k++) {
+    const u = (k / 4 + t * 0.4) % 1,
+      dx = (k % 2 ? 1 : -1) * (W + 3 + 8 * u);
+    circ(x + dx, y + 20 + u * h * 0.7, 2.2 * (1 - u) + 0.6);
+  }
   // piana u góry
-  ((ctx.fillStyle = sp.cream), circ(x - 6, y + 2, 5), circ(x + 4, y + 1, 6));
+  ((ctx.fillStyle = sp.creamD), circ(x - 8, y + 4, 6), circ(x + 7, y + 4, 6.5));
+  ((ctx.fillStyle = sp.cream), circ(x - 7, y + 1, 6), circ(x + 4, y, 7), circ(x + 12, y + 3, 4));
+  ((ctx.fillStyle = "rgba(255,255,255,.7)"), circ(x + 2, y - 3, 2));
+}
+// skała pod wyspą: obły, płaski kształt z warstwami, cieniem, światłem i odłamkami lecącymi pod spodem
+function kwRock(w, y, dep, tip, sp, r) {
+  const body = () => {
+    (ctx.beginPath(), ctx.moveTo(-12, y));
+    (ctx.lineTo(w + 2, y), ctx.quadraticCurveTo(w + 4, y + dep * 0.3, w - 10, y + dep * 0.42));
+    (ctx.quadraticCurveTo(tip + 18, y + dep * 0.6, tip + 6, y + dep * 0.9), ctx.quadraticCurveTo(tip, y + dep * 1.05, tip - 6, y + dep * 0.88));
+    (ctx.quadraticCurveTo(tip - 20, y + dep * 0.66, -12, y + dep * 0.6), ctx.closePath());
+  };
+  ((ctx.fillStyle = sp.rock), body(), ctx.fill());
+  ctx.save();
+  (body(), ctx.clip());
+  // warstwy skały (lekko wygięte pasy)
+  for (let k = 0; k < 3; k++) {
+    const by = y + dep * (0.22 + 0.2 * k) + 4 * r();
+    ((ctx.fillStyle = k % 2 ? glA(sp.rockL, 0.45) : glA(sp.rockD, 0.4)), ctx.beginPath(), ctx.moveTo(-12, by), ctx.quadraticCurveTo(w * 0.5, by + 8 - 10 * r(), w + 6, by - 4));
+    (ctx.lineTo(w + 6, by + 5), ctx.quadraticCurveTo(w * 0.5, by + 12 - 10 * r(), -12, by + 6), ctx.closePath(), ctx.fill());
+  }
+  // cień po prawej stronie i światło po lewej
+  ((ctx.fillStyle = glA(sp.rockD, 0.85)), ctx.beginPath(), ctx.moveTo(w * 0.62, y), ctx.lineTo(w + 6, y), ctx.lineTo(w + 6, y + dep), ctx.lineTo(tip + 2, y + dep), ctx.quadraticCurveTo(tip + 4, y + dep * 0.45, w * 0.62, y), ctx.fill());
+  ((ctx.fillStyle = glA(sp.rockL, 0.7)), ctx.beginPath(), ctx.moveTo(-12, y), ctx.lineTo(w * 0.3, y), ctx.quadraticCurveTo(w * 0.18, y + dep * 0.4, tip - 10, y + dep * 0.75), ctx.lineTo(-12, y + dep * 0.75), ctx.fill());
+  // kamyki i kryształki w skale
+  for (let k = 0; k < 3; k++) ((ctx.fillStyle = glA(k % 2 ? sp.rockL : sp.rockD, 0.8)), ell(w * (0.15 + 0.25 * k) + 6 * r(), y + dep * (0.2 + 0.3 * r()), 3 + 3 * r(), 2 + 1.5 * r()));
+  ctx.restore();
+  // ciemny pas tuż pod wierzchem – głębia
+  ((ctx.fillStyle = glA(sp.rockD, 0.55)), rr(-12, y, w + 14, 5, 2), ctx.fill());
+  // odłamki skały lecące pod wyspą (lekko się kołyszą)
+  const bob = CALM ? 0 : Math.sin(T * 1.6 + y * 0.03) * 2.5;
+  for (let k = 0; k < 2; k++) {
+    const fx = tip + (k ? 16 : -14) + 6 * r(),
+      fy = y + dep * (1.05 + 0.25 * k) + 8 + (k ? -bob : bob),
+      fs = 5 + 4 * r() - 2 * k;
+    ((ctx.fillStyle = sp.rock), ctx.beginPath(), ctx.moveTo(fx - fs, fy - fs * 0.3), ctx.lineTo(fx + fs, fy - fs * 0.4), ctx.lineTo(fx + fs * 0.3, fy + fs * 0.9), ctx.closePath(), ctx.fill());
+    ((ctx.fillStyle = sp.rockD), ctx.beginPath(), ctx.moveTo(fx + fs * 0.1, fy - fs * 0.36), ctx.lineTo(fx + fs, fy - fs * 0.4), ctx.lineTo(fx + fs * 0.3, fy + fs * 0.9), ctx.closePath(), ctx.fill());
+    ((ctx.fillStyle = sp.grass), rr(fx - fs, fy - fs * 0.5, fs * 2, 2.6, 1.3), ctx.fill());
+  }
 }
