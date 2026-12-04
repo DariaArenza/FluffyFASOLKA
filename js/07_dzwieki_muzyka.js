@@ -97,6 +97,7 @@ function noteAt(t, l, e, c, o, i, a, r) {
   if (!AC) return;
   const x = AC.createOscillator(),
     n = AC.createGain();
+  n.gain.value = 0; // bez tego pierwsza próbka szła z pełną głośnością (trzask)
   ((x.type = o || "sine"),
     x.frequency.setValueAtTime(t, l),
     i && x.frequency.exponentialRampToValueAtTime(i, l + e),
@@ -177,6 +178,7 @@ function noiseHit(t, l, e, c, o, i) {
   const r = AC.createBiquadFilter();
   ((r.type = i || "bandpass"), (r.frequency.value = e), (r.Q.value = 1.2));
   const x = AC.createGain();
+  x.gain.value = 0; // start od ciszy – inaczej szum dawał jedną próbkę na pełnej głośności (trzask „pyk”)
   (x.gain.setValueAtTime(c, t),
     x.gain.exponentialRampToValueAtTime(1e-4, t + l),
     a.connect(r),
@@ -257,6 +259,7 @@ function flute(t, l, e, c) {
     i = AC.createGain(),
     a = AC.createOscillator(),
     r = AC.createGain();
+  i.gain.value = 0;
   ((o.type = "sine"),
     o.frequency.setValueAtTime(0.97 * t, l),
     o.frequency.exponentialRampToValueAtTime(t, l + 0.18),
@@ -406,6 +409,7 @@ function mPluck(f, t, d, v, type, fc, q) {
   const o = AC.createOscillator(),
     flt = AC.createBiquadFilter(),
     g = AC.createGain();
+  g.gain.value = 0;
   o.type = type || "sawtooth";
   o.frequency.setValueAtTime(f, t);
   flt.type = "lowpass";
@@ -429,6 +433,7 @@ function mLead(f, t, d, v, type, fc) {
     lg = AC.createGain(),
     flt = AC.createBiquadFilter(),
     g = AC.createGain();
+  g.gain.value = 0;
   o.type = type || "square";
   o.frequency.setValueAtTime(f * 0.985, t);
   o.frequency.exponentialRampToValueAtTime(f, t + 0.05);
