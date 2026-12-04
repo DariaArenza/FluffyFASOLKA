@@ -511,7 +511,7 @@ function kwEnd(win) {
 
 // ---------- główna aktualizacja ----------
 function updateKW(dt) {
-  if (menuOpen || popupOpen) return;
+  if (menuOpen || popupOpen || kwInfoPause()) return; // kwInfoPause – otwarte okienko „i” (53)
   kwSideUpd(dt);
   if ("select" === KW.mode) return;
   ((KW.t += dt), (KW.joy = Math.max(0, KW.joy - dt)), KW.fear < 50 && (KW.fear = Math.max(0, KW.fear - dt)));
