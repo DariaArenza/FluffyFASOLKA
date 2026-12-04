@@ -336,14 +336,14 @@ const SKINS = [
   {
     id: "borowik",
     n: "Borowik",
-    d: "Brązowy kapelusz na grzbiecie i kremowy trzonek. Tylko w Grzybnej nieskończoności!",
+    d: "Lśniący brązowy kapelusz i kremowy trzonek z porami. Tylko w Grzybnej nieskończoności!",
     p: 240,
     bio: 3,
     body: "#F1E2C6",
-    ear: "#E2CFAE",
-    inner: "#F2B3A6",
-    tail: "#C9A47A",
-    feet: "#E8C9A0",
+    ear: "#8A5636",
+    inner: "#E8B9A0",
+    tail: "#E6D3B0",
+    feet: "#E6D3B0",
     bolete: 1,
   },
   {
@@ -389,27 +389,27 @@ const SKINS = [
   {
     id: "meduza",
     n: "Meduzka",
-    d: "Liliowa i lśniąca, z różowym kwiatem i falującymi czułkami. Tylko w Podwodnej twierdzy!",
+    d: "Lśniący dzwon z różowymi podkówkami i falującymi czułkami. Tylko w Podwodnej twierdzy!",
     p: 280,
     bio: 2,
-    body: "#E6D4FA",
-    ear: "#D8C2F6",
+    body: "#D9C6FA",
+    ear: "#B99AF0",
     inner: "#F7B6E0",
-    tail: "#C9A8F0",
+    tail: "#9A78E0",
     feet: "#F2B3E0",
     jelly: 1,
   },
   {
     id: "koral",
     n: "Koralowa",
-    d: "Różowa jak rafa, w gałązki korala z białymi polipami. Tylko w Podwodnej twierdzy!",
+    d: "Rafa na brzuszku: rurki, czerwony koral, koral mózgowy i wodorost. Tylko w Podwodnej twierdzy!",
     p: 240,
     bio: 2,
-    body: "#FFB3A8",
-    ear: "#F89C92",
-    inner: "#FFD6CF",
-    tail: "#F07F78",
-    feet: "#FFC7BF",
+    body: "#FFD9CF",
+    ear: "#FFC2B5",
+    inner: "#FF9E94",
+    tail: "#E8504E",
+    feet: "#FFB3A8",
     coralb: 1,
   },
 ];
@@ -699,10 +699,22 @@ function skinOverlay(t) {
     ctx.restore();
   }
   if (t.bolete) {
-    // brązowy kapelusz borowika na grzbiecie (buzia zostaje kremowa)
-    (ctx.save(), ctx.clip(BODY), ctx.beginPath(), ctx.rect(50, 70, 70, 70), ctx.clip());
-    ((ctx.fillStyle = "#8E5A36"), ell(90, 86, 36, 20), (ctx.fillStyle = "#A86E46"), ell(82, 84, 18, 6, -0.15));
-    ((ctx.fillStyle = "#6E4428"), ell(90, 105, 36, 2.2));
+    // kapelusz borowika na całej górze (z buzią), kremowy trzonek pod spodem, jaśniejszy brzeg i pory
+    const CAP = new Path2D("M40 60 L170 60 L170 106 Q140 114 108 116 Q78 117 40 110 Z");
+    (ctx.save(), ctx.clip(BODY));
+    ((ctx.fillStyle = "#9A6440"), ctx.fill(CAP));
+    ((ctx.strokeStyle = "#C08A5E"), (ctx.lineWidth = 3), ctx.beginPath(), ctx.moveTo(40, 109), ctx.quadraticCurveTo(78, 116, 108, 115), ctx.quadraticCurveTo(140, 113, 170, 105), ctx.stroke());
+    ((ctx.fillStyle = "rgba(255,230,200,.35)"), ell(96, 90, 22, 6, -0.2), (ctx.fillStyle = "rgba(255,240,220,.5)"), ell(86, 88, 7, 2.6, -0.2));
+    ctx.fillStyle = "#D9C29C";
+    for (const [x, y] of [
+      [70, 121],
+      [80, 123],
+      [92, 123],
+      [104, 122],
+      [76, 128],
+      [98, 128],
+    ])
+      circ(x, y, 1.1);
     ctx.restore();
   }
   if (t.moss) {
@@ -753,40 +765,50 @@ function skinOverlay(t) {
     ctx.restore();
   }
   if (t.jelly) {
-    // lśniący kapelusz meduzy: różowy „kwiat” z czterech kółek i falujące czułki niżej
+    // meduza (chełbia): lśniący dzwon na całej górze z falbanką na brzegu, cztery różowe kółka jak kwiatek i czułki pod spodem
     (ctx.save(), ctx.clip(BODY));
-    ((ctx.fillStyle = "rgba(255,255,255,.45)"), ell(90, 92, 26, 10, -0.1));
-    ctx.fillStyle = "#F2A8D8";
+    ((ctx.fillStyle = "#BFA2F2"), ctx.beginPath(), ctx.moveTo(40, 116));
+    for (let x = 40; x < 170; x += 10) ctx.quadraticCurveTo(x + 5, 123, x + 10, 116 - (x > 120 ? 2 : 0));
+    (ctx.lineTo(170, 60), ctx.lineTo(40, 60), ctx.closePath(), ctx.fill());
+    ((ctx.fillStyle = "rgba(255,255,255,.42)"), ell(92, 90, 26, 7, -0.15));
     for (let k = 0; k < 4; k++) {
-      const a = (k * Math.PI) / 2 + 0.4;
-      circ(88 + 6 * Math.cos(a), 100 + 6 * Math.sin(a), 3.6);
+      const a = (k * Math.PI) / 2 + Math.PI / 4,
+        cx = 86 + 6.5 * Math.cos(a),
+        cy = 103 + 5.5 * Math.sin(a);
+      ((ctx.fillStyle = "#F06AAE"), circ(cx, cy, 4.2), (ctx.fillStyle = "#FBC4DE"), circ(cx, cy, 1.8));
     }
-    ((ctx.strokeStyle = "#C99BEF"), (ctx.lineWidth = 1.8), (ctx.lineCap = "round"));
-    for (const x of [68, 80, 92, 104]) {
-      const w = CALM ? 0 : Math.sin(3 * T + x);
-      (ctx.beginPath(), ctx.moveTo(x, 114), ctx.bezierCurveTo(x - 3 + w, 120, x + 3 + w, 126, x, 134), ctx.stroke());
+    ((ctx.strokeStyle = "#9A78E0"), (ctx.lineWidth = 2.2), (ctx.lineCap = "round"));
+    for (const x of [60, 72, 84, 96, 108]) {
+      const w = CALM ? 0 : 1.6 * Math.sin(3 * T + x);
+      (ctx.beginPath(), ctx.moveTo(x, 121), ctx.bezierCurveTo(x - 3 + w, 126, x + 3 + w, 130, x + w, 136), ctx.stroke());
     }
     ctx.restore();
   }
   if (t.coralb) {
-    // gałązki korala z białymi polipami
-    (ctx.save(), ctx.clip(BODY), (ctx.strokeStyle = "#E8706A"), (ctx.lineWidth = 3), (ctx.lineCap = "round"));
-    for (const [x0, s] of [
-      [78, 1],
-      [104, 0.8],
+    // rafa wzdłuż brzuszka: fioletowe rurki, czerwony koral z okrągłymi końcówkami, koral mózgowy, wodorost; bąbelki na grzbiecie
+    (ctx.save(), ctx.clip(BODY), (ctx.lineCap = "round"), (ctx.lineJoin = "round"));
+    // rurki
+    for (const [x, h] of [
+      [72, 24],
+      [80, 32],
+      [87, 18],
     ]) {
-      const tw = (a, b, c, d) => (ctx.beginPath(), ctx.moveTo(a, b), ctx.lineTo(c, d), ctx.stroke());
-      (tw(x0, 136, x0, 114 - 8 * s), tw(x0, 120, x0 - 9 * s, 106), tw(x0, 116, x0 + 9 * s, 100), tw(x0 - 9 * s, 106, x0 - 12 * s, 96));
-      ctx.fillStyle = "#FFF4F0";
-      for (const [px, py] of [
-        [x0, 106 - 8 * s],
-        [x0 - 12 * s, 95],
-        [x0 + 9 * s, 99],
-        [x0 - 4 * s, 112],
-      ])
-        circ(px, py, 1.6);
+      ((ctx.fillStyle = "#A77BD8"), rr(x - 3.6, 134 - h, 7.2, h + 6, 3.6), ctx.fill());
+      ((ctx.fillStyle = "#6E4FA8"), ell(x, 135.5 - h, 2.4, 1.3));
     }
+    // czerwony koral
+    const C1 = "#E8504E",
+      br = (a, b, c, d, w) => ((ctx.strokeStyle = C1), (ctx.lineWidth = w), ctx.beginPath(), ctx.moveTo(a, b), ctx.lineTo(c, d), ctx.stroke());
+    (br(96, 138, 96, 108, 5), br(96, 122, 88, 108, 4), br(96, 116, 104, 102, 4), br(89, 110, 86, 100, 3.4));
+    ((ctx.fillStyle = C1), circ(96, 106, 3.4), circ(86, 99, 3.2), circ(105, 101, 3.2));
+    // koral mózgowy
+    ((ctx.fillStyle = "#FF9A4E"), ell(112, 130, 11, 9));
+    ((ctx.strokeStyle = "#E9772E"), (ctx.lineWidth = 1.4), ctx.beginPath(), ctx.moveTo(104, 130), ctx.bezierCurveTo(107, 123, 110, 135, 113, 127), ctx.bezierCurveTo(116, 121, 118, 131, 120, 127), ctx.stroke());
+    // wodorost
+    ((ctx.strokeStyle = "#5DB04E"), (ctx.lineWidth = 2.4), ctx.beginPath(), ctx.moveTo(66, 138), ctx.quadraticCurveTo(61, 126, 67, 116), ctx.quadraticCurveTo(72, 108, 66, 100), ctx.stroke());
     ctx.restore();
+    // bąbelki nad rafą
+    ((ctx.fillStyle = "rgba(255,255,255,.9)"), circ(76, 92, 2.4), circ(80, 84, 1.6), circ(96, 90, 1.9), circ(68, 98, 1.4));
   }
   if (t.panda) {
     // czarna łatka wokół oka i czarne „siodełko” na plecach
