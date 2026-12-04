@@ -89,7 +89,7 @@ function tdSkullTag(x, y, txt, s) {
 function tdChipW(c, prev) {
   ctx.font = TDF(800, 9.5);
   let w = 19 + ctx.measureText(c.v).width;
-  if (prev && prev.v !== c.v) w += ctx.measureText(prev.v + " → ").width;
+  if (prev && prev.v !== c.v) w += ctx.measureText(prev.v + "→").width;
   return w;
 }
 function tdChipDraw(x, y, c, prev) {
@@ -108,7 +108,7 @@ function tdChipDraw(x, y, c, prev) {
   let tx = x + 16;
   if (prev && prev.v !== c.v) {
     ctx.fillStyle = TDUI.sub;
-    const a = prev.v + " → ";
+    const a = prev.v + "→";
     ctx.fillText(a, tx, y + 8.5);
     tx += ctx.measureText(a).width;
   }
@@ -152,6 +152,7 @@ function tdInfoPanel(m, opt) {
     for (const c of chips) {
       const prev = old ? old.find((o) => o.id === c.id) || null : undefined,
         cwid = tdChipW(c, prev);
+      if (prev && prev.v === c.v) continue; // przy ulepszaniu tylko to, co się zmienia
       if (row.length && rw + cwid > cw) {
         rows.push(row);
         row = [];
