@@ -1,7 +1,7 @@
 // 31_grzyby_generator.js — Grzybna nieskończoność (BI=3): stan GL, glReset, generator rzędów platform i przeszkód (glRow, glGen)
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 // Współrzędne świata: ziemia startowa ma górę na y = 0, w górę y maleje. Szerokość planszy W = 360.
-const GL = { plats: [], objs: [], airs: [], balls: [], warns: [], cheeses: [], force: [], btns: [] };
+const GL = { plats: [], objs: [], airs: [], balls: [], warns: [], cheeses: [], force: [], btns: [], picks: [], crit: [], hats: [] };
 
 function glR(a, b) {
   return a + Math.random() * (b - a);
@@ -24,6 +24,11 @@ function glReset() {
     cheeses: [],
     force: [],
     btns: [],
+    picks: [],
+    crit: [],
+    hats: [],
+    sp: 0,
+    stars: 0,
     n: 0,
     top: 0,
     last: null,
@@ -109,6 +114,14 @@ function glRow() {
   let k = GL.force.length ? GL.force.shift() : glPick(o);
   // po dużym skoku (trampolina, sprężyna, chmura) zawsze spokojne lądowanie
   pv.big && "isle" !== k && "tramp" !== k && "move" !== k && (k = "isle");
+  // co 100 pięter polana-przystanek (bez przeszkód); wymuszona nauka strefy przesuwa się o rząd
+  if (n % 100 == 0) {
+    "isle" !== k && GL.force.unshift(k);
+    const p = glGladeRow(n, y);
+    p.big = 0;
+    GL.cheeses.push({ x: p.x + p.w * 0.5, y: y - 26, got: 0 });
+    return (glExtras(p, pv, "glade", n, -1), (GL.last = p), void (GL.top = y));
+  }
   let w = Math.max(66, 150 - 72 * d + glR(-16, 16));
   const need = { tramp: 96, tramp1: 120, tramp2: 120, poison: 124, vine: 116, snap: 124, spring: 104, boom: 112, lift: 96, haze: 90, swarm: 90 };
   need[k] && (w = Math.max(w, need[k]));
@@ -176,6 +189,7 @@ function glRow() {
     hz >= 0 && Math.abs(cx - (p.x + hz)) < 34 && (cx = p.x + (hz < w / 2 ? w - 18 : 18));
     "swing" !== k && "move" !== k && GL.cheeses.push({ x: cx, y: y - 26, got: 0 });
   }
+  glExtras(p, pv, k, n, hz);
   ((GL.last = p), (GL.top = y));
 }
 function glGen() {
@@ -184,5 +198,6 @@ function glGen() {
   ((GL.plats = GL.plats.filter((p) => p.y < lim || p === P.plat)),
     (GL.objs = GL.objs.filter((o) => GL.plats.includes(o.p))),
     (GL.airs = GL.airs.filter((a) => (a.y1 != null ? a.y1 : a.y) < lim)),
-    (GL.cheeses = GL.cheeses.filter((c) => !c.got && c.y < lim)));
+    (GL.cheeses = GL.cheeses.filter((c) => !c.got && c.y < lim)),
+    (GL.picks = GL.picks.filter((c) => !c.got && (c.p ? GL.plats.includes(c.p) : c.y < lim))));
 }

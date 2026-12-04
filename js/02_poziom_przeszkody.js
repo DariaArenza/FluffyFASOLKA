@@ -471,6 +471,10 @@ const cheeses = [
     ["meduzka", "Kapelusz-meduza", "e", "jelly", ["#D9BDF5", "#B98AF0", "#F3E8FF"], "Za Stare ruiny bez utraty życia.", 1],
     ["nurek", "Hełm nurka", "l", "diver", ["#E3A84A", "#A9E6FA", "#B77C2E"], "Za obronę Głębiny.", 1],
     ["perla", "Perłowy diadem", "l", "pearl", ["#FFF4FA", "#F7B6CF", "#A9E6FA"], "Za Głębinę bez utraty życia.", 1],
+    // Czapki z Grzybnej nieskończoności (7. pole = 1: tylko za rekord pięter – GL_HATS w 31b_grzyby_zbiory.js)
+    ["gl_kapelusik", "Grzybkowy kapelusik", "r", "mushroom", ["#B98BF0", "#FFF4FA", "#F3E6F2"], "Za 100 pięter w Grzybnej nieskończoności.", 1],
+    ["gl_huba", "Świecąca huba", "e", "hub", ["#A8EEFF", "#FFB3DE", "#FFE08A"], "Za 250 pięter w Grzybnej nieskończoności.", 1],
+    ["gl_korona", "Korona grzybni", "l", "sporecrown", ["#F59AD0", "#8FE6F2", "#FFD45E"], "Za 500 pięter w Grzybnej nieskończoności.", 1],
   ],
   HD = {};
 HDB.forEach((t) => (HD[t[0]] = { id: t[0], n: t[1], r: t[2], t: t[3], c: t[4], d: t[5], td: t[6] }));

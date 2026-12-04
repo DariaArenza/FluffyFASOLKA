@@ -14,6 +14,10 @@ function glHud(s) {
   ((ctx.fillStyle = "#8C5BD0"), circ(32, 32, 15), glTinyIcon(32, 38));
   ((ctx.fillStyle = GLC.ink), (ctx.font = `800 22px ${F}`), ctx.fillText(GL.fl, 54, 30), (ctx.font = `600 10px ${F}`), (ctx.fillStyle = "#7A6AA8"), ctx.fillText("piętro", 55, 46));
   ((ctx.fillStyle = "rgba(255,253,248,.92)"), rr(128, 10, 66, 30, 15), ctx.fill(), drawCheese(146, 25, 0.85), (ctx.fillStyle = GLC.ink), (ctx.font = `700 14px ${F}`), ctx.fillText(GL.ch, 160, 26));
+  // zarodniki: licznik do następnego sera
+  ((ctx.fillStyle = "rgba(255,253,248,.92)"), rr(200, 10, 62, 30, 15), ctx.fill());
+  ((ctx.fillStyle = "rgba(120,200,230,.3)"), circ(215, 25, 8), (ctx.fillStyle = "#5BB8E0"), circ(215, 25, 4.4), (ctx.fillStyle = "#FFFFFF"), circ(213.8, 23.8, 1.6));
+  ((ctx.fillStyle = GLC.ink), (ctx.font = `700 13px ${F}`), ctx.fillText(GL.sp % GL_SPORE_CH + "/" + GL_SPORE_CH, 227, 26));
   for (let k = 0; k < GL_HEARTS; k++) glHeart(22 + 18 * k, 68, k < GL.hearts);
   const best = Math.max(GLS.best, GL.fl);
   ((ctx.fillStyle = "rgba(255,253,248,.75)"), (ctx.font = `700 11px ${F}`), ctx.fillText("🏆 " + best, 78, 68));
@@ -63,7 +67,7 @@ function glEnd() {
   ((ctx.globalAlpha = a), (ctx.fillStyle = "rgba(24,16,60,.55)"), ctx.fillRect(0, 0, VW, VH));
   const cx = VW / 2,
     cw = Math.min(310, VW - 30),
-    ch = 300,
+    ch = GL.hats.length ? 330 : 310,
     y = Math.max(20, VH / 2 - ch / 2);
   ((ctx.fillStyle = "rgba(255,253,248,.97)"), rr(cx - cw / 2, y, cw, ch, 24), ctx.fill());
   ((ctx.fillStyle = BD.rib), rr(cx - 100, y - 16, 200, 36, 12), ctx.fill(), (ctx.fillStyle = "#FFFFFF"), (ctx.textAlign = "center"), (ctx.textBaseline = "middle"), (ctx.font = `800 16px ${F}`), ctx.fillText("Koniec biegu", cx, y + 2));
@@ -73,8 +77,11 @@ function glEnd() {
     ? ((ctx.fillStyle = "#F2A93B"), (ctx.font = `800 15px ${F}`), ctx.fillText("★ Nowy rekord! ★", cx, y + 120))
     : ((ctx.fillStyle = "#5B4A8E"), (ctx.font = `700 13px ${F}`), ctx.fillText("🏆 Rekord: " + GLS.best, cx, y + 120));
   ((ctx.font = `600 12px ${F}`), (ctx.fillStyle = "#5B4A8E"), ctx.fillText(`Najlepsze combo: ${GL.bestCombo}   ·   ${glSkyNow().n}`, cx, y + 146));
-  ((ctx.fillStyle = "#F7EFD9"), rr(cx - cw / 2 + 20, y + 162, cw - 40, 34, 17), ctx.fill(), (ctx.fillStyle = GLC.ink), (ctx.font = `700 13px ${F}`));
-  ctx.fillText(`🎒 +${GL.ch} sera${GL.bonus ? ` (w tym combo +${GL.bonus})` : ""} · razem ${CHW}`, cx, y + 179);
+  ctx.fillText(`✨ Zarodniki: ${GL.sp}   ·   ⭐ Gwiazdki: ${GL.stars}`, cx, y + 166);
+  let yy = y + 182;
+  GL.hats.length && ((ctx.fillStyle = "#C44D88"), (ctx.font = `800 13px ${F}`), ctx.fillText("🎩 Nowa czapka: " + GL.hats.map((h) => HD[h].n).join(", "), cx, y + 188), (yy += 20));
+  ((ctx.fillStyle = "#F7EFD9"), rr(cx - cw / 2 + 20, yy, cw - 40, 34, 17), ctx.fill(), (ctx.fillStyle = GLC.ink), (ctx.font = `700 13px ${F}`));
+  ctx.fillText(`🎒 +${GL.ch} sera${GL.bonus ? ` (w tym combo +${GL.bonus})` : ""} · razem ${CHW}`, cx, yy + 17);
   const bw = (cw - 52) / 2,
     by = y + ch - 70;
   GL.btns = [
@@ -91,6 +98,7 @@ function glEnd() {
 function drawGL() {
   const s = glSkyNow();
   glBack(s);
+  glDrift(s);
   (ctx.save(), ctx.translate(OX, -camY));
   const t0 = camY - 80,
     t1 = camY + VH + 80,
@@ -108,18 +116,22 @@ function drawGL() {
             ? glFade(p)
             : "eater" === p.k
               ? glEater(p)
-              : ("move" === p.k && glMoveHint(p), glIsle(p, 1));
+              : ("move" === p.k && glMoveHint(p), glIsle(p, 1), p.glade && glGlade(p));
   }
+  for (const c of GL.crit) c.fly || (vis(c.p.y - 20, c.p.y + 10) && glCrit(c));
+  for (const c of GL.picks) !c.got && (c.p ? vis(c.p.y - 30, c.p.y + 10) : vis(c.y - 30, c.y + 30)) && glPickDraw(c);
   for (const o of GL.objs) {
     if (!vis(o.p.y - 60, o.p.y + 20)) continue;
     "tramp" === o.k ? glTramp(o) : "spring" === o.k ? glSpring(o) : "poison" === o.k ? glPoison(o) : "snap" === o.k ? glSnap(o) : "vine" === o.k ? glVine(o) : "boom" === o.k && glBoomShroom(o);
   }
   for (const c of GL.cheeses) !c.got && vis(c.y - 20, c.y + 20) && drawCheese(c.x, c.y + 2 * Math.sin(3 * T + 0.05 * c.x));
   P.dead <= 0 && drawMouse();
+  for (const c of GL.crit) c.fly && glCrit(c);
   for (const a of GL.airs) "swarm" === a.k && vis(a.y - 40, a.y + 40) && glAir(a);
   for (const b of GL.balls) glBall(b);
   for (const t of parts) ((ctx.globalAlpha = Math.max(0, t.life / t.max)), (ctx.fillStyle = t.c), circ(t.x, t.y, t.r));
   ((ctx.globalAlpha = 1), drawFtx(), glMist(s), ctx.restore());
+  glFore(s);
   GL.flash > 0 && ((ctx.fillStyle = `rgba(224,70,130,${0.5 * GL.flash})`), ctx.fillRect(0, 0, VW, VH));
   (glHud(s), GL.over && glEnd());
 }
@@ -172,7 +184,15 @@ function glSfx(t, v) {
                                         ? (noiseHit(l, 0.45, 1200, 0.04, sfxBus, "bandpass"), n(400, 0.45, 0.03, "sine", 1200))
                                         : "start" === t
                                           ? [523, 659, 784, 1046, 784, 1046].forEach((f, k) => n(f, 0.16, 0.05, "triangle", 0, 0.09 * k))
-                                          : "over" === t && [784, 659, 523, 392].forEach((f, k) => n(f, 0.35, 0.05, "triangle", 0.97 * f, 0.16 * k));
+                                          : "spore" === t
+                                            ? n(1046 * Math.pow(2, (v || 0) / 12), 0.12, 0.025, "sine", 0)
+                                            : "gold" === t
+                                              ? [784, 988, 1175, 1568].forEach((f, k) => n(f, 0.25, 0.045, "triangle", 0, 0.06 * k))
+                                              : "star" === t
+                                                ? [1046, 1318, 1568, 2093, 2637].forEach((f, k) => (n(f, 0.3, 0.04, "triangle", 0, 0.07 * k), n(f / 2, 0.3, 0.015, "sine", 0, 0.07 * k)))
+                                                : "flutter" === t
+                                                  ? [0, 0.05, 0.1].forEach((d) => noiseHit(l + d, 0.04, 2600, 0.012))
+: "over" === t && [784, 659, 523, 392].forEach((f, k) => n(f, 0.35, 0.05, "triangle", 0.97 * f, 0.16 * k));
 }
 // muzyka: wesoła, skoczna melodia w C-dur (bas „um-pa”, pizzicato, lekka perkusja).
 // Tempo rośnie z piętrami, w dzień dochodzą dzwoneczki, przy combo – błyszcząca druga melodia.

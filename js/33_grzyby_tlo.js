@@ -1,4 +1,4 @@
-// 33_grzyby_tlo.js — Grzybna nieskończoność (BI=3): tło jak w innych biomach – niebo z porą dnia, przygaszony obrazek z referencji, wzgórza z ruinami i wielkimi grzybami, mgiełki, pnie po bokach, świetliki; paleta GLC
+// 33_grzyby_tlo.js — Grzybna nieskończoność (BI=3): tło jak w innych biomach – niebo z porą dnia, przygaszony obrazek z referencji, wzgórza z ruinami i wielkimi grzybami, mgiełki, ptaki, świetliki; paleta GLC (ściany w 38)
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 // Styl: płasko, ostro, bez rozmyć – poświaty to półprzezroczyste koła, nie filtry.
 const GLC = {
@@ -35,7 +35,7 @@ function glA(c, a) {
 // ---------- tło ----------
 // Tło budowane jak w pozostałych biomach: niebo z gradientu → obrazek z referencji (img/tlo_grzyby.webp)
 // przygaszony do GLBG_A i powtarzany w górę z miękkim przejściem → daleka warstwa wzgórz i wielkich grzybów
-// → mgiełka → bliższa warstwa → mgiełka → pnie po bokach. Mgiełki spłaszczają tło, żeby platformy były czytelne.
+// → mgiełka → bliższa warstwa → mgiełka → ptaki w dzień → grube ściany po bokach (38_grzyby_sciany.js). Mgiełki spłaszczają tło, żeby platformy były czytelne.
 const GLBG = new Image();
 GLBG.src = "img/tlo_grzyby.webp";
 const GLBGC = { k: "", a: null, b: null },
@@ -139,7 +139,7 @@ function glBack(s) {
   glFogBands(s);
   glLayer(0.22, 520, s.mid, s, 2);
   glHaze(s, 0.2);
-  (glSideTrees(s), glFlies(s));
+  (glBirds(s), glWalls(s), glFlies(s));
 }
 // świetliki
 function glFlies(s) {
@@ -227,67 +227,7 @@ function glFogBands(s) {
     for (let k = 0; k < 4; k++) ell(x - 90 + 60 * k, y + 6 * Math.sin(k + i), 60 + 20 * r(), 16 + 6 * r());
   }
 }
-// pnie po bokach: kora, gałęzie z liśćmi, latarnie, kryształy (bliska paralaksa, nie wchodzą na ścieżkę)
-function glSideTrees(s) {
-  const f = 0.55,
-    off = -camY * f,
-    th = 360,
-    lw = OX + 18;
-  for (const side of [-1, 1]) {
-    const x0 = side < 0 ? 0 : VW - lw;
-    ((ctx.fillStyle = s.near), ctx.fillRect(x0, 0, lw, VH));
-    // falujący brzeg pnia
-    (ctx.beginPath(), ctx.moveTo(side < 0 ? lw : VW - lw, -10));
-    for (let y = -10; y <= VH + 20; y += 20) {
-      const wx = 6 * Math.sin((y - off) * 0.02 + (side > 0 ? 2 : 0)) + 4 * Math.sin((y - off) * 0.051);
-      ctx.lineTo(side < 0 ? lw + wx : VW - lw - wx, y);
-    }
-    (ctx.lineTo(side < 0 ? 0 : VW, VH + 20), ctx.lineTo(side < 0 ? 0 : VW, -10), ctx.closePath(), ctx.fill());
-    // kora
-    ((ctx.strokeStyle = glA(s.mid, 0.55)), (ctx.lineWidth = 2), ctx.beginPath());
-    for (let k = 0; k < 3; k++) {
-      const bx = side < 0 ? lw - 8 - 7 * k : VW - lw + 8 + 7 * k;
-      if (bx < 0 || bx > VW) continue;
-      for (let y = -20; y <= VH + 20; y += 14) {
-        const wx = 3 * Math.sin((y - off) * 0.03 + k);
-        y === -20 ? ctx.moveTo(bx + wx, y) : ctx.lineTo(bx + wx, y);
-      }
-    }
-    ctx.stroke();
-    // gałęzie, liście, latarnie, kryształy
-    for (let i = Math.floor((-off - th) / th); i <= Math.floor((-off + VH + th) / th); i++) {
-      const r = rng(9000 + 17 * i + (side > 0 ? 5 : 0)),
-        y = off + i * th + th * r(),
-        ex = side < 0 ? lw : VW - lw;
-      // gałąź z kępą liści
-      ((ctx.strokeStyle = s.near), (ctx.lineWidth = 6), (ctx.lineCap = "round"), ctx.beginPath(), ctx.moveTo(ex - 6 * side, y));
-      (ctx.quadraticCurveTo(ex + 12 * side, y - 4, ex + 20 * side, y - 14), ctx.stroke());
-      for (let k = 0; k < 6; k++) {
-        const lx = ex + (14 + 8 * Math.cos(k * 1.3)) * side,
-          ly = y - 16 + 7 * Math.sin(k * 2.1);
-        leaf(lx, ly, 9, 4, side * (0.4 + 0.5 * k) + 0.1 * Math.sin(T + k), k % 2 ? "#7A5BD0" : "#4DB3B9");
-      }
-      // latarnia
-      if (r() < 0.55) {
-        const lx = ex + 8 * side,
-          ly = y + 40 + 30 * r();
-        ((ctx.strokeStyle = "#2C2154"), (ctx.lineWidth = 1.4), ctx.beginPath(), ctx.moveTo(lx, ly - 24), ctx.lineTo(lx, ly - 9), ctx.stroke());
-        const a = 0.25 + 0.75 * s.glow,
-          fl = 0.9 + 0.1 * Math.sin(9 * T + i);
-        ((ctx.fillStyle = `rgba(255,190,90,${0.16 * a * fl})`), circ(lx, ly, 22), (ctx.fillStyle = `rgba(255,200,110,${0.22 * a})`), circ(lx, ly, 13));
-        ((ctx.fillStyle = "#5B3A2E"), rr(lx - 6, ly - 10, 12, 3, 1.5), ctx.fill(), rr(lx - 5, ly + 7, 10, 3, 1.5), ctx.fill());
-        ((ctx.fillStyle = "#FFC567"), rr(lx - 4.5, ly - 7, 9, 14, 3), ctx.fill(), (ctx.fillStyle = "#FFF1C2"), rr(lx - 2, ly - 4, 4, 8, 2), ctx.fill());
-      }
-      // kryształy w pniu
-      if (r() < 0.45) {
-        const cx = ex - 4 * side,
-          cy = y + 120 + 60 * r();
-        glCrystal(cx, cy, 0.8, s.glow);
-      }
-    }
-  }
-  ctx.lineCap = "butt";
-}
+// grube ściany po bokach: glWalls w 38_grzyby_sciany.js
 function glCrystal(x, y, sc, gl) {
   (ctx.save(), ctx.translate(x, y), ctx.scale(sc, sc));
   ((ctx.fillStyle = `rgba(140,240,250,${0.18 * (0.4 + gl)})`), circ(0, -10, 20));

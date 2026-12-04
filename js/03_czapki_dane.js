@@ -569,6 +569,29 @@ function hatShape(t) {
       circ(5, -3, 1.4);
       break;
     }
+    case "hub": {
+      // trzy świecące huby przyczepione z boku jak spinka, z kropelką zarodników
+      ((ctx.fillStyle = "rgba(168,238,255,.25)"), circ(4, -6, 24));
+      const hb = [[e, 18, 0], [c, 13, -12], [o, 9, 10]];
+      for (const [col, rw, yy] of hb)
+        ((ctx.fillStyle = col), ctx.beginPath(), ctx.ellipse(4 + rw * 0.2, yy - 6, rw, rw * 0.42, -0.15, Math.PI, 0), ctx.fill(), (ctx.fillStyle = "rgba(255,255,255,.55)"), ell(rw * 0.1, yy - 6 - rw * 0.22, rw * 0.5, 1.6));
+      ((ctx.fillStyle = "#fff"), circ(-14, -20, 2.4), circ(22, -18, 1.8));
+      break;
+    }
+    case "sporecrown": {
+      // obręcz z mchu, trzy grzybki i kryształ pośrodku
+      ((ctx.fillStyle = "#6DB43C"), rr(-26, -6, 52, 8, 4), ctx.fill(), (ctx.fillStyle = "#8FD448"), rr(-24, -7, 48, 4, 2), ctx.fill());
+      ((ctx.fillStyle = "rgba(140,240,250,.3)"), circ(0, -22, 16));
+      ((ctx.fillStyle = c), ctx.beginPath(), ctx.moveTo(-6, -6), ctx.lineTo(-2, -32), ctx.lineTo(3, -36), ctx.lineTo(7, -6), ctx.closePath(), ctx.fill());
+      ((ctx.fillStyle = "#fff"), ctx.beginPath(), ctx.moveTo(0, -10), ctx.lineTo(1, -32), ctx.lineTo(2.6, -10), ctx.fill());
+      for (const [x, s2] of [[-17, 1], [17, 1], [-8, 0.7], [10, 0.7]]) {
+        ((ctx.fillStyle = "#F3E6F2"), rr(x - 2 * s2, -16 * s2 - 4, 4 * s2, 12 * s2, 2), ctx.fill());
+        ((ctx.fillStyle = e), ctx.beginPath(), ctx.ellipse(x, -16 * s2 - 4, 9 * s2, 7 * s2, 0, Math.PI, 0), ctx.fill());
+        ((ctx.fillStyle = "#fff"), circ(x - 3 * s2, -20 * s2 - 4, 1.4), circ(x + 2.5 * s2, -21 * s2 - 4, 1.1));
+      }
+      ((ctx.fillStyle = o), circ(-22, -2, 2.4), circ(22, -2, 2.4), circ(0, -2, 2.6));
+      break;
+    }
     case "pearl":
       for (let t = 0; t <= 8; t++) {
         const l = Math.PI * (1.1 + 0.1 * t);
@@ -581,7 +604,7 @@ function hatPos(t) {
   const l = HD[t] && HD[t].t;
   return "wreath" === l
     ? [110, 76]
-    : "bow" === l || "pin" === l || "starfish" === l || "flower" === l || "band" === l || "heart" === l || "clover" === l
+    : "bow" === l || "pin" === l || "starfish" === l || "hub" === l || "flower" === l || "band" === l || "heart" === l || "clover" === l
       ? [114, 72]
       : [112, 80];
 }
