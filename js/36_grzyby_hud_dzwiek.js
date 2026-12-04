@@ -197,56 +197,99 @@ function glSfx(t, v) {
                                                   ? [0, 0.05, 0.1].forEach((d) => noiseHit(l + d, 0.04, 2600, 0.012))
 : "over" === t && [784, 659, 523, 392].forEach((f, k) => n(f, 0.35, 0.05, "triangle", 0.97 * f, 0.16 * k));
 }
-// muzyka: wesoła, skoczna melodia w C-dur (bas „um-pa”, pizzicato, lekka perkusja).
-// Tempo rośnie z piętrami, w dzień dochodzą dzwoneczki, przy combo – błyszcząca druga melodia.
-const glMf = (m) => 440 * Math.pow(2, (m - 69) / 12);
-// akordy taktów: C G Am F | C F G C
-const GLM_CH = [
-  [48, 52, 55], [43, 47, 50], [45, 48, 52], [41, 45, 48],
-  [48, 52, 55], [41, 45, 48], [43, 47, 50], [48, 52, 55],
-];
-// melodia: 8 ósemek na takt (0 = pauza); dwie zwrotki na zmianę
-const GLM_MEL = [
-  [
-    [76, 0, 79, 0, 84, 79, 76, 0], [74, 0, 79, 0, 83, 0, 79, 74], [72, 0, 76, 0, 81, 79, 76, 0], [77, 76, 74, 0, 72, 0, 74, 0],
-    [79, 0, 79, 81, 79, 0, 76, 0], [77, 0, 81, 0, 84, 0, 81, 77], [79, 81, 83, 0, 86, 0, 83, 0], [84, 0, 79, 0, 76, 0, 72, 0],
-  ],
-  [
-    [72, 74, 76, 0, 79, 0, 76, 0], [79, 0, 74, 0, 71, 74, 79, 0], [81, 0, 76, 0, 72, 76, 81, 0], [77, 0, 81, 0, 79, 77, 76, 74],
-    [76, 0, 72, 0, 79, 0, 84, 0], [81, 0, 77, 0, 84, 0, 81, 0], [83, 0, 79, 0, 74, 77, 83, 86], [84, 0, 0, 79, 84, 0, 0, 0],
-  ],
-];
+// ---------- muzyka: „Grzybny jig” ----------
+// Skoczny bajkowy jig w 12/8: 12 kroków (ósemki triolowe) na takt, cztery „bujnięcia” na 0, 3, 6, 9.
+// Forma A A' B B' (16 taktów) w G-dur: A: G – C – G – D, B: Em – C – G – D. Melodia (krok, MIDI, długość) w rytmie
+// długa–krótka. W dzień gra ją gwizdek, nocą okaryna z oddechem i ciche bordunowe tło; pizzicato „pa” na 3 i 9,
+// bas um-pa z podskokiem, bęben ramowy i tamburyn. Tempo rośnie z piętrami, co porę dnia (GL_SKYF pięter)
+// utwór przechodzi do innej tonacji (GLM_KEYS), combo ≥3 dokłada drugi głos tercję wyżej i tamburyn,
+// combo ≥8 – iskierki arpeggio. W menu: pozytywka.
+const GLM = {
+  ch: { A: [[55, 59, 62], [52, 55, 60], [55, 59, 62], [50, 54, 57]], B: [[52, 55, 59], [52, 55, 60], [55, 59, 62], [50, 54, 57]] },
+  root: { A: [43, 36, 43, 38], B: [40, 36, 43, 38] },
+  mel: {
+    A: [
+      [[0, 71, 2], [2, 74, 1], [3, 79, 2], [5, 78, 1], [6, 79, 2], [8, 74, 1], [9, 71, 3]],
+      [[0, 72, 2], [2, 76, 1], [3, 79, 2], [5, 81, 1], [6, 79, 2], [8, 76, 1], [9, 72, 3]],
+      [[0, 74, 1], [1, 76, 1], [2, 78, 1], [3, 79, 2], [5, 81, 1], [6, 83, 2], [8, 81, 1], [9, 79, 3]],
+      [[0, 78, 2], [2, 76, 1], [3, 74, 2], [5, 72, 1], [6, 71, 2], [8, 69, 1], [9, 66, 2], [11, 69, 1]],
+    ],
+    A2: [[0, 78, 2], [2, 81, 1], [3, 78, 2], [5, 74, 1], [6, 79, 5], [11, 81, 1]],
+    B: [
+      [[0, 83, 3], [3, 79, 2], [5, 83, 1], [6, 88, 3], [9, 86, 2], [11, 83, 1]],
+      [[0, 84, 3], [3, 81, 2], [5, 84, 1], [6, 88, 3], [9, 84, 2], [11, 81, 1]],
+      [[0, 83, 2], [2, 81, 1], [3, 79, 2], [5, 78, 1], [6, 79, 2], [8, 81, 1], [9, 83, 2], [11, 86, 1]],
+      [[0, 81, 2], [2, 79, 1], [3, 78, 2], [5, 76, 1], [6, 74, 3], [9, 78, 1], [10, 81, 1], [11, 86, 1]],
+    ],
+    B2: [[0, 81, 2], [2, 83, 1], [3, 81, 2], [5, 78, 1], [6, 74, 3], [9, 74, 1], [10, 76, 1], [11, 78, 1]],
+  },
+};
+// tonacja na kolejne pory dnia (półtony względem G-dur)
+const GLM_KEYS = [0, 2, -3, 5, -2, 3, -5];
+let glmTr = 0;
+// głos melodii: gwizdek w dzień, okaryna nocą (sun 0–1 miesza oba)
+function glLeadNote(f, t, d, v, sun) {
+  sun > 0.05 && (mLead(f * 2, t, d, v * 0.6 * sun, "triangle", 5000), noteAt(f * 4, t, 0.05, v * 0.08 * sun, "sine", 0, musBus, 0.002));
+  sun < 0.95 && (mLead(f, t, d, v * 0.65 * (1 - sun), "sine", 3000), noiseHit(t, 0.07, f * 3, v * 0.25 * (1 - sun), musBus));
+}
 function glMusicTick() {
   if (!AC || !musicOn) return;
   const s = glSkyNow(),
     run = GL.started && !GL.over,
-    st = run ? Math.max(0.17, 0.23 - 0.00015 * GL.fl) : 0.24;
+    sun = s.sun,
+    s12 = run ? Math.max(0.105, 0.14 - 0.00009 * GL.fl) : 0.15, // ósemka triolowa
+    cb = run ? GL.combo : 0;
   for (; nextNote < AC.currentTime + 0.3;) {
     const c = nextNote,
-      o = step % 8,
-      bar = Math.floor(step / 8) % 8,
-      ch = GLM_CH[bar],
-      m = GLM_MEL[Math.floor(step / 64) % 2][bar][o];
+      o = step % 12,
+      barN = Math.floor(step / 12),
+      bar = barN % 4,
+      part = Math.floor(barN / 4) % 4,
+      sk = part < 2 ? "A" : "B",
+      last = part % 2 === 1 && bar === 3;
+    // tonacja zmienia się tylko na początku 4-taktowej frazy
+    o === 0 && bar === 0 && (glmTr = run ? GLM_KEYS[Math.floor(Math.max(0, GL.skyF) / GL_SKYF) % GLM_KEYS.length] : 0);
+    const k = Math.pow(2, glmTr / 12),
+      fq = (m) => mF(m) * k,
+      ch = GLM.ch[sk][bar],
+      r = GLM.root[sk][bar],
+      mel = last ? GLM.mel[sk + "2"] : GLM.mel[sk][bar],
+      t = c + (o % 3 === 1 ? s12 * 0.08 : 0); // lekkie „podbicie” drugiej trioli
     if (!musOff) {
-      // bas: pryma na „raz”, kwinta na „trzy”; akord „pa” na słabe części
-      (o === 0 || o === 4) && noteAt(glMf(ch[0] - 12 + (o === 4 ? 7 : 0)), c, 0.32, 0.075, "triangle", 0, musBus, 0.006);
-      (o === 2 || o === 6) && ch.forEach((n) => noteAt(glMf(n + 12), c, 0.14, 0.014, "square", 0, musBus, 0.004));
-      // melodia – pizzicato
-      if (m) {
-        (noteAt(glMf(m), c, 0.24, 0.045, "triangle", 0, musBus, 0.004), noteAt(glMf(m + 12), c, 0.12, 0.01, "sine", 0, musBus, 0.004));
-        // dzwoneczki w dzień
-        s.sun > 0.3 && o % 2 === 1 && noteAt(glMf(m + 24), c, 0.4, 0.012 * s.sun, "sine", 0, musBus, 0.003);
-      }
-      // błysk przy combo: arpeggio akordu w górze
-      GL.combo >= 3 && run && noteAt(glMf(ch[o % 3] + 36), c + st / 2, 0.15, 0.01, "sine", 0, musBus, 0.003);
-      // perkusja tylko w trakcie biegu
-      if (run) {
-        (o === 0 || o === 4) && noteAt(150, c, 0.12, 0.09, "sine", 45, musBus, 0.003);
-        (o === 2 || o === 6) && noiseHit(c, 0.09, 1800, 0.035, musBus);
-        noiseHit(c + st / 2, 0.03, 7000, o % 2 ? 0.012 : 0.007, musBus, "highpass");
+      if (!run) {
+        // pozytywka: melodia oktawę wyżej, delikatny bas i akord na raz
+        mPhrase(mel, o, (f, tt) => (noteAt(f * 2 * k, tt, 0.5, 0.022, "sine", 0, musBus, 0.003), noteAt(f * 8 * k, tt, 0.05, 0.006, "sine", 0, musBus, 0.001)), c, s12);
+        (o === 0 || o === 6) && noteAt(fq(r + (o ? 7 : 0)), c, s12 * 5, 0.035, "sine", 0, musBus, 0.01);
+        (o === 3 || o === 9) && ch.forEach((n) => noteAt(fq(n + 12), c, s12 * 2, 0.008, "triangle", 0, musBus, 0.004));
+      } else {
+        // bas um-pa: pryma na 0, kwinta na 6, w co drugim takcie podskok oktawą na 9
+        const bn = { 0: r, 6: r + 7, 9: bar % 2 ? r + 12 : 0 }[o];
+        bn && mBass(fq(bn), c, s12 * (o === 9 ? 1.5 : 2.6), 0.032, 600);
+        // pizzicato „pa”
+        (o === 3 || o === 9) && ch.forEach((n) => mPluck(fq(n + 12), t, s12 * 1.8, 0.013, "triangle", 2800));
+        // nocą cichy bordun (kwinta) na całą frazę
+        sun < 0.6 && o === 0 && bar % 2 === 0 && [43, 50].forEach((n) => noteAt(fq(n), c, s12 * 24, 0.006 * (1 - sun), "sine", 0, musBus, 0.3));
+        // melodia
+        mPhrase(mel, o, (f, tt, d) => glLeadNote(f * k, tt, d, 0.03, sun), t, s12);
+        // combo ≥3: drugi głos tercję (z gamy) wyżej – przybliżenie: +4 półtony na prymie/kwincie akordu, inaczej +3
+        cb >= 3 && mPhrase(mel, o, (f, tt, d) => {
+          const m = Math.round(12 * Math.log2(f / 440)) + 69,
+            up = [0, 7].includes((((m - 67) % 12) + 12) % 12) ? 4 : 3;
+          mPluck(mF(m + up) * k, tt, d + 0.15, 0.014, "triangle", 3500);
+        }, t, s12);
+        // combo ≥8: iskierki – arpeggio akordu dwie oktawy wyżej
+        cb >= 8 && noteAt(fq(ch[o % 3] + 36), t, 0.12, 0.008, "sine", 0, musBus, 0.002);
+        // bęben ramowy (bodhrán): mocno na 0 i 6, cicho na 3 i 9, przejście w ostatnim takcie frazy
+        (o === 0 || o === 6) && noteAt(110, c, 0.2, 0.08, "sine", 55, musBus, 0.003);
+        (o === 3 || o === 9) && noiseHit(t, 0.08, 1400, 0.025, musBus);
+        bar === 3 && o >= 9 && noiseHit(t, 0.06, 900 + 200 * o, 0.02, musBus);
+        // talerzyki/tamburyn: każda triola, akcent na „bujnięcie”; przy combo głośniej
+        mHat(t, o % 3 === 0 ? 0.01 : 0.004 + (cb >= 3 ? 0.004 : 0), cb >= 3 && o % 6 === 3);
+        // w dzień dzwoneczek nad akordem na początku taktu
+        sun > 0.3 && o === 0 && noteAt(fq(ch[2] + 24), c, 0.6, 0.01 * sun, "sine", 0, musBus, 0.003);
       }
     }
-    ((nextNote += st), step++);
+    ((nextNote += s12), step++);
   }
 }
 function glAmbTick() {
