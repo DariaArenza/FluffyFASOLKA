@@ -766,24 +766,45 @@ function tdDrawEnd() {
   // powrót do menu gry
   tdBtn(x + 12, by + 46, w - 24, 36, "☰ Menu", () => (tdToSelect(), openMenu("start")), { fs: 13 });
 }
-// promienie światła przez wodę: kilka ukośnych, bardzo przezroczystych smug z góry (nie zasłaniają trasy)
+// promienie światła przez wodę: wachlarz smug spod powierzchni, który powoli się kołysze,
+// a każda smuga „oddycha” (jasność i szerokość falują jak światło przez fale). Przy CALM – nieruchome.
 function tdRays() {
-  const H = VH * 0.85;
+  const H = VH * 0.95,
+    m = CALM ? 0 : 1,
+    sx = VW * 0.4 + m * VW * 0.1 * Math.sin(0.07 * T),
+    sy = -VH * 0.3,
+    tilt = m * 0.06 * Math.sin(0.11 * T);
   ctx.save();
-  for (let k = 0; k < 5; k++) {
-    const sw = CALM ? 0 : Math.sin(0.25 * T + 1.7 * k),
-      x = VW * (0.08 + 0.21 * k) + 18 * sw,
-      w = 26 + 14 * ((k * 7) % 3),
-      a = 0.15 + 0.06 * (CALM ? 0.5 : 0.5 + 0.5 * Math.sin(0.6 * T + k)),
-      g = ctx.createLinearGradient(0, 0, 0, H);
-    (g.addColorStop(0, `rgba(235,250,255,${a})`), g.addColorStop(1, "rgba(235,250,255,0)"), (ctx.fillStyle = g));
-    (ctx.beginPath(),
-      ctx.moveTo(x, 0),
-      ctx.lineTo(x + w, 0),
-      ctx.lineTo(x + w + 0.35 * H + 30, H),
-      ctx.lineTo(x + 0.35 * H - 10, H),
-      ctx.closePath(),
-      ctx.fill());
+  // poświata tuż pod powierzchnią
+  const gl = ctx.createRadialGradient(sx, 0, 0, sx, 0, VW * 0.9),
+    ga = 0.3 + m * 0.08 * Math.sin(0.4 * T);
+  gl.addColorStop(0, `rgba(230,250,255,${ga})`);
+  gl.addColorStop(1, "rgba(230,250,255,0)");
+  ctx.fillStyle = gl;
+  ctx.fillRect(0, 0, VW, VH * 0.5);
+  for (let k = 0; k < 8; k++) {
+    const base = -0.55 + 0.16 * k + 0.03 * Math.sin(k * 5.3),
+      ang = base + tilt + m * 0.035 * Math.sin(0.23 * T + 1.3 * k),
+      wide = 0.036 + 0.024 * ((k * 5) % 3) / 2 + m * 0.012 * Math.sin(0.37 * T + 2.1 * k),
+      fl = m ? (0.5 + 0.5 * Math.sin(0.55 * T + 1.9 * k)) * (0.65 + 0.35 * Math.sin(1.7 * T + 3.1 * k)) : 0.5,
+      a = 0.16 + 0.26 * fl,
+      L = (H - sy) / Math.cos(ang),
+      x1 = sx + Math.sin(ang - wide) * L,
+      x2 = sx + Math.sin(ang + wide) * L,
+      yTop = 0,
+      t0 = (yTop - sy) / (H - sy),
+      g = ctx.createLinearGradient(0, yTop, 0, H);
+    g.addColorStop(0, `rgba(235,252,255,${a})`);
+    g.addColorStop(0.45, `rgba(235,252,255,${a * 0.55})`);
+    g.addColorStop(1, "rgba(235,252,255,0)");
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.moveTo(sx + (x1 - sx) * t0, yTop);
+    ctx.lineTo(sx + (x2 - sx) * t0, yTop);
+    ctx.lineTo(x2, H);
+    ctx.lineTo(x1, H);
+    ctx.closePath();
+    ctx.fill();
   }
   ctx.restore();
 }
