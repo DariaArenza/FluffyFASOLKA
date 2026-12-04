@@ -319,6 +319,21 @@ function tdSfx(t) {
       [523, 659, 784, 1046, 784, 1046, 1318].forEach((f, i) => n(f, i > 4 ? 0.6 : 0.25, 0.055, "triangle", 0, 0.11 * i));
       [1568, 2093, 2637].forEach((f, i) => n(f, 0.4, 0.015, "sine", 0, 0.8 + 0.1 * i));
     },
+    // mutacja przy łączeniu wież: wirujące, wznoszące się bąbelki i magiczny akord
+    mutate: () => {
+      [523, 659, 784, 988, 1175, 1568].forEach((f, i) => n(f, 0.22, 0.035, "sine", f * 1.06, 0.05 * i));
+      [659, 831, 988].forEach((f) => n(f, 0.9, 0.025, "triangle", 0, 0.32));
+      noiseHit(l, 0.5, 2200, 0.03);
+    },
+    // wieża osiąga 8. poziom (mistrz): krótka fanfara z dzwoneczkiem
+    master: () => {
+      [392, 523, 659, 784].forEach((f, i) => n(f, i > 2 ? 0.55 : 0.18, 0.05, "triangle", 0, 0.1 * i));
+      [1568, 2093].forEach((f, i) => n(f, 0.5, 0.015, "sine", 0, 0.42 + 0.08 * i));
+    },
+    // żółw chowa się w skorupę: ciche, tępe „klak”
+    shell: () => (n(240, 0.06, 0.025, "square", 160), noiseHit(l, 0.04, 1200, 0.02)),
+    // rak pustelnik: pęka muszla, wypływają krewetki
+    split: () => (noiseHit(l, 0.1, 2800, 0.04), n(900, 0.06, 0.02, "sine", 1400, 0.06), n(1100, 0.06, 0.02, "sine", 1700, 0.11)),
     // śpiew wieloryba w oddali, gdy przepływa żółw albo wielka płaszczka
     whale: () => {
       n(196, 1.6, 0.03, "sine", 147, 0);

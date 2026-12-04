@@ -59,7 +59,7 @@ function rbShow(dir) {
 
 function rbTurn(d) {
   const t = RB.pg + d;
-  t < 0 || t >= RB.pages.length || ((RB.pg = t), rbShow(d));
+  t < 0 || t >= RB.pages.length || ((RB.pg = t), rbShow(d), uiSfx("page"));
 }
 
 function rulesOpen() {
