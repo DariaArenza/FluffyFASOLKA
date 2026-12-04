@@ -293,25 +293,7 @@ function tdKillBadge(w) {
   const n = w.kills || 0;
   if (!n || TD_TOWERS[w.k].farm) return;
   ctx.font = TDF(800, 8);
-  const txt = "" + n,
-    bw = ctx.measureText(txt).width + 17,
-    x = w.x - bw / 2,
-    y = w.y + 7;
-  ctx.fillStyle = "rgba(40,30,90,.55)";
-  rr(x, y, bw, 11, 5.5);
-  ctx.fill();
-  // czaszka
-  ctx.fillStyle = "#FFF7EA";
-  circ(x + 6, y + 4.8, 3);
-  ctx.fillRect(x + 4.4, y + 6.4, 3.2, 2.4);
-  ctx.fillStyle = "rgba(40,30,90,.9)";
-  circ(x + 4.9, y + 4.8, 0.85);
-  circ(x + 7.1, y + 4.8, 0.85);
-  ctx.fillStyle = "#FFF7EA";
-  ctx.textAlign = "left";
-  ctx.textBaseline = "middle";
-  ctx.fillText(txt, x + 11, y + 6);
-  ctx.textBaseline = "alphabetic";
+  tdSkullTag(w.x - (ctx.measureText("" + n).width + 17) / 2, w.y + 7, "" + n, 1);
 }
 
 // ---------- interfejs ----------
@@ -538,28 +520,7 @@ function tdMenuDraw(f) {
     }
     TDui.push({ x: x - 21, y: y - 21, w: 42, h: 42, fn: () => tdPick(i) });
   });
-  const opt = m.pick >= 0 ? m.opts[m.pick] : null,
-    y = VH - 48 - 80,
-    w = VW - 16,
-    info = opt ? opt.info : m.info;
-  ctx.fillStyle = TDUI.shadow;
-  rr(8, y + 3, w, 72, 16);
-  ctx.fill();
-  ctx.fillStyle = TDUI.card;
-  rr(8, y, w, 72, 16);
-  ctx.fill();
-  ctx.textAlign = "left";
-  ctx.fillStyle = TDUI.title;
-  ctx.font = TDF(800, 14);
-  ctx.fillText(info[0], 20, y + 22);
-  ctx.fillStyle = TDUI.sub;
-  ctx.font = TDF(600, 11);
-  tdWrap(info[1], w - (opt && opt.act ? 130 : 30))
-    .slice(0, 3)
-    .forEach((line, i) => ctx.fillText(line, 20, y + 39 + 13 * i));
-  if (opt && opt.act) tdBtn(VW - 120, y + 18, 104, 36, opt.btn, tdDoPick, opt.ok ? { primary: 1, fs: 12 } : { off: 1, fs: 12 });
-  // panel zasłania mapę – dotknięcie w niego nic nie robi
-  TDui.unshift({ x: 8, y, w, h: 72, fn: () => {} });
+  tdInfoPanel(m, m.pick >= 0 ? m.opts[m.pick] : null);
 }
 function tdWrap(text, maxW) {
   const lines = [];
