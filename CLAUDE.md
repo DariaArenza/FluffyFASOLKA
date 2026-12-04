@@ -32,22 +32,28 @@ Ten plik czyta Claude na początku pracy. Dzięki niemu otwiera tylko potrzebne 
 | `js/09_menu_wyzwanie.js` | menu, zmiana biomu, przełączniki, tryb wyzwania, szafa, kod zapisu |
 | `js/10_logika_gry.js` | cząsteczki (burst), śmierć, główna aktualizacja gry update(), wygrana |
 | `js/11_tlo_paralaksa.js` | niebo, pora dnia, dalekie wyspy, paralaksa, obrazki tła z referencji (drawLavRef) |
-| `js/12_rysowanie_mapy.js` | wyspy, dekoracje, pnącza, kolce, dzwonek-trampolina (drawBell), kielich-platforma (drawPetal), ser, kryształy, start/kapliczka, jeż, elementy japońskie (torii, pagoda, latarnie), koło, winda |
-| `js/13_myszka_hud_draw.js` | rysowanie myszki, pierwszy plan, HUD, ekran tytułowy, główna funkcja draw() |
+| `js/12_rysowanie_mapy.js` | rysowanie mapy, cz. 1: wyspy, dekoracje, pnącza, liny, huśtawki, ściany, kolce, dzwonek-trampolina (drawBell), kielich-platforma (drawPetal), wiatr, mgła, ser (drawCheese), kryształy, start/kapliczka |
+| `js/12b_rysowanie_obiekty.js` | rysowanie mapy, cz. 2: czapka do zebrania, pnącza do wspinaczki, nisze, jeż (drawHog), elementy japońskie (torii, pagoda, latarnie), koło, winda, wahadła, dmuchawy, sprężyny |
+| `js/13_myszka_hud_draw.js` | rysowanie myszki, pierwszy plan, HUD, główna funkcja draw() |
 | `js/14_kolekcja_sklep_skrzynie.js` | rekordy, ulepszenia (UPGS), losowanie czapek, polaroid, album, sklep, okno skrzyni (showChest) z animacją otwierania (chestAnimFrame/drawChestAnim, poświata w kolorze najrzadszej czapki RAR_GLOW) |
 | `js/15_pokoje_drzwi.js` | wchodzenie do pokoi, drzwi, szyldy, dekoracje pokoi (koi, lotos, latarnie) |
 | `js/16_akcje_skrzynie.js` | przycisk akcji 'Otwórz' (getAct, doAct, drawActUI), wiewiórka, ikony, pad dotykowy, rysowanie skrzyń |
 | `js/17_poziomy_sekretne_logika.js` | sekretne poziomy (SL): klucze, gwiazdki, wejście/wyjście, kamera, rzadka skrzynia |
-| `js/18_poziomy_sekretne_wyglad.js` | wygląd sekretnych poziomów: jaskinia wrzosowa, komnata, ogród koi, jaskinie, dekoracje |
+| `js/18_poziomy_sekretne_wyglad.js` | wygląd sekretnych poziomów, cz. 1: jaskinia wrzosowa (buildHeather) i drobne rekwizyty (wazy, zwoje, bonsai, latarnie, lotos) |
+| `js/18b_sekretne_komnata_koi.js` | wygląd sekretnych poziomów, cz. 2: komnata z ołtarzem (buildChamber) i ogród koi (buildKoi, mostek, kapliczka) |
+| `js/18c_sekretne_jaskinie_ozdoby.js` | wygląd sekretnych poziomów, cz. 3: jaskinie, drobne ozdoby, duże dekoracje (slBig), ubieranie wysp, ściany, pierwszy plan, półki |
 | `js/19_wisnia_rysunki.js` | wiśniowy ogród: pasy, wzór seigaiha, wyspy, czerwony most, wiatraczek, klify, boki |
-| `js/20_sklep_mapa.js` | budynek sklepu na mapie: wnętrze, zewnątrz, rośliny, dekoracje, witryna |
+| `js/20_sklep_mapa.js` | budynek sklepu na mapie, cz. 1: buildShop, rośliny, latarnie, szyldy, wyspa pod sklepem, drobne dekoracje |
+| `js/20b_sklep_budynek.js` | budynek sklepu na mapie, cz. 2: zewnątrz (shopExt), witryna, wnętrze (shopInt), drawShop4 |
 | `js/21_statystyki_skorki.js` | licznik serów i podejść, skórki myszki |
-| `js/22_borsuk_handlarz.js` | borsuk-handlarz (VENDOR): mapa, płaszcz, sakiewki, okno handlu |
+| `js/22_borsuk_handlarz.js` | borsuk-handlarz (VENDOR), cz. 1: miejsce na mapie, rysowanie borsuka, okno handlu |
+| `js/22b_borsuk_plaszcz.js` | borsuk-handlarz, cz. 2: płaszcz z sakiewkami (drawCoat) |
 | `js/23_piraci_pagoda.js` | poziomy: piracki i pagoda, stalaktyty, beczki, flaga, brama |
 | `js/24_podwodna_dane.js` | Podwodna twierdza: paleta TDC, wieże (TD_TOWERS, 5 poziomów; perłopław `fa` i mutacje z `mut: 1`), tabela łączenia (TD_MIX, tdMixOf), wrogowie (TD_EN, m.in. pancerz, leczenie), trzy mapy (TD_LEVELS), fale (tdWave), czapki-nagrody (TD_HATS), zapis TDS |
 | `js/25_podwodna_logika.js` | Podwodna twierdza: stan TD, trasy, ruch wrogów (trucizna, leczenie konika), strzały, miny, farma energii (tdFarm), łączenie wież (tdMergeStart/tdMerge), fale, koniec gry i nagrody (updateTD) |
 | `js/26_podwodna_wyglad.js` | Podwodna twierdza, część 1: stałe interfejsu (TDUI, TDF, tdTf), tło, ściany i dno, wyspy w stylu lawendowej wieży (tdMakeIsle/tdIsle), ścieżka, morskie dekoracje (korale, gorgonie, ukwiały, gąbki, rurkowce, wodorosty tdFrond), scena (tdScene), brama, kryształ-baza, myszka-strażniczka |
-| `js/26b_podwodna_wieze_hud.js` | Podwodna twierdza, część 2: wieże (tdTower), stworzenia (tdEnemy), algi, zator, ruiny, miny, kryształy energii, pociski, prądy i bąbelki, HUD w stylu starych biomów, menu budowy, wybór mapy, ekran końca, główna funkcja drawTD |
+| `js/26b_podwodna_wieze_hud.js` | Podwodna twierdza, część 2: wieże (tdTower, mutacje tdTowerMore), stworzenia (tdEnemy), algi, zator, ruiny, miny |
+| `js/26c_podwodna_hud.js` | Podwodna twierdza, część 3: zasięg, pociski, prądy i bąbelki, HUD, zapowiedź fali, menu budowy, wybór mapy, ekran końca, główna funkcja drawTD |
 | `js/27_podwodna_sterowanie.js` | Podwodna twierdza: dotyk i klawiatura (tdTap, tdKey), menu budowy, panel w menu gry, dźwięki i muzyka |
 | `js/28_dzien_combo.js` | wieża dnia (DAILY, modyfikator DMOD i mnożnik dm(), złote sery, seria dni, nagrody), combo serów (CMB, comboHit/comboEnd, HUD), mimika myszki (faceMood, drawFace, faceTick – nieregularne mruganie, ziewanie, strach, drzemka, zdziwienie po dużym spadku P.wow, rumieńce po rzadkiej czapce P.blush) |
 | `js/29_slady_ruchu.js` | ślady ruchu: pyłek przy biegu, odciski łapek na platformach (PAWS), smuga przy szybowaniu na listku (GLT); trailsUpdate z update(), drawPaws/drawGlideTrail z draw() |
@@ -78,7 +84,8 @@ Ten plik czyta Claude na początku pracy. Dzięki niemu otwiera tylko potrzebne 
 - Przycisk „Otwórz” przy skrzyni (opóźnienie ACT_ARM): `16_akcje_skrzynie.js`, dotyk w `08_sterowanie.js`
 - Okno skrzyni i losowanie czapek: `showChest`, `rollHat` w `14_kolekcja_sklep_skrzynie.js`. Przed siatką polaroidów leci ok. 2,9 s animacji na kanwie `#chestAnim` (dotknięcie pomija); rzadka czapka ustawia rumieńce myszki (`P.blush`).
 - Tła z referencji (przezroczystość, paralaksa, pamięć podręczna BGC): `drawLavRef` w `11_tlo_paralaksa.js`
-- Kielich-platforma: `drawPetal`; dzwonek-trampolina: `drawBell` – oba w `12_rysowanie_mapy.js`
+- Kielich-platforma: `drawPetal`; dzwonek-trampolina: `drawBell`; ser: `drawCheese` – wszystkie w `12_rysowanie_mapy.js`
+- Pliki z literą (np. `12b`, `18c`) to dalsze części dużych plików – ładują się zaraz po pierwszej części. Pliki ponad ~1000 linii dziel tak samo, w miejscu między funkcjami.
 - Układ mapy (platformy, sery, przeszkody): `02_poziom_przeszkody.js`, `05_generowanie_mapy.js`
 - Podwodna twierdza (BI=2) to osobny tryb: `update()` i `draw()` od razu oddają sterowanie do `updateTD()` / `drawTD()`, a dotyk i klawisze do `tdTap()` / `tdKey()`. Kod platformówki w tym biomie się nie wykonuje. Mapy projektuje się w przestrzeni 360×640 (`TD_LEVELS` w `24_podwodna_dane.js`).
 - Podwodna twierdza jest w widoku 3/4 (jak w referencji): różowe podesty widziane z góry z niską ścianą skały pod spodem (tdIsle z polem top), trasa z płyt leży na podestach, zejścia między piętrami to różowe rampy ze stopniami.

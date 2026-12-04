@@ -1,0 +1,745 @@
+// 26c_podwodna_hud.js — Podwodna twierdza, część 3: zasięg wieży, pociski, przygaszone boki, pierwszy plan, prądy i bąbelki (tdDynamic), przyciski i ikonki, HUD, zapowiedź fali, menu budowy, wybór mapy, ekran końca, główna funkcja drawTD
+// Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
+// Zasięg wybranej wieży albo podpowiedź „tu postaw wieżę”
+function tdDrawRange() {
+  const m = TD.menu;
+  if (m && (m.kind === "pad" || m.kind === "tower")) {
+    const opt = m.pick >= 0 && m.opts[m.pick];
+    let range = 0;
+    if (m.kind === "tower") range = TD_TOWERS[m.ref.k].rng[m.ref.lv + (opt && opt.id === "up" ? 1 : 0)] || 0;
+    else if (opt && TD_TOWERS[opt.id]) range = TD_TOWERS[opt.id].rng[0];
+    if (range) {
+      ctx.fillStyle = "rgba(200,240,255,.14)";
+      circ(m.x, m.y - 12, range);
+      ctx.strokeStyle = "rgba(220,248,255,.6)";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.arc(m.x, m.y - 12, range, 0, 6.283);
+      ctx.stroke();
+    }
+    ctx.strokeStyle = "rgba(255,255,255,.85)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.ellipse(m.x, m.y, 18, 8, 0, 0, 6.283);
+    ctx.stroke();
+  }
+  // Wolne kręgi: świecący pierścień i „+”, żeby było widać, gdzie można budować
+  const p = 0.5 + 0.5 * Math.sin(4 * T),
+    strong = TD.mode === "build";
+  for (const pad of tdPads()) {
+    if (tdTowerAt(pad.x, pad.y) || (m && m.x === pad.x && m.y === pad.y)) continue;
+    ctx.strokeStyle = `rgba(150,240,255,${(strong ? 0.45 : 0.25) + 0.35 * p})`;
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.ellipse(pad.x, pad.y, 17 + 1.5 * p, 7.5 + 0.7 * p, 0, 0, 6.283);
+    ctx.stroke();
+    const by = pad.y - 16 - 2 * p;
+    ctx.globalAlpha = strong ? 1 : 0.6;
+    ctx.fillStyle = "rgba(255,253,248,.92)";
+    circ(pad.x, by, 6.5);
+    ctx.fillStyle = TDUI.acc;
+    ctx.fillRect(pad.x - 3.5, by - 1, 7, 2);
+    ctx.fillRect(pad.x - 1, by - 3.5, 2, 7);
+    ctx.globalAlpha = 1;
+  }
+  // tryb łączenia: złoty krąg pod wybraną wieżą, pulsujące kręgi i nazwy mutacji nad sąsiadami
+  const a = TD.merge;
+  if (a && TD.towers.includes(a)) {
+    ctx.strokeStyle = "#FFD27A";
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.ellipse(a.x, a.y, 19, 8.5, 0, 0, 6.283);
+    ctx.stroke();
+    ctx.font = TDF(800, 9);
+    ctx.textAlign = "center";
+    for (const b of tdMergeNear(a)) {
+      ctx.strokeStyle = `rgba(233,184,255,${0.5 + 0.5 * p})`;
+      ctx.setLineDash([4, 4]);
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y - 8);
+      ctx.lineTo(b.x, b.y - 8);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.ellipse(b.x, b.y, 18 + 2 * p, 8 + p, 0, 0, 6.283);
+      ctx.stroke();
+      const name = TD_TOWERS[tdMixOf(a.k, b.k)].n,
+        tw = ctx.measureText(name).width + 10;
+      ctx.fillStyle = "rgba(255,253,248,.92)";
+      rr(b.x - tw / 2, b.y + 9, tw, 13, 6.5);
+      ctx.fill();
+      ctx.fillStyle = TDUI.violetD;
+      ctx.fillText(name, b.x, b.y + 18.5);
+    }
+  }
+}
+function tdDrawShots() {
+  for (const s of TD.shots) {
+    if (s.k === "dia") {
+      ctx.save();
+      ctx.translate(s.x, s.y);
+      ctx.rotate(Math.atan2(s.tgt.y - s.y, s.tgt.x - s.x));
+      ctx.fillStyle = "rgba(214,200,255,.5)";
+      ell(-6, 0, 9, 2.4);
+      ctx.fillStyle = "#F1ECFF";
+      ctx.beginPath();
+      ctx.moveTo(6, 0);
+      ctx.lineTo(0, -3);
+      ctx.lineTo(-5, 0);
+      ctx.lineTo(0, 3);
+      ctx.fill();
+      ctx.restore();
+    } else if (s.k === "lod") {
+      ctx.fillStyle = "rgba(214,246,255,.6)";
+      circ(s.x, s.y, 5);
+      ctx.fillStyle = "#E6F9FF";
+      tdStar(s.x, s.y, 4);
+    } else if (s.k === "uk") {
+      ctx.fillStyle = "#8BCB5E";
+      tdStar(s.x, s.y, 4.5);
+      ctx.fillStyle = "#E86E9C";
+      circ(s.x, s.y, 1.8);
+    } else if (s.k === "kr") {
+      ctx.save();
+      ctx.translate(s.x, s.y);
+      ctx.rotate(8 * T);
+      ctx.fillStyle = TDC.crysL;
+      ctx.beginPath();
+      ctx.moveTo(0, -4);
+      ctx.lineTo(2.5, 0);
+      ctx.lineTo(0, 4);
+      ctx.lineTo(-2.5, 0);
+      ctx.fill();
+      ctx.restore();
+    } else if (s.k === "ko") {
+      ctx.fillStyle = "#E86E9C";
+      tdStar(s.x, s.y, 4.5);
+      ctx.fillStyle = "#FFC3DA";
+      circ(s.x, s.y, 1.6);
+    } else {
+      ctx.fillStyle = "rgba(205,240,255,.7)";
+      circ(s.x, s.y, 4);
+      ctx.fillStyle = "#fff";
+      circ(s.x - 1.3, s.y - 1.3, 1.2);
+    }
+  }
+  for (const g of TD.rings) {
+    const p = g.t / g.max;
+    if (g.k === "beam") {
+      ctx.strokeStyle = g.c ? `rgba(255,190,225,${1 - p})` : `rgba(255,236,170,${1 - p})`;
+      ctx.lineWidth = 3.5 * (1 - p) + 1;
+      ctx.beginPath();
+      ctx.moveTo(g.x, g.y);
+      ctx.lineTo(g.x2, g.y2);
+      ctx.stroke();
+      ctx.fillStyle = `rgba(255,246,210,${0.8 * (1 - p)})`;
+      circ(g.x2, g.y2, 5);
+    } else if (g.k === "spl") {
+      ctx.fillStyle = g.c === "poi" ? `rgba(170,220,110,${0.4 * (1 - p)})` : g.c ? `rgba(197,155,242,${0.4 * (1 - p)})` : `rgba(247,168,201,${0.35 * (1 - p)})`;
+      circ(g.x, g.y, g.r * (0.5 + 0.5 * p));
+    } else if (g.k === "power") {
+      ctx.strokeStyle = `rgba(200,245,255,${0.7 * (1 - p)})`;
+      ctx.lineWidth = 6 * (1 - p) + 1;
+      ctx.beginPath();
+      ctx.arc(g.x, g.y, 20 + g.r * p, 0, 6.283);
+      ctx.stroke();
+    } else if (g.k === "wir") {
+      ctx.strokeStyle = `rgba(200,240,255,${0.55 * (1 - p)})`;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.ellipse(g.x, g.y, g.r * (0.3 + 0.7 * p), g.r * (0.3 + 0.7 * p) * 0.8, 0, 0, 6.283);
+      ctx.stroke();
+      ctx.fillStyle = `rgba(150,210,245,${0.14 * (1 - p)})`;
+      circ(g.x, g.y, g.r * (0.3 + 0.7 * p));
+    } else if (g.k === "heal") {
+      ctx.strokeStyle = `rgba(140,230,160,${0.6 * (1 - p)})`;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(g.x, g.y, g.r * (0.4 + 0.6 * p), 0, 6.283);
+      ctx.stroke();
+    } else if (g.k === "stun") {
+      ctx.strokeStyle = `rgba(200,170,255,${0.8 * (1 - p)})`;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(g.x, g.y, g.r * p, 0, 6.283);
+      ctx.stroke();
+    } else {
+      ctx.fillStyle = `rgba(255,140,170,${0.4 * (1 - p)})`;
+      circ(g.x, g.y, g.r * (0.6 + 0.4 * p));
+    }
+  }
+  for (const p of TD.fx) {
+    ctx.globalAlpha = Math.max(0, p.life / p.max);
+    ctx.fillStyle = p.c;
+    circ(p.x, p.y, p.r);
+    if (p.bub) {
+      ctx.fillStyle = "#fff";
+      circ(p.x - 0.4 * p.r, p.y - 0.4 * p.r, 0.35 * p.r);
+    }
+  }
+  ctx.globalAlpha = 1;
+  ctx.font = TDF(800, 10);
+  ctx.textAlign = "center";
+  for (const t of TD.txt) {
+    ctx.globalAlpha = 1 - t.t;
+    ctx.fillStyle = "rgba(30,30,80,.5)";
+    ctx.fillText(t.s, t.x + 0.8, t.y + 0.8);
+    ctx.fillStyle = t.c;
+    ctx.fillText(t.s, t.x, t.y);
+  }
+  ctx.globalAlpha = 1;
+}
+// Lekkie przygaszenie ozdób przy bokach ekranu, żeby stworzenia na trasie bardziej się wyróżniały
+// (kryształy energii i wszystko, co ruchome, rysuje się później – zostają jasne)
+function tdSideShade(f) {
+  const w = (f.mx + 46 * f.sc) | 0;
+  if (w <= 0) return;
+  for (const left of [true, false]) {
+    const x0 = left ? 0 : VW,
+      g = ctx.createLinearGradient(x0, 0, left ? w : VW - w, 0);
+    g.addColorStop(0, "rgba(29,44,120,.24)");
+    g.addColorStop(1, "rgba(29,44,120,0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(left ? 0 : VW - w, 0, w, VH);
+  }
+}
+// Liście przy krawędziach ekranu (pierwszy plan, jak w lawendowej wieży)
+function tdForeground(f) {
+  const sc = tdScene();
+  for (const p of sc.fg) {
+    const left = p.side === "L",
+      x = left ? -f.mx / f.sc - 8 : TD_W + f.mx / f.sc + 8,
+      dir = left ? 1 : -1;
+    // duże liście kelpu wychodzące zza krawędzi ekranu
+    for (let i = 0; i < 4; i++) tdFrond(x, p.y + 4 * i, (30 + 8 * (i % 2)) * p.s, (left ? -0.35 : Math.PI + 0.35) + (i - 1.5) * 0.32 * dir, 5 * p.s, i % 2 ? "#2E6E74" : "#2A5F6A", p.y + i);
+    if (p.wis) tdVine({ x: x + 10 * dir, y: p.y + 8, l: 34 * p.s, ph: p.y });
+  }
+}
+// Zwisający wodorost z pęcherzykami powietrza
+function tdVine(v) {
+  tdFrond(v.x, v.y, v.l, Math.PI / 2, 2.8, TDC.kelpD, v.ph);
+  const sw = 2.5 * Math.sin(1.4 * T + v.ph);
+  ctx.fillStyle = TDC.kelp;
+  for (let d = 9; d < v.l - 2; d += 9) circ(v.x + (sw * d) / v.l + (d % 18 ? 2.2 : -2.2), v.y + d, 1.8);
+}
+function tdDynamic(f) {
+  const L = TD.L,
+    st = TD.st,
+    sc = tdScene();
+  for (const v of sc.vines) tdVine(v);
+  // bardzo delikatne refleksy światła na podestach, wolno wędrujące
+  for (const [x0, x1, y] of sc.bands) {
+    ctx.save();
+    rr(Math.max(x0, -10), y - 22, Math.min(x1, TD_W + 10) - Math.max(x0, -10), 37, 8);
+    ctx.clip();
+    ctx.fillStyle = "rgba(255,255,255,.07)";
+    for (let i = 0; i < 4; i++) {
+      const f = (i * 0.29 + 0.012 * T + y * 0.0013) % 1;
+      ell(x0 + (x1 - x0) * f, y - 4 + 9 * Math.sin(0.5 * T + i * 1.7), 16 + 6 * Math.sin(0.7 * T + i), 6, 0.2 * Math.sin(0.4 * T + i));
+    }
+    ctx.restore();
+  }
+  // prądy i bąbelki na aktywnej trasie
+  for (const e of tdEdges()) {
+    if (!tdEdgeOn(e)) continue;
+    if (e.k === "b") {
+      const y0 = Math.min(e.a[1], e.b[1]),
+        y1 = Math.max(e.a[1], e.b[1]);
+      for (let i = 0; i < 9; i++) {
+        const p = (0.7 * T + i / 9) % 1;
+        ctx.fillStyle = `rgba(240,252,255,${0.75 * Math.sin(Math.PI * p)})`;
+        circ(e.a[0] + 5 * Math.sin(3 * p * 6.28 + i), y1 - 6 - (y1 - y0 - 12) * p, 1.6 + (i % 3));
+      }
+    } else if (e.k === "+" || e.k === "-") {
+      const dx = e.b[0] - e.a[0],
+        dy = e.b[1] - e.a[1],
+        len = Math.hypot(dx, dy),
+        fast = e.k === "+",
+        ang = Math.atan2(dy, dx) + (fast ? 0 : Math.PI),
+        shift = ((T * (fast ? 46 : 22)) % 30) * (fast ? 1 : -1);
+      for (let s = 10; s < len - 6; s += 30) {
+        const p = (s + shift + len) % len;
+        if (p >= 8 && p <= len - 8) tdChevron(e.a[0] + (dx * p) / len, e.a[1] + (dy * p) / len - 1, ang, 1.2, fast ? "rgba(235,252,255,.85)" : "rgba(214,205,255,.8)");
+      }
+    }
+  }
+  if (L.ruins) tdDrawRuinsDoor();
+  if (L.jam && !st.jam) tdDrawJam();
+  L.algae.forEach((a, i) => {
+    if (!st.alg[i]) return;
+    tdAlgae(a.x, a.y, 1, 0.92);
+    tdAlgae(a.pad[0], a.pad[1] - 2, 0.8, 0.95);
+  });
+  tdGate(L.gate[0], L.gate[1]);
+  tdBase(L.base[0], L.base[1]);
+  L.mines.forEach(([x, y], i) => tdDrawMine(x, y, st.mines[i]));
+  tdDrawRange();
+  // wieże, stworzenia i myszka – od tyłu do przodu
+  const all = [...TD.towers.map((w) => ({ y: w.y, draw: () => tdTower(w) })), ...TD.enemies.map((e) => ({ y: e.y + 0.5, draw: () => tdEnemy(e) })), { y: L.mouse[1] + 0.2, draw: tdGuard }];
+  all.sort((a, b) => a.y - b.y);
+  for (const o of all) o.draw();
+  tdDrawShots();
+  tdForeground(f);
+}
+
+// ---------- interfejs ----------
+// Przycisk w stylu okien gry: jasny, zaokrąglony, z miękkim cieniem. o: {primary, off, on, fs}
+function tdBtn(x, y, w, h, label, fn, o) {
+  o = o || {};
+  const rad = Math.min(h / 2, 16),
+    fill = o.off ? "rgba(255,253,248,.55)" : o.primary ? TDUI.acc : o.violet ? TDUI.violet : o.on ? "#FFF1C2" : TDUI.card,
+    edge = o.off ? "rgba(67,63,122,.12)" : o.primary ? TDUI.accD : o.violet ? TDUI.violetD : TDUI.shadow;
+  ctx.fillStyle = edge;
+  rr(x, y + 2.5, w, h, rad);
+  ctx.fill();
+  ctx.fillStyle = fill;
+  rr(x, y, w, h, rad);
+  ctx.fill();
+  ctx.fillStyle = o.off ? TDUI.sub : o.primary || o.violet ? "#fff" : TDUI.text;
+  ctx.font = TDF(800, o.fs || 13);
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(label, x + w / 2, y + h / 2 + 0.5);
+  ctx.textBaseline = "alphabetic";
+  if (!o.off && fn) TDui.push({ x, y, w, h, fn });
+}
+function tdIco(kind, x, y, s) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(s, s);
+  if (kind === "heart") {
+    ctx.fillStyle = "#FF8FB0";
+    ctx.beginPath();
+    ctx.moveTo(0, 6);
+    ctx.bezierCurveTo(-9, -1, -5, -8, 0, -3);
+    ctx.bezierCurveTo(5, -8, 9, -1, 0, 6);
+    ctx.fill();
+  } else if (kind === "coin") {
+    ctx.fillStyle = "#E3A52C";
+    circ(0, 0.8, 6.5);
+    ctx.fillStyle = TDC.gold;
+    circ(0, 0, 6.5);
+    ctx.fillStyle = "#FFE38A";
+    circ(0, 0, 3.6);
+    ctx.fillStyle = TDC.gold;
+    ctx.fillRect(-0.8, -2.5, 1.6, 5);
+  } else if (kind === "en") {
+    ctx.fillStyle = TDC.crysD;
+    ctx.beginPath();
+    ctx.moveTo(0, -7);
+    ctx.lineTo(-5, -1);
+    ctx.lineTo(0, 7);
+    ctx.fill();
+    ctx.fillStyle = TDC.crys;
+    ctx.beginPath();
+    ctx.moveTo(0, -7);
+    ctx.lineTo(5, -1);
+    ctx.lineTo(0, 7);
+    ctx.fill();
+  } else if (kind === "wave") {
+    ctx.strokeStyle = TDUI.acc;
+    ctx.lineWidth = 2;
+    ctx.lineCap = "round";
+    for (const yy of [-3, 2]) {
+      ctx.beginPath();
+      ctx.moveTo(-6, yy);
+      ctx.quadraticCurveTo(-3, yy - 3, 0, yy);
+      ctx.quadraticCurveTo(3, yy + 3, 6, yy);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+// Licznik jak w HUD platformówki: jasna pigułka, ikona i ciemny tekst
+function tdChip(x, y, w, ico, txt) {
+  ctx.fillStyle = TDUI.chip;
+  rr(x, y, w, 30, 15);
+  ctx.fill();
+  tdIco(ico, x + 16, y + 15, 1);
+  ctx.fillStyle = C.ink;
+  ctx.font = TDF(700, 14);
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+  ctx.fillText(txt, x + 29, y + 16);
+  ctx.textBaseline = "alphabetic";
+}
+function tdHUD() {
+  tdChip(10, 10, 62, "heart", String(TD.lives));
+  tdChip(78, 10, 76, "coin", String(TD.coins));
+  tdChip(160, 10, 56, "en", String(TD.en));
+  // pasek zdrowia Wielkiej płaszczki, gdy jest na mapie
+  const boss = TD.enemies.find((e) => e.t === "boss" && e.hp > 0);
+  if (boss) {
+    const bx = 10,
+      bw = VW - 20,
+      by = 46;
+    ctx.fillStyle = TDUI.chip;
+    rr(bx, by, bw, 22, 11);
+    ctx.fill();
+    ctx.fillStyle = TDUI.text;
+    ctx.font = TDF(800, 11);
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText("Wielka płaszczka", bx + 10, by + 11.5);
+    const tx = bx + 112,
+      tw = bw - 122;
+    ctx.fillStyle = "rgba(30,30,80,.25)";
+    rr(tx, by + 7, tw, 8, 4);
+    ctx.fill();
+    ctx.fillStyle = boss.hp / boss.max > 0.35 ? TDUI.violet : TDUI.warn;
+    rr(tx, by + 7, Math.max(8, (tw * boss.hp) / boss.max), 8, 4);
+    ctx.fill();
+    ctx.textBaseline = "alphabetic";
+  }
+  // dolny pasek
+  const y = VH - 48;
+  tdBtn(8, y, 62, 36, TD.back > 0 ? "Na pewno?" : "Mapy", () => (TD.back > 0 ? tdToSelect() : (TD.back = 2.5)), { fs: TD.back > 0 ? 11 : 13 });
+  ctx.fillStyle = TDUI.chip;
+  rr(76, y, VW - 76 - 176, 36, 16);
+  ctx.fill();
+  tdIco("wave", 92, y + 18, 1);
+  ctx.textAlign = "left";
+  ctx.fillStyle = C.ink;
+  ctx.font = TDF(700, 13);
+  ctx.fillText(`Fala ${TD.wave}/${TD.L.waves}`, 104, y + 16);
+  ctx.fillStyle = TDUI.sub;
+  ctx.font = TDF(600, 10);
+  ctx.fillText(TD.mode === "wave" ? `wrogów: ${TD.enemies.length + TD.queue.length}` : "przerwa", 104, y + 29);
+  tdBtn(VW - 166, y, 44, 36, "x" + TD.speed, () => ((TD.speed = TD.speed === 1 ? 2 : 1), tdSfx("fast")), { on: TD.speed === 2 });
+  if (TD.mode === "build") tdBtn(VW - 116, y - 1 + Math.sin(5 * T), 108, 37, "▶ Fala " + (TD.wave + 1), tdStartWave, { primary: 1 });
+  // w czasie fali: moc myszki (bańka dla wszystkich wrogów, raz na falę)
+  else if (TD.mode === "wave" && TD.power) tdBtn(VW - 116, y - 1 + 0.8 * Math.sin(4 * T), 108, 37, "Bańka!", tdMousePower, { violet: 1 });
+  else tdBtn(VW - 116, y, 108, 36, TD.mode === "wave" ? "Bańka użyta" : "Trwa fala…", null, { off: 1, fs: 12 });
+  if (TD.mode === "build" && !TD.menu && TD.wave < TD.L.waves) tdWavePreview(y - 40);
+  // komunikat w dymku, jak podpowiedzi w pozostałych biomach
+  if (TD.msg) {
+    const m = TD.msg;
+    ctx.globalAlpha = Math.max(0, Math.min(1, m.t / 0.3, (m.max - m.t) / 0.2 + 0.2));
+    ctx.font = TDF(700, 13);
+    const w = Math.min(VW - 16, ctx.measureText(m.s).width + 32);
+    ctx.fillStyle = TDUI.card;
+    const my = boss ? 74 : 48; // pod paskiem bossa
+    rr((VW - w) / 2, my, w, 30, 15);
+    ctx.fill();
+    ctx.fillStyle = TDUI.title;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(m.s, VW / 2, my + 15.5, VW - 30);
+    ctx.textBaseline = "alphabetic";
+    ctx.globalAlpha = 1;
+  }
+}
+// Zapowiedź następnej fali: małe stworzenia i ich liczba
+function tdWavePreview(y) {
+  if (!TD.preview || TD.preview.w !== TD.wave) {
+    const n = {};
+    for (const [t] of tdWave(TD.L, TD.wave)) n[t] = (n[t] || 0) + 1;
+    TD.preview = { w: TD.wave, list: TD_EORD.filter((t) => n[t]).map((t) => [t, n[t]]) };
+  }
+  const list = TD.preview.list,
+    step = Math.max(34, Math.min(46, (VW - 104) / Math.max(1, list.length)));
+  ctx.font = TDF(700, 12);
+  const w = 80 + list.length * step;
+  ctx.fillStyle = TDUI.chip;
+  rr(8, y, w, 32, 16);
+  ctx.fill();
+  ctx.fillStyle = TDUI.sub;
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+  ctx.fillText("Nadpływa:", 18, y + 16.5);
+  list.forEach(([t, c], i) => {
+    const x = 92 + i * step;
+    ctx.save();
+    ctx.translate(x, y + 16);
+    ctx.scale(t === "boss" ? 0.42 : 0.72, t === "boss" ? 0.42 : 0.72);
+    tdEnemy({ t, x: 0, y: t === "jelly" ? 8 : 0, off: 0, dir: 1, ph: 0, k: "b", hp: 1, max: 1, slow: 0, hit: 0 });
+    ctx.restore();
+    ctx.fillStyle = C.ink;
+    ctx.fillText("×" + c, x + 10, y + 16.5);
+  });
+  ctx.textBaseline = "alphabetic";
+}
+// Menu budowy wokół kręgu / wieży i panel z opisem nad dolnym paskiem
+function tdMenuDraw(f) {
+  const m = TD.menu;
+  if (!m) return;
+  m.opts.forEach((o, i) => {
+    o.ok = o.okf ? o.okf() : true;
+    if (o.hidden) return;
+    const x = f.mx + o.x * f.sc,
+      y = f.my + o.y * f.sc,
+      picked = i === m.pick;
+    ctx.fillStyle = TDUI.shadow;
+    circ(x, y + 2.5, 19);
+    ctx.fillStyle = picked ? "#FFE79A" : o.ok ? TDUI.card : "#E4DEF2";
+    circ(x, y, 19);
+    if (picked) {
+      ctx.strokeStyle = "#F7B84A";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(x, y, 19, 0, 6.283);
+      ctx.stroke();
+    }
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.globalAlpha = o.ok ? 1 : 0.5;
+    if (TD_TOWERS[o.id]) {
+      ctx.scale(0.62, 0.62);
+      tdTower({ k: o.id, x: 0, y: 14, lv: 0, anim: 0, cd: 1, stun: 0 });
+    } else {
+      ctx.fillStyle = TDUI.text;
+      ctx.font = TDF(800, 16);
+      ctx.textAlign = "center";
+      ctx.fillText(o.ico, 0, 6);
+    }
+    ctx.restore();
+    ctx.globalAlpha = 1;
+    if (o.cost) {
+      ctx.font = TDF(800, 10);
+      ctx.textAlign = "center";
+      const w = Math.max(30, ctx.measureText(o.cost).width + 12);
+      ctx.fillStyle = TDUI.card;
+      rr(x - w / 2, y + 13, w, 14, 7);
+      ctx.fill();
+      ctx.fillStyle = o.ok ? TDUI.text : TDUI.warn;
+      ctx.fillText(o.cost, x, y + 23.5);
+    }
+    TDui.push({ x: x - 21, y: y - 21, w: 42, h: 42, fn: () => tdPick(i) });
+  });
+  const opt = m.pick >= 0 ? m.opts[m.pick] : null,
+    y = VH - 48 - 80,
+    w = VW - 16,
+    info = opt ? opt.info : m.info;
+  ctx.fillStyle = TDUI.shadow;
+  rr(8, y + 3, w, 72, 16);
+  ctx.fill();
+  ctx.fillStyle = TDUI.card;
+  rr(8, y, w, 72, 16);
+  ctx.fill();
+  ctx.textAlign = "left";
+  ctx.fillStyle = TDUI.title;
+  ctx.font = TDF(800, 14);
+  ctx.fillText(info[0], 20, y + 22);
+  ctx.fillStyle = TDUI.sub;
+  ctx.font = TDF(600, 11);
+  tdWrap(info[1], w - (opt && opt.act ? 130 : 30))
+    .slice(0, 3)
+    .forEach((line, i) => ctx.fillText(line, 20, y + 39 + 13 * i));
+  if (opt && opt.act) tdBtn(VW - 120, y + 18, 104, 36, opt.btn, tdDoPick, opt.ok ? { primary: 1, fs: 12 } : { off: 1, fs: 12 });
+  // panel zasłania mapę – dotknięcie w niego nic nie robi
+  TDui.unshift({ x: 8, y, w, h: 72, fn: () => {} });
+}
+function tdWrap(text, maxW) {
+  const lines = [];
+  let line = "";
+  for (const word of text.split(" ")) {
+    const test = line ? line + " " + word : word;
+    if (ctx.measureText(test).width > maxW && line) {
+      lines.push(line);
+      line = word;
+    } else line = test;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+// ---------- ekran wyboru mapy ----------
+function tdLevelEmblem(i, x, y) {
+  ctx.fillStyle = ["#7FD6E8", "#A99CE0", "#5A6FD0"][i];
+  circ(x, y, 30);
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(x, y, 30, 0, 6.283);
+  ctx.clip();
+  ctx.fillStyle = "rgba(255,255,255,.22)";
+  circ(x - 10, y - 12, 9);
+  ctx.fillStyle = TDC.rock;
+  ell(x, y + 32, 40, 12);
+  ctx.fillStyle = TDC.crust;
+  ell(x, y + 21, 40, 3);
+  if (i === 0) {
+    tdCoral(x - 10, y + 22, 1.5, TDC.coral1, 0.3);
+    tdFan(x + 6, y + 22, 1, TDC.coral2, 0.6);
+    tdAnemone(x + 18, y + 22, 0.8, TDC.coral4);
+  } else if (i === 1) {
+    tdArch(x + 2, y + 22, 24, 22, 0);
+    tdColumn(x - 20, y + 22, 1, 0.3);
+    ctx.fillStyle = "rgba(196,242,255,.4)";
+    rr(x + 17, y - 30, 10, 52, 5);
+    ctx.fill();
+  } else {
+    ctx.fillStyle = "rgba(20,30,90,.35)";
+    ctx.fillRect(x - 30, y - 30, 60, 60);
+    tdEnemy({ t: "boss", x, y: y + 2, off: 0, dir: 1, ph: 0, k: "", hp: 1, max: 1, slow: 0, hit: 0 });
+  }
+  ctx.restore();
+}
+function tdDrawSelect() {
+  const cardW = Math.min(VW - 24, 330),
+    cardH = 118,
+    gap = 14,
+    top = Math.max(110, (VH - (3 * cardH + 2 * gap)) / 2 + 24),
+    x = (VW - cardW) / 2;
+  // tytuł na jasnej tabliczce
+  ctx.font = TDF(900, 22);
+  const tw = ctx.measureText("Podwodna twierdza").width + 44;
+  ctx.fillStyle = TDUI.shadow;
+  rr((VW - tw) / 2, 40, tw, 58, 20);
+  ctx.fill();
+  ctx.fillStyle = TDUI.card;
+  rr((VW - tw) / 2, 37, tw, 58, 20);
+  ctx.fill();
+  ctx.textAlign = "center";
+  ctx.fillStyle = TDUI.title;
+  ctx.fillText("Podwodna twierdza", VW / 2, 64);
+  ctx.font = TDF(600, 11.5);
+  ctx.fillStyle = TDUI.sub;
+  ctx.fillText("Fasolka strzeże kryształu. Wybierz mapę:", VW / 2, 83);
+  TD_LEVELS.forEach((L, i) => {
+    const y = top + i * (cardH + gap),
+      open = i < TDS.unl,
+      tx = x + 86;
+    ctx.globalAlpha = open ? 1 : 0.65;
+    ctx.fillStyle = TDUI.shadow;
+    rr(x, y + 3, cardW, cardH, 18);
+    ctx.fill();
+    ctx.fillStyle = TDUI.card;
+    rr(x, y, cardW, cardH, 18);
+    ctx.fill();
+    tdLevelEmblem(i, x + 44, y + 46);
+    ctx.textAlign = "left";
+    ctx.fillStyle = TDUI.title;
+    ctx.font = TDF(900, 16);
+    ctx.fillText(L.name, tx, y + 26);
+    ctx.fillStyle = TDUI.sub;
+    ctx.font = TDF(600, 11);
+    ctx.fillText(L.sub, tx, y + 42);
+    for (let s = 0; s < 3; s++) {
+      ctx.fillStyle = s < L.diff ? "#F7B84A" : "#E2DCF2";
+      tdStar(tx + 6 + 14 * s, y + 56, 6);
+    }
+    ctx.fillStyle = TDUI.text;
+    ctx.font = TDF(700, 11);
+    ctx.fillText(`Fale: ${L.waves} · rekord: ${TDS.best[i] || 0}/${L.waves}`, tx + 46, y + 60);
+    ctx.font = TDF(600, 10.5);
+    ctx.fillStyle = TDUI.sub;
+    ctx.fillText(`Nagroda: do ${L.waves * L.perWave + L.winBonus} sera`, tx, y + 78);
+    const hats = TD_HATS.filter((h) => h.lv === i);
+    if (hats.length) {
+      ctx.fillStyle = TDUI.violetD;
+      ctx.fillText(hats.map((h) => (HS.disc[h.id] ? "✓ " : "") + (HD[h.id] ? HD[h.id].n : h.id) + (h.k === "perf" ? " (bez strat)" : "")).join(" · "), tx, y + 93, cardW - 96);
+    }
+    if (TDS.won[i]) {
+      ctx.fillStyle = TDUI.accD;
+      ctx.font = TDF(800, 11);
+      ctx.fillText(TDS.perf[i] ? "✓ wygrana ★ bez strat" : "✓ wygrana", tx, y + 108);
+    }
+    if (!open) {
+      ctx.fillStyle = TDUI.text;
+      ctx.font = TDF(700, 11);
+      ctx.fillText("🔒 Wygraj poprzednią mapę", tx, y + 108);
+    }
+    ctx.globalAlpha = 1;
+    if (open)
+      TDui.push({
+        x,
+        y,
+        w: cardW,
+        h: cardH,
+        fn: () => {
+          tdStart(i);
+          tdSfx("build");
+        },
+      });
+  });
+}
+// ---------- ekran końca ----------
+function tdDrawEnd() {
+  const R = TD.res;
+  if (!R) return;
+  ctx.fillStyle = `rgba(30,36,96,${0.4 * Math.min(1, R.t / 0.6)})`;
+  ctx.fillRect(0, 0, VW, VH);
+  if (R.t < 0.6) return;
+  const w = Math.min(VW - 32, 300),
+    h = 280,
+    x = (VW - w) / 2,
+    y = Math.max(80, (VH - h) / 2 - 20);
+  ctx.fillStyle = TDUI.shadow;
+  rr(x, y + 4, w, h, 20);
+  ctx.fill();
+  ctx.fillStyle = TDUI.card;
+  rr(x, y, w, h, 20);
+  ctx.fill();
+  ctx.textAlign = "center";
+  ctx.fillStyle = R.win ? TDUI.accD : TDUI.warn;
+  ctx.font = TDF(900, 20);
+  ctx.fillText(R.win ? "Kryształ obroniony!" : "Kryształ pękł…", VW / 2, y + 36);
+  ctx.fillStyle = TDUI.text;
+  ctx.font = TDF(700, 13);
+  ctx.fillText(`${TD.L.name} · fale: ${R.cleared}/${TD.L.waves}`, VW / 2, y + 60);
+  drawCheese(VW / 2 - 30, y + 86, 1.2);
+  ctx.fillStyle = TDUI.title;
+  ctx.font = TDF(900, 18);
+  ctx.textAlign = "left";
+  ctx.fillText("+" + R.ch, VW / 2 - 14, y + 93);
+  ctx.textAlign = "center";
+  ctx.font = TDF(600, 11);
+  ctx.fillStyle = TDUI.sub;
+  ctx.fillText("sera do plecaka – wydasz je w sklepie", VW / 2, y + 114);
+  let ly = y + 136;
+  if (R.perf) {
+    ctx.fillStyle = "#E3A52C";
+    ctx.font = TDF(800, 12);
+    ctx.fillText("★ Bez utraty życia!", VW / 2, ly);
+    ly += 18;
+  }
+  if (R.hats.length) {
+    ctx.fillStyle = TDUI.violetD;
+    ctx.font = TDF(800, 12);
+    ctx.fillText("Nowa czapka: " + R.hats.map((t) => HD[t.id].n).join(", "), VW / 2, ly, w - 20);
+  }
+  if (!R.win) {
+    const tip = [
+      "Rada: perłopław da energię na ulepszenia i łączenie wież.",
+      "Rada: połącz dwie wieże w mutację – kraby nie lubią diamentów.",
+      "Rada: miny przebijają pancerz, a wir rani też meduzy.",
+    ][TD.lv];
+    ctx.fillStyle = TDUI.text;
+    ctx.font = TDF(700, 11);
+    ctx.fillText(tip, VW / 2, ly + 4, w - 20);
+  }
+  const by = y + h - 98,
+    next = R.win && TD.lv + 1 < TD_LEVELS.length,
+    n = next ? 3 : 2,
+    bw = (w - 24 - 8 * (n - 1)) / n;
+  let bx = x + 12;
+  tdBtn(bx, by, bw, 38, "Jeszcze raz", () => tdStart(TD.lv), { violet: 1, fs: 12 });
+  bx += bw + 8;
+  tdBtn(bx, by, bw, 38, "Mapy", tdToSelect, { fs: 12 });
+  bx += bw + 8;
+  if (next) tdBtn(bx, by, bw, 38, "Dalej ▶", () => tdStart(TD.lv + 1), { primary: 1, fs: 12 });
+  // powrót do menu gry
+  tdBtn(x + 12, by + 46, w - 24, 36, "☰ Menu", () => (tdToSelect(), openMenu("start")), { fs: 13 });
+}
+function drawTD() {
+  TDui = [];
+  const f = tdTf();
+  tdBG();
+  ctx.save();
+  ctx.translate(f.mx, f.my);
+  ctx.scale(f.sc, f.sc);
+  tdAmbDraw();
+  ctx.restore();
+  if (!TD.L) return void tdDrawSelect();
+  tdStatic(f);
+  tdSideShade(f);
+  ctx.save();
+  ctx.translate(f.mx, f.my);
+  ctx.scale(f.sc, f.sc);
+  tdDynamic(f);
+  ctx.restore();
+  tdHUD();
+  tdMenuDraw(f);
+  if (TD.mode === "win" || TD.mode === "lose") tdDrawEnd();
+}

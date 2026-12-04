@@ -244,46 +244,6 @@ function hud() {
       (ctx.globalAlpha = 1));
   }
 }
-function drawTitle() {
-  const t = VW / 2,
-    l = 0.2 * VH;
-  ((ctx.textAlign = "center"),
-    (ctx.textBaseline = "middle"),
-    (ctx.fillStyle = "rgba(67,63,122,.82)"),
-    rr(t - 130, l - 50, 260, 112, 26),
-    ctx.fill(),
-    (ctx.fillStyle = "#FFFDF8"),
-    (ctx.font = "800 42px Roboto,Helvetica,Arial,sans-serif"),
-    ctx.fillText("Fasolka", t, l - 8),
-    (ctx.fillStyle = "#D9CCFA"),
-    (ctx.font = "600 15px Roboto,Helvetica,Arial,sans-serif"),
-    ctx.fillText("Lawendowa wieża", t, l + 30));
-  for (let e = 0; e < 2; e++)
-    (ctx.save(),
-      ctx.translate(t + (e ? 100 : -100), l - 40),
-      ctx.scale(0.7, 0.7),
-      flower(0, 0, 6, e ? "#F7C6CF" : "#FFFFFF"),
-      ctx.restore());
-  let e = null;
-  try {
-    e = localStorage.getItem("fasolka_best" + SK);
-  } catch (t) {}
-  ((ctx.fillStyle = "rgba(255,253,248,.88)"),
-    rr(t - 110, l + 74, 220, 30, 15),
-    ctx.fill(),
-    (ctx.fillStyle = C.ink),
-    (ctx.font = "600 13px Roboto,Helvetica,Arial,sans-serif"),
-    ctx.fillText(`Czapeczki: ${owned.length}/3` + (e ? `  ·  Rekord: ${e} s` : ""), t, l + 89),
-    (ctx.globalAlpha = 0.8 + 0.2 * Math.sin(3 * T)),
-    (ctx.fillStyle = "rgba(67,63,122,.85)"),
-    rr(t - 110, 0.5 * VH - 16, 220, 32, 16),
-    ctx.fill(),
-    (ctx.fillStyle = "#fff"),
-    (ctx.font = "700 14px Roboto,Helvetica,Arial,sans-serif"),
-    ctx.fillText(isTouch ? "Dotknij, aby zacząć" : "Naciśnij klawisz, aby zacząć", t, 0.5 * VH),
-    (ctx.globalAlpha = 1),
-    (ctx.textAlign = "left"));
-}
 let dt0 = 0;
 const SL_SIDE = {
   heather: "#2A1E5A",
