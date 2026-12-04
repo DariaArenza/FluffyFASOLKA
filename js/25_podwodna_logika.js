@@ -617,12 +617,10 @@ function tdFarm(w, dt) {
 function tdCanMerge(w) {
   return !!w && !TD_TOWERS[w.k].mut && !TD_TOWERS[w.k].farm;
 }
-// Sąsiednie wieże, z którymi można połączyć wieżę w
+// Sąsiednie wieże, z którymi można połączyć wieżę w (poziom nie ma znaczenia)
 function tdMergeNear(w) {
-  if (!tdCanMerge(w)) return [];
-  return tdMergeAround(w).filter((o) => o.lv === w.lv);
+  return tdMergeAround(w);
 }
-// Sąsiednie wieże do łączenia bez względu na poziom (do podpowiedzi)
 function tdMergeAround(w) {
   if (!tdCanMerge(w)) return [];
   return TD.towers.filter((o) => o !== w && tdCanMerge(o) && Math.hypot(o.x - w.x, o.y - w.y) <= TD_MERGE_D);
@@ -630,8 +628,7 @@ function tdMergeAround(w) {
 function tdMergeStart(w) {
   TD.menu = null;
   if (TD.en < TD_MERGE) return void (tdSfx("nope"), tdMsg(`Łączenie kosztuje ${TD_MERGE}◆ energii – zbuduj perłopław`, 2.2));
-  if (!tdMergeNear(w).length)
-    return void (tdSfx("nope"), tdMsg(tdMergeAround(w).length ? `Połączyć można tylko wieże na tym samym poziomie (${w.lv + 1})` : "Obok nie stoi żadna wieża do połączenia", 2.2));
+  if (!tdMergeNear(w).length) return void (tdSfx("nope"), tdMsg("Obok nie stoi żadna wieża do połączenia", 2.2));
   TD.merge = w;
   tdMsg("Dotknij sąsiedniej wieży, żeby je połączyć", 3);
   tdSfx("tap");
@@ -639,9 +636,10 @@ function tdMergeStart(w) {
 function tdMerge(a, b) {
   const m = tdMixOf(a.k, b.k);
   TD.merge = null;
-  if (!m || a.lv !== b.lv || !tdPay(0, TD_MERGE)) return;
+  if (!m || !tdPay(0, TD_MERGE)) return;
   a.k = m;
-  // mutacja zostaje na tym samym poziomie co łączone wieże
+  // mutacja dostaje średni poziom łączonych wież (zaokrąglony w górę)
+  a.lv = tdMergeLv(a, b);
   a.spent += b.spent;
   a.kills = (a.kills || 0) + (b.kills || 0);
   a.fresh = 0;
