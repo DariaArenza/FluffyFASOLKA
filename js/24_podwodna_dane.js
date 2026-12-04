@@ -830,14 +830,19 @@ function tdRng(t) {
 const TD_THEMES = ["Ławica!", "Pancerna fala!", "Szybka fala!", "Fala atramentu!"];
 // Fala n (0..N-1) poziomu L → lista [rodzaj, odstęp w s przed pojawieniem się]; out.theme – nazwa fali specjalnej
 // Ilu bossów płynie w fali w (licząc od 1): od TD_BOSS_FROM co TD_BOSS_EVERY fal, za każdym razem o jednego więcej (do TD_BOSS_MAX).
-// Ostatnia fala ma swoich bossów (final), więc tu się nie liczy.
+// Na końcu mapy (ostatnie TD_BOSS_END fal przed ostatnią) bossowie płyną w każdej fali: o jednego mniej niż w ostatniej fali z bossami.
+// Ostatnia fala ma swoich bossów (final) i dodatkowych słabszych (TD_BOSS_FINAL), więc tu się nie liczy.
 const TD_BOSS_FROM = 10,
   TD_BOSS_EVERY = 3,
   TD_BOSS_MAX = 4, // najwyżej tylu bossów naraz
+  TD_BOSS_END = 5, // tyle fal przed ostatnią to „finał” – bossowie w każdej fali
+  TD_BOSS_FINAL = [1, 2, 2, 3, 3], // dodatkowi (słabsi) bossowie w ostatniej fali każdej mapy
   TD_BOSS_WEAK = 0.55; // dodatkowi bossowie (drugi i kolejni w fali) mają tyle zdrowia co pełny boss
 function tdBossCount(L, w) {
-  if (w < TD_BOSS_FROM || w >= L.waves || (w - TD_BOSS_FROM) % TD_BOSS_EVERY) return 0;
-  return Math.min(TD_BOSS_MAX, (w - TD_BOSS_FROM) / TD_BOSS_EVERY + 1);
+  if (w < TD_BOSS_FROM || w >= L.waves) return 0;
+  const n = Math.floor((w - TD_BOSS_FROM) / TD_BOSS_EVERY) + 1; // bossowie ostatniej (lub tej) fali z bossami
+  if ((w - TD_BOSS_FROM) % TD_BOSS_EVERY === 0) return Math.min(TD_BOSS_MAX, n);
+  return w >= L.waves - TD_BOSS_END ? Math.max(1, Math.min(TD_BOSS_MAX, n) - 1) : 0;
 }
 function tdWave(L, n) {
   const w = n + 1,
@@ -898,6 +903,8 @@ function tdWave(L, n) {
   for (let i = 0; i < bossAdd; i++) out.push(i || mid ? ["boss", 3.2, TD_BOSS_WEAK] : ["boss", 2.5], ["horse", 0.6]);
   if (last) {
     (L.final || ["boss"]).forEach((b, i) => out.push([b, i ? 4 : 2.5], ["horse", 0.6]));
+    // finał: dodatkowi, słabsi bossowie płyną jeszcze za głównymi
+    for (let i = 0; i < (TD_BOSS_FINAL[L.diff - 1] || 1); i++) out.push(["boss", 3.2, TD_BOSS_WEAK], ["horse", 0.6]);
     if (li > 0) out.push(["ray", 1.5], ["crab", 1], ["puff", 1]);
   }
   // na późnych falach stwory płyną gęściej (fala nie ciągnie się w nieskończoność)

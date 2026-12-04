@@ -472,7 +472,7 @@ function saveCode() {
   const t = {};
   for (let l = 0; l < localStorage.length; l++) {
     const e = localStorage.key(l);
-    e && e.startsWith("fasolka") && (t[e] = localStorage.getItem(e));
+    e && e.startsWith("fasolka") && "fasolka_rap" !== e && (t[e] = localStorage.getItem(e));
   }
   return "FASOLKA1:" + btoa(unescape(encodeURIComponent(JSON.stringify(t))));
 }

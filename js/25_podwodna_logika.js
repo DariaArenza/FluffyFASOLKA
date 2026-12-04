@@ -79,9 +79,11 @@ function tdStart(levelIndex) {
     localStorage.setItem("fasolka_td_tip", "1");
   } catch (err) {}
   tdSfx("start");
+  rapTd("start");
   tdMsg(seenTip ? L.name + " – postaw wieże i zacznij falę!" : "Dotknij kamiennego kręgu, aby postawić wieżę", 4);
 }
 function tdToSelect() {
+  if (TD.mode === "build" || TD.mode === "wave") rapTd("quit");
   TD = { mode: "select" };
 }
 function tdMsg(text, time) {
@@ -300,6 +302,7 @@ function tdUpdEnemies(dt) {
       e.hp = 0;
       TD.lives = Math.max(0, TD.lives - def.lives);
       TD.lost += def.lives;
+      rapTd("leak", e.t);
       TD.fear = 1.2;
       TD.rings.push({ k: "base", x: TD.L.base[0], y: TD.L.base[1] - 24, r: 40, t: 0, max: 0.5 });
       tdSfx("hurt");
@@ -608,6 +611,7 @@ function tdEnd(win) {
     }
   if (cheese > 0) addCheese(cheese);
   tdSave();
+  rapTd("end", win);
   TD.res = { win, cleared, ch: cheese, hats, perf, shown: false, t: 0 };
   TD.mode = win ? "win" : "lose";
   TD.menu = null;
@@ -636,6 +640,7 @@ function tdBuild(x, y, k) {
   TD.towers.push({ k, x, y, lv: 0, cd: 0.2, stun: 0, aim: -1.57, anim: 0, spent: cost, fresh: cost, gen: TD_TOWERS[k].gen ? TD_TOWERS[k].gen[0] : 0 });
   tdFx(x, y - 6, TDC.stoneL, 8);
   tdSfx("build");
+  rapTd("build", k);
 }
 function tdUpgrade(w) {
   const up = TD_TOWERS[w.k].up[w.lv];
@@ -645,6 +650,7 @@ function tdUpgrade(w) {
   w.lv += 1;
   tdFx(w.x, w.y - 14, TDC.crys, 12, true);
   tdSfx("upg");
+  rapTd("up", w.k);
 }
 // Zwrot przy sprzedaży: 70%, ale monety wydane w tej samej przerwie wracają w całości (cofnięcie pomyłki)
 function tdRefund(w) {
@@ -654,6 +660,7 @@ function tdRefund(w) {
 function tdSell(w) {
   const back = tdRefund(w);
   TD.coins += back;
+  rapTd("sell", w.k);
   TD.towers = TD.towers.filter((t) => t !== w);
   TD.menu = null;
   tdText(w.x, w.y - 20, "+" + back);
@@ -704,6 +711,7 @@ function tdMousePower() {
     localStorage.setItem("fasolka_td_pow", "1");
   } catch (err) {}
   tdMsg("Bańka ochronna!", 1.4);
+  rapTd("power");
   tdSfx("power");
 }
 // Perłopław: w czasie fali co gen s wyhodowuje kryształek energii
@@ -760,6 +768,7 @@ function tdMerge(a, b) {
   tdFx(b.x, b.y - 10, TDC.crys, 10, true);
   tdFx(a.x, a.y - 14, "#F7C6E6", 16, true);
   tdMsg("Mutacja! Powstał(a): " + TD_TOWERS[m].n, 2.6);
+  rapTd("merge", m);
   TD.joy = 1.5;
   tdSfx("upg");
   tdSfx("crys");
@@ -800,7 +809,10 @@ function updateTD(dt) {
   tdAmbUpd(dt);
   if (!TD.L) return;
   // przyspieszenie ×2/×4: kilka zwykłych kroków na klatkę (pociski nie przeskakują celów)
-  if (TD.mode === "wave") for (let i = 0; i < TD.speed && TD.mode === "wave"; i++) tdSim(dt);
+  if (TD.mode === "wave") {
+    if (TD.speed > 1) rapTd("fast", dt);
+    for (let i = 0; i < TD.speed && TD.mode === "wave"; i++) tdSim(dt);
+  }
   else if (TD.mode === "build") tdSim(dt);
   for (const p of TD.fx) {
     p.life -= dt;

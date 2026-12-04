@@ -1057,6 +1057,31 @@ canvas {
   right: 6px;
   font-size: 12px;
 }
+#rapSum {
+  text-align: left;
+  white-space: pre-wrap;
+  font: 12px/1.45 system-ui, sans-serif;
+  color: #5b4a8e;
+  background: #f7f3ff;
+  border-radius: 12px;
+  padding: 8px 10px;
+  margin: 8px 0 0;
+  max-height: 38vh;
+  overflow: auto;
+}
+#rapTx {
+  width: 100%;
+  box-sizing: border-box;
+  height: 64px;
+  margin-top: 8px;
+  border-radius: 12px;
+  border: 1.5px solid #e0d7f3;
+  padding: 8px;
+  font: 10px monospace;
+  color: #5b4a8e;
+  background: #fff;
+  resize: none;
+}
 #saveTx {
   width: 100%;
   box-sizing: border-box;

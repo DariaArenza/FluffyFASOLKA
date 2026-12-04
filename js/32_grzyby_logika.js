@@ -67,6 +67,7 @@ function glOver(why) {
   setTimeout(() => glSfx("over"), 450);
   ((GLS.runs = (GLS.runs || 0) + 1), GL.fl > GLS.best && (GLS.best = GL.fl), (GLS.combo = Math.max(GLS.combo || 0, GL.bestCombo)), (GLS.stars = (GLS.stars || 0) + GL.stars), glSave());
   GL.ch > 0 && addCheese(GL.ch);
+  rapGl(why);
 }
 function glRestart() {
   (glReset(), (playT = T));
