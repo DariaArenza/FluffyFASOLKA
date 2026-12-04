@@ -48,9 +48,9 @@ const TD_TOWERS = {
       [110, 3],
       [160, 4],
     ],
-    dmg: [12, 19, 28, 40, 56],
-    rng: [86, 92, 98, 104, 110],
-    rate: [1, 0.92, 0.85, 0.78, 0.72],
+    dmg: [10, 15, 22, 31, 43],
+    rng: [84, 89, 94, 99, 104],
+    rate: [1.05, 0.98, 0.92, 0.86, 0.8],
   },
   ko: {
     n: "Koralowa",
@@ -62,10 +62,10 @@ const TD_TOWERS = {
       [115, 3],
       [165, 4],
     ],
-    dmg: [6, 9, 12, 16, 21],
-    rng: [76, 80, 84, 88, 92],
-    rate: [1.3, 1.22, 1.14, 1.07, 1],
-    spl: [24, 27, 30, 33, 36],
+    dmg: [9, 13, 18, 24, 31],
+    rng: [78, 82, 86, 90, 94],
+    rate: [1.2, 1.12, 1.05, 0.98, 0.92],
+    spl: [27, 30, 33, 36, 39],
   },
   ba: {
     n: "Bąbelkowa",
@@ -108,7 +108,7 @@ const TD_TOWERS = {
       [90, 0],
       [130, 0],
     ],
-    gen: [16, 13.5, 11.5, 9.5, 8],
+    gen: [24, 17, 13, 10.5, 8.5],
     dmg: [0, 0, 0, 0, 0],
     rng: [0, 0, 0, 0, 0],
     rate: [1, 1, 1, 1, 1],
@@ -194,7 +194,8 @@ const TD_TOWERS = {
 // Wieże do zbudowania na pustym kręgu (mutacje powstają tylko z łączenia)
 const TD_TORD = ["kr", "ko", "ba", "st", "fa"];
 const TD_LVMAX = 5;
-// Łączenie: dwie sąsiednie wieże (do TD_MERGE_D px od siebie) za TD_MERGE energii zamieniają się w mutację
+// Łączenie: dwie sąsiednie wieże na tym samym poziomie (do TD_MERGE_D px od siebie) za TD_MERGE energii
+// zamieniają się w mutację na tym samym poziomie
 const TD_MERGE = 10,
   TD_MERGE_D = 125,
   TD_MIX = { "kr+kr": "dia", "kr+st": "dia", "ko+ko": "uk", "ko+kr": "uk", "ba+ba": "wir", "ba+ko": "wir", "st+st": "lm", "ko+st": "lm", "ba+kr": "lod", "ba+st": "lod" };

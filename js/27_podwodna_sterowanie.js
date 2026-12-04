@@ -57,7 +57,7 @@ function tdOpen(kind, x, y, ref) {
       pos = tdArc(x, y, (up ? 1 : 0) + (mix ? 1 : 0) + 1),
       back = tdRefund(w);
     let slot = 0;
-    m.info = [`${t.n} · poziom ${w.lv + 1}/${TD_LVMAX}`, tdTowerInfo(w.k, w.lv)];
+    m.info = [`${t.n} · poziom ${w.lv + 1}/${TD_LVMAX}`, (t.farm ? "" : `Pokonane stwory: ${w.kills || 0}. `) + tdTowerInfo(w.k, w.lv)];
     if (up)
       m.opts.push({
         id: "up",
@@ -73,6 +73,7 @@ function tdOpen(kind, x, y, ref) {
       });
     if (mix) {
       const near = tdMergeNear(w),
+        around = tdMergeAround(w),
         res = [...new Set(near.map((o) => TD_TOWERS[o.k].n + " → " + TD_TOWERS[tdMixOf(w.k, o.k)].n))];
       m.opts.push({
         id: "mix",
@@ -86,8 +87,10 @@ function tdOpen(kind, x, y, ref) {
         info: [
           "Połącz z sąsiednią wieżą",
           near.length
-            ? `Za ${TD_MERGE}◆ dwie wieże zmutują w nową (zostaje wyższy poziom). Z: ` + res.join(" · ")
-            : `Postaw obok drugą wieżę – za ${TD_MERGE}◆ zmutują w nową, silniejszą.`,
+            ? `Za ${TD_MERGE}◆ dwie wieże na poziomie ${w.lv + 1} zmutują w nową na poziomie ${w.lv + 1}. Z: ` + res.join(" · ")
+            : around.length
+              ? `Łączyć można tylko wieże na tym samym poziomie. Ulepsz sąsiednią wieżę do poziomu ${w.lv + 1} (albo tę do jej poziomu).`
+              : `Postaw obok drugą wieżę na tym samym poziomie – za ${TD_MERGE}◆ zmutują w nową, silniejszą.`,
         ],
         fn: () => tdMergeStart(w),
       });

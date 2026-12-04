@@ -281,7 +281,33 @@ function tdDynamic(f) {
   all.sort((a, b) => a.y - b.y);
   for (const o of all) o.draw();
   tdDrawShots();
+  for (const w of TD.towers) tdKillBadge(w);
   tdForeground(f);
+}
+// Mała plakietka pod wieżą: czaszka i liczba pokonanych stworów
+function tdKillBadge(w) {
+  const n = w.kills || 0;
+  if (!n || TD_TOWERS[w.k].farm) return;
+  ctx.font = TDF(800, 8);
+  const txt = "" + n,
+    bw = ctx.measureText(txt).width + 17,
+    x = w.x - bw / 2,
+    y = w.y + 7;
+  ctx.fillStyle = "rgba(40,30,90,.55)";
+  rr(x, y, bw, 11, 5.5);
+  ctx.fill();
+  // czaszka
+  ctx.fillStyle = "#FFF7EA";
+  circ(x + 6, y + 4.8, 3);
+  ctx.fillRect(x + 4.4, y + 6.4, 3.2, 2.4);
+  ctx.fillStyle = "rgba(40,30,90,.9)";
+  circ(x + 4.9, y + 4.8, 0.85);
+  circ(x + 7.1, y + 4.8, 0.85);
+  ctx.fillStyle = "#FFF7EA";
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+  ctx.fillText(txt, x + 11, y + 6);
+  ctx.textBaseline = "alphabetic";
 }
 
 // ---------- interfejs ----------
