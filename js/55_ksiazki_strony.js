@@ -147,14 +147,14 @@ pgDef("set", {
   avail: pgOvlH,
   keys: 1,
 });
-// okienka informacji w twierdzy i kawie – max-height: calc(100vh - 200px) w style_b.css
+// okienka informacji w twierdzy i kawie – max-height: calc(100vh - 164px) w style_b.css
 pgDef("best", {
   root: () => $("bestP"),
   card: () => $("bestP"),
   box: () => $("bestBox"),
   items: () => ($("bestBox") ? [...$("bestBox").children] : []),
   nav: () => $("bestNav"),
-  avail: () => innerHeight - 204,
+  avail: () => innerHeight - 168,
   sig: () => TDbest.tab,
 });
 pgDef("kwi", {
@@ -163,7 +163,7 @@ pgDef("kwi", {
   box: () => $("kwiBox"),
   items: () => ($("kwiBox") ? [...$("kwiBox").children] : []),
   nav: () => $("kwiNav"),
-  avail: () => innerHeight - 204,
+  avail: () => innerHeight - 168,
   sig: () => KWinfo.tab,
 });
 
