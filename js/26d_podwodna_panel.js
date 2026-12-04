@@ -13,6 +13,11 @@ const TD_TCOL = {
   wir: "#2A8C9E",
   lm: "#C27A12",
   lod: "#3D84C4",
+  jez: "#7A5CC8",
+  grad: "#2A9A8C",
+  gab: "#B08A12",
+  wul: "#C8502A",
+  gej: "#2F86C6",
 };
 const tdNum = (x) => String(+(+x).toFixed(2)).replace(".", ",");
 // Statystyki wieży k na poziomie lv jako ikonki: {id, i (ikonka), v (tekst)}
@@ -38,6 +43,7 @@ function tdChips(k, lv) {
   if (v("slow")) add("slow", "🐌", "−" + pc(v("slow")) + "%");
   if (v("kslow")) add("kslow", "🐌", "−" + pc(v("kslow")) + "%");
   if (v("sd")) add("sd", "⌛", tdNum(v("sd")) + " s");
+  if (v("kb")) add("kb", "↩", v("kb"));
   if (v("frz")) add("frz", "❄", tdNum(v("frz")) + " s");
   if (v("weak")) add("weak", "💢", "+" + Math.round(100 * v("weak")) + "%");
   if (v("pierce") || k === "dia") add("pierce", "🛡", "przebija");

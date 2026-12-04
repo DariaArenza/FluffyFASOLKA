@@ -17,6 +17,11 @@ function tdTowerStats(k, lv) {
       wir: () => `Obrażenia ${v("dmg")} wszystkim w zasięgu ${v("rng")} co ${v("rate")} s · spowalnia o ${pc(v("slow"))}%`,
       lm: () => `Obrażenia ${v("dmg")} · przeskakuje na ${v("chain")} cele · zasięg: ${rg()}`,
       lod: () => `Obrażenia ${v("dmg")} · zamraża na ${v("frz")} s · zasięg ${v("rng")}`,
+      jez: () => `Obrażenia ${v("dmg")} co ${v("rate")} s · ${v("multi")} cele naraz · zasięg ${v("rng")}`,
+      grad: () => `${v("multi")} muszelki po ${v("dmg")} obrażeń w obszarze ${v("spl")} co ${v("rate")} s · zasięg ${v("rng")}`,
+      gab: () => `Obrażenia ${v("dmg")} w obszarze ${v("spl")} · spowalnia o ${pc(v("kslow"))}% na ${v("sd")} s · zasięg ${v("rng")}`,
+      wul: () => `Obrażenia ${v("dmg")} w obszarze ${v("spl")} + oparzenie ${v("poi")}/s co ${v("rate")} s · zasięg: ${rg()}`,
+      gej: () => `Obrażenia ${v("dmg")} co ${v("rate")} s · odrzuca o ${v("kb")} · zasięg: ${rg()}`,
     }[k];
   return stats ? stats() : `Obrażenia ${v("dmg")} · zasięg: ${rg()} · co ${v("rate")} s`;
 }
@@ -219,7 +224,7 @@ function tdKey(e) {
     else tdStartWave();
   }
   if (k === "KeyM") tdMousePower();
-  if (k === "KeyF") (TD.speed = TD.speed === 1 ? 2 : 1), tdSfx("fast");
+  if (k === "KeyF") (TD.speed = TD.speed === 1 ? 2 : TD.speed === 2 ? 4 : 1), tdSfx("fast");
 }
 // Prawy panel menu gry (Przygoda) w tym biomie
 function tdMenuInfo() {
@@ -305,7 +310,7 @@ function tdSfx(t) {
     // wybór mapy / start obrony
     start: () => [392, 523, 659].forEach((f, i) => (n(f, 0.35, 0.05, "triangle", 0, 0.09 * i), n(2 * f, 0.2, 0.012, "sine", 0, 0.09 * i))),
     // przełączenie szybkości
-    fast: () => n(TD.speed === 2 ? 520 : 780, 0.1, 0.04, "sine", TD.speed === 2 ? 1040 : 390),
+    fast: () => n(TD.speed > 1 ? 260 * TD.speed : 780, 0.1, 0.04, "sine", TD.speed > 1 ? 520 * TD.speed : 390),
     // podwodna fanfara wygranej
     win: () => {
       [523, 659, 784, 1046, 784, 1046, 1318].forEach((f, i) => n(f, i > 4 ? 0.6 : 0.25, 0.055, "triangle", 0, 0.11 * i));

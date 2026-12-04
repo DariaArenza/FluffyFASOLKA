@@ -105,11 +105,11 @@ function tdDrawShots() {
       tdStar(s.x, s.y, 4.5);
       ctx.fillStyle = "#E86E9C";
       circ(s.x, s.y, 1.8);
-    } else if (s.k === "kr") {
+    } else if (s.k === "kr" || s.k === "jez") {
       ctx.save();
       ctx.translate(s.x, s.y);
       ctx.rotate(8 * T);
-      ctx.fillStyle = TDC.crysL;
+      ctx.fillStyle = s.k === "jez" ? "#D9C9FF" : TDC.crysL;
       ctx.beginPath();
       ctx.moveTo(0, -4);
       ctx.lineTo(2.5, 0);
@@ -117,6 +117,25 @@ function tdDrawShots() {
       ctx.lineTo(-2.5, 0);
       ctx.fill();
       ctx.restore();
+    } else if (s.k === "grad") {
+      ctx.fillStyle = "#7FD6C8";
+      ell(s.x, s.y, 4.2, 3.4);
+      ctx.fillStyle = "#E8FFFB";
+      ell(s.x - 0.8, s.y - 0.8, 1.8, 1.3);
+    } else if (s.k === "gab") {
+      ctx.fillStyle = "rgba(242,211,107,.55)";
+      circ(s.x, s.y, 6);
+      ctx.fillStyle = "#F2C94C";
+      circ(s.x, s.y, 4);
+      ctx.fillStyle = "#FFF4C2";
+      circ(s.x - 1.2, s.y - 1.2, 1.3);
+    } else if (s.k === "wul") {
+      ctx.fillStyle = "rgba(255,150,80,.4)";
+      circ(s.x, s.y, 8);
+      ctx.fillStyle = "#E8572E";
+      circ(s.x, s.y, 5);
+      ctx.fillStyle = "#FFC46B";
+      circ(s.x - 1, s.y - 1, 2.4);
     } else if (s.k === "ko") {
       ctx.fillStyle = "#E86E9C";
       tdStar(s.x, s.y, 4.5);
@@ -141,13 +160,29 @@ function tdDrawShots() {
       ctx.fillStyle = `rgba(255,246,210,${0.8 * (1 - p)})`;
       circ(g.x2, g.y2, 5);
     } else if (g.k === "spl") {
-      ctx.fillStyle = g.c === "poi" ? `rgba(170,220,110,${0.4 * (1 - p)})` : g.c === "bub" ? `rgba(190,235,255,${0.4 * (1 - p)})` : g.c === "boom" ? `rgba(255,226,150,${0.5 * (1 - p)})` : g.c ? `rgba(197,155,242,${0.4 * (1 - p)})` : `rgba(247,168,201,${0.35 * (1 - p)})`;
+      ctx.fillStyle = g.c === "poi" ? `rgba(170,220,110,${0.4 * (1 - p)})` : g.c === "bub" ? `rgba(190,235,255,${0.4 * (1 - p)})` : g.c === "boom" ? `rgba(255,226,150,${0.5 * (1 - p)})` : g.c === "goo" ? `rgba(242,211,107,${0.45 * (1 - p)})` : g.c ? `rgba(197,155,242,${0.4 * (1 - p)})` : `rgba(247,168,201,${0.35 * (1 - p)})`;
       circ(g.x, g.y, g.r * (0.5 + 0.5 * p));
     } else if (g.k === "power") {
       ctx.strokeStyle = `rgba(200,245,255,${0.7 * (1 - p)})`;
       ctx.lineWidth = 6 * (1 - p) + 1;
       ctx.beginPath();
       ctx.arc(g.x, g.y, 20 + g.r * p, 0, 6.283);
+      ctx.stroke();
+    } else if (g.k === "gej") {
+      // Gejzer: słup wody wybija spod stwora
+      const hh = 46 * Math.sin(Math.PI * Math.min(1, p * 1.4)),
+        a = 1 - p;
+      ctx.fillStyle = `rgba(190,236,255,${0.55 * a})`;
+      ctx.beginPath();
+      ctx.moveTo(g.x - 7, g.y + 4);
+      ctx.quadraticCurveTo(g.x - 3, g.y - hh / 2, g.x - 4, g.y - hh);
+      ctx.lineTo(g.x + 4, g.y - hh);
+      ctx.quadraticCurveTo(g.x + 3, g.y - hh / 2, g.x + 7, g.y + 4);
+      ctx.fill();
+      ctx.strokeStyle = `rgba(230,250,255,${0.7 * a})`;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.ellipse(g.x, g.y + 3, g.r * (0.6 + 0.6 * p), g.r * (0.6 + 0.6 * p) * 0.4, 0, 0, 6.283);
       ctx.stroke();
     } else if (g.k === "wir") {
       ctx.strokeStyle = `rgba(200,240,255,${0.55 * (1 - p)})`;
@@ -420,7 +455,7 @@ function tdHUD() {
   ctx.fillStyle = TDUI.sub;
   ctx.font = TDF(600, 10);
   ctx.fillText(TD.mode === "wave" ? `wrogów: ${TD.enemies.length + TD.queue.length}` : "przerwa", 104, y + 29);
-  tdBtn(VW - 166, y, 44, 36, "x" + TD.speed, () => ((TD.speed = TD.speed === 1 ? 2 : 1), tdSfx("fast")), { on: TD.speed === 2 });
+  tdBtn(VW - 166, y, 44, 36, "x" + TD.speed, () => ((TD.speed = TD.speed === 1 ? 2 : TD.speed === 2 ? 4 : 1), tdSfx("fast")), { on: TD.speed > 1 });
   if (TD.mode === "build") tdBtn(VW - 116, y - 1 + Math.sin(5 * T), 108, 37, "▶ Fala " + (TD.wave + 1), tdStartWave, { primary: 1 });
   // w czasie fali: moc myszki (bańka dla wszystkich wrogów, raz na falę)
   else if (TD.mode === "wave" && TD.power) tdBtn(VW - 116, y - 1 + 0.8 * Math.sin(4 * T), 108, 37, "Bańka!", tdMousePower, { violet: 1 });

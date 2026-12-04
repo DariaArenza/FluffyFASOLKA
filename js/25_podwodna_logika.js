@@ -261,6 +261,7 @@ function tdUpdEnemies(dt) {
     if (e.hp <= 0) continue;
     e.hit = Math.max(0, e.hit - dt);
     if (e.frImm > 0) e.frImm -= dt;
+    if (e.kbImm > 0) e.kbImm -= dt;
     // trucizna parzącego ukwiału
     if (e.poiT > 0) {
       e.poiT -= dt;
@@ -357,25 +358,59 @@ function tdFire(w) {
   w.aim = Math.atan2(target.y - ty, target.x - tx);
   w.anim = 1;
   const dmg = tdStat(w, "dmg");
-  if (w.k === "kr") {
-    // Kryształowa: od 3. poziomu strzela w kilka stworów naraz
+  if (w.k === "kr" || w.k === "jez") {
+    // Kryształowa: od 3. poziomu strzela w kilka stworów naraz; Kryształowy jeżowiec – od razu w kilka
     const n = tdStat(w, "multi");
-    for (let i = 0; i < Math.min(n, cand.length); i++) tdShot({ k: "kr", x: tx, y: ty - 6, tgt: cand[i][1], src: w, sp: 300, dmg, pc: master });
+    for (let i = 0; i < Math.min(n, cand.length); i++) tdShot({ k: w.k, x: tx, y: ty - 6, tgt: cand[i][1], src: w, sp: w.k === "jez" ? 330 : 300, dmg, pc: master });
   } else if (w.k === "dia" || w.k === "lod") {
     tdShot({ k: w.k, x: tx, y: ty - 6, tgt: target, src: w, sp: w.k === "dia" ? 520 : 280, dmg, frz: w.k === "lod" ? tdStat(w, "frz") : 0, bl: w.k === "dia" ? tdStat(w, "blast") : 0, full: master, fspl: w.k === "lod" && master ? 40 : 0 });
-  } else if (w.k === "ko" || w.k === "uk") {
-    const seed = (t) => {
-      const dist = Math.hypot(t.x - tx, t.y - ty);
-      TD.shots.push({ k: w.k, x: tx, y: ty - 4, sx: tx, sy: ty - 4, tx: t.x, ty: t.y, t: 0, dur: Math.max(0.25, dist / 190), src: w, dmg, spl, poi: w.k === "uk" ? tdStat(w, "poi") : 0, pt: w.k === "uk" && master ? 5 : 3, ks: w.k === "ko" ? tdStat(w, "kslow") : 0 });
-    };
+  } else if (spl) {
+    // Pociski lecące łukiem (arc): Koralowa, ukwiał, Muszlowy grad, Lepka gąbka, Podwodny wulkan
+    const k = w.k,
+      ks = k === "ko" || k === "gab" ? tdStat(w, "kslow") : k === "grad" && master ? 0.7 : 0,
+      seed = (t) => {
+        const dist = Math.hypot(t.x - tx, t.y - ty);
+        TD.shots.push({
+          k, arc: 1, x: tx, y: ty - 4, sx: tx, sy: ty - 4, tx: t.x, ty: t.y, t: 0,
+          dur: Math.max(0.25, dist / (k === "wul" ? 320 : 190)), h: k === "wul" ? 70 : 34, src: w, dmg, spl,
+          poi: T0.poi ? tdStat(w, "poi") : 0, pt: k === "uk" && master ? 5 : 3, ks, ksd: k === "gab" ? tdStat(w, "sd") : 1,
+          wkF: k === "gab" && master ? 0.3 : 0, pc: k === "wul" && master,
+        });
+      };
     seed(target);
+    // Muszlowy grad: kolejne muszelki w inne grupy (jak najdalej od już wybranych celów)
+    if (k === "grad") {
+      const picked = [target],
+        n = tdStat(w, "multi");
+      for (const [, e] of cand) {
+        if (picked.length >= n) break;
+        if (picked.every((o) => Math.hypot(o.x - e.x, o.y - e.y) > spl)) picked.push(e), seed(e);
+      }
+      for (const [, e] of cand) {
+        if (picked.length >= n) break;
+        if (!picked.includes(e)) picked.push(e), seed(e);
+      }
+    }
     // mistrzowska Koralowa: drugie nasiono w inną grupę (dalej od pierwszego celu)
-    if (w.k === "ko" && master) {
+    if (k === "ko" && master) {
       const far = cand.find(([, e]) => Math.hypot(e.x - target.x, e.y - target.y) > spl);
       if (far) seed(far[1]);
     }
   } else if (w.k === "ba") {
     TD.shots.push({ k: "ba", x: tx, y: ty - 4, tgt: target, src: w, sp: 170, dmg, slow: tdStat(w, "slow"), sd: tdStat(w, "sd"), bspl: tdStat(w, "bspl"), weak: tdStat(w, "weak"), hold: master ? 0.8 : 0 });
+  } else if (w.k === "gej") {
+    // Gejzer: słup wody pod stworem najbliżej kryształu, odrzuca go do tyłu trasy (bossa tylko spowalnia);
+    // mistrz odrzuca też stwory obok. Po odrzuceniu chwila odporności, żeby stwór nie utknął na zawsze.
+    const kb = tdStat(w, "kb"),
+      list = master ? TD.enemies.filter((o) => o.hp > 0 && Math.hypot(o.x - target.x, o.y - target.y) < 34) : [target];
+    for (const e of list) {
+      tdHit(e, e === target ? dmg : dmg / 2, false, false, w);
+      if (e.hp <= 0) continue;
+      if (TD_EN[e.t].boss) tdSlow(e, 0.6, 1);
+      else if (!(e.kbImm > 0)) (e.d = Math.max(0, e.d - kb * (TD_EN[e.t].lives >= 3 ? 0.5 : 1))), (e.seg = 0), tdPosAt(e), (e.kbImm = 1.5);
+    }
+    TD.rings.push({ k: "gej", x: target.x, y: target.y, r: master ? 34 : 18, t: 0, max: 0.6 });
+    tdFx(target.x, target.y, "#E6F9FF", 10, true);
   } else if (w.k === "lm") {
     // Latarnia morska: promień przeskakuje na kolejne najbliższe stwory
     const hitList = [target],
@@ -418,7 +453,7 @@ function tdFire(w) {
     tdFx(ex, ey, crit ? "#FFE79A" : "#FFF3C4", crit ? 14 : 9);
     if (crit) tdText(target.x, target.y - 16, "×2", "#FFE07A");
   }
-  tdSfx({ dia: "kr", lod: "kr", uk: "ko", lm: "st" }[w.k] || w.k);
+  tdSfx({ dia: "kr", lod: "kr", jez: "kr", uk: "ko", grad: "ko", gab: "ko", wul: "ko", lm: "st", gej: "slow" }[w.k] || w.k);
   return true;
 }
 // Pocisk w jeden cel: zapamiętuje obrażenia „w drodze”, żeby inne wieże nie celowały w stwora, który i tak zginie
@@ -428,22 +463,24 @@ function tdShot(s) {
 }
 function tdUpdShots(dt) {
   for (const s of TD.shots) {
-    if (s.k === "ko" || s.k === "uk") {
+    if (s.arc) {
       // Nasiono leci łukiem i wybucha w miejscu celu.
       s.t += dt;
       const f = Math.min(1, s.t / s.dur);
       s.x = s.sx + (s.tx - s.sx) * f;
-      s.y = s.sy + (s.ty - s.sy) * f - 34 * Math.sin(Math.PI * f);
+      s.y = s.sy + (s.ty - s.sy) * f - (s.h || 34) * Math.sin(Math.PI * f);
       if (f >= 1) {
         s.done = true;
         for (const e of TD.enemies)
           if (e.hp > 0 && Math.hypot(e.x - s.tx, e.y - s.ty) < s.spl) {
-            tdHit(e, s.dmg, false, false, s.src);
+            tdHit(e, s.dmg, !!s.pc, false, s.src);
             if (s.poi) (e.poi = Math.max(e.poi, s.poi)), (e.poiT = s.pt || 3), (e.poiSrc = s.src);
-            if (s.ks && e.hp > 0) tdSlow(e, s.ks, 1);
+            if (s.ks && e.hp > 0) tdSlow(e, s.ks, s.ksd || 1);
+            if (s.wkF && e.hp > 0) (e.wk = Math.max(e.wk || 0, s.ksd)), (e.wkF = Math.max(e.wkF || 0, s.wkF));
           }
-        TD.rings.push({ k: "spl", x: s.tx, y: s.ty, r: s.spl, t: 0, max: 0.35, c: s.poi ? "poi" : 0 });
-        tdFx(s.tx, s.ty, s.poi ? "#B6E37A" : "#F7A8C9", 6);
+        const sc = { wul: "boom", gab: "goo", grad: 0 }[s.k];
+        TD.rings.push({ k: "spl", x: s.tx, y: s.ty, r: s.spl, t: 0, max: 0.35, c: sc !== undefined ? sc : s.poi ? "poi" : 0 });
+        tdFx(s.tx, s.ty, { wul: "#FFB066", gab: "#F2D36B", grad: "#BFEDE6" }[s.k] || (s.poi ? "#B6E37A" : "#F7A8C9"), s.k === "wul" ? 10 : 6);
         tdSfx("spl");
       }
       continue;
@@ -759,7 +796,9 @@ function updateTD(dt) {
   if (menuOpen || popupOpen) return;
   tdAmbUpd(dt);
   if (!TD.L) return;
-  if (TD.mode === "wave" || TD.mode === "build") tdSim(dt * (TD.mode === "wave" ? TD.speed : 1));
+  // przyspieszenie ×2/×4: kilka zwykłych kroków na klatkę (pociski nie przeskakują celów)
+  if (TD.mode === "wave") for (let i = 0; i < TD.speed && TD.mode === "wave"; i++) tdSim(dt);
+  else if (TD.mode === "build") tdSim(dt);
   for (const p of TD.fx) {
     p.life -= dt;
     p.x += p.vx * dt;

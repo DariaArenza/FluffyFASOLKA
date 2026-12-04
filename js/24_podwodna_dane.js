@@ -82,7 +82,7 @@ function tdPal(i) {
 // pierce – przebija pancerz, crit – co który strzał podwójny; lv3/lv5/lv8 – opis umiejętności odblokowanej na tym poziomie
 // (lv8 – mistrzowska, sprawdzana przez tdMaster).
 // fa – farma kryształków (nie strzela, w czasie fali daje energię co gen s). mut: 1 – wieża z mutacji (łączenie dwóch wież).
-// Zasięg „cała mapa” (Strażnica, Diamentowa iglica)
+// Zasięg „cała mapa” (Strażnica i mutacje ze Strażnicy: Diamentowa iglica, Latarnia, Wulkan, Gejzer)
 const TD_ALL = 999;
 const TD_TOWERS = {
   // Każda wieża ma swoją rolę i trzy progi: na 3., 5. i 8. poziomie dostaje nową umiejętność (opis: lv3, lv5, lv8).
@@ -298,6 +298,106 @@ const TD_TOWERS = {
     lv8: "lód zamraża też stwory tuż obok",
     frz: [0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3],
   },
+  // ---------- nowe mutacje (każda para wież daje własną mutację) ----------
+  jez: {
+    n: "Kryształowy jeżowiec",
+    d: "Mutacja: jeżowiec z kryształowych kolców – szybko strzela w kilka stworów naraz (najbliżej kryształu).",
+    mut: 1,
+    up: [
+      [90, 2],
+      [140, 3],
+      [200, 4],
+      [270, 5],
+      [350, 6],
+      [440, 7],
+      [560, 8],
+    ],
+    dmg: [8, 11, 14, 18, 23, 29, 37, 46],
+    rng: [88, 92, 96, 100, 105, 110, 115, 122],
+    rate: [0.45, 0.42, 0.39, 0.36, 0.33, 0.3, 0.27, 0.24],
+    multi: [3, 3, 4, 4, 5, 5, 6, 6],
+    lv8: "kolce przebijają pancerz",
+  },
+  grad: {
+    n: "Muszlowy grad",
+    d: "Mutacja: wystrzeliwuje naraz kilka twardych muszelek w różne grupy stworów – każda rani stwory wokół.",
+    mut: 1,
+    up: [
+      [90, 2],
+      [140, 3],
+      [200, 4],
+      [270, 5],
+      [350, 6],
+      [440, 7],
+      [560, 8],
+    ],
+    dmg: [10, 14, 19, 26, 35, 45, 58, 74],
+    rng: [96, 100, 105, 110, 115, 120, 126, 132],
+    rate: [1.25, 1.18, 1.1, 1.03, 0.96, 0.9, 0.84, 0.78],
+    spl: [26, 28, 30, 33, 36, 39, 42, 46],
+    multi: [2, 2, 3, 3, 3, 4, 4, 5],
+    lv8: "muszelki spowalniają trafione stwory o 30%",
+  },
+  gab: {
+    n: "Lepka gąbka",
+    d: "Mutacja: rzuca kulki lepkiego śluzu w największą grupę – stwory w śluzie mocno zwalniają.",
+    mut: 1,
+    up: [
+      [90, 2],
+      [140, 3],
+      [200, 4],
+      [270, 5],
+      [350, 6],
+      [440, 7],
+      [560, 8],
+    ],
+    dmg: [8, 11, 15, 20, 27, 35, 45, 58],
+    rng: [90, 95, 100, 106, 112, 117, 122, 128],
+    rate: [1.5, 1.42, 1.34, 1.26, 1.18, 1.1, 1.03, 0.95],
+    spl: [36, 39, 42, 46, 50, 53, 56, 62],
+    kslow: [0.55, 0.5, 0.46, 0.42, 0.38, 0.35, 0.32, 0.28],
+    sd: [1.6, 1.75, 1.9, 2.05, 2.2, 2.35, 2.5, 2.7],
+    lv8: "stwory w śluzie dostają o 30% więcej obrażeń od wszystkich wież",
+  },
+  wul: {
+    n: "Podwodny wulkan",
+    d: "Mutacja: wyrzuca kule lawy na całą mapę tam, gdzie stworów jest najwięcej – wybuch parzy, a stwory płoną jeszcze przez 3 s.",
+    mut: 1,
+    up: [
+      [90, 2],
+      [140, 3],
+      [200, 4],
+      [270, 5],
+      [350, 6],
+      [440, 7],
+      [560, 8],
+    ],
+    dmg: [30, 42, 58, 78, 104, 134, 172, 220],
+    rng: [TD_ALL, TD_ALL, TD_ALL, TD_ALL, TD_ALL, TD_ALL, TD_ALL, TD_ALL],
+    rate: [2.6, 2.5, 2.4, 2.3, 2.2, 2.1, 2, 1.9],
+    spl: [38, 41, 44, 48, 52, 56, 60, 66],
+    poi: [5, 7, 10, 14, 19, 25, 33, 43],
+    lv8: "lawa przebija pancerz",
+  },
+  gej: {
+    n: "Gejzer",
+    d: "Mutacja: na całej mapie wybija słup wody pod stworem najbliżej kryształu i odrzuca go do tyłu trasy (bossa tylko spowalnia).",
+    mut: 1,
+    up: [
+      [90, 2],
+      [140, 3],
+      [200, 4],
+      [270, 5],
+      [350, 6],
+      [440, 7],
+      [560, 8],
+    ],
+    dmg: [18, 25, 34, 45, 60, 77, 98, 124],
+    rng: [TD_ALL, TD_ALL, TD_ALL, TD_ALL, TD_ALL, TD_ALL, TD_ALL, TD_ALL],
+    rate: [2.4, 2.3, 2.2, 2.1, 2, 1.9, 1.75, 1.6],
+    kb: [20, 24, 28, 32, 36, 40, 44, 50],
+    lv8: "gejzer odrzuca też stwory tuż obok",
+  },
 };
 // Wieże do zbudowania na pustym kręgu (mutacje powstają tylko z łączenia)
 const TD_TORD = ["kr", "ko", "ba", "st", "fa"];
@@ -318,7 +418,8 @@ function tdAddEn(n) {
 }
 const TD_MERGE = 5,
   TD_MERGE_D = 150,
-  TD_MIX = { "kr+kr": "dia", "kr+st": "dia", "ko+ko": "uk", "ko+kr": "uk", "ba+ba": "wir", "ba+ko": "wir", "st+st": "lm", "ko+st": "lm", "ba+kr": "lod", "ba+st": "lod" };
+  // Każda para daje inną mutację. Mutacje z zasięgiem na całą mapę (dia, lm, wul, gej) wymagają Strażnicy.
+  TD_MIX = { "kr+kr": "jez", "kr+st": "dia", "ko+ko": "uk", "ko+kr": "grad", "ba+ba": "wir", "ba+ko": "gab", "st+st": "lm", "ko+st": "wul", "ba+kr": "lod", "ba+st": "gej" };
 function tdMixOf(a, b) {
   return TD_MIX[[a, b].sort().join("+")] || null;
 }
