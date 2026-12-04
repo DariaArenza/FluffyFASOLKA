@@ -212,15 +212,20 @@ function stCard(o) {
     stChip(cx, cy, o.cheese ? (o.won ? "+" : "do ") + o.cheese : "", th, F, () => (ctx.scale(0.62, 0.62), drawCheese(0, 0, 1)), 13, 70, lock) + 5;
   const hats = o.hats || [];
   hats.forEach((hd, k) => {
-    const left = right - cx - (hats.length - 1 - k) * 27;
+    const left = right - cx - (hats.length - 1 - k) * 33;
     if (left < 22) return;
-    const nm = (HD[hd.id] ? HD[hd.id].n : hd.id) + (hd.perf ? " (bez strat)" : ""),
+    const nm = HD[hd.id] ? HD[hd.id].n : hd.id,
       ico = () => {
         ctx.save();
-        ctx.translate(0, 3);
-        ctx.scale(0.19, 0.19);
+        ctx.translate(0, 4);
+        ctx.scale(0.3, 0.3);
         hatShape(hd.id);
         ctx.restore();
+        // czapka za wygraną bez strat: złota gwiazdka
+        if (hd.perf) {
+          ctx.fillStyle = th.gold;
+          stStar(-7, -5, 4.2);
+        }
         if (hd.got) {
           ctx.fillStyle = th.ok;
           circ(6, -5, 4);
@@ -235,7 +240,7 @@ function stCard(o) {
       };
     // przy kilku czapkach nazwę ma tylko ostatnia, jeśli starczy miejsca
     const showName = k === hats.length - 1 && left > 60;
-    cx += stChip(cx, cy, showName ? nm : "", th, F, ico, 16, left, lock) + 5;
+    cx += stChip(cx, cy, showName ? nm : "", th, F, ico, 20, left, lock) + 5;
   });
 }
 // kolory kart dla obu trybów
