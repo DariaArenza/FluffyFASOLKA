@@ -127,6 +127,7 @@ function tdSpawn(type, from, mul) {
       t: type,
       hp,
       max: hp,
+      gm: mul && mul < 1 ? mul : 0,
       sp: def.sp * (1 + 0.025 * n),
       d: from ? Math.max(0, from.d - 4 - 9 * Math.random()) : 0,
       seg: 0,
@@ -177,6 +178,7 @@ function tdStartWave() {
   tdVendBye(0); // borsuk odpływa, gdy zaczyna się fala (56)
   TD.gateFx = 1;
   for (const w of TD.towers) (w.fresh = 0), (w.fn = 0);
+  TD.fpool = 0;
   tdFx(TD.L.gate[0], TD.L.gate[1] - 16, "#BDEFFF", 14, true);
   let tip = true;
   try {
@@ -224,9 +226,11 @@ function tdHit(e, dmg, pierce, quiet, src) {
   if (e.hp > 0) return;
   if (src) src.kills = (src.kills || 0) + 1;
   const boss = !!def.boss;
-  TD.coins += def.gold;
+  // słabsi bossowie (mniej zdrowia) dają proporcjonalnie mniej monet
+  const gold = boss && e.gm ? Math.round(def.gold * e.gm) : def.gold;
+  TD.coins += gold;
   qEvt("kill", 1);
-  tdText(e.x, e.y - 14, "+" + def.gold, "#FFE07A");
+  tdText(e.x, e.y - 14, "+" + gold, "#FFE07A");
   tdFx(e.x, e.y, boss ? "#C9B6F2" : "#DFF6FF", boss ? 26 : 9, true);
   tdSfx(boss ? "bossdie" : "pop");
   TD.joy = Math.max(TD.joy, boss ? 2.5 : 0.5);
@@ -584,7 +588,7 @@ function tdSim(dt) {
   TD.inks = [];
   qEvt("wave", 1);
   if (TD.wave >= TD.L.waves) return void tdEnd(true);
-  const bonus = 25 + 6 * TD.wave;
+  const bonus = tdWaveBonus(TD.L, TD.wave);
   TD.coins += bonus;
   const enGot = tdAddEn(1);
   TD.mode = "build";
@@ -720,7 +724,8 @@ function tdMousePower() {
 }
 // Perłopław: w czasie fali co gen s wyhodowuje kryształek energii
 function tdFarm(w, dt) {
-  const cap = tdFarmCap(w),
+  const pool = tdFarmPool() - (TD.fpool || 0), // wspólny limit wszystkich perłopławów na falę
+    cap = Math.min(tdFarmCap(w), (w.fn || 0) + pool),
     got = w.fn || 0;
   w.gen = Math.min(w.gen, tdStat(w, "gen")); // po ulepszeniu odliczanie nie może być dłuższe niż nowy czas
   if (got >= cap || (w.gen -= dt) > 0) return;
@@ -728,6 +733,7 @@ function tdFarm(w, dt) {
   w.anim = 1;
   const n = tdAddEn(Math.min(tdMaster(w) ? 2 : 1, cap - got));
   w.fn = got + n;
+  TD.fpool = (TD.fpool || 0) + n;
   if (!n) return void tdText(w.x, w.y - 30, "max ◆", "#BDEFFF");
   tdText(w.x, w.y - 30, "+" + n + "◆", "#BDEFFF");
   tdFx(w.x, w.y - 14, TDC.crys, 8, true);

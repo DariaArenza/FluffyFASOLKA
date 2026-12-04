@@ -182,7 +182,7 @@ const TD_TOWERS = {
   },
   fa: {
     n: "Perłopław",
-    d: "Farma kryształków: nie strzela, ale w czasie fali wyhodowuje energię ◆ (najwyżej 2◆ na falę).",
+    d: "Farma kryształków: nie strzela, ale w czasie fali wyhodowuje energię ◆ (najwyżej 2◆ na falę; wszystkie perłopławy razem najwyżej 6◆, z mistrzem 8◆).",
     cost: 50,
     farm: 1,
     up: [
@@ -412,8 +412,12 @@ function tdMaster(w) {
 const TD_EN_MAX = 20;
 // Perłopław daje najwyżej tyle ◆ na falę (mistrz na 8. poziomie – TD_FARM_CAP_M)
 const TD_FARM_CAP = 2,
-  TD_FARM_CAP_M = 4;
+  TD_FARM_CAP_M = 4,
+  // wszystkie perłopławy razem: najwyżej TD_FARM_POOL ◆ na falę (TD_FARM_POOL_M, gdy któryś jest mistrzem) – TD.fpool
+  TD_FARM_POOL = 6,
+  TD_FARM_POOL_M = 8;
 const tdFarmCap = (w) => (tdMaster(w) ? TD_FARM_CAP_M : TD_FARM_CAP);
+const tdFarmPool = () => (TD.towers.some((w) => TD_TOWERS[w.k].farm && tdMaster(w)) ? TD_FARM_POOL_M : TD_FARM_POOL);
 // Dodaje energię do limitu TD_EN_MAX, zwraca ile faktycznie weszło
 function tdAddEn(n) {
   const a = Math.max(0, Math.min(n, TD_EN_MAX - TD.en));
@@ -454,11 +458,12 @@ const TD_EN = {
 const TD_EORD = ["fish", "shrimp", "eel", "shark", "puff", "jelly", "octo", "crab", "hermit", "turtle", "horse", "ray", "boss", "kraken"];
 // Mnożnik zdrowia stwora t w fali o indeksie n: rośnie z falami (na długich mapach coraz szybciej).
 // Boss: liczony od długości mapy, a w połowie mapy (boss środka) słabszy.
+// TD_HPQ – wzrost zdrowia po 9. fali; mapa może mieć własny (pole hpq w TD_LEVELS – długie mapy rosną szybciej)
 let TD_HPQ = 0.02;
 function tdHpMul(L, t, n) {
   if (TD_EN[t].boss) return L.bossMul * L.hpMul * (1 + 0.06 * L.waves) * (0.35 + (0.65 * (n + 1)) / L.waves);
   const late = Math.max(0, n - 8);
-  return L.hpMul * (1 + 0.17 * n + TD_HPQ * late * late);
+  return L.hpMul * (1 + 0.17 * n + (L.hpq || TD_HPQ) * late * late);
 }
 // Miny: dmg rośnie z mapą i falą, trafione stwory są oszołomione (spowolnione) przez stun s
 const TD_MINE = { cost: 30, dmg: 150, r: 50, stun: 2 },
@@ -680,6 +685,7 @@ const TD_LEVELS = [
     diff: 4,
     waves: 35,
     hpMul: 2.1,
+    hpq: 0.022,
     bossMul: 1,
     coins: 170,
     lives: 20,
@@ -747,6 +753,7 @@ const TD_LEVELS = [
     diff: 5,
     waves: 40,
     hpMul: 2.2,
+    hpq: 0.0245,
     bossMul: 1,
     coins: 170,
     lives: 20,
@@ -837,7 +844,21 @@ const TD_BOSS_FROM = 10,
   TD_BOSS_MAX = 4, // najwyżej tylu bossów naraz
   TD_BOSS_END = 5, // tyle fal przed ostatnią to „finał” – bossowie w każdej fali
   TD_BOSS_FINAL = [1, 2, 2, 3, 3], // dodatkowi (słabsi) bossowie w ostatniej fali każdej mapy
-  TD_BOSS_WEAK = 0.55; // dodatkowi bossowie (drugi i kolejni w fali) mają tyle zdrowia co pełny boss
+  TD_BOSS_WEAK = 0.55, // dodatkowi bossowie (drugi i kolejni w fali) mają tyle zdrowia co pełny boss
+  // od TD_CROWD_FROM fali (bez ostatniej) słabsi bossowie płyną też w tłumie zwykłych stworów:
+  // 1 + co TD_CROWD_EVERY fal jeszcze jeden, najwyżej TD_CROWD_MAX, każdy z TD_CROWD_HP zdrowia pełnego bossa
+  TD_CROWD_FROM = 20,
+  TD_CROWD_EVERY = 6,
+  TD_CROWD_MAX = 3,
+  TD_CROWD_HP = 0.45;
+function tdCrowdBoss(L, w) {
+  return w >= TD_CROWD_FROM && w < L.waves ? Math.min(TD_CROWD_MAX, 1 + Math.floor((w - TD_CROWD_FROM) / TD_CROWD_EVERY)) : 0;
+}
+// Premia za falę: do połowy mapy +6 za każdą falę, potem tylko +2
+function tdWaveBonus(L, w) {
+  const h = Math.floor(L.waves / 2);
+  return 25 + 6 * Math.min(w, h) + 2 * Math.max(0, w - h);
+}
 function tdBossCount(L, w) {
   if (w < TD_BOSS_FROM || w >= L.waves) return 0;
   const n = Math.floor((w - TD_BOSS_FROM) / TD_BOSS_EVERY) + 1; // bossowie ostatniej (lub tej) fali z bossami
@@ -868,6 +889,8 @@ function tdWave(L, n) {
   for (let t = cnt(F[7], 4, 0); t > 0; t--) groups.push([["turtle", 1.6]]);
   for (let t = cnt(F[8], 3, 0); t > 0; t--) groups.push([["shark", 1.4]]);
   for (let t = cnt(F[9], 3, 0); t > 0; t--) groups.push([["hermit", 1.3]]);
+  // od 20. fali słabsi bossowie płyną w tłumie (tasowani razem z grupami)
+  for (let t = tdCrowdBoss(L, w); t > 0; t--) groups.push([["boss", 1.6, TD_CROWD_HP]]);
   // fala specjalna: dodatkowe grupy jednego rodzaju
   const more = (k, n, f) => {
     for (let t = 0; t < n; t++) groups.push(f());
@@ -911,7 +934,8 @@ function tdWave(L, n) {
   const tight = Math.max(0.6, 1 - 0.012 * n);
   for (const e of out) e[1] *= tight;
   out.length && (out[0][1] = 0.6);
-  out.theme = bossN > 1 ? `Bossowie: ${bossN}!` : mid ? "Boss: " + TD_EN[mid[1]].n + "!" : bossN ? "Boss: " + TD_EN.boss.n + "!" : theme >= 0 ? TD_THEMES[theme] : "";
+  const crowd = tdCrowdBoss(L, w);
+  out.theme = !bossN && !mid && crowd && theme < 0 ? (crowd > 1 ? `Bossowie w tłumie: ${crowd}!` : "Boss w tłumie!") : bossN > 1 ? `Bossowie: ${bossN + crowd}!` : mid ? "Boss: " + TD_EN[mid[1]].n + "!" : bossN ? "Boss: " + TD_EN.boss.n + "!" : theme >= 0 ? TD_THEMES[theme] : "";
   return out;
 }
 // Zapis postępu: unl – ile map odblokowanych, best – najwięcej pokonanych fal, won/perf – wygrane / bez straty życia
