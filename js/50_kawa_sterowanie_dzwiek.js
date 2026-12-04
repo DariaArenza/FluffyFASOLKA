@@ -252,11 +252,9 @@ function kwMusicTick() {
       // miękki akord pod spodem
       o === 0 && ch.forEach((n) => noteAt(fq(n + 12), t, s16 * 15, 0.005 * vol, "sine", 0, musBus, 0.25));
       // melodia (boss: gwizdek + ostrzejsza oktawa wyżej)
-      if (boss) mPhrase(mel, o, (f, tt, d) => (kwWhistle(f * tm, tt, d, 0.024), mMarimba(f * tm * 2, tt, 0.012, 0.3)), t, s16);
-      else {
-        mPhrase(mel, o, (f, tt, d) => kwLeadNote(M.lead, f * tm, tt, d, 0.022 * vol), t, s16);
-        full && barN % 8 >= 4 && mPhrase(mel, o, (f, tt) => mMarimba(f * tm * 2, tt, 0.011), t, s16);
-      }
+      // (bez wysokiej marimby oktawę nad melodią – jej ostre „pyk” raniło uszy)
+      if (boss) mPhrase(mel, o, (f, tt, d) => kwWhistle(f * tm, tt, d, 0.024), t, s16);
+      else mPhrase(mel, o, (f, tt, d) => kwLeadNote(M.lead, f * tm, tt, d, 0.022 * vol), t, s16);
       // dzwoneczki (wafle, noc): góra akordu dwie oktawy wyżej
       M.bell && !boss && (o === 0 || o === 10) && noteAt(fq(ch[2] + 24), t, s16 * 4, 0.007 * vol, "sine", 0, musBus, 0.003);
       if (boss) {
