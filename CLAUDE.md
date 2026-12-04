@@ -27,7 +27,7 @@ Ten plik czyta Claude na początku pracy. Dzięki niemu otwiera tylko potrzebne 
 | `js/04_stan_zapis.js` | stan menu, podpowiedzi, zapis i wczytywanie postępu, reset poziomu |
 | `js/05_generowanie_mapy.js` | budowanie wiśniowego ogrodu, generowanie mapy, warstwy paralaksy, motyle, ptaki, drzewa i wodospady po bokach |
 | `js/06_gracz_fizyka.js` | myszka P, grawitacja, skok, prędkości, kamera camY, cząsteczki |
-| `js/07_dzwieki_muzyka.js` | dźwięki (sfx), muzyka obu biomów, tło dźwiękowe, wibracje; audioWake – wyciszenie w tle i wznowienie dźwięku po powrocie do karty/aplikacji |
+| `js/07_dzwieki_muzyka.js` | dźwięki (sfx), głośność kanałów (VOLS, setVol – suwaki w Ustawieniach, `fasolka_vol_<kanał>`; volUI w `09`, obsługa w `10`), muzyka obu biomów, tło dźwiękowe, wibracje; audioWake – wyciszenie w tle i wznowienie dźwięku po powrocie do karty/aplikacji |
 | `js/08_sterowanie.js` | klawiatura i dotyk |
 | `js/09_menu_wyzwanie.js` | menu, zmiana biomu, krzyżyk ✕ w rogu okienek (`.cardX` – klika ich przycisk Zamknij, który jest schowany w `style.css`; nowe okienko dopisz do listy na końcu pliku i do reguły w CSS), strona Biomy (renderBiomes: BIO_MINI, BIO_DESC, grupy BIO_GROUPS), karta biomu na stronie Graj (#curBio), przełączniki, tryb wyzwania, szafa, kod zapisu |
 | `js/10_logika_gry.js` | cząsteczki (burst), śmierć, główna aktualizacja gry update(), wygrana |

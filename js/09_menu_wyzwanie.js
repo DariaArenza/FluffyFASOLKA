@@ -105,6 +105,18 @@ function setMist(t) {
     ? started && ((mist.on = !0), (mist.y = Math.max(P.y + 0.92 * VH, cp.y + P.h + 300)))
     : ((mist.on = !1), (mist.y = 2820));
 }
+// Suwaki głośności (Ustawienia → Dźwięk): wartość, procent i przygaszenie, gdy kanał jest wyłączony
+function volUI() {
+  [["Sfx", "sfx", sfxOff], ["Mus", "mus", musOff], ["Amb", "amb", ambOff]].forEach(([k, n, off]) => {
+    const r = $("v" + k);
+    if (!r) return;
+    const p = Math.round(100 * VOLS[n]);
+    (document.activeElement !== r && (r.value = p),
+      ($("v" + k + "N").textContent = p + "%"),
+      r.style.setProperty("--p", p + "%"),
+      $("vr" + k).classList.toggle("off", !!off));
+  });
+}
 function setAudio(t, l) {
   "sfx" === t ? (sfxOff = l) : "mus" === t ? (musOff = l) : (ambOff = l);
   try {
@@ -171,7 +183,8 @@ function refreshMenu() {
     setTog("bSfx", !sfxOff),
     ($("sfxIc").innerHTML = sfxOff ? ICO.sndOff : ICO.sndOn),
     setTog("bMus", !musOff),
-    setTog("bAmb", !ambOff));
+    setTog("bAmb", !ambOff),
+    volUI());
   let t = null;
   try {
     t = localStorage.getItem("fasolka_best" + SK);
