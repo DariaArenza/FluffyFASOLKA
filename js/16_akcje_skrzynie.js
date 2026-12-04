@@ -434,3 +434,180 @@ function drawChest(t, l, e, c) {
     r(4, -64, 1.6 + 0.8 * o),
     ctx.restore());
 }
+
+// Wiewiórka w nowych biomach (sklepikarka na polanie w grzybach, nurek w twierdzy) – flat-lay bez konturu, patrzy w lewo.
+// (x, y) = miejsce pod łapkami, s = skala. o.happy – oczy-łuki i przechylona główka, o.scarf – lawendowa chustka.
+// Głowa ma środek w (-6, -26) i mieści się w kuli o promieniu 15 – tam rysuje się hełm nurka (tdDiver w 26d).
+const SQ = { fur: "#D9803F", furD: "#B9612C", furL: "#EFA466", cream: "#F8E1C0", creamD: "#EDC796", ear: "#F2A9A0", nose: "#6E3B2E", eye: "#2E2A36" };
+function sqNew(x, y, s, o) {
+  o = o || {};
+  const C = SQ,
+    br = 0.6 * Math.sin(2.2 * T), // oddech
+    sw = 0.07 * Math.sin(1.6 * T); // kołysanie ogona
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(s, s);
+  // --- ogon: puszysty, z falbanką kępek i jaśniejszym środkiem ---
+  ctx.save();
+  ctx.translate(4, -6);
+  ctx.rotate(sw);
+  ctx.translate(-4, 6);
+  const tail = (k, c) => {
+    ctx.save();
+    ctx.translate(15, -27);
+    ctx.scale(k, k);
+    ctx.translate(-15, 27);
+    ctx.fillStyle = c;
+    ctx.beginPath();
+    ctx.moveTo(3, -4);
+    ctx.bezierCurveTo(26, -2, 31, -22, 23, -33);
+    ctx.bezierCurveTo(17, -42, 21, -51, 10, -51);
+    ctx.bezierCurveTo(1, -51, -1, -42, 6, -40);
+    ctx.bezierCurveTo(12, -37, 14, -29, 9, -21);
+    ctx.bezierCurveTo(5, -15, 3, -11, 0, -8);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  };
+  tail(1, C.furD);
+  tail(0.82, C.fur);
+  // pasma futra wzdłuż ogona
+  ctx.strokeStyle = C.furL;
+  ctx.lineCap = "round";
+  ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  ctx.moveTo(14, -10);
+  ctx.quadraticCurveTo(24, -18, 20, -31);
+  ctx.stroke();
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.moveTo(18, -36);
+  ctx.quadraticCurveTo(16, -45, 9, -46);
+  ctx.stroke();
+  ctx.strokeStyle = C.furD;
+  ctx.lineWidth = 1.1;
+  ctx.beginPath();
+  ctx.moveTo(17, -8);
+  ctx.quadraticCurveTo(25, -14, 24, -24);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(22, -33);
+  ctx.quadraticCurveTo(21, -40, 17, -43);
+  ctx.stroke();
+  ctx.restore();
+  // --- tułów, udo, łapka ---
+  ctx.fillStyle = C.fur;
+  ell(-2, -12 - br * 0.3, 10, 12 + br * 0.3);
+  ctx.fillStyle = C.furD;
+  ell(4, -6, 7.5, 6.5);
+  ctx.fillStyle = C.fur;
+  ell(3.5, -6.8, 6.4, 5.4);
+  ctx.fillStyle = C.furD;
+  ell(-5, -1.2, 6.5, 2.4);
+  ctx.fillStyle = C.fur;
+  ell(-5.5, -1.8, 5.2, 1.6);
+  // brzuszek
+  ctx.fillStyle = C.cream;
+  ell(-6.5, -11.5, 5.5, 8.5);
+  ctx.fillStyle = C.creamD;
+  ell(-4.5, -6.5, 3.5, 2.5);
+  // chustka pod brodą (węzeł na plecach)
+  if (o.scarf) {
+    ctx.fillStyle = "#8E6CCB";
+    ctx.beginPath();
+    ctx.moveTo(0, -19);
+    ctx.quadraticCurveTo(5, -16, 6, -11);
+    ctx.lineTo(2.5, -12);
+    ctx.quadraticCurveTo(1.5, -15, -1, -17);
+    ctx.fill();
+    ctx.fillStyle = "#A688E0";
+    rr(-14, -21, 15, 4, 2);
+    ctx.fill();
+    ctx.fillStyle = "#C4AEF0";
+    circ(-10.5, -19.2, 0.75);
+    circ(-6, -18.8, 0.75);
+    circ(-1.5, -19, 0.75);
+  }
+  // --- żołądź trzymany przy piersi: przedramię, żołądź, łapki po bokach ---
+  ctx.fillStyle = C.furD;
+  ell(-8, -13.5, 2.6, 4.2, 0.5);
+  ctx.fillStyle = "#D9A25A";
+  ell(-12, -9.8, 3.7, 4.4);
+  ctx.fillStyle = "#F0C27E";
+  ell(-13.2, -10.4, 1, 1.8, 0.3);
+  ctx.fillStyle = "#8A5A3A";
+  ctx.beginPath();
+  ctx.arc(-12, -12.6, 4.2, Math.PI, 0);
+  ctx.fill();
+  ctx.fillStyle = "rgba(255,255,255,.22)";
+  circ(-13.8, -13.8, 0.6);
+  circ(-11.4, -14.6, 0.6);
+  circ(-9.6, -13.6, 0.6);
+  ctx.fillStyle = C.fur;
+  ell(-15.6, -10.4, 1.7, 2.2, 0.2);
+  ell(-8.6, -10.2, 1.8, 2.3, -0.2);
+  // --- głowa ---
+  ctx.save();
+  if (o.happy) (ctx.translate(-5, -19), ctx.rotate(-0.12), ctx.translate(5, 19));
+  const ear = (ex, ey, r, col) => {
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.moveTo(ex - 3.6, ey + 3);
+    ctx.quadraticCurveTo(ex - 2.5 + r, ey - 7, ex + r, ey - 9);
+    ctx.quadraticCurveTo(ex + 3.5 + r * 0.5, ey - 4, ex + 3.6, ey + 3);
+    ctx.fill();
+  };
+  const tw = Math.sin(0.9 * T) > 0.96 ? -0.8 : 0; // drgnięcie ucha
+  ear(-1, -31, 1, C.furD);
+  ctx.fillStyle = C.fur;
+  circ(-6, -26, 9);
+  // policzek i pyszczek
+  ctx.fillStyle = C.cream;
+  ell(-11.5, -22.6, 5.6, 4.4);
+  ctx.fillStyle = C.fur;
+  ell(-5, -33.5, 4, 2.2, -0.2);
+  ear(-8, -32 + tw, -1, C.fur);
+  ctx.fillStyle = C.ear;
+  ell(-8.6, -35 + tw, 1.4, 3, -0.15);
+  // pędzelki na uszach
+  ctx.fillStyle = C.furD;
+  ell(-9.4, -41.5 + tw, 1.2, 2.4, -0.3);
+  ell(0.6, -40.5, 1.1, 2.2, 0.3);
+  // grzywka
+  ctx.fillStyle = C.furL;
+  ell(-3, -33, 2.6, 1.4, -0.4);
+  // oczko
+  const blink = !o.happy && Math.sin(1.3 * T + 0.7) > 0.985;
+  if (o.happy) {
+    ctx.strokeStyle = C.eye;
+    ctx.lineWidth = 1.3;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.arc(-9.8, -26.2, 2, Math.PI * 1.15, Math.PI * 1.85);
+    ctx.stroke();
+  } else if (blink) {
+    ctx.fillStyle = C.eye;
+    rr(-11.8, -26.8, 4, 1, 0.5);
+    ctx.fill();
+  } else {
+    ctx.fillStyle = C.eye;
+    ell(-10, -26.8, 2.1, 2.6);
+    ctx.fillStyle = "#fff";
+    circ(-10.7, -27.8, 0.85);
+    circ(-9.3, -25.6, 0.4);
+  }
+  // nosek, buzia, rumieniec
+  ctx.fillStyle = C.nose;
+  ell(-16.4, -24, 1.5, 1.15);
+  ctx.strokeStyle = C.nose;
+  ctx.lineWidth = 0.8;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(-15.8, -22.6);
+  ctx.quadraticCurveTo(-14.6, -20.8, -13, -21.8);
+  ctx.stroke();
+  ctx.fillStyle = "rgba(255,130,130,.4)";
+  ell(-8.5, -21.8, 2.4, 1.4);
+  ctx.restore();
+  ctx.restore();
+}

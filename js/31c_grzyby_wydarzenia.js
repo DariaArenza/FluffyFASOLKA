@@ -206,7 +206,7 @@ function glSquirrel(p) {
   const here = P.onG && P.plat === p,
     u = p.sqT ? (T - p.sqT) / 0.45 : 1, // podskok radości po zakupie
     hop = u < 1 ? -7 * Math.sin(Math.PI * u) : 0;
-  (ctx.save(), ctx.translate(glSqX(p), p.y - 10 + hop), p.house > 0 && ctx.scale(-1, 1), sqOrig(0, 0, 0.8, here), ctx.restore());
+  (ctx.save(), ctx.translate(glSqX(p), p.y - 10 + hop), p.house > 0 && ctx.scale(-1, 1), sqNew(0, 0, 0.78, { happy: here || u < 1, scarf: 1 }), ctx.restore());
 }
 function glShopUpd(t) {
   for (const o of GL.shop)
