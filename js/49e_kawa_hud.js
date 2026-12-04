@@ -169,42 +169,31 @@ function kwHint() {
 // ---------- wybór etapu ----------
 function kwDrawSelect() {
   const n = KW_STAGES.length,
-    cardW = Math.min(VW - 24, 330),
-    cardH = Math.max(80, Math.min(104, (VH - 130) / n - 8)),
-    gap = 8,
-    top = Math.max(108, (VH - (n * cardH + (n - 1) * gap)) / 2 + 30),
-    x = (VW - cardW) / 2;
-  ctx.font = KWF(900, 22);
-  const tw = ctx.measureText("Kraina kawy").width + 50;
-  ((ctx.fillStyle = KWC.uiSh), rr((VW - tw) / 2, 40, tw, 58, 20), ctx.fill(), (ctx.fillStyle = KWC.ui), rr((VW - tw) / 2, 37, tw, 58, 20), ctx.fill());
-  ((ctx.textAlign = "center"), (ctx.fillStyle = KWC.uiT), ctx.fillText("Kraina kawy", VW / 2, 64));
-  ((ctx.font = KWF(600, 11.5)), (ctx.fillStyle = KWC.uiS), ctx.fillText("Fasolka leci filiżanką! Wybierz etap:", VW / 2, 83));
+    done = KW_STAGES.filter((_, i) => KWS.won[i]).length,
+    nextI = KW_STAGES.findIndex((_, i) => i < KWS.unl && !KWS.won[i]);
+  stHeader("Kraina kawy", `Fasolka leci filiżanką! · ukończone ${done}/${n}`, ST_KW, KWF);
+  const Ly = stLayout(n);
   KW_STAGES.forEach((L, i) => {
-    const y = top + i * (cardH + gap),
-      open = i < KWS.unl,
-      tx = x + 92;
-    ctx.globalAlpha = open ? 1 : 0.62;
-    ((ctx.fillStyle = KWC.uiSh), rr(x, y + 3, cardW, cardH, 18), ctx.fill(), (ctx.fillStyle = KWC.ui), rr(x, y, cardW, cardH, 18), ctx.fill());
-    // emblemat: tło etapu w kółku z bossem
-    const ex = x + 46,
-      ey = y + cardH / 2,
-      er = Math.min(36, cardH / 2 - 6),
-      g = ctx.createLinearGradient(0, ey - er, 0, ey + er);
-    (g.addColorStop(0, L.sky[0]), g.addColorStop(1, L.sky[2]));
-    ((ctx.fillStyle = g), circ(ex, ey, er));
-    (ctx.save(), ctx.beginPath(), ctx.arc(ex, ey, er, 0, 6.283), ctx.clip(), ctx.translate(ex, ey + 4), ctx.scale(er / 110, er / 110));
-    const fake = { k: L.boss, ph: 0, hit: 0, dead: 0 };
-    KW_BDRAW[L.boss](fake, CALM ? 0 : T);
-    ctx.restore();
-    ((ctx.textAlign = "left"), (ctx.fillStyle = KWC.uiT), (ctx.font = KWF(900, 15)), ctx.fillText(L.n, tx, y + 24));
-    ((ctx.fillStyle = KWC.uiS), (ctx.font = KWF(600, 10.5)), ctx.fillText(L.sub, tx, y + 39, cardW - 100));
-    for (let s = 0; s < 5; s++) ((ctx.fillStyle = s < L.diff ? "#F7B84A" : "#EBDDD6"), kwSpark(tx + 6 + 12 * s, y + 53, 6));
-    ((ctx.fillStyle = KWC.uiT), (ctx.font = KWF(700, 10.5)), ctx.fillText(`rekord: ${KWS.best[i] || 0}/${KW_WAVES} fal`, tx + 66, y + 57));
-    const hat = KW_HATS.find((h) => h.lv === i),
-      line = !open ? "🔒 Ukończ poprzedni etap" : KWS.won[i] ? (KWS.perf[i] ? "✓ ukończony ★ bez strat" : "✓ ukończony") : `Nagroda: ok. ${KW_WAVES * KW_PERWAVE + (KW_WIN[i] || 10)} sera`;
-    ((ctx.font = KWF(700, 10.5)), (ctx.fillStyle = !open ? KWC.uiT : KWS.won[i] ? "#5E9E4E" : KWC.uiS), ctx.fillText(line + (hat && HD[hat.id] ? ` · 🎩 ${HS.disc[hat.id] ? "✓" : HD[hat.id].n}` : ""), tx, y + 74, cardW - 100));
-    ctx.globalAlpha = 1;
-    open && KWui.push({ x, y, w: cardW, h: cardH, fn: () => (kwStart(i), kwSfx("wave")) });
+    const y = Ly.top + i * (Ly.h + Ly.gap),
+      open = i < KWS.unl;
+    stCard({
+      x: Ly.x, y, w: Ly.w, h: Ly.h, i, th: ST_KW, F: KWF,
+      name: L.n, sub: L.sub, diff: L.diff, best: KWS.best[i] || 0, total: KW_WAVES,
+      lock: !open, won: !!KWS.won[i], perf: !!KWS.perf[i], next: i === nextI,
+      cheese: KW_WAVES * KW_PERWAVE + (KW_WIN[i] || 10),
+      hats: KW_HATS.filter((h) => h.lv === i && HD[h.id]).map((h) => ({ id: h.id, got: !!HS.disc[h.id] })),
+      lockTxt: "Ukończ poprzedni etap",
+      // emblemat: niebo etapu w kółku z bossem
+      emblem: (ex, ey, er) => {
+        const g = ctx.createLinearGradient(0, ey - er, 0, ey + er);
+        (g.addColorStop(0, L.sky[0]), g.addColorStop(1, L.sky[2]));
+        ((ctx.fillStyle = g), ctx.fillRect(ex - er, ey - er, 2 * er, 2 * er));
+        (ctx.save(), ctx.translate(ex, ey + 4), ctx.scale(er / 110, er / 110));
+        KW_BDRAW[L.boss]({ k: L.boss, ph: 0, hit: 0, dead: 0 }, CALM || !open ? 0 : T);
+        ctx.restore();
+      },
+    });
+    open && KWui.push({ x: Ly.x, y, w: Ly.w, h: Ly.h, fn: () => (kwStart(i), kwSfx("wave")) });
   });
 }
 // ---------- ekran końca ----------

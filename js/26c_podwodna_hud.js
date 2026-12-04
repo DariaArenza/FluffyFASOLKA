@@ -690,95 +690,37 @@ function tdLevelEmblem(i, x, y) {
   ctx.restore();
 }
 function tdDrawSelect() {
-  // przy pięciu mapach karty są niższe (bez linijki z czapkami), żeby wszystkie zmieściły się na ekranie
+  // wygląd kart wspólny z Krainą kawy: stHeader/stCard w 52_karty_etapow.js
   const n = TD_LEVELS.length,
-    cardW = Math.min(VW - 24, 330),
-    full = 110 + n * 132 <= VH,
-    cardH = full ? 118 : Math.max(84, Math.min(118, (VH - 120) / n - 8)),
-    gap = full ? 14 : 8,
-    top = Math.max(110, (VH - (n * cardH + (n - 1) * gap)) / 2 + 24),
-    x = (VW - cardW) / 2,
-    sy = cardH / 118;
-  // tytuł na jasnej tabliczce
-  ctx.font = TDF(900, 22);
-  const tw = ctx.measureText("Podwodna twierdza").width + 44;
-  ctx.fillStyle = TDUI.shadow;
-  rr((VW - tw) / 2, 40, tw, 58, 20);
-  ctx.fill();
-  ctx.fillStyle = TDUI.card;
-  rr((VW - tw) / 2, 37, tw, 58, 20);
-  ctx.fill();
-  ctx.textAlign = "center";
-  ctx.fillStyle = TDUI.title;
-  ctx.fillText("Podwodna twierdza", VW / 2, 64);
-  ctx.font = TDF(600, 11.5);
-  ctx.fillStyle = TDUI.sub;
-  ctx.fillText("Fasolka strzeże kryształu. Wybierz mapę:", VW / 2, 83);
+    done = TD_LEVELS.filter((_, i) => TDS.won[i]).length,
+    nextI = TD_LEVELS.findIndex((_, i) => i < TDS.unl && !TDS.won[i]);
+  stHeader("Podwodna twierdza", `Fasolka strzeże kryształu · wygrane ${done}/${n}`, ST_TD, TDF);
+  const Ly = stLayout(n);
   TD_LEVELS.forEach((L, i) => {
-    const y = top + i * (cardH + gap),
-      open = i < TDS.unl,
-      tx = x + 86;
-    ctx.globalAlpha = open ? 1 : 0.65;
-    ctx.fillStyle = TDUI.shadow;
-    rr(x, y + 3, cardW, cardH, 18);
-    ctx.fill();
-    ctx.fillStyle = TDUI.card;
-    rr(x, y, cardW, cardH, 18);
-    ctx.fill();
-    ctx.save();
-    ctx.translate(x + 44, y + cardH / 2 - 13 * sy);
-    ctx.scale(Math.min(1, sy + 0.1), Math.min(1, sy + 0.1));
-    tdLevelEmblem(i, 0, 0);
-    ctx.restore();
-    ctx.textAlign = "left";
-    ctx.fillStyle = TDUI.title;
-    ctx.font = TDF(900, 16);
-    ctx.fillText(L.name, tx, y + 26);
-    ctx.fillStyle = TDUI.sub;
-    ctx.font = TDF(600, 11);
-    ctx.fillText(L.sub, tx, y + 42);
-    for (let s = 0; s < 5; s++) {
-      ctx.fillStyle = s < L.diff ? "#F7B84A" : "#E2DCF2";
-      tdStar(tx + 6 + 12 * s, y + 56, 5.4);
-    }
-    ctx.fillStyle = TDUI.text;
-    ctx.font = TDF(700, 11);
-    ctx.fillText(`Fale: ${L.waves} · rekord: ${TDS.best[i] || 0}/${L.waves}`, tx + 68, y + 60, cardW - 160);
-    const hats = TD_HATS.filter((h) => h.lv === i),
-      prize = `Nagroda: do ${L.waves * L.perWave + L.winBonus} sera`;
-    if (!full) {
-      // niska karta: jedna linijka – blokada, wygrana albo nagroda, a do tego liczba czapek
-      const got = hats.filter((h) => HS.disc[h.id]).length,
-        hatTxt = hats.length ? ` · czapki ${got}/${hats.length}` : "";
-      ctx.font = TDF(700, 10.5);
-      ctx.fillStyle = !open ? TDUI.text : TDS.won[i] ? TDUI.accD : TDUI.sub;
-      ctx.fillText(!open ? "🔒 Wygraj poprzednią mapę" : (TDS.won[i] ? (TDS.perf[i] ? "✓ wygrana ★ bez strat" : "✓ wygrana") : prize) + hatTxt, tx, y + 76, cardW - 96);
-    } else {
-      ctx.font = TDF(600, 10.5);
-      ctx.fillStyle = TDUI.sub;
-      ctx.fillText(prize, tx, y + 78);
-      if (hats.length) {
-        ctx.fillStyle = TDUI.violetD;
-        ctx.fillText(hats.map((h) => (HS.disc[h.id] ? "✓ " : "") + (HD[h.id] ? HD[h.id].n : h.id) + (h.k === "perf" ? " (bez strat)" : "")).join(" · "), tx, y + 93, cardW - 96);
-      }
-      if (TDS.won[i]) {
-        ctx.fillStyle = TDUI.accD;
-        ctx.font = TDF(800, 11);
-        ctx.fillText(TDS.perf[i] ? "✓ wygrana ★ bez strat" : "✓ wygrana", tx, y + 108);
-      }
-      if (!open) {
-        ctx.fillStyle = TDUI.text;
-        ctx.font = TDF(700, 11);
-        ctx.fillText("🔒 Wygraj poprzednią mapę", tx, y + 108);
-      }
-    }
-    ctx.globalAlpha = 1;
+    const y = Ly.top + i * (Ly.h + Ly.gap),
+      open = i < TDS.unl;
+    stCard({
+      x: Ly.x, y, w: Ly.w, h: Ly.h, i, th: ST_TD, F: TDF,
+      name: L.name, sub: L.sub, diff: L.diff, best: TDS.best[i] || 0, total: L.waves,
+      lock: !open, won: !!TDS.won[i], perf: !!TDS.perf[i], next: i === nextI,
+      cheese: L.waves * L.perWave + L.winBonus,
+      hats: TD_HATS.filter((h) => h.lv === i).map((h) => ({ id: h.id, got: !!HS.disc[h.id], perf: h.k === "perf" })),
+      lockTxt: "Wygraj poprzednią mapę",
+      // emblemat rysowany w rozmiarze 30 i skalowany do kółka karty
+      emblem: (ex, ey, er) => {
+        ctx.save();
+        ctx.translate(ex, ey);
+        ctx.scale(er / 30, er / 30);
+        tdLevelEmblem(i, 0, 0);
+        ctx.restore();
+      },
+    });
     if (open)
       TDui.push({
-        x,
+        x: Ly.x,
         y,
-        w: cardW,
-        h: cardH,
+        w: Ly.w,
+        h: Ly.h,
         fn: () => {
           tdStart(i);
           tdSfx("build");

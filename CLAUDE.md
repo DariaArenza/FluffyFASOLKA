@@ -91,6 +91,7 @@ Ten plik czyta Claude na początku pracy. Dzięki niemu otwiera tylko potrzebne 
 | `js/49e_kawa_hud.js` | Kraina kawy: HUD (serca, ser, ziarna, pasek fali/bossa), dolny pasek z przyciskiem Wybuchu espresso (KWui), wybór etapu (kwDrawSelect), ekran końca (kwDrawEnd), drawKW |
 | `js/50_kawa_sterowanie_dzwiek.js` | Kraina kawy: dotyk (kwDown/kwMove/kwUp – statek idzie za palcem względnie), klawisze kwKey, kwMenuInfo, dźwięki kwSfx, muzyka kwMusicTick, otoczenie kwAmbTick |
 | `js/51_zasady_ksiazka.js` | okno Zasady gry jako książka: rulesOpen (wołane z przycisku w `09`) dzieli wiersze `.rrow` aktualnej listy i `#rkeysBox` na strony wg wysokości kartki (rbPaginate), kartkowanie strzałkami ‹ ›, palcem i klawiszami (rbTurn); okładka i gałązki w rogach wg biomu (`.rbook[data-b]` w `style.css`, RB_SPRIG) |
+| `js/52_karty_etapow.js` | wspólny wygląd ekranów wyboru etapu w Krainie kawy (kwDrawSelect w `49e`) i Podwodnej twierdzy (tdDrawSelect w `26c`): tabliczka z postępem (stHeader), układ kolumny od y=136 pod przyciskami menu (stLayout), nieprzezroczysta karta (stCard – emblemat z numerem, kłódka, znaczek ✓/★/„Graj ▶”, pasek rekordu fal, pigułki nagród: ser i ikonki czapek hatShape), kolory ST_KW / ST_TD |
 | `js/99_start.js` | uruchomienie gry i pętla loop() |
 | `img/tlo_lawenda.webp` | tło z referencji – lawendowy biom (30%, paralaksa) |
 | `img/tlo_wisnia.webp` | tło z referencji – wiśniowy ogród (40%, paralaksa) |
