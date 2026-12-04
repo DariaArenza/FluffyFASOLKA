@@ -293,6 +293,7 @@ function openVendor(stock) {
 }
 function closeVendor() {
   if (4 === BI) return ((VEND = null), void kwVendBye(1)); // statek borsuka w Krainie kawy odlatuje
+  if (2 === BI) return ((VEND = null), void tdVendBye(1)); // borsuk-nurek w Podwodnej twierdzy odpływa
   ((VEND = null),
     (playT = T - 8),
     VENDOR &&
