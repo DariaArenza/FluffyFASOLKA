@@ -250,13 +250,14 @@ const KW_HATS = [
 // zdrowie bossa) i nagrody w serze. Zapis: KWS.hwon / KWS.hbest, przełącznik na ekranie wyboru: KWS.hm.
 const KW_HARD = { hp: 1.5, fire: 1.35, dive: 1.25, shot: 1.12, boss: 1.35, cheese: 1.5 };
 // ---------- muzyka etapów ----------
-// tr – przesunięcie tonacji (półtony), st – długość ósemki (s), lead – barwa melodii, bell – dzwoneczki nad akordem
+// tr – przesunięcie tonacji (półtony), st – długość ósemki (s), lead – głos melodii (kwLeadNote w 50:
+// flet, marimba, sax, trabka, wibrafon), bell – dzwoneczki nad akordem
 const KW_MUS = [
-  { tr: 0, st: 0.25, lead: "sine", bell: 0 },
-  { tr: 2, st: 0.235, lead: "triangle", bell: 1 },
-  { tr: -2, st: 0.26, lead: "sine", bell: 0 },
-  { tr: -3, st: 0.225, lead: "square", bell: 0 },
-  { tr: -5, st: 0.3, lead: "sine", bell: 1 },
+  { tr: 0, st: 0.25, lead: "flet", bell: 0 },
+  { tr: 2, st: 0.235, lead: "marimba", bell: 1 },
+  { tr: -2, st: 0.26, lead: "sax", bell: 0 },
+  { tr: -3, st: 0.225, lead: "trabka", bell: 0 },
+  { tr: -5, st: 0.3, lead: "wibrafon", bell: 1 },
 ];
 
 // ---------- zapis ----------
