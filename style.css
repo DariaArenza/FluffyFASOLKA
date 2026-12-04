@@ -169,13 +169,13 @@ canvas {
   position: fixed;
   top: 10px;
   z-index: 9;
-  width: 42px;
-  height: 42px;
+  width: 54px;
+  height: 54px;
   border-radius: 50%;
-  border: 2px solid #6b5a9e;
+  border: 2.5px solid #6b5a9e;
   background: #fff8ee;
   box-shadow: 0 3px 0 rgba(62, 54, 114, 0.35);
-  font-size: 19px;
+  font-size: 28px;
   line-height: 1;
   padding: 0;
   cursor: pointer;
@@ -837,7 +837,7 @@ canvas {
 }
 #menu {
   overflow: auto;
-  padding: 60px 10px 16px;
+  padding: 72px 10px 16px;
   box-sizing: border-box;
   align-items: flex-start;
 }
@@ -1134,7 +1134,7 @@ canvas {
     width: min(300px, 86vw);
   }
   #menu {
-    padding-top: 60px;
+    padding-top: 72px;
   }
   .mcolR {
     display: contents;
