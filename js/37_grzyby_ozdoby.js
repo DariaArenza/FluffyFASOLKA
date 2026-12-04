@@ -59,8 +59,8 @@ function glIsleTop(p) {
     L = fl ? x + w - 12 : x + 12, // „pierwszy” brzeg
     R = fl ? x + 12 : x + w - 12,
     dL = fl ? -1 : 1,
-    k1 = GL_KC[Math.floor(r() * 4)],
-    k2 = GL_KC[Math.floor(r() * 4)];
+    k1 = GLC.kc[Math.floor(r() * 4)],
+    k2 = GLC.kc[Math.floor(r() * 4)];
   // kępki trawy w kolorze wyspy
   (grass(L - 6 * dL, y - 1, 0.7, GLC.grassD), grass(R + 5 * dL, y - 1, 0.6, GLC.grassD));
   if (0 === v) (glMoss(L, y - 1, 1), fern(L - 3 * dL, y - 2, 15, -Math.PI / 2 - 0.5 * dL, GLC.vine), glTiny(R, y - 2, k1, 1), glMoss(R + 7 * dL, y - 1, 0.6));
@@ -90,7 +90,7 @@ function glIsleUnder(p, dep) {
       ((ctx.fillStyle = GLC.rock), ctx.beginPath(), ctx.moveTo(sx - hw, top), ctx.lineTo(sx, top), ctx.lineTo(sx + 0.5, top + len * 0.9), ctx.closePath(), ctx.fill());
     }
   } else {
-    ((ctx.strokeStyle = "#5A3F86"), (ctx.lineWidth = 2), (ctx.lineCap = "round"), ctx.beginPath());
+    ((ctx.strokeStyle = GLC.root), (ctx.lineWidth = 2), (ctx.lineCap = "round"), ctx.beginPath());
     for (let k = 0; k < 2; k++) {
       const sx = x + w * (0.35 + 0.3 * r()),
         top = y + dep * 0.85,
@@ -184,6 +184,7 @@ function glPickDraw(c) {
 
 // ---------- mieszkańcy ----------
 function glCrit(c) {
+  if ("gmoth" === c.k) return glGMoth(c);
   if ("snail" === c.k) {
     const p = c.p,
       x = p.x + c.ox,

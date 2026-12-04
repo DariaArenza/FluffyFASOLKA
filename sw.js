@@ -1,5 +1,5 @@
 // Fasolka – działanie offline. Zmień numer wersji przy każdej aktualizacji gry.
-const VERSION = 'fasolka-2.6.0';
+const VERSION = 'fasolka-2.7.0';
 const FILES = [
   './',
   './index.html',
@@ -47,6 +47,7 @@ const FILES = [
   './js/30_grzyby_dane.js',
   './js/31_grzyby_generator.js',
   './js/31b_grzyby_zbiory.js',
+  './js/31c_grzyby_wydarzenia.js',
   './js/32_grzyby_logika.js',
   './js/33_grzyby_tlo.js',
   './js/34_grzyby_wyspy.js',
@@ -54,6 +55,7 @@ const FILES = [
   './js/36_grzyby_hud_dzwiek.js',
   './js/37_grzyby_ozdoby.js',
   './js/38_grzyby_sciany.js',
+  './js/39_grzyby_strefy.js',
   './js/99_start.js'
 ];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES))); self.skipWaiting(); });

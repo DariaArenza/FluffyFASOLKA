@@ -16,7 +16,7 @@ function glCapSolid(o) {
   return "spring" === o.k || ("boom" === o.k && "cd" !== o.st) || ("tramp" === o.k && !o.lit && !o.dead);
 }
 function glHurt(dir) {
-  if (P.inv > 0 || GL.over) return;
+  if (P.inv > 0 || GL.over || glShieldHit()) return;
   (GL.hearts--, (P.inv = 1.4), (P.vx = 260 * (dir || -P.face)), (P.vy = -330), (P.onG = !1), (P.plat = null), (P.stun = 0.35), (P.boost = 0));
   (burst(P.x + 12, P.y + 11, 14, "#E07AC8", 150, 260, 40), glSfx("hurt"), buzz(30), (GL.flash = 0.35));
   GL.hearts <= 0 && glOver("hit");
@@ -41,9 +41,10 @@ function glLand(n) {
       b0 = GL.banner;
     z > GL.zone &&
       ((GL.zone = z), (GL.banner = { s: GL_ZONES[z].ico + " " + GL_ZONES[z].n, sub: "nowa strefa", t: 0 }), glSfx("zone"), buzz(20));
-    const sk = Math.min(GL_SKY.length - 1, Math.floor(n / 100));
-    Math.floor(n / 100) > Math.floor(old / 100) &&
-      ((GL.banner = { s: (sk < 3 ? "🌙 " : sk < 4 ? "🌅 " : "☀️ ") + GL_SKY[sk].n, sub: "piętro " + 100 * Math.floor(n / 100), t: 0 }), glSfx("zone"));
+    const sk = Math.min(GL_SKY.length - 1, Math.floor(n / GL_SKYF));
+    GL.banner === b0 &&
+      sk > Math.floor(old / GL_SKYF) &&
+      ((GL.banner = { s: (sk < 3 ? "🌙 " : sk < 4 ? "🌅 " : "☀️ ") + GL_SKY[sk].n, sub: "piętro " + GL_SKYF * sk, t: 0 }), glSfx("zone"));
     GL.banner === b0 && Math.floor(n / 10) > Math.floor(old / 10) && glSfx("ten");
     glMilestone(n, old);
     !GL.newBest && GLS.best > 0 && n > GLS.best && ((GL.newBest = 1), ftx.push({ x: P.x + 12, y: P.y - 30, t: 0, s: "Nowy rekord!" }), glSfx("record"));
@@ -114,7 +115,7 @@ function updateGL(t) {
       Math.abs(c.x - cx) < 17 &&
       Math.abs(c.y - cy) < 19 &&
       ((c.got = 1), GL.ch++, burst(c.x, c.y, 10, "#FFE27A", 110, 150, 30), sfx("cheese"), buzz(10), (P.joy = 0.45));
-  glExtrasUpdate(t);
+  (glExtrasUpdate(t), glShopUpd(t), glEvUpdate(t));
   // combo
   GL.comboT > 0 && (GL.comboT -= t) <= 0 && glComboEnd();
   // kamera: jedzie sama w górę (coraz szybciej), a gdy myszka jest wysoko – dogania ją
@@ -164,17 +165,17 @@ function glPlayer(t) {
         burst(P.x + 12, P.y + P.h, 10, "#F7A8D8", 120, 200, 10),
         glSfx("spring", sp.ch),
         (sp.ch = 0))
-      : ((P.vy = JV), burst(P.x + 12, P.y + P.h, 6, "#F4F0E8", 60, 200, 10), sfx("jump"));
+      : ((P.vy = JV * GL.jb), burst(P.x + 12, P.y + P.h, 6, "#F4F0E8", 60, 200, 10), sfx("jump"));
     ((P.buf = 0), (P.coy = 0), (P.onG = !1), (P.sq = -0.6), (P.on = null));
   }
-  ((P.vy += G * t * (P.vy < 0 && !c && !P.boost ? 2.2 : 1)), P.vy >= 0 && (P.boost = 0));
+  ((P.vy += G * t * (P.vy < 0 && !c && !P.boost ? 2.2 : 1) * glEvG(P.vy)), P.vy >= 0 && (P.boost = 0));
   if (lift) {
     (GL.lifting || glSfx("lift"), (P.vy -= 2700 * t), (P.vy = Math.max(P.vy, -500)), (P.boost = 1), tip("gl_lift", "Turkusowa chmura unosi w górę!"));
     Math.random() < 0.4 && parts.push({ x: pcx + 14 * (Math.random() - 0.5), y: P.y + P.h, vx: 0, vy: -80, life: 0.4, max: 0.4, c: "rgba(170,240,245,.85)", r: 2, g: 0 });
   }
   GL.lifting = lift;
   haze && (P.vy < 0 && (P.vy *= 1 - 2.6 * t), tip("gl_haze", "Szara mgiełka spowalnia – omijaj ją!"));
-  ((P.vy = Math.min(P.vy, 780)), (P.x += P.vx * t));
+  ((P.vy = Math.min(P.vy, glEvVmax())), (P.x += P.vx * t + glEvWind(t)));
   const wl = 2,
     wr = W - P.w - 2;
   (P.x < wl && ((P.x = wl), (P.vx = Math.max(0, P.vx))), P.x > wr && ((P.x = wr), (P.vx = Math.min(0, P.vx))));

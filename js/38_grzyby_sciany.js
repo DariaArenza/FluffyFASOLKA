@@ -22,8 +22,9 @@ function glWalls(s) {
     rockM = glMixAny(s.near, s.mid, 0.55),
     wall = glMixAny(s.near, "#0E0A26", 0.25 * g),
     rockL = glMixAny(s.near, s.hill, 0.6),
-    moss = glMixAny("#5FA046", s.near, 0.35),
-    mossL = glMixAny("#8FD448", s.near, 0.3);
+    zp = glZPal(GL.fl),
+    moss = glMixAny(zp.wm, s.near, 0.35),
+    mossL = glMixAny(zp.wmL, s.near, 0.3);
   for (const side of [-1, 1]) {
     const ph = side > 0 ? 2 : 0;
     (ctx.save(), side > 0 && (ctx.translate(VW, 0), ctx.scale(-1, 1)));

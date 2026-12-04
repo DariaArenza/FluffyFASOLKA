@@ -53,6 +53,14 @@ function glReset() {
     newBest: 0,
     flash: 0,
     banner: null,
+    // nowości (31c): wydarzenia, combo-świat, sklepik, tarcza, wyższy skok
+    ev: null,
+    evNext: 34 + Math.floor(14 * Math.random()),
+    evLast: "",
+    cg: 0,
+    shop: [],
+    shield: 0,
+    jb: 1,
   });
   Object.assign(P, {
     x: 70,
@@ -120,6 +128,7 @@ function glRow() {
     const p = glGladeRow(n, y);
     p.big = 0;
     GL.cheeses.push({ x: p.x + p.w * 0.5, y: y - 26, got: 0 });
+    glShopMake(p);
     return (glExtras(p, pv, "glade", n, -1), (GL.last = p), void (GL.top = y));
   }
   let w = Math.max(66, 150 - 72 * d + glR(-16, 16));
@@ -190,6 +199,9 @@ function glRow() {
     "swing" !== k && "move" !== k && GL.cheeses.push({ x: cx, y: y - 26, got: 0 });
   }
   glExtras(p, pv, k, n, hz);
+  // rozwidlenie trasy i złota ćma (31c)
+  n > 18 && n % 100 > 2 && ("isle" === k || "tramp" === k || "poison" === k) && Math.random() < 0.13 && glFork(p, n);
+  n > 10 && "isle" === k && hz < 0 && Math.random() < 0.05 && !GL.crit.some((c) => "gmoth" === c.k) && glGMothMake(p);
   ((GL.last = p), (GL.top = y));
 }
 function glGen() {
