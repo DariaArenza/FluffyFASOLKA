@@ -2,7 +2,8 @@
 // dymek z nagrodą (#qToast), kropki nowości na zakładkach menu i przycisku Albumu.
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 // Postęp liczy qEvt(rodzaj, ile) wołane z gry: cheese, combo, win (10/28), glfloor, glcombo (32), spore (31b),
-// wave, kill (25). Zadania z max: 1 liczą najlepszy wynik, pozostałe sumę. Ser trafia od razu do plecaka.
+// wave, kill (25), kwkill, kwwave (48 – Kraina kawy). Zadania z max: 1 liczą najlepszy wynik, pozostałe sumę. Ser trafia od razu do plecaka.
+// Trzecie zadanie dnia losuje się z „innych gier”: Podwodnej twierdzy albo Krainy kawy (grupy t i k).
 
 // g = grupa (p – wspinaczka, g – grzyby, t – podwodna twierdza); a = progi, r = nagrody (ten sam indeks)
 const Q_POOL = [
@@ -14,15 +15,17 @@ const Q_POOL = [
   { id: "glc", g: "g", n: "Zrób combo pięter {n} w grzybach", e: "glcombo", max: 1, a: [6, 10], r: [6, 10] },
   { id: "wav", g: "t", n: "Odeprzyj {n} fal w Podwodnej twierdzy", e: "wave", a: [4, 8], r: [6, 10] },
   { id: "kill", g: "t", n: "Pokonaj {n} morskich stworzeń", e: "kill", a: [40, 90], r: [6, 10] },
+  { id: "kwk", g: "k", n: "Zestrzel {n} kawowych stworków", e: "kwkill", a: [40, 90], r: [6, 10] },
+  { id: "kww", g: "k", n: "Przetrwaj {n} fal w Krainie kawy", e: "kwwave", a: [5, 10], r: [6, 10] },
 ];
 const Q_ALL = 10, // premia za wszystkie trzy
-  Q_GRP = { p: "🌸 wspinaczka", g: "🍄 grzyby", t: "🔱 twierdza" };
+  Q_GRP = { p: "🌸 wspinaczka", g: "🍄 grzyby", t: "🔱 twierdza", k: "☕ kawa" };
 let QS = null;
 function qMake(k) {
   const r = rng(4447 * k + 3),
     out = [];
   for (const g of ["p", "g", "t"]) {
-    const c = Q_POOL.filter((q) => q.g === g),
+    const c = Q_POOL.filter((q) => q.g === g || ("t" === g && "k" === q.g)),
       q = c[Math.floor(r() * c.length) % c.length],
       i = Math.floor(r() * q.a.length) % q.a.length;
     out.push({ id: q.id, i: i, p: 0, ok: 0 });

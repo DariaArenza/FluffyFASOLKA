@@ -1,5 +1,5 @@
 // Fasolka – działanie offline. Zmień numer wersji przy każdej aktualizacji gry.
-const VERSION = 'fasolka-2.12.19';
+const VERSION = 'fasolka-2.13.0';
 const FILES = [
   './',
   './index.html',
@@ -19,6 +19,12 @@ const FILES = [
   './img/mini_wisnia.webp',
   './img/mini_podwodna.webp',
   './img/mini_grzyby.webp',
+  './img/mini_kawa.webp',
+  './img/tlo_kawa_plantacja.webp',
+  './img/tlo_kawa_wafle.webp',
+  './img/tlo_kawa_rzeka.webp',
+  './img/tlo_kawa_fabryka.webp',
+  './img/tlo_kawa_noc.webp',
   './js/00_podstawy.js',
   './js/01_ksztalty_rosliny.js',
   './js/02_poziom_przeszkody.js',
@@ -79,6 +85,16 @@ const FILES = [
   './js/44_duch_wiezy.js',
   './js/45_podwodna_stwory.js',
   './js/46_raport_gry.js',
+  './js/47_kawa_dane.js',
+  './js/48_kawa_logika.js',
+  './js/48b_kawa_bossowie.js',
+  './js/49_kawa_tlo.js',
+  './js/49a_kawa_ozdoby.js',
+  './js/49b_kawa_wrogowie.js',
+  './js/49c_kawa_bossowie_wyglad.js',
+  './js/49d_kawa_statek.js',
+  './js/49e_kawa_hud.js',
+  './js/50_kawa_sterowanie_dzwiek.js',
   './js/99_start.js'
 ];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES))); self.skipWaiting(); });

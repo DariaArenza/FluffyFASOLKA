@@ -592,6 +592,37 @@ function hatShape(t) {
       ((ctx.fillStyle = o), circ(-22, -2, 2.4), circ(22, -2, 2.4), circ(0, -2, 2.6));
       break;
     }
+    case "cupcap": {
+      // filiżanka na spodku z sercem latte i parą
+      ((ctx.fillStyle = "#E9D6CA"), ell(0, -1, 26, 6), (ctx.fillStyle = e), ell(0, -3, 24, 5));
+      ((ctx.fillStyle = "#F1E2D8"), ctx.beginPath(), ctx.moveTo(-15, -28), ctx.lineTo(15, -28), ctx.quadraticCurveTo(14, -5, 0, -5), ctx.quadraticCurveTo(-14, -5, -15, -28), ctx.fill());
+      ((ctx.fillStyle = e), ctx.beginPath(), ctx.moveTo(-15, -28), ctx.lineTo(3, -28), ctx.quadraticCurveTo(2, -6, -2, -5.4), ctx.quadraticCurveTo(-14, -6, -15, -28), ctx.fill());
+      ((ctx.fillStyle = c), rr(-14.6, -20, 29.2, 4, 2), ctx.fill());
+      ((ctx.strokeStyle = "#F1E2D8"), (ctx.lineWidth = 3.4), ctx.beginPath(), ctx.arc(16, -19, 5, -1.3, 1.5), ctx.stroke());
+      ((ctx.fillStyle = o), ell(0, -28, 14.6, 3.6));
+      ((ctx.fillStyle = "#F7E7D4"), ctx.beginPath(), ctx.moveTo(0, -26), ctx.bezierCurveTo(-6, -29, -3, -32, 0, -30), ctx.bezierCurveTo(3, -32, 6, -29, 0, -26), ctx.fill());
+      ((ctx.strokeStyle = "rgba(255,255,255,.75)"), (ctx.lineWidth = 2.2), (ctx.lineCap = "round"), ctx.beginPath(), ctx.moveTo(-4, -34), ctx.quadraticCurveTo(-8, -39, -3, -43), ctx.moveTo(4, -35), ctx.quadraticCurveTo(0, -40, 5, -45), ctx.stroke());
+      break;
+    }
+    case "cream": {
+      // trzy zawoje bitej śmietany, wisienka i wiórki czekolady
+      ((ctx.fillStyle = c), ell(0, -3, 24, 7), (ctx.fillStyle = e), ell(0, -6, 23, 7), ell(-1, -15, 17, 6.5), ell(0, -23, 11, 5.4), ell(1, -29, 5, 3.6));
+      ((ctx.fillStyle = c), ell(6, -11, 9, 2.2, 0.1), ell(-4, -20, 7, 1.8, -0.1));
+      ((ctx.fillStyle = "#6B3F2C"), rr(-13, -10, 4, 1.6, 0.8), ctx.fill(), rr(10, -16, 4, 1.6, 0.8), ctx.fill(), rr(-6, -25, 3.4, 1.4, 0.7), ctx.fill());
+      ((ctx.fillStyle = o), circ(2, -35, 5.4), (ctx.fillStyle = "rgba(255,255,255,.6)"), circ(0, -37, 1.6));
+      ((ctx.strokeStyle = "#5A9A45"), (ctx.lineWidth = 1.6), ctx.beginPath(), ctx.moveTo(3, -40), ctx.quadraticCurveTo(6, -45, 10, -46), ctx.stroke());
+      break;
+    }
+    case "capcrown": {
+      // złota korona z pianką na obręczy i ziarnem kawy jak klejnot
+      ((ctx.fillStyle = c), ctx.beginPath(), ctx.moveTo(-22, -2), ctx.lineTo(-24, -26), ctx.lineTo(-12, -14), ctx.lineTo(0, -32), ctx.lineTo(12, -14), ctx.lineTo(24, -26), ctx.lineTo(22, -2), ctx.closePath(), ctx.fill());
+      ((ctx.fillStyle = e), ctx.beginPath(), ctx.moveTo(-22, -2), ctx.lineTo(-24, -26), ctx.lineTo(-12, -14), ctx.lineTo(0, -32), ctx.lineTo(-1, -2), ctx.closePath(), ctx.fill());
+      ((ctx.fillStyle = o), rr(-25, -6, 50, 9, 4.5), ctx.fill(), circ(-16, -6, 5), circ(-4, -7, 5.4), circ(9, -6, 5), circ(19, -5, 4.4));
+      ((ctx.fillStyle = "#FFFFFF"), circ(-6, -9, 2));
+      ((ctx.fillStyle = "#E8455A"), circ(-24, -27, 3), circ(24, -27, 3), (ctx.fillStyle = "#8FD9F0"), circ(0, -33, 3.2));
+      (ctx.save(), ctx.translate(0, -17), ctx.rotate(0.4), (ctx.fillStyle = "#8C5638"), ell(0, 0, 4, 5.6), (ctx.strokeStyle = "#5A3020"), (ctx.lineWidth = 1.4), ctx.beginPath(), ctx.moveTo(0, -4.4), ctx.quadraticCurveTo(2, 0, 0, 4.4), ctx.stroke(), ctx.restore());
+      break;
+    }
     case "pearl":
       for (let t = 0; t <= 8; t++) {
         const l = Math.PI * (1.1 + 0.1 * t);
