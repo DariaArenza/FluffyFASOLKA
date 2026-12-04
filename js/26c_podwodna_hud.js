@@ -553,10 +553,26 @@ function tdMenuDraw(f) {
   ctx.font = TDF(800, 14);
   ctx.fillText(info[0], 20, y + 22);
   ctx.fillStyle = TDUI.sub;
-  ctx.font = TDF(600, 11);
-  tdWrap(info[1], w - (opt && opt.act ? 130 : 30))
-    .slice(0, 3)
-    .forEach((line, i) => ctx.fillText(line, 20, y + 39 + 13 * i));
+  // opis: zmniejszaj czcionkę, aż zmieści się w 3 liniach (w razie potrzeby 4 ciaśniejsze)
+  const tw = w - (opt && opt.act ? 130 : 30);
+  let fs = 11,
+    lines;
+  for (;;) {
+    ctx.font = TDF(600, fs);
+    lines = tdWrap(info[1], tw);
+    if (lines.length <= 3 || fs <= 9) break;
+    fs -= 0.5;
+  }
+  if (lines.length > 3) {
+    for (fs = 9.5; fs >= 8; fs -= 0.5) {
+      ctx.font = TDF(600, fs);
+      lines = tdWrap(info[1], tw);
+      if (lines.length <= 4) break;
+    }
+  }
+  const lh = lines.length > 3 ? fs + 1.5 : 13,
+    ly = lines.length > 3 ? y + 35 : y + 39;
+  lines.slice(0, 4).forEach((line, i) => ctx.fillText(line, 20, ly + lh * i));
   if (opt && opt.act) tdBtn(VW - 120, y + 18, 104, 36, opt.btn, tdDoPick, opt.ok ? { primary: 1, fs: 12 } : { off: 1, fs: 12 });
   // panel zasłania mapę – dotknięcie w niego nic nie robi
   TDui.unshift({ x: 8, y, w, h: 72, fn: () => {} });
