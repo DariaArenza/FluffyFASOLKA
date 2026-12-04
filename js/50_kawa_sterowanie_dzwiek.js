@@ -1,6 +1,6 @@
 // 50_kawa_sterowanie_dzwiek.js — Kraina kawy: dotyk (kwDown/kwMove/kwUp – statek idzie za palcem o tyle, o ile przesunie się palec,
 // więc palec go nie zasłania), klawiatura (kwKey), opis w menu (kwMenuInfo), dźwięki (kwSfx), kawiarniana muzyka (kwMusicTick:
-// swing-pop A A B A' w F z melodią-zaczepką, marimbą i perkusją, przy bossie d-moll i szybciej) i otoczenie (kwAmbTick: syk pary).
+// swing-pop A A B A' w F z powtarzanym motywem-zaczepką, marimbą i perkusją, przy bossie d-moll i szybciej) i otoczenie (kwAmbTick: syk pary).
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 
 // ---------- dotyk i mysz ----------
@@ -66,10 +66,10 @@ function kwMenuInfo() {
 }
 // ---------- dźwięki ----------
 const KWsfxT = {};
-function kwSfx(t) {
+function kwSfx(t, v) {
   if (!AC || sfxOff) return;
   const l = AC.currentTime,
-    gap = { shoot: 0.09, hit: 0.05, enshot: 0.07, pop: 0.04, bean: 0.05 }[t] || 0.06;
+    gap = { shoot: 0.09, hit: 0.05, enshot: 0.07, pop: 0.04, bean: 0.05, drip: 0.12, nope: 0.3 }[t] || 0.06;
   if (KWsfxT[t] && l - KWsfxT[t] < gap) return;
   KWsfxT[t] = l;
   const n = (f, d, v, w, f2, a) => noteAt(f, l + (a || 0), d, v, w || "sine", f2);
@@ -80,8 +80,43 @@ function kwSfx(t) {
     case "hit":
       n(520, 0.05, 0.018, "square", 380);
       break;
-    case "pop":
-      (n(620, 0.1, 0.05, "sine", 1300), noiseHit(l, 0.05, 2400, 0.025));
+    case "pop": {
+      // pokonany stworek: wysokość lekko losowa (mniej monotonnie), duże stwory niżej i z „plaśnięciem” kremu
+      const k = Math.pow(2, (Math.floor(Math.random() * 5) * 2 - 4) / 12) * (v > 12 ? 0.7 : 1);
+      (n(620 * k, 0.1, 0.05, "sine", 1300 * k), noiseHit(l, 0.05, 2400, 0.025));
+      v > 12 && (n(180, 0.16, 0.06, "sine", 90), noiseHit(l + 0.02, 0.14, 700, 0.04, sfxBus, "lowpass"));
+      break;
+    }
+    case "split":
+      // stworek rozpada się na dwa: dwa szybkie „blup” w rozjeździe
+      (n(700, 0.09, 0.035, "sine", 1100), n(500, 0.09, 0.035, "sine", 300, 0.05));
+      break;
+    case "drip":
+      // kropla karmelu odrywa się u góry: gęste „plum”
+      (n(380, 0.18, 0.035, "sine", 160), n(1200, 0.05, 0.01, "sine", 600, 0.03));
+      break;
+    case "down":
+      // broń traci poziom
+      [523, 440, 349].forEach((f, i) => n(f, 0.12, 0.03, "square", f * 0.94, 0.07 * i));
+      break;
+    case "heart":
+      [659, 831, 988, 1318].forEach((f, i) => (n(f, 0.22, 0.04, "sine", 0, 0.06 * i), n(f * 2, 0.15, 0.008, "sine", 0, 0.06 * i)));
+      break;
+    case "lowhp":
+      // ostatnie serce: podwójne bicie serca
+      (n(70, 0.16, 0.12, "sine", 50), n(70, 0.16, 0.08, "sine", 50, 0.2));
+      break;
+    case "nope":
+      // Wybuch espresso, gdy pasek jest pusty
+      (n(220, 0.1, 0.035, "square", 200), n(196, 0.14, 0.035, "square", 180, 0.11));
+      break;
+    case "phase":
+      // boss przechodzi do kolejnej fazy: groźny akord i syk pary
+      ([110, 131, 156].forEach((f, i) => n(f, 0.7, 0.05, "sawtooth", f * 0.9, 0.04 * i)), noiseHit(l + 0.1, 0.7, 4200, 0.04, sfxBus, "highpass"));
+      break;
+    case "goldin":
+      // złote ziarno wlatuje na ekran
+      (n(2093, 0.12, 0.012), n(2637, 0.16, 0.01, "sine", 0, 0.05));
       break;
     case "enshot":
       n(1250, 0.08, 0.012, "sine", 760);
@@ -149,19 +184,22 @@ function kwSfx(t) {
 const KWM = {
   ch: { A: [[53, 57, 60, 64], [50, 53, 57, 60], [55, 58, 62, 65], [48, 52, 55, 58]], B: [[46, 50, 53, 57], [45, 48, 52, 55], [50, 53, 57, 60], [48, 52, 55, 58]] },
   root: { A: [41, 38, 43, 36], B: [46, 45, 38, 36] },
+  // Melodia oparta na jednym krótkim motywie-zaczepce „ta-ta-ta-TAAM, ta-ta-TAAM” (C C D F – E D C),
+  // powtórzonym na każdym akordzie A (sekwencja), żeby łatwo wpadał w ucho. B odpowiada dłuższymi, śpiewnymi łukami,
+  // a ostatni takt B rozpędza się schodkami z powrotem do motywu.
   mel: {
     A: [
-      [[0, 72, 2], [3, 69, 1], [4, 72, 2], [7, 74, 2], [10, 72, 2], [12, 69, 3]],
-      [[0, 77, 2], [3, 76, 1], [4, 74, 2], [7, 72, 2], [10, 69, 2], [12, 74, 3]],
-      [[0, 70, 2], [3, 74, 1], [4, 77, 2], [7, 79, 2], [10, 77, 1], [11, 76, 1], [12, 74, 3]],
-      [[0, 76, 2], [2, 77, 2], [4, 79, 3], [8, 76, 2], [10, 72, 2], [12, 70, 3]],
+      [[0, 72, 1], [2, 72, 1], [3, 74, 1], [4, 77, 3], [8, 76, 1], [10, 74, 1], [11, 72, 3]],
+      [[0, 69, 1], [2, 69, 1], [3, 72, 1], [4, 74, 3], [8, 72, 1], [10, 69, 3]],
+      [[0, 70, 1], [2, 70, 1], [3, 72, 1], [4, 74, 3], [8, 77, 1], [10, 76, 1], [11, 74, 3]],
+      [[0, 76, 2], [2, 74, 1], [3, 72, 1], [4, 70, 3], [8, 67, 2], [10, 70, 1], [11, 69, 1], [12, 67, 3]],
     ],
-    A2: [[0, 76, 2], [2, 74, 2], [4, 72, 2], [6, 70, 2], [8, 69, 3], [12, 65, 4]],
+    A2: [[0, 76, 2], [2, 74, 1], [3, 72, 1], [4, 70, 2], [6, 67, 2], [8, 69, 1], [10, 70, 1], [11, 72, 1], [12, 77, 4]],
     B: [
-      [[0, 81, 3], [4, 79, 2], [6, 77, 2], [8, 74, 4], [13, 77, 1], [14, 79, 2]],
-      [[0, 81, 3], [4, 79, 2], [6, 76, 2], [8, 72, 6]],
-      [[0, 74, 2], [2, 77, 2], [4, 81, 2], [6, 84, 3], [10, 81, 2], [12, 79, 2], [14, 77, 2]],
-      [[0, 76, 2], [2, 79, 2], [4, 82, 4], [8, 79, 2], [10, 76, 2], [12, 72, 4]],
+      [[0, 74, 3], [4, 77, 1], [6, 81, 3], [10, 79, 1], [12, 77, 2], [14, 74, 2]],
+      [[0, 72, 3], [4, 76, 1], [6, 79, 3], [10, 77, 1], [12, 76, 2], [14, 72, 2]],
+      [[0, 74, 3], [4, 77, 1], [6, 81, 3], [10, 84, 1], [12, 81, 2], [14, 77, 2]],
+      [[0, 79, 2], [2, 76, 2], [4, 72, 2], [6, 70, 2], [8, 67, 1], [10, 67, 1], [11, 69, 1], [12, 70, 1], [14, 72, 2]],
     ],
   },
   bch: [[50, 53, 57, 62], [46, 50, 53, 58], [43, 46, 50, 55], [45, 49, 52, 55]],
@@ -229,9 +267,13 @@ function kwMusicTick() {
         (o === 2 || o === 6 || o === 10 || o === 14) && ch.forEach((n) => mPluck(fq(n + 12), t, s16 * 1.6, 0.012 * vol, "triangle", 3200));
         o === 0 && ch.forEach((n) => noteAt(fq(n), c, s16 * 14, 0.009 * vol, "sine", 0, musBus, 0.02));
         // melodia-zaczepka
-        mPhrase(mel, o, (f, tt, d) => kwLeadNote(M.lead, f * tm, tt + sw, d, 0.024 * vol), c, s16);
-        // marimba odpowiada, gdy melodia trzyma ostatnią nutę (kroki 13–15)
-        (full || !play) && o >= 13 && sec !== "B" && mMarimba(fq(ch[(o - 13 + 1) % 4] + 24), t, 0.03 * vol);
+        mPhrase(mel, o, (f, tt, d) => kwLeadNote(M.lead, f * tm, tt + sw, d, 0.028 * vol), c, s16);
+        // przy powtórce motywu (drugie A i A') dzwoneczek marimby dubluje melodię oktawę wyżej – zaczepka zapada w pamięć
+        play && (barN % 16 >= 4 && sec !== "B") && mPhrase(mel, o, (f, tt) => mMarimba(f * tm * 2, tt + sw, 0.012), c, s16);
+        // w B klaszcze się na 2 i 4 (ręce zamiast werbla dodają lekkości)
+        play && sec === "B" && (o === 4 || o === 12) && [0, 0.012].forEach((k) => noiseHit(t + k, 0.06, 1800, 0.022, musBus));
+        // marimba odpowiada, gdy melodia trzyma ostatnią nutę (kroki 14–15)
+        (full || !play) && o >= 14 && sec !== "B" && mMarimba(fq(ch[(o - 14 + 2) % 4] + 24), t, 0.026 * vol);
         // dzwoneczki (wafle, noc): góra akordu dwie oktawy wyżej
         M.bell && (o === 0 || o === 10) && noteAt(fq(ch[3] + 24), t, s16 * 4, 0.008, "sine", 0, musBus, 0.003);
         if (play) {

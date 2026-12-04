@@ -196,6 +196,43 @@ function glSfx(t, v) {
                                                 : "flutter" === t
                                                   ? [0, 0.05, 0.1].forEach((d) => noiseHit(l + d, 0.04, 2600, 0.012))
 : "over" === t && [784, 659, 523, 392].forEach((f, k) => n(f, 0.35, 0.05, "triangle", 0.97 * f, 0.16 * k));
+  glSfx2(t, v, l, n);
+}
+// dodatkowe efekty: wydarzenia (deszcz zarodników, wiatr, ciemność), tarcza, sklepik, polana, przerwane combo
+function glSfx2(t, v, l, n) {
+  switch (t) {
+    case "evRain":
+      // deszcz zarodników: kaskada drobnych kropelek w dół
+      [2637, 2349, 2093, 1760, 1568, 1318].forEach((f, k) => n(f, 0.16, 0.018, "sine", 0, 0.07 * k + 0.02 * Math.random()));
+      break;
+    case "evWind":
+      // wiatr: szum narastający i opadający
+      (noiseHit(l, 0.9, 900, 0.05, sfxBus, "bandpass"), noiseHit(l + 0.25, 0.8, 1600, 0.035, sfxBus, "bandpass"), n(300, 0.9, 0.012, "sine", 520));
+      break;
+    case "evDark":
+      // ciemność: niski, opadający akord i delikatny dzwoneczek
+      ([294, 349, 440].forEach((f, k) => n(f, 1.1, 0.03, "triangle", f * 0.75, 0.05 * k)), n(1760, 0.5, 0.008, "sine", 0, 0.4));
+      break;
+    case "shield":
+      // pęknięcie bańki-tarczy: szklany brzęk
+      ([2093, 2794, 3520].forEach((f, k) => n(f, 0.25, 0.022, "sine", f * 0.9, 0.025 * k)), noiseHit(l, 0.12, 4500, 0.04, sfxBus, "highpass"));
+      break;
+    case "buy":
+      // zakup w sklepiku: „dzyń-dzyń” kasy i moneta
+      (n(1318, 0.12, 0.04, "square", 0), n(1760, 0.3, 0.035, "square", 0, 0.09), n(2637, 0.4, 0.015, "sine", 0, 0.09));
+      break;
+    case "nope":
+      (n(240, 0.1, 0.04, "square", 220), n(200, 0.15, 0.04, "square", 180, 0.11));
+      break;
+    case "glade":
+      // polana: spokojny dzwonek i ptasie ćwierknięcie
+      ([523, 784, 1046].forEach((f, k) => n(f, 0.8, 0.03, "sine", 0, 0.12 * k)), n(2600, 0.08, 0.012, "sine", 3400, 0.5), n(2800, 0.08, 0.012, "sine", 3600, 0.62));
+      break;
+    case "comboLost":
+      // przerwane krótkie combo (bez nagrody): dwa opadające tony
+      (n(660, 0.12, 0.025, "triangle", 560), n(494, 0.16, 0.025, "triangle", 420, 0.08));
+      break;
+  }
 }
 // ---------- muzyka: „Grzybny jig” ----------
 // Skoczny bajkowy jig w 12/8: 12 kroków (ósemki triolowe) na takt, cztery „bujnięcia” na 0, 3, 6, 9.

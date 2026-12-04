@@ -292,10 +292,11 @@ function kwKill(e) {
       ((c.st = "free"), (c.vx = 70 * s), (c.vy = 70 + 10 * KW.lv), (c.v = e.v));
       KW.en.push(c);
     }
+  d.split && kwSfx("split");
   try {
     qEvt("kwkill", 1);
   } catch (t) {}
-  kwSfx("pop");
+  kwSfx("pop", d.r);
 }
 function kwDropBonus(x, y) {
   const p = KW.pl,
@@ -355,14 +356,16 @@ function kwHurt() {
   // trafienie zabiera serce i poziom broni; zebrane ziarna do następnego poziomu zostają (żeby kara nie była potrójna).
   // W walce z bossem broń zostaje – inaczej walka się wydłuża i łatwo wpaść w błędne koło kolejnych trafień.
   ((p.hp -= 1), (KW.lost += 1), (p.inv = KW_INV), (KW.fear = 1.2));
-  p.lv > 1 && !(KW.boss && !KW.boss.dead) && (p.lv--, KW.beans = Math.min(KW.beans, KW_LVNEED[p.lv] - 1), kwText(p.x, p.y - 56, "broń −1", KWC.cherry));
+  p.lv > 1 && !(KW.boss && !KW.boss.dead) && (p.lv--, KW.beans = Math.min(KW.beans, KW_LVNEED[p.lv] - 1), kwText(p.x, p.y - 56, "broń −1", KWC.cherry), kwSfx("down"));
+  p.hp === 1 && kwSfx("lowhp");
   (CALM || (KW.shake = 0.35), kwBurst(p.x, p.y, 18, ["#FF8C95", "#FFF1DE", "#E9A54C"], 200), kwSfx("hurt"), buzz(45));
   p.hp <= 0 && kwEnd(!1);
   return !0;
 }
 // „Wybuch espresso”: czyści pociski i rani wszystko na ekranie
 function kwPower() {
-  if (KW.mode !== "play" || KW.pow <= 0 || KW.endT) return;
+  if (KW.mode !== "play" || KW.endT) return;
+  if (KW.pow <= 0) return void kwSfx("nope");
   KW.pow--;
   const p = KW.pl;
   for (const s of KW.shots) kwBurst(s.x, s.y, 2, ["#FFF1DE", "#FFD27A"], 60);
@@ -405,7 +408,7 @@ function kwCollect(c) {
   const b = c.b,
     B = KW_BON[b];
   B.t ? (p[b] = B.t) : "shield" === b ? (p.shield = 1) : "gold" === b ? (KW.ch += 1) : "heart" === b ? (p.hp = Math.min(KW_HPMAX, p.hp + 1)) : (KW.pow = Math.min(KW_POWMAX, KW.pow + 1));
-  (kwText(c.x, c.y - 24, B.n + "!", "#7A4A3A"), kwRing(c.x, c.y, "#FFF1DE", 0.45, 50), kwSfx("bonus"), buzz(12), (KW.joy = 0.8));
+  (kwText(c.x, c.y - 24, B.n + "!", "#7A4A3A"), kwRing(c.x, c.y, "#FFF1DE", 0.45, 50), kwSfx("heart" === b ? "heart" : "bonus"), buzz(12), (KW.joy = 0.8));
 }
 
 // ---------- karmelowy deszcz i złote ziarna ----------
@@ -417,7 +420,7 @@ function kwSpecial(dt) {
   }
   for (const d of KW.drops) {
     if (d.warn > 0) {
-      d.warn -= dt;
+      (d.warn -= dt) <= 0 && kwSfx("drip");
       continue;
     }
     ((d.vy = Math.min(380, d.vy + 520 * dt)), (d.y += d.vy * dt));
@@ -431,6 +434,7 @@ function kwSpecial(dt) {
       e = kwMakeEn("zlote", s < 0 ? -30 : VW + 30, kwR(110, VH * 0.42));
     ((e.st = "free"), (e.vx = -s * kwR(110, 150)), (e.vy = 0));
     KW.en.push(e);
+    kwSfx("goldin");
   }
 }
 

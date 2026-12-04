@@ -28,7 +28,7 @@ function glComboEnd() {
   if (GL.combo >= 4) {
     const b = Math.floor(GL.combo / 4);
     ((GL.bonus += b), (GL.ch += b), ftx.push({ x: P.x + 12, y: P.y - 30, t: 0, s: `Combo ${GL.combo}! +${b} sera` }), glSfx("combo"));
-  }
+  } else GL.combo >= 3 && !GL.over && glSfx("comboLost");
   ((GL.bestCombo = Math.max(GL.bestCombo, GL.combo)), (GL.combo = 0), (GL.comboT = 0));
 }
 function glLand(n) {
@@ -56,8 +56,8 @@ function glLand(n) {
 }
 function glOver(why) {
   if (GL.over) return;
-  (glComboEnd(),
-    (GL.over = 1),
+  ((GL.over = 1),
+    glComboEnd(),
     (GL.why = why),
     (GL.overT = 0),
     (P.dead = 1),
@@ -133,7 +133,7 @@ function updateGL(t) {
   // kamera: jedzie sama w górę (coraz szybciej), a gdy myszka jest wysoko – dogania ją
   // do ~490 piętra jak dawniej, potem dalej rośnie, ale łagodnie (pułap 140)
   GL.spd = GL.started ? Math.min(140, 22 + 0.15 * Math.min(GL.fl, 487) + 0.03 * Math.max(0, GL.fl - 487)) : 0;
-  P.onG && P.plat && P.plat.glade && (GL.spd *= 0.35); // polana: chwila oddechu
+  P.onG && P.plat && P.plat.glade && ((GL.spd *= 0.35), P.plat.hi || ((P.plat.hi = 1), glSfx("glade"))); // polana: chwila oddechu (i powitalny dzwonek)
   const tgt = P.y - 0.38 * VH;
   ((GL.cam -= GL.spd * t),
     tgt < GL.cam && (GL.cam += (tgt - GL.cam) * Math.min(1, 6 * t)),
