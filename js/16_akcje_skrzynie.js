@@ -13,6 +13,7 @@ function slNearChest(t) {
 }
 function getAct() {
   if (menuOpen || popupOpen || trans || (won && !SL)) return null;
+  if (3 === BI) return glAct();
   if (SL && "shop4" === SL.style) {
     const t = shopNear4(SL);
     return "in" === t
@@ -36,7 +37,8 @@ function getAct() {
 function doAct() {
   const t = getAct();
   if (!t) return !1;
-  if ("chest" === t.k) slOpenChest();
+  if ("glshop" === t.k) glShopBuy(t.o);
+  else if ("chest" === t.k) slOpenChest();
   else if ("vendor" === t.k) openVendor();
   else if ("shop" === t.k) openShop();
   else if ("sin" === t.k && "shop4" === SL.style) {
@@ -82,7 +84,9 @@ function drawActUI() {
       circ(l.x, l.y, l.r),
       (ctx.fillStyle = "#FFE58A"),
       circ(l.x - 6, l.y - 7, 0.45 * l.r),
-      "shop" === ACT.k
+      "glshop" === ACT.k
+        ? ((ctx.font = "22px Roboto,Arial,sans-serif"), (ctx.textAlign = "center"), (ctx.textBaseline = "middle"), (ctx.fillStyle = "#3E3A56"), ctx.fillText(ACT.ico, l.x, l.y + 1))
+        : "shop" === ACT.k
         ? drawAcornIco(l.x, l.y)
         : "vendor" === ACT.k
           ? ((ctx.fillStyle = "#3E3A56"),

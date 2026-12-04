@@ -21,7 +21,8 @@ function glZone(n) {
   return z;
 }
 
-// Pory dnia: co GL_SKYF pięter niebo idzie bliżej dnia (przejście przez ostatnie 20% każdego odcinka).
+// Pory dnia: co GL_SKYF pięter kolejna pora (przejście przez ostatnie 20% każdego odcinka).
+// Po dniu przychodzi zmierzch, a potem znów noc – pory kręcą się w kółko, więc wysoko też jest co oglądać.
 const GL_SKYF = 50;
 // top/bot – niebo, far/mid/near – warstwy tła, glow – siła świecenia grzybów, star/moon/sun/fly – widoczność
 const GL_SKY = [
@@ -31,7 +32,12 @@ const GL_SKY = [
   { n: "Świt", top: "#5458AE", bot: "#F2A6BF", far: "#7660AE", mid: "#8A6DBE", near: "#5A4592", hill: "#9877C6", fog: "#E8A9CF", glow: 0.55, star: 0.2, moon: 0.25, sun: 0.6, fly: 0.45 },
   { n: "Poranek", top: "#82B9EE", bot: "#FFD9BE", far: "#A69ED8", mid: "#B6A6DE", near: "#7E69B4", hill: "#C2B0E4", fog: "#F6D2E2", glow: 0.3, star: 0, moon: 0, sun: 1, fly: 0.2 },
   { n: "Dzień", top: "#6FB8F2", bot: "#DDF2FF", far: "#A9B9E6", mid: "#BBC2EA", near: "#8577BE", hill: "#C9D0F0", fog: "#F2E8F6", glow: 0.15, star: 0, moon: 0, sun: 1, fly: 0.1 },
+  { n: "Zmierzch", top: "#3E3486", bot: "#F0A3B4", far: "#6A4F9E", mid: "#7C5DAE", near: "#4E3A86", hill: "#8A68B8", fog: "#E49AC0", glow: 0.6, star: 0.3, moon: 0.3, sun: 0.45, fly: 0.6 },
 ];
+// ikonka pory dnia (i – indeks w GL_SKY)
+function glSkyIco(i) {
+  return i < 3 ? "🌙" : i < 4 ? "🌅" : i < 6 ? "☀️" : "🌇";
+}
 function glHex(c) {
   return [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
 }
@@ -43,12 +49,13 @@ function glMixC(a, b, u) {
 // paleta nieba dla (ułamkowego) piętra f
 function glSky(f) {
   const s = Math.max(0, f) / GL_SKYF,
-    i = Math.min(GL_SKY.length - 1, Math.floor(s)),
+    L = GL_SKY.length,
+    i = Math.floor(s) % L,
     u0 = s - Math.floor(s),
-    u = i >= GL_SKY.length - 1 ? 0 : Math.max(0, Math.min(1, (u0 - 0.8) / 0.2)),
+    u = Math.max(0, Math.min(1, (u0 - 0.8) / 0.2)),
     k = u * u * (3 - 2 * u),
     A = GL_SKY[i],
-    B = GL_SKY[Math.min(GL_SKY.length - 1, i + 1)],
+    B = GL_SKY[(i + 1) % L],
     o = { n: k > 0.5 ? B.n : A.n, st: i + k };
   for (const key in A)
     "n" !== key && (o[key] = "number" == typeof A[key] ? A[key] + (B[key] - A[key]) * k : glMixC(A[key], B[key], k));

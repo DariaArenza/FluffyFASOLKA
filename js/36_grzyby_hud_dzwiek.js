@@ -67,19 +67,18 @@ function glEnd() {
   ((ctx.globalAlpha = a), (ctx.fillStyle = "rgba(24,16,60,.55)"), ctx.fillRect(0, 0, VW, VH));
   const cx = VW / 2,
     cw = Math.min(310, VW - 30),
-    ch = GL.hats.length ? 330 : 310,
+    ch = 362 + (GL.hats.length ? 22 : 0),
     y = Math.max(20, VH / 2 - ch / 2);
   ((ctx.fillStyle = "rgba(255,253,248,.97)"), rr(cx - cw / 2, y, cw, ch, 24), ctx.fill());
   ((ctx.fillStyle = BD.rib), rr(cx - 100, y - 16, 200, 36, 12), ctx.fill(), (ctx.fillStyle = "#FFFFFF"), (ctx.textAlign = "center"), (ctx.textBaseline = "middle"), (ctx.font = `800 16px ${F}`), ctx.fillText("Koniec biegu", cx, y + 2));
-  ((ctx.fillStyle = GLC.ink), (ctx.font = `900 46px ${F}`), ctx.fillText(GL.fl, cx, y + 64), (ctx.font = `600 13px ${F}`), (ctx.fillStyle = "#7A6AA8"), ctx.fillText("pięter", cx, y + 94));
+  ((ctx.fillStyle = GLC.ink), (ctx.font = `900 46px ${F}`), ctx.fillText(GL.fl, cx, y + 62), (ctx.font = `600 13px ${F}`), (ctx.fillStyle = "#7A6AA8"), ctx.fillText("pięter · " + glSkyNow().n, cx, y + 92));
   const nb = GL.newBest || (GL.fl >= GLS.best && GL.fl > 0 && 1 === GLS.runs);
   nb
-    ? ((ctx.fillStyle = "#F2A93B"), (ctx.font = `800 15px ${F}`), ctx.fillText("★ Nowy rekord! ★", cx, y + 120))
-    : ((ctx.fillStyle = "#5B4A8E"), (ctx.font = `700 13px ${F}`), ctx.fillText("🏆 Rekord: " + GLS.best, cx, y + 120));
-  ((ctx.font = `600 12px ${F}`), (ctx.fillStyle = "#5B4A8E"), ctx.fillText(`Najlepsze combo: ${GL.bestCombo}   ·   ${glSkyNow().n}`, cx, y + 146));
-  ctx.fillText(`✨ Zarodniki: ${GL.sp}   ·   ⭐ Gwiazdki: ${GL.stars}`, cx, y + 166);
-  let yy = y + 182;
-  GL.hats.length && ((ctx.fillStyle = "#C44D88"), (ctx.font = `800 13px ${F}`), ctx.fillText("🎩 Nowa czapka: " + GL.hats.map((h) => HD[h].n).join(", "), cx, y + 188), (yy += 20));
+    ? ((ctx.fillStyle = "#F2A93B"), (ctx.font = `800 15px ${F}`), ctx.fillText("★ Nowy rekord! ★", cx, y + 116))
+    : ((ctx.fillStyle = "#5B4A8E"), (ctx.font = `700 13px ${F}`), ctx.fillText("🏆 Rekord: " + GLS.best + (GLS.best > GL.fl ? "  ·  brakło " + (GLS.best - GL.fl) : ""), cx, y + 116));
+  // statystyki biegu (40)
+  let yy = y + 134 + glEndStats(cx, y + 134, cw) + 10;
+  GL.hats.length && ((ctx.fillStyle = "#C44D88"), (ctx.font = `800 13px ${F}`), ctx.fillText("🎩 Nowa czapka: " + GL.hats.map((h) => HD[h].n).join(", "), cx, yy + 6), (yy += 22));
   ((ctx.fillStyle = "#F7EFD9"), rr(cx - cw / 2 + 20, yy, cw - 40, 34, 17), ctx.fill(), (ctx.fillStyle = GLC.ink), (ctx.font = `700 13px ${F}`));
   ctx.fillText(`🎒 +${GL.ch} sera${GL.bonus ? ` (w tym combo +${GL.bonus})` : ""} · razem ${CHW}`, cx, yy + 17);
   const bw = (cw - 52) / 2,
@@ -119,6 +118,7 @@ function drawGL() {
               ? glEater(p)
               : ("move" === p.k && glMoveHint(p), glIsle(p, 1), p.glade && glGlade(p));
   }
+  glGhost();
   for (const c of GL.crit) c.fly || (vis(c.p.y - 20, c.p.y + 10) && glCrit(c));
   for (const c of GL.picks) !c.got && (c.p ? vis(c.p.y - 30, c.p.y + 10) : vis(c.y - 30, c.y + 30)) && glPickDraw(c);
   for (const o of GL.objs) {
@@ -136,7 +136,7 @@ function drawGL() {
   (glEvDark(), glComboFx());
   glFore(s);
   GL.flash > 0 && ((ctx.fillStyle = `rgba(224,70,130,${0.5 * GL.flash})`), ctx.fillRect(0, 0, VW, VH));
-  (glHud(s), menuOpen || glEvHud(), GL.over && glEnd());
+  (glHud(s), menuOpen || (glEvHud(), GL.over || drawActUI()), GL.over && glEnd());
 }
 
 // ---------- dźwięk ----------

@@ -41,10 +41,11 @@ function glLand(n) {
       b0 = GL.banner;
     z > GL.zone &&
       ((GL.zone = z), (GL.banner = { s: GL_ZONES[z].ico + " " + GL_ZONES[z].n, sub: "nowa strefa", t: 0 }), glSfx("zone"), buzz(20));
-    const sk = Math.min(GL_SKY.length - 1, Math.floor(n / GL_SKYF));
+    const sk0 = Math.floor(n / GL_SKYF),
+      sk = sk0 % GL_SKY.length;
     GL.banner === b0 &&
-      sk > Math.floor(old / GL_SKYF) &&
-      ((GL.banner = { s: (sk < 3 ? "🌙 " : sk < 4 ? "🌅 " : "☀️ ") + GL_SKY[sk].n, sub: "piętro " + GL_SKYF * sk, t: 0 }), glSfx("zone"));
+      sk0 > Math.floor(old / GL_SKYF) &&
+      ((GL.banner = { s: glSkyIco(sk) + " " + GL_SKY[sk].n, sub: "piętro " + GL_SKYF * sk0, t: 0 }), glSfx("zone"));
     GL.banner === b0 && Math.floor(n / 10) > Math.floor(old / 10) && glSfx("ten");
     glMilestone(n, old);
     !GL.newBest && GLS.best > 0 && n > GLS.best && ((GL.newBest = 1), ftx.push({ x: P.x + 12, y: P.y - 30, t: 0, s: "Nowy rekord!" }), glSfx("record"));
@@ -82,6 +83,7 @@ function updateGL(t) {
   (GL.flash > 0 && (GL.flash -= t), GL.banner && (GL.banner.t += t) > 3 && (GL.banner = null));
   GL.skyF += (GL.fl - GL.skyF) * Math.min(1, 1.2 * t);
   if (GL.over) return void (GL.overT += t);
+  GL.started && (GL.rt += t);
   // ruch platform
   for (const p of GL.plats) {
     let nx = p.x,
@@ -110,16 +112,24 @@ function updateGL(t) {
   // ser
   const cx = P.x + P.w / 2,
     cy = P.y + P.h / 2;
-  for (const c of GL.cheeses)
+  for (const c of GL.cheeses) {
+    // magnes ze sklepiku przyciąga ser
+    if (GL.mag && !c.got) {
+      const dx = cx - c.x,
+        dy = cy - c.y;
+      Math.hypot(dx, dy) < GL_MAG_R && ((c.x += dx * Math.min(1, 7 * t)), (c.y += dy * Math.min(1, 7 * t)));
+    }
     !c.got &&
       Math.abs(c.x - cx) < 17 &&
       Math.abs(c.y - cy) < 19 &&
-      ((c.got = 1), GL.ch++, burst(c.x, c.y, 10, "#FFE27A", 110, 150, 30), sfx("cheese"), buzz(10), (P.joy = 0.45));
+      ((c.got = 1), GL.ch++, GL.chN++, burst(c.x, c.y, 10, "#FFE27A", 110, 150, 30), sfx("cheese"), buzz(10), (P.joy = 0.45));
+  }
   (glExtrasUpdate(t), glShopUpd(t), glEvUpdate(t));
   // combo
   GL.comboT > 0 && (GL.comboT -= t) <= 0 && glComboEnd();
   // kamera: jedzie sama w górę (coraz szybciej), a gdy myszka jest wysoko – dogania ją
-  GL.spd = GL.started ? Math.min(95, 22 + 0.15 * GL.fl) : 0;
+  // do ~490 piętra jak dawniej, potem dalej rośnie, ale łagodnie (pułap 140)
+  GL.spd = GL.started ? Math.min(140, 22 + 0.15 * Math.min(GL.fl, 487) + 0.03 * Math.max(0, GL.fl - 487)) : 0;
   P.onG && P.plat && P.plat.glade && (GL.spd *= 0.35); // polana: chwila oddechu
   const tgt = P.y - 0.38 * VH;
   ((GL.cam -= GL.spd * t),
@@ -376,9 +386,10 @@ function glMenuInfo() {
       GL_SKY.slice(1)
         .map((s, i) => {
           const f = GL_SKYF * (i + 1);
-          return `<div class="srow${GLS.best >= f ? " ok" : ""}"><span>${i + 1 < 3 ? "🌙" : i + 1 < 4 ? "🌅" : "☀️"}</span>${s.n}<b>${f}</b></div>`;
+          return `<div class="srow${GLS.best >= f ? " ok" : ""}"><span>${glSkyIco(i + 1)}</span>${s.n}<b>${f}</b></div>`;
         })
-        .join("")));
+        .join("") +
+      `<div class="srow${GLS.best >= GL_SKYF * GL_SKY.length ? " ok" : ""}"><span>🔁</span>znów noc i od nowa<b>${GL_SKYF * GL_SKY.length}</b></div>`));
   ($("mPackSub").textContent = "sera w plecaku");
 }
 3 === BI && glReset();

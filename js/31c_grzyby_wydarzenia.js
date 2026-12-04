@@ -2,7 +2,8 @@
 // • Wydarzenia na kilkanaście pięter (GL.ev): deszcz zarodników (wolniejsze opadanie, glEvG), wiatr w bok (glEvWind), ciemność (światło tylko wokół myszki).
 // • Złota ćma (k: "gmoth" w GL.crit): ucieka przed myszką, złapana daje +3 sera.
 // • Rozwidlenia trasy (glFork, wołane z glRow): boczna wyspa z serami – dłuższa droga, więc ryzyko z goniącą mgłą.
-// • Sklepik na polanie co 100 pięter (GL.shop, glShopMake): bańki z ulepszeniem na resztę biegu – serce, tarcza (GL.shield), wyższy skok (GL.jb) – za ser z tego biegu.
+// • Sklepik na polanie co 100 pięter (GL.shop, glShopMake): bańki z ulepszeniem na resztę biegu – serce, tarcza (GL.shield), wyższy skok (GL.jb)
+//   albo magnes (GL.mag) – za ser z tego biegu. Kupuje się złotym przyciskiem akcji (glAct → getAct w 16, glShopBuy), stojąc pod bańką.
 // • Combo zmienia świat (GL.cg): mocniej świecą grzyby i świetliki, po bokach pulsuje poświata (glComboFx).
 // • Wielkie punkty orientacyjne w tle (glLandmarks): pień olbrzymiego grzyba, wiszący domek, wodospad zarodników, ruiny z kryształem.
 // • Dodatki stref na ścianach (glWallZone).
@@ -18,7 +19,7 @@ const GL_EVS = {
 };
 function glEvStart() {
   const ks = Object.keys(GL_EVS).filter((k) => GL.fl >= GL_EVS[k].f && k !== GL.evLast),
-    k = ks[Math.floor(Math.random() * ks.length)],
+    k = ks.length ? ks[Math.floor(Math.random() * ks.length)] : "rain",
     dir = Math.random() < 0.5 ? -1 : 1;
   GL.ev = { k, dir, f1: GL.fl + 12 + Math.floor(5 * Math.random()), t: 0, a: 0 };
   GL.evLast = k;
@@ -107,7 +108,7 @@ function glGMothUpd(c, t) {
     dy = c.y - pcy,
     d = Math.hypot(dx, dy) || 1;
   if (d < 20) {
-    ((c.got = 1), (GL.ch += 3), ftx.push({ x: pcx, y: P.y - 30, t: 0, s: "Złota ćma! +3 sera" }));
+    ((c.got = 1), (GL.ch += 3), GL.gm++, ftx.push({ x: pcx, y: P.y - 30, t: 0, s: "Złota ćma! +3 sera" }));
     return void (burst(c.x, c.y, 18, "#FFD45E", 150, 160, 30), glSfx("gold"), buzz(15), (P.joy = 1));
   }
   d < 140 && tip("gl_gmoth", "Złota ćma ucieka przed myszką – złap ją w skoku, a dostaniesz 3 sery!");
@@ -158,37 +159,51 @@ const GL_SHOP = [
   { k: "heart", ico: "❤️", n: "serce", c: 5 },
   { k: "shield", ico: "🛡️", n: "tarcza", c: 7 },
   { k: "jump", ico: "⏫", n: "skok", c: 9 },
+  { k: "magnet", ico: "🧲", n: "magnes", c: 6 },
 ];
+const GL_MAG_R = 90; // zasięg magnesu (ser i zarodniki)
+function glShopItem(k) {
+  return GL_SHOP.find((q) => q.k === k);
+}
 function glShopMake(p) {
-  const w = p.w;
-  GL_SHOP.forEach((o, i) => GL.shop.push({ k: o.k, p, ox: w * (0.24 + 0.26 * i), oy: -74 - (1 === i ? 12 : 0), got: 0, cd: 0, ph: 2 * i }));
+  const w = p.w,
+    // trzecia bańka: skok albo magnes (magnes na co drugiej polanie i zawsze, gdy skoku nie da się już kupić)
+    k3 = !GL.mag && (GL.jb >= 1.12 || Math.floor(p.n / 100) % 2 == 0) ? "magnet" : "jump";
+  ["heart", "shield", k3].forEach((k, i) => GL.shop.push({ k, p, ox: w * (0.24 + 0.26 * i), oy: -74 - (1 === i ? 12 : 0), got: 0, cd: 0, ph: 2 * i }));
 }
 function glShopOk(k) {
-  return "heart" === k ? GL.hearts < GL_HEARTS : "shield" === k ? !GL.shield : GL.jb < 1.12;
+  return "heart" === k ? GL.hearts < GL_HEARTS : "shield" === k ? !GL.shield : "magnet" === k ? !GL.mag : GL.jb < 1.12;
+}
+// przycisk akcji (getAct w 16): stoisz na polanie pod bańką → „Kup: …”
+function glAct() {
+  GL.shopSel = null;
+  if (GL.over || !P.onG || !P.plat || !P.plat.glade) return null;
+  const pcx = P.x + P.w / 2;
+  for (const o of GL.shop) {
+    if (o.got || o.p !== P.plat || Math.abs(pcx - (o.p.x + o.ox)) > 24) continue;
+    const S = glShopItem(o.k);
+    GL.shopSel = o;
+    return { k: "glshop", o, ico: S.ico, t: glShopOk(o.k) ? "Kup: " + S.n + " · 🧀" + S.c : "heart" === o.k ? "Serca pełne" : "Już masz" };
+  }
+  return null;
+}
+function glShopBuy(o) {
+  if (!o || o.got) return;
+  const S = glShopItem(o.k),
+    x = o.p.x + o.ox,
+    y = o.p.y + o.oy;
+  if (!glShopOk(o.k)) return void (ftx.push({ x, y: y - 26, t: 0, s: "heart" === o.k ? "Serca pełne" : "Już masz" }), glSfx("pop"));
+  if (GL.ch < S.c) return void (ftx.push({ x, y: y - 26, t: 0, s: "Brakuje sera (" + S.c + ")" }), glSfx("pop"), buzz(10));
+  ((GL.ch -= S.c), (o.got = 1), GL.buys++);
+  "heart" === o.k ? GL.hearts++ : "shield" === o.k ? (GL.shield = 1) : "magnet" === o.k ? (GL.mag = 1) : (GL.jb = Math.min(1.12, GL.jb + 0.06));
+  (ftx.push({ x, y: y - 26, t: 0, s: "+" + S.n + "!" }), burst(x, y, 16, "#FFE27A", 140, 160, 30), glSfx("gold"), buzz(15), (P.joy = 0.8));
 }
 function glShopUpd(t) {
-  const pcx = P.x + P.w / 2,
-    pcy = P.y + P.h / 2;
-  for (const o of GL.shop) {
-    o.cd > 0 && (o.cd -= t);
-    if (o.got || o.cd > 0) continue;
-    const x = o.p.x + o.ox,
-      y = o.p.y + o.oy;
-    Math.abs(pcy - y) < 160 && Math.abs(P.y + P.h - o.p.y) < 4 && tip("gl_shop", "Sklepik na polanie! Wskocz w bańkę, żeby kupić ulepszenie na resztę biegu za ser z tego biegu.");
-    if (Math.hypot(pcx - x, pcy - y) > 24) continue;
-    const S = GL_SHOP.find((q) => q.k === o.k);
-    if (!glShopOk(o.k)) {
-      ((o.cd = 1.2), ftx.push({ x, y: y - 26, t: 0, s: "heart" === o.k ? "Serca pełne" : "Już masz" }));
-      continue;
-    }
-    if (GL.ch < S.c) {
-      ((o.cd = 1.2), ftx.push({ x, y: y - 26, t: 0, s: "Brakuje sera (" + S.c + ")" }), glSfx("pop"));
-      continue;
-    }
-    ((GL.ch -= S.c), (o.got = 1));
-    "heart" === o.k ? GL.hearts++ : "shield" === o.k ? (GL.shield = 1) : (GL.jb = Math.min(1.12, GL.jb + 0.06));
-    (ftx.push({ x, y: y - 26, t: 0, s: "+" + S.n + "!" }), burst(x, y, 16, "#FFE27A", 140, 160, 30), glSfx("gold"), buzz(15), (P.joy = 0.8));
-  }
+  for (const o of GL.shop)
+    !o.got &&
+      P.onG &&
+      P.plat === o.p &&
+      tip("gl_shop", "Sklepik na polanie! Stań pod bańką i naciśnij złoty przycisk (albo E), żeby kupić ulepszenie na resztę biegu za ser z tego biegu.");
   GL.shop = GL.shop.filter((o) => GL.plats.includes(o.p));
 }
 function glShopDraw() {
@@ -199,7 +214,13 @@ function glShopDraw() {
       y = o.p.y + o.oy + 3 * Math.sin(2 * T + o.ph),
       S = GL_SHOP.find((q) => q.k === o.k),
       ok = glShopOk(o.k) && GL.ch >= S.c;
-    ((ctx.globalAlpha = o.cd > 0 ? 0.5 : 1), (ctx.fillStyle = ok ? "rgba(255,226,140,.22)" : "rgba(255,255,255,.12)"), circ(x, y, 24));
+    // bańka nad myszką (wybrana do kupienia): pulsujący pierścień i znacznik na trawie
+    if (GL.shopSel === o) {
+      const pl = 0.5 + 0.5 * Math.sin(6 * T);
+      ((ctx.fillStyle = `rgba(247,200,68,${0.25 + 0.2 * pl})`), circ(x, y, 29 + 2 * pl));
+      ((ctx.fillStyle = "rgba(255,226,140,.55)"), ell(x, o.p.y - 1, 14, 3.5, 0));
+    }
+    ((ctx.globalAlpha = 1), (ctx.fillStyle = ok ? "rgba(255,226,140,.22)" : "rgba(255,255,255,.12)"), circ(x, y, 24));
     ((ctx.fillStyle = "rgba(255,253,248,.9)"), circ(x, y, 17), (ctx.fillStyle = "rgba(255,255,255,.95)"), circ(x - 6, y - 7, 3.2));
     ((ctx.textAlign = "center"), (ctx.textBaseline = "middle"), (ctx.font = `16px ${F}`), ctx.fillText(S.ico, x, y + 1));
     ((ctx.fillStyle = ok ? "#F2B33D" : "#9A8CC4"), rr(x - 16, y + 19, 32, 15, 7.5), ctx.fill());
@@ -233,6 +254,7 @@ function glEvHud() {
   };
   GL.shield && chip("🛡️");
   GL.jb > 1.01 && chip("⏫ +" + Math.round(100 * (GL.jb - 1)) + "%");
+  GL.mag && chip("🧲");
   GL.ev && GL.ev.a > 0.3 && chip(GL_EVS[GL.ev.k].ico + " " + Math.max(0, GL.ev.f1 - GL.fl));
 }
 
