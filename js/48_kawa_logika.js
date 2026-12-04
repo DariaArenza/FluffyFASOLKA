@@ -86,6 +86,7 @@ function kwStart(i) {
   };
   for (const k in KWK) KWK[k] = 0;
   kwSideReset();
+  kwTrailReset();
   kwBgLoad(i);
   rapKw("start");
 }
