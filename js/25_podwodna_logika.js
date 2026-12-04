@@ -172,7 +172,7 @@ function tdStartWave() {
   TD.menu = null;
   TD.power = 1;
   TD.gateFx = 1;
-  for (const w of TD.towers) w.fresh = 0;
+  for (const w of TD.towers) (w.fresh = 0), (w.fn = 0);
   tdFx(TD.L.gate[0], TD.L.gate[1] - 16, "#BDEFFF", 14, true);
   let tip = true;
   try {
@@ -708,10 +708,13 @@ function tdMousePower() {
 }
 // Perłopław: w czasie fali co gen s wyhodowuje kryształek energii
 function tdFarm(w, dt) {
-  if ((w.gen -= dt) > 0) return;
+  const cap = tdFarmCap(w),
+    got = w.fn || 0;
+  if (got >= cap || (w.gen -= dt) > 0) return;
   w.gen = tdStat(w, "gen");
   w.anim = 1;
-  const n = tdAddEn(tdMaster(w) ? 2 : 1);
+  const n = tdAddEn(Math.min(tdMaster(w) ? 2 : 1, cap - got));
+  w.fn = got + n;
   if (!n) return void tdText(w.x, w.y - 30, "max ◆", "#BDEFFF");
   tdText(w.x, w.y - 30, "+" + n + "◆", "#BDEFFF");
   tdFx(w.x, w.y - 14, TDC.crys, 8, true);
