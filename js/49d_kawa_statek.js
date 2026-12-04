@@ -57,7 +57,8 @@ function kwFlame(x, y, s, c, cL) {
 }
 // myszka-pilotka: drawMouse z chwilowo podmienionym stanem P (jak myszka-strażniczka w Podwodnej twierdzy)
 function kwPilot(p) {
-  const saved = { x: P.x, y: P.y, face: P.face, onG: P.onG, vx: P.vx, sq: P.sq, joy: P.joy, vy: P.vy, climb: P.climb, dead: P.dead, inv: P.inv, glide: P.glide, shield: P.shield, idle: P.idle },
+  // cała płytka kopia P – drawMouse może czytać/zmieniać też inne pola, a po rysowaniu wszystko wraca bez zmian
+  const saved = Object.assign({}, P),
     savedWon = won,
     savedMenu = menuOpen;
   Object.assign(P, { x: -12, y: -22, face: p.tilt < -0.15 ? -1 : 1, onG: !0, vx: 0, vy: 0, climb: null, dead: 0, inv: p.inv > 0 && !p.sugar ? 1 : 0, glide: !1, shield: !1, sq: 0, joy: 0, idle: 0 });
@@ -70,19 +71,23 @@ function kwPilot(p) {
     drawMouse();
   } catch (err) {}
   ctx.restore();
+  for (const k in P) k in saved || delete P[k];
   Object.assign(P, saved);
   won = savedWon;
   menuOpen = savedMenu;
 }
-// ziarna gracza ze smugą
+// ziarna gracza ze smugą (gradient smugi jest w układzie ziarna, więc wystarczy jeden na wszystkie)
+let KW_BULG = null;
 function kwBullets() {
+  if (!KW_BULG) {
+    KW_BULG = ctx.createLinearGradient(0, 0, 0, 30);
+    (KW_BULG.addColorStop(0, "rgba(255,190,90,.75)"), KW_BULG.addColorStop(1, "rgba(255,190,90,0)"));
+  }
   for (const b of KW.bul) {
     const a = Math.atan2(b.vy, b.vx) + Math.PI / 2,
       s = b.big ? 0.62 : 0.52;
     (ctx.save(), ctx.translate(b.x, b.y), ctx.rotate(a));
-    const g = ctx.createLinearGradient(0, 0, 0, 30);
-    (g.addColorStop(0, "rgba(255,190,90,.75)"), g.addColorStop(1, "rgba(255,190,90,0)"));
-    ((ctx.fillStyle = g), ctx.beginPath(), ctx.moveTo(-4.5, 2), ctx.lineTo(4.5, 2), ctx.lineTo(0, 30), ctx.closePath(), ctx.fill());
+    ((ctx.fillStyle = KW_BULG), ctx.beginPath(), ctx.moveTo(-4.5, 2), ctx.lineTo(4.5, 2), ctx.lineTo(0, 30), ctx.closePath(), ctx.fill());
     b.big && ((ctx.fillStyle = "rgba(255,220,140,.35)"), circ(0, 0, 10));
     ctx.restore();
     kwBean(b.x, b.y, s, a, b.big ? "#A2633C" : "#8C5638", "#5A3020");
@@ -102,6 +107,8 @@ function kwShots() {
     ((ctx.fillStyle = `rgba(${S2.glow},.28)`), circ(s.x, s.y, s.r * 2.1 * pul));
     (ctx.save(), ctx.translate(s.x, s.y), ctx.rotate(a));
     ((ctx.fillStyle = `rgba(${S2.glow},1)`), ctx.beginPath(), ctx.arc(0, 0, s.r, 0, Math.PI), ctx.quadraticCurveTo(-s.r * 0.6, -s.r * 1.4, 0, -s.r * 2), ctx.quadraticCurveTo(s.r * 0.6, -s.r * 1.4, s.r, 0), ctx.fill());
+    // ciemniejsza obwódka – kropla czytelna także na jasnym niebie
+    ((ctx.strokeStyle = S2.rim), (ctx.lineWidth = 1.5), (ctx.globalAlpha = 0.85), ctx.stroke(), (ctx.globalAlpha = 1));
     ((ctx.fillStyle = S2.col), circ(0, 0, s.r * 0.66));
     ((ctx.fillStyle = "rgba(255,255,255,.9)"), circ(-s.r * 0.25, -s.r * 0.25, s.r * 0.25));
     ctx.restore();

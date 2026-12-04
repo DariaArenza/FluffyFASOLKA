@@ -260,6 +260,8 @@ const ST_KW = {
   chipL: "#E6D5CB",
   lockVeil: "rgba(120,90,90,.5)",
 };
+// Kraina kawy w trybie Podwójne espresso: ciemniejszy, kawowy akcent
+const ST_KWH = Object.assign({}, ST_KW, { acc: "#8C4A32", title: "#5A2E22", card: "#FFF3EA" });
 const ST_TD = {
   card: "#FFFDF8",
   cardL: "#E6E2F2",

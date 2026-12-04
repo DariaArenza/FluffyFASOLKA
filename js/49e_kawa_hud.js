@@ -22,7 +22,7 @@ function kwIco(kind, x, y, r, n, ring) {
   (g.addColorStop(0, "#A4705E"), g.addColorStop(1, KWC.discD));
   ((ctx.fillStyle = g), circ(x, y, r * 0.8));
   // pierścień czasu działania
-  ring != null && ((ctx.strokeStyle = "#FFD27A"), (ctx.lineWidth = r * 0.14), (ctx.lineCap = "round"), ctx.beginPath(), ctx.arc(x, y, r * 0.9, -Math.PI / 2, -Math.PI / 2 + 6.283 * ring), ctx.stroke());
+  ring > 0 && ((ctx.strokeStyle = "#FFD27A"), (ctx.lineWidth = r * 0.14), (ctx.lineCap = "round"), ctx.beginPath(), ctx.arc(x, y, r * 0.9, -Math.PI / 2, -Math.PI / 2 + 6.283 * ring), ctx.stroke());
   const s = r / 16;
   (ctx.save(), ctx.translate(x, y), ctx.scale(s, s));
   kwSym(kind);
@@ -95,17 +95,25 @@ function kwChip(x, y, w, ico, txt) {
 function kwHUD() {
   const p = KW.pl,
     y = 10,
-    lv = p.lv;
-  kwChip(8, y, 52, () => kwHeart(0, 0, 0.95), String(p.hp));
-  kwChip(64, y, 64, () => (ctx.translate(-10, -6), drawCheese(0, 0, 0.7)), String(KW.ch));
+    lv = p.lv,
+    hp = Math.max(0, p.hp);
+  // serca jako rząd serduszek (szybciej się je czyta niż cyfrę)
+  const hw = 14 + 15 * Math.max(1, hp);
+  ((ctx.fillStyle = KWC.uiSh), rr(8, y + 2, hw, 30, 15), ctx.fill(), (ctx.fillStyle = KWC.ui), rr(8, y, hw, 30, 15), ctx.fill());
+  for (let i = 0; i < hp; i++) kwHeart(22 + 15 * i, y + 15, 0.72);
+  hp || kwHeart(22, y + 15, 0.72, "#E6D2CC");
+  let x = 8 + hw + 4;
+  kwChip(x, y, 64, () => (ctx.translate(-10, -6), drawCheese(0, 0, 0.7)), String(KW.ch));
+  x += 68;
   const need = lv < KW_LVMAX ? KW.beans + "/" + KW_LVNEED[lv] : KW.maxB + "/" + KW_MAXBEANS;
-  kwChip(132, y, Math.min(82, VW - 190), () => kwBean(0, 0, 0.62, 0.5, "#8C5638", "#5A3020"), need);
+  // po prawej są okrągłe przyciski menu i pauzy
+  kwChip(x, y, Math.max(66, Math.min(82, VW - 108 - x)), () => kwBean(0, 0, 0.62, 0.5, "#8C5638", "#5A3020"), need);
   // fala i pasek postępu etapu
   const wy = 48,
     ww = 132,
     wx = (VW - ww) / 2 - 10;
   ((ctx.fillStyle = "rgba(60,40,80,.32)"), rr(wx, wy, ww, 32, 14), ctx.fill());
-  ((ctx.fillStyle = "#FFFDF8"), (ctx.font = KWF(900, 13)), (ctx.textAlign = "center"), ctx.fillText(KW.wave >= KW_WAVES ? "Boss" : "Fala " + Math.max(1, KW.wave) + "/" + KW_WAVES, wx + ww / 2, wy + 14));
+  ((ctx.fillStyle = "#FFFDF8"), (ctx.font = KWF(900, 13)), (ctx.textAlign = "center"), ctx.fillText((KW.wave >= KW_WAVES ? "Boss" : "Fala " + Math.max(1, KW.wave) + "/" + KW_WAVES) + (KW.hard ? " ☕☕" : ""), wx + ww / 2, wy + 14));
   ((ctx.fillStyle = "rgba(255,255,255,.6)"), rr(wx + 12, wy + 20, ww - 24, 6, 3), ctx.fill());
   const pr = Math.min(1, Math.max(0, (KW.wave - (KW.waveT > 0 || !KW.wave ? 0 : 0.5)) / KW_WAVES)),
     g = ctx.createLinearGradient(wx + 12, 0, wx + ww - 12, 0);
@@ -127,7 +135,8 @@ function kwHUD() {
 function kwBottom() {
   const p = KW.pl,
     y = VH - 44,
-    items = [["beans", p.lv, null]];
+    // poziom broni z pierścieniem postępu ziaren do następnego poziomu
+    items = [["beans", p.lv, p.lv < KW_LVMAX ? KW.beans / KW_LVNEED[p.lv] : KW.maxB / KW_MAXBEANS]];
   p.shield && items.push(["shield", 1, null]);
   for (const k of ["dbl", "mill", "turbo", "sugar"]) p[k] > 0 && items.push([k, Math.ceil(p[k]), p[k] / KW_BON[k].t]);
   const gap = 52,
@@ -167,22 +176,44 @@ function kwHint() {
   ctx.globalAlpha = 1;
 }
 // ---------- wybór etapu ----------
+// przełącznik trybu Podwójne espresso (widoczny po pierwszej wygranej)
+function kwModeToggle() {
+  const w = Math.min(VW - 118, 268),
+    x = (VW - w) / 2,
+    y = 96,
+    h = 30,
+    on = !!KWS.hm;
+  ((ctx.fillStyle = KWC.uiSh), rr(x, y + 2, w, h, 15), ctx.fill(), (ctx.fillStyle = KWC.ui), rr(x, y, w, h, 15), ctx.fill());
+  // lewa część (Zwykły) węższa, prawa mieści pełną nazwę trybu
+  const lw = (w - 6) * 0.36,
+    rw = w - 6 - lw;
+  ((ctx.fillStyle = on ? "#8C4A32" : "#D98A4E"), rr(x + 3 + (on ? lw : 0), y + 3, on ? rw : lw, h - 6, 12), ctx.fill());
+  ((ctx.font = KWF(800, 11.5)), (ctx.textAlign = "center"));
+  ((ctx.fillStyle = on ? KWC.uiS : "#fff"), ctx.fillText("Zwykły", x + 3 + lw / 2, y + 19.5, lw - 8));
+  ((ctx.fillStyle = on ? "#fff" : KWC.uiS), ctx.fillText("☕ Podwójne espresso", x + 3 + lw + rw / 2, y + 19.5, rw - 8));
+  KWui.push({ x, y, w, h, fn: () => ((KWS.hm = KWS.hm ? 0 : 1), kwSave(), kwSfx("bonus")) });
+}
 function kwDrawSelect() {
   const n = KW_STAGES.length,
-    done = KW_STAGES.filter((_, i) => KWS.won[i]).length,
-    nextI = KW_STAGES.findIndex((_, i) => i < KWS.unl && !KWS.won[i]);
-  stHeader("Kraina kawy", `Fasolka leci filiżanką! · ukończone ${done}/${n}`, ST_KW, KWF);
+    anyWon = KWS.won.some(Boolean),
+    H = anyWon && !!KWS.hm,
+    won = (i) => !!(H ? KWS.hwon && KWS.hwon[i] : KWS.won[i]),
+    done = KW_STAGES.filter((_, i) => won(i)).length,
+    isOpen = (i) => (H ? !!KWS.won[i] : i < KWS.unl),
+    nextI = KW_STAGES.findIndex((_, i) => isOpen(i) && !won(i));
+  stHeader("Kraina kawy", H ? `Podwójne espresso – trudniej, ×1,5 sera · ${done}/${n}` : `Fasolka leci filiżanką! · ukończone ${done}/${n}`, H ? ST_KWH : ST_KW, KWF);
+  anyWon && kwModeToggle();
   const Ly = stLayout(n);
   KW_STAGES.forEach((L, i) => {
     const y = Ly.top + i * (Ly.h + Ly.gap),
-      open = i < KWS.unl;
+      open = isOpen(i);
     stCard({
-      x: Ly.x, y, w: Ly.w, h: Ly.h, i, th: ST_KW, F: KWF,
-      name: L.n, sub: L.sub, diff: L.diff, best: KWS.best[i] || 0, total: KW_WAVES,
-      lock: !open, won: !!KWS.won[i], perf: !!KWS.perf[i], next: i === nextI,
-      cheese: KW_WAVES * KW_PERWAVE + (KW_WIN[i] || 10),
-      hats: KW_HATS.filter((h) => h.lv === i && HD[h.id]).map((h) => ({ id: h.id, got: !!HS.disc[h.id] })),
-      lockTxt: "Ukończ poprzedni etap",
+      x: Ly.x, y, w: Ly.w, h: Ly.h, i, th: H ? ST_KWH : ST_KW, F: KWF,
+      name: L.n, sub: L.sub, diff: H ? Math.min(5, L.diff + 1) : L.diff, best: (H ? KWS.hbest && KWS.hbest[i] : KWS.best[i]) || 0, total: KW_WAVES,
+      lock: !open, won: won(i), perf: !H && !!KWS.perf[i], next: i === nextI,
+      cheese: Math.round((KW_WAVES * KW_PERWAVE + (KW_WIN[i] || 10)) * (H ? KW_HARD.cheese : 1)),
+      hats: KW_HATS.filter((h) => h.lv === i && HD[h.id] && (H ? "hard" === h.k : "hard" !== h.k)).map((h) => ({ id: h.id, got: !!HS.disc[h.id], perf: "perf" === h.k })),
+      lockTxt: H ? "Najpierw wygraj normalnie" : "Ukończ poprzedni etap",
       // emblemat: niebo etapu w kółku z bossem
       emblem: (ex, ey, er) => {
         const g = ctx.createLinearGradient(0, ey - er, 0, ey + er);
@@ -193,7 +224,7 @@ function kwDrawSelect() {
         ctx.restore();
       },
     });
-    open && KWui.push({ x: Ly.x, y, w: Ly.w, h: Ly.h, fn: () => (kwStart(i), kwSfx("wave")) });
+    open && KWui.push({ x: Ly.x, y, w: Ly.w, h: Ly.h, fn: () => (kwStart(i, { hard: H }), kwSfx("wave")) });
   });
 }
 // ---------- ekran końca ----------
@@ -208,7 +239,7 @@ function kwDrawEnd() {
     y = Math.max(80, (VH - h) / 2 - 20);
   ((ctx.fillStyle = KWC.uiSh), rr(x, y + 4, w, h, 20), ctx.fill(), (ctx.fillStyle = KWC.ui), rr(x, y, w, h, 20), ctx.fill());
   ((ctx.textAlign = "center"), (ctx.fillStyle = R.win ? "#C97A55" : "#C0485E"), (ctx.font = KWF(900, 20)), ctx.fillText(R.win ? "Etap ukończony!" : "Statek trafiony…", VW / 2, y + 36));
-  ((ctx.fillStyle = KWC.uiT), (ctx.font = KWF(700, 13)), ctx.fillText(`${KW.st.n} · fale: ${R.cleared}/${KW_WAVES}`, VW / 2, y + 60));
+  ((ctx.fillStyle = KWC.uiT), (ctx.font = KWF(700, 13)), ctx.fillText(`${KW.st.n}${KW.hard ? " ☕☕" : ""} · fale: ${R.cleared}/${KW_WAVES}`, VW / 2, y + 60, w - 20));
   drawCheese(VW / 2 - 30, y + 86, 1.2);
   ((ctx.fillStyle = KWC.uiT), (ctx.font = KWF(900, 18)), (ctx.textAlign = "left"), ctx.fillText("+" + R.ch, VW / 2 - 14, y + 93));
   ((ctx.textAlign = "center"), (ctx.font = KWF(600, 11)), (ctx.fillStyle = KWC.uiS), ctx.fillText("sera do plecaka – wydasz je w sklepie", VW / 2, y + 114));
@@ -216,19 +247,22 @@ function kwDrawEnd() {
   R.perf && ((ctx.fillStyle = "#E3A52C"), (ctx.font = KWF(800, 12)), ctx.fillText("★ Bez utraty serca!", VW / 2, ly), (ly += 18));
   R.hats.length && ((ctx.fillStyle = "#7A5CC7"), (ctx.font = KWF(800, 12)), ctx.fillText("Nowa czapka: " + R.hats.map((t) => HD[t.id].n).join(", "), VW / 2, ly, w - 20));
   if (!R.win) {
-    const tip = ["Rada: zbieraj ziarna – co kilka broń strzela szerzej.", "Rada: pączki krążą – celuj w środek ich kółka.", "Rada: przy karmelowym deszczu patrz na krople u góry ekranu.", "Rada: czerwony pas to strumień espresso – odsuń się w bok.", "Rada: duszki pianki są nietykalne, gdy znikają – poczekaj."][KW.lv] || "";
+    const tip = R.atBoss ? "Rada: możesz zacząć od razu od bossa – z bronią na 3. poziomie." : ["Rada: zbieraj ziarna – co kilka broń strzela szerzej.", "Rada: pączki krążą – celuj w środek ich kółka.", "Rada: przy karmelowym deszczu patrz na krople u góry ekranu.", "Rada: czerwony pas to strumień espresso – odsuń się w bok.", "Rada: duszki pianki są nietykalne, gdy znikają – poczekaj."][KW.lv] || "";
     ((ctx.fillStyle = KWC.uiT), (ctx.font = KWF(700, 11)), ctx.fillText(tip, VW / 2, ly + 4, w - 20));
   }
   const by = y + h - 98,
-    next = R.win && KW.lv + 1 < KW_STAGES.length,
-    n = next ? 3 : 2,
+    H = KW.hard,
+    next = R.win && KW.lv + 1 < KW_STAGES.length && (!H || KWS.won[KW.lv + 1]),
+    n = next || R.atBoss ? 3 : 2,
     bw = (w - 24 - 8 * (n - 1)) / n;
   let bx = x + 12;
-  kwBtn(bx, by, bw, 38, "Jeszcze raz", () => kwStart(KW.lv), { violet: 1, fs: 12 });
+  kwBtn(bx, by, bw, 38, "Jeszcze raz", () => kwStart(KW.lv, { hard: H }), { violet: 1, fs: 12 });
   bx += bw + 8;
+  // porażka przy bossie: można spróbować od razu od bossa (bez gwiazdki „bez utraty serca”)
+  R.atBoss && (kwBtn(bx, by, bw, 38, "Od bossa ▶", () => kwStart(KW.lv, { hard: H, boss: 1, lv: R.wlv }), { primary: 1, fs: 12 }), (bx += bw + 8));
   kwBtn(bx, by, bw, 38, "Etapy", kwToSelect, { fs: 12 });
   bx += bw + 8;
-  next && kwBtn(bx, by, bw, 38, "Dalej ▶", () => kwStart(KW.lv + 1), { primary: 1, fs: 12 });
+  next && kwBtn(bx, by, bw, 38, "Dalej ▶", () => kwStart(KW.lv + 1, { hard: H }), { primary: 1, fs: 12 });
   kwBtn(x + 12, by + 46, w - 24, 36, "☰ Menu", () => (kwToSelect(), openMenu("start")), { fs: 13 });
 }
 // ---------- główna funkcja rysowania ----------

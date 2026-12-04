@@ -39,11 +39,17 @@ function kwRing(x, y, c, max, r) {
 }
 
 // ---------- start, wybór etapu ----------
-function kwStart(i) {
-  const st = KW_STAGES[i];
+// o.hard – tryb Podwójne espresso (mnożniki KW_HARD), o.boss – start od razu od bossa (po porażce przy bossie)
+function kwStart(i, o) {
+  o = o || {};
+  const base = KW_STAGES[i],
+    hard = !!o.hard,
+    st = hard ? Object.assign({}, base, { hp: base.hp * KW_HARD.hp, fire: base.fire * KW_HARD.fire, dive: base.dive * KW_HARD.dive }) : base;
   KW = {
     mode: "play",
     lv: i,
+    hard,
+    fromBoss: !!o.boss, // start od bossa: bez gwiazdki „bez utraty serca”
     st,
     pal: KW_PAL[st.pal],
     t: 0,
@@ -84,6 +90,7 @@ function kwStart(i) {
     res: null,
     endT: 0,
   };
+  o.boss && ((KW.wave = KW_WAVES - 1), (KW.waveT = 1.2), (KW.pl.lv = Math.min(KW_LVMAX, Math.max(3, o.lv || 0))));
   for (const k in KWK) KWK[k] = 0;
   kwSideReset();
   kwTrailReset();
@@ -99,6 +106,7 @@ function kwToSelect() {
 function kwNextWave() {
   const w = ++KW.wave;
   KW.rowY = 0;
+  KW.wrap = 0;
   KW.carry = 1;
   if (w === KW_WAVES) {
     const B = KW_BOSS[KW.st.boss];
@@ -117,7 +125,8 @@ function kwNextWave() {
 }
 // miejsca w szyku (środek ekranu, od góry). Każda grupa zajmuje kolejne rzędy (KW.rowY).
 function kwSlots(form, rows, cols) {
-  const cx = VW / 2,
+  // po zawinięciu (rowY za nisko) nowa grupa wchodzi między wcześniejsze rzędy i jest przesunięta o pół kolumny
+  const cx = VW / 2 + (KW.wrap ? 13 * KW.wrap : 0),
     top = 116 + KW.rowY,
     dx = Math.min(54, (VW - 70) / Math.max(1, cols - 1 || 1)),
     dy = 46,
@@ -140,7 +149,7 @@ function kwSlots(form, rows, cols) {
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) out.push({ x: cx + (c - (cols - 1) / 2) * dx, y: top + r * dy });
     KW.rowY += rows * dy;
   }
-  KW.rowY > VH * 0.36 && (KW.rowY = 10);
+  KW.rowY > VH * 0.36 && ((KW.wrap = KW.wrap ? -KW.wrap : 1), (KW.rowY = 23));
   return out;
 }
 function kwMakeEn(k, x, y) {
@@ -236,7 +245,7 @@ function kwShot(x, y, vx, vy, k) {
 }
 function kwEnFire(e, k) {
   const S = KW_SHOTS[k],
-    v = S.v * (1 + 0.05 * KW.lv),
+    v = S.v * (1 + 0.05 * KW.lv) * (KW.hard ? KW_HARD.shot : 1),
     p = KW.pl;
   if ("milk" === k) kwShot(e.x, e.y + 12, Math.max(-60, Math.min(60, (p.x - e.x) * 0.3)), v, k);
   else if ("car" === k) kwShot(e.x, e.y + 14, 0, v, k);
@@ -343,8 +352,9 @@ function kwHurt() {
     kwText(p.x, p.y - 40, "Tarcza!");
     return !0;
   }
-  ((p.hp -= 1), (KW.lost += 1), (p.inv = KW_INV), (KW.fear = 1.2), (KW.beans = 0));
-  p.lv > 1 && (p.lv--, kwText(p.x, p.y - 56, "broń −1", KWC.cherry));
+  // trafienie zabiera serce i poziom broni; zebrane ziarna do następnego poziomu zostają (żeby kara nie była potrójna)
+  ((p.hp -= 1), (KW.lost += 1), (p.inv = KW_INV), (KW.fear = 1.2));
+  p.lv > 1 && (p.lv--, KW.beans = Math.min(KW.beans, KW_LVNEED[p.lv] - 1), kwText(p.x, p.y - 56, "broń −1", KWC.cherry));
   (CALM || (KW.shake = 0.35), kwBurst(p.x, p.y, 18, ["#FF8C95", "#FFF1DE", "#E9A54C"], 200), kwSfx("hurt"), buzz(45));
   p.hp <= 0 && kwEnd(!1);
   return !0;
@@ -474,17 +484,26 @@ function kwCollide(dt) {
 function kwEnd(win) {
   if (KW.res) return;
   const i = KW.lv,
+    H = KW.hard,
     cleared = win ? KW_WAVES : Math.max(0, KW.wave - 1),
-    perf = win && 0 === KW.lost,
-    cheese = KW.ch + (win ? KW_WIN[i] || 10 : 0),
+    perf = win && 0 === KW.lost && !KW.fromBoss,
+    cheese = Math.round((KW.ch + (win ? KW_WIN[i] || 10 : 0)) * (H ? KW_HARD.cheese : 1)),
     hats = [];
-  KWS.best[i] = Math.max(KWS.best[i] || 0, cleared);
-  win && ((KWS.won[i] = 1), (KWS.unl = Math.max(KWS.unl, Math.min(KW_STAGES.length, i + 2))));
-  perf && (KWS.perf[i] = 1);
-  for (const h of KW_HATS) h.lv === i && win && HD[h.id] && !HS.disc[h.id] && (giveHat(h.id), hats.push({ id: h.id, nw: !0 }));
+  for (const k of ["hwon", "hbest"]) KWS[k] || (KWS[k] = []);
+  if (H) {
+    KWS.hbest[i] = Math.max(KWS.hbest[i] || 0, cleared);
+    win && (KWS.hwon[i] = 1);
+  } else {
+    KWS.best[i] = Math.max(KWS.best[i] || 0, cleared);
+    win && ((KWS.won[i] = 1), (KWS.unl = Math.max(KWS.unl, Math.min(KW_STAGES.length, i + 2))));
+    perf && (KWS.perf[i] = 1);
+  }
+  // czapki: zwykła wygrana (też w trybie trudnym), wygrana bez utraty serca, wygrana w trybie Podwójne espresso
+  for (const h of KW_HATS)
+    h.lv === i && win && ("win" === h.k || ("perf" === h.k && perf) || ("hard" === h.k && H)) && HD[h.id] && !HS.disc[h.id] && (giveHat(h.id), hats.push({ id: h.id, nw: !0 }));
   cheese > 0 && addCheese(cheese);
   kwSave();
-  KW.res = { win, cleared, ch: cheese, hats, perf, shown: !1, t: 0 };
+  KW.res = { win, cleared, ch: cheese, hats, perf, shown: !1, t: 0, atBoss: !win && KW.wave >= KW_WAVES, wlv: KW.pl.lv };
   rapKw(win ? "win" : "lose");
   ((KW.mode = win ? "win" : "lose"), (KW.shots = []), (KW.jets = []), (KW.drag = null));
   win ? ((KW.joy = 99), kwSfx("win")) : ((KW.fear = 99), kwSfx("lose"));

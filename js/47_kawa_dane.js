@@ -134,14 +134,15 @@ const KW_EN = {
 };
 // rodzaje pocisków wroga: r – promień, col – kolor środka, glow – poświata. Wszystkie jasne, żeby nie myliły się
 // z brązowymi ziarnami gracza (uwaga z planu: czytelność na telefonie).
+// rim – ciemniejsza obwódka kropli: pocisk widać także na jasnym niebie (np. dół nieba w Waflowych kaskadach)
 const KW_SHOTS = {
-  milk: { r: 5.5, col: "#FFFFFF", glow: "255,170,205", v: 150 },
-  car: { r: 6, col: "#FFE7B8", glow: "255,190,120", v: 135 },
-  berry: { r: 5.5, col: "#FFD2E4", glow: "240,90,150", v: 150 },
-  foam: { r: 6.5, col: "#F4ECFF", glow: "180,150,255", v: 125 },
-  cherry: { r: 9, col: "#FF7C8C", glow: "232,69,90", v: 120 },
-  bean: { r: 6, col: "#FFE2C8", glow: "255,150,120", v: 170 },
-  big: { r: 11, col: "#FFFFFF", glow: "255,160,210", v: 105 },
+  milk: { r: 5.5, col: "#FFFFFF", glow: "255,170,205", rim: "#B8467A", v: 150 },
+  car: { r: 6, col: "#FFE7B8", glow: "255,190,120", rim: "#B0601C", v: 135 },
+  berry: { r: 5.5, col: "#FFD2E4", glow: "240,90,150", rim: "#A82A62", v: 150 },
+  foam: { r: 6.5, col: "#F4ECFF", glow: "180,150,255", rim: "#6A4FC4", v: 125 },
+  cherry: { r: 9, col: "#FF7C8C", glow: "232,69,90", rim: "#9E1E38", v: 120 },
+  bean: { r: 6, col: "#FFE2C8", glow: "255,150,120", rim: "#B04E34", v: 170 },
+  big: { r: 11, col: "#FFFFFF", glow: "255,160,210", rim: "#B8467A", v: 105 },
 };
 
 // ---------- fale ----------
@@ -230,15 +231,34 @@ const KW_BON = {
 const KW_PERWAVE = 2,
   KW_WIN = [10, 14, 18, 22, 28];
 // Czapki za etapy (7. pole w HDB = 1 – nie wypadają ze skrzyń)
+// k: "win" – za wygraną, "perf" – za wygraną bez utraty serca, "hard" – za wygraną w trybie Podwójne espresso
 const KW_HATS = [
   { id: "kw_filizanka", lv: 0, k: "win" },
+  { id: "kw_pianka", lv: 1, k: "win" },
   { id: "kw_smietanka", lv: 2, k: "win" },
+  { id: "kw_zebatka", lv: 3, k: "win" },
   { id: "kw_korona", lv: 4, k: "win" },
+  { id: "kw_latte", lv: 2, k: "perf" },
+  { id: "kw_espresso", lv: 4, k: "hard" },
+];
+// ---------- tryb „Podwójne espresso” ----------
+// Dostępny dla etapu po zwykłej wygranej. Mnożniki trudności (zdrowie stworków, ostrzał, nurkowanie, prędkość pocisków,
+// zdrowie bossa) i nagrody w serze. Zapis: KWS.hwon / KWS.hbest, przełącznik na ekranie wyboru: KWS.hm.
+const KW_HARD = { hp: 1.5, fire: 1.35, dive: 1.25, shot: 1.12, boss: 1.35, cheese: 1.5 };
+// ---------- muzyka etapów ----------
+// tr – przesunięcie tonacji (półtony), st – długość ósemki (s), lead – barwa melodii, bell – dzwoneczki nad akordem
+const KW_MUS = [
+  { tr: 0, st: 0.25, lead: "sine", bell: 0 },
+  { tr: 2, st: 0.235, lead: "triangle", bell: 1 },
+  { tr: -2, st: 0.26, lead: "sine", bell: 0 },
+  { tr: -3, st: 0.225, lead: "square", bell: 0 },
+  { tr: -5, st: 0.3, lead: "sine", bell: 1 },
 ];
 
 // ---------- zapis ----------
-// unl – odblokowane etapy, won/perf/best – wygrane, wygrane bez straty serca, najdalsza fala
-let KWS = { unl: 1, won: [], perf: [], best: [] };
+// unl – odblokowane etapy, won/perf/best – wygrane, wygrane bez straty serca, najdalsza fala;
+// hwon/hbest – to samo w trybie Podwójne espresso, hm – czy przełącznik trybu jest włączony
+let KWS = { unl: 1, won: [], perf: [], best: [], hwon: [], hbest: [], hm: 0 };
 try {
   const s = JSON.parse(localStorage.getItem("fasolka_kw") || "null");
   s && s.won && (KWS = Object.assign(KWS, s));
