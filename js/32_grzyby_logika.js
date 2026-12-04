@@ -373,8 +373,11 @@ function glMenuInfo() {
   (sec.previousElementSibling && (sec.previousElementSibling.textContent = "Strefy grzybni"),
     (sec.innerHTML =
       GL_ZONES.map((z) => `<div class="srow${GLS.best >= z.f && z.f > 0 ? " ok" : ""}"><span>${z.ico}</span>${z.n}<b>${z.f ? "od " + z.f : "start"}</b></div>`).join("") +
-      [100, 200, 300, 400, 500]
-        .map((f) => `<div class="srow${GLS.best >= f ? " ok" : ""}"><span>${f < 300 ? "🌙" : f < 400 ? "🌅" : "☀️"}</span>${GL_SKY[f / 100].n}<b>${f}</b></div>`)
+      GL_SKY.slice(1)
+        .map((s, i) => {
+          const f = GL_SKYF * (i + 1);
+          return `<div class="srow${GLS.best >= f ? " ok" : ""}"><span>${i + 1 < 3 ? "🌙" : i + 1 < 4 ? "🌅" : "☀️"}</span>${s.n}<b>${f}</b></div>`;
+        })
         .join("")));
   ($("mPackSub").textContent = "sera w plecaku");
 }

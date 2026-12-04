@@ -119,9 +119,11 @@ function glRow() {
     z >= 2 && o.push(["swing", 4], ["vine", 3]),
     z >= 3 && o.push(["cloud", 3], ["fade", 3], ["lift", 2], ["haze", 1.5]),
     z >= 4 && o.push(["snap", 3], ["eater", 2.5], ["spring", 2], ["boom", 2.5], ["swarm", 1.2]));
-  let k = GL.force.length ? GL.force.shift() : glPick(o);
-  // po dużym skoku (trampolina, sprężyna, chmura) zawsze spokojne lądowanie
-  pv.big && "isle" !== k && "tramp" !== k && "move" !== k && (k = "isle");
+  const forced = GL.force.length > 0;
+  let k = forced ? GL.force.shift() : glPick(o);
+  // po dużym skoku (trampolina, sprężyna, chmura) zawsze spokojne lądowanie;
+  // wymuszona nauka mechaniki nie przepada – wraca do kolejki na następny rząd
+  pv.big && "isle" !== k && "tramp" !== k && "move" !== k && (forced && GL.force.unshift(k), (k = "isle"));
   // co 100 pięter polana-przystanek (bez przeszkód); wymuszona nauka strefy przesuwa się o rząd
   if (n % 100 == 0) {
     "isle" !== k && GL.force.unshift(k);
