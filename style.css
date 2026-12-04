@@ -282,8 +282,11 @@ canvas {
   left: 50%;
   top: -28px;
   transform: translateX(-50%);
-  width: 220px;
+  width: max-content;
+  min-width: 220px;
+  box-sizing: border-box;
   height: 54px;
+  white-space: nowrap;
 }
 .ribbon svg {
   position: absolute;
@@ -292,9 +295,8 @@ canvas {
   height: 100%;
 }
 .ribbon span {
-  position: absolute;
-  left: 0;
-  right: 0;
+  position: relative;
+  padding: 0 40px;
   top: 6px;
   height: 36px;
   display: flex;
@@ -546,6 +548,11 @@ canvas {
 }
 .page .ribbon {
   top: -24px;
+  min-width: 0;
+}
+.page .ribbon span {
+  padding: 0 34px;
+  font-size: min(18px, 5.4vw) !important;
 }
 .page .ms {
   font-size: 13px;
@@ -844,12 +851,13 @@ canvas {
   background: #fbf4ea;
 }
 .card.side .ribbon.sm {
-  width: 170px;
+  min-width: 170px;
   height: 44px;
   top: -20px;
 }
 .card.side .ribbon.sm span {
   font-size: 16px;
+  padding: 0 30px;
   top: 4px;
   height: 30px;
 }
@@ -1222,7 +1230,7 @@ canvas {
 }
 /* strona „Dodatkowe tryby” */
 .card.side.mX .ribbon.sm {
-  width: 200px;
+  min-width: 200px;
 }
 .mintro {
   font-size: 12px;
@@ -1681,8 +1689,9 @@ canvas {
 /* Krzyżyk ✕ w rogu okienek (dodawany w 09_menu_wyzwanie.js) */
 .cardX {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  top: -12px;
+  right: -12px;
+  z-index: 2;
   width: 34px;
   height: 34px;
   padding: 0;
@@ -1710,6 +1719,10 @@ canvas {
   box-shadow: 0 1px 0 rgba(62, 54, 114, 0.45);
 }
 /* Dolne „Zamknij” schowane – zastępuje je krzyżyk .cardX (który je klika) */
+.book > .cardX {
+  top: -8px;
+  right: -8px;
+}
 #setClose, #rapClose, #wardClose, #phClose, #rulesClose, #saveClose, #albClose, #shopClose {
   display: none;
 }
