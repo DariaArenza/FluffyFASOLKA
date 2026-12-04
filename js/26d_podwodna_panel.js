@@ -87,8 +87,8 @@ function tdSkullTag(x, y, txt, s) {
 }
 // Jedna ikonka; prev – ta sama statystyka przed ulepszeniem (null = nowa umiejętność, undefined = bez porównania)
 function tdChipW(c, prev) {
-  ctx.font = TDF(800, 10.5);
-  let w = 22 + ctx.measureText(c.v).width;
+  ctx.font = TDF(800, 9.5);
+  let w = 19 + ctx.measureText(c.v).width;
   if (prev && prev.v !== c.v) w += ctx.measureText(prev.v + " → ").width;
   return w;
 }
@@ -97,23 +97,23 @@ function tdChipDraw(x, y, c, prev) {
     isNew = prev === null,
     changed = isNew || (prev && prev.v !== c.v);
   ctx.fillStyle = isNew ? "rgba(70,190,120,.18)" : "rgba(143,115,214,.13)";
-  rr(x, y, w, 18, 9);
+  rr(x, y, w, 16, 8);
   ctx.fill();
   ctx.textAlign = "left";
   ctx.textBaseline = "middle";
-  ctx.font = TDF(800, 10);
+  ctx.font = TDF(800, 9);
   ctx.fillStyle = TDUI.text;
-  ctx.fillText(c.i, x + 5, y + 9.5);
-  ctx.font = TDF(800, 10.5);
-  let tx = x + 18;
+  ctx.fillText(c.i, x + 4, y + 8.5);
+  ctx.font = TDF(800, 9.5);
+  let tx = x + 16;
   if (prev && prev.v !== c.v) {
     ctx.fillStyle = TDUI.sub;
     const a = prev.v + " → ";
-    ctx.fillText(a, tx, y + 9.5);
+    ctx.fillText(a, tx, y + 8.5);
     tx += ctx.measureText(a).width;
   }
   ctx.fillStyle = changed ? "#2E9F6B" : TDUI.text;
-  ctx.fillText(c.v, tx, y + 9.5);
+  ctx.fillText(c.v, tx, y + 8.5);
   ctx.textBaseline = "alphabetic";
   return w;
 }
@@ -158,7 +158,7 @@ function tdInfoPanel(m, opt) {
         rw = 0;
       }
       row.push([c, prev, cwid]);
-      rw += cwid + 5;
+      rw += cwid + 4;
     }
     if (row.length) rows.push(row);
   }
@@ -171,9 +171,11 @@ function tdInfoPanel(m, opt) {
     if (tdWrap(info.x, cw).length > 3) expandable = 1;
   }
   let h;
-  if (tower) h = 30 + rows.length * 22 + (m.more ? body.length * 13.5 + body.filter((b) => b.gap).length * 4 + 4 : 16) + 8;
+  const skill = tower ? tdNextSkill(info.k, info.lv, info.up) : "",
+    tOff = skill && !m.more ? 20 : 18;
+  if (tower) h = tOff + 6 + rows.length * 19 + (m.more ? body.length * 13.5 + body.filter((b) => b.gap).length * 4 + 10 : 3);
   else h = m.more ? 34 + body.length * 13 + 6 : 72;
-  h = Math.max(72, h);
+  h = Math.max(tower ? 52 : 72, h);
   const y = bottom - h;
   // --- chmurka ---
   ctx.fillStyle = TDUI.shadow;
@@ -183,31 +185,30 @@ function tdInfoPanel(m, opt) {
   rr(x, y, w, h, 16);
   ctx.fill();
   // wstążka ⭐ z następną umiejętnością – na górnej krawędzi chmurki
-  const skill = tower ? tdNextSkill(info.k, info.lv, info.up) : "";
   if (skill && !m.more) {
-    const txt = tdFitLine("⭐ " + skill, w - 40, 10.5, 8, 800),
+    const txt = tdFitLine("⭐ " + skill, w - 40, 9.5, 8, 800),
       rw = ctx.measureText(txt).width + 18,
-      ry = y - 13;
+      ry = y - 10;
     ctx.fillStyle = "#F0B341";
-    rr(x + 10, ry + 2, rw, 19, 9.5);
+    rr(x + 10, ry + 1.5, rw, 15, 7.5);
     ctx.fill();
     ctx.fillStyle = "#FFE79A";
-    rr(x + 10, ry, rw, 19, 9.5);
+    rr(x + 10, ry, rw, 15, 7.5);
     ctx.fill();
     ctx.fillStyle = "#7A5410";
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
-    ctx.fillText(txt, x + 19, ry + 10);
+    ctx.fillText(txt, x + 19, ry + 8);
     ctx.textBaseline = "alphabetic";
   }
   // tytuł (w kolorze wieży), plakietka pokonanych, znaczek rozwijania
-  const ty = y + (skill && !m.more ? 25 : 22),
+  const ty = y + tOff,
     hasKills = tower && info.kills !== undefined,
     killTxt = hasKills ? "" + info.kills : "",
     infoR = expandable ? 22 : 0;
   ctx.font = TDF(800, 8);
   const kw = hasKills ? (ctx.measureText(killTxt).width + 17) * 1.3 + 8 : 0;
-  const title = tdFitLine(info.t, cw - kw - infoR, 14, 11, 800);
+  const title = tdFitLine(info.t, cw - kw - infoR, 13, 10.5, 800);
   ctx.textAlign = "left";
   ctx.fillStyle = tower ? TD_TCOL[info.k] || TDUI.title : TDUI.title;
   ctx.fillText(title, x0, ty);
@@ -227,27 +228,24 @@ function tdInfoPanel(m, opt) {
     ctx.textAlign = "left";
   }
   // ikonki statystyk
-  let cy = ty + 8;
+  let cy = ty + 6;
   for (const row of rows) {
     let cx = x0;
     for (const [c, prev] of row) cx += tdChipDraw(cx, cy, c, prev) + 5;
-    cy += 22;
+    cy += 19;
   }
   // opis
   ctx.textAlign = "left";
   ctx.fillStyle = TDUI.sub;
   if (m.more) {
     ctx.font = TDF(600, 11);
-    let ly = (tower ? cy : ty) + 14;
+    let ly = (tower ? cy : ty) + 12;
     for (const b of body) {
       if (b.gap) ly += 4;
       ctx.fillText(b.l, x0, ly);
       ly += tower ? 13.5 : 13;
     }
-  } else if (tower) {
-    const t = TD_TOWERS[info.k];
-    ctx.fillText(tdFitLine(t.r || t.d, cw, 11, 9.5, 600), x0, cy + 11);
-  } else {
+  } else if (!tower) {
     // zwykły tekst: mniejsza czcionka, aż zmieści się w 3 liniach
     let fs = 11,
       lines;
@@ -263,14 +261,14 @@ function tdInfoPanel(m, opt) {
   if (act) {
     ctx.font = TDF(800, 12);
     const fs = ctx.measureText(opt.btn).width > btnW - 14 ? 10.5 : 12;
-    tdBtn(VW - 16 - btnW, y + h / 2 - 16, btnW, 36, opt.btn, tdDoPick, opt.ok ? { primary: 1, fs } : { off: 1, fs });
+    tdBtn(VW - 16 - btnW, y + h / 2 - 18.5, btnW, 34, opt.btn, tdDoPick, opt.ok ? { primary: 1, fs } : { off: 1, fs });
   }
   // dotknięcie chmurki rozwija / zwija opis (przycisk akcji ma pierwszeństwo)
   TDui.unshift({
     x,
-    y: y - (skill ? 13 : 0),
+    y: y - (skill ? 10 : 0),
     w,
-    h: h + (skill ? 13 : 0),
+    h: h + (skill ? 10 : 0),
     fn: () => {
       if (!expandable) return;
       m.more = !m.more;
