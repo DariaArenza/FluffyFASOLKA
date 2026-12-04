@@ -68,6 +68,7 @@ function glExtrasUpdate(t) {
     c.got = 1;
     if ("spore" === c.k) {
       GL.sp++;
+      qEvt("spore", 1);
       burst(x, y, 6, "#A8EEFF", 80, 100, 20);
       glSfx("spore", GL.sp % GL_SPORE_CH);
       GL.sp % GL_SPORE_CH == 0 && (GL.ch++, ftx.push({ x: pcx, y: P.y - 30, t: 0, s: GL_SPORE_CH + " zarodników = +1 ser" }), sfx("cheese"));

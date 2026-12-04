@@ -233,6 +233,7 @@ function comboHit(t) {
     (CMB.left = CMB.win),
     (CMB.pop = T),
     (CMB.best = Math.max(CMB.best, CMB.n)),
+    qEvt("combo", CMB.n),
     cheeseSfx(CMB.n),
     CMB.n >= 3 && burst(t.x, t.y, 4 + CMB.n, "#FFB3CC", 90, 120, 20),
     CMB.n >= 3 && (P.joy = 0.6));

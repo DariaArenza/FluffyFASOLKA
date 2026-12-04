@@ -128,6 +128,29 @@ function drawAmb() {
     }
   }
 }
+// Wiśniowy ogród: co ~9 s przez ekran przelatuje lekki podmuch większych płatków wiśni (sama dekoracja)
+function drawGustPetals() {
+  if (1 !== BI || SL || room) return;
+  const ph = (T + 4) % 9;
+  if (ph > 3.2) return;
+  const n = Math.floor(T / 9 + 4 / 9),
+    a = Math.min(1, ph / 0.4, (3.2 - ph) / 0.6),
+    dir = n % 2 ? 1 : -1,
+    cnt = CALM ? 5 : 12;
+  for (let k = 0; k < cnt; k++) {
+    const sp = 150 + 40 * (k % 4),
+      x0 = -40 + ph * sp - ((97 * k) % 160),
+      x = 1 === dir ? x0 : VW - x0,
+      y = ((61 * k + 131 * n) % (VH - 80)) + 40 + 18 * ph + 8 * Math.sin(2.4 * T + k);
+    if (x < -10 || x > VW + 10) continue;
+    ((ctx.globalAlpha = 0.8 * a),
+      (ctx.fillStyle = k % 2 ? "#F7B6CF" : "#FBD3E2"),
+      ell(x, y, 4.4, 2.5, 3 * T + k),
+      (ctx.fillStyle = "#E98DB2"),
+      ell(x + 1, y, 1.3, 0.9, 3 * T + k));
+  }
+  ctx.globalAlpha = 1;
+}
 function drawCompass() {
   let t = null,
     l = 1e9;
@@ -319,14 +342,14 @@ function draw() {
       (t.gold && drawGoldGlow(t.x, t.y + 2 * Math.sin(3 * T + 0.05 * t.x)),
       drawCheese(t.x, t.y + 2 * Math.sin(3 * T + 0.05 * t.x)));
   for (const t of pends) e(t.ay - 70, t.y + 20) && drawPend(t);
-  (drawPaws(), drawButterflies(), drawMarker(), drawGlideTrail(), P.dead <= 0 && drawMouse());
+  (drawPaws(), drawButterflies(), drawMarker(), drawGlideTrail(), ghDraw(), P.dead <= 0 && drawMouse());
   for (const t of parts)
     ((ctx.globalAlpha = Math.max(0, t.life / t.max)), (ctx.fillStyle = t.c), circ(t.x, t.y, t.r));
   ctx.globalAlpha = 1;
   for (const t of niches) e(t.y - 40, t.y) && drawCurtain(t);
   for (const t of hides) e(t.y - 40, t.y + 20) && drawHide(t);
   for (const t of doors) "cave" !== t.kind && "shop" !== t.kind && e(t.y - 60, t.y + 10) && drawDoorCover(t);
-  (drawFtx(), drawMist(), ctx.restore(), drawAmb(), drawFG(), hud(), drawTrans(), ctx.restore());
+  (drawFtx(), drawMist(), ctx.restore(), drawAmb(), drawGustPetals(), drawFG(), hud(), drawTrans(), ctx.restore());
 }
 function drawTrans() {
   if (!trans) return;

@@ -185,6 +185,7 @@ function tdHit(e, dmg, pierce, quiet) {
   const def = TD_EN[e.t],
     boss = e.t === "boss";
   TD.coins += def.gold;
+  qEvt("kill", 1);
   tdText(e.x, e.y - 14, "+" + def.gold, "#FFE07A");
   tdFx(e.x, e.y, boss ? "#C9B6F2" : "#DFF6FF", boss ? 26 : 9, true);
   tdSfx(boss ? "bossdie" : "pop");
@@ -426,6 +427,7 @@ function tdSim(dt) {
   }
   tdUpdShots(dt);
   if (TD.queue.length || TD.enemies.length) return;
+  qEvt("wave", 1);
   if (TD.wave >= TD.L.waves) return void tdEnd(true);
   const bonus = 25 + 6 * TD.wave;
   TD.coins += bonus;
