@@ -29,6 +29,7 @@ function tdChips(k, lv) {
     pc = (f) => Math.round(100 - 100 * f);
   if (t.farm) {
     add("gen", "◆", "1 co " + tdNum(v("gen")) + " s");
+    add("cap", "🌊", "max " + (lv >= TD_LVMAX - 1 ? TD_FARM_CAP_M : TD_FARM_CAP) + "◆/falę");
     return out;
   }
   if (k !== "ba") add("dmg", "⚔", v("dmg"));

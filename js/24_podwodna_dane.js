@@ -182,7 +182,7 @@ const TD_TOWERS = {
   },
   fa: {
     n: "Perłopław",
-    d: "Farma kryształków: nie strzela, ale w czasie fali wyhodowuje energię ◆.",
+    d: "Farma kryształków: nie strzela, ale w czasie fali wyhodowuje energię ◆ (najwyżej 2◆ na falę).",
     cost: 50,
     farm: 1,
     up: [
@@ -194,7 +194,7 @@ const TD_TOWERS = {
       [220, 0],
       [290, 0],
     ],
-    lv8: "wyhodowuje po 2◆ naraz",
+    lv8: "wyhodowuje po 2◆ naraz, do 4◆ na falę",
     gen: [24, 17, 13, 10.5, 8.5, 7.5, 6.6, 5.8],
     dmg: [0, 0, 0, 0, 0, 0, 0, 0],
     rng: [0, 0, 0, 0, 0, 0, 0, 0],
@@ -410,6 +410,10 @@ function tdMaster(w) {
 // zamieniają się w mutację na tym samym poziomie
 // Limit energii ◆ – więcej nie da się uzbierać
 const TD_EN_MAX = 20;
+// Perłopław daje najwyżej tyle ◆ na falę (mistrz na 8. poziomie – TD_FARM_CAP_M)
+const TD_FARM_CAP = 2,
+  TD_FARM_CAP_M = 4;
+const tdFarmCap = (w) => (tdMaster(w) ? TD_FARM_CAP_M : TD_FARM_CAP);
 // Dodaje energię do limitu TD_EN_MAX, zwraca ile faktycznie weszło
 function tdAddEn(n) {
   const a = Math.max(0, Math.min(n, TD_EN_MAX - TD.en));
