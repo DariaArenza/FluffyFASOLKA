@@ -233,6 +233,7 @@ function tdHit(e, dmg, pierce, quiet, src) {
   if (def.split) {
     for (let i = 0; i < def.split[1]; i++) tdSpawn(def.split[0], e);
     tdFx(e.x, e.y, "#F3D9B8", 8);
+    tdSfx("split");
   }
 }
 function tdEnemySpeed(e) {
@@ -278,7 +279,7 @@ function tdUpdEnemies(dt) {
     // żółw co kilka sekund chowa się w skorupę
     if (def.shell) {
       if (e.shell > 0) e.shell -= dt;
-      else if ((e.shT -= dt) <= 0) (e.shT = def.shell[0]), (e.shell = def.shell[1]);
+      else if ((e.shT -= dt) <= 0) (e.shT = def.shell[0]), (e.shell = def.shell[1]), tdSfx("shell");
     }
     e.d += tdEnemySpeed(e) * dt;
     tdPosAt(e);
@@ -649,7 +650,7 @@ function tdUpgrade(w) {
   if (TD.mode === "build") w.fresh = (w.fresh || 0) + up[0];
   w.lv += 1;
   tdFx(w.x, w.y - 14, TDC.crys, 12, true);
-  tdSfx("upg");
+  tdSfx(tdMaster(w) ? "master" : "upg");
   rapTd("up", w.k);
 }
 // Zwrot przy sprzedaży: 70%, ale monety wydane w tej samej przerwie wracają w całości (cofnięcie pomyłki)
@@ -770,8 +771,7 @@ function tdMerge(a, b) {
   tdMsg("Mutacja! Powstał(a): " + TD_TOWERS[m].n, 2.6);
   rapTd("merge", m);
   TD.joy = 1.5;
-  tdSfx("upg");
-  tdSfx("crys");
+  tdSfx("mutate");
 }
 // ---------- pętla ----------
 // Tło: bąbelki, rybki i świecący plankton (niezależne od mapy).

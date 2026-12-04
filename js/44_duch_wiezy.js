@@ -11,7 +11,7 @@ try {
 function ghRec() {
   if (BI > 1 || won) return;
   // nowy bieg (reset) – zaczynamy nagranie od zera; wznowiony z zapisu – tego biegu nie zapiszemy
-  runT < GH.last - 0.5 && ((GH.cur = []), (GH.ok = 1));
+  runT < GH.last - 0.5 && ((GH.cur = []), (GH.ok = 1), (GH.ahead = 0), (GH.passT = -99));
   GH.last = runT;
   if (!started) return;
   const i = Math.floor(runT / GH_DT);
@@ -19,6 +19,17 @@ function ghRec() {
   0 === GH.cur.length && i > 5 && (GH.ok = 0);
   while (GH.cur.length < 2 * i) GH.cur.push(GH_OFF, 0);
   SL ? GH.cur.push(GH_OFF, 0) : GH.cur.push(Math.round((P.x + P.w / 2) * (P.face < 0 ? -1 : 1)), Math.round(P.y + P.h));
+  ghPass(i);
+}
+// myszka wyprzedza ducha (jest wyraźnie wyżej) – cichy dzwoneczek; z zapasem 40 px, żeby nie dzwoniło przy równym biegu,
+// i najwyżej raz na 8 s
+function ghPass(i) {
+  const g = GH.best;
+  if (SL || CHAL || DAILY || !g || !g.d || runT < 3 || 2 * i + 1 >= g.d.length || g.d[2 * i] === GH_OFF) return;
+  const py = P.y + P.h,
+    gy = g.d[2 * i + 1];
+  if (py > gy + 40) GH.ahead = 0;
+  else if (py < gy - 40 && !GH.ahead) ((GH.ahead = 1), runT - (GH.passT || -99) > 8 && ((GH.passT = runT), uiSfx("ghost")));
 }
 function ghWin() {
   if (BI > 1 || !GH.ok || CHAL || DAILY || GH.cur.length < 20) return;

@@ -32,7 +32,7 @@ function setsCheck() {
     if (!SETDONE[s.id] && s.h.length && setHave(s) === s.h.length) {
       SETDONE[s.id] = 1;
       addCheese(s.r);
-      setTimeout(() => qToast(`${s.i} Pełna kolekcja: ${s.n}!`, `+${s.r} sera do plecaka`), 400 + 2800 * d++);
+      setTimeout(() => (qToast(`${s.i} Pełna kolekcja: ${s.n}!`, `+${s.r} sera do plecaka`), uiSfx("set")), 400 + 2800 * d++);
     }
   if (d)
     try {
@@ -135,6 +135,7 @@ function openPhoto() {
 }
 function phSave() {
   const cv = $("phCv");
+  uiSfx("shutter");
   cv.toBlob((b) => {
     if (!b) return;
     const f = "fasolka.png";

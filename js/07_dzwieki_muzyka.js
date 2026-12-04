@@ -491,3 +491,20 @@ function mBongo(t, v, hi) {
 function mPhrase(bar, o, fn, t, s16) {
   for (const n of bar) n[0] === o && fn(mF(n[1]), t, n[2] * s16);
 }
+
+// ---------- drobne dźwięki interfejsu i dodatków (uiSfx) ----------
+// page – szelest kartki (książka Zasad), shutter – migawka (fotobudka), set – fanfara pełnej kolekcji czapek,
+// ghost – myszka wyprzedza ducha rekordu (Lawendowa wieża, Wiśniowy ogród)
+function uiSfx(t) {
+  if (!AC || sfxOff) return;
+  const l = AC.currentTime,
+    n = (f, d, v, w, f2, a) => noteAt(f, l + (a || 0), d, v, w || "sine", f2);
+  "page" === t
+    ? (noiseHit(l, 0.16, 3200, 0.03, sfxBus, "bandpass"), noiseHit(l + 0.05, 0.12, 5200, 0.018, sfxBus, "highpass"))
+    : "shutter" === t
+      ? (noiseHit(l, 0.04, 4000, 0.06, sfxBus, "highpass"), noiseHit(l + 0.07, 0.05, 2600, 0.05), n(1800, 0.03, 0.015, "square", 0, 0.07))
+      : "set" === t
+        ? ([523, 659, 784, 1046, 1318].forEach((f, i) => (n(f, 0.3, 0.045, "triangle", 0, 0.09 * i), n(2 * f, 0.2, 0.012, "sine", 0, 0.09 * i))),
+          n(1568, 0.7, 0.03, "triangle", 0, 0.5))
+        : "ghost" === t && [880, 1175, 1568].forEach((f, i) => (n(f, 0.4, 0.02, "sine", f * 1.01, 0.07 * i), n(f / 2, 0.35, 0.01, "triangle", 0, 0.07 * i)));
+}
