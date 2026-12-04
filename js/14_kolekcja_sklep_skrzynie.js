@@ -191,7 +191,7 @@ function renderAlbum() {
   if (
     ((e.innerHTML = o
       ? `<div><b>${c.n}</b> <span class="rar" style="background:${RAR[c.r].col}">${RAR[c.r].n} · ${RAR[c.r].val} ✦</span><div class="ds">${c.d}</div><div class="ds2">${i ? "Masz: " + i : "Oddana wiewiórce – znajdź ją ponownie w skrzyni!"}</div></div>`
-      : `<div><b>???</b> <span class="rar" style="background:${RAR[c.r].col}">${RAR[c.r].n}</span><div class="ds">Jeszcze nie odkryta. ${c.td ? "Nagroda z Podwodnej twierdzy." : "l" === c.r ? "Leży gdzieś na mapie..." : "Szukaj w sekretnych skrzyniach."}</div></div>`),
+      : `<div><b>???</b> <span class="rar" style="background:${RAR[c.r].col}">${RAR[c.r].n}</span><div class="ds">Jeszcze nie odkryta. ${c.td ? (c.id.startsWith("gl_") ? "Nagroda za rekord w Grzybnej nieskończoności." : "Nagroda z Podwodnej twierdzy.") : "l" === c.r ? "Leży gdzieś na mapie..." : "Szukaj w sekretnych skrzyniach."}</div></div>`),
     o && i)
   ) {
     const t = document.createElement("button");

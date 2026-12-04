@@ -45,6 +45,7 @@ function glLand(n) {
     Math.floor(n / 100) > Math.floor(old / 100) &&
       ((GL.banner = { s: (sk < 3 ? "🌙 " : sk < 4 ? "🌅 " : "☀️ ") + GL_SKY[sk].n, sub: "piętro " + 100 * Math.floor(n / 100), t: 0 }), glSfx("zone"));
     GL.banner === b0 && Math.floor(n / 10) > Math.floor(old / 10) && glSfx("ten");
+    glMilestone(n, old);
     !GL.newBest && GLS.best > 0 && n > GLS.best && ((GL.newBest = 1), ftx.push({ x: P.x + 12, y: P.y - 30, t: 0, s: "Nowy rekord!" }), glSfx("record"));
     GL.started || n < 3 || ((GL.started = 1), glSfx("start"), tip("gl_go", "Grzybnia budzi się – ekran jedzie w górę. Nie daj się złapać mgle!"));
   }
@@ -60,7 +61,7 @@ function glOver(why) {
     sfx("die"),
     buzz(50));
   setTimeout(() => glSfx("over"), 450);
-  ((GLS.runs = (GLS.runs || 0) + 1), GL.fl > GLS.best && (GLS.best = GL.fl), (GLS.combo = Math.max(GLS.combo || 0, GL.bestCombo)), glSave());
+  ((GLS.runs = (GLS.runs || 0) + 1), GL.fl > GLS.best && (GLS.best = GL.fl), (GLS.combo = Math.max(GLS.combo || 0, GL.bestCombo)), (GLS.stars = (GLS.stars || 0) + GL.stars), glSave());
   GL.ch > 0 && addCheese(GL.ch);
 }
 function glRestart() {
@@ -113,10 +114,12 @@ function updateGL(t) {
       Math.abs(c.x - cx) < 17 &&
       Math.abs(c.y - cy) < 19 &&
       ((c.got = 1), GL.ch++, burst(c.x, c.y, 10, "#FFE27A", 110, 150, 30), sfx("cheese"), buzz(10), (P.joy = 0.45));
+  glExtrasUpdate(t);
   // combo
   GL.comboT > 0 && (GL.comboT -= t) <= 0 && glComboEnd();
   // kamera: jedzie sama w górę (coraz szybciej), a gdy myszka jest wysoko – dogania ją
   GL.spd = GL.started ? Math.min(95, 22 + 0.15 * GL.fl) : 0;
+  P.onG && P.plat && P.plat.glade && (GL.spd *= 0.35); // polana: chwila oddechu
   const tgt = P.y - 0.38 * VH;
   ((GL.cam -= GL.spd * t),
     tgt < GL.cam && (GL.cam += (tgt - GL.cam) * Math.min(1, 6 * t)),

@@ -3,7 +3,7 @@
 // Styl: płasko, ostro, bez rozmyć – poświaty to półprzezroczyste koła, nie filtry.
 // ---------- wyspy ----------
 // Platformy to latające wyspy jak w pozostałych biomach: jasna trawa na wierzchu (= miejsce do stania),
-// pod nią skała w jaśniejszym fiolecie niż tło (żeby wyspa nie ginęła), zwisające pnącza.
+// pod nią skała w jaśniejszym fiolecie niż tło (żeby wyspa nie ginęła), zwisające pnącza, stalaktyty lub korzenie (glIsleUnder).
 // Grzybowy charakter dają grzybki na brzegach trawy i świecące huby przyklejone do boków skały –
 // wierzch zostaje czysty, a kolorowe duże grzyby to tylko trampoliny.
 const GL_HUB = ["#FFB3DE", "#A8EEFF", "#FFE08A"];
@@ -31,6 +31,7 @@ function glIsleRock(p, al) {
   // jasne płaszczyzny skały (flat-lay, bez konturów)
   ctx.fillStyle = GLC.rockL;
   (ctx.beginPath(), ctx.moveTo(x + 8, y + 7), ctx.lineTo(x + w * 0.42, y + 7), ctx.lineTo(x + w * 0.34, y + dep * 0.55), ctx.lineTo(x + w * 0.16, y + dep * 0.5), ctx.closePath(), ctx.fill());
+  gr || glIsleUnder(p, dep);
   // pnącza zwisające od spodu
   const nv = 1 + Math.floor(w / 70);
   for (let k = 0; k < nv; k++) {
@@ -57,13 +58,8 @@ function glIsleRock(p, al) {
   ((ctx.fillStyle = GLC.grass), rr(x, y - 3, w, 10, 5), ctx.fill());
   for (let k = x + 5; k < x + w - 3; k += 9) circ(k, y + 6, 4);
   ((ctx.fillStyle = GLC.grassL), rr(x + 4, y - 3, w - 8, 3.4, 1.7), ctx.fill());
-  // grzybki przy brzegach (ścieżka zostaje czysta)
-  if (!gr) {
-    const c1 = r() < 0.5 ? "#F59AD0" : "#B98BF0";
-    glTiny(x + 7, y - 2, c1, 0.95 + 0.3 * r());
-    r() < 0.7 && glTiny(x + 14, y - 2, r() < 0.5 ? "#FFD27A" : "#9FE3F7", 0.6 + 0.2 * r());
-    r() < 0.55 ? glTiny(x + w - 8, y - 2, r() < 0.5 ? "#F59AD0" : "#9FE3F7", 0.8 + 0.3 * r()) : glFlower(x + w - 8, y - 3);
-  }
+  // ozdoby przy brzegach – 5 wariantów (37_grzyby_ozdoby.js); ścieżka zostaje czysta
+  gr || p.glade || glIsleTop(p);
   al < 1 && (ctx.globalAlpha = 1);
   // co 10 pięter proporczyk z numerem pod wyspą
   p.n > 0 && p.n % 10 == 0 && glPennant(x + w / 2, y + dep * 0.9, p.n);
