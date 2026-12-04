@@ -293,6 +293,7 @@ function drawKW() {
   kwBullets();
   kwTrail();
   KW.pl.hp > 0 || KW.mode === "win" ? kwShip() : 0;
+  kwVendShip(); // statek borsuka (54)
   kwShots();
   kwDrops();
   kwFx();
@@ -302,5 +303,6 @@ function drawKW() {
   kwBottom();
   kwBanner();
   kwHint();
+  kwVendUI();
   ("win" === KW.mode || "lose" === KW.mode) && kwDrawEnd();
 }
