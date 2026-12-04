@@ -4,16 +4,22 @@
 function tdTowerInfo(k, lv) {
   const t = TD_TOWERS[k],
     v = (key) => t[key][lv],
+    pc = (f) => Math.round(100 - 100 * f),
+    rg = () => (v("rng") >= TD_ALL ? "cała mapa" : v("rng")),
     stats = {
-      ba: () => `Spowalnia o ${Math.round(100 - 100 * v("slow"))}% na ${v("sd")} s · zasięg ${v("rng")}`,
-      ko: () => `Obrażenia ${v("dmg")} w obszarze · zasięg ${v("rng")}`,
+      kr: () => `Obrażenia ${v("dmg")} co ${v("rate")} s · zasięg ${v("rng")}` + (v("multi") > 1 ? ` · ${v("multi")} cele naraz` : ""),
+      ko: () => `Obrażenia ${v("dmg")} w obszarze ${v("spl")} co ${v("rate")} s · zasięg ${v("rng")}` + (v("kslow") ? ` · spowalnia o ${pc(v("kslow"))}%` : ""),
+      ba: () => `Spowalnia o ${pc(v("slow"))}% na ${v("sd")} s · zasięg ${v("rng")}` + (v("bspl") ? " · bańka pęka na sąsiadów" : "") + (v("weak") ? ` · +${Math.round(100 * v("weak"))}% obrażeń` : ""),
+      st: () => `Obrażenia ${v("dmg")} co ${v("rate")} s · zasięg: ${rg()}` + (v("pierce") ? " · przebija pancerz" : "") + (v("crit") ? ` · co ${v("crit")}. strzał ×2` : ""),
       fa: () => `Daje 1◆ co ${v("gen")} s w czasie fali`,
       uk: () => `Obrażenia ${v("dmg")} w obszarze + trucizna ${v("poi")}/s · zasięg ${v("rng")}`,
-      wir: () => `Obrażenia ${v("dmg")} wszystkim w zasięgu ${v("rng")} co ${v("rate")} s · spowalnia o ${Math.round(100 - 100 * v("slow"))}%`,
-      lm: () => `Obrażenia ${v("dmg")} · przeskakuje na ${v("chain")} cele · zasięg ${v("rng")}`,
+      wir: () => `Obrażenia ${v("dmg")} wszystkim w zasięgu ${v("rng")} co ${v("rate")} s · spowalnia o ${pc(v("slow"))}%`,
+      lm: () => `Obrażenia ${v("dmg")} · przeskakuje na ${v("chain")} cele · zasięg: ${rg()}`,
       lod: () => `Obrażenia ${v("dmg")} · zamraża na ${v("frz")} s · zasięg ${v("rng")}`,
     }[k];
-  return t.d + " " + (stats ? stats() : `Obrażenia ${v("dmg")} · zasięg ${v("rng")} · co ${v("rate")} s`) + ".";
+  // Zapowiedź najbliższej umiejętności (3. i 5. poziom)
+  const next = t.lv3 && lv < 2 ? `Na 3. poziomie: ${t.lv3}.` : t.lv5 && lv < 4 ? `Na 5. poziomie: ${t.lv5}.` : "";
+  return t.d + " " + (stats ? stats() : `Obrażenia ${v("dmg")} · zasięg: ${rg()} · co ${v("rate")} s`) + "." + (next ? " " + next : "");
 }
 // Pozycje n przycisków na łuku nad (albo pod, przy górnej krawędzi) kręgiem; cały łuk przesuwa się, żeby zmieścić się na ekranie
 function tdArc(x, y, n) {
@@ -246,7 +252,7 @@ function tdSfx(t) {
       : "ba" === t
         ? n(380, 0.16, 0.05, "sine", 900)
         : "st" === t
-          ? (n(880, 0.18, 0.03, "triangle", 660), n(1760, 0.12, 0.01, "sine"))
+          ? (n(990, 0.22, 0.035, "triangle", 440), n(1980, 0.14, 0.012, "sine"), n(140, 0.2, 0.05, "sine", 70), noiseHit(l, 0.05, 2600, 0.03))
           : "pop" === t
             ? (n(700, 0.08, 0.05, "sine", 1400), n(1100, 0.06, 0.03, "sine", 1800, 0.04))
             : "puff" === t
