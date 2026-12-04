@@ -363,13 +363,13 @@ function tdDrawStatic(f) {
     ctx.globalAlpha = active ? 1 : 0.45;
     ctx.save();
     ctx.translate(0, 3);
-    for (const e of mine) tdRoad(e, "rgba(120,70,130,.35)", 24);
+    for (const e of mine) tdRoad(e, TDC.roadSh, 24);
     ctx.restore();
     for (const e of mine) tdRoad(e, TDC.pathE, 24);
     for (const e of mine) {
       ctx.save();
       ctx.translate(0, -1.5);
-      tdRoad(e, e.k === "+" ? "#C4EAF6" : e.k === "-" ? "#D3CAF3" : TDC.path, 20);
+      tdRoad(e, e.k === "+" ? TDC.pathP : e.k === "-" ? TDC.pathM : TDC.path, 20);
       ctx.restore();
     }
     for (const e of mine) {
@@ -377,7 +377,7 @@ function tdDrawStatic(f) {
         dy = e.b[1] - e.a[1],
         len = Math.hypot(dx, dy),
         ang = Math.atan2(dy, dx);
-      ctx.fillStyle = "rgba(132,112,200,.32)";
+      ctx.fillStyle = TDC.seam;
       if (dy === 0) {
         // spoiny płyt i jasny tylny brzeg
         for (let d = 12; d < len - 4; d += 24) ctx.fillRect(e.a[0] + Math.sign(dx) * d - 0.8, e.a[1] - 10, 1.6, 17);
