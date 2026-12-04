@@ -38,6 +38,7 @@ function doAct() {
   const t = getAct();
   if (!t) return !1;
   if ("glshop" === t.k) glShopBuy(t.o);
+  else if ("glvend" === t.k) glVendOpen(t.p); // borsuk na polanie w grzybach (57)
   else if ("chest" === t.k) slOpenChest();
   else if ("vendor" === t.k) openVendor();
   else if ("shop" === t.k) openShop();

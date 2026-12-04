@@ -169,7 +169,8 @@ function glShopMake(p) {
   const w = p.w,
     // trzecia bańka: skok albo magnes (magnes na co drugiej polanie i zawsze, gdy skoku nie da się już kupić)
     k3 = !GL.mag && (GL.jb >= 1.12 || Math.floor(p.n / 100) % 2 == 0) ? "magnet" : "jump";
-  ["heart", "shield", k3].forEach((k, i) => GL.shop.push({ k, p, ox: w * (0.24 + 0.26 * i), oy: -74 - (1 === i ? 12 : 0), got: 0, cd: 0, ph: 2 * i }));
+  // gdy na polanie jest borsuk (57, przed domkiem), bańki stoją bliżej ławki, żeby nie wchodziły na niego
+  ["heart", "shield", k3].forEach((k, i) => GL.shop.push({ k, p, ox: p.vd ? w * (0.46 - 0.16 * i * p.house) : w * (0.24 + 0.26 * i), oy: -74 - (1 === i ? 12 : 0), got: 0, cd: 0, ph: 2 * i }));
 }
 function glShopOk(k) {
   return "heart" === k ? GL.hearts < GL_HEARTS : "shield" === k ? !GL.shield : "magnet" === k ? !GL.mag : GL.jb < 1.12;
@@ -185,7 +186,7 @@ function glAct() {
     GL.shopSel = o;
     return { k: "glshop", o, ico: S.ico, t: glShopOk(o.k) ? "Kup: " + S.n + " · 🧀" + S.c : "heart" === o.k ? "Serca pełne" : "Już masz" };
   }
-  return null;
+  return glVendAct(); // handel z borsukiem na polanie (57)
 }
 function glShopBuy(o) {
   if (!o || o.got) return;
@@ -217,6 +218,7 @@ function glShopUpd(t) {
       P.plat === o.p &&
       tip("gl_shop", "Sklepik wiewiórki na polanie! Stań pod bańką i naciśnij złoty przycisk (albo E), żeby kupić ulepszenie na resztę biegu za ser z tego biegu.");
   GL.shop = GL.shop.filter((o) => GL.plats.includes(o.p));
+  glVendUpd(); // powitanie borsuka (57)
 }
 function glShopDraw() {
   const F = "Roboto,Helvetica,Arial,sans-serif";

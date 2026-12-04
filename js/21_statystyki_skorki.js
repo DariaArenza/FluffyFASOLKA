@@ -319,6 +319,99 @@ const SKINS = [
     belly: "#E6F6C8",
     frog: 1,
   },
+  {
+    id: "muchomor",
+    n: "Muchomorek",
+    d: "Czerwona w białe kropki jak kapelusz muchomora. Tylko w Grzybnej nieskończoności!",
+    p: 260,
+    bio: 3,
+    body: "#EE5A5A",
+    ear: "#DC4A4E",
+    inner: "#FFD0D6",
+    tail: "#F3E6DA",
+    feet: "#F7EDE4",
+    belly: "#FFF4EC",
+    amanita: 1,
+  },
+  {
+    id: "borowik",
+    n: "Borowik",
+    d: "Brązowy kapelusz na grzbiecie i kremowy trzonek. Tylko w Grzybnej nieskończoności!",
+    p: 240,
+    bio: 3,
+    body: "#F1E2C6",
+    ear: "#E2CFAE",
+    inner: "#F2B3A6",
+    tail: "#C9A47A",
+    feet: "#E8C9A0",
+    bolete: 1,
+  },
+  {
+    id: "mszysta",
+    n: "Leśny mech",
+    d: "Mszyste futerko, z którego rosną malutkie grzybki. Tylko w Grzybnej nieskończoności!",
+    p: 280,
+    bio: 3,
+    body: "#9CC47A",
+    ear: "#86B266",
+    inner: "#F2B3C0",
+    tail: "#7AA85A",
+    feet: "#E8B2C0",
+    moss: 1,
+  },
+  {
+    id: "huba",
+    n: "Świecąca huba",
+    d: "Granatowa, w kropki, które świecą jak huby nocą. Tylko w Grzybnej nieskończoności!",
+    p: 320,
+    bio: 3,
+    body: "#3E3A6E",
+    ear: "#34305E",
+    inner: "#7FE3F0",
+    tail: "#5CC8DA",
+    feet: "#5CC8DA",
+    eye: "#FFF6D6",
+    glow: 1,
+  },
+  {
+    id: "blazenek",
+    n: "Błazenek",
+    d: "Pomarańczowa w białe pasy jak rybka z ukwiału. Tylko w Podwodnej twierdzy!",
+    p: 260,
+    bio: 2,
+    body: "#FF8A3D",
+    ear: "#F07428",
+    inner: "#FFC7A8",
+    tail: "#F07428",
+    feet: "#FFC7A8",
+    clown: 1,
+  },
+  {
+    id: "meduza",
+    n: "Meduzka",
+    d: "Liliowa i lśniąca, z różowym kwiatem i falującymi czułkami. Tylko w Podwodnej twierdzy!",
+    p: 280,
+    bio: 2,
+    body: "#E6D4FA",
+    ear: "#D8C2F6",
+    inner: "#F7B6E0",
+    tail: "#C9A8F0",
+    feet: "#F2B3E0",
+    jelly: 1,
+  },
+  {
+    id: "koral",
+    n: "Koralowa",
+    d: "Różowa jak rafa, w gałązki korala z białymi polipami. Tylko w Podwodnej twierdzy!",
+    p: 240,
+    bio: 2,
+    body: "#FFB3A8",
+    ear: "#F89C92",
+    inner: "#FFD6CF",
+    tail: "#F07F78",
+    feet: "#FFC7BF",
+    coralb: 1,
+  },
 ];
 let SKIN = "biala",
   SKOWN = { biala: 1 };
@@ -587,6 +680,112 @@ function skinOverlay(t) {
       [108, 106, 3],
     ])
       circ(x, y, r);
+    ctx.restore();
+  }
+  // ---------- skórki grzybowe i morskie (2.20) ----------
+  if (t.amanita) {
+    // białe kropki muchomora
+    (ctx.save(), ctx.clip(BODY), (ctx.fillStyle = "#FFF6F2"));
+    for (const [x, y, r] of [
+      [76, 94, 5],
+      [96, 88, 3.6],
+      [88, 108, 4.2],
+      [68, 114, 3.2],
+      [108, 104, 3],
+      [78, 126, 2.6],
+      [102, 122, 2.4],
+    ])
+      circ(x, y, r);
+    ctx.restore();
+  }
+  if (t.bolete) {
+    // brązowy kapelusz borowika na grzbiecie (buzia zostaje kremowa)
+    (ctx.save(), ctx.clip(BODY), ctx.beginPath(), ctx.rect(50, 70, 70, 70), ctx.clip());
+    ((ctx.fillStyle = "#8E5A36"), ell(90, 86, 36, 20), (ctx.fillStyle = "#A86E46"), ell(82, 84, 18, 6, -0.15));
+    ((ctx.fillStyle = "#6E4428"), ell(90, 105, 36, 2.2));
+    ctx.restore();
+  }
+  if (t.moss) {
+    // ciemniejsze kępki mchu i trzy malutkie grzybki wyrastające z grzbietu
+    (ctx.save(), ctx.clip(BODY), (ctx.fillStyle = "#7FAE5C"));
+    for (const [x, y, r] of [
+      [72, 104, 6],
+      [92, 112, 5],
+      [80, 124, 4.5],
+      [106, 120, 4],
+    ])
+      (circ(x, y, r), circ(x + r * 0.8, y + 1, r * 0.7));
+    ctx.restore();
+    for (const [x, y, c, s] of [
+      [76, 86, "#F29A4E", 1],
+      [88, 82, "#E86A8E", 0.8],
+      [66, 94, "#F2C14E", 0.7],
+    ]) {
+      ((ctx.fillStyle = "#F7EEDC"), rr(x - 1.4 * s, y - 6 * s, 2.8 * s, 8 * s, 1.2 * s), ctx.fill());
+      ((ctx.fillStyle = c), ctx.beginPath(), ctx.arc(x, y - 5 * s, 5 * s, Math.PI, 0), ctx.closePath(), ctx.fill());
+      ((ctx.fillStyle = "rgba(255,255,255,.7)"), circ(x - 2 * s, y - 7 * s, 0.9 * s));
+    }
+  }
+  if (t.glow) {
+    // świecące kropki huby z poświatą (przy „Mniej ruchu” bez pulsowania)
+    (ctx.save(), ctx.clip(BODY));
+    [
+      [76, 98, 3.2],
+      [94, 92, 2.4],
+      [88, 112, 2.8],
+      [70, 120, 2.2],
+      [106, 108, 2],
+      [100, 126, 2.4],
+    ].forEach(([x, y, r], i) => {
+      const g = CALM ? 0.8 : 0.6 + 0.4 * Math.sin(2.2 * T + i);
+      ((ctx.fillStyle = `rgba(120,230,245,${0.25 * g})`), circ(x, y, r * 2.4));
+      ((ctx.fillStyle = `rgba(170,245,255,${0.7 + 0.3 * g})`), circ(x, y, r));
+    });
+    ctx.restore();
+  }
+  if (t.clown) {
+    // białe pasy błazenka z ciemnym obrzeżem
+    (ctx.save(), ctx.clip(BODY));
+    for (const x of [76, 104]) {
+      ((ctx.fillStyle = "#3E2A36"), ctx.beginPath(), ctx.ellipse(x, 108, 7.6, 34, 0.08, 0, 6.283), ctx.fill());
+      ((ctx.fillStyle = "#FFFFFF"), ctx.beginPath(), ctx.ellipse(x, 108, 5.6, 34, 0.08, 0, 6.283), ctx.fill());
+    }
+    ctx.restore();
+  }
+  if (t.jelly) {
+    // lśniący kapelusz meduzy: różowy „kwiat” z czterech kółek i falujące czułki niżej
+    (ctx.save(), ctx.clip(BODY));
+    ((ctx.fillStyle = "rgba(255,255,255,.45)"), ell(90, 92, 26, 10, -0.1));
+    ctx.fillStyle = "#F2A8D8";
+    for (let k = 0; k < 4; k++) {
+      const a = (k * Math.PI) / 2 + 0.4;
+      circ(88 + 6 * Math.cos(a), 100 + 6 * Math.sin(a), 3.6);
+    }
+    ((ctx.strokeStyle = "#C99BEF"), (ctx.lineWidth = 1.8), (ctx.lineCap = "round"));
+    for (const x of [68, 80, 92, 104]) {
+      const w = CALM ? 0 : Math.sin(3 * T + x);
+      (ctx.beginPath(), ctx.moveTo(x, 114), ctx.bezierCurveTo(x - 3 + w, 120, x + 3 + w, 126, x, 134), ctx.stroke());
+    }
+    ctx.restore();
+  }
+  if (t.coralb) {
+    // gałązki korala z białymi polipami
+    (ctx.save(), ctx.clip(BODY), (ctx.strokeStyle = "#E8706A"), (ctx.lineWidth = 3), (ctx.lineCap = "round"));
+    for (const [x0, s] of [
+      [78, 1],
+      [104, 0.8],
+    ]) {
+      const tw = (a, b, c, d) => (ctx.beginPath(), ctx.moveTo(a, b), ctx.lineTo(c, d), ctx.stroke());
+      (tw(x0, 136, x0, 114 - 8 * s), tw(x0, 120, x0 - 9 * s, 106), tw(x0, 116, x0 + 9 * s, 100), tw(x0 - 9 * s, 106, x0 - 12 * s, 96));
+      ctx.fillStyle = "#FFF4F0";
+      for (const [px, py] of [
+        [x0, 106 - 8 * s],
+        [x0 - 12 * s, 95],
+        [x0 + 9 * s, 99],
+        [x0 - 4 * s, 112],
+      ])
+        circ(px, py, 1.6);
+    }
     ctx.restore();
   }
   if (t.panda) {

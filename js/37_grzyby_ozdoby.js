@@ -142,6 +142,7 @@ function glGlade(p) {
   glSquirrel(p); // wiewiórka-sklepikarka na ławce (31c)
   for (let k = 0; k < 5; k++) glFlower(hx - 30 * d + 7 * k * -d, y - 3 + (k % 2));
   (glTiny(hx + 26 * d, y - 2, "#9FE3F7", 0.9), glMoss(bx - 22 * -d, y, 0.7));
+  glVendDraw(p); // Borsuk Bazyli przed domkiem, jeśli przyszedł na tę polanę (57)
 }
 
 // ---------- rzeczy do zbierania ----------
