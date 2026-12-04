@@ -1,6 +1,6 @@
 // 26h_podwodna_prozur.js — Podwodna twierdza, część 8: wygląd mapy „Podwodny Skarb Prozura” (pole look: "pz" w TD_LEVELS).
-// Płaska grafika bez cieni, wzorowana na referencji: granatowa głębia, obraz z wrakiem w 30% krycia, animowana poświata z góry
-// i miękkie pasma światła (gradienty, bez kresek), meduza; fioletowe podesty ze złotym piaskiem, kapiącym brzegiem i wyrytymi spiralami (tdPzIsle),
+// Płaska grafika bez cieni, wzorowana na referencji: malowany obraz z wrakiem (30% przezroczystości), animowana poświata z góry
+// i miękkie pasma światła (gradienty, bez kresek); fioletowe podesty ze złotym piaskiem, kapiącym brzegiem i wyrytymi spiralami (tdPzIsle),
 // złote kręgi pod wieże (tdPzPad), złote kryształy (tdPzCrys), flaga z muszlą (tdPzFlag), łuk z latarniami i złotym kryształem
 // zamiast zwykłego serca twierdzy (tdPzBase), piaszczyste dno z koralami (tdPzFloor), gęste ozdoby podestów (tdPzDeco, tdPzFace).
 // Wołane z tdBG (26), tdDrawStatic/tdDeco/tdBase (26a) i drawTD (26c), gdy TD.L.look === "pz".
@@ -22,7 +22,7 @@ function tdPzOn() {
 }
 
 // ---------- tło ----------
-// Gradient głębi, obraz z referencji (TD.L.bg) w 30% krycia, animowana poświata z powierzchni i pasma światła
+// Tło tylko malowane: obraz z referencji (TD.L.bg) z 30% przezroczystości, na nim animowana poświata z powierzchni i pasma światła
 function tdPzBG() {
   const f = tdTf(),
     g = ctx.createLinearGradient(0, 0, 0, VH);
@@ -32,13 +32,12 @@ function tdPzBG() {
   g.addColorStop(1, "#122A68");
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, VW, VH);
-  tdBgPic(0.3); // obrazek z wrakiem (26)
+  tdBgPic(0.7); // malowany obrazek z wrakiem (26) – 30% przezroczystości; gradient pod nim tylko na czas wczytywania
   tdPzGlow(f);
   ctx.save();
   ctx.translate(f.mx, f.my);
   ctx.scale(f.sc, f.sc);
   tdPzRays(f);
-  tdPzJelly(318, 300, 0.7, 2.1);
   ctx.restore();
 }
 // Poświata pod powierzchnią („luna” z góry): miękki, oddychający blask i jaśniejsze jądro, lekko wędrujące
@@ -94,54 +93,6 @@ function tdPzRays(f) {
     ctx.fill();
   }
 }
-// Meduza w tle: dzwon z gradientem, miękka poświata, faliste czułki
-function tdPzJelly(x, y, s, ph) {
-  const m = CALM ? 0 : 1,
-    bob = m * 5 * Math.sin(0.8 * T + ph),
-    pulse = m * 0.06 * Math.sin(2.4 * T + ph);
-  ctx.save();
-  ctx.translate(x + m * 3 * Math.sin(0.3 * T + ph), y + bob);
-  ctx.scale(s, s);
-  const gw = ctx.createRadialGradient(0, 0, 0, 0, 0, 34);
-  gw.addColorStop(0, "rgba(176,150,255,.4)");
-  gw.addColorStop(1, "rgba(176,150,255,0)");
-  ctx.fillStyle = gw;
-  circ(0, 4, 34);
-  // czułki
-  ctx.lineCap = "round";
-  for (let i = 0; i < 6; i++) {
-    const tx = -9 + 3.6 * i;
-    ctx.strokeStyle = i % 2 ? "rgba(140,200,255,.85)" : "rgba(186,160,255,.85)";
-    ctx.lineWidth = i % 2 ? 1.4 : 2;
-    ctx.beginPath();
-    ctx.moveTo(tx, 6);
-    for (let k = 1; k <= 6; k++) ctx.lineTo(tx + 2.6 * Math.sin(0.9 * k + 2 * T * m + i + ph), 6 + 5.5 * k);
-    ctx.stroke();
-  }
-  // dzwon
-  ctx.scale(1 + pulse, 1 - pulse);
-  const gb = ctx.createLinearGradient(0, -14, 0, 8);
-  gb.addColorStop(0, "#D8C2FF");
-  gb.addColorStop(1, "#8F6EEA");
-  ctx.fillStyle = gb;
-  ctx.beginPath();
-  ctx.moveTo(-15, 6);
-  ctx.bezierCurveTo(-16, -16, 16, -16, 15, 6);
-  ctx.quadraticCurveTo(0, 2, -15, 6);
-  ctx.fill();
-  ctx.fillStyle = "#7A5BD8";
-  ctx.beginPath();
-  ctx.moveTo(-15, 6);
-  ctx.quadraticCurveTo(0, 1, 15, 6);
-  ctx.quadraticCurveTo(0, 10, -15, 6);
-  ctx.fill();
-  ctx.fillStyle = "rgba(255,255,255,.55)";
-  ell(-6, -6, 3.6, 2.2, -0.5);
-  ctx.fillStyle = "rgba(255,255,255,.3)";
-  ell(3, -9, 2, 1.2, -0.2);
-  ctx.restore();
-}
-
 // ---------- podesty ----------
 // Wyspa: fioletowa skała z jaśniejszą lewą ścianą i ciemniejszym spodem, złoty piasek na wierzchu z kapiącym brzegiem, spirale na ścianie
 function tdPzIsle(t) {
