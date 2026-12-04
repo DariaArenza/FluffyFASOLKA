@@ -30,7 +30,8 @@ function die(t) {
         sfx("bounce"),
         void buzz(30)
       );
-    ((P.dead = 0.8),
+    (rapPlDie(t),
+      (P.dead = 0.8),
       burst(P.x + 12, P.y + 11, 18, "mist" === t ? "#E6DCFF" : "#B04E8A", 170, 300, 60),
       sfx("die"),
       buzz(40),
@@ -423,7 +424,7 @@ function update(t) {
       (cp.x === l.x && cp.y === l.y) || ((cp = l), saveProgress());
     }
   if (Math.abs(goal.x - i) < 22 && Math.abs(goal.y - a) < 42) {
-    if (((won = !0), (bloomT = T), (finalT = runT), comboEnd(!0), dailyFinish(), qEvt("win", 1), ghWin(), CHAL)) {
+    if (((won = !0), (bloomT = T), (finalT = runT), rapPlWin(runT), comboEnd(!0), dailyFinish(), qEvt("win", 1), ghWin(), CHAL)) {
       setChalOn(!1);
       try {
         localStorage.removeItem("fasolka_chal" + SK);
