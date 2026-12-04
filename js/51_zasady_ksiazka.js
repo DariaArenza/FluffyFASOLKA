@@ -1,6 +1,6 @@
 // Zasady gry jako książka: wiersze aktualnego biomu dzielone na strony (tyle, ile mieści się na kartce),
 // na dole strzałki ‹ › i kropki stron, kartkowanie też przesunięciem palca i strzałkami na klawiaturze.
-// Okładka i gałązki w rogach dopasowane do biomu (atrybut data-b na .rbook, kolory w style.css).
+// Okładka i gałązki w rogach dopasowane do biomu (atrybut data-b na .rbook, kolory w style_b.css).
 const RB_SPRIG = [
   // 0 – lawenda
   '<path d="M20 58 C20 40 21 25 22 6" stroke="#5FAA4B" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M20 46 C12 44 8 38 7 32 C14 34 18 38 20 46Z" fill="#7CC862"/><path d="M21 40 C29 38 33 32 34 26 C27 28 23 32 21 40Z" fill="#5FAA4B"/><ellipse cx="18.8" cy="24" rx="3.2" ry="4.3" fill="#9479D6" transform="rotate(-20 18.8 24)"/><ellipse cx="25.2" cy="20" rx="3.2" ry="4.3" fill="#B597E8" transform="rotate(20 25.2 20)"/><ellipse cx="18.8" cy="16" rx="3.2" ry="4.3" fill="#9479D6" transform="rotate(-20 18.8 16)"/><ellipse cx="25.2" cy="12" rx="3.2" ry="4.3" fill="#B597E8" transform="rotate(20 25.2 12)"/><ellipse cx="18.8" cy="8" rx="3.2" ry="4.3" fill="#9479D6" transform="rotate(-20 18.8 8)"/><ellipse cx="25.2" cy="4" rx="3.2" ry="4.3" fill="#B597E8" transform="rotate(20 25.2 4)"/>',
