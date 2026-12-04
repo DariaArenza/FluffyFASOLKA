@@ -352,9 +352,10 @@ function kwHurt() {
     kwText(p.x, p.y - 40, "Tarcza!");
     return !0;
   }
-  // trafienie zabiera serce i poziom broni; zebrane ziarna do następnego poziomu zostają (żeby kara nie była potrójna)
+  // trafienie zabiera serce i poziom broni; zebrane ziarna do następnego poziomu zostają (żeby kara nie była potrójna).
+  // W walce z bossem broń zostaje – inaczej walka się wydłuża i łatwo wpaść w błędne koło kolejnych trafień.
   ((p.hp -= 1), (KW.lost += 1), (p.inv = KW_INV), (KW.fear = 1.2));
-  p.lv > 1 && (p.lv--, KW.beans = Math.min(KW.beans, KW_LVNEED[p.lv] - 1), kwText(p.x, p.y - 56, "broń −1", KWC.cherry));
+  p.lv > 1 && !(KW.boss && !KW.boss.dead) && (p.lv--, KW.beans = Math.min(KW.beans, KW_LVNEED[p.lv] - 1), kwText(p.x, p.y - 56, "broń −1", KWC.cherry));
   (CALM || (KW.shake = 0.35), kwBurst(p.x, p.y, 18, ["#FF8C95", "#FFF1DE", "#E9A54C"], 200), kwSfx("hurt"), buzz(45));
   p.hp <= 0 && kwEnd(!1);
   return !0;
@@ -409,10 +410,10 @@ function kwCollect(c) {
 
 // ---------- karmelowy deszcz i złote ziarna ----------
 function kwSpecial(dt) {
-  if (KW.rain > 0 && (KW.rain -= dt) > 0 && Math.random() < dt / (0.5 - 0.03 * KW.lv)) {
+  if (KW.rain > 0 && (KW.rain -= dt) > 0 && Math.random() < dt / (KW_RAIN_EVERY - 0.03 * KW.lv)) {
     // kropla najpierw zbiera się u góry (ostrzeżenie), potem spada
-    const x = Math.random() < 0.3 ? KW.pl.x + kwR(-30, 30) : kwR(20, VW - 20);
-    KW.drops.push({ x: Math.max(16, Math.min(VW - 16, x)), y: -6, vy: 0, warn: 0.8, r: 11 });
+    const x = Math.random() < KW_RAIN_AIM ? KW.pl.x + kwR(-30, 30) : kwR(20, VW - 20);
+    KW.drops.push({ x: Math.max(16, Math.min(VW - 16, x)), y: -6, vy: 0, warn: KW_RAIN_WARN, r: 11 });
   }
   for (const d of KW.drops) {
     if (d.warn > 0) {
