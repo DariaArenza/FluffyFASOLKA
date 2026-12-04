@@ -156,7 +156,7 @@ function showPop(t) {
 }
 function hidePop(t) {
   (($(t).style.display = "none"),
-    (popupOpen = ["album", "shop", "chestPop", "wardrobe", "saveP", "rulesP"].some(
+    (popupOpen = ["album", "shop", "chestPop", "wardrobe", "saveP", "rulesP", "setP"].some(
       (t) => "flex" === $(t).style.display,
     )),
     popupOpen || menuOpen || (playT = T - 8));

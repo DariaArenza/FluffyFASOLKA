@@ -62,48 +62,156 @@ canvas {
   --accD: #8266cc;
   --rib: #7a5cc7;
 }
-.biomes {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 2px;
-}
-.bio {
-  min-width: 0;
-  text-align: center;
-  overflow-wrap: anywhere;
+/* Menu: strona „Biomy” – karty z miniaturką tła (renderBiomes w 09_menu_wyzwanie.js) */
+.biolist {
   display: flex;
   flex-direction: column;
+  gap: 7px;
+}
+.biolist .lbl {
+  margin-top: 6px;
+}
+.bio,
+.curbio {
+  display: flex;
   align-items: center;
-  gap: 3px;
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left;
   background: #fff;
   border: 1.5px solid #e0d7f3;
   border-radius: 16px;
-  padding: 7px 4px 6px;
-  font:
-    700 11.5px -apple-system,
-    BlinkMacSystemFont,
-    Roboto,
-    "Segoe UI",
-    Helvetica,
-    Arial,
-    sans-serif;
+  padding: 6px 10px 6px 6px;
+  font-family: -apple-system, BlinkMacSystemFont, Roboto, "Segoe UI", Helvetica, Arial, sans-serif;
   color: #5b4a8e;
   cursor: pointer;
-}
-.bio svg {
-  width: 30px;
-  height: 30px;
+  touch-action: manipulation;
 }
 .bio.on {
   border-color: var(--acc);
   background: #fbf7ff;
   box-shadow: 0 0 0 2px var(--acc) inset;
 }
-.bio small {
-  font-size: 9.5px;
+.cbi {
+  position: relative;
+  flex: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  background: #d9ccf3 center / cover no-repeat;
+}
+.cbi b {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 0 rgba(62, 54, 114, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cbi svg {
+  width: 19px;
+  height: 19px;
+}
+.cbt {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cbt b {
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.cbt small {
+  font-size: 10.5px;
   font-weight: 700;
   color: #a79bc9;
+  line-height: 1.2;
+}
+.bio em,
+.curbio em {
+  flex: none;
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--acc);
+  border-radius: 999px;
+  padding: 3px 7px;
+}
+.bio em.nw {
+  background: #f38db5;
+}
+.curbio {
+  margin-top: 2px;
+}
+.curbio em {
+  color: var(--acc);
+  background: #f3edfb;
+  font-size: 11px;
+}
+.curbio.lock {
+  cursor: default;
+}
+.curbio.lock em {
+  display: none;
+}
+/* Górne ikonki menu: ustawienia (lewo) i zasady gry (prawo) */
+.mico {
+  position: fixed;
+  top: 10px;
+  z-index: 9;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid #6b5a9e;
+  background: #fff8ee;
+  box-shadow: 0 3px 0 rgba(62, 54, 114, 0.35);
+  font-size: 19px;
+  line-height: 1;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#bSet {
+  left: 10px;
+}
+#bRules {
+  right: 10px;
+}
+/* Album, Garderoba, Wiewiórka w jednym rzędzie: ikonka nad napisem */
+.row.r3 .btn {
+  flex-direction: column;
+  gap: 3px;
+  padding: 7px 2px 6px;
+  border-radius: 16px;
+  justify-content: center;
+  font-size: 12px;
+}
+/* Kolumna Przygoda + Tryby (na komputerze jedna pod drugą) */
+.mcolR {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.rkeys {
+  margin-top: 8px;
+  text-align: left;
+  background: #f6f1fc;
+  border-radius: 12px;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+.rkeys .keys {
+  margin-top: 3px;
 }
 .lbl {
   font-size: 11px;
@@ -708,7 +816,7 @@ canvas {
 }
 #menu {
   overflow: auto;
-  padding: 40px 10px 16px;
+  padding: 60px 10px 16px;
   box-sizing: border-box;
   align-items: flex-start;
 }
@@ -723,7 +831,7 @@ canvas {
   display: flex;
   flex-wrap: wrap;
   gap: 18px;
-  align-items: stretch;
+  align-items: flex-start;
   justify-content: center;
 }
 .mpan {
@@ -976,7 +1084,10 @@ canvas {
     width: min(300px, 86vw);
   }
   #menu {
-    padding-top: 38px;
+    padding-top: 60px;
+  }
+  .mcolR {
+    display: contents;
   }
 }
 #menu,
@@ -1288,3 +1399,7 @@ canvas {
   transition: opacity 0.15s, transform 0.15s;
 }
 #rstBtn.arm #rstTip { opacity: 1; transform: none; }
+.setcard .lbl {
+  text-align: left;
+  margin-top: 8px;
+}
