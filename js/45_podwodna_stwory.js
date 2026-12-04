@@ -74,7 +74,7 @@ function tdMixHTML() {
       return `<div class="bRow"><div class="bTop"><span class="bAv">${ico(m)}</span><b>${nm(m)}</b></div>${pairs}<div class="bTxt">${d.charAt(0).toUpperCase() + d.slice(1)}</div></div>`;
     })
     .join("");
-  return `<div class="bLeg">Dotknij wieży → „Połącz” → dotknij sąsiedniej wieży na <b>tym samym poziomie</b>. Koszt: ${TD_MERGE}◆. Obie wieże zmieniają się w mutację na tym samym poziomie. Perłopławu i mutacji nie da się łączyć.</div>${rows}`;
+  return `<div class="bLeg">Dotknij wieży → „Połącz” → dotknij sąsiedniej wieży na <b>tym samym poziomie</b>. Koszt: ${TD_MERGE}◆. Obie wieże zmieniają się w mutację na tym samym poziomie. Perłopławu, Rozgwiazdy, Muszli syreny, Skarbca i mutacji nie da się łączyć.</div>${rows}`;
 }
 let TDbest = { open: false, key: "", first: null, firstLv: -1, tab: 0 };
 // Od której fali pojawia się każdy stwór na tej mapie (liczone raz na mapę)

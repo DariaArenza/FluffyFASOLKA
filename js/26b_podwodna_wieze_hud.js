@@ -3,13 +3,32 @@
 function tdTower(w) {
   const { x, y, k } = w,
     lvR = w.lv,
-    // kształt wieży rośnie do 5. poziomu, potem już tylko trochę (żeby wieża nie zasłaniała mapy)
-    lv = lvR <= 4 ? lvR : 4 + 0.35 * (lvR - 4),
-    master = lvR >= TD_LVMAX - 1,
+    // kształt wieży rośnie do 5. poziomu, potem już tylko trochę (żeby wieża nie zasłaniała mapy), a od 9. – ledwo
+    lv = lvR <= 4 ? lvR : lvR <= 7 ? 4 + 0.35 * (lvR - 4) : 5.05 + 0.12 * (lvR - 7),
+    master = lvR >= TD_LVM - 1,
+    legend = lvR >= TD_LVMAX - 1,
     anim = w.anim,
     charge = TD.mode === "wave" && w.cd < 0.3 && !w.stun ? 1 - w.cd / 0.3 : 0;
   ctx.fillStyle = "rgba(40,30,90,.25)";
   ell(x, y + 1, 13, 4.5);
+  // Legenda (15. poziom): tęczowy pierścień aury na dnie i duża złota poświata
+  if (legend) {
+    const p = 0.5 + 0.5 * Math.sin(1.6 * T + x);
+    ctx.strokeStyle = `hsla(${(60 * T + x) % 360},85%,78%,${CALM ? 0.35 : 0.3 + 0.25 * p})`;
+    ctx.lineWidth = 2;
+    ctx.setLineDash([5, 6]);
+    ctx.beginPath();
+    ctx.ellipse(x, y, TD_LEG_R * 0.5, TD_LEG_R * 0.2, 0, 0, 6.283);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = `rgba(255,236,160,${0.16 + 0.1 * p})`;
+    circ(x, y - 24, 31);
+  }
+  // wzmocnienie z aury (syrena albo legenda obok): delikatna różowa poświata u podstawy
+  if (w.buf && TD.towers && TD.towers.includes(w)) {
+    ctx.fillStyle = `rgba(247,170,225,${0.18 + 0.08 * Math.sin(3 * T + x)})`;
+    ell(x, y, 17, 7);
+  }
   // wysokie poziomy: złota poświata (od 4.), od 5. krążąca iskra, na 8. (mistrz) tęczowa aureola
   if (master) {
     const p = 0.5 + 0.5 * Math.sin(2 * T + x);
@@ -180,17 +199,17 @@ function tdTower(w) {
       ctx.fillRect(x + 5, y - h + 2, 5, 8);
     }
   } else tdTowerMore(w, x, y, k, lv, anim, charge);
-  // iskry krążące wokół wieży: jedna od 5. poziomu, dwie od 7., trzy kolorowe u mistrza
-  const sparks = master ? 3 : lvR >= 6 ? 2 : lvR >= 4 ? 1 : 0;
+  // iskry krążące wokół wieży: jedna od 5. poziomu, dwie od 7., trzy kolorowe u mistrza, pięć u legendy
+  const sparks = legend ? 5 : master ? 3 : lvR >= 6 ? 2 : lvR >= 4 ? 1 : 0;
   for (let i = 0; i < sparks; i++) {
     const a = 2.2 * T + x + (i * 6.283) / sparks;
-    ctx.fillStyle = master ? ["#FFF1B8", "#BDEFFF", "#F7C6E6"][i] : "#FFF1B8";
+    ctx.fillStyle = master ? ["#FFF1B8", "#BDEFFF", "#F7C6E6", "#C9F7C2", "#FFD0A8"][i] : "#FFF1B8";
     tdStar(x + 15 * Math.cos(a), y - 22 + 6 * Math.sin(a), 2.4);
   }
   // kropki poziomu (mutacje mają fioletowe); od 6. poziomu ciaśniej, a mistrz ma złotą koronkę
   ctx.fillStyle = TD_TOWERS[k].mut ? "#E9B8FF" : "#FFE79A";
   if (master) {
-    ctx.fillStyle = "#FFD45E";
+    ctx.fillStyle = legend ? `hsl(${(80 * T) % 360},90%,72%)` : "#FFD45E";
     ctx.beginPath();
     ctx.moveTo(x - 7, y + 8);
     ctx.lineTo(x - 7, y + 2);
@@ -201,6 +220,12 @@ function tdTower(w) {
     ctx.lineTo(x + 7, y + 8);
     ctx.closePath();
     ctx.fill();
+    // poziomy 9–14: złote gwiazdki po bokach koronki (jedna na każdy poziom ponad 8.; nad plakietką pokonanych)
+    const stars = lvR - (TD_LVM - 1);
+    if (stars > 0 && !legend) {
+      ctx.fillStyle = "#FFE79A";
+      for (let i = 0; i < stars; i++) tdStar(x + (i % 2 ? 1 : -1) * (11 + 5 * Math.floor(i / 2)), y + 4, 2.2);
+    }
   } else {
     const st = lvR > 4 ? 4.4 : 6;
     for (let i = 0; i < lvR; i++) circ(x - (st / 2) * (lvR - 1) + st * i, y + 5, lvR > 4 ? 1.5 : 1.8);
@@ -458,7 +483,7 @@ function tdTowerMore(w, x, y, k, lv, anim, charge) {
       ctx.lineTo(x + 5 * sx, y - 11);
       ctx.fill();
     }
-   } else tdTowerNew(w, x, y, k, lv, anim, charge, t, p);
+  } else tdTowerNew(w, x, y, k, lv, anim, charge, t, p);
 }
 function tdStar(x, y, r) {
   ctx.beginPath();

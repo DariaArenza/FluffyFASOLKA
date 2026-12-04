@@ -6,7 +6,8 @@ function tdDrawRange() {
   if (m && (m.kind === "pad" || m.kind === "tower")) {
     const opt = m.pick >= 0 && m.opts[m.pick];
     let range = 0;
-    if (m.kind === "tower") range = TD_TOWERS[m.ref.k].rng[m.ref.lv + (opt && opt.id === "up" ? 1 : 0)] || 0;
+    // wieża: zasięg z wzmocnieniem syreny (bR); skarbiec pokazuje zasięg złotego pyłu, syrena – zasięg pieśni
+    if (m.kind === "tower") range = (TD_TOWERS[m.ref.k].rng[m.ref.lv + (opt && opt.id === "up" ? 1 : 0)] || 0) * (TD_TOWERS[m.ref.k].aura || TD_TOWERS[m.ref.k].bank ? 1 : m.ref.bR || 1);
     else if (opt && TD_TOWERS[opt.id]) range = TD_TOWERS[opt.id].rng[0];
     if (range >= TD_ALL) {
       // zasięg na całą mapę: zamiast koła lekka poświata całej planszy
@@ -81,7 +82,21 @@ function tdDrawRange() {
 }
 function tdDrawShots() {
   for (const s of TD.shots) {
-    if (s.k === "dia") {
+    if (s.k === "rg") {
+      // wirująca rozgwiazda z lekką smugą
+      ctx.fillStyle = "rgba(255,190,150,.35)";
+      circ(s.x - s.vx * 6 * (s.back ? -1 : 1), s.y - s.vy * 6 * (s.back ? -1 : 1), 5);
+      ctx.save();
+      ctx.translate(s.x, s.y);
+      ctx.rotate(10 * T);
+      ctx.fillStyle = "#F2874E";
+      tdStar(0, 0, 7);
+      ctx.fillStyle = "#FFC08F";
+      tdStar(0, 0, 4);
+      ctx.fillStyle = "#FFF0DC";
+      circ(0, 0, 1.4);
+      ctx.restore();
+    } else if (s.k === "dia") {
       ctx.save();
       ctx.translate(s.x, s.y);
       ctx.rotate(Math.atan2(s.tgt.y - s.y, s.tgt.x - s.x));
@@ -314,6 +329,7 @@ function tdDynamic(f) {
   tdGate(L.gate[0], L.gate[1]);
   tdBase(L.base[0], L.base[1]);
   L.mines.forEach(([x, y], i) => tdDrawMine(x, y, st.mines[i]));
+  (L.chests || []).forEach(([x, y], i) => tdDrawChest(x, y, st.chests[i])); // skrzynie Prozura (26g)
   tdDrawRange();
   // wieże, stworzenia i myszka – od tyłu do przodu
   const all = [...TD.towers.map((w) => ({ y: w.y, draw: () => tdTower(w) })), ...TD.enemies.map((e) => ({ y: e.y + 0.5, draw: () => tdEnemy(e) })), { y: L.mouse[1] + 0.2, draw: tdGuard }];
@@ -328,7 +344,7 @@ function tdDynamic(f) {
 // Mała plakietka pod wieżą: czaszka i liczba pokonanych stworów
 function tdKillBadge(w) {
   const n = w.kills || 0;
-  if (!n || TD_TOWERS[w.k].farm) return;
+  if (!n || tdPassive(w.k)) return;
   ctx.font = TDF(800, 8);
   tdSkullTag(w.x - (ctx.measureText("" + n).width + 17) / 2, w.y + 7, "" + n, 1);
 }
@@ -650,7 +666,7 @@ function tdWrap(text, maxW) {
 }
 // ---------- ekran wyboru mapy ----------
 function tdLevelEmblem(i, x, y) {
-  ctx.fillStyle = ["#7FD6E8", "#A99CE0", "#5A6FD0", "#5FB89A", "#3B3D8F"][i] || "#5A6FD0";
+  ctx.fillStyle = ["#7FD6E8", "#A99CE0", "#5A6FD0", "#5FB89A", "#3B3D8F", "#3E8FA8"][i] || "#5A6FD0";
   circ(x, y, 30);
   ctx.save();
   ctx.beginPath();
@@ -676,6 +692,8 @@ function tdLevelEmblem(i, x, y) {
     // Las wodorostów: gęste wstęgi i żółw
     for (let k = 0; k < 6; k++) tdFrond(x - 25 + 10 * k, y + 24, 34 + 8 * (k % 2), -Math.PI / 2 + 0.1 * (k - 2.5), 4, k % 2 ? TDC.kelp : TDC.kelpD, k * 1.3);
     tdEnemy({ t: "turtle", x: x + 2, y: y + 4, off: 0, dir: 1, ph: 0, k: "b", hp: 1, max: 1, slow: 0, hit: 0 });
+  } else if (i === 5) {
+    tdWreckEmblem(x, y); // wrak statku Prozura (26g)
   } else if (i === 4) {
     ctx.fillStyle = "rgba(20,30,90,.35)";
     ctx.fillRect(x - 30, y - 30, 60, 60);
@@ -695,19 +713,19 @@ function tdDrawSelect() {
   // wygląd kart wspólny z Krainą kawy: stHeader/stCard w 52_karty_etapow.js
   const n = TD_LEVELS.length,
     done = TD_LEVELS.filter((_, i) => TDS.won[i]).length,
-    nextI = TD_LEVELS.findIndex((_, i) => i < TDS.unl && !TDS.won[i]);
+    nextI = TD_LEVELS.findIndex((_, i) => tdLvOpen(i) && !TDS.won[i]);
   stHeader("Podwodna twierdza", `Fasolka strzeże kryształu · wygrane ${done}/${n}`, ST_TD, TDF);
   const Ly = stLayout(n);
   TD_LEVELS.forEach((L, i) => {
     const y = Ly.top + i * (Ly.h + Ly.gap),
-      open = i < TDS.unl;
+      open = tdLvOpen(i);
     stCard({
       x: Ly.x, y, w: Ly.w, h: Ly.h, i, th: ST_TD, F: TDF,
       name: L.name, sub: L.sub, diff: L.diff, best: TDS.best[i] || 0, total: L.waves,
       lock: !open, won: !!TDS.won[i], perf: !!TDS.perf[i], next: i === nextI,
       cheese: L.waves * L.perWave + L.winBonus,
       hats: TD_HATS.filter((h) => h.lv === i).map((h) => ({ id: h.id, got: !!HS.disc[h.id], perf: h.k === "perf" })),
-      lockTxt: "Wygraj poprzednią mapę",
+      lockTxt: L.req !== undefined ? `Wygraj mapę ${TD_LEVELS[L.req].name}` : "Wygraj poprzednią mapę",
       // emblemat rysowany w rozmiarze 30 i skalowany do kółka karty
       emblem: (ex, ey, er) => {
         ctx.save();

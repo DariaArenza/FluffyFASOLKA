@@ -281,10 +281,11 @@ const ST_TD = {
 // układ kart w kolumnie pod tabliczką (od y=136 – wyżej po prawej są okrągłe przyciski menu/pauzy); zwraca { x, w, h, gap, top }
 function stLayout(n) {
   const w = Math.min(VW - 24, 340),
-    gap = 9,
+    gap = n > 5 ? 6 : 9,
     t0 = 136,
     avail = VH - t0 - 14,
-    h = Math.max(84, Math.min(112, (avail - (n - 1) * gap) / n)),
+    // przy 6 i więcej kartach (Podwodna twierdza) karty mogą być niższe, żeby zmieściły się na małym telefonie
+    h = Math.max(n > 5 ? 74 : 84, Math.min(112, (avail - (n - 1) * gap) / n)),
     total = n * h + (n - 1) * gap;
   return { x: (VW - w) / 2, w, h, gap, top: t0 + Math.max(0, (avail - total) / 2) };
 }

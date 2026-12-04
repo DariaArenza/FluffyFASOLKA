@@ -1,8 +1,14 @@
 // 26_podwodna_wyglad.js — Podwodna twierdza, część 1: stałe interfejsu (TDUI, TDF, tdTf), tło z referencji, zwierzęta w tle,
 // wyspy w stylu pozostałych biomów (tdMakeIsle/tdIsle), scena (tdScene), ściany, dno, ścieżka. Dekoracje i obiekty są w 26a.
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
-const TDBG = new Image();
-TDBG.src = "img/tlo_podwodna.webp";
+// Tło z referencji: wspólne dla map, a mapa z polem bg w TD_LEVELS ma własne (np. wrak statku). Obrazki ładowane raz (TD_BGI).
+const TD_BGI = {};
+function tdBgImg() {
+  const src = (TD.L && TD.L.bg) || "img/tlo_podwodna.webp";
+  if (!TD_BGI[src]) (TD_BGI[src] = new Image()).src = src;
+  return TD_BGI[src];
+}
+const TDBG0 = tdBgImg(); // wspólne tło ładuje się od razu
 const TDBGC = { k: "", cv: null }, // tło z referencji przeskalowane raz
   TDST = { k: "", cv: null }; // nieruchoma część mapy narysowana raz
 let TDui = []; // przyciski narysowane w tej klatce: {x, y, w, h, fn}
@@ -35,6 +41,7 @@ function tdBG() {
   g.addColorStop(1, TDC.sky3);
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, VW, VH);
+  const TDBG = tdBgImg();
   if (TDBG.complete && TDBG.naturalWidth) {
     const iw = TDBG.naturalWidth,
       ih = TDBG.naturalHeight,
@@ -44,7 +51,7 @@ function tdBG() {
       k = S * dpr,
       W2 = Math.round(w * k),
       H2 = Math.round(h * k),
-      key = W2 + "|" + H2;
+      key = W2 + "|" + H2 + "|" + TDBG.src;
     if (TDBGC.k !== key) {
       TDBGC.cv = TDBGC.cv || document.createElement("canvas");
       TDBGC.cv.width = W2;
@@ -192,7 +199,7 @@ function tdKeepOut() {
   const L = TD.L;
   return {
     small: [...L.pads, ...L.crys, ...L.algae.map((a) => a.pad), ...(L.jam ? [[L.jam.x, L.jam.y]] : [])],
-    big: [L.gate, L.base, L.mouse, ...(L.ruins ? [[L.ruins.x, L.ruins.y]] : [])],
+    big: [L.gate, L.base, L.mouse, ...(L.ruins ? [[L.ruins.x, L.ruins.y]] : []), ...(L.chests || [])],
   };
 }
 function tdScene() {
@@ -279,6 +286,19 @@ function tdGenDeco(r, K, vert, bands) {
       ["sponge", 0.8, 16],
       ["sbush", 1, 18],
       ["shell", 0.6, 6],
+      // mapa wraku: ozdoby z zatopionego statku (rysuje tdWreckDeco w 26g)
+      ...(W.wreck
+        ? [
+            ["barrel", 1.3 * W.wreck, 18],
+            ["crate", 1 * W.wreck, 18],
+            ["coins", 0.8 * W.wreck, 8],
+            ["bottle", 0.5 * W.wreck, 14],
+            ["anchor", 0.45 * W.wreck, 30],
+            ["cannon", 0.45 * W.wreck, 14],
+            ["wheel", 0.35 * W.wreck, 24],
+            ["post", 0.35 * W.wreck, 30],
+          ]
+        : []),
     ],
     total = kinds.reduce((s, k) => s + k[1], 0),
     pick = () => {

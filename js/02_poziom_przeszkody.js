@@ -474,6 +474,8 @@ const cheeses = [
     ["td_las", "Wodorostowy diadem", "e", "pearl", ["#DFF7D8", "#6CCB7E", "#B8F0E6"], "Za obronę Lasu wodorostów.", 1],
     ["td_kraken", "Korona krakena", "l", "shellcrown", ["#B49BE6", "#6B4FB3", "#F3E8FF"], "Za obronę Rowu krakena.", 1],
     ["td_atrament", "Atramentowa meduza", "l", "jelly", ["#5A4FA6", "#2E2A6E", "#A9E6FA"], "Za Rów krakena bez utraty życia.", 1],
+    ["td_prozur", "Kapelusz kapitana Prozura", "l", "tricorn", ["#1F3550", "#F7C844", "#F2EAD8"], "Za obronę Skarbu Prozura.", 1],
+    ["td_doblon", "Złota bandana", "e", "bandana", ["#F2C14E", "#FFF6D8", "#C9952E"], "Za Skarb Prozura bez utraty życia.", 1],
     // Czapki z Grzybnej nieskończoności (7. pole = 1: tylko za rekord pięter – GL_HATS w 31b_grzyby_zbiory.js)
     ["gl_kapelusik", "Grzybkowy kapelusik", "r", "mushroom", ["#B98BF0", "#FFF4FA", "#F3E6F2"], "Za 100 pięter w Grzybnej nieskończoności.", 1],
     ["gl_huba", "Świecąca huba", "e", "hub", ["#A8EEFF", "#FFB3DE", "#FFE08A"], "Za 250 pięter w Grzybnej nieskończoności.", 1],

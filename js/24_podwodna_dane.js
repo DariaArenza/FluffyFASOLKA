@@ -1,4 +1,4 @@
-// 24_podwodna_dane.js — Podwodna twierdza (BI=2, tower defense), dane cz. 1: paleta, wieże (8 poziomów), łączenie, wrogowie, miny; mapy i fale – 24b_podwodna_mapy.js
+// 24_podwodna_dane.js — Podwodna twierdza (BI=2, tower defense), dane cz. 1: paleta, wieże (15 poziomów: 1–8 w tabelach, 9–15 dopisuje tdExtend), nowe wieże (Rozgwiazda, Muszla syreny, Zatopiony skarbiec), łączenie, wrogowie, miny; mapy i fale – 24b_podwodna_mapy.js
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 // Mapa jest projektowana w przestrzeni 360×640 i skalowana do ekranu (tdTf w 26_podwodna_wyglad.js).
 const TD_W = 360,
@@ -73,11 +73,16 @@ const TD_PALS = [
     path: "#E2CDE6", pathL: "#F0E3F2", pathE: "#BB9AC4", arrow: "rgba(150,100,170,.55)", stone: "#AE90BE", stoneL: "#CDB5DA", stoneD: "#866A99",
     wall: "#2E1F48", wallB: "#3A2858", wallBL: "#4E3870", sky1: "#8E6FD0", sky2: "#4A3496", sky3: "#20164E", tint: "rgba(50,10,70,.36)",
     pathP: "#D8D6F0", pathM: "#D8BCD8", seam: "rgba(140,90,150,.32)", roadSh: "rgba(70,20,70,.38)" },
+  // Podwodny Skarb Prozura – granatowa skała, złoty piasek, trasa z desek pokładu, morska zieleń wody
+  { rock: "#3F5A7A", rockL: "#52708F", rockD: "#324966", rockDD: "#263851", crust: "#D6B278", crustL: "#EED4A0", crustD: "#B08A52",
+    path: "#D9B98C", pathL: "#ECD3A8", pathE: "#A9845A", arrow: "rgba(120,80,40,.5)", stone: "#B7A58C", stoneL: "#D6C6AA", stoneD: "#8E7C64",
+    wall: "#26354F", wallB: "#30425F", wallBL: "#435A7E", sky1: "#5FC0D2", sky2: "#2A7598", sky3: "#163F66", tint: "rgba(16,50,70,.22)",
+    pathP: "#D2CFA6", pathM: "#CDAA80", seam: "rgba(110,70,40,.38)", roadSh: "rgba(70,45,30,.38)" },
 ];
 function tdPal(i) {
   Object.assign(TDC, TDC0, TD_PALS[i] || {});
 }
-// Wieże: cost – cena w monetach, up – ulepszenia [monety, energia], wartości dla poziomów 1–8.
+// Wieże: cost – cena w monetach, up – ulepszenia [monety, energia], wartości dla poziomów 1–8 (9–15 dopisuje tdExtend niżej).
 // multi – ile celów naraz, kslow – spowolnienie od kolców, bspl – zasięg pękającej bańki, weak – premia do obrażeń na stwory w bańce,
 // pierce – przebija pancerz, crit – co który strzał podwójny; lv3/lv5/lv8 – opis umiejętności odblokowanej na tym poziomie
 // (lv8 – mistrzowska, sprawdzana przez tdMaster).
@@ -399,13 +404,157 @@ const TD_TOWERS = {
     lv8: "gejzer odrzuca też stwory tuż obok",
   },
 };
-// Wieże do zbudowania na pustym kręgu (mutacje powstają tylko z łączenia)
-const TD_TORD = ["kr", "ko", "ba", "st", "fa"];
-const TD_LVMAX = 8;
-// Czy wieża jest na ostatnim (mistrzowskim) poziomie – wtedy działa umiejętność lv8
+// ---------- nowe wieże do budowy (nie łączą się w mutacje – nomix) ----------
+// Rozgwiazda – bumerang: rzuca wirującą rozgwiazdę, która leci prosto aż do końca zasięgu i wraca,
+// raniąc po drodze wszystko, przez co przeleci (w obie strony). Kruszy pancerz (shred – o tyle mniej pancerza na stałe).
+TD_TOWERS.rg = {
+  n: "Rozgwiazda",
+  d: "Bumerang: rzuca wirującą rozgwiazdę, która leci do końca zasięgu i wraca – rani każdego stwora po drodze, tam i z powrotem. Świetna na długich prostych odcinkach trasy.",
+  cost: 55,
+  nomix: 1,
+  up: [
+    [40, 1],
+    [65, 2],
+    [100, 3],
+    [145, 4],
+    [195, 5],
+    [260, 6],
+    [340, 7],
+  ],
+  dmg: [9, 12, 16, 22, 28, 36, 46, 58],
+  rng: [92, 96, 100, 104, 108, 112, 116, 122],
+  rate: [1.3, 1.23, 1.16, 1.1, 1.04, 0.98, 0.93, 0.87],
+  multi: [1, 1, 1, 1, 2, 2, 2, 3],
+  shred: [0, 0, 1, 1, 1, 1, 1, 2],
+  lv3: "kruszy pancerz – trafienie zdziera 1 pancerza",
+  lv5: "rzuca dwie rozgwiazdy naraz",
+  lv8: "trzy rozgwiazdy, każda zdziera 2 pancerza",
+};
+// Muszla syreny – wsparcie: sama nie strzela, ale jej pieśń przyspiesza strzały wież w zasięgu (aura, nie sumuje się z drugą syreną).
+TD_TOWERS.sy = {
+  n: "Muszla syreny",
+  d: "Wsparcie: sama nie strzela, ale śpiewa – wieże w jej zasięgu strzelają szybciej. Postaw ją między kilkoma wieżami. Dwie syreny się nie sumują (działa silniejsza).",
+  cost: 70,
+  nomix: 1,
+  aura: 1,
+  up: [
+    [50, 1],
+    [80, 2],
+    [120, 3],
+    [165, 4],
+    [215, 5],
+    [280, 6],
+    [360, 7],
+  ],
+  dmg: [0, 0, 0, 0, 0, 0, 0, 0],
+  rng: [108, 112, 116, 120, 124, 128, 132, 138],
+  rate: [1, 1, 1, 1, 1, 1, 1, 1],
+  haste: [0.12, 0.14, 0.16, 0.18, 0.2, 0.22, 0.24, 0.27],
+  srng: [0, 0, 0.1, 0.1, 0.12, 0.12, 0.14, 0.15],
+  amp: [0, 0, 0, 0, 0.1, 0.12, 0.14, 0.16],
+  lv3: "wieże w zasięgu sięgają o 10% dalej",
+  lv5: "wieże w zasięgu zadają +10% obrażeń",
+  lv8: "wieże w zasięgu przebijają pancerz",
+};
+// Zatopiony skarbiec – złoto: nie strzela, po każdej fali wypłaca monety; od 3. poziomu stwory pokonane w zasięgu
+// dają dodatkowe monety (złoty pył), od 5. – odsetki od zaoszczędzonych monet. Najwyżej TD_SK_MAX skarbców na mapie.
+TD_TOWERS.sk = {
+  n: "Zatopiony skarbiec",
+  d: "Złoto: nie strzela, ale po każdej fali wypłaca monety. Później dokłada złoty pył za stwory pokonane obok i odsetki od oszczędności – przyda się na drogie ulepszenia. Najwyżej 2 na mapie.",
+  cost: 70,
+  nomix: 1,
+  bank: 1,
+  up: [
+    [50, 0],
+    [75, 0],
+    [105, 0],
+    [140, 1],
+    [180, 2],
+    [235, 3],
+    [300, 4],
+  ],
+  dmg: [0, 0, 0, 0, 0, 0, 0, 0],
+  rng: [78, 81, 84, 87, 90, 93, 96, 100],
+  rate: [1, 1, 1, 1, 1, 1, 1, 1],
+  pay: [6, 9, 12, 16, 21, 27, 34, 42],
+  dust: [0, 0, 1, 1, 1, 1, 1, 2],
+  int: [0, 0, 0, 0, 0.02, 0.025, 0.03, 0.04],
+  imax: [0, 0, 0, 0, 25, 30, 36, 45],
+  lv3: "złoty pył: +1 moneta za stwora w zasięgu",
+  lv5: "odsetki: po fali +2% monet (najwyżej 25)",
+  lv8: "złoty pył +2, odsetki 4% (najwyżej 45)",
+};
+// Wieże do zbudowania na pustym kręgu (mutacje powstają tylko z łączenia).
+// Pierwsze cztery to wewnętrzny łuk menu budowy, reszta – zewnętrzny (tdArc w 27).
+const TD_TORD = ["kr", "ko", "ba", "st", "rg", "fa", "sy", "sk"];
+// Poziomy: 1–8 jak dawniej (monety + energia, 8. = mistrz z umiejętnością lv8), 9–15 – drogie, tylko za monety.
+// 15. poziom to Legenda (TD_LEG_*): wieże wokół zadają więcej obrażeń, a strzały legendy przebijają pancerz.
+const TD_LVMAX = 15,
+  TD_LVM = 8, // poziom mistrza (umiejętność lv8)
+  TD_LEG_R = 120, // zasięg aury legendy (sąsiednie kręgi są ok. 100–120 od siebie)
+  TD_LEG_D = 0.15, // +15% obrażeń dla wież w aurze legendy
+  TD_SHRED_MAX = 4, // Rozgwiazda zdziera najwyżej tyle pancerza
+  TD_SK_MAX = 2, // najwyżej tyle skarbców na mapie
+  // Ceny poziomów 9–15 (monety, bez energii) – mnożone przez „wielkość” wieży (tdLateMul)
+  TD_LATE = [500, 700, 950, 1250, 1600, 2000, 2500];
+// Czy wieża jest mistrzem (od 8. poziomu) – wtedy działa umiejętność lv8
 function tdMaster(w) {
+  return w.lv >= TD_LVM - 1;
+}
+// Czy wieża jest legendą (15. poziom)
+function tdLegend(w) {
   return w.lv >= TD_LVMAX - 1;
 }
+// Wieże, które nie strzelają (perłopław, syrena, skarbiec)
+function tdPassive(k) {
+  const t = TD_TOWERS[k];
+  return !!(t.farm || t.aura || t.bank);
+}
+// Dopisuje poziomy 9–15 do tabel wież: obrażenia +13% na poziom, strzały o 3% szybsze, zasięg +3,
+// wybuchy +1,5, co kilka poziomów jeden cel więcej; ceny z TD_LATE (droższe dla droższych wież).
+function tdLateMul(t) {
+  return Math.max(0.9, Math.min(1.3, t.up[6][0] / 330));
+}
+function tdExtend(t) {
+  const N = TD_LVMAX,
+    r2 = (v) => Math.round(v * 100) / 100,
+    grow = {
+      dmg: (v, i) => Math.round(v * Math.pow(1.13, i)),
+      rng: (v, i) => (v >= TD_ALL || !v ? v : v + 3 * i),
+      rate: (v, i) => (t.farm || t.aura || t.bank ? v : r2(v * Math.pow(0.97, i))),
+      spl: (v, i) => Math.round(v + 1.5 * i),
+      blast: (v, i) => Math.round(v + 1.5 * i),
+      bspl: (v, i) => Math.round(v + 1.5 * i),
+      multi: (v, i, lv) => v + (lv >= 12 ? 1 : 0) + (lv >= 15 ? 1 : 0),
+      chain: (v, i, lv) => v + (lv >= 11 ? 1 : 0) + (lv >= 13 ? 1 : 0) + (lv >= 15 ? 1 : 0),
+      slow: (v, i) => Math.max(0.15, r2(v * Math.pow(0.985, i))),
+      kslow: (v, i) => (v ? Math.max(0.15, r2(v * Math.pow(0.985, i))) : 0),
+      sd: (v, i) => r2(v + 0.1 * i),
+      weak: (v, i) => r2(v + 0.02 * i),
+      gen: (v, i) => r2(v * Math.pow(0.96, i)),
+      poi: (v, i) => Math.round(v * Math.pow(1.13, i)),
+      frz: (v, i) => r2(v + 0.06 * i),
+      kb: (v, i) => v + 3 * i,
+      haste: (v, i) => r2(v + 0.01 * i),
+      srng: (v, i) => r2(v + 0.01 * i),
+      amp: (v, i) => r2(v + 0.01 * i),
+      pay: (v, i) => Math.round(v * Math.pow(1.12, i)),
+      int: (v, i) => r2(v + 0.003 * i),
+      imax: (v, i) => v + 8 * i,
+    };
+  for (const key in t) {
+    const a = t[key];
+    if (key === "up" || !Array.isArray(a) || a.length !== TD_LVM) continue;
+    const last = a[TD_LVM - 1],
+      f = grow[key] || ((v) => v);
+    for (let i = 1; a.length < N; i++) a.push(f(last, i, TD_LVM + i));
+  }
+  const m = tdLateMul(t);
+  if (t.up.length === TD_LVM - 1) for (const g of TD_LATE) t.up.push([Math.round((g * m) / 10) * 10, 0]);
+  // 15. poziom – Legenda: aura dla wież obok (i przebijanie pancerza dla wież, które strzelają)
+  if (!t.lv15) t.lv15 = `Legenda: +${Math.round(100 * TD_LEG_D)}% obrażeń dla wież obok` + (t.farm || t.aura || t.bank ? "" : ", przebija pancerz");
+}
+for (const k in TD_TOWERS) tdExtend(TD_TOWERS[k]);
 // Łączenie: dwie sąsiednie wieże na tym samym poziomie (do TD_MERGE_D px od siebie) za TD_MERGE energii
 // zamieniają się w mutację na tym samym poziomie
 // Limit energii ◆ – więcej nie da się uzbierać
