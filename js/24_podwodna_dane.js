@@ -724,13 +724,14 @@ function tdRng(t) {
 // Co 5. fala jest specjalna (TD_THEMES): więcej stworów jednego rodzaju.
 const TD_THEMES = ["Ławica!", "Pancerna fala!", "Szybka fala!", "Fala atramentu!"];
 // Fala n (0..N-1) poziomu L → lista [rodzaj, odstęp w s przed pojawieniem się]; out.theme – nazwa fali specjalnej
-// Ilu bossów płynie w fali w (licząc od 1): od TD_BOSS_FROM co TD_BOSS_EVERY fal, za każdym razem o jednego więcej.
+// Ilu bossów płynie w fali w (licząc od 1): od TD_BOSS_FROM co TD_BOSS_EVERY fal, za każdym razem o jednego więcej (do TD_BOSS_MAX).
 // Ostatnia fala ma swoich bossów (final), więc tu się nie liczy.
 const TD_BOSS_FROM = 10,
-  TD_BOSS_EVERY = 3;
+  TD_BOSS_EVERY = 3,
+  TD_BOSS_MAX = 4; // najwyżej tylu bossów naraz
 function tdBossCount(L, w) {
   if (w < TD_BOSS_FROM || w >= L.waves || (w - TD_BOSS_FROM) % TD_BOSS_EVERY) return 0;
-  return (w - TD_BOSS_FROM) / TD_BOSS_EVERY + 1;
+  return Math.min(TD_BOSS_MAX, (w - TD_BOSS_FROM) / TD_BOSS_EVERY + 1);
 }
 function tdWave(L, n) {
   const w = n + 1,
