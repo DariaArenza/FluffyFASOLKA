@@ -17,11 +17,28 @@ const GLC = {
   woodL: "#E0A878",
   rope: "#C79A62",
   ink: "#3B2F6E",
+  // pola zmieniane przez palety stref (GL_ZPAL w 39_grzyby_strefy.js) – tu wartości pierwszej strefy
+  root: "#5A3F86",
+  cap: "#F27BB8",
+  capD: "#C8578F",
+  capL: "#FFB6DA",
+  spot: "#FFF2F9",
+  wm: "#5FA046",
+  wmL: "#8FD448",
+  hub: ["#FFB3DE", "#A8EEFF", "#FFE08A"],
+  kc: ["#F59AD0", "#B98BF0", "#FFB3DE", "#9FE3F7"],
 };
 let GLSK = { f: -1, s: null };
 function glSkyNow() {
-  const f = Math.round(4 * GL.skyF) / 4;
-  return (GLSK.f !== f && ((GLSK.f = f), (GLSK.s = glSky(f))), GLSK.s);
+  // combo (GL.cg z 31c) rozświetla grzyby i świetliki
+  const f = Math.round(4 * GL.skyF) / 4,
+    c = Math.round(10 * (GL.cg || 0)) / 10;
+  if (GLSK.f !== f || GLSK.c !== c) {
+    const s = glSky(f);
+    c > 0 && ((s.glow = Math.min(1, s.glow + 0.7 * c)), (s.fly = Math.min(1, s.fly + 0.8 * c)));
+    ((GLSK.f = f), (GLSK.c = c), (GLSK.s = s));
+  }
+  return GLSK.s;
 }
 function glA(c, a) {
   // "rgb(r,g,b)" lub "#rrggbb" → rgba z przezroczystością
@@ -138,8 +155,9 @@ function glBack(s) {
   glHaze(s, 0.16);
   glFogBands(s);
   glLayer(0.22, 520, s.mid, s, 2);
+  glLandmarks(s);
   glHaze(s, 0.2);
-  (glBirds(s), glWalls(s), glFlies(s));
+  (glBirds(s), glWalls(s), glWallZone(s), glFlies(s));
 }
 // świetliki
 function glFlies(s) {

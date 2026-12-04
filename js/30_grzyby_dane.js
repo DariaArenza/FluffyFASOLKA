@@ -21,7 +21,8 @@ function glZone(n) {
   return z;
 }
 
-// Pory dnia: co 100 pięter niebo idzie bliżej dnia (przejście przez ostatnie 20 pięter każdej setki).
+// Pory dnia: co GL_SKYF pięter niebo idzie bliżej dnia (przejście przez ostatnie 20% każdego odcinka).
+const GL_SKYF = 50;
 // top/bot – niebo, far/mid/near – warstwy tła, glow – siła świecenia grzybów, star/moon/sun/fly – widoczność
 const GL_SKY = [
   { n: "Noc", top: "#15123F", bot: "#352A86", far: "#2A2670", mid: "#3A3391", near: "#2B2366", hill: "#4337A0", fog: "#6C5CCB", glow: 1, star: 1, moon: 1, sun: 0, fly: 1 },
@@ -41,7 +42,7 @@ function glMixC(a, b, u) {
 }
 // paleta nieba dla (ułamkowego) piętra f
 function glSky(f) {
-  const s = Math.max(0, f) / 100,
+  const s = Math.max(0, f) / GL_SKYF,
     i = Math.min(GL_SKY.length - 1, Math.floor(s)),
     u0 = s - Math.floor(s),
     u = i >= GL_SKY.length - 1 ? 0 : Math.max(0, Math.min(1, (u0 - 0.8) / 0.2)),

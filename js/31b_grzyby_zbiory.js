@@ -80,7 +80,8 @@ function glExtrasUpdate(t) {
   // mieszkańcy
   for (const c of GL.crit) {
     const p = c.p;
-    if ("snail" === c.k) {
+    if ("gmoth" === c.k) glGMothUpd(c, t);
+    else if ("snail" === c.k) {
       if (c.hid > 0) {
         c.hid -= t;
         continue;
@@ -98,7 +99,7 @@ function glExtrasUpdate(t) {
         ((c.fly = 0.01), (c.x = mx), (c.y = my), (c.vx = (mx < pcx ? -1 : 1) * 45), glSfx("flutter"));
     }
   }
-  GL.crit = GL.crit.filter((c) => (c.fly ? c.y > GL.cam - 60 && c.fly < 8 : GL.plats.includes(c.p)));
+  GL.crit = GL.crit.filter((c) => !c.got && (c.fly ? c.y > GL.cam - 60 && c.fly < 8 : GL.plats.includes(c.p)));
 }
 // kamienie milowe pięter: czapki za rekord
 function glMilestone(n, old) {

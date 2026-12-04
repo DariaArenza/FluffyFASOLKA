@@ -98,6 +98,7 @@ function glEnd() {
 function drawGL() {
   const s = glSkyNow();
   glBack(s);
+  glEvBack(s);
   glDrift(s);
   (ctx.save(), ctx.translate(OX, -camY));
   const t0 = camY - 80,
@@ -125,15 +126,17 @@ function drawGL() {
     "tramp" === o.k ? glTramp(o) : "spring" === o.k ? glSpring(o) : "poison" === o.k ? glPoison(o) : "snap" === o.k ? glSnap(o) : "vine" === o.k ? glVine(o) : "boom" === o.k && glBoomShroom(o);
   }
   for (const c of GL.cheeses) !c.got && vis(c.y - 20, c.y + 20) && drawCheese(c.x, c.y + 2 * Math.sin(3 * T + 0.05 * c.x));
-  P.dead <= 0 && drawMouse();
+  glShopDraw();
+  P.dead <= 0 && (drawMouse(), glShieldDraw());
   for (const c of GL.crit) c.fly && glCrit(c);
   for (const a of GL.airs) "swarm" === a.k && vis(a.y - 40, a.y + 40) && glAir(a);
   for (const b of GL.balls) glBall(b);
   for (const t of parts) ((ctx.globalAlpha = Math.max(0, t.life / t.max)), (ctx.fillStyle = t.c), circ(t.x, t.y, t.r));
   ((ctx.globalAlpha = 1), drawFtx(), glMist(s), ctx.restore());
+  (glEvDark(), glComboFx());
   glFore(s);
   GL.flash > 0 && ((ctx.fillStyle = `rgba(224,70,130,${0.5 * GL.flash})`), ctx.fillRect(0, 0, VW, VH));
-  (glHud(s), GL.over && glEnd());
+  (glHud(s), menuOpen || glEvHud(), GL.over && glEnd());
 }
 
 // ---------- dźwięk ----------

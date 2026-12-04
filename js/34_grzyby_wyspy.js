@@ -6,18 +6,25 @@
 // pod nią skała w jaśniejszym fiolecie niż tło (żeby wyspa nie ginęła), zwisające pnącza, stalaktyty lub korzenie (glIsleUnder).
 // Grzybowy charakter dają grzybki na brzegach trawy i świecące huby przyklejone do boków skały –
 // wierzch zostaje czysty, a kolorowe duże grzyby to tylko trampoliny.
-const GL_HUB = ["#FFB3DE", "#A8EEFF", "#FFE08A"];
-function glIsle(p, al) {
-  return glIsleRock(p, al);
-}
+const GL_HUB = ["#FFB3DE", "#A8EEFF", "#FFE08A"]; // huby na ścianach (wyspy biorą GLC.hub ze strefy)
+// glIsle (kształty wysp i palety stref) jest w 39_grzyby_strefy.js
+// pełna skalna wyspa (ziemia startowa, polana): skała + trawa + ozdoby
 function glIsleRock(p, al) {
+  al < 1 && (ctx.globalAlpha = al);
+  const dep = glIsleBody(p);
+  glIsleGrass(p);
+  "ground" === p.k || p.glade || glIsleTop(p);
+  al < 1 && (ctx.globalAlpha = 1);
+  p.n > 0 && p.n % 10 == 0 && glPennant(p.x + p.w / 2, p.y + dep * 0.9, p.n);
+}
+// skalna bryła pod trawą (kształt 0); zwraca głębokość
+function glIsleBody(p) {
   const x = p.x,
     y = p.y,
     w = p.w,
     r = rng(p.sd + 3),
     gr = "ground" === p.k,
     dep = 18 + Math.min(28, 0.22 * w);
-  al < 1 && (ctx.globalAlpha = al);
   // skała pod trawą: jasna ściana z przodu, cień po prawej
   const m1 = 0.66 + 0.08 * r(),
     m2 = 0.28 + 0.08 * r();
@@ -49,20 +56,21 @@ function glIsleRock(p, al) {
       const left = k ? r() < 0.5 : r() < 0.5,
         hx = left ? x + w * (0.1 + 0.1 * r()) : x + w * (0.8 - 0.1 * r()),
         hy = y + dep * (0.35 + 0.2 * r());
-      glHub(hx, hy, left ? -1 : 1, GL_HUB[Math.floor(r() * 3)]);
+      glHub(hx, hy, left ? -1 : 1, GLC.hub[Math.floor(r() * 3)]);
     }
   }
-  // trawa z falbanką
+  return dep;
+}
+// trawa z falbanką = miejsce do stania
+function glIsleGrass(p) {
+  const x = p.x,
+    y = p.y,
+    w = p.w;
   ctx.fillStyle = GLC.grassD;
   for (let k = x + 5; k < x + w - 3; k += 9) circ(k, y + 7.5, 4.2);
   ((ctx.fillStyle = GLC.grass), rr(x, y - 3, w, 10, 5), ctx.fill());
   for (let k = x + 5; k < x + w - 3; k += 9) circ(k, y + 6, 4);
   ((ctx.fillStyle = GLC.grassL), rr(x + 4, y - 3, w - 8, 3.4, 1.7), ctx.fill());
-  // ozdoby przy brzegach – 5 wariantów (37_grzyby_ozdoby.js); ścieżka zostaje czysta
-  gr || p.glade || glIsleTop(p);
-  al < 1 && (ctx.globalAlpha = 1);
-  // co 10 pięter proporczyk z numerem pod wyspą
-  p.n > 0 && p.n % 10 == 0 && glPennant(x + w / 2, y + dep * 0.9, p.n);
 }
 // huba: półokrągły grzyb przyrośnięty do skały (jasny kolor = świeci, bez poświaty)
 function glHub(x, y, d, c) {
