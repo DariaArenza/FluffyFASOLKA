@@ -179,17 +179,6 @@ const farDrawSak = (t, l, e) => {
   },
   farC = document.createElement("canvas");
 let farMin = 0;
-function buildFar() {
-  farMin = -147.2;
-  const t = 320.4 + VH + 160 - farMin;
-  ((farC.width = Math.ceil(VW * S * dpr)), (farC.height = Math.ceil(t * S * dpr)));
-  const l = ctx;
-  ((ctx = farC.getContext("2d")), ctx.setTransform(S * dpr, 0, 0, S * dpr, 0, -farMin * S * dpr));
-  const e = T;
-  T = 0;
-  for (const l of farL) l.y > farMin - 300 && l.y < farMin + t + 300 && farDraw(l, l.x + OX, l.y);
-  ((T = e), (ctx = l));
-}
 const LAVBG = new Image();
 LAVBG.src = "img/tlo_lawenda.webp";
 const SAKBG = new Image();
