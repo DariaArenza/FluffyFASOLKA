@@ -806,6 +806,8 @@ function tdAmbUpd(dt) {
 }
 function updateTD(dt) {
   if (menuOpen || popupOpen) return;
+  // otwarte okienko opisu stworów (#bestP, `45`) zatrzymuje falę
+  if (TDbest.open && TD.mode === "wave" && $("bestP").style.display === "block") return;
   tdAmbUpd(dt);
   if (!TD.L) return;
   // przyspieszenie ×2/×4: kilka zwykłych kroków na klatkę (pociski nie przeskakują celów)

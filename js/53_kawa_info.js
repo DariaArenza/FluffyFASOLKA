@@ -53,40 +53,43 @@ function kwiBoss(k) {
 }
 const kwN = (v) => String(Math.round(v * 10) / 10).replace(".", ",");
 // ---------- zakładka 1: broń i zbieranie ----------
+const kwiAv = (img) => `<span class="bAv">${img}</span>`;
 function kwInfoGunHTML() {
   const p = KW.pl,
     perS = 1 / KW_FIRE;
   const lv = [];
   for (let i = 1; i <= KW_LVMAX; i++) {
     const n = KW_GUNS[i - 1].length,
-      need = i < KW_LVMAX ? `${KW_LVNEED[i]} ziaren → poz. ${i + 1}` : `co ${KW_MAXBEANS} ziaren +1 ser`,
       cur = p.lv === i;
     lv.push(
-      `<div class="bRow${cur ? " kwCur" : i > p.lv ? " dim" : ""}"><div class="bTop"><b>Poziom ${i}</b>${cur ? "<em>teraz</em>" : ""}</div><div class="bStats"><span title="Strumienie ziaren">☕ ${n} ${n === 1 ? "strumień" : n < 5 ? "strumienie" : "strumieni"}</span><span title="Obrażenia na sekundę">💥 ${kwN(n * perS)}/s</span><span title="Ile ziaren do następnego poziomu">🫘 ${need}</span></div></div>`
+      `<div class="${cur ? "cur" : i > p.lv ? "dim" : ""}">${cur ? "<em>teraz</em>" : ""}<u>poz. ${i}</u><span class="dots">${"<i></i>".repeat(n)}</span><b>${kwN(n * perS)}/s</b><small>${i < KW_LVMAX ? KW_LVNEED[i] + " 🫘 dalej" : "max"}</small></div>`
     );
   }
-  const now =
-    p.lv < KW_LVMAX
-      ? `Masz poziom <b>${p.lv}</b>, ziarna: <b>${KW.beans}/${KW_LVNEED[p.lv]}</b>.`
-      : `Masz najwyższy poziom! Ziarna do sera: <b>${KW.maxB}/${KW_MAXBEANS}</b>.`;
+  const need = p.lv < KW_LVMAX ? KW_LVNEED[p.lv] : KW_MAXBEANS,
+    have = p.lv < KW_LVMAX ? KW.beans : KW.maxB,
+    now =
+      p.lv < KW_LVMAX
+        ? `Ziarna do poziomu ${p.lv + 1}: <b>${have}/${need}</b>`
+        : `Najwyższy poziom! Ziarna do +1 sera: <b>${have}/${need}</b>`;
   const bon = Object.keys(KW_BON)
     .map((k) => {
       const B = KW_BON[k],
         t = B.t ? `<em>${B.t} s</em>` : `<em class="later">od razu</em>`;
-      return `<div class="bRow"><div class="bTop">${kwiSym(k)}<b>${B.n}</b>${t}</div><div class="bTxt">${KWI_BON[k] || B.sub}</div></div>`;
+      return `<div class="bRow"><div class="bTop">${kwiAv(kwiSym(k))}<b>${B.n}</b>${t}</div><div class="bTxt">${KWI_BON[k] || B.sub}</div></div>`;
     })
     .join("");
-  return `<div class="bLeg">Statek strzela sam co ${String(KW_FIRE).replace(".", ",")} s. Każde ziarno zabiera stworkowi <b>1 zdrowia</b>. ${now}</div>
-<div class="kwH">☕ Poziomy broni</div>${lv.join("")}
-<div class="bNote">Trafienie zabiera 1 serce i <b>1 poziom broni</b> (zebrane ziarna zostają).</div>
-<div class="kwH">✨ Wybuch espresso</div>
-<div class="bRow"><div class="bTop">${kwiSym("power")}<b>Wybuch espresso</b><em>${KW.pow}/${KW_POWMAX}</em></div><div class="bTxt">Przycisk na dole ekranu (albo spacja). Czyści wszystkie pociski stworków, zadaje <b>4 obrażenia</b> każdemu stworkowi na ekranie i 6% zdrowia bossowi. Na start etapu masz ${KW_POW0} ładunek, najwyżej ${KW_POWMAX}.</div></div>
-<div class="kwH">🫘 Co zbierasz na mapie</div>
-<div class="bRow"><div class="bTop">${kwiSym("beans")}<b>Ziarna kawy</b></div><div class="bTxt">Wypadają z pokonanych stworków (i z bossa co kilkanaście trafień). Podnoszą poziom broni. Działają tylko w tym biegu.</div></div>
-<div class="bRow"><div class="bTop">${kwiSym("gold")}<b>Złote ziarno</b></div><div class="bTxt">+1 ser. Dużo ich na ${KW_GOLD}. fali – zestrzel lecące bokiem złote ziarna.</div></div>
-<div class="bRow"><div class="bTop">${kwiSym("cheese")}<b>Ser</b></div><div class="bTxt">+${KW_PERWAVE} za każdą falę i premia za wygraną (${KW_WIN[KW.lv]} w tym etapie${KW.hard ? ", ×1,5 w Podwójnym espresso" : ""}).</div></div>
-<div class="kwH">🎁 Bonusy</div><div class="bLeg">Wypadają czasem z pokonanych stworków, zawsze z jednego świecącego na złoto w każdej fali.</div>${bon}
-<div class="kwH">🌊 Fale</div><div class="bTxt kwP">Etap ma ${KW_WAVES} fal. ${KW_RAIN}. – karmelowy deszcz (krople najpierw zbierają się u góry, omijaj je). ${KW_GOLD}. – złote ziarna. ${KW_WAVES}. – boss.</div>`;
+  return `<div class="bH">☕ Broń</div>
+<div class="bRow"><div class="bStats">${infoSt("sh", "☕", KW_GUNS[p.lv - 1].length, "strumienie")}${infoSt("hp", "💥", 1, "na ziarno")}${infoSt("sp", "⏱️", String(KW_FIRE).replace(".", ",") + " s", "co tyle strzał")}${infoSt("gd", "📈", p.lv + "/" + KW_LVMAX, "poziom")}</div><div class="bTxt">${now}</div><div class="kwBar"><i style="width:${Math.round((100 * have) / need)}%"></i></div></div>
+<div class="kwLv">${lv.join("")}</div>
+<div class="bNote">Kropki = strumienie ziaren, liczba = obrażenia na sekundę. Trafienie zabiera 1 serce i <b>1 poziom broni</b> (zebrane ziarna zostają).</div>
+<div class="bH">✨ Wybuch espresso</div>
+<div class="bRow"><div class="bTop">${kwiAv(kwiSym("power"))}<b>Wybuch espresso</b><em>${KW.pow}/${KW_POWMAX} ładunki</em></div><div class="bStats">${infoSt("hp", "💥", 4, "każdemu stworkowi")}${infoSt("lv", "👑", "6%", "zdrowia bossa")}${infoSt("sh", "🧹", "wszystkie", "pociski znikają")}</div><div class="bTxt">Przycisk na dole ekranu (albo spacja). Na start etapu masz ${KW_POW0} ładunek, najwyżej ${KW_POWMAX}.</div></div>
+<div class="bH">🫘 Co zbierasz</div>
+<div class="bRow"><div class="bTop">${kwiAv(kwiSym("beans"))}<b>Ziarna kawy</b></div><div class="bTxt">Wypadają z pokonanych stworków (i z bossa co kilkanaście trafień). Podnoszą poziom broni. Działają tylko w tym biegu.</div></div>
+<div class="bRow"><div class="bTop">${kwiAv(kwiSym("gold"))}<b>Złote ziarno</b><em>+1 ser</em></div><div class="bTxt">Najwięcej na ${KW_GOLD}. fali – zestrzel złote ziarna lecące bokiem.</div></div>
+<div class="bRow"><div class="bTop">${kwiAv(kwiSym("cheese"))}<b>Ser</b><em>+${KW_PERWAVE} za falę</em></div><div class="bTxt">Za wygraną premia ${KW_WIN[KW.lv]} sera${KW.hard ? ", a w Podwójnym espresso wszystko ×1,5" : ""}.</div></div>
+<div class="bH">🎁 Bonusy</div><div class="bLeg">Wypadają czasem z pokonanych stworków – zawsze ze świecącego na złoto stworka w każdej fali.</div>${bon}
+<div class="bH">🌊 Fale</div><div class="bRow"><div class="bStats">${infoSt("sp", "🍯", KW_RAIN + ".", "karmelowy deszcz")}${infoSt("gd", "✨", KW_GOLD + ".", "złote ziarna")}${infoSt("lv", "👑", KW_WAVES + ".", "boss")}</div><div class="bTxt">Krople karmelu najpierw zbierają się u góry ekranu – wtedy uciekaj spod nich.</div></div>`;
 }
 const KWI_BON = {
   dbl: "Dwa dodatkowe strumienie ziaren po bokach (+8 obrażeń na sekundę).",
@@ -136,17 +139,17 @@ function kwInfoEnHTML() {
     .map((k) => {
       const d = KW_EN[k],
         hp = Math.max(1, Math.round(d.hp * st.hp * (1 + 0.04 * (wv - 1)))),
-        sh = d.sh ? `<span title="Strzela">🎯 ${KWI_SHOT[d.sh]} co ~${kwN(d.fr / (st.fire * (1 + 0.05 * wv)))} s</span>` : `<span title="Nie strzela">🎯 –</span>`,
-        dv = d.dv ? `<span title="Nurkuje">🪂 ${d.dv >= 1.4 ? "często" : d.dv >= 0.8 ? "czasem" : "rzadko"}</span>` : "",
-        tag = now[k] ? `<em>w tej fali</em>` : `<em class="later">od fali ${first[k]}</em>`;
-      return `<div class="bRow${now[k] ? "" : " dim"}"><div class="bTop">${kwiEn(k, st.pal)}<b>${d.n}</b>${tag}</div><div class="bStats"><span title="Zdrowie = ile ziaren trzeba">❤️ ${hp}</span><span title="Pancerz">🛡️ –</span>${sh}${dv}<span title="Ziarna kawy (każde z szansą 50%)">🫘 ${d.bean || "–"}</span></div><div class="bTxt">${KWI_EN[k] || ""}</div></div>`;
+        sh = d.sh ? infoSt("lv", "🎯", "~" + kwN(d.fr / (st.fire * (1 + 0.05 * wv))) + " s", KWI_SHOT[d.sh]) : infoSt("lv", "🎯", "–", "nie strzela"),
+        dv = infoSt("sp", "🪂", d.dv ? (d.dv >= 1.4 ? "często" : d.dv >= 0.8 ? "czasem" : "rzadko") : "–", "nurkuje"),
+        tag = now[k] ? `<em>w tej fali</em>` : `<em class="later">${first[k] <= wv ? "nie w tej fali" : "od fali " + first[k]}</em>`;
+      return `<div class="bRow${now[k] ? "" : " dim"}"><div class="bTop">${kwiAv(kwiEn(k, st.pal))}<b>${d.n}</b>${tag}</div><div class="bStats">${infoSt("hp", "❤️", hp, "zdrowie")}${infoSt("arm", "🛡️", "–", "pancerz")}${sh}${dv}${infoSt("gd", "🫘", d.bean || "–", "ziarna")}</div><div class="bTxt">${KWI_EN[k] || ""}</div></div>`;
     })
     .join("");
   const BK = st.boss,
     BD = KW_BOSS[BK],
     bhp = Math.round(BD.hp * (KW.hard ? KW_HARD.boss : 1));
-  const boss = `<div class="bRow${KW.boss ? "" : " dim"}"><div class="bTop">${kwiBoss(BK)}<b>${BD.n}</b><em class="${KW.boss ? "" : "later"}">${KW.boss ? "teraz" : "fala " + KW_WAVES}</em></div><div class="bStats"><span title="Zdrowie">❤️ ${bhp}</span><span title="Pancerz">🛡️ –</span><span title="Fazy">⚡ 3 fazy</span></div><div class="bTxt">Co 1/3 zdrowia wpada w złość: nowe ataki i więcej pocisków, a w ostatniej fazie przywołuje pomocników (${KW_EN[BD.min].n.toLowerCase()}). Przy każdej zmianie fazy wypada bonus, a co kilkanaście trafień ziarno.</div></div>`;
-  return `<div class="bLeg">❤️ zdrowie (= ile ziaren trzeba) · 🛡️ pancerz · 🎯 strzały · 🪂 nurkowanie · 🫘 ziarna</div>${rows}<div class="kwH">👑 Boss etapu</div>${boss}<div class="bNote">Stworki nie mają pancerza – każde ziarno zabiera 1 zdrowia. Z każdą falą mają trochę więcej zdrowia i strzelają częściej${KW.hard ? ". W Podwójnym espresso mają ×1,5 zdrowia" : ""}. Zderzenie ze stworkiem zabiera serce (stworek dostaje 2 obrażenia).</div>`;
+  const boss = `<div class="bRow${KW.boss ? "" : " dim"}"><div class="bTop">${kwiAv(kwiBoss(BK))}<b>${BD.n}</b><em class="${KW.boss ? "" : "later"}">${KW.boss ? "teraz" : "fala " + KW_WAVES}</em></div><div class="bStats">${infoSt("hp", "❤️", bhp, "zdrowie")}${infoSt("arm", "🛡️", "–", "pancerz")}${infoSt("lv", "⚡", 3, "fazy")}</div><div class="bTxt">Co 1/3 zdrowia wpada w złość: nowe ataki i więcej pocisków, a w ostatniej fazie przywołuje pomocników (${KW_EN[BD.min].n.toLowerCase()}). Przy każdej zmianie fazy wypada bonus, a co kilkanaście trafień ziarno.</div></div>`;
+  return `<div class="bLeg">Zdrowie = ile ziaren trzeba trafić. 🎯 – co ile sekund strzela i czym.</div><div class="bH">👾 Stworki etapu</div>${rows}<div class="bH">👑 Boss etapu</div>${boss}<div class="bNote">Stworki nie mają pancerza – każde ziarno zabiera 1 zdrowia. Z każdą falą mają trochę więcej zdrowia i strzelają częściej${KW.hard ? ". W Podwójnym espresso mają ×1,5 zdrowia" : ""}. Zderzenie ze stworkiem zabiera serce (stworek dostaje 2 obrażenia).</div>`;
 }
 function kwInfoTabs() {
   return `<div class="bTabs"><button data-t="0" class="${KWinfo.tab ? "" : "on"}">☕ Broń i zbieranie</button><button data-t="1" class="${KWinfo.tab ? "on" : ""}">👾 Stwory</button></div>`;
@@ -170,7 +173,7 @@ function kwInfoTick() {
   KWinfo.key = key;
   const sc = p.scrollTop;
   const sub = `${KW.st.n}${KW.hard ? " · Podwójne espresso" : ""} · fala ${Math.max(1, KW.wave)}/${KW_WAVES}`;
-  p.innerHTML = `<div class="bHead"><b>${KWinfo.tab ? "Stwory" : "Broń"}</b><span>${sub}</span><button id="kwiX" aria-label="Zamknij">✕</button></div>${kwInfoTabs()}${KWinfo.tab ? kwInfoEnHTML() : kwInfoGunHTML()}<div class="bNote">Gra stoi, dopóki to okienko jest otwarte.</div>`;
+  p.innerHTML = `<div class="bHead"><b>${KWinfo.tab ? "Stwory" : "Broń"}</b><span><i>${sub}</i></span><button id="kwiX" aria-label="Zamknij">✕</button></div>${kwInfoTabs()}<div class="bPause">⏸ Gra stoi, dopóki czytasz</div>${KWinfo.tab ? kwInfoEnHTML() : kwInfoGunHTML()}`;
   p.scrollTop = sc;
   $("kwiX").onclick = () => ((KWinfo.open = false), kwInfoTick());
   for (const t of p.querySelectorAll(".bTabs button")) t.onclick = () => ((KWinfo.tab = +t.dataset.t), kwInfoTick(), (p.scrollTop = 0));

@@ -71,7 +71,7 @@ function tdMixHTML() {
         .map(([a, b]) => `<div class="bPair">${ico(a)}${ico(b)}<span>${a === b ? "2 × " + nm(a) : nm(a) + " + " + nm(b)}</span></div>`)
         .join("");
       const d = TD_TOWERS[m].d.replace(/^Mutacja:\s*/, "");
-      return `<div class="bRow"><div class="bTop">${ico(m)}<b>${nm(m)}</b></div>${pairs}<div class="bTxt">${d.charAt(0).toUpperCase() + d.slice(1)}</div></div>`;
+      return `<div class="bRow"><div class="bTop"><span class="bAv">${ico(m)}</span><b>${nm(m)}</b></div>${pairs}<div class="bTxt">${d.charAt(0).toUpperCase() + d.slice(1)}</div></div>`;
     })
     .join("");
   return `<div class="bLeg">Dotknij wieży → „Połącz” → dotknij sąsiedniej wieży na <b>tym samym poziomie</b>. Koszt: ${TD_MERGE}◆. Obie wieże zmieniają się w mutację na tym samym poziomie. Perłopławu i mutacji nie da się łączyć.</div>${rows}`;
@@ -92,6 +92,10 @@ function tdBestStats(L, t, n) {
     mul = tdHpMul(L, t, n);
   return { hp: Math.round(d.hp * mul), sp: Math.round(d.sp * (1 + 0.025 * n)), arm: d.armor || 0, lives: d.lives, gold: d.gold };
 }
+// kafelek statystyki (wspólny z okienkiem „i” Krainy kawy w `53`): cls – kolor tła, ico – emotka, val – wartość, lbl – podpis
+function infoSt(cls, ico, val, lbl) {
+  return `<span class="st ${cls}${val === "–" ? " off" : ""}"><i>${ico}</i><b>${val}</b><small>${lbl}</small></span>`;
+}
 function tdBestHTML() {
   const L = TD.L,
     n = TD.mode === "wave" ? TD.wave - 1 : Math.min(TD.wave, L.waves - 1),
@@ -100,7 +104,9 @@ function tdBestHTML() {
   for (const [t] of tdWave(L, n)) now[t] = (now[t] || 0) + 1;
   const head = TD.mode === "wave" ? `Fala ${n + 1}/${L.waves} – teraz` : `Fala ${n + 1}/${L.waves} – następna`;
   const later = TD_EORD.filter((t) => first[t] > n && !now[t]).sort((a, b) => first[a] - first[b]),
-    soon = later.length ? `<div class="bNote">Później dopłyną: ${later.map((t) => `${TD_EN[t].n} (fala ${first[t] + 1})`).join(", ")}</div>` : "";
+    soon = later.length
+      ? `<div class="bH">Później dopłyną</div><div class="bSoon">${later.map((t) => `<span><img class="bIco" src="${tdBestIco(t)}" alt="">${TD_EN[t].n} <i>fala ${first[t] + 1}</i></span>`).join("")}</div>`
+      : "";
   const rows = TD_EORD.filter((t) => first[t] !== undefined && (first[t] <= n || now[t]))
     .sort((a, b) => (now[b] ? 1 : 0) - (now[a] ? 1 : 0))
     .map((t) => {
@@ -109,15 +115,19 @@ function tdBestHTML() {
         extra = [];
       if (d.slowRes) extra.push(`odporność na spowolnienie ${Math.round(d.slowRes * 100)}%`);
       if (d.heal) extra.push(`leczy w promieniu ${d.heal[0]}`);
-      if (d.ink) extra.push(`atrament w promieniu ${d.ink[0]} na ${String(d.ink[1]).replace(".", ",")} s`);
+      if (d.ink) extra.push(`atrament: promień ${d.ink[0]}, ${String(d.ink[1]).replace(".", ",")} s`);
       if (d.shell) extra.push(`skorupa co ${d.shell[0]} s na ${String(d.shell[1]).replace(".", ",")} s`);
       if (d.split) extra.push(`po śmierci ${d.split[1]} × ${TD_EN[d.split[0]].n.toLowerCase()}`);
-      if (d.stun) extra.push(`ogłusza co ${d.stun[0]} s na ${String(d.stun[2]).replace(".", ",")} s (promień ${d.stun[1]})`);
+      if (d.stun) extra.push(`ogłusza co ${d.stun[0]} s na ${String(d.stun[2]).replace(".", ",")} s`);
       const tag = now[t] ? `<em>×${now[t]} w tej fali</em>` : `<em class="later">nie w tej fali</em>`;
-      return `<div class="bRow${now[t] ? "" : " dim"}"><div class="bTop"><img class="bIco" src="${tdBestIco(t)}" alt=""><b>${d.n}</b>${tag}</div><div class="bStats"><span title="Zdrowie">❤️ ${s.hp}</span><span title="Pancerz">🛡️ ${s.arm || "–"}</span><span title="Szybkość">💨 ${s.sp}</span><span title="Ile żyć zabiera">💔 ${s.lives}</span><span title="Nagroda">🪙 ${s.gold}</span></div><div class="bTxt">${TD_EN_INFO[t]}${extra.length ? " <i>(" + extra.join(", ") + ")</i>" : ""}</div></div>`;
+      return `<div class="bRow${now[t] ? "" : " dim"}"><div class="bTop"><span class="bAv"><img class="bIco" src="${tdBestIco(t)}" alt=""></span><b>${d.n}</b>${tag}</div><div class="bStats">${infoSt("hp", "❤️", s.hp, "zdrowie")}${infoSt("arm", "🛡️", s.arm || "–", "pancerz")}${infoSt("sp", "💨", s.sp, "szybkość")}${infoSt("lv", "💔", s.lives, "zabiera żyć")}${infoSt("gd", "🪙", s.gold, "nagroda")}</div><div class="bTxt">${TD_EN_INFO[t]}</div>${extra.length ? `<div class="bTags">${extra.map((x) => `<span>${x}</span>`).join("")}</div>` : ""}</div>`;
     })
     .join("");
-  return `<div class="bHead"><b>Stwory</b><span>${head}</span><button id="bestX" aria-label="Zamknij">✕</button></div>${tdBestTabs()}<div class="bLeg">❤️ zdrowie · 🛡️ pancerz · 💨 szybkość · 💔 zabiera żyć · 🪙 nagroda</div>${rows}${soon}<div class="bNote">Z każdą falą stwory mają więcej zdrowia i płyną trochę szybciej.</div>`;
+  const cur = rows ? `<div class="bH">${TD.mode === "wave" ? "W tej fali i wcześniej" : "Znane stwory"}</div>${rows}` : "";
+  return `<div class="bHead"><b>Stwory</b><span><i>${head}</i></span><button id="bestX" aria-label="Zamknij">✕</button></div>${tdBestTabs()}${tdBestPause()}${cur}${soon}<div class="bNote">Z każdą falą stwory mają więcej zdrowia i płyną trochę szybciej.</div>`;
+}
+function tdBestPause() {
+  return TD.mode === "wave" ? `<div class="bPause">⏸ Gra stoi, dopóki czytasz</div>` : "";
 }
 function tdBestTabs() {
   return `<div class="bTabs"><button data-t="0" class="${TDbest.tab ? "" : "on"}">🐟 Stwory</button><button data-t="1" class="${TDbest.tab ? "on" : ""}">✦ Łączenie wież</button></div>`;
@@ -136,11 +146,11 @@ function tdBestTick() {
     return;
   }
   p.style.display = "block";
-  const key = TDbest.tab ? "mix" : TD.lv + ":" + TD.wave + ":" + TD.mode;
+  const key = TDbest.tab ? "mix:" + TD.mode : TD.lv + ":" + TD.wave + ":" + TD.mode;
   if (key !== TDbest.key) {
     TDbest.key = key;
     p.innerHTML = TDbest.tab
-      ? `<div class="bHead"><b>Łączenie wież</b><span>mutacje</span><button id="bestX" aria-label="Zamknij">✕</button></div>${tdBestTabs()}${tdMixHTML()}`
+      ? `<div class="bHead"><b>Łączenie wież</b><span><i>mutacje</i></span><button id="bestX" aria-label="Zamknij">✕</button></div>${tdBestTabs()}${tdBestPause()}${tdMixHTML()}`
       : tdBestHTML();
     $("bestX").onclick = () => ((TDbest.open = false), tdBestTick());
     for (const t of p.querySelectorAll(".bTabs button")) t.onclick = () => ((TDbest.tab = +t.dataset.t), (p.scrollTop = 0), tdBestTick());
