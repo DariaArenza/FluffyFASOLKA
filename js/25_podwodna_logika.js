@@ -114,11 +114,12 @@ function tdText(x, y, s, color) {
 
 // ---------- fale i wrogowie ----------
 // from – stwór, z którego wypływa nowy (rak pustelnik → krewetki): ta sama trasa i miejsce
-function tdSpawn(type, from) {
+// mul – mnożnik zdrowia (słabsi dodatkowi bossowie, TD_BOSS_WEAK)
+function tdSpawn(type, from, mul) {
   const L = TD.L,
     def = TD_EN[type],
     n = TD.wave - 1,
-    hp = Math.round(def.hp * tdHpMul(L, type, n)),
+    hp = Math.round(def.hp * tdHpMul(L, type, n) * (mul || 1)),
     e = {
       t: type,
       hp,
@@ -520,7 +521,8 @@ function tdSim(dt) {
   for (const w of TD.towers) w.anim = Math.max(0, w.anim - 3 * dt);
   if (TD.mode !== "wave") return;
   if (TD.queue.length && (TD.queueT -= dt) <= 0) {
-    tdSpawn(TD.queue.shift()[0]);
+    const q = TD.queue.shift();
+    tdSpawn(q[0], null, q[2]);
     TD.queueT = TD.queue.length ? TD.queue[0][1] : 0;
   }
   tdUpdEnemies(dt);

@@ -728,7 +728,8 @@ const TD_THEMES = ["Ławica!", "Pancerna fala!", "Szybka fala!", "Fala atramentu
 // Ostatnia fala ma swoich bossów (final), więc tu się nie liczy.
 const TD_BOSS_FROM = 10,
   TD_BOSS_EVERY = 3,
-  TD_BOSS_MAX = 4; // najwyżej tylu bossów naraz
+  TD_BOSS_MAX = 4, // najwyżej tylu bossów naraz
+  TD_BOSS_WEAK = 0.55; // dodatkowi bossowie (drugi i kolejni w fali) mają tyle zdrowia co pełny boss
 function tdBossCount(L, w) {
   if (w < TD_BOSS_FROM || w >= L.waves || (w - TD_BOSS_FROM) % TD_BOSS_EVERY) return 0;
   return Math.min(TD_BOSS_MAX, (w - TD_BOSS_FROM) / TD_BOSS_EVERY + 1);
@@ -788,7 +789,8 @@ function tdWave(L, n) {
   // od 10. fali co 3 fale (10, 13, 16…) bossowie – za każdym razem o jednego więcej (boss środka mapy się wlicza)
   const bossN = tdBossCount(L, w),
     bossAdd = bossN - (mid ? 1 : 0);
-  for (let i = 0; i < bossAdd; i++) out.push(["boss", i || mid ? 3.2 : 2.5], ["horse", 0.6]);
+  // pierwszy boss fali jest pełny, każdy kolejny słabszy (TD_BOSS_WEAK zdrowia)
+  for (let i = 0; i < bossAdd; i++) out.push(i || mid ? ["boss", 3.2, TD_BOSS_WEAK] : ["boss", 2.5], ["horse", 0.6]);
   if (last) {
     (L.final || ["boss"]).forEach((b, i) => out.push([b, i ? 4 : 2.5], ["horse", 0.6]));
     if (li > 0) out.push(["ray", 1.5], ["crab", 1], ["puff", 1]);
