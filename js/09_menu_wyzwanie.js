@@ -461,14 +461,8 @@ $("rstBtn").addEventListener("pointerdown", (t) => t.stopPropagation());
   ($("bWard").onclick = () => openWardrobe()),
   ($("bSet").onclick = () => (disarmReset(), showPop("setP"))),
   ($("setClose").onclick = () => (disarmReset(), hidePop("setP"))),
-  ($("bRules").onclick = () => {
-    // W Podwodnej twierdzy pokaż zasady tower defense, w pozostałych biomach – platformówki
-    $("rulesPlat").style.display = BI < 2 ? "" : "none";
-    $("rulesTD").style.display = 2 === BI ? "" : "none";
-    $("rulesGL").style.display = 3 === BI ? "" : "none";
-    $("rulesKW").style.display = 4 === BI ? "" : "none";
-    showPop("rulesP");
-  }),
+  // Zasady aktualnego biomu jako książka ze stronami – rulesOpen w 51_zasady_ksiazka.js
+  ($("bRules").onclick = () => rulesOpen()),
   ($("mver").textContent = "wersja " + GAME_VERSION.replace("fasolka-", "")),
   ($("rulesClose").onclick = () => hidePop("rulesP")),
   ($("bChal").onclick = () => {

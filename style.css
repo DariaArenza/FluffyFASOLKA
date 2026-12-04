@@ -1804,3 +1804,250 @@ canvas {
 #setClose, #rapClose, #wardClose, #phClose, #rulesClose, #saveClose, #albClose, #shopClose {
   display: none;
 }
+
+/* Zasady gry jako książka (51_zasady_ksiazka.js): okładka w kolorach biomu, kartka ze stronami, kartkowanie na dole */
+#rulesP {
+  align-items: flex-start;
+}
+#rulesP > .card {
+  margin: auto;
+}
+.card.rbook {
+  --cov: #6b5a9e;
+  --covD: #54467f;
+  --covK: #3e3672;
+  --pRow: #f3eefb;
+  --pTi: #5b4a8e;
+  --pTx: #6e6490;
+  --pAc: #8f73d6;
+  --pLn: rgba(160, 140, 190, 0.14);
+  width: min(340px, 94vw);
+  background: var(--cov);
+  border: 0;
+  border-radius: 12px 20px 20px 12px;
+  box-shadow: 0 5px 0 var(--covK);
+  padding: 40px 14px 14px 26px;
+  gap: 0;
+}
+.card.rbook::before {
+  inset: 0 auto 0 0;
+  width: 16px;
+  border: 0;
+  border-radius: 12px 0 0 12px;
+  background: var(--covD);
+}
+.card.rbook::after {
+  content: "";
+  position: absolute;
+  inset: 5px 5px 5px 21px;
+  border: 1.5px dashed rgba(255, 255, 255, 0.35);
+  border-radius: 9px 16px 16px 9px;
+  pointer-events: none;
+}
+.rbook .ribbon svg path:nth-child(-n + 2) {
+  fill: var(--covK);
+}
+.rbook .ribbon svg path:nth-child(n + 3) {
+  fill: rgba(0, 0, 0, 0.35);
+}
+.rbook .sprig {
+  z-index: 2;
+}
+.rpaper {
+  position: relative;
+  z-index: 1;
+  background-color: #fff8ee;
+  background-image:
+    linear-gradient(90deg, rgba(60, 40, 90, 0.16), transparent 14px),
+    repeating-linear-gradient(0deg, transparent 0 21px, var(--pLn) 21px 22px);
+  border-radius: 5px 12px 12px 5px;
+  box-shadow:
+    3px 3px 0 #efe3d0,
+    6px 6px 0 #e2d3bd;
+  padding: 8px 10px 8px 14px;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.rhead {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--pAc);
+  text-align: center;
+  padding: 2px 0 6px;
+  border-bottom: 1.5px dashed var(--pLn);
+  margin-bottom: 7px;
+}
+.rpages {
+  height: max(190px, min(100vh - 236px, 520px));
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  text-align: left;
+  perspective: 700px;
+}
+.rbook .rlist {
+  display: contents;
+}
+.rbook .rrow,
+.rbook .rkeys {
+  background: var(--pRow);
+  margin: 0;
+  flex: none;
+}
+.rbook .rrow b {
+  color: var(--pTi);
+}
+.rbook .rrow {
+  display: block;
+  padding: 8px 10px 9px;
+}
+.rbook .rrow i {
+  float: left;
+  width: 27px;
+  height: 27px;
+  font-size: 17px;
+  margin: 0 8px 2px 0;
+}
+.rbook .rrow b {
+  line-height: 27px;
+}
+.rbook .rrow span {
+  display: block;
+  font-size: 12.5px;
+}
+.rbook .rrow span {
+  color: var(--pTx);
+}
+.rpages.rfN > * {
+  animation: rbFlipN 0.3s ease-out;
+}
+.rpages.rfP > * {
+  animation: rbFlipP 0.3s ease-out;
+}
+@keyframes rbFlipN {
+  from {
+    opacity: 0;
+    transform: translateX(26px) rotateY(-14deg);
+  }
+}
+@keyframes rbFlipP {
+  from {
+    opacity: 0;
+    transform: translateX(-26px) rotateY(14deg);
+  }
+}
+.rnav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1.5px dashed var(--pLn);
+}
+.rarw {
+  width: 44px;
+  height: 38px;
+  flex: none;
+  border: 0;
+  border-radius: 14px;
+  background: var(--pAc);
+  color: #fff;
+  box-shadow: 0 3px 0 var(--covD);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.rarw svg {
+  width: 22px;
+  height: 22px;
+}
+.rarw:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--covD);
+}
+.rarw:disabled {
+  opacity: 0.3;
+  box-shadow: none;
+  cursor: default;
+}
+.rdots {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+}
+#rDots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+#rDots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 4px;
+  background: var(--pAc);
+  opacity: 0.3;
+  transition: width 0.2s;
+}
+#rDots i.on {
+  width: 18px;
+  opacity: 1;
+}
+#rPgN {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--pTi);
+}
+.rbook[data-b="1"] {
+  --cov: #b4527f;
+  --covD: #923d65;
+  --covK: #6d2a4a;
+  --pRow: #fcedf3;
+  --pTi: #9a3e66;
+  --pTx: #8a5c72;
+  --pAc: #d9668f;
+  --pLn: rgba(214, 120, 160, 0.16);
+}
+.rbook[data-b="2"] {
+  --cov: #1e5f8c;
+  --covD: #174b70;
+  --covK: #0f3551;
+  --pRow: #e8f4f8;
+  --pTi: #1f5a80;
+  --pTx: #4c6e82;
+  --pAc: #3f9fc4;
+  --pLn: rgba(80, 150, 190, 0.16);
+}
+.rbook[data-b="3"] {
+  --cov: #3f3285;
+  --covD: #31266a;
+  --covK: #211a4a;
+  --pRow: #f0ebfa;
+  --pTi: #4a3a8a;
+  --pTx: #685e8c;
+  --pAc: #8a5fc0;
+  --pLn: rgba(140, 110, 200, 0.15);
+}
+.rbook[data-b="4"] {
+  --cov: #6a3e2e;
+  --covD: #553022;
+  --covK: #3b2016;
+  --pRow: #f7ede3;
+  --pTi: #6a3e2e;
+  --pTx: #7d6252;
+  --pAc: #b07a52;
+  --pLn: rgba(170, 120, 80, 0.16);
+}
