@@ -1,7 +1,7 @@
 // 00_podstawy.js — płótno, skalowanie ekranu, jakość grafiki, biomy (BIOMES), paleta kolorów C
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 // Wersja gry widoczna w menu – zawsze ta sama co VERSION w sw.js
-const GAME_VERSION = "fasolka-2.11.2";
+const GAME_VERSION = "fasolka-2.11.4";
 var needFar = !0,
   BI = 0;
 try {
@@ -93,6 +93,10 @@ function resize() {
   const c = document.getElementById("menuBtn");
   const rb = document.getElementById("rstBtn");
   rb && (rb.style.right = GX + 10 + "px");
+  const bb = document.getElementById("bestBtn"),
+    bp = document.getElementById("bestP");
+  bb && (bb.style.right = GX + 10 + "px");
+  bp && (bp.style.right = GX + 52 + "px");
   (c && (c.style.right = GX + 10 + "px"),
     (cv.width = Math.round(t * dpr)),
     (cv.height = Math.round(l * dpr)),

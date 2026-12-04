@@ -221,8 +221,8 @@ const TD_TORD = ["kr", "ko", "ba", "st", "fa"];
 const TD_LVMAX = 5;
 // Łączenie: dwie sąsiednie wieże na tym samym poziomie (do TD_MERGE_D px od siebie) za TD_MERGE energii
 // zamieniają się w mutację na tym samym poziomie
-const TD_MERGE = 10,
-  TD_MERGE_D = 125,
+const TD_MERGE = 5,
+  TD_MERGE_D = 150,
   TD_MIX = { "kr+kr": "dia", "kr+st": "dia", "ko+ko": "uk", "ko+kr": "uk", "ba+ba": "wir", "ba+ko": "wir", "st+st": "lm", "ko+st": "lm", "ba+kr": "lod", "ba+st": "lod" };
 function tdMixOf(a, b) {
   return TD_MIX[[a, b].sort().join("+")] || null;
@@ -255,7 +255,7 @@ const TD_LEVELS = [
     name: "Rafa koralowa",
     sub: "Łatwa · jedna trasa",
     diff: 1,
-    waves: 8,
+    waves: 12,
     hpMul: 2.0,
     bossMul: 0.6,
     coins: 130,
@@ -309,7 +309,7 @@ const TD_LEVELS = [
     name: "Stare ruiny",
     sub: "Średnia · prądy, bąbelki, skróty",
     diff: 2,
-    waves: 10,
+    waves: 15,
     hpMul: 1.8,
     bossMul: 0.7,
     coins: 170,
@@ -381,7 +381,7 @@ const TD_LEVELS = [
     name: "Głębina",
     sub: "Trudna · trzy wysokości, boss",
     diff: 3,
-    waves: 12,
+    waves: 18,
     hpMul: 2.0,
     bossMul: 1,
     coins: 220,
