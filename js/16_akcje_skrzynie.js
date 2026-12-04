@@ -453,11 +453,10 @@ function sqNew(x, y, s, o) {
   ctx.fillStyle = C.fur;
   ctx.beginPath();
   ctx.moveTo(2, -4);
-  ctx.bezierCurveTo(26, -2, 30, -24, 21, -34);
-  ctx.bezierCurveTo(15, -41, 19, -50, 9, -49);
-  ctx.bezierCurveTo(1, -48, 1, -40, 7, -39);
-  ctx.bezierCurveTo(12, -36, 13, -28, 8, -20);
-  ctx.bezierCurveTo(5, -15, 3, -11, 0, -9);
+  ctx.bezierCurveTo(26, -2, 32, -20, 26, -34);
+  ctx.bezierCurveTo(22, -43, 13, -55, -1, -41); // spiczasty czubek zawinięty do przodu
+  ctx.bezierCurveTo(8, -47, 14, -38, 10, -28);
+  ctx.bezierCurveTo(8, -20, 4, -13, 0, -9);
   ctx.closePath();
   ctx.fill();
   ctx.restore();
