@@ -29,7 +29,7 @@ const K = { left: 0, right: 0, jump: 0, jp: 0 },
     return void (
       ("Escape" !== t.code && "Enter" !== t.code) ||
       (t.preventDefault(),
-      ["chestPop", "shop", "album", "wardrobe", "saveP", "rulesP", "setP"].forEach((t) => {
+      ["chestPop", "shop", "album", "wardrobe", "saveP", "rulesP", "setP", "photoP"].forEach((t) => {
         "flex" === $(t).style.display &&
           ("shop" === t && pickFor ? ((pickFor = null), renderShop()) : hidePop(t));
       }))

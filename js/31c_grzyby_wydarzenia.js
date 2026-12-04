@@ -262,7 +262,7 @@ function glEvHud() {
 function glComboFx() {
   const c = GL.cg;
   if (c < 0.03) return;
-  const pl = 0.5 + 0.5 * Math.sin(5 * T),
+  const pl = CALM ? 0.5 : 0.5 + 0.5 * Math.sin(5 * T),
     col = GL.combo >= 8 ? "255,214,110" : "255,140,210";
   // pulsujące pasy poświaty po bokach
   for (let k = 0; k < 3; k++) {
@@ -272,7 +272,7 @@ function glComboFx() {
   }
   // iskry lecące w górę
   const r = rng(733);
-  for (let i = 0; i < Math.floor(26 * c); i++) {
+  for (let i = 0; i < Math.floor((CALM ? 8 : 26) * c); i++) {
     const x = r() * VW,
       sp = 90 + 120 * r(),
       y = VH - ((r() * VH + T * sp) % (VH + 40));

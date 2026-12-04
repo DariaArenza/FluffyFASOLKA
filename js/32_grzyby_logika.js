@@ -18,7 +18,7 @@ function glCapSolid(o) {
 function glHurt(dir) {
   if (P.inv > 0 || GL.over || glShieldHit()) return;
   (GL.hearts--, (P.inv = 1.4), (P.vx = 260 * (dir || -P.face)), (P.vy = -330), (P.onG = !1), (P.plat = null), (P.stun = 0.35), (P.boost = 0));
-  (burst(P.x + 12, P.y + 11, 14, "#E07AC8", 150, 260, 40), glSfx("hurt"), buzz(30), (GL.flash = 0.35));
+  (burst(P.x + 12, P.y + 11, 14, "#E07AC8", 150, 260, 40), glSfx("hurt"), buzz(30), (GL.flash = CALM ? 0.1 : 0.35));
   GL.hearts <= 0 && glOver("hit");
 }
 function glPush(dir, vx, vy) {
@@ -34,8 +34,10 @@ function glComboEnd() {
 function glLand(n) {
   const d = n - GL.lastN;
   (d >= 2 ? ((GL.combo += d), (GL.comboT = 3), GL.combo >= 3 && glSfx("comboUp", GL.combo)) : 0 !== d && GL.combo && glComboEnd(), (GL.lastN = n));
+  GL.combo >= 3 && qEvt("glcombo", GL.combo);
   if (n > GL.fl) {
     const old = GL.fl;
+    qEvt("glfloor", n);
     GL.fl = n;
     const z = glZone(n),
       b0 = GL.banner;
@@ -370,11 +372,8 @@ function glKey(e) {
     : ("Escape" !== e.code && "KeyM" !== e.code) || (e.preventDefault(), glToMenu());
 }
 function glMenuInfo() {
-  for (const id of ["chalWrap", "rstWrap", "bMist"]) $(id) && ($(id).style.display = "none");
-  $("modesTD") &&
-    (($("modesTD").style.display = ""),
-    ($("modesTD").textContent =
-      "W Grzybnej nieskończoności nie ma dodatkowych trybów – tu bijesz własny rekord pięter. Wieża dnia i wyzwanie czaszki działają w Lawendowej wieży i Wiśniowym ogrodzie."));
+  for (const id of ["chalWrap", "rstWrap", "bMist", "modesIntro"]) $(id) && ($(id).style.display = "none");
+  $("modesTD") && ($("modesTD").style.display = "");
   $("minfo").innerHTML =
     `<span class="tag">🏆 ${GLS.best} pięter</span>` +
     (GLS.combo ? `<span class="tag">🔗 combo ${GLS.combo}</span>` : "") +

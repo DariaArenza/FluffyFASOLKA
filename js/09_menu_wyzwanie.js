@@ -21,11 +21,30 @@ const $ = (t) => document.getElementById(t),
     '<svg viewBox="0 0 30 30"><path d="M15 28V17M15 21l-6-6V9M15 19l6-6V7M9 13l-3-3M21 11l3-4" stroke="#F58DB8" stroke-width="3.2" stroke-linecap="round" fill="none"/><circle cx="9" cy="8" r="2.2" fill="#F58DB8"/><circle cx="21" cy="6" r="2.2" fill="#F58DB8"/><circle cx="6" cy="9.5" r="2" fill="#F58DB8"/><circle cx="24.5" cy="6.5" r="2" fill="#F58DB8"/><circle cx="25" cy="20" r="2.2" fill="#A9E6FA"/><circle cx="23" cy="25" r="1.4" fill="#A9E6FA"/></svg>',
     '<svg viewBox="0 0 30 30"><circle cx="15" cy="13" r="12" fill="#B98BF0" opacity=".25"/><rect x="12" y="14" width="6" height="12" rx="3" fill="#F3E6F2"/><path d="M3 15a12 10 0 0 1 24 0z" fill="#F59AD0"/><path d="M15 5a12 10 0 0 1 12 10H15z" fill="#DB74B4"/><circle cx="9" cy="11" r="1.8" fill="#fff"/><circle cx="16" cy="8.5" r="1.4" fill="#fff"/><circle cx="21" cy="12" r="1.2" fill="#fff"/><path d="M6 27h18" stroke="#8FD448" stroke-width="3" stroke-linecap="round"/></svg>',
   ];
+// Zmiana biomu: zasłona w kolorach nowego biomu (te same co ekran ładowania w index.html), potem przeładowanie.
+const BIO_GRAD = [
+  ["#5B4AA6", "#8E78D0"],
+  ["#B4527F", "#F0A3C0"],
+  ["#1E4F8C", "#5FB7D6"],
+  ["#2A2266", "#8A5FC0"],
+];
 function goBiome(t) {
   try {
     localStorage.setItem("fasolka_biome", t);
+    sessionStorage.setItem("fasolka_trip", "1");
   } catch (t) {}
-  location.reload();
+  const g = BIO_GRAD[t] || BIO_GRAD[0],
+    d = document.createElement("div");
+  ((d.id = "bioCurtain"),
+    (d.style.background = `linear-gradient(${g[0]},${g[1]})`),
+    (d.innerHTML = `${BIO_MINI[t] ? `<i style="background:url(img/mini_${BIO_MINI[t]}.webp) center/cover"></i>` : ""}<div>Fasolka wędruje do…</div><b>${BIOMES[t].name}</b>`),
+    document.body.appendChild(d),
+    void d.offsetWidth,
+    d.classList.add("on"));
+  try {
+    sfx("crystal");
+  } catch (t) {}
+  setTimeout(() => location.reload(), 650);
 }
 // Strona „Biomy” w menu: karty z miniaturką tła, pogrupowane według rodzaju gry.
 // Nowy biom: dopisz miniaturkę do BIO_MINI, opis do BIO_DESC i numer do grupy w BIO_GROUPS.
@@ -148,6 +167,7 @@ function refreshMenu() {
     "start" !== menuMode ? "Wróć do gry" : hasSave ? "Kontynuuj" : "Graj"),
     ($("rstWrap").style.display = "start" !== menuMode || hasSave ? "" : "none"),
     setTog("bMist", mistEnabled),
+    setTog("bCalm", !!CALM),
     setTog("bSfx", !sfxOff),
     ($("sfxIc").innerHTML = sfxOff ? ICO.sndOff : ICO.sndOn),
     setTog("bMus", !musOff),
@@ -186,6 +206,9 @@ function refreshMenu() {
   3 === BI && glMenuInfo();
   try {
     renderBiomes();
+  } catch (t) {}
+  try {
+    (qRender(), newDots());
   } catch (t) {}
 }
 function openMenu(t) {
@@ -319,6 +342,7 @@ function disarmReset() {
 function setTab(t) {
   (document.querySelectorAll(".mpan").forEach((l) => l.classList.toggle("on", l.dataset.t === t)),
     document.querySelectorAll(".mtabs button").forEach((l) => l.classList.toggle("on", l.dataset.t === t)));
+  "X" === t && (qRender(), seenSet("X", dKey()));
 }
 function withCtx(t, l) {
   const e = ctx;

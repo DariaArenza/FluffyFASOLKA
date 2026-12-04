@@ -1,6 +1,7 @@
 // 10_logika_gry.js — cząsteczki (burst), śmierć, główna aktualizacja gry update(), wygrana
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 function burst(t, l, e, c, o, i, a) {
+  CALM && (e = Math.ceil(e / 2));
   for (let r = 0; r < e; r++) {
     const e = 6.283 * Math.random(),
       r = o * (0.4 + 0.6 * Math.random());
@@ -361,7 +362,8 @@ function update(t) {
       1 === BI &&
       tip("vaulthint", "Dmuchawa wynosi wysoko – stamtąd szybuj w prawo!"),
     !started && P.y < 2520 && (started = !0),
-    started && ((runT += t), (up("dj") || up("shield")) && (runAssist = !0)));
+    started && ((runT += t), (up("dj") || up("shield")) && (runAssist = !0)),
+    ghRec());
   const o = !1;
   if (
     (P.onG &&
@@ -389,6 +391,7 @@ function update(t) {
       addRun(t.gold ? 3 : 1),
       burst(t.x, t.y, t.gold ? 22 : 10, "#FFE27A", 110, 150, 30),
       comboHit(t),
+      qEvt("cheese", 1),
       t.gold && (goldSfx(), ftx.push({ x: t.x, y: t.y - 20, t: 0, s: `Złoty ser ${goldGot()}/${DAILY_GOLD}` })),
       buzz(10),
       (P.joy = 0.45),
@@ -420,7 +423,7 @@ function update(t) {
       (cp.x === l.x && cp.y === l.y) || ((cp = l), saveProgress());
     }
   if (Math.abs(goal.x - i) < 22 && Math.abs(goal.y - a) < 42) {
-    if (((won = !0), (bloomT = T), (finalT = runT), comboEnd(!0), dailyFinish(), CHAL)) {
+    if (((won = !0), (bloomT = T), (finalT = runT), comboEnd(!0), dailyFinish(), qEvt("win", 1), ghWin(), CHAL)) {
       setChalOn(!1);
       try {
         localStorage.removeItem("fasolka_chal" + SK);
@@ -491,6 +494,13 @@ function update(t) {
     } catch (t) {}
     (($("saveMsg").textContent = "✓ Wczytano – uruchamiam ponownie…"),
       setTimeout(() => location.reload(), 600));
+  }),
+  ($("bCalm").onclick = () => {
+    CALM = CALM ? 0 : 1;
+    try {
+      localStorage.setItem("fasolka_calm", CALM);
+    } catch (t) {}
+    refreshMenu();
   }),
   ($("bMist").onclick = () => {
     (setMist(!mistEnabled), refreshMenu());
