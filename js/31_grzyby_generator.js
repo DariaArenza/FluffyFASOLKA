@@ -142,7 +142,7 @@ function glRow() {
     const p = glGladeRow(n, y);
     p.big = 0;
     GL.cheeses.push({ x: p.x + p.w * 0.5, y: y - 26, got: 0 });
-    (n === GLS.best && (GL.bestX = p.x + p.w / 2), glShopMake(p));
+    (n === GLS.best && (GL.bestX = p.x + p.w / 2), glVendPlan(p, n), glShopMake(p)); // borsuk (57) przed bańkami – przesuwa je
     return (glExtras(p, pv, "glade", n, -1), (GL.last = p), void (GL.top = y));
   }
   let w = Math.max(66, 150 - 72 * d + glR(-16, 16));

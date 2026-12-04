@@ -319,6 +319,99 @@ const SKINS = [
     belly: "#E6F6C8",
     frog: 1,
   },
+  {
+    id: "muchomor",
+    n: "Muchomorek",
+    d: "Czerwona w białe kropki jak kapelusz muchomora. Tylko w Grzybnej nieskończoności!",
+    p: 260,
+    bio: 3,
+    body: "#EE5A5A",
+    ear: "#DC4A4E",
+    inner: "#FFD0D6",
+    tail: "#F3E6DA",
+    feet: "#F7EDE4",
+    belly: "#FFF4EC",
+    amanita: 1,
+  },
+  {
+    id: "borowik",
+    n: "Borowik",
+    d: "Lśniący brązowy kapelusz i kremowy trzonek z porami. Tylko w Grzybnej nieskończoności!",
+    p: 240,
+    bio: 3,
+    body: "#F1E2C6",
+    ear: "#8A5636",
+    inner: "#E8B9A0",
+    tail: "#E6D3B0",
+    feet: "#E6D3B0",
+    bolete: 1,
+  },
+  {
+    id: "mszysta",
+    n: "Leśny mech",
+    d: "Mszyste futerko, z którego rosną malutkie grzybki. Tylko w Grzybnej nieskończoności!",
+    p: 280,
+    bio: 3,
+    body: "#9CC47A",
+    ear: "#86B266",
+    inner: "#F2B3C0",
+    tail: "#7AA85A",
+    feet: "#E8B2C0",
+    moss: 1,
+  },
+  {
+    id: "huba",
+    n: "Świecąca huba",
+    d: "Granatowa, w kropki, które świecą jak huby nocą. Tylko w Grzybnej nieskończoności!",
+    p: 320,
+    bio: 3,
+    body: "#3E3A6E",
+    ear: "#34305E",
+    inner: "#7FE3F0",
+    tail: "#5CC8DA",
+    feet: "#5CC8DA",
+    eye: "#FFF6D6",
+    glow: 1,
+  },
+  {
+    id: "blazenek",
+    n: "Błazenek",
+    d: "Pomarańczowa w białe pasy jak rybka z ukwiału. Tylko w Podwodnej twierdzy!",
+    p: 260,
+    bio: 2,
+    body: "#FF8A3D",
+    ear: "#F07428",
+    inner: "#FFC7A8",
+    tail: "#F07428",
+    feet: "#FFC7A8",
+    clown: 1,
+  },
+  {
+    id: "meduza",
+    n: "Meduzka",
+    d: "Lśniący dzwon z różowymi podkówkami i falującymi czułkami. Tylko w Podwodnej twierdzy!",
+    p: 280,
+    bio: 2,
+    body: "#D9C6FA",
+    ear: "#B99AF0",
+    inner: "#F7B6E0",
+    tail: "#9A78E0",
+    feet: "#F2B3E0",
+    jelly: 1,
+  },
+  {
+    id: "koral",
+    n: "Koralowa",
+    d: "Rafa na brzuszku: rurki, czerwony koral, koral mózgowy i wodorost. Tylko w Podwodnej twierdzy!",
+    p: 240,
+    bio: 2,
+    body: "#FFD9CF",
+    ear: "#FFC2B5",
+    inner: "#FF9E94",
+    tail: "#E8504E",
+    feet: "#FFB3A8",
+    coralb: 1,
+  },
 ];
 let SKIN = "biala",
   SKOWN = { biala: 1 };
@@ -588,6 +681,134 @@ function skinOverlay(t) {
     ])
       circ(x, y, r);
     ctx.restore();
+  }
+  // ---------- skórki grzybowe i morskie (2.20) ----------
+  if (t.amanita) {
+    // białe kropki muchomora
+    (ctx.save(), ctx.clip(BODY), (ctx.fillStyle = "#FFF6F2"));
+    for (const [x, y, r] of [
+      [76, 94, 5],
+      [96, 88, 3.6],
+      [88, 108, 4.2],
+      [68, 114, 3.2],
+      [108, 104, 3],
+      [78, 126, 2.6],
+      [102, 122, 2.4],
+    ])
+      circ(x, y, r);
+    ctx.restore();
+  }
+  if (t.bolete) {
+    // kapelusz borowika na całej górze (z buzią), kremowy trzonek pod spodem, jaśniejszy brzeg i pory
+    const CAP = new Path2D("M40 60 L170 60 L170 106 Q140 114 108 116 Q78 117 40 110 Z");
+    (ctx.save(), ctx.clip(BODY));
+    ((ctx.fillStyle = "#9A6440"), ctx.fill(CAP));
+    ((ctx.strokeStyle = "#C08A5E"), (ctx.lineWidth = 3), ctx.beginPath(), ctx.moveTo(40, 109), ctx.quadraticCurveTo(78, 116, 108, 115), ctx.quadraticCurveTo(140, 113, 170, 105), ctx.stroke());
+    ((ctx.fillStyle = "rgba(255,230,200,.35)"), ell(96, 90, 22, 6, -0.2), (ctx.fillStyle = "rgba(255,240,220,.5)"), ell(86, 88, 7, 2.6, -0.2));
+    ctx.fillStyle = "#D9C29C";
+    for (const [x, y] of [
+      [70, 121],
+      [80, 123],
+      [92, 123],
+      [104, 122],
+      [76, 128],
+      [98, 128],
+    ])
+      circ(x, y, 1.1);
+    ctx.restore();
+  }
+  if (t.moss) {
+    // ciemniejsze kępki mchu i trzy malutkie grzybki wyrastające z grzbietu
+    (ctx.save(), ctx.clip(BODY), (ctx.fillStyle = "#7FAE5C"));
+    for (const [x, y, r] of [
+      [72, 104, 6],
+      [92, 112, 5],
+      [80, 124, 4.5],
+      [106, 120, 4],
+    ])
+      (circ(x, y, r), circ(x + r * 0.8, y + 1, r * 0.7));
+    ctx.restore();
+    for (const [x, y, c, s] of [
+      [76, 86, "#F29A4E", 1],
+      [88, 82, "#E86A8E", 0.8],
+      [66, 94, "#F2C14E", 0.7],
+    ]) {
+      ((ctx.fillStyle = "#F7EEDC"), rr(x - 1.4 * s, y - 6 * s, 2.8 * s, 8 * s, 1.2 * s), ctx.fill());
+      ((ctx.fillStyle = c), ctx.beginPath(), ctx.arc(x, y - 5 * s, 5 * s, Math.PI, 0), ctx.closePath(), ctx.fill());
+      ((ctx.fillStyle = "rgba(255,255,255,.7)"), circ(x - 2 * s, y - 7 * s, 0.9 * s));
+    }
+  }
+  if (t.glow) {
+    // świecące kropki huby z poświatą (przy „Mniej ruchu” bez pulsowania)
+    (ctx.save(), ctx.clip(BODY));
+    [
+      [76, 98, 3.2],
+      [94, 92, 2.4],
+      [88, 112, 2.8],
+      [70, 120, 2.2],
+      [106, 108, 2],
+      [100, 126, 2.4],
+    ].forEach(([x, y, r], i) => {
+      const g = CALM ? 0.8 : 0.6 + 0.4 * Math.sin(2.2 * T + i);
+      ((ctx.fillStyle = `rgba(120,230,245,${0.25 * g})`), circ(x, y, r * 2.4));
+      ((ctx.fillStyle = `rgba(170,245,255,${0.7 + 0.3 * g})`), circ(x, y, r));
+    });
+    ctx.restore();
+  }
+  if (t.clown) {
+    // białe pasy błazenka z ciemnym obrzeżem
+    (ctx.save(), ctx.clip(BODY));
+    for (const x of [76, 104]) {
+      ((ctx.fillStyle = "#3E2A36"), ctx.beginPath(), ctx.ellipse(x, 108, 7.6, 34, 0.08, 0, 6.283), ctx.fill());
+      ((ctx.fillStyle = "#FFFFFF"), ctx.beginPath(), ctx.ellipse(x, 108, 5.6, 34, 0.08, 0, 6.283), ctx.fill());
+    }
+    ctx.restore();
+  }
+  if (t.jelly) {
+    // meduza (chełbia): lśniący dzwon na całej górze z falbanką na brzegu, cztery różowe kółka jak kwiatek i czułki pod spodem
+    (ctx.save(), ctx.clip(BODY));
+    ((ctx.fillStyle = "#BFA2F2"), ctx.beginPath(), ctx.moveTo(40, 116));
+    for (let x = 40; x < 170; x += 10) ctx.quadraticCurveTo(x + 5, 123, x + 10, 116 - (x > 120 ? 2 : 0));
+    (ctx.lineTo(170, 60), ctx.lineTo(40, 60), ctx.closePath(), ctx.fill());
+    ((ctx.fillStyle = "rgba(255,255,255,.42)"), ell(92, 90, 26, 7, -0.15));
+    for (let k = 0; k < 4; k++) {
+      const a = (k * Math.PI) / 2 + Math.PI / 4,
+        cx = 86 + 6.5 * Math.cos(a),
+        cy = 103 + 5.5 * Math.sin(a);
+      ((ctx.fillStyle = "#F06AAE"), circ(cx, cy, 4.2), (ctx.fillStyle = "#FBC4DE"), circ(cx, cy, 1.8));
+    }
+    ((ctx.strokeStyle = "#9A78E0"), (ctx.lineWidth = 2.2), (ctx.lineCap = "round"));
+    for (const x of [60, 72, 84, 96, 108]) {
+      const w = CALM ? 0 : 1.6 * Math.sin(3 * T + x);
+      (ctx.beginPath(), ctx.moveTo(x, 121), ctx.bezierCurveTo(x - 3 + w, 126, x + 3 + w, 130, x + w, 136), ctx.stroke());
+    }
+    ctx.restore();
+  }
+  if (t.coralb) {
+    // rafa wzdłuż brzuszka: fioletowe rurki, czerwony koral z okrągłymi końcówkami, koral mózgowy, wodorost; bąbelki na grzbiecie
+    (ctx.save(), ctx.clip(BODY), (ctx.lineCap = "round"), (ctx.lineJoin = "round"));
+    // rurki
+    for (const [x, h] of [
+      [72, 24],
+      [80, 32],
+      [87, 18],
+    ]) {
+      ((ctx.fillStyle = "#A77BD8"), rr(x - 3.6, 134 - h, 7.2, h + 6, 3.6), ctx.fill());
+      ((ctx.fillStyle = "#6E4FA8"), ell(x, 135.5 - h, 2.4, 1.3));
+    }
+    // czerwony koral
+    const C1 = "#E8504E",
+      br = (a, b, c, d, w) => ((ctx.strokeStyle = C1), (ctx.lineWidth = w), ctx.beginPath(), ctx.moveTo(a, b), ctx.lineTo(c, d), ctx.stroke());
+    (br(96, 138, 96, 108, 5), br(96, 122, 88, 108, 4), br(96, 116, 104, 102, 4), br(89, 110, 86, 100, 3.4));
+    ((ctx.fillStyle = C1), circ(96, 106, 3.4), circ(86, 99, 3.2), circ(105, 101, 3.2));
+    // koral mózgowy
+    ((ctx.fillStyle = "#FF9A4E"), ell(112, 130, 11, 9));
+    ((ctx.strokeStyle = "#E9772E"), (ctx.lineWidth = 1.4), ctx.beginPath(), ctx.moveTo(104, 130), ctx.bezierCurveTo(107, 123, 110, 135, 113, 127), ctx.bezierCurveTo(116, 121, 118, 131, 120, 127), ctx.stroke());
+    // wodorost
+    ((ctx.strokeStyle = "#5DB04E"), (ctx.lineWidth = 2.4), ctx.beginPath(), ctx.moveTo(66, 138), ctx.quadraticCurveTo(61, 126, 67, 116), ctx.quadraticCurveTo(72, 108, 66, 100), ctx.stroke());
+    ctx.restore();
+    // bąbelki nad rafą
+    ((ctx.fillStyle = "rgba(255,255,255,.9)"), circ(76, 92, 2.4), circ(80, 84, 1.6), circ(96, 90, 1.9), circ(68, 98, 1.4));
   }
   if (t.panda) {
     // czarna łatka wokół oka i czarne „siodełko” na plecach
