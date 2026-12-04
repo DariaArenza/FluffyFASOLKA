@@ -1250,3 +1250,41 @@ canvas {
 #instBox .instBt { grid-column: 1 / -1; display: flex; gap: 6px; }
 #instBox .instBt .btn { padding: 8px 14px; justify-content: center; }
 #instBox .instBt .btn.soft { width: auto; flex: none; }
+/* Mały przycisk resetu obok menu i pauzy */
+#rstBtn {
+  position: fixed;
+  top: 10px;
+  right: 90px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 248, 238, 0.92);
+  border: 1.5px solid #e0d7f3;
+  color: #7a5cc7;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 6;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+#rstBtn svg { width: 15px; height: 15px; }
+#rstBtn.arm { background: #d9577e; border-color: #d9577e; color: #fff; }
+#rstTip {
+  position: absolute;
+  top: 40px;
+  right: -4px;
+  white-space: nowrap;
+  background: #d9577e;
+  color: #fff;
+  font: 700 11.5px -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+  padding: 5px 9px;
+  border-radius: 10px;
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition: opacity 0.15s, transform 0.15s;
+}
+#rstBtn.arm #rstTip { opacity: 1; transform: none; }

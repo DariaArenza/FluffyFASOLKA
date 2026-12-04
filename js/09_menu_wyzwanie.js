@@ -161,7 +161,9 @@ function openMenu(t) {
     refreshMenu(),
     ($("menu").style.display = "flex"),
     ($("pauseBtn").style.display = "none"),
-    ($("menuBtn").style.display = "none"));
+    ($("menuBtn").style.display = "none"),
+    quickRstDisarm(),
+    ($("rstBtn").style.display = "none"));
 }
 function closeMenu() {
   ((menuOpen = !1),
@@ -169,6 +171,7 @@ function closeMenu() {
     ($("menu").style.display = "none"),
     ($("pauseBtn").style.display = "flex"),
     ($("menuBtn").style.display = "flex"),
+    ($("rstBtn").style.display = "flex"),
     (playT = T),
     startAudio());
 }
@@ -332,6 +335,27 @@ function renderWardrobe() {
     }),
     ($("wardInfo").textContent = `W plecaku: ${CHW} sera. Borsuk Bazyli zjawia się losowo na mapie.`));
 }
+// Mały przycisk resetu w prawym górnym rogu (obok menu i pauzy).
+// Pierwsze stuknięcie uzbraja (różowy + dymek „Na pewno?”), drugie w ciągu 3 s zaczyna od nowa.
+let qrArm = 0,
+  qrArmT = 0;
+function quickRstDisarm() {
+  ((qrArm = 0), clearTimeout(qrArmT));
+  const b = $("rstBtn");
+  b && b.classList.remove("arm");
+}
+$("rstBtn").onclick = (t) => {
+  if ((t.stopPropagation(), won || menuOpen || popupOpen)) return;
+  if (!qrArm) {
+    ((qrArm = 1), $("rstBtn").classList.add("arm"), (qrArmT = setTimeout(quickRstDisarm, 3000)));
+    return;
+  }
+  quickRstDisarm();
+  if (3 === BI) return void glRestart();
+  if (2 === BI) return void ("build" === TD.mode || "wave" === TD.mode ? tdStart(TD.lv) : 0);
+  (resetLevel(), (playT = T));
+};
+$("rstBtn").addEventListener("pointerdown", (t) => t.stopPropagation());
 (($("bReset").onclick = () => {
   if (!rArm) {
     rArm = 1;
