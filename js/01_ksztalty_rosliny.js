@@ -17,10 +17,10 @@ function rr(t, l, e, c, o) {
     ctx.closePath());
 }
 function circ(t, l, e) {
-  (ctx.beginPath(), ctx.arc(t, l, e, 0, 2 * Math.PI), ctx.fill());
+  (ctx.beginPath(), ctx.arc(t, l, Math.max(0, e), 0, 2 * Math.PI), ctx.fill());
 }
 function ell(t, l, e, c, o) {
-  (ctx.beginPath(), ctx.ellipse(t, l, e, c, o || 0, 0, 2 * Math.PI), ctx.fill());
+  (ctx.beginPath(), ctx.ellipse(t, l, Math.max(0, e), Math.max(0, c), o || 0, 0, 2 * Math.PI), ctx.fill());
 }
 function leaf(t, l, e, c, o, i) {
   (ctx.save(),

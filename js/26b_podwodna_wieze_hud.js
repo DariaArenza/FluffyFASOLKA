@@ -246,7 +246,7 @@ function tdTowerMore(w, x, y, k, lv, anim, charge) {
   if (k === "fa") {
     // Perłopław: duży małż na kamieniu, uchyla muszlę, a w środku rośnie kryształek
     tdPlinth(x, y);
-    const left = w.gen && TD.mode === "wave" ? 1 - w.gen / tdStat(w, "gen") : 0.3,
+    const left = w.gen && TD.mode === "wave" ? Math.max(0, Math.min(1, 1 - w.gen / tdStat(w, "gen"))) : 0.3,
       open = 0.25 + 0.35 * Math.max(anim, 0.5 + 0.5 * Math.sin(1.6 * t)) * 0.6 + 0.25 * anim,
       sw = 13 + lv;
     ctx.fillStyle = "#E59BC0";

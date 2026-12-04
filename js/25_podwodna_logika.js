@@ -719,6 +719,7 @@ function tdMousePower() {
 function tdFarm(w, dt) {
   const cap = tdFarmCap(w),
     got = w.fn || 0;
+  w.gen = Math.min(w.gen, tdStat(w, "gen")); // po ulepszeniu odliczanie nie może być dłuższe niż nowy czas
   if (got >= cap || (w.gen -= dt) > 0) return;
   w.gen = tdStat(w, "gen");
   w.anim = 1;
