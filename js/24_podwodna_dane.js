@@ -308,6 +308,14 @@ function tdMaster(w) {
 }
 // Łączenie: dwie sąsiednie wieże na tym samym poziomie (do TD_MERGE_D px od siebie) za TD_MERGE energii
 // zamieniają się w mutację na tym samym poziomie
+// Limit energii ◆ – więcej nie da się uzbierać
+const TD_EN_MAX = 20;
+// Dodaje energię do limitu TD_EN_MAX, zwraca ile faktycznie weszło
+function tdAddEn(n) {
+  const a = Math.max(0, Math.min(n, TD_EN_MAX - TD.en));
+  TD.en += a;
+  return a;
+}
 const TD_MERGE = 5,
   TD_MERGE_D = 150,
   TD_MIX = { "kr+kr": "dia", "kr+st": "dia", "ko+ko": "uk", "ko+kr": "uk", "ba+ba": "wir", "ba+ko": "wir", "st+st": "lm", "ko+st": "lm", "ba+kr": "lod", "ba+st": "lod" };

@@ -381,7 +381,7 @@ function tdChip(x, y, w, ico, txt) {
 function tdHUD() {
   tdChip(10, 10, 62, "heart", String(TD.lives));
   tdChip(78, 10, 76, "coin", String(TD.coins));
-  tdChip(160, 10, 56, "en", String(TD.en));
+  tdChip(160, 10, 78, "en", TD.en + "/" + TD_EN_MAX);
   // pasek zdrowia bossa (Wielka płaszczka, Kraken), gdy jest na mapie
   const boss = TD.enemies.find((e) => TD_EN[e.t].boss && e.hp > 0);
   if (boss) {

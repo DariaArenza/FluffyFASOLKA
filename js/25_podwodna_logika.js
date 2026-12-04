@@ -541,12 +541,12 @@ function tdSim(dt) {
   if (TD.wave >= TD.L.waves) return void tdEnd(true);
   const bonus = 25 + 6 * TD.wave;
   TD.coins += bonus;
-  TD.en += 1;
+  const enGot = tdAddEn(1);
   TD.mode = "build";
   TD.shots = [];
   TD.joy = 1;
   for (const w of TD.towers) w.stun = 0;
-  tdMsg(`Fala pokonana! +${bonus} monet, +1 energii`, 2.6);
+  tdMsg(`Fala pokonana! +${bonus} monet, ` + (enGot ? "+1 energii" : `energia pełna (${TD_EN_MAX}◆)`), 2.6);
   tdSfx("clear");
 }
 function tdEnd(win) {
@@ -672,8 +672,8 @@ function tdFarm(w, dt) {
   if ((w.gen -= dt) > 0) return;
   w.gen = tdStat(w, "gen");
   w.anim = 1;
-  const n = tdMaster(w) ? 2 : 1;
-  TD.en += n;
+  const n = tdAddEn(tdMaster(w) ? 2 : 1);
+  if (!n) return void tdText(w.x, w.y - 30, "max ◆", "#BDEFFF");
   tdText(w.x, w.y - 30, "+" + n + "◆", "#BDEFFF");
   tdFx(w.x, w.y - 14, TDC.crys, 8, true);
   tdSfx("crys");
