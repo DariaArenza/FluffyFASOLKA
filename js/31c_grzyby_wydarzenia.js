@@ -194,16 +194,28 @@ function glShopBuy(o) {
     y = o.p.y + o.oy;
   if (!glShopOk(o.k)) return void (ftx.push({ x, y: y - 26, t: 0, s: "heart" === o.k ? "Serca pełne" : "Już masz" }), glSfx("nope"));
   if (GL.ch < S.c) return void (ftx.push({ x, y: y - 26, t: 0, s: "Brakuje sera (" + S.c + ")" }), glSfx("nope"), buzz(10));
-  ((GL.ch -= S.c), (o.got = 1), GL.buys++);
+  ((GL.ch -= S.c), (o.got = 1), GL.buys++, (o.p.sqT = T));
   "heart" === o.k ? GL.hearts++ : "shield" === o.k ? (GL.shield = 1) : "magnet" === o.k ? (GL.mag = 1) : (GL.jb = Math.min(1.12, GL.jb + 0.06));
   (ftx.push({ x, y: y - 26, t: 0, s: "+" + S.n + "!" }), burst(x, y, 16, "#FFE27A", 140, 160, 30), glSfx("buy"), buzz(15), (P.joy = 0.8));
 }
+// wiewiórka prowadząca sklepik: siedzi na ławce (po przeciwnej stronie niż domek) i patrzy w stronę baniek
+function glSqX(p) {
+  return p.house < 0 ? p.x + p.w - 36 : p.x + 36;
+}
+function glSquirrel(p) {
+  const here = P.onG && P.plat === p,
+    u = p.sqT ? (T - p.sqT) / 0.45 : 1, // podskok radości po zakupie
+    hop = u < 1 ? -7 * Math.sin(Math.PI * u) : 0;
+  (ctx.save(), ctx.translate(glSqX(p), p.y - 10 + hop), p.house > 0 && ctx.scale(-1, 1), sqOrig(0, 0, 0.8, here), ctx.restore());
+}
 function glShopUpd(t) {
+  for (const o of GL.shop)
+    !o.got && P.onG && P.plat === o.p && !o.p.sqHi && ((o.p.sqHi = 1), ftx.push({ x: glSqX(o.p), y: o.p.y - 50, t: 0, s: "Coś na drogę?" }));
   for (const o of GL.shop)
     !o.got &&
       P.onG &&
       P.plat === o.p &&
-      tip("gl_shop", "Sklepik na polanie! Stań pod bańką i naciśnij złoty przycisk (albo E), żeby kupić ulepszenie na resztę biegu za ser z tego biegu.");
+      tip("gl_shop", "Sklepik wiewiórki na polanie! Stań pod bańką i naciśnij złoty przycisk (albo E), żeby kupić ulepszenie na resztę biegu za ser z tego biegu.");
   GL.shop = GL.shop.filter((o) => GL.plats.includes(o.p));
 }
 function glShopDraw() {

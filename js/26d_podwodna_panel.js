@@ -287,3 +287,48 @@ function tdInfoPanel(m, opt) {
     },
   });
 }
+
+// Wiewiórka-nurek w szklanym hełmie: wyskakuje pośrodku łuku z wieżami, gdy budujesz na pustym kręgu.
+// Tylko ozdoba – nie zmienia gry. Patrzy na wybraną wieżę, a póki nic nie wybrano, macha łapką.
+function tdDiver(f, m) {
+  if (m.t0 === undefined) m.t0 = T;
+  const a = Math.min(1, (T - m.t0) / 0.25),
+    pop = 1 - Math.pow(1 - a, 3),
+    o = m.pick >= 0 ? m.opts[m.pick] : null,
+    flip = !!o && o.x > m.x,
+    s = 0.62 * f.sc * pop;
+  if (s <= 0) return;
+  ctx.save();
+  ctx.translate(f.mx + m.x * f.sc, f.my + (m.y + 4) * f.sc);
+  ctx.scale(flip ? -s : s, s);
+  sqOrig(0, 0, 1, !o);
+  const hx = -6,
+    hy = -26 + Math.sin(3 * T);
+  // szklana kula hełmu
+  ctx.fillStyle = "rgba(205,242,255,.3)";
+  circ(hx, hy, 15);
+  ctx.strokeStyle = "rgba(255,255,255,.75)";
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.arc(hx, hy, 15, 0, 6.283);
+  ctx.stroke();
+  ctx.fillStyle = "rgba(255,255,255,.85)";
+  ell(hx - 6, hy - 7, 4.2, 2, -0.6);
+  circ(hx + 8, hy + 5, 1.3);
+  // mosiężny kołnierz z nitami
+  ctx.fillStyle = "#B9832E";
+  rr(hx - 11, hy + 12, 22, 5, 2.5);
+  ctx.fill();
+  ctx.fillStyle = "#E0AE4A";
+  rr(hx - 11, hy + 11, 22, 3.5, 1.8);
+  ctx.fill();
+  ctx.fillStyle = "#FFE08A";
+  for (const k of [-7, 0, 7]) circ(hx + k, hy + 13, 0.9);
+  // bąbelki z hełmu
+  for (let k = 0; k < 3; k++) {
+    const u = (0.6 * T + k / 3) % 1;
+    ctx.fillStyle = `rgba(255,255,255,${0.65 * (1 - u)})`;
+    circ(hx + 4 + 3 * Math.sin(8 * u + k), hy - 17 - 22 * u, 1.2 + 1.4 * u);
+  }
+  ctx.restore();
+}
