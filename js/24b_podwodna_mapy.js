@@ -434,6 +434,7 @@ const TD_LEVELS = [
     jam: null,
     ruins: null,
     wreck: 1, // ozdoby wraku (26g)
+    bg: "img/tlo_podwodna_wrak.webp", // własne tło z referencji (wrak statku)
     deco: { coral: 0.6, kelp: 0.7, ruin: 0.2, crys: 0.4, wreck: 1 },
     seed: 83,
   },

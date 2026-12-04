@@ -1,8 +1,14 @@
 // 26_podwodna_wyglad.js — Podwodna twierdza, część 1: stałe interfejsu (TDUI, TDF, tdTf), tło z referencji, zwierzęta w tle,
 // wyspy w stylu pozostałych biomów (tdMakeIsle/tdIsle), scena (tdScene), ściany, dno, ścieżka. Dekoracje i obiekty są w 26a.
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
-const TDBG = new Image();
-TDBG.src = "img/tlo_podwodna.webp";
+// Tło z referencji: wspólne dla map, a mapa z polem bg w TD_LEVELS ma własne (np. wrak statku). Obrazki ładowane raz (TD_BGI).
+const TD_BGI = {};
+function tdBgImg() {
+  const src = (TD.L && TD.L.bg) || "img/tlo_podwodna.webp";
+  if (!TD_BGI[src]) (TD_BGI[src] = new Image()).src = src;
+  return TD_BGI[src];
+}
+const TDBG0 = tdBgImg(); // wspólne tło ładuje się od razu
 const TDBGC = { k: "", cv: null }, // tło z referencji przeskalowane raz
   TDST = { k: "", cv: null }; // nieruchoma część mapy narysowana raz
 let TDui = []; // przyciski narysowane w tej klatce: {x, y, w, h, fn}
@@ -35,6 +41,7 @@ function tdBG() {
   g.addColorStop(1, TDC.sky3);
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, VW, VH);
+  const TDBG = tdBgImg();
   if (TDBG.complete && TDBG.naturalWidth) {
     const iw = TDBG.naturalWidth,
       ih = TDBG.naturalHeight,
@@ -44,7 +51,7 @@ function tdBG() {
       k = S * dpr,
       W2 = Math.round(w * k),
       H2 = Math.round(h * k),
-      key = W2 + "|" + H2;
+      key = W2 + "|" + H2 + "|" + TDBG.src;
     if (TDBGC.k !== key) {
       TDBGC.cv = TDBGC.cv || document.createElement("canvas");
       TDBGC.cv.width = W2;

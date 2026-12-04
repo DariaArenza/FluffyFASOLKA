@@ -1,5 +1,5 @@
 // 26g_podwodna_wrak.js — Podwodna twierdza, część 7: mapa „Podwodny Skarb Prozura” (pole wreck w TD_LEVELS):
-// wrak w tle, maszt z podartym żaglem i piracką flagą, dziób z galionem i kotwica na dnie (tdWreckBack – rysowane raz, w tdDrawStatic),
+// tło z referencji z wrakiem (pole bg), maszt z podartym żaglem i piracką flagą, dziób z galionem i kotwica na dnie (tdWreckBack – rysowane raz, w tdDrawStatic),
 // ozdoby z wraku na podestach (tdWreckDeco – beczki, skrzynki, monety, butelki, kotwice, armaty, stery, latarnie; losuje tdGenDeco),
 // skrzynie skarbów do otwarcia (tdDrawChest, w tdDynamic) i emblemat mapy (tdWreckEmblem).
 // Korzysta z rysunków wraku z platformówki: shipHull, shipLantern (18c), barrelShape, pirateFlag, mouseSkull (23).
@@ -10,58 +10,8 @@ const TDW = { wood: "#7A5034", woodL: "#9A6A45", woodD: "#5A3824", plank: "#6A44
 
 // ---------- wrak w tle ----------
 function tdWreckBack() {
-  // 1) Daleki wrak: wielki przechylony statek, przyciemniony wodą – widać go między podestami
-  ctx.save();
-  ctx.translate(184, 352);
-  ctx.rotate(-0.1);
-  const far = "rgba(14,38,70,.5)",
-    far2 = "rgba(14,38,70,.36)";
-  ctx.fillStyle = far;
-  ctx.beginPath();
-  ctx.moveTo(-160, -36);
-  ctx.lineTo(150, -52);
-  ctx.quadraticCurveTo(178, -30, 166, 6);
-  ctx.quadraticCurveTo(120, 58, -110, 52);
-  ctx.quadraticCurveTo(-170, 30, -160, -36);
-  ctx.fill();
-  // nadbudówka rufy i złamane maszty
-  rr(-160, -76, 70, 44, 6);
-  ctx.fill();
-  ctx.fillStyle = far2;
-  rr(-60, -250, 8, 210, 3);
-  ctx.fill();
-  rr(52, -190, 7, 146, 3);
-  ctx.fill();
-  rr(-98, -200, 84, 6, 3);
-  ctx.fill();
-  rr(26, -150, 60, 5, 3);
-  ctx.fill();
-  // podarte żagle
-  ctx.beginPath();
-  ctx.moveTo(-94, -194);
-  ctx.lineTo(-20, -194);
-  ctx.lineTo(-26, -120);
-  ctx.lineTo(-44, -132);
-  ctx.lineTo(-62, -112);
-  ctx.lineTo(-80, -128);
-  ctx.lineTo(-96, -116);
-  ctx.closePath();
-  ctx.fill();
-  // iluminatory i dziura w burcie
-  ctx.fillStyle = "rgba(150,220,240,.26)";
-  for (let i = 0; i < 6; i++) circ(-110 + 44 * i, -14 - 2.5 * i, 6);
-  ctx.fillStyle = "rgba(8,24,48,.3)";
-  ctx.beginPath();
-  ctx.moveTo(40, 0);
-  ctx.lineTo(74, -16);
-  ctx.lineTo(96, 8);
-  ctx.lineTo(80, 30);
-  ctx.lineTo(52, 26);
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
-
-  // 2) Maszt wraku nad górnym podestem: reja, podarty żagiel, bocianie gniazdo i piracka flaga z mysią czaszką
+  // (daleki wrak jest na obrazku tła img/tlo_podwodna_wrak.webp – pole bg mapy)
+  // 1) Maszt wraku nad górnym podestem: reja, podarty żagiel, bocianie gniazdo i piracka flaga z mysią czaszką
   const mx = 262;
   ctx.save();
   ctx.translate(mx, 112);
@@ -132,7 +82,7 @@ function tdWreckBack() {
   ctx.restore();
   pirateFlag(mx - 6, -6, 0.5, "#2C3E66");
 
-  // 3) Na dnie: dziób statku z galionem-rybą i wielka kotwica w piasku
+  // 2) Na dnie: dziób statku z galionem-rybą i wielka kotwica w piasku
   shipHull(232, 612, 1);
   // galion (rybka) na dziobie
   ctx.fillStyle = "#C79A4E";
