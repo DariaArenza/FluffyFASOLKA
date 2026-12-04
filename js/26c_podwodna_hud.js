@@ -284,6 +284,7 @@ function tdDynamic(f) {
   const all = [...TD.towers.map((w) => ({ y: w.y, draw: () => tdTower(w) })), ...TD.enemies.map((e) => ({ y: e.y + 0.5, draw: () => tdEnemy(e) })), { y: L.mouse[1] + 0.2, draw: tdGuard }];
   all.sort((a, b) => a.y - b.y);
   for (const o of all) o.draw();
+  tdDrawInks();
   tdDrawShots();
   for (const w of TD.towers) tdKillBadge(w);
   tdForeground(f);
@@ -381,8 +382,8 @@ function tdHUD() {
   tdChip(10, 10, 62, "heart", String(TD.lives));
   tdChip(78, 10, 76, "coin", String(TD.coins));
   tdChip(160, 10, 56, "en", String(TD.en));
-  // pasek zdrowia Wielkiej płaszczki, gdy jest na mapie
-  const boss = TD.enemies.find((e) => e.t === "boss" && e.hp > 0);
+  // pasek zdrowia bossa (Wielka płaszczka, Kraken), gdy jest na mapie
+  const boss = TD.enemies.find((e) => TD_EN[e.t].boss && e.hp > 0);
   if (boss) {
     const bx = 10,
       bw = VW - 20,
@@ -394,7 +395,7 @@ function tdHUD() {
     ctx.font = TDF(800, 11);
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
-    ctx.fillText("Wielka płaszczka", bx + 10, by + 11.5);
+    ctx.fillText(TD_EN[boss.t].n, bx + 10, by + 11.5, 100);
     const tx = bx + 112,
       tw = bw - 122;
     ctx.fillStyle = "rgba(30,30,80,.25)";
@@ -447,29 +448,49 @@ function tdHUD() {
 function tdWavePreview(y) {
   if (!TD.preview || TD.preview.w !== TD.wave) {
     const n = {};
-    for (const [t] of tdWave(TD.L, TD.wave)) n[t] = (n[t] || 0) + 1;
-    TD.preview = { w: TD.wave, list: TD_EORD.filter((t) => n[t]).map((t) => [t, n[t]]) };
+    const wv = tdWave(TD.L, TD.wave);
+    for (const [t] of wv) n[t] = (n[t] || 0) + 1;
+    TD.preview = { w: TD.wave, th: wv.theme, list: TD_EORD.filter((t) => n[t]).map((t) => [t, n[t]]) };
   }
+  // przy wielu rodzajach stworów zapowiedź ma dwa rzędy
   const list = TD.preview.list,
-    step = Math.max(34, Math.min(46, (VW - 104) / Math.max(1, list.length)));
+    per = Math.max(1, Math.floor((VW - 104) / 36)),
+    rows = Math.ceil(list.length / per),
+    inRow = Math.ceil(list.length / rows),
+    step = Math.max(34, Math.min(46, (VW - 104) / Math.max(1, inRow)));
+  y -= 28 * (rows - 1);
   ctx.font = TDF(700, 12);
-  const w = 80 + list.length * step;
+  const w = 80 + inRow * step;
   ctx.fillStyle = TDUI.chip;
-  rr(8, y, w, 32, 16);
+  rr(8, y, w, 32 + 28 * (rows - 1), 16);
   ctx.fill();
   ctx.fillStyle = TDUI.sub;
   ctx.textAlign = "left";
   ctx.textBaseline = "middle";
   ctx.fillText("Nadpływa:", 18, y + 16.5);
+  const th = TD.preview.th;
+  if (th) {
+    // fala specjalna albo boss – nazwa nad zapowiedzią
+    ctx.font = TDF(800, 11);
+    const tw = ctx.measureText(th).width + 20;
+    ctx.fillStyle = TDUI.card;
+    rr(8, y - 24, tw, 20, 10);
+    ctx.fill();
+    ctx.fillStyle = TDUI.violetD;
+    ctx.fillText(th, 18, y - 13.5);
+    ctx.font = TDF(700, 12);
+  }
   list.forEach(([t, c], i) => {
-    const x = 92 + i * step;
+    const x = 92 + (i % inRow) * step,
+      ry = y + 28 * Math.floor(i / inRow),
+      sc = TD_EN[t].boss ? 0.42 : 0.72;
     ctx.save();
-    ctx.translate(x, y + 16);
-    ctx.scale(t === "boss" ? 0.42 : 0.72, t === "boss" ? 0.42 : 0.72);
+    ctx.translate(x, ry + 16);
+    ctx.scale(sc, sc);
     tdEnemy({ t, x: 0, y: t === "jelly" ? 8 : 0, off: 0, dir: 1, ph: 0, k: "b", hp: 1, max: 1, slow: 0, hit: 0 });
     ctx.restore();
     ctx.fillStyle = C.ink;
-    ctx.fillText("×" + c, x + 10, y + 16.5);
+    ctx.fillText("×" + c, x + 10, ry + 16.5);
   });
   ctx.textBaseline = "alphabetic";
 }
@@ -537,7 +558,7 @@ function tdWrap(text, maxW) {
 }
 // ---------- ekran wyboru mapy ----------
 function tdLevelEmblem(i, x, y) {
-  ctx.fillStyle = ["#7FD6E8", "#A99CE0", "#5A6FD0"][i];
+  ctx.fillStyle = ["#7FD6E8", "#A99CE0", "#5A6FD0", "#5FB89A", "#3B3D8F"][i] || "#5A6FD0";
   circ(x, y, 30);
   ctx.save();
   ctx.beginPath();
@@ -559,6 +580,18 @@ function tdLevelEmblem(i, x, y) {
     ctx.fillStyle = "rgba(196,242,255,.4)";
     rr(x + 17, y - 30, 10, 52, 5);
     ctx.fill();
+  } else if (i === 3) {
+    // Las wodorostów: gęste wstęgi i żółw
+    for (let k = 0; k < 6; k++) tdFrond(x - 25 + 10 * k, y + 24, 34 + 8 * (k % 2), -Math.PI / 2 + 0.1 * (k - 2.5), 4, k % 2 ? TDC.kelp : TDC.kelpD, k * 1.3);
+    tdEnemy({ t: "turtle", x: x + 2, y: y + 4, off: 0, dir: 1, ph: 0, k: "b", hp: 1, max: 1, slow: 0, hit: 0 });
+  } else if (i === 4) {
+    ctx.fillStyle = "rgba(20,30,90,.35)";
+    ctx.fillRect(x - 30, y - 30, 60, 60);
+    ctx.save();
+    ctx.translate(x, y + 2);
+    ctx.scale(0.75, 0.75);
+    tdEnemy({ t: "kraken", x: 0, y: 0, off: 0, dir: 1, ph: 0, k: "b", hp: 1, max: 1, slow: 0, hit: 0 });
+    ctx.restore();
   } else {
     ctx.fillStyle = "rgba(20,30,90,.35)";
     ctx.fillRect(x - 30, y - 30, 60, 60);
@@ -567,11 +600,15 @@ function tdLevelEmblem(i, x, y) {
   ctx.restore();
 }
 function tdDrawSelect() {
-  const cardW = Math.min(VW - 24, 330),
-    cardH = 118,
-    gap = 14,
-    top = Math.max(110, (VH - (3 * cardH + 2 * gap)) / 2 + 24),
-    x = (VW - cardW) / 2;
+  // przy pięciu mapach karty są niższe (bez linijki z czapkami), żeby wszystkie zmieściły się na ekranie
+  const n = TD_LEVELS.length,
+    cardW = Math.min(VW - 24, 330),
+    full = 110 + n * 132 <= VH,
+    cardH = full ? 118 : Math.max(84, Math.min(118, (VH - 120) / n - 8)),
+    gap = full ? 14 : 8,
+    top = Math.max(110, (VH - (n * cardH + (n - 1) * gap)) / 2 + 24),
+    x = (VW - cardW) / 2,
+    sy = cardH / 118;
   // tytuł na jasnej tabliczce
   ctx.font = TDF(900, 22);
   const tw = ctx.measureText("Podwodna twierdza").width + 44;
@@ -598,7 +635,11 @@ function tdDrawSelect() {
     ctx.fillStyle = TDUI.card;
     rr(x, y, cardW, cardH, 18);
     ctx.fill();
-    tdLevelEmblem(i, x + 44, y + 46);
+    ctx.save();
+    ctx.translate(x + 44, y + cardH / 2 - 13 * sy);
+    ctx.scale(Math.min(1, sy + 0.1), Math.min(1, sy + 0.1));
+    tdLevelEmblem(i, 0, 0);
+    ctx.restore();
     ctx.textAlign = "left";
     ctx.fillStyle = TDUI.title;
     ctx.font = TDF(900, 16);
@@ -606,30 +647,40 @@ function tdDrawSelect() {
     ctx.fillStyle = TDUI.sub;
     ctx.font = TDF(600, 11);
     ctx.fillText(L.sub, tx, y + 42);
-    for (let s = 0; s < 3; s++) {
+    for (let s = 0; s < 5; s++) {
       ctx.fillStyle = s < L.diff ? "#F7B84A" : "#E2DCF2";
-      tdStar(tx + 6 + 14 * s, y + 56, 6);
+      tdStar(tx + 6 + 12 * s, y + 56, 5.4);
     }
     ctx.fillStyle = TDUI.text;
     ctx.font = TDF(700, 11);
-    ctx.fillText(`Fale: ${L.waves} · rekord: ${TDS.best[i] || 0}/${L.waves}`, tx + 46, y + 60);
-    ctx.font = TDF(600, 10.5);
-    ctx.fillStyle = TDUI.sub;
-    ctx.fillText(`Nagroda: do ${L.waves * L.perWave + L.winBonus} sera`, tx, y + 78);
-    const hats = TD_HATS.filter((h) => h.lv === i);
-    if (hats.length) {
-      ctx.fillStyle = TDUI.violetD;
-      ctx.fillText(hats.map((h) => (HS.disc[h.id] ? "✓ " : "") + (HD[h.id] ? HD[h.id].n : h.id) + (h.k === "perf" ? " (bez strat)" : "")).join(" · "), tx, y + 93, cardW - 96);
-    }
-    if (TDS.won[i]) {
-      ctx.fillStyle = TDUI.accD;
-      ctx.font = TDF(800, 11);
-      ctx.fillText(TDS.perf[i] ? "✓ wygrana ★ bez strat" : "✓ wygrana", tx, y + 108);
-    }
-    if (!open) {
-      ctx.fillStyle = TDUI.text;
-      ctx.font = TDF(700, 11);
-      ctx.fillText("🔒 Wygraj poprzednią mapę", tx, y + 108);
+    ctx.fillText(`Fale: ${L.waves} · rekord: ${TDS.best[i] || 0}/${L.waves}`, tx + 68, y + 60, cardW - 160);
+    const hats = TD_HATS.filter((h) => h.lv === i),
+      prize = `Nagroda: do ${L.waves * L.perWave + L.winBonus} sera`;
+    if (!full) {
+      // niska karta: jedna linijka – blokada, wygrana albo nagroda, a do tego liczba czapek
+      const got = hats.filter((h) => HS.disc[h.id]).length,
+        hatTxt = hats.length ? ` · czapki ${got}/${hats.length}` : "";
+      ctx.font = TDF(700, 10.5);
+      ctx.fillStyle = !open ? TDUI.text : TDS.won[i] ? TDUI.accD : TDUI.sub;
+      ctx.fillText(!open ? "🔒 Wygraj poprzednią mapę" : (TDS.won[i] ? (TDS.perf[i] ? "✓ wygrana ★ bez strat" : "✓ wygrana") : prize) + hatTxt, tx, y + 76, cardW - 96);
+    } else {
+      ctx.font = TDF(600, 10.5);
+      ctx.fillStyle = TDUI.sub;
+      ctx.fillText(prize, tx, y + 78);
+      if (hats.length) {
+        ctx.fillStyle = TDUI.violetD;
+        ctx.fillText(hats.map((h) => (HS.disc[h.id] ? "✓ " : "") + (HD[h.id] ? HD[h.id].n : h.id) + (h.k === "perf" ? " (bez strat)" : "")).join(" · "), tx, y + 93, cardW - 96);
+      }
+      if (TDS.won[i]) {
+        ctx.fillStyle = TDUI.accD;
+        ctx.font = TDF(800, 11);
+        ctx.fillText(TDS.perf[i] ? "✓ wygrana ★ bez strat" : "✓ wygrana", tx, y + 108);
+      }
+      if (!open) {
+        ctx.fillStyle = TDUI.text;
+        ctx.font = TDF(700, 11);
+        ctx.fillText("🔒 Wygraj poprzednią mapę", tx, y + 108);
+      }
     }
     ctx.globalAlpha = 1;
     if (open)
@@ -695,7 +746,9 @@ function tdDrawEnd() {
       "Rada: perłopław da energię na ulepszenia i łączenie wież.",
       "Rada: połącz dwie wieże w mutację – kraby nie lubią diamentów.",
       "Rada: miny przebijają pancerz, a wir rani też meduzy.",
-    ][TD.lv];
+      "Rada: wytnij algi – odsłonią nowe kręgi pod wieże.",
+      "Rada: Latarnia morska i wir trafiają stwory schowane w atramencie.",
+    ][TD.lv] || "";
     ctx.fillStyle = TDUI.text;
     ctx.font = TDF(700, 11);
     ctx.fillText(tip, VW / 2, ly + 4, w - 20);

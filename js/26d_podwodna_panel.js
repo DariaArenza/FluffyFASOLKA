@@ -45,20 +45,23 @@ function tdChips(k, lv) {
   return out;
 }
 // Tekst wstążki: następna umiejętność (przy ulepszaniu – ta, którą się odblokuje)
+// Progi umiejętności: [indeks poziomu, pole z opisem, numer poziomu]
+const TD_SKILLS = [
+  [2, "lv3", 3],
+  [4, "lv5", 5],
+  [7, "lv8", 8],
+];
 function tdNextSkill(k, lv, up) {
   const t = TD_TOWERS[k];
-  if (up && lv === 2 && t.lv3) return "Odblokujesz: " + t.lv3;
-  if (up && lv === 4 && t.lv5) return "Odblokujesz: " + t.lv5;
-  if (t.lv3 && lv < 2) return "Na 3. poziomie: " + t.lv3;
-  if (t.lv5 && lv < 4) return "Na 5. poziomie: " + t.lv5;
+  for (const [i, key] of TD_SKILLS) if (up && lv === i && t[key]) return "Odblokujesz: " + t[key];
+  for (const [i, key, n] of TD_SKILLS) if (t[key] && lv < i) return `Na ${n}. poziomie: ` + t[key];
   return "";
 }
 // Pełny opis wieży po rozwinięciu – akapity
 function tdTowerFull(k, lv) {
   const t = TD_TOWERS[k],
     p = [t.d, tdTowerStats(k, lv) + "."];
-  if (t.lv3) p.push((lv >= 2 ? "✓ " : "⭐ ") + "Na 3. poziomie: " + t.lv3 + ".");
-  if (t.lv5) p.push((lv >= 4 ? "✓ " : "⭐ ") + "Na 5. poziomie: " + t.lv5 + ".");
+  for (const [i, key, n] of TD_SKILLS) if (t[key]) p.push((lv >= i ? "✓ " : "⭐ ") + `Na ${n}. poziomie: ` + t[key] + ".");
   return p;
 }
 // Czaszka z liczbą (jak plakietka pod wieżą), s – skala; zwraca szerokość

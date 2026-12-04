@@ -52,6 +52,8 @@ function tdStart(levelIndex) {
     shots: [],
     fx: [],
     txt: [],
+    inks: [], // chmury atramentu ośmiornic i krakena
+    add: [], // stwory, które wypłynęły z innych (krewetki)
     rings: [],
     queue: [],
     queueT: 0,
@@ -110,20 +112,20 @@ function tdText(x, y, s, color) {
 }
 
 // ---------- fale i wrogowie ----------
-function tdSpawn(type) {
+// from – stwór, z którego wypływa nowy (rak pustelnik → krewetki): ta sama trasa i miejsce
+function tdSpawn(type, from) {
   const L = TD.L,
     def = TD_EN[type],
     n = TD.wave - 1,
-    mul = type === "boss" ? L.bossMul * L.hpMul * (1 + 0.06 * L.waves) : L.hpMul * (1 + 0.17 * n),
-    hp = Math.round(def.hp * mul),
+    hp = Math.round(def.hp * tdHpMul(L, type, n)),
     e = {
       t: type,
       hp,
       max: hp,
       sp: def.sp * (1 + 0.025 * n),
-      d: 0,
+      d: from ? Math.max(0, from.d - 4 - 9 * Math.random()) : 0,
       seg: 0,
-      route: tdCurRoute(),
+      route: from ? from.route : tdCurRoute(),
       x: 0,
       y: 0,
       k: "",
@@ -139,14 +141,25 @@ function tdSpawn(type) {
       stunCd: def.stun ? def.stun[0] * 0.6 : 0,
       ph: 6.28 * Math.random(),
       hit: 0,
-      off: type === "fish" ? (Math.random() - 0.5) * 10 : 0,
+      off: type === "fish" || type === "shrimp" ? (Math.random() - 0.5) * 10 : 0,
+      ink: 0, // ile progów atramentu już użyto
+      shT: def.shell ? def.shell[0] * (0.5 + 0.5 * Math.random()) : 0, // za ile s schowa się w skorupę
+      shell: 0, // ile s jeszcze siedzi w skorupie
     };
   tdPosAt(e);
-  TD.enemies.push(e);
-  if (type === "boss") {
-    tdMsg("Nadpływa Wielka płaszczka!", 3);
+  // nowe stwory w czasie trafień (krewetki z raka) czekają w TD.add, żeby nie psuć pętli po TD.enemies
+  if (from) TD.add.push(e);
+  else TD.enemies.push(e);
+  if (def.boss) {
+    tdMsg("Nadpływa " + def.n + "!", 3);
     tdSfx("boss");
   }
+}
+// Czy stwór jest schowany w chmurze atramentu (wieże go nie widzą)
+function tdInInk(e) {
+  // chmura szybko rośnie do pełnego promienia
+  for (const c of TD.inks) if (Math.hypot(e.x - c.x, e.y - c.y) < c.r * Math.min(1, 0.4 + (c.max - c.t) / 0.3)) return true;
+  return false;
 }
 function tdStartWave() {
   if (TD.mode !== "build") return;
@@ -163,7 +176,11 @@ function tdStartWave() {
   try {
     tip = !localStorage.getItem("fasolka_td_pow");
   } catch (err) {}
-  tdMsg(tip ? "Dotknij myszki, gdy zrobi się groźnie – bańka zatrzyma wrogów!" : TD.wave === TD.L.waves ? "Ostatnia fala!" : "Fala " + TD.wave, tip ? 3.5 : 1.6);
+  const th = TD.queue.theme;
+  tdMsg(
+    tip ? "Dotknij myszki, gdy zrobi się groźnie – bańka zatrzyma wrogów!" : TD.wave === TD.L.waves ? "Ostatnia fala!" : th ? `Fala ${TD.wave}: ${th}` : "Fala " + TD.wave,
+    tip ? 3.5 : th ? 2.4 : 1.6,
+  );
   tdSfx("wave");
 }
 // pierce – ignoruje pancerz (Diamentowa iglica, trucizna, miny); quiet – bez białego błysku (trucizna)
@@ -174,6 +191,9 @@ function tdHit(e, dmg, pierce, quiet, src) {
   if (arm && !pierce) dmg = Math.max(0.3 * dmg, dmg - arm);
   if (e.infl > 0) dmg *= 0.6;
   if (e.wk > 0) dmg *= 1 + (e.wkF || 0);
+  const def = TD_EN[e.t];
+  // żółw w skorupie prawie nie obrywa
+  if (e.shell > 0) dmg *= def.shell[2];
   e.hp -= dmg;
   if (!quiet) e.hit = 0.12;
   // Rozdymka nadmuchuje się raz, gdy straci połowę zdrowia: jest twardsza i wolniejsza przez 3 s.
@@ -183,21 +203,38 @@ function tdHit(e, dmg, pierce, quiet, src) {
     tdFx(e.x, e.y, "#F9C5D5", 6, true);
     tdSfx("puff");
   }
+  // ośmiornica i kraken: po spadku zdrowia poniżej progu wypuszczają chmurę atramentu
+  if (def.ink && e.hp > 0 && e.ink < def.ink[2].length && e.hp < def.ink[2][e.ink] * e.max) {
+    e.ink++;
+    TD.inks.push({ x: e.x, y: e.y, r: def.ink[0], t: def.ink[1], max: def.ink[1], ph: 6 * Math.random() });
+    tdFx(e.x, e.y, "#4B3F8F", 10, true);
+    tdSfx("ink");
+  }
+  // rekin przy połowie zdrowia wpada w szał (płynie szybciej)
+  if (def.rush && !e.rage && e.hp > 0 && e.hp < 0.5 * e.max) {
+    e.rage = 1;
+    tdText(e.x, e.y - 16, "szał!", "#FF8F8F");
+  }
   if (e.hp > 0) return;
   if (src) src.kills = (src.kills || 0) + 1;
-  const def = TD_EN[e.t],
-    boss = e.t === "boss";
+  const boss = !!def.boss;
   TD.coins += def.gold;
   qEvt("kill", 1);
   tdText(e.x, e.y - 14, "+" + def.gold, "#FFE07A");
   tdFx(e.x, e.y, boss ? "#C9B6F2" : "#DFF6FF", boss ? 26 : 9, true);
   tdSfx(boss ? "bossdie" : "pop");
   TD.joy = Math.max(TD.joy, boss ? 2.5 : 0.5);
-  if (boss) tdMsg("Wielka płaszczka pokonana!", 2.5);
+  if (boss) tdMsg(def.n + " pokonan" + (e.t === "kraken" ? "y!" : "a!"), 2.5);
+  // rak pustelnik: z rozbitej muszli wypływają krewetki
+  if (def.split) {
+    for (let i = 0; i < def.split[1]; i++) tdSpawn(def.split[0], e);
+    tdFx(e.x, e.y, "#F3D9B8", 8);
+  }
 }
 function tdEnemySpeed(e) {
-  if (e.freeze > 0) return 0;
+  if (e.freeze > 0 || e.shell > 0) return 0;
   let sp = e.sp;
+  if (e.rage) sp *= TD_EN[e.t].rush;
   if (e.slow > 0) sp *= e.slowF;
   if (e.infl > 0) sp *= 0.7;
   sp *= { "+": 1.6, "-": 0.6, b: 2, s: 0.85 }[e.k] || 1;
@@ -232,13 +269,18 @@ function tdUpdEnemies(dt) {
     if (e.wk > 0) e.wk -= dt;
     if (e.infl > 0) e.infl -= dt;
     if (e.freeze > 0) e.freeze -= dt;
+    const def = TD_EN[e.t];
+    // żółw co kilka sekund chowa się w skorupę
+    if (def.shell) {
+      if (e.shell > 0) e.shell -= dt;
+      else if ((e.shT -= dt) <= 0) (e.shT = def.shell[0]), (e.shell = def.shell[1]);
+    }
     e.d += tdEnemySpeed(e) * dt;
     tdPosAt(e);
-    const def = TD_EN[e.t];
     // Konik morski leczy stwory wokół siebie (wielką płaszczkę słabiej)
     if (def.heal) {
       for (const o of TD.enemies)
-        if (o.hp > 0 && o.hp < o.max && Math.hypot(o.x - e.x, o.y - e.y) < def.heal[0]) o.hp = Math.min(o.max, o.hp + o.max * def.heal[1] * (o.t === "boss" ? 0.2 : 1) * dt);
+        if (o.hp > 0 && o.hp < o.max && Math.hypot(o.x - e.x, o.y - e.y) < def.heal[0]) o.hp = Math.min(o.max, o.hp + o.max * def.heal[1] * (TD_EN[o.t].boss ? 0.2 : 1) * dt);
       if ((e.hcd -= dt) <= 0) {
         e.hcd = 1.6;
         TD.rings.push({ k: "heal", x: e.x, y: e.y, r: def.heal[0], t: 0, max: 0.7 });
@@ -263,6 +305,9 @@ function tdUpdEnemies(dt) {
     }
   }
   TD.enemies = TD.enemies.filter((e) => e.hp > 0);
+  if (TD.add.length) TD.enemies.push(...TD.add.splice(0));
+  for (const c of TD.inks) c.t -= dt;
+  TD.inks = TD.inks.filter((c) => c.t > 0);
 }
 
 // ---------- wieże i pociski ----------
@@ -270,8 +315,9 @@ function tdFire(w) {
   const range = tdStat(w, "rng"),
     tx = w.x,
     ty = w.y - 12,
+    master = tdMaster(w),
     inR = (e) => e.hp > 0 && Math.hypot(e.x - tx, e.y - ty) <= range;
-  // Wir: rani i spowalnia wszystkich w zasięgu naraz
+  // Wir: rani i spowalnia wszystkich w zasięgu naraz (atrament mu nie przeszkadza); mistrz odpycha małe stwory do tyłu
   if (w.k === "wir") {
     const list = TD.enemies.filter(inR);
     if (!list.length) return false;
@@ -279,6 +325,7 @@ function tdFire(w) {
     for (const e of list) {
       tdHit(e, dmg, false, false, w);
       tdSlow(e, tdStat(w, "slow"), tdStat(w, "sd"));
+      if (master && e.hp > 0 && !TD_EN[e.t].boss && TD_EN[e.t].lives < 3) (e.d = Math.max(0, e.d - 14)), (e.seg = 0), tdPosAt(e);
     }
     w.anim = 1;
     TD.rings.push({ k: "wir", x: tx, y: ty + 6, r: range, t: 0, max: 0.55 });
@@ -301,7 +348,7 @@ function tdFire(w) {
       return prog;
     };
   // Stwory, które i tak zginą od pocisków już w locie (e.pend), wybierane są dopiero na końcu – bez marnowania strzałów
-  const cand = TD.enemies.filter(inR).map((e) => [score(e) - ((e.pend || 0) >= e.hp ? 1e6 : 0), e]);
+  const cand = TD.enemies.filter((e) => inR(e) && !tdInInk(e)).map((e) => [score(e) - ((e.pend || 0) >= e.hp ? 1e6 : 0), e]);
   if (!cand.length) return false;
   cand.sort((a, b) => b[0] - a[0]);
   const target = cand[0][1];
@@ -311,14 +358,22 @@ function tdFire(w) {
   if (w.k === "kr") {
     // Kryształowa: od 3. poziomu strzela w kilka stworów naraz
     const n = tdStat(w, "multi");
-    for (let i = 0; i < Math.min(n, cand.length); i++) tdShot({ k: "kr", x: tx, y: ty - 6, tgt: cand[i][1], src: w, sp: 300, dmg });
+    for (let i = 0; i < Math.min(n, cand.length); i++) tdShot({ k: "kr", x: tx, y: ty - 6, tgt: cand[i][1], src: w, sp: 300, dmg, pc: master });
   } else if (w.k === "dia" || w.k === "lod") {
-    tdShot({ k: w.k, x: tx, y: ty - 6, tgt: target, src: w, sp: w.k === "dia" ? 520 : 280, dmg, frz: w.k === "lod" ? tdStat(w, "frz") : 0, bl: w.k === "dia" ? tdStat(w, "blast") : 0 });
+    tdShot({ k: w.k, x: tx, y: ty - 6, tgt: target, src: w, sp: w.k === "dia" ? 520 : 280, dmg, frz: w.k === "lod" ? tdStat(w, "frz") : 0, bl: w.k === "dia" ? tdStat(w, "blast") : 0, full: master, fspl: w.k === "lod" && master ? 40 : 0 });
   } else if (w.k === "ko" || w.k === "uk") {
-    const dist = Math.hypot(target.x - tx, target.y - ty);
-    TD.shots.push({ k: w.k, x: tx, y: ty - 4, sx: tx, sy: ty - 4, tx: target.x, ty: target.y, t: 0, dur: Math.max(0.25, dist / 190), src: w, dmg, spl, poi: w.k === "uk" ? tdStat(w, "poi") : 0, ks: w.k === "ko" ? tdStat(w, "kslow") : 0 });
+    const seed = (t) => {
+      const dist = Math.hypot(t.x - tx, t.y - ty);
+      TD.shots.push({ k: w.k, x: tx, y: ty - 4, sx: tx, sy: ty - 4, tx: t.x, ty: t.y, t: 0, dur: Math.max(0.25, dist / 190), src: w, dmg, spl, poi: w.k === "uk" ? tdStat(w, "poi") : 0, pt: w.k === "uk" && master ? 5 : 3, ks: w.k === "ko" ? tdStat(w, "kslow") : 0 });
+    };
+    seed(target);
+    // mistrzowska Koralowa: drugie nasiono w inną grupę (dalej od pierwszego celu)
+    if (w.k === "ko" && master) {
+      const far = cand.find(([, e]) => Math.hypot(e.x - target.x, e.y - target.y) > spl);
+      if (far) seed(far[1]);
+    }
   } else if (w.k === "ba") {
-    TD.shots.push({ k: "ba", x: tx, y: ty - 4, tgt: target, src: w, sp: 170, dmg, slow: tdStat(w, "slow"), sd: tdStat(w, "sd"), bspl: tdStat(w, "bspl"), weak: tdStat(w, "weak") });
+    TD.shots.push({ k: "ba", x: tx, y: ty - 4, tgt: target, src: w, sp: 170, dmg, slow: tdStat(w, "slow"), sd: tdStat(w, "sd"), bspl: tdStat(w, "bspl"), weak: tdStat(w, "weak"), hold: master ? 0.8 : 0 });
   } else if (w.k === "lm") {
     // Latarnia morska: promień przeskakuje na kolejne najbliższe stwory
     const hitList = [target],
@@ -342,7 +397,7 @@ function tdFire(w) {
       TD.rings.push({ k: "beam", x: px, y: py, x2: e.x, y2: e.y, t: 0, max: 0.3, c: 1 });
       px = e.x;
       py = e.y;
-      tdHit(e, dmg * (i ? 0.75 : 1), false, false, w);
+      tdHit(e, dmg * (i && !master ? 0.75 : 1), false, false, w);
     });
   } else {
     // Strażnica (snajper) trafia od razu promieniem światła; od 3. poziomu przebija pancerz, na 5. co 3. strzał podwójnie.
@@ -382,7 +437,7 @@ function tdUpdShots(dt) {
         for (const e of TD.enemies)
           if (e.hp > 0 && Math.hypot(e.x - s.tx, e.y - s.ty) < s.spl) {
             tdHit(e, s.dmg, false, false, s.src);
-            if (s.poi) (e.poi = Math.max(e.poi, s.poi)), (e.poiT = 3), (e.poiSrc = s.src);
+            if (s.poi) (e.poi = Math.max(e.poi, s.poi)), (e.poiT = s.pt || 3), (e.poiSrc = s.src);
             if (s.ks && e.hp > 0) tdSlow(e, s.ks, 1);
           }
         TD.rings.push({ k: "spl", x: s.tx, y: s.ty, r: s.spl, t: 0, max: 0.35, c: s.poi ? "poi" : 0 });
@@ -402,10 +457,10 @@ function tdUpdShots(dt) {
     if (dist < 6 + TD_EN[e.t].r * 0.5) {
       s.done = true;
       e.pend = Math.max(0, (e.pend || 0) - s.dmg);
-      tdHit(e, s.dmg, s.k === "dia", false, s.src);
+      tdHit(e, s.dmg, s.k === "dia" || !!s.pc, false, s.src);
       // Diamentowa iglica: odłamki ranią stwory obok (połowa obrażeń)
       if (s.bl) {
-        for (const o of TD.enemies) if (o !== e && o.hp > 0 && Math.hypot(o.x - e.x, o.y - e.y) < s.bl) tdHit(o, s.dmg / 2, true, false, s.src);
+        for (const o of TD.enemies) if (o !== e && o.hp > 0 && Math.hypot(o.x - e.x, o.y - e.y) < s.bl) tdHit(o, s.full ? s.dmg : s.dmg / 2, true, false, s.src);
         TD.rings.push({ k: "spl", x: e.x, y: e.y, r: s.bl, t: 0, max: 0.35, c: "boom" });
       }
       if (s.k === "ba") {
@@ -415,13 +470,20 @@ function tdUpdShots(dt) {
             tdSlow(o, s.slow, s.sd);
             if (s.weak) (o.wk = Math.max(o.wk || 0, s.sd)), (o.wkF = s.weak);
           }
+        // mistrzowska Bąbelkowa: bańka na chwilę zatrzymuje stwora (bossa nie)
+        if (s.hold && e.hp > 0 && !TD_EN[e.t].boss && !(e.frImm > 0)) (e.freeze = Math.max(e.freeze || 0, s.hold)), (e.frImm = s.hold + 1.2);
         if (s.bspl) TD.rings.push({ k: "spl", x: e.x, y: e.y, r: s.bspl, t: 0, max: 0.3, c: "bub" });
         tdFx(e.x, e.y, "#CFEFFF", 4, true);
         tdSfx("slow");
       } else if (s.k === "lod") {
         // zamrożenie, potem chwila odporności – żeby nie dało się zamrozić stwora na stałe
-        if (e.hp > 0 && e.t === "boss") tdSlow(e, 0.6, 1.2);
-        else if (e.hp > 0 && !(e.frImm > 0)) (e.freeze = Math.max(e.freeze || 0, s.frz)), (e.frImm = s.frz + 1.6);
+        // mistrzowski Lodowy kryształ zamraża też stwory tuż obok
+        for (const o of TD.enemies) {
+          if (o.hp <= 0 || (o !== e && !(s.fspl && Math.hypot(o.x - e.x, o.y - e.y) < s.fspl))) continue;
+          if (TD_EN[o.t].boss) tdSlow(o, 0.6, 1.2);
+          else if (!(o.frImm > 0)) (o.freeze = Math.max(o.freeze || 0, s.frz)), (o.frImm = s.frz + 1.6);
+        }
+        if (s.fspl) TD.rings.push({ k: "spl", x: e.x, y: e.y, r: s.fspl, t: 0, max: 0.3, c: "bub" });
         tdFx(e.x, e.y, "#E6F9FF", 6, true);
       } else tdFx(e.x, e.y, s.k === "dia" ? "#EDE6FF" : TDC.crysL, s.k === "dia" ? 8 : 4);
       continue;
@@ -472,7 +534,8 @@ function tdSim(dt) {
     else if ((w.cd -= dt) <= 0) w.cd = tdFire(w) ? tdStat(w, "rate") : 0.05;
   }
   tdUpdShots(dt);
-  if (TD.queue.length || TD.enemies.length) return;
+  if (TD.queue.length || TD.enemies.length || TD.add.length) return;
+  TD.inks = [];
   qEvt("wave", 1);
   if (TD.wave >= TD.L.waves) return void tdEnd(true);
   const bonus = 25 + 6 * TD.wave;
@@ -608,8 +671,9 @@ function tdFarm(w, dt) {
   if ((w.gen -= dt) > 0) return;
   w.gen = tdStat(w, "gen");
   w.anim = 1;
-  TD.en += 1;
-  tdText(w.x, w.y - 30, "+1◆", "#BDEFFF");
+  const n = tdMaster(w) ? 2 : 1;
+  TD.en += n;
+  tdText(w.x, w.y - 30, "+" + n + "◆", "#BDEFFF");
   tdFx(w.x, w.y - 14, TDC.crys, 8, true);
   tdSfx("crys");
 }
