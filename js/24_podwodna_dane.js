@@ -34,7 +34,49 @@ const TDC = {
   lamp: "#FFD27A",
   gold: "#F7C844",
   ink: "#2E2A36",
+  // ściany po bokach, gradient wody (sky1–3) i przyciemnienie obrazka tła (tint) – podmieniane przez tdPal
+  wall: C.wall,
+  wallB: C.wallB,
+  wallBL: C.wallBL,
+  sky1: "#63C2F0",
+  sky2: "#3079C9",
+  sky3: "#1E3A8C",
+  tint: "rgba(0,0,0,0)",
+  // droga: odcinek z prądem (pathP), pod prąd (pathM), spoiny płyt (seam), cień pod płytami (roadSh)
+  pathP: "#C4EAF6",
+  pathM: "#D3CAF3",
+  seam: "rgba(132,112,200,.32)",
+  roadSh: "rgba(120,70,130,.35)",
 };
+// Każda mapa ma własne kolory (skała, nalot, droga, ściany, woda), żeby mapy nie wyglądały jednakowo.
+// Indeks = numer mapy w TD_LEVELS; puste {} = kolory domyślne z TDC (różowa rafa).
+const TDC0 = Object.assign({}, TDC);
+const TD_PALS = [
+  {},
+  // Stare ruiny – łupkowa skała, złoty piasek, ciepła woda
+  { rock: "#6B7A9E", rockL: "#8290B4", rockD: "#56638A", rockDD: "#434E70", crust: "#E8C07A", crustL: "#F6DDA6", crustD: "#C99E5C",
+    path: "#EFE3C8", pathL: "#FAF3E2", pathE: "#CDB98F", arrow: "rgba(170,140,90,.55)", stone: "#C7B58E", stoneL: "#E2D4AE", stoneD: "#A08E68",
+    wall: "#3E4866", wallB: "#4A5578", wallBL: "#5E6A90", sky1: "#7FD3E6", sky2: "#3A8FB8", sky3: "#24507E", tint: "rgba(255,200,120,.10)",
+    pathP: "#E4EEDD", pathM: "#E3D2B2", seam: "rgba(160,130,80,.3)", roadSh: "rgba(110,80,40,.3)" },
+  // Głębina – ciemny granat i świecący turkusowy nalot
+  { rock: "#3A3F8C", rockL: "#4D53A6", rockD: "#2E3274", rockDD: "#22265A", crust: "#58BCCF", crustL: "#9FE0EA", crustD: "#3B96AA",
+    path: "#C8CCF0", pathL: "#E0E2FA", pathE: "#999FD4", arrow: "rgba(90,130,200,.55)", stone: "#8C9CC8", stoneL: "#B2C0E4", stoneD: "#6A79A6",
+    wall: "#232A5C", wallB: "#2C346C", wallBL: "#3B4584", sky1: "#2E6FB4", sky2: "#1D3F86", sky3: "#0F1D50", tint: "rgba(8,14,60,.38)",
+    pathP: "#C4E4F4", pathM: "#BBBDE6", seam: "rgba(90,100,180,.32)", roadSh: "rgba(20,30,90,.4)" },
+  // Las wodorostów – zielony mech i zielonkawa woda
+  { rock: "#4F7A6E", rockL: "#65957F", rockD: "#3F6358", rockDD: "#304E46", crust: "#8CC870", crustL: "#C4E8A0", crustD: "#62A452",
+    path: "#EDE6CC", pathL: "#F8F3E2", pathE: "#C9BE98", arrow: "rgba(150,130,80,.55)", stone: "#A3BE9A", stoneL: "#C6DABC", stoneD: "#7F9C78",
+    wall: "#2F4A44", wallB: "#3A5A52", wallBL: "#4C7266", sky1: "#7FD9C0", sky2: "#2F9A8C", sky3: "#1B4E5E", tint: "rgba(60,170,110,.14)",
+    pathP: "#E2EFD4", pathM: "#E0D6B6", seam: "rgba(130,120,80,.3)", roadSh: "rgba(40,70,50,.35)" },
+  // Rów krakena – fioletowa skała, czerwone korale, mroczna woda
+  { rock: "#5A3A78", rockL: "#70499A", rockD: "#472E62", rockDD: "#36224C", crust: "#E2829A", crustL: "#F3B6C4", crustD: "#B85A76",
+    path: "#E2CDE6", pathL: "#F0E3F2", pathE: "#BB9AC4", arrow: "rgba(150,100,170,.55)", stone: "#AE90BE", stoneL: "#CDB5DA", stoneD: "#866A99",
+    wall: "#2E1F48", wallB: "#3A2858", wallBL: "#4E3870", sky1: "#8E6FD0", sky2: "#4A3496", sky3: "#20164E", tint: "rgba(50,10,70,.36)",
+    pathP: "#D8D6F0", pathM: "#D8BCD8", seam: "rgba(140,90,150,.32)", roadSh: "rgba(70,20,70,.38)" },
+];
+function tdPal(i) {
+  Object.assign(TDC, TDC0, TD_PALS[i] || {});
+}
 // Wieże: cost – cena w monetach, up – ulepszenia [monety, energia], wartości dla poziomów 1–8.
 // multi – ile celów naraz, kslow – spowolnienie od kolców, bspl – zasięg pękającej bańki, weak – premia do obrażeń na stwory w bańce,
 // pierce – przebija pancerz, crit – co który strzał podwójny; lv3/lv5/lv8 – opis umiejętności odblokowanej na tym poziomie
@@ -321,7 +363,7 @@ const TD_LEVELS = [
     waves: 20,
     hpMul: 2.0,
     bossMul: 0.6,
-    coins: 130,
+    coins: 170,
     lives: 20,
     perWave: 1,
     winBonus: 5,
@@ -451,7 +493,7 @@ const TD_LEVELS = [
     waves: 30,
     hpMul: 2.0,
     bossMul: 1,
-    coins: 220,
+    coins: 170,
     lives: 20,
     perWave: 3,
     winBonus: 25,
@@ -526,7 +568,7 @@ const TD_LEVELS = [
     waves: 35,
     hpMul: 2.1,
     bossMul: 1,
-    coins: 260,
+    coins: 170,
     lives: 20,
     perWave: 3,
     winBonus: 40,
@@ -593,7 +635,7 @@ const TD_LEVELS = [
     waves: 40,
     hpMul: 2.2,
     bossMul: 1,
-    coins: 300,
+    coins: 170,
     lives: 20,
     perWave: 4,
     winBonus: 60,
