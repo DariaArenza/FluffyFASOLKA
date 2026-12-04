@@ -515,6 +515,19 @@ function update(t) {
   ($("bAmb").onclick = () => {
     (startAudio(), setAudio("amb", !ambOff), refreshMenu());
   }),
+  [["Sfx", "sfx"], ["Mus", "mus"], ["Amb", "amb"]].forEach(([k, n]) => {
+    const r = $("v" + k);
+    // na bieżąco: głośność zmienia się w trakcie przesuwania; ruszenie suwaka włącza wyłączony kanał
+    ((r.oninput = () => {
+      startAudio();
+      const v = r.value / 100,
+        off = "sfx" === n ? sfxOff : "mus" === n ? musOff : ambOff;
+      (setVol(n, v), off && v > 0 && setAudio(n, !1), refreshMenu());
+    }),
+      (r.onchange = () => {
+        "sfx" === n && sfx("jump");
+      }));
+  }),
   ($("bAlbum").onclick = () => openAlbum()),
   ($("bShop").onclick = () => openShop()),
   ($("shopBtn").onclick = (t) => {

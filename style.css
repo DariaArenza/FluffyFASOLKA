@@ -1484,6 +1484,69 @@ canvas {
 #bestP .bPair { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: #4b3f78; margin: 2px 0 0 10px; }
 #bestP .bPair .bIco { width: 22px; height: 22px; }
 #bestP .bNote { font-size: 10.5px; color: #8a7fb0; text-align: center; margin-top: 2px; }
+/* suwaki głośności pod przełącznikami dźwięku */
+.volRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -2px 4px 2px 40px;
+  transition: opacity 0.15s;
+}
+.volRow.off {
+  opacity: 0.45;
+}
+.volRow b {
+  flex: none;
+  width: 36px;
+  text-align: right;
+  font-size: 11px;
+  color: #6d6198;
+}
+.vol {
+  --p: 100%;
+  flex: 1;
+  min-width: 0;
+  height: 22px;
+  margin: 0;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: none;
+  cursor: pointer;
+}
+.vol::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--acc, #8f73d6) var(--p), #e6dff5 var(--p));
+}
+.vol::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: #e6dff5;
+}
+.vol::-moz-range-progress {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--acc, #8f73d6);
+}
+.vol::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: #fff;
+  border: 0;
+  box-shadow: 0 1px 3px rgba(75, 63, 120, 0.35);
+}
+.vol::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  border: 0;
+  box-shadow: 0 1px 3px rgba(75, 63, 120, 0.35);
+}
 .setcard .lbl {
   text-align: left;
   margin-top: 8px;

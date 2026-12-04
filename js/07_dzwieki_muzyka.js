@@ -16,6 +16,21 @@ let AC = null,
 const SFX_VOL = 1.8,
   MUS_VOL = 2.6,
   AMB_VOL = 1.6;
+// Suwaki głośności w Ustawieniach (0–1, mnożą SFX_VOL/MUS_VOL/AMB_VOL), zapis fasolka_vol_<kanał>
+const VOLS = { sfx: 1, mus: 1, amb: 1 };
+try {
+  for (const k in VOLS) {
+    const v = parseFloat(localStorage.getItem("fasolka_vol_" + k));
+    isNaN(v) || (VOLS[k] = Math.max(0, Math.min(1, v)));
+  }
+} catch (t) {}
+function setVol(t, v) {
+  VOLS[t] = Math.max(0, Math.min(1, v));
+  try {
+    localStorage.setItem("fasolka_vol_" + t, String(VOLS[t]));
+  } catch (e) {}
+  applyBuses();
+}
 try {
   ((sfxOff = "0" === localStorage.getItem("fasolka_sfx")),
     (musOff = "0" === localStorage.getItem("fasolka_mus")),
@@ -24,9 +39,9 @@ try {
 function applyBuses() {
   if (!AC) return;
   const t = AC.currentTime;
-  (sfxBus.gain.setTargetAtTime(sfxOff ? 0 : SFX_VOL, t, 0.05),
-    musBus.gain.setTargetAtTime(musOff ? 0 : MUS_VOL, t, 0.15),
-    ambBus.gain.setTargetAtTime(ambOff ? 0 : AMB_VOL, t, 0.15));
+  (sfxBus.gain.setTargetAtTime(sfxOff ? 0 : SFX_VOL * VOLS.sfx, t, 0.05),
+    musBus.gain.setTargetAtTime(musOff ? 0 : MUS_VOL * VOLS.mus, t, 0.08),
+    ambBus.gain.setTargetAtTime(ambOff ? 0 : AMB_VOL * VOLS.amb, t, 0.08));
 }
 function startAudio() {
   if (!AC)
