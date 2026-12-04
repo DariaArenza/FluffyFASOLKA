@@ -179,6 +179,20 @@ const SKINS = [
     feet: "#F2B3A6",
     sparkle: 1,
   },
+  {
+    id: "rafa",
+    n: "Syrenia łuska",
+    d: "Turkusowe futerko w perłowe łuski i rozgwiazda na biodrze. Tylko w Podwodnej twierdzy!",
+    p: 260,
+    bio: 2,
+    body: "#A6E2DC",
+    ear: "#8CD4CF",
+    inner: "#F7B6CF",
+    tail: "#5FBFC4",
+    feet: "#F2B3C0",
+    belly: "#E2F7F2",
+    scales: 1,
+  },
 ];
 let SKIN = "biala",
   SKOWN = { biala: 1 };
@@ -297,6 +311,28 @@ function skinOverlay(t) {
     ctx.restore();
     ctx.fillStyle = "#6CBF5A";
     for (const a of [-0.7, 0, 0.7]) ell(84 + 9 * Math.sin(a), 84 - 4 * Math.cos(a), 6, 2.6, a + 1.57);
+  }
+  if (t.scales) {
+    // syrenia łuska: rzędy półkolistych łusek na grzbiecie (z dala od buzi), perłowy połysk i rozgwiazda
+    (ctx.save(), ctx.clip(BODY), ctx.beginPath(), ctx.rect(56, 70, 62, 70), ctx.clip());
+    for (let r = 0; r < 6; r++)
+      for (let c = 0; c < 6; c++) {
+        const x = 58 + 11 * c + (r % 2 ? 5.5 : 0),
+          y = 82 + 9 * r;
+        ((ctx.fillStyle = (r + c) % 3 ? "#7FCFCB" : "#69BFC0"), ctx.beginPath(), ctx.arc(x, y, 6, 0, Math.PI), ctx.closePath(), ctx.fill());
+        ((ctx.fillStyle = "rgba(240,255,252,.55)"), ell(x - 1.5, y + 2, 2.2, 1.1));
+      }
+    ctx.restore();
+    // połysk perłowy
+    (ctx.save(), ctx.clip(BODY), (ctx.fillStyle = "rgba(255,240,250,.35)"), ell(92, 92, 18, 5, -0.25), ctx.restore());
+    // mała różowa rozgwiazda na biodrze
+    (ctx.save(), ctx.translate(76, 118), ctx.rotate(0.3), (ctx.fillStyle = "#F48FA6"), ctx.beginPath());
+    for (let k = 0; k < 10; k++) {
+      const a = (k * Math.PI) / 5 - Math.PI / 2,
+        rr0 = k % 2 ? 2.6 : 6.4;
+      ctx.lineTo(Math.cos(a) * rr0, Math.sin(a) * rr0);
+    }
+    (ctx.closePath(), ctx.fill(), (ctx.fillStyle = "#FFD0DC"), circ(0, 0, 1.4), ctx.restore());
   }
   if (t.panda) {
     // czarna łatka wokół oka i czarne „siodełko” na plecach

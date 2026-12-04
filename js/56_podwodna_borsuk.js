@@ -60,7 +60,7 @@ function tdVendUpd(dt) {
   if (v.bub <= 0 && !CALM) {
     // bąbelki z zaworu hełmu
     v.bub = 0.5 + 0.5 * Math.random();
-    TD.fx.push({ x: v.x - 8 * v.f, y: v.y - 46, vx: 6 * (Math.random() - 0.5), vy: -20, life: 1.4, max: 1.4, c: "#DFF6FF", r: 1.4 + 1.6 * Math.random(), bub: 1 });
+    TD.fx.push({ x: v.x - 12 * v.f, y: v.y - 44, vx: 6 * (Math.random() - 0.5), vy: -20, life: 1.4, max: 1.4, c: "#DFF6FF", r: 1.4 + 1.6 * Math.random(), bub: 1 });
   }
   if (v.st === "out") {
     // w bok i w górę, z rozpędem
@@ -103,7 +103,7 @@ function tdVendDiver() {
   ctx.lineWidth = 3;
   ctx.lineCap = "round";
   ctx.beginPath();
-  ctx.moveTo(-11, -30);
+  ctx.moveTo(-13, -32);
   ctx.bezierCurveTo(-26, -40, -18 + 3 * Math.sin(t * 1.4), -66, -30 + 4 * Math.sin(t * 1.1), -92);
   ctx.stroke();
   ctx.strokeStyle = "rgba(255,255,255,.18)";
@@ -206,69 +206,92 @@ function tdVendDiver() {
   ctx.restore();
   // kołnierz hełmu
   ctx.fillStyle = "#B77C2E";
-  ell(0, -22, 12, 4);
+  ell(0, -22, 12.5, 4);
   ctx.fillStyle = "#E8B04A";
-  ell(0, -23, 11, 3.2);
+  ell(0, -23, 11.5, 3.2);
   // hełm: mosiężna kula z ciemniejszym bokiem
-  const hy = -35;
+  const hy = -37;
   ctx.fillStyle = "#D49A40";
-  circ(0, hy, 13.5);
+  circ(0, hy, 15);
   ctx.fillStyle = "#B77C2E";
   ctx.beginPath();
-  ctx.arc(0, hy, 13.5, -1.2, 1.9);
-  ctx.arc(1.5, hy, 11.5, 1.9, -1.2, true);
+  ctx.arc(0, hy, 15, -1.2, 1.9);
+  ctx.arc(1.5, hy, 13, 1.9, -1.2, true);
   ctx.closePath();
   ctx.fill();
   ctx.fillStyle = "rgba(255,236,180,.55)";
   ctx.beginPath();
-  ctx.arc(0, hy, 11.5, 3.6, 4.7);
-  ctx.arc(0, hy, 9.5, 4.7, 3.6, true);
+  ctx.arc(0, hy, 13, 3.6, 4.7);
+  ctx.arc(0, hy, 11, 4.7, 3.6, true);
   ctx.fill();
-  // zawór na czubku i nity
-  ctx.fillStyle = "#8E5A24";
-  rr(-3, hy - 17, 6, 5, 2);
-  ctx.fill();
+  // nity
   ctx.fillStyle = "#F6D58A";
-  for (const a of [-2.4, -1.6, 2.5]) circ(12 * Math.cos(a), hy + 12 * Math.sin(a), 1.1);
-  // okienko z twarzą borsuka (patrzy w stronę myszki)
-  const wx = 4,
-    wy = hy + 1;
-  ctx.fillStyle = "#B77C2E";
-  circ(wx, wy, 9.2);
-  ctx.fillStyle = "#6A5C9E";
-  circ(wx, wy, 7.6);
+  for (const a of [-2.5, 2.6, 1.5]) circ(13.4 * Math.cos(a), hy + 13.4 * Math.sin(a), 1.2);
+  // okienko z twarzą borsuka od przodu (lekko w stronę myszki)
+  const wx = 2.5,
+    wy = hy + 1.5,
+    wr = 10.2;
+  ctx.fillStyle = "#8E5A24";
+  circ(wx, wy, wr + 2);
+  ctx.fillStyle = "#E8B04A";
+  circ(wx, wy, wr + 1);
+  ctx.fillStyle = "#2E2A46";
+  circ(wx, wy, wr);
   ctx.save();
   ctx.beginPath();
-  ctx.arc(wx, wy, 7.6, 0, 6.283);
+  ctx.arc(wx, wy, wr, 0, 6.283);
   ctx.clip();
-  ctx.fillStyle = "#F2EEE6";
-  ell(wx - 1, wy + 1, 7, 6.5);
-  ell(wx + 5, wy + 2.6, 4.6, 3.2);
-  ctx.strokeStyle = "#2E2A36";
-  ctx.lineWidth = 3.4;
-  ctx.lineCap = "round";
-  ctx.beginPath();
-  ctx.moveTo(wx - 8, wy - 2.5);
-  ctx.quadraticCurveTo(wx, wy - 3, wx + 7, wy + 1.4);
-  ctx.stroke();
+  // uszy, biała głowa, czarne pasy przez oczy i biały pas pośrodku – znak rozpoznawczy borsuka
   ctx.fillStyle = "#2E2A36";
-  circ(wx + 9, wy + 2.8, 1.7);
+  circ(wx - 7, wy - 6.5, 3);
+  circ(wx + 7, wy - 6.5, 3);
+  ctx.fillStyle = "#F2EEE6";
+  ell(wx, wy + 0.5, 8.6, 8.4);
+  ctx.fillStyle = "#2E2A36";
+  ell(wx - 3.9, wy - 2.6, 2.7, 6.6, 0.22);
+  ell(wx + 3.9, wy - 2.6, 2.7, 6.6, -0.22);
+  ctx.fillStyle = "#B9B4C4";
+  ell(wx, wy + 5.6, 5.4, 2.6);
+  // oczy: lewe zwykłe, prawe – świecąca lampka jak na mapie
   const blink = !CALM && Math.sin(T * 1.3) > 0.985,
-    lamp = CALM ? 0.8 : 0.6 + 0.4 * Math.sin(3 * T);
-  ctx.fillStyle = `rgba(255,240,170,${lamp})`;
-  ell(wx + 1.6, wy - 1.8, 1.6, blink ? 0.35 : 1.3);
+    lamp = CALM ? 0.85 : 0.65 + 0.35 * Math.sin(3 * T);
+  ctx.fillStyle = "#F2EEE6";
+  ell(wx - 3.6, wy - 0.6, 1.4, blink ? 0.3 : 1.4);
+  ctx.fillStyle = `rgba(255,236,150,${lamp})`;
+  ell(wx + 3.6, wy - 0.6, 1.9, blink ? 0.35 : 1.9);
   if (!blink) {
     ctx.fillStyle = "#2E2A36";
-    circ(wx + 1.9, wy - 1.8, 0.75);
+    circ(wx - 3.5, wy - 0.4, 0.75);
+    circ(wx + 3.7, wy - 0.4, 0.85);
   }
-  ctx.restore();
-  // szyba: odblask
-  ctx.fillStyle = "rgba(210,240,255,.22)";
-  circ(wx, wy, 7.6);
-  ctx.fillStyle = "rgba(255,255,255,.6)";
+  // nos i uśmiech
+  ctx.fillStyle = "#2E2A36";
+  ell(wx, wy + 3.6, 2, 1.4);
+  ctx.fillStyle = "rgba(255,255,255,.5)";
+  circ(wx - 0.6, wy + 3.2, 0.5);
+  ctx.strokeStyle = "#4E4858";
+  ctx.lineWidth = 0.7;
   ctx.beginPath();
-  ctx.arc(wx, wy, 6.2, 3.5, 4.6);
-  ctx.arc(wx, wy, 4.6, 4.6, 3.5, true);
+  ctx.moveTo(wx - 2.2, wy + 6);
+  ctx.quadraticCurveTo(wx, wy + 7.4, wx + 2.2, wy + 6);
+  ctx.stroke();
+  ctx.restore();
+  // szyba: delikatny odblask (twarz ma zostać czytelna)
+  ctx.fillStyle = "rgba(255,255,255,.55)";
+  ctx.beginPath();
+  ctx.arc(wx, wy, wr - 1.2, 3.6, 4.4);
+  ctx.arc(wx, wy, wr - 3, 4.4, 3.6, true);
+  ctx.fill();
+  // kapelusz borsuka na czubku hełmu – grafitowy, z bordową wstążką (jak na mapie i na statku w Krainie kawy)
+  ctx.fillStyle = "#2A2740";
+  ell(0, hy - 13.5, 12, 3);
+  rr(-7.5, hy - 24, 15, 10.5, 4);
+  ctx.fill();
+  ctx.fillStyle = "#8E3A5E";
+  rr(-7.5, hy - 17.5, 15, 2.6, 1);
+  ctx.fill();
+  ctx.fillStyle = "rgba(255,255,255,.14)";
+  rr(-5.5, hy - 23, 3, 5, 1.5);
   ctx.fill();
   ctx.restore();
 }
@@ -286,7 +309,7 @@ function tdVendUI() {
   const s = v.st === "in" ? "Pssst… skórki z głębin?" : "Skórki prosto z wraku!",
     w = ctx.measureText(s).width + 18,
     bx = Math.max(8, Math.min(VW - w - 66, sx - w / 2)), // z prawej są okrągłe przyciski
-    by = Math.max(42, sy - 82 * f.sc);
+    by = Math.max(42, sy - 92 * f.sc);
   ctx.fillStyle = "rgba(40,34,60,.9)";
   rr(bx, by, w, 20, 10);
   ctx.fill();
