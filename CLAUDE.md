@@ -46,7 +46,7 @@ Ten plik czyta Claude na początku pracy. Dzięki niemu otwiera tylko potrzebne 
 | `js/19_wisnia_rysunki.js` | wiśniowy ogród: pasy, wzór seigaiha, wyspy, czerwony most, wiatraczek, klify, boki |
 | `js/20_sklep_mapa.js` | budynek sklepu na mapie, cz. 1: buildShop, rośliny, latarnie, szyldy, wyspa pod sklepem, drobne dekoracje |
 | `js/20b_sklep_budynek.js` | budynek sklepu na mapie, cz. 2: zewnątrz (shopExt), witryna, wnętrze (shopInt), drawShop4 |
-| `js/21_statystyki_skorki.js` | licznik serów i podejść, skórki myszki (SKINS; pole `bio` = skórka tylko u borsuka w danym biomie: lawenda 0, kimono 1, Syrenia łuska `rafa` 2 – wzór w skinOverlay) |
+| `js/21_statystyki_skorki.js` | licznik serów i podejść, skórki myszki (SKINS; pole `bio` = skórka tylko u borsuka w danym biomie: lawenda 0, kimono 1, Syrenia łuska `rafa` 2, kawowe `latte`/`espresso`/`cappuccino` 4; bio 3 nie ma sensu – w grzybach nie ma borsuka) i ich wzory w skinOverlay – flaga w skórce (np. `beans`, `foam`, `melon`, `rainbow`, `bee`, `lady`, `clouds`, `ginger`, `frog`), rysowane w układzie myszki, przycięte do BODY i trzymane z dala od buzi (x < 118). Nowe skórki dopisuj na końcu SKINS |
 | `js/22_borsuk_handlarz.js` | borsuk-handlarz (VENDOR), cz. 1: miejsce na mapie, rysowanie borsuka, okno handlu |
 | `js/22b_borsuk_plaszcz.js` | borsuk-handlarz, cz. 2: płaszcz z sakiewkami (drawCoat) |
 | `js/23_piraci_pagoda.js` | poziomy: piracki i pagoda, stalaktyty, beczki, flaga, brama |

@@ -193,6 +193,132 @@ const SKINS = [
     belly: "#E2F7F2",
     scales: 1,
   },
+  {
+    id: "latte",
+    n: "Latte z serduszkiem",
+    d: "Mleczna kawa z sercem z pianki na grzbiecie. Tylko w Krainie kawy!",
+    p: 260,
+    bio: 4,
+    body: "#D6AE86",
+    ear: "#C79C74",
+    inner: "#F2B3C0",
+    tail: "#B88A62",
+    feet: "#EFC3B0",
+    belly: "#F3E3CC",
+    latte: 1,
+  },
+  {
+    id: "espresso",
+    n: "Espresso",
+    d: "Ciemna jak mocna kawa, w ziarenka. Tylko w Krainie kawy!",
+    p: 280,
+    bio: 4,
+    body: "#6B4430",
+    ear: "#5A3826",
+    inner: "#E8A6A8",
+    tail: "#8C5C42",
+    feet: "#D49C94",
+    belly: "#B98A64",
+    beans: 1,
+  },
+  {
+    id: "cappuccino",
+    n: "Cappuccino",
+    d: "Puszysta pianka posypana kakao. Tylko w Krainie kawy!",
+    p: 300,
+    bio: 4,
+    body: "#A8714E",
+    ear: "#94603F",
+    inner: "#F2B3C0",
+    tail: "#8E5C3E",
+    feet: "#E8B2A6",
+    foam: 1,
+  },
+  {
+    id: "arbuz",
+    n: "Arbuzik",
+    d: "Soczysty miąższ, czarne pestki i zielona skórka na brzuszku.",
+    p: 240,
+    body: "#FF7186",
+    ear: "#F45B73",
+    inner: "#FFC2CF",
+    tail: "#5DB04E",
+    feet: "#FFB0C0",
+    melon: 1,
+  },
+  {
+    id: "tecza",
+    n: "Tęczowa",
+    d: "Biała jak obłok, z tęczą na grzbiecie.",
+    p: 300,
+    body: "#FBF7FF",
+    ear: "#F0E8FA",
+    inner: "#F2B3C0",
+    tail: "#C9A8F0",
+    feet: "#F2B3C0",
+    rainbow: 1,
+  },
+  {
+    id: "pszczolka",
+    n: "Pszczółka",
+    d: "Żółto-czarne paski i przezroczyste skrzydełka. Bzzz!",
+    p: 260,
+    body: "#FFD54A",
+    ear: "#F2C232",
+    inner: "#F7B6CF",
+    tail: "#3E3A48",
+    feet: "#3E3A48",
+    bee: 1,
+  },
+  {
+    id: "biedronka",
+    n: "Biedroneczka",
+    d: "Czerwona w czarne kropki – na szczęście!",
+    p: 240,
+    body: "#E8463E",
+    ear: "#3E3A48",
+    inner: "#6A6474",
+    tail: "#3E3A48",
+    feet: "#3E3A48",
+    lady: 1,
+  },
+  {
+    id: "chmurka",
+    n: "Obłoczek",
+    d: "Błękitne futerko z białymi chmurkami.",
+    p: 220,
+    body: "#BFE3FA",
+    ear: "#A9D6F4",
+    inner: "#F7C6D6",
+    tail: "#9CCBEE",
+    feet: "#F2B3C0",
+    clouds: 1,
+  },
+  {
+    id: "piernik",
+    n: "Piernikowa",
+    d: "Pachnący piernik z lukrem i cukierkowymi guzikami.",
+    p: 280,
+    body: "#C07A45",
+    ear: "#A86636",
+    inner: "#F2B3A6",
+    tail: "#A86636",
+    feet: "#F7E6D2",
+    ginger: 1,
+  },
+  {
+    id: "zabka",
+    n: "Żabka",
+    d: "Zielona w ciemne cętki, z jasnym brzuszkiem. Kum, kum!",
+    p: 220,
+    body: "#8FD27A",
+    ear: "#7CC468",
+    inner: "#F7B6CF",
+    tail: "#6DB35A",
+    feet: "#6DB35A",
+    belly: "#E6F6C8",
+    frog: 1,
+  },
 ];
 let SKIN = "biala",
   SKOWN = { biala: 1 };
@@ -333,6 +459,135 @@ function skinOverlay(t) {
       ctx.lineTo(Math.cos(a) * rr0, Math.sin(a) * rr0);
     }
     (ctx.closePath(), ctx.fill(), (ctx.fillStyle = "#FFD0DC"), circ(0, 0, 1.4), ctx.restore());
+  }
+  // ---------- nowe skórki (2.19): wzory na grzbiecie, z dala od buzi (x < 118) ----------
+  if (t.latte) {
+    // serce z pianki z warstwami jak w latte art
+    (ctx.save(), ctx.clip(BODY));
+    const heart = (x, y, s, c) => {
+      ((ctx.fillStyle = c), ctx.beginPath(), ctx.moveTo(x, y + 0.9 * s));
+      (ctx.bezierCurveTo(x - 1.3 * s, y + 0.1 * s, x - 0.9 * s, y - 0.9 * s, x, y - 0.35 * s), ctx.bezierCurveTo(x + 0.9 * s, y - 0.9 * s, x + 1.3 * s, y + 0.1 * s, x, y + 0.9 * s));
+      (ctx.closePath(), ctx.fill());
+    };
+    ((ctx.fillStyle = "#B88A62"), ell(88, 106, 24, 17));
+    (heart(88, 105, 15, "#FBF3E6"), heart(88, 104, 10, "#D6AE86"), heart(88, 103.5, 6, "#FBF3E6"));
+    ctx.restore();
+  }
+  if (t.beans) {
+    // ziarna kawy: ciemny owal z jasną, wygiętą kreską
+    (ctx.save(), ctx.clip(BODY));
+    for (const [x, y, a] of [
+      [74, 98, 0.5],
+      [96, 92, -0.4],
+      [86, 114, 0.2],
+      [108, 110, 0.9],
+      [70, 122, -0.6],
+    ]) {
+      (ctx.save(), ctx.translate(x, y), ctx.rotate(a), (ctx.fillStyle = "#3E2418"), ell(0, 0, 5, 7));
+      ((ctx.strokeStyle = "#A8774F"), (ctx.lineWidth = 1.4), ctx.beginPath(), ctx.moveTo(0, -5.5), ctx.bezierCurveTo(2.4, -2, -2.4, 2, 0, 5.5), ctx.stroke(), ctx.restore());
+    }
+    ctx.restore();
+  }
+  if (t.foam) {
+    // puszysta pianka na górze grzbietu, posypana kakao
+    (ctx.save(), ctx.clip(BODY), (ctx.fillStyle = "#FFF8EE"));
+    (rr(52, 70, 56, 24, 8), ctx.fill(), [60, 71, 82, 93, 104].forEach((x, i) => circ(x, 94 + (i % 2) * 3, 7)), circ(108, 86, 8));
+    ctx.fillStyle = "#7A4A30";
+    for (const [x, y] of [
+      [70, 86],
+      [80, 82],
+      [92, 88],
+      [102, 84],
+      [76, 94],
+      [110, 92],
+      [88, 96],
+      [66, 92],
+    ])
+      circ(x, y, 1.2);
+    ctx.restore();
+  }
+  if (t.melon) {
+    // zielona skórka arbuza na brzuszku i czarne pestki
+    (ctx.save(), ctx.clip(BODY), (ctx.fillStyle = "#EAF6D6"), ell(108, 140, 62, 16), (ctx.fillStyle = "#5DB04E"), ell(108, 144, 62, 14));
+    ctx.fillStyle = "#3E2A2E";
+    for (const [x, y, a] of [
+      [74, 100, 0.3],
+      [90, 94, -0.2],
+      [104, 102, 0.4],
+      [80, 116, -0.3],
+      [98, 118, 0.2],
+      [68, 118, 0.5],
+    ])
+      ell(x, y, 1.6, 2.8, a);
+    ctx.restore();
+  }
+  if (t.rainbow) {
+    // pastelowa tęcza na grzbiecie
+    (ctx.save(), ctx.clip(BODY), (ctx.lineWidth = 4.6), (ctx.lineCap = "round"));
+    ["#FF9AA8", "#FFC48A", "#FFE88A", "#A8E3A0", "#9CCBF5", "#C4A6F0"].forEach((c, i) => {
+      ((ctx.strokeStyle = c), ctx.beginPath(), ctx.arc(86, 130, 28 - 4.6 * i, Math.PI, 2 * Math.PI), ctx.stroke());
+    });
+    ctx.restore();
+  }
+  if (t.bee) {
+    // szerokie czarne paski i przezroczyste skrzydełka
+    (ctx.save(), ctx.clip(BODY), (ctx.fillStyle = "#3E3A48"));
+    for (const x of [72, 94]) (ctx.save(), ctx.translate(x, 106), ctx.rotate(0.12), ctx.fillRect(-5, -34, 10, 68), ctx.restore());
+    ctx.restore();
+    ((ctx.fillStyle = "rgba(225,244,255,.85)"), ell(84, 80, 11, 6.5, -0.7), (ctx.fillStyle = "rgba(205,232,250,.85)"), ell(72, 86, 9, 5.5, -1));
+  }
+  if (t.lady) {
+    // linia skrzydełek i czarne kropki biedronki
+    (ctx.save(), ctx.clip(BODY), (ctx.strokeStyle = "#2E2A36"), (ctx.lineWidth = 2.4), ctx.beginPath(), ctx.moveTo(108, 84), ctx.quadraticCurveTo(92, 108, 96, 136), ctx.stroke());
+    ctx.fillStyle = "#2E2A36";
+    for (const [x, y, r] of [
+      [78, 98, 5.5],
+      [70, 118, 4.5],
+      [86, 122, 5],
+      [108, 104, 4.5],
+      [112, 124, 4],
+    ])
+      circ(x, y, r);
+    ctx.restore();
+  }
+  if (t.clouds) {
+    // białe chmurki z trzech kółek
+    (ctx.save(), ctx.clip(BODY), (ctx.fillStyle = "#FFFFFF"));
+    for (const [x, y, s] of [
+      [80, 98, 1],
+      [104, 120, 0.8],
+      [66, 122, 0.7],
+    ])
+      (circ(x - 6 * s, y + 2 * s, 5 * s), circ(x, y - 2 * s, 7 * s), circ(x + 7 * s, y + 2 * s, 5 * s), rr(x - 10 * s, y + 1 * s, 20 * s, 6 * s, 3 * s), ctx.fill());
+    ctx.restore();
+  }
+  if (t.ginger) {
+    // falisty lukier i cukierkowe guziki
+    (ctx.save(), ctx.clip(BODY), (ctx.strokeStyle = "#FFF8F0"), (ctx.lineWidth = 2.6), (ctx.lineCap = "round"));
+    for (const y of [88, 128]) {
+      ctx.beginPath();
+      for (let x = 58; x <= 118; x += 2) ctx.lineTo(x, y + 3 * Math.sin((x - 58) / 3.2));
+      ctx.stroke();
+    }
+    [
+      [86, 100, "#E8465A"],
+      [90, 112, "#6CBF5A"],
+      [86, 122, "#F2C14E"],
+    ].forEach(([x, y, c]) => ((ctx.fillStyle = c), circ(x, y, 3.6), (ctx.fillStyle = "rgba(255,255,255,.6)"), circ(x - 1, y - 1, 1.1)));
+    ctx.restore();
+  }
+  if (t.frog) {
+    // ciemniejsze cętki żabki
+    (ctx.save(), ctx.clip(BODY), (ctx.fillStyle = "#5FA94E"));
+    for (const [x, y, r] of [
+      [76, 96, 5],
+      [96, 92, 3.5],
+      [88, 110, 4.5],
+      [70, 116, 3.5],
+      [108, 106, 3],
+    ])
+      circ(x, y, r);
+    ctx.restore();
   }
   if (t.panda) {
     // czarna łatka wokół oka i czarne „siodełko” na plecach
