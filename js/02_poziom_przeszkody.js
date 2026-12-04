@@ -480,8 +480,12 @@ const cheeses = [
     ["gl_korona", "Korona grzybni", "l", "sporecrown", ["#F59AD0", "#8FE6F2", "#FFD45E"], "Za 500 pięter w Grzybnej nieskończoności.", 1],
     // Czapki z Krainy kawy (7. pole = 1: tylko za ukończone etapy – KW_HATS w 47_kawa_dane.js)
     ["kw_filizanka", "Filiżankowy kapelusik", "r", "cupcap", ["#FFF6EE", "#D2704F", "#A8693F"], "Za Plantację kawy w Krainie kawy.", 1],
+    ["kw_pianka", "Różowa pianka", "r", "cream", ["#FFE3EE", "#F5A9C6", "#8FD9F0"], "Za Waflowe kaskady w Krainie kawy.", 1],
     ["kw_smietanka", "Bita śmietanka", "e", "cream", ["#FFF6EC", "#EBD4C4", "#E8455A"], "Za Karmelową rzekę w Krainie kawy.", 1],
+    ["kw_zebatka", "Mosiężny kapelusik", "e", "cupcap", ["#C4ACF6", "#E1A146", "#7A5DC6"], "Za Fabrykę ekspresów w Krainie kawy.", 1],
     ["kw_korona", "Korona Króla Cappuccino", "l", "capcrown", ["#FFD45E", "#E3A52C", "#F6EEE4"], "Za Latte nocą w Krainie kawy.", 1],
+    ["kw_latte", "Latte z serduszkiem", "e", "cupcap", ["#FFF1DE", "#B47E56", "#E8505F"], "Za Karmelową rzekę bez utraty serca w Krainie kawy.", 1],
+    ["kw_espresso", "Korona Podwójnego espresso", "l", "capcrown", ["#6A3C27", "#E1A146", "#FFF1DE"], "Za Latte nocą w trybie Podwójne espresso.", 1],
   ],
   HD = {};
 HDB.forEach((t) => (HD[t[0]] = { id: t[0], n: t[1], r: t[2], t: t[3], c: t[4], d: t[5], td: t[6] }));

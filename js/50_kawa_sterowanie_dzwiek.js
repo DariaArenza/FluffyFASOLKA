@@ -29,11 +29,16 @@ function kwKey(e, down) {
     ("Escape" === c || "KeyP" === c) && (e.preventDefault(), openMenu("pause"));
   } else if ("select" === KW.mode) {
     const n = +e.key;
-    n >= 1 && n <= KW_STAGES.length && n <= KWS.unl && (e.preventDefault(), kwStart(n - 1));
-    ("Enter" === c || "Space" === c) && (e.preventDefault(), kwStart(Math.min(KWS.unl, KW_STAGES.length) - 1));
+    const H = KWS.hm && KWS.won.some(Boolean),
+      ok = (i) => (H ? !!KWS.won[i] : i < KWS.unl);
+    n >= 1 && n <= KW_STAGES.length && ok(n - 1) && (e.preventDefault(), kwStart(n - 1, { hard: H }));
+    ("Enter" === c || "Space" === c) && (e.preventDefault(), kwStart(H ? Math.max(0, KWS.won.length - 1) : Math.min(KWS.unl, KW_STAGES.length) - 1, { hard: H }));
+    // H – przełącza tryb Podwójne espresso
+    "KeyH" === c && KWS.won.some(Boolean) && (e.preventDefault(), (KWS.hm = KWS.hm ? 0 : 1), kwSave());
     "Escape" === c && (e.preventDefault(), openMenu("start"));
   } else if (KW.res && KW.res.t > 0.9) {
-    ("Enter" === c || "Space" === c) && (e.preventDefault(), kwStart(KW.lv));
+    ("Enter" === c || "Space" === c) && (e.preventDefault(), kwStart(KW.lv, { hard: KW.hard }));
+    "KeyB" === c && KW.res.atBoss && (e.preventDefault(), kwStart(KW.lv, { hard: KW.hard, boss: 1, lv: KW.res.wlv }));
     ("Escape" === c || "KeyM" === c) && (e.preventDefault(), kwToSelect(), openMenu("start"));
   }
 }
@@ -54,7 +59,7 @@ function kwMenuInfo() {
       KW_HATS.map((h) => `<div class="srow${HS.disc[h.id] ? " ok" : ""}"><span>🎩</span>${HD[h.id] ? HD[h.id].n : h.id}<b>${HS.disc[h.id] ? "✓" : "–"}</b></div>`).join("")));
   $("mkeys").innerHTML = isTouch
     ? "Przesuwaj palcem – statek leci za nim i sam strzela<br>Przycisk z filiżanką w rogu – Wybuch espresso"
-    : "← → ↑ ↓ lub WASD (albo przeciągnij myszą) – lot · statek strzela sam<br>Spacja lub E – Wybuch espresso · Esc lub P – menu";
+    : "← → ↑ ↓ lub WASD (albo przeciągnij myszą) – lot · statek strzela sam<br>Spacja lub E – Wybuch espresso · Esc lub P – menu<br>Wybór etapu: H – tryb Podwójne espresso · po porażce przy bossie B – od bossa";
 }
 // ---------- dźwięki ----------
 const KWsfxT = {};
@@ -148,11 +153,14 @@ const kwMf = (m) => 440 * Math.pow(2, (m - 69) / 12),
     bbass: [[38, 0, 38, 45, 38, 0, 45, 43], [34, 0, 34, 41, 34, 0, 41, 38], [31, 0, 31, 38, 31, 0, 38, 41], [33, 0, 33, 40, 33, 0, 37, 40]],
     bmel: [[74, 0, 77, 0, 81, 0, 79, 77], [74, 0, 70, 0, 74, 77, 0, 0], [79, 0, 77, 74, 0, 70, 0, 74], [73, 0, 76, 0, 79, 0, 81, 0]],
   };
+// każdy etap ma własną tonację, tempo i barwę melodii (KW_MUS w 47); nocą dzwoneczki
 function kwMusicTick() {
   if (!AC || !musicOn) return;
   const play = "play" === KW.mode,
     boss = play && KW.wave >= KW_WAVES,
-    st = boss ? 0.2 : play ? 0.25 : 0.29;
+    M = KW_MUS[play ? KW.lv : KWBG.si] || KW_MUS[0],
+    tr = M.tr,
+    st = boss ? 0.2 : play ? M.st : 0.29;
   for (; nextNote < AC.currentTime + 0.3;) {
     const c = nextNote,
       o = step % 8,
@@ -162,11 +170,13 @@ function kwMusicTick() {
       m = (boss ? KWM.bmel : KWM.mel)[bar][o],
       sw = o % 2 ? st * 0.16 : 0; // swing: druga ósemka trochę później
     if (!musOff) {
-      b && noteAt(kwMf(b), c + sw, st * 1.6, 0.07, "triangle", 0, musBus, 0.006);
+      b && noteAt(kwMf(b + tr), c + sw, st * 1.6, 0.07, "triangle", 0, musBus, 0.006);
       // „rhodes”: akord na raz i na „i” po trzech
-      (o === 0 || o === 3 || (boss && o === 6)) && ch.forEach((f) => (noteAt(kwMf(f), c + sw, st * 2.4, 0.016, "sine", 0, musBus, 0.01), noteAt(kwMf(f + 12), c + sw, st * 1.2, 0.005, "triangle", 0, musBus, 0.01)));
+      (o === 0 || o === 3 || (boss && o === 6)) && ch.forEach((f) => (noteAt(kwMf(f + tr), c + sw, st * 2.4, 0.016, "sine", 0, musBus, 0.01), noteAt(kwMf(f + tr + 12), c + sw, st * 1.2, 0.005, "triangle", 0, musBus, 0.01)));
+      // dzwoneczki: górny dźwięk akordu dwie oktawy wyżej, cicho
+      M.bell && !boss && (o === 0 || o === 5) && noteAt(kwMf(ch[3] + tr + 24), c + sw, st * 2, 0.007, "sine", 0, musBus, 0.004);
       // melodia w drugiej połowie pętli (żeby się nie nudziła)
-      m && (Math.floor(step / 32) % 2 || boss) && (noteAt(kwMf(m), c + sw, st * 1.4, 0.03, "sine", 0, musBus, 0.004), noteAt(kwMf(m + 12), c + sw, st * 0.6, 0.008, "triangle", 0, musBus, 0.004));
+      m && (Math.floor(step / 32) % 2 || boss) && (noteAt(kwMf(m + tr), c + sw, st * 1.4, "square" === M.lead ? 0.012 : 0.03, boss ? "sine" : M.lead, 0, musBus, 0.004), noteAt(kwMf(m + tr + 12), c + sw, st * 0.6, 0.008, "triangle", 0, musBus, 0.004));
       // miotełki i stopa
       if (play) {
         noiseHit(c + sw, 0.06, 6500, o % 2 ? 0.01 : 0.016, musBus, "highpass");

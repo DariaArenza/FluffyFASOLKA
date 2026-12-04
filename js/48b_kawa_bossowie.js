@@ -12,8 +12,9 @@ const KW_BOSS = {
   krol: { n: "Król Cappuccino", hp: 260, hw: 56, hh: 52, cd: 2, att: [["wall", "cups"], ["cups", "spiral", "wall"], ["spiral2", "cups", "wall", "minions"]], min: "duch" },
 };
 function kwBossStart(k) {
-  const D = KW_BOSS[k];
-  KW.boss = { k, n: D.n, x: VW / 2, y: -140, by: Math.min(190, VH * 0.24), hp: D.hp, max: D.hp, hw: D.hw, hh: D.hh, ph: 0, t: 0, at: 2.2, ent: 2.2, act: null, ai: 0, hit: 0, mx: 0, dmgB: 0, dead: 0 };
+  const D = KW_BOSS[k],
+    hp = Math.round(D.hp * (KW.hard ? KW_HARD.boss : 1));
+  KW.boss = { k, n: D.n, x: VW / 2, y: -140, by: Math.min(190, VH * 0.24), hp, max: hp, hw: D.hw, hh: D.hh, ph: 0, t: 0, at: 2.2, ent: 2.2, act: null, ai: 0, hit: 0, mx: 0, dmgB: 0, dead: 0 };
 }
 function kwBossHit(d) {
   const B = KW.boss;
@@ -153,7 +154,8 @@ function kwBossUpd(dt) {
     return;
   }
   if (B.ent > 0) {
-    B.ent -= dt;
+    // po wejściu ent musi być równe 0 (nie ujemne), bo trafienia sprawdzają !B.ent
+    (B.ent -= dt) <= 0 && (B.ent = 0);
     B.y = B.by - 260 * Math.pow(Math.max(0, B.ent) / 2.2, 2);
     return;
   }
