@@ -397,3 +397,97 @@ function buzz(t) {
     navigator.vibrate && navigator.vibrate(t);
   } catch (t) {}
 }
+// ---------- instrumenty dla muzyki trybów (kawa, twierdza) ----------
+// mF – numer MIDI na Hz; wszystkie grają na musBus
+const mF = (m) => 440 * Math.pow(2, (m - 69) / 12);
+// szarpnięcie/klawisz: oscylator przez filtr dolnoprzepustowy, który szybko się zamyka (jasny atak, miękki ogon)
+function mPluck(f, t, d, v, type, fc, q) {
+  if (!AC) return;
+  const o = AC.createOscillator(),
+    flt = AC.createBiquadFilter(),
+    g = AC.createGain();
+  o.type = type || "sawtooth";
+  o.frequency.setValueAtTime(f, t);
+  flt.type = "lowpass";
+  flt.Q.value = q || 1;
+  flt.frequency.setValueAtTime(fc || 3000, t);
+  flt.frequency.exponentialRampToValueAtTime(Math.max(120, (fc || 3000) * 0.18), t + d);
+  g.gain.setValueAtTime(1e-4, t);
+  g.gain.exponentialRampToValueAtTime(v, t + 0.006);
+  g.gain.exponentialRampToValueAtTime(1e-4, t + d);
+  o.connect(flt);
+  flt.connect(g);
+  g.connect(musBus);
+  o.start(t);
+  o.stop(t + d + 0.05);
+}
+// głos prowadzący: lekki podjazd do dźwięku, vibrato po chwili, filtr – brzmi jak gwizdek/trąbka z tłumikiem
+function mLead(f, t, d, v, type, fc) {
+  if (!AC) return;
+  const o = AC.createOscillator(),
+    lfo = AC.createOscillator(),
+    lg = AC.createGain(),
+    flt = AC.createBiquadFilter(),
+    g = AC.createGain();
+  o.type = type || "square";
+  o.frequency.setValueAtTime(f * 0.985, t);
+  o.frequency.exponentialRampToValueAtTime(f, t + 0.05);
+  lfo.frequency.value = 5.6;
+  lg.gain.setValueAtTime(0, t);
+  lg.gain.linearRampToValueAtTime(f * 0.012, t + Math.min(0.35, d * 0.7));
+  lfo.connect(lg);
+  lg.connect(o.frequency);
+  flt.type = "lowpass";
+  flt.frequency.value = fc || 2400;
+  flt.Q.value = 2;
+  g.gain.setValueAtTime(1e-4, t);
+  g.gain.exponentialRampToValueAtTime(v, t + 0.018);
+  g.gain.setValueAtTime(v, t + d * 0.6);
+  g.gain.exponentialRampToValueAtTime(1e-4, t + d);
+  o.connect(flt);
+  flt.connect(g);
+  g.connect(musBus);
+  o.start(t);
+  lfo.start(t);
+  o.stop(t + d + 0.05);
+  lfo.stop(t + d + 0.05);
+}
+// marimba: drewniany ton z krótkim „stuknięciem” czterech oktaw wyżej
+function mMarimba(f, t, v, d) {
+  noteAt(f, t, d || 0.35, v, "sine", 0, musBus, 0.003);
+  noteAt(f * 4, t, 0.05, v * 0.35, "sine", 0, musBus, 0.001);
+}
+// steel drum: podstawa + oktawa + lekko rozstrojona duodecyma, krótki zjazd wysokości na ataku
+function mPan(f, t, v, d) {
+  d = d || 0.5;
+  noteAt(f * 1.012, t, d, v, "sine", f, musBus, 0.004);
+  noteAt(f * 2, t, d * 0.7, v * 0.45, "sine", 0, musBus, 0.004);
+  noteAt(f * 3.02, t, d * 0.35, v * 0.22, "sine", 0, musBus, 0.003);
+  noteAt(f * 4.6, t, 0.06, v * 0.12, "triangle", 0, musBus, 0.001);
+}
+// bas: piłokształtny przez filtr, krótki „puk” filtra – sprężysty
+function mBass(f, t, d, v, fc) {
+  mPluck(f, t, d, v, "sawtooth", fc || 700, 3);
+  noteAt(f, t, d, v * 0.7, "sine", 0, musBus, 0.005);
+}
+// perkusja
+function mKick(t, v) {
+  noteAt(150, t, 0.22, v, "sine", 42, musBus, 0.002);
+  noiseHit(t, 0.015, 3000, v * 0.25, musBus);
+}
+function mSnare(t, v) {
+  noiseHit(t, 0.15, 1900, v, musBus);
+  noteAt(210, t, 0.08, v * 0.7, "triangle", 150, musBus, 0.002);
+}
+function mHat(t, v, open) {
+  noiseHit(t, open ? 0.2 : 0.035, 8000, v, musBus, "highpass");
+}
+// bongos/kongi: sinus ze zjazdem wysokości
+function mBongo(t, v, hi) {
+  const f = hi ? 420 : 300;
+  noteAt(f, t, 0.13, v, "sine", f * 0.75, musBus, 0.002);
+}
+// zagraj frazę z taktu: lista [krok, MIDI, długość w krokach]; fn(f, t, d)
+function mPhrase(bar, o, fn, t, s16) {
+  for (const n of bar) n[0] === o && fn(mF(n[1]), t, n[2] * s16);
+}
