@@ -1,7 +1,8 @@
 // 27_podwodna_sterowanie.js — Podwodna twierdza: dotyk i klawiatura (tdTap, tdKey), menu budowy i ulepszeń, opis w menu gry,
 // dźwięki (tdSfx), podwodna muzyka (tdMusicTick) i szum wody (tdAmbTick)
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
-function tdTowerInfo(k, lv) {
+// Statystyki wieży słowami (pełny opis po rozwinięciu chmurki)
+function tdTowerStats(k, lv) {
   const t = TD_TOWERS[k],
     v = (key) => t[key][lv],
     pc = (f) => Math.round(100 - 100 * f),
@@ -17,9 +18,7 @@ function tdTowerInfo(k, lv) {
       lm: () => `Obrażenia ${v("dmg")} · przeskakuje na ${v("chain")} cele · zasięg: ${rg()}`,
       lod: () => `Obrażenia ${v("dmg")} · zamraża na ${v("frz")} s · zasięg ${v("rng")}`,
     }[k];
-  // Zapowiedź najbliższej umiejętności (3. i 5. poziom)
-  const next = t.lv3 && lv < 2 ? `Na 3. poziomie: ${t.lv3}.` : t.lv5 && lv < 4 ? `Na 5. poziomie: ${t.lv5}.` : "";
-  return t.d + " " + (stats ? stats() : `Obrażenia ${v("dmg")} · zasięg: ${rg()} · co ${v("rate")} s`) + "." + (next ? " " + next : "");
+  return stats ? stats() : `Obrażenia ${v("dmg")} · zasięg: ${rg()} · co ${v("rate")} s`;
 }
 // Pozycje n przycisków na łuku nad (albo pod, przy górnej krawędzi) kręgiem; cały łuk przesuwa się, żeby zmieścić się na ekranie
 function tdArc(x, y, n) {
@@ -50,11 +49,11 @@ function tdOpen(kind, x, y, ref) {
         okf: () => TD.coins >= t.cost,
         act: 1,
         btn: "Zbuduj · " + t.cost,
-        info: [t.n + " wieża", tdTowerInfo(id, 0)],
+        info: { t: t.n + " wieża", k: id, lv: 0 },
         fn: () => tdBuild(x, y, id),
       };
     });
-    m.info = ["Kamienny krąg", "Wybierz wieżę. Dotknij jej jeszcze raz albo przycisku, aby zbudować."];
+    m.info = { t: "Kamienny krąg", x: "Wybierz wieżę. Dotknij jej jeszcze raz albo przycisku, aby zbudować." };
   } else if (kind === "tower") {
     const w = ref,
       t = TD_TOWERS[w.k],
@@ -63,7 +62,7 @@ function tdOpen(kind, x, y, ref) {
       pos = tdArc(x, y, (up ? 1 : 0) + (mix ? 1 : 0) + 1),
       back = tdRefund(w);
     let slot = 0;
-    m.info = [`${t.n} · poziom ${w.lv + 1}/${TD_LVMAX}`, (t.farm ? "" : `Pokonane stwory: ${w.kills || 0}. `) + tdTowerInfo(w.k, w.lv)];
+    m.info = { t: `${t.n} · poziom ${w.lv + 1}/${TD_LVMAX}`, k: w.k, lv: w.lv, kills: t.farm ? undefined : w.kills || 0 };
     if (up)
       m.opts.push({
         id: "up",
@@ -73,8 +72,8 @@ function tdOpen(kind, x, y, ref) {
         cost: up[0] + (up[1] ? "+" + up[1] + "◆" : ""),
         okf: () => TD.coins >= up[0] && TD.en >= up[1],
         act: 1,
-        btn: "Ulepsz",
-        info: [`Ulepsz do poziomu ${w.lv + 2}/${TD_LVMAX}`, `Koszt: ${up[0]} monet${up[1] ? ` i ${up[1]} energii` : ""}. ` + tdTowerInfo(w.k, w.lv + 1)],
+        btn: "Ulepsz · " + up[0] + (up[1] ? " +" + up[1] + "◆" : ""),
+        info: { t: `Ulepsz do poziomu ${w.lv + 2}/${TD_LVMAX}`, k: w.k, lv: w.lv + 1, up: 1 },
         fn: () => tdUpgrade(w),
       });
     if (mix) {
@@ -89,15 +88,16 @@ function tdOpen(kind, x, y, ref) {
         cost: TD_MERGE + "◆",
         okf: () => TD.en >= TD_MERGE && near.length > 0,
         act: 1,
-        btn: "Połącz",
-        info: [
-          "Połącz z sąsiednią wieżą",
+        btn: "Połącz · " + TD_MERGE + "◆",
+        info: {
+          t: "Połącz z sąsiednią wieżą",
+          x:
           near.length
             ? `Za ${TD_MERGE}◆ dwie wieże na poziomie ${w.lv + 1} zmutują w nową na poziomie ${w.lv + 1}. Z: ` + res.join(" · ")
             : around.length
               ? `Łączyć można tylko wieże na tym samym poziomie. Ulepsz sąsiednią wieżę do poziomu ${w.lv + 1} (albo tę do jej poziomu).`
               : `Postaw obok drugą wieżę na tym samym poziomie – za ${TD_MERGE}◆ zmutują w nową, silniejszą.`,
-        ],
+        },
         fn: () => tdMergeStart(w),
       });
     }
@@ -110,7 +110,7 @@ function tdOpen(kind, x, y, ref) {
       cost: "+" + back,
       act: 1,
       btn: "Sprzedaj · " + back,
-      info: ["Sprzedaj wieżę", back === w.spent ? `Postawiona w tej przerwie – odzyskasz wszystkie ${back} monet.` : `Odzyskasz ${back} monet. Krąg znów będzie wolny.`],
+      info: { t: "Sprzedaj wieżę", x: back === w.spent ? `Postawiona w tej przerwie – odzyskasz wszystkie ${back} monet.` : `Odzyskasz ${back} monet. Krąg znów będzie wolny.` },
       fn: () => tdSell(w),
     });
   } else {
@@ -138,8 +138,8 @@ function tdOpen(kind, x, y, ref) {
         () => tdBuyMine(ref),
       ],
     }[kind];
-    m.info = [title, text];
-    m.opts.push({ hidden: 1, x, y, act: 1, btn, okf, info: [title, text], fn });
+    m.info = { t: title, x: text };
+    m.opts.push({ hidden: 1, x, y, act: 1, btn, okf, info: m.info, fn });
     m.pick = 0;
   }
   TD.menu = m;

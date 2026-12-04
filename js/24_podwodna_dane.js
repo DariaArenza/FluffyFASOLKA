@@ -46,6 +46,7 @@ const TD_TOWERS = {
   // Kryształowa – szybkostrzelna. Celuje w stwora najbliżej kryształu. Słaba na pancerz (małe trafienia).
   kr: {
     n: "Kryształowa",
+    r: "Szybkostrzelna – celuje w stwory najbliżej kryształu.", // krótka rola w chmurce opisu
     d: "Szybkie strzały w stwory najbliżej kryształu. Świetna na ławice i węgorze, słaba na pancerz krabów.",
     cost: 45,
     up: [
@@ -64,6 +65,7 @@ const TD_TOWERS = {
   // Koralowa – moździerz. Celuje tam, gdzie stworów jest najwięcej, wolno, ale mocno w obszarze.
   ko: {
     n: "Koralowa",
+    r: "Moździerz – trafia tam, gdzie stworów jest najwięcej.", // krótka rola w chmurce opisu
     d: "Ciężkie kolczaste nasiona spadają tam, gdzie stworów jest najwięcej, i ranią wszystkie wokół.",
     cost: 60,
     up: [
@@ -83,6 +85,7 @@ const TD_TOWERS = {
   // Bąbelkowa – wsparcie. Wybiera stwory jeszcze niespowolnione.
   ba: {
     n: "Bąbelkowa",
+    r: "Wsparcie – zamyka stwory w bańce i je spowalnia.", // krótka rola w chmurce opisu
     d: "Zamyka w bańce stwory, które jeszcze nie są spowolnione. Prawie nie rani – pomaga innym wieżom.",
     cost: 40,
     up: [
@@ -104,6 +107,7 @@ const TD_TOWERS = {
   // Strażnica – armata. Strzela na całą mapę (TD_ALL), rzadko i bardzo mocno w najsilniejszego stwora; wybuch rani też stwory obok.
   st: {
     n: "Strażnica",
+    r: "Armata – strzela w najsilniejszego stwora na całej mapie.", // krótka rola w chmurce opisu
     d: "Armata: strzela na całą mapę w najsilniejszego stwora. Rzadko, ale bardzo mocno – wybuch rani też stwory tuż obok.",
     cost: 85,
     up: [
@@ -123,6 +127,7 @@ const TD_TOWERS = {
   },
   fa: {
     n: "Perłopław",
+    r: "Farma – w czasie fali hoduje energię ◆.", // krótka rola w chmurce opisu
     d: "Farma kryształków: nie strzela, ale w czasie fali wyhodowuje energię ◆.",
     cost: 50,
     farm: 1,
@@ -140,6 +145,7 @@ const TD_TOWERS = {
   // ---------- mutacje (łączenie dwóch sąsiednich wież za TD_MERGE energii) ----------
   dia: {
     n: "Diamentowa iglica",
+    r: "Mutacja: super-snajper na całą mapę.", // krótka rola w chmurce opisu
     d: "Mutacja: super-snajper. Największe obrażenia w grze, strzela na całą mapę, zawsze przebija pancerz, a diament rozpryskuje się na stwory obok.",
     mut: 1,
     up: [
@@ -155,6 +161,7 @@ const TD_TOWERS = {
   },
   uk: {
     n: "Parzący ukwiał",
+    r: "Mutacja: pociski zatruwają stwory.", // krótka rola w chmurce opisu
     d: "Mutacja: pociski w obszarze zatruwają stwory – tracą zdrowie jeszcze przez 3 s.",
     mut: 1,
     up: [
@@ -171,6 +178,7 @@ const TD_TOWERS = {
   },
   wir: {
     n: "Wir",
+    r: "Mutacja: wir rani i spowalnia wszystko wokół.", // krótka rola w chmurce opisu
     d: "Mutacja: co chwilę wiruje woda – rani wszystkie stwory w zasięgu (także meduzy) i je spowalnia.",
     mut: 1,
     up: [
@@ -187,6 +195,7 @@ const TD_TOWERS = {
   },
   lm: {
     n: "Latarnia morska",
+    r: "Mutacja: promień przeskakuje między stworami.", // krótka rola w chmurce opisu
     d: "Mutacja: promień światła sięga całej mapy i przeskakuje między kilkoma stworami naraz.",
     mut: 1,
     up: [
@@ -202,6 +211,7 @@ const TD_TOWERS = {
   },
   lod: {
     n: "Lodowy kryształ",
+    r: "Mutacja: odłamek na chwilę zamraża stwora.", // krótka rola w chmurce opisu
     d: "Mutacja: lodowy odłamek na chwilę zamraża stwora (wielką płaszczkę tylko spowalnia).",
     mut: 1,
     up: [
