@@ -850,3 +850,124 @@
   --pAc: #b07a52;
   --pLn: rgba(170, 120, 80, 0.16);
 }
+
+/* Okienka jako książki ze stronami (55_ksiazki_strony.js): Garderoba, sklep wiewiórki, Ustawienia, #bestP, #kwiP.
+   Okładka i kartka jak w Zasadach gry (.card.rbook, .rpaper), strzałki i kropki .rnav. */
+/* Wysokie okienko zaczyna się od góry ekranu (przy align-items: center góra była ucięta i nie dało się do niej przewinąć) */
+.ovl {
+  align-items: flex-start;
+}
+.ovl > * {
+  margin: auto;
+}
+#ov {
+  align-items: flex-start;
+  overflow: auto;
+  padding: 34px 0;
+  box-sizing: border-box;
+}
+#ov > .card {
+  margin: auto;
+}
+.pgHid {
+  display: none !important;
+}
+.pbook .rpaper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pbook .rpaper .rnav {
+  margin-top: 0;
+}
+.pbook .rhead {
+  margin-bottom: 0;
+}
+.pbook .wgrid {
+  margin-top: 0;
+  align-content: start;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+.pbook .wcell {
+  min-width: 0;
+}
+.pbook .wcell canvas {
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 84 / 70;
+}
+.pbook #shopBody {
+  max-height: none;
+  overflow: visible;
+}
+.pbook .rpaper input[type="range"] {
+  touch-action: none;
+}
+#setBox {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+}
+.pgDots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+.pgDots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 4px;
+  background: var(--pAc);
+  opacity: 0.3;
+  transition: width 0.2s;
+}
+.pgDots i.on {
+  width: 18px;
+  opacity: 1;
+}
+.pgN {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--pTi);
+}
+.pgFN {
+  animation: pgInN 0.28s ease-out;
+}
+.pgFP {
+  animation: pgInP 0.28s ease-out;
+}
+@keyframes pgInN {
+  from {
+    opacity: 0;
+    translate: 24px 0;
+  }
+}
+@keyframes pgInP {
+  from {
+    opacity: 0;
+    translate: -24px 0;
+  }
+}
+#bestP,
+#kwiP {
+  --pAc: var(--pc);
+  --covD: #6b56b0;
+  --pTi: var(--tx);
+  --pLn: var(--bd);
+}
+#kwiP {
+  --covD: #94591f;
+}
+#bestP .rnav,
+#kwiP .rnav {
+  touch-action: manipulation;
+}
+#bestP .rarw,
+#kwiP .rarw {
+  width: 40px;
+  height: 32px;
+  border-radius: 12px;
+}

@@ -157,6 +157,7 @@ let popupOpen = !1;
 function showPop(t) {
   ((popupOpen = !0),
     ($(t).style.display = "flex"),
+    "function" == typeof pgOpenFor && pgOpenFor(t),
     (K.left = K.right = K.jump = 0),
     ptr.clear(),
     recomputeTouch());
@@ -343,7 +344,8 @@ function renderShop() {
       ((l.className = "keys"),
         (l.style.cssText = "background:#E6F6E2;color:#3E7A3A;border-radius:12px;padding:8px;font-weight:800"),
         (l.textContent = `✓ Kupiono: ${t}! Ulepszenie jest włączone.`),
-        $("shopBody").prepend(l));
+        $("shopBody").prepend(l),
+        pgLay("shop", 0));
     }),
     x.appendChild(n),
     x.appendChild(s));

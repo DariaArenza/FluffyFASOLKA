@@ -175,12 +175,11 @@ function kwInfoTick() {
   const key = [KWinfo.tab, KW.lv, KW.wave, KW.pl.lv, KW.beans, KW.maxB, KW.pow, !!KW.boss].join(":");
   if (key === KWinfo.key) return;
   KWinfo.key = key;
-  const sc = p.scrollTop;
   const sub = `${KW.st.n}${KW.hard ? " · Podwójne espresso" : ""} · fala ${Math.max(1, KW.wave)}/${KW_WAVES}`;
-  p.innerHTML = `<div class="bHead"><b>${KWinfo.tab ? "Stwory" : "Broń"}</b><span><i>${sub}</i></span><button id="kwiX" aria-label="Zamknij">✕</button></div>${kwInfoTabs()}<div class="bPause">⏸ Gra stoi, dopóki czytasz – dotknij gry, żeby wrócić</div>${KWinfo.tab ? kwInfoEnHTML() : kwInfoGunHTML()}`;
-  p.scrollTop = sc;
+  p.innerHTML = `<div class="bHead"><b>${KWinfo.tab ? "Stwory" : "Broń"}</b><span><i>${sub}</i></span><button id="kwiX" aria-label="Zamknij">✕</button></div>${kwInfoTabs()}<div class="bPause">⏸ Gra stoi, dopóki czytasz – dotknij gry, żeby wrócić</div><div id="kwiBox" class="pgBox">${KWinfo.tab ? kwInfoEnHTML() : kwInfoGunHTML()}</div><div class="rnav" id="kwiNav"></div>`;
+  pgLay("kwi", 1); // strony zamiast przewijania (55)
   $("kwiX").onclick = () => ((KWinfo.open = false), kwInfoTick());
-  for (const t of p.querySelectorAll(".bTabs button")) t.onclick = () => ((KWinfo.tab = +t.dataset.t), kwInfoTick(), (p.scrollTop = 0));
+  for (const t of p.querySelectorAll(".bTabs button")) t.onclick = () => ((KWinfo.tab = +t.dataset.t), kwInfoTick());
 }
 (() => {
   const b = $("kwiBtn"),
