@@ -221,6 +221,7 @@ function tdKey(e) {
     }
     return;
   }
+  if (k === "KeyE" && tdVendReady()) return (e.preventDefault(), void tdVendDeal()); // handel z borsukiem (56)
   if (k === "Space" || k === "Enter") {
     e.preventDefault();
     if (TD.menu && TD.menu.pick >= 0) tdDoPick();
