@@ -78,7 +78,8 @@ function tdOpen(kind, x, y, ref) {
       });
     if (mix) {
       const near = tdMergeNear(w),
-        res = [...new Set(near.map((o) => TD_TOWERS[o.k].n + " " + (o.lv + 1) + " → " + TD_TOWERS[tdMixOf(w.k, o.k)].n + " " + (tdMergeLv(w, o) + 1)))];
+        around = tdMergeAround(w),
+        res = [...new Set(near.map((o) => TD_TOWERS[o.k].n + " → " + TD_TOWERS[tdMixOf(w.k, o.k)].n))];
       m.opts.push({
         id: "mix",
         ico: "✦",
@@ -92,8 +93,10 @@ function tdOpen(kind, x, y, ref) {
           t: "Połącz z sąsiednią wieżą",
           x:
           near.length
-            ? `Za ${TD_MERGE}◆ dwie sąsiednie wieże zmutują w nową (poziom = średnia, w górę). Z: ` + res.join(" · ")
-            : `Postaw obok drugą wieżę – za ${TD_MERGE}◆ zmutują w nową, silniejszą.`,
+            ? `Za ${TD_MERGE}◆ dwie wieże na poziomie ${w.lv + 1} zmutują w nową na poziomie ${w.lv + 1}. Z: ` + res.join(" · ")
+            : around.length
+              ? `Łączyć można tylko wieże na tym samym poziomie. Ulepsz sąsiednią wieżę do poziomu ${w.lv + 1} (albo tę do jej poziomu).`
+              : `Postaw obok drugą wieżę na tym samym poziomie – za ${TD_MERGE}◆ zmutują w nową, silniejszą.`,
         },
         fn: () => tdMergeStart(w),
       });

@@ -69,7 +69,7 @@ function tdDrawRange() {
       ctx.beginPath();
       ctx.ellipse(b.x, b.y, 18 + 2 * p, 8 + p, 0, 0, 6.283);
       ctx.stroke();
-      const name = TD_TOWERS[tdMixOf(a.k, b.k)].n + " " + (tdMergeLv(a, b) + 1),
+      const name = TD_TOWERS[tdMixOf(a.k, b.k)].n,
         tw = ctx.measureText(name).width + 10;
       ctx.fillStyle = "rgba(255,253,248,.92)";
       rr(b.x - tw / 2, b.y + 9, tw, 13, 6.5);
