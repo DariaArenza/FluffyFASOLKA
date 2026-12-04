@@ -502,7 +502,7 @@ function openSave(t) {
 // Okrągły krzyżyk ✕ w prawym górnym rogu okienek – klika ich przycisk „Zamknij”/„Wróć” (ta sama logika zamykania)
 ["setClose", "rapClose", "wardClose", "phClose", "rulesClose", "saveClose", "albClose", "shopClose"].forEach((id) => {
   const b = $(id),
-    c = b && b.closest(".card, .page");
+    c = b && b.closest(".card, .book");
   if (!c) return;
   const x = document.createElement("button");
   ((x.className = "cardX"),
