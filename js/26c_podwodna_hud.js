@@ -589,6 +589,7 @@ function tdWavePreview(y) {
 function tdMenuDraw(f) {
   const m = TD.menu;
   if (!m) return;
+  m.kind === "pad" && tdDiver(f, m); // wiewiórka-nurek pośrodku łuku z wieżami (26d)
   m.opts.forEach((o, i) => {
     o.ok = o.okf ? o.okf() : true;
     if (o.hidden) return;
