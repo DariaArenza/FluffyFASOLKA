@@ -1,6 +1,6 @@
 // 50_kawa_sterowanie_dzwiek.js — Kraina kawy: dotyk (kwDown/kwMove/kwUp – statek idzie za palcem o tyle, o ile przesunie się palec,
-// więc palec go nie zasłania), klawiatura (kwKey), opis w menu (kwMenuInfo), dźwięki (kwSfx), kawiarniana muzyka (kwMusicTick:
-// swing-pop A A B A' w F z powtarzanym motywem-zaczepką, marimbą i perkusją, przy bossie d-moll i szybciej) i otoczenie (kwAmbTick: syk pary).
+// więc palec go nie zasłania), klawiatura (kwKey), opis w menu (kwMenuInfo), dźwięki (kwSfx), muzyka (kwMusicTick:
+// „Kawowa plantacja” w G-dur – kalimba, marimba-bas, gwizdana melodia, lekka perkusja; przy bossie e-moll i szybciej) i otoczenie (kwAmbTick: syk pary).
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 
 // ---------- dotyk i mysz ----------
@@ -176,48 +176,49 @@ function kwSfx(t, v) {
   }
 }
 // ---------- muzyka ----------
-// „Kawiarniany swing-pop”: 16 kroków (szesnastki) na takt, forma A A B A' (16 taktów) w kółko.
-// A: Fmaj7 – Dm7 – Gm7 – C7 (I–vi–ii–V), B: B♭maj7 – Am7 – Dm7 – C7. Melodia-zaczepka gra głos etapu (KW_MUS.lead),
-// marimba odpowiada w przerwach melodii, bas skacze pryma–kwinta–oktawa z dojściem chromatycznym do następnego akordu,
-// klawisze stukają na „i”, perkusja z szesnastkowym shufflem. Boss: d-moll (Dm – B♭ – Gm – A7), szybciej, bas ósemkami.
+// „Kawowa plantacja” (G-dur): 16 kroków (szesnastki) na takt, akordy G – D – Em – C w kółko, melodia 8 taktów.
+// Kalimba gra wesoły wzór szesnastkami z dźwięków akordu (KWM.kal), marimba prowadzi bas (kroki 0, 3, 6, 10 + kwinta na 14),
+// melodię na skali pięciodźwiękowej gra głos etapu (KW_MUS.lead w 47), perkusja lekka: stopa, klawesy, grzechotka, bongosy.
+// Od 4. fali (full) marimba dubluje melodię oktawę wyżej w drugiej połowie, dochodzą bongosy i dodatkowa stopa.
+// Boss: e-moll (Em – C – D – B7), szybciej, gęstsza perkusja, melodia ze schodkami w górę.
 // Nuty melodii: [krok, MIDI, długość w krokach]. Etapy różnią się tonacją, tempem i barwą (KW_MUS w 47).
 const KWM = {
-  ch: { A: [[53, 57, 60, 64], [50, 53, 57, 60], [55, 58, 62, 65], [48, 52, 55, 58]], B: [[46, 50, 53, 57], [45, 48, 52, 55], [50, 53, 57, 60], [48, 52, 55, 58]] },
-  root: { A: [41, 38, 43, 36], B: [46, 45, 38, 36] },
-  // Melodia oparta na jednym krótkim motywie-zaczepce „ta-ta-ta-TAAM, ta-ta-TAAM” (C C D F – E D C),
-  // powtórzonym na każdym akordzie A (sekwencja), żeby łatwo wpadał w ucho. B odpowiada dłuższymi, śpiewnymi łukami,
-  // a ostatni takt B rozpędza się schodkami z powrotem do motywu.
-  mel: {
-    A: [
-      [[0, 72, 1], [2, 72, 1], [3, 74, 1], [4, 77, 3], [8, 76, 1], [10, 74, 1], [11, 72, 3]],
-      [[0, 69, 1], [2, 69, 1], [3, 72, 1], [4, 74, 3], [8, 72, 1], [10, 69, 3]],
-      [[0, 70, 1], [2, 70, 1], [3, 72, 1], [4, 74, 3], [8, 77, 1], [10, 76, 1], [11, 74, 3]],
-      [[0, 76, 2], [2, 74, 1], [3, 72, 1], [4, 70, 3], [8, 67, 2], [10, 70, 1], [11, 69, 1], [12, 67, 3]],
-    ],
-    A2: [[0, 76, 2], [2, 74, 1], [3, 72, 1], [4, 70, 2], [6, 67, 2], [8, 69, 1], [10, 70, 1], [11, 72, 1], [12, 77, 4]],
-    B: [
-      [[0, 74, 3], [4, 77, 1], [6, 81, 3], [10, 79, 1], [12, 77, 2], [14, 74, 2]],
-      [[0, 72, 3], [4, 76, 1], [6, 79, 3], [10, 77, 1], [12, 76, 2], [14, 72, 2]],
-      [[0, 74, 3], [4, 77, 1], [6, 81, 3], [10, 84, 1], [12, 81, 2], [14, 77, 2]],
-      [[0, 79, 2], [2, 76, 2], [4, 72, 2], [6, 70, 2], [8, 67, 1], [10, 67, 1], [11, 69, 1], [12, 70, 1], [14, 72, 2]],
-    ],
-  },
-  bch: [[50, 53, 57, 62], [46, 50, 53, 58], [43, 46, 50, 55], [45, 49, 52, 55]],
-  broot: [38, 34, 43, 33],
+  ch: [[55, 59, 62], [54, 57, 62], [52, 55, 59], [52, 55, 60]],
+  root: [43, 38, 40, 36],
+  // który dźwięk akordu gra kalimba w danym kroku (0–2 – akord oktawę wyżej, 3 – pryma dwie oktawy wyżej)
+  kal: [0, 2, 1, 2, 3, 2, 1, 2, 0, 2, 1, 3, 2, 1, 0, 2],
+  mel: [
+    [[0, 79, 2], [2, 81, 2], [4, 83, 4], [10, 86, 2], [12, 83, 4]],
+    [[0, 81, 3], [3, 78, 1], [4, 81, 4], [12, 74, 4]],
+    [[0, 76, 2], [2, 79, 2], [4, 83, 4], [8, 81, 2], [10, 79, 2], [12, 76, 4]],
+    [[0, 79, 6], [8, 76, 2], [10, 74, 2], [12, 76, 4]],
+    [[0, 86, 2], [2, 83, 2], [4, 86, 4], [10, 88, 2], [12, 86, 4]],
+    [[0, 81, 2], [2, 86, 2], [4, 85, 4], [8, 81, 4], [12, 78, 4]],
+    [[0, 79, 4], [4, 83, 4], [8, 88, 4], [12, 86, 4]],
+    [[0, 84, 4], [4, 83, 2], [6, 81, 2], [8, 79, 8]],
+  ],
+  bch: [[52, 55, 59], [52, 55, 60], [54, 57, 62], [51, 54, 57]],
+  broot: [40, 36, 38, 35],
   bmel: [
-    [[0, 74, 1], [1, 74, 1], [2, 77, 2], [4, 74, 2], [6, 81, 2], [8, 79, 2], [10, 77, 2], [12, 76, 2], [14, 77, 2]],
-    [[0, 74, 3], [4, 70, 2], [6, 74, 2], [8, 77, 4], [12, 76, 2], [14, 74, 2]],
-    [[0, 79, 1], [1, 79, 1], [2, 82, 2], [4, 79, 2], [6, 86, 2], [8, 84, 2], [10, 82, 2], [12, 81, 2], [14, 79, 2]],
-    [[0, 81, 4], [4, 79, 2], [6, 77, 2], [8, 76, 4], [12, 73, 4]],
+    [[0, 76, 2], [2, 79, 2], [4, 83, 4], [8, 81, 2], [10, 79, 2], [12, 76, 4]],
+    [[0, 76, 2], [2, 79, 2], [4, 84, 4], [8, 83, 2], [10, 81, 2], [12, 79, 4]],
+    [[0, 78, 2], [2, 81, 2], [4, 86, 4], [8, 84, 2], [10, 83, 2], [12, 81, 4]],
+    [[0, 83, 4], [4, 81, 2], [6, 78, 2], [8, 75, 8]],
   ],
 };
-// głos melodii etapu: f – Hz, t – czas, d – długość (s), v – głośność
+// gwizdek: miękki sinus z vibrato, oktawa wyżej cichutko i lekki szum oddechu
+function kwWhistle(f, t, d, v) {
+  mLead(f, t, d, v, "sine", 5000);
+  mLead(f * 2, t, d, v * 0.18, "triangle", 3000);
+  noiseHit(t, 0.08, f * 2, v * 0.36, musBus);
+}
+// głos melodii etapu: f – Hz, t – czas, d – długość (s), v – głośność (dla gwizdka 0.022)
 function kwLeadNote(kind, f, t, d, v) {
-  if (kind === "marimba") (mMarimba(f, t, v * 1.5, Math.min(0.5, d + 0.1)), d > 0.3 && mMarimba(f, t + d * 0.5, v * 0.8, 0.25));
-  else if (kind === "sax") mLead(f, t, d, v * 0.75, "sawtooth", 1500);
-  else if (kind === "trabka") mLead(f, t, d, v * 0.6, "square", 2100);
-  else if (kind === "wibrafon") (noteAt(f, t, d + 0.5, v * 1.2, "sine", 0, musBus, 0.004), noteAt(f * 4, t, 0.08, v * 0.25, "sine", 0, musBus, 0.002));
-  else (mLead(f, t, d, v, "sine", 5000), mLead(f * 2, t, d, v * 0.18, "triangle", 3000), noiseHit(t, 0.08, f * 2, v * 0.35, musBus));
+  if (kind === "marimba") (mMarimba(f, t, v * 1.6, Math.min(0.5, d + 0.1)), d > 0.3 && mMarimba(f, t + d * 0.5, v * 0.8, 0.25));
+  else if (kind === "flet") flute(f, t, d, v * 1.3);
+  else if (kind === "kalimba") (mKalimba(f, t, v * 1.1, d + 0.3), d > 0.4 && mKalimba(f * 2, t + d * 0.5, v * 0.4, 0.3));
+  else if (kind === "wibrafon") (noteAt(f, t, d + 0.5, v * 1.1, "sine", 0, musBus, 0.004), noteAt(f * 4, t, 0.08, v * 0.25, "sine", 0, musBus, 0.002));
+  else kwWhistle(f, t, d, v);
 }
 function kwMusicTick() {
   if (!AC || !musicOn) return;
@@ -227,63 +228,48 @@ function kwMusicTick() {
     tr = M.tr,
     tm = Math.pow(2, tr / 12),
     s16 = (boss ? 0.2 : play ? M.st : 0.29) / 2,
-    full = play && KW.wave >= 4; // od 4. fali dochodzi marimba-odpowiedź i więcej perkusji
+    full = play && KW.wave >= 4; // od 4. fali więcej perkusji i marimba dubluje melodię
   for (; nextNote < AC.currentTime + 0.3;) {
-    const c = nextNote,
+    const t = nextNote,
       o = step % 16,
       barN = Math.floor(step / 16),
       bar = barN % 4,
-      sec = ["A", "A", "B", "A2"][Math.floor(barN / 4) % 4],
-      sw = o % 2 ? s16 * 0.22 : 0, // shuffle: co druga szesnastka później
-      t = c + sw,
-      fq = (m) => mF(m + tr);
+      fq = (m) => mF(m + tr),
+      vol = play ? 1 : 0.7;
     if (!musOff) {
-      if (boss) {
-        const ch = KWM.bch[bar],
-          r = KWM.broot[bar];
-        // bas ósemkami: pryma, oktawa
-        o % 2 === 0 && mBass(fq(r + (o % 4 ? 12 : 0)), c, s16 * 1.7, 0.034, 900);
-        // ostre akordy: 0, 3, 6, 10, 12
-        [0, 3, 6, 10, 12].includes(o) && ch.forEach((n) => mPluck(fq(n + 12), c, s16 * 2.2, 0.008, "sawtooth", 2400));
-        mPhrase(KWM.bmel[bar], o, (f, tt, d) => (mLead(f * tm, tt, d, 0.018, "square", 2600), mLead(f * tm * 2, tt, d, 0.006, "sawtooth", 3000)), c, s16);
-        // perkusja: stopa na każdą ćwierćnutę, werbel na 2 i 4, szesnastki talerzy
-        o % 4 === 0 && mKick(c, 0.085);
-        (o === 4 || o === 12) && mSnare(c, 0.06);
-        mHat(t, o % 2 ? 0.008 : 0.014);
-        o === 14 && bar === 3 && [0, 1].forEach((k) => mSnare(c + k * s16 * 0.5, 0.035));
-      } else {
-        const sk = sec === "B" ? "B" : "A",
-          ch = KWM.ch[sk][bar],
-          r = KWM.root[sk][bar],
-          nb = Math.floor((barN + 1) / 4) % 4,
-          nsk = ["A", "A", "B", "A"][nb],
-          nr = KWM.root[nsk][(bar + 1) % 4],
-          mel = sec === "A2" && bar === 3 ? KWM.mel.A2 : KWM.mel[sk][bar],
-          vol = play ? 1 : 0.7;
-        // bas: pryma (0), pryma (3), kwinta (6), oktawa (8), kwinta (10), dojście półtonem do następnej prymy (14)
-        const bn = { 0: r, 3: r, 6: r + 7, 8: r + 12, 10: r + 7, 14: nr + (nr > r ? -1 : 1) }[o];
-        bn && mBass(fq(bn), t, s16 * (o === 0 ? 2.6 : 1.6), 0.034 * vol, 650);
-        // klawisze: krótkie akordy na „i” (2, 6, 10, 14), na raz miękki akord
-        (o === 2 || o === 6 || o === 10 || o === 14) && ch.forEach((n) => mPluck(fq(n + 12), t, s16 * 1.6, 0.012 * vol, "triangle", 3200));
-        o === 0 && ch.forEach((n) => noteAt(fq(n), c, s16 * 14, 0.009 * vol, "sine", 0, musBus, 0.02));
-        // melodia-zaczepka
-        mPhrase(mel, o, (f, tt, d) => kwLeadNote(M.lead, f * tm, tt + sw, d, 0.028 * vol), c, s16);
-        // przy powtórce motywu (drugie A i A') dzwoneczek marimby dubluje melodię oktawę wyżej – zaczepka zapada w pamięć
-        play && (barN % 16 >= 4 && sec !== "B") && mPhrase(mel, o, (f, tt) => mMarimba(f * tm * 2, tt + sw, 0.012), c, s16);
-        // w B klaszcze się na 2 i 4 (ręce zamiast werbla dodają lekkości)
-        play && sec === "B" && (o === 4 || o === 12) && [0, 0.012].forEach((k) => noiseHit(t + k, 0.06, 1800, 0.022, musBus));
-        // marimba odpowiada, gdy melodia trzyma ostatnią nutę (kroki 14–15)
-        (full || !play) && o >= 14 && sec !== "B" && mMarimba(fq(ch[(o - 14 + 2) % 4] + 24), t, 0.026 * vol);
-        // dzwoneczki (wafle, noc): góra akordu dwie oktawy wyżej
-        M.bell && (o === 0 || o === 10) && noteAt(fq(ch[3] + 24), t, s16 * 4, 0.008, "sine", 0, musBus, 0.003);
-        if (play) {
-          (o === 0 || o === 8 || (o === 10 && bar % 2) || (full && o === 7)) && mKick(c, 0.065);
-          (o === 4 || o === 12) && mSnare(t, 0.04);
-          o % 2 === 0 && mHat(t, o === 14 ? 0.012 : 0.01, o === 14);
-          full && o % 2 && mHat(t, 0.005);
-          bar === 3 && sec === "A2" && o >= 12 && mSnare(t, 0.02 + 0.006 * (o - 12));
-        } else o % 4 === 2 && noiseHit(t, 0.09, 6000, 0.008, musBus, "highpass"); // w menu tylko miotełka
+      const ch = boss ? KWM.bch[bar] : KWM.ch[bar],
+        r = boss ? KWM.broot[bar] : KWM.root[bar],
+        mel = boss ? KWM.bmel[bar] : KWM.mel[barN % 8],
+        tones = [ch[0] + 12, ch[1] + 12, ch[2] + 12, ch[0] + 24];
+      // kalimba: szesnastkowy wzór z dźwięków akordu (w menu tylko na parzystych krokach)
+      (o % 2 === 0 || ((play || boss) && (o === 3 || o === 11))) &&
+        mKalimba(fq(tones[KWM.kal[o]]), t, (o % 4 === 0 ? 0.016 : 0.011) * vol, 0.45);
+      // marimba-bas
+      [0, 3, 6, 10].includes(o) && mMarimba(fq(r + 12), t, 0.06 * vol, 0.4);
+      o === 14 && mMarimba(fq(r + 19), t, 0.035 * vol, 0.25);
+      // miękki akord pod spodem
+      o === 0 && ch.forEach((n) => noteAt(fq(n + 12), t, s16 * 15, 0.005 * vol, "sine", 0, musBus, 0.25));
+      // melodia (boss: gwizdek + ostrzejsza oktawa wyżej)
+      if (boss) mPhrase(mel, o, (f, tt, d) => (kwWhistle(f * tm, tt, d, 0.024), mMarimba(f * tm * 2, tt, 0.012, 0.3)), t, s16);
+      else {
+        mPhrase(mel, o, (f, tt, d) => kwLeadNote(M.lead, f * tm, tt, d, 0.022 * vol), t, s16);
+        full && barN % 8 >= 4 && mPhrase(mel, o, (f, tt) => mMarimba(f * tm * 2, tt, 0.011), t, s16);
       }
+      // dzwoneczki (wafle, noc): góra akordu dwie oktawy wyżej
+      M.bell && !boss && (o === 0 || o === 10) && noteAt(fq(ch[2] + 24), t, s16 * 4, 0.007 * vol, "sine", 0, musBus, 0.003);
+      if (boss) {
+        (o % 4 === 0 || o === 11) && mKick(t, 0.07);
+        (o === 4 || o === 12) && mSnare(t, 0.035);
+        mHat(t, o % 4 === 2 ? 0.013 : 0.007);
+        [6, 7, 14, 15].includes(o) && mBongo(t, 0.032, o % 2 === 1);
+        o === 14 && bar === 3 && [0, 1].forEach((k) => mSnare(t + k * s16 * 0.5, 0.025));
+      } else if (play) {
+        (o === 0 || o === 8 || (full && o === 11)) && mKick(t, 0.05);
+        // klawesy na 2 i 4
+        (o === 4 || o === 12) && (noiseHit(t, 0.03, 1600, 0.028, musBus), noteAt(1000, t, 0.03, 0.01, "sine", 0, musBus, 0.001));
+        mHat(t, o % 4 === 2 ? 0.012 : 0.005); // grzechotka
+        full && (o === 6 || o === 7 || o === 14) && mBongo(t, 0.03, o !== 6);
+      } else o % 4 === 2 && noiseHit(t, 0.09, 6000, 0.008, musBus, "highpass"); // w menu tylko grzechotka
     }
     ((nextNote += s16), step++);
   }

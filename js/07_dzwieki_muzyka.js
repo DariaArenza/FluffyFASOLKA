@@ -465,6 +465,11 @@ function mPan(f, t, v, d) {
   noteAt(f * 3.02, t, d * 0.35, v * 0.22, "sine", 0, musBus, 0.003);
   noteAt(f * 4.6, t, 0.06, v * 0.12, "triangle", 0, musBus, 0.001);
 }
+// kalimba: sinus z lekkim zjazdem wysokości i krótkim metalicznym „brzdękiem” (nieharmoniczny alikwot ~6×)
+function mKalimba(f, t, v, d) {
+  noteAt(f * 1.01, t, d || 0.6, v, "sine", f, musBus, 0.002);
+  noteAt(f * 5.95, t, 0.07, v * 0.18, "sine", 0, musBus, 0.001);
+}
 // bas: piłokształtny przez filtr, krótki „puk” filtra – sprężysty
 function mBass(f, t, d, v, fc) {
   mPluck(f, t, d, v, "sawtooth", fc || 700, 3);
