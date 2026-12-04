@@ -458,7 +458,7 @@ function tdTowerMore(w, x, y, k, lv, anim, charge) {
       ctx.lineTo(x + 5 * sx, y - 11);
       ctx.fill();
     }
-  }
+   } else tdTowerNew(w, x, y, k, lv, anim, charge, t, p);
 }
 function tdStar(x, y, r) {
   ctx.beginPath();

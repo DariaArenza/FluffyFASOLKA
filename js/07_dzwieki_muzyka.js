@@ -49,9 +49,35 @@ function startAudio() {
     } catch (t) {
       return;
     }
-  ("suspended" === AC.state && AC.resume(),
+  (audioWake(),
     musicOn || ((musicOn = !0), (nextNote = AC.currentTime + 0.2), startAmbient(), applyBuses()));
 }
+// Wznawia dźwięk po powrocie do gry (karta/aplikacja w tle): przeglądarka wstrzymuje AudioContext
+// („suspended”, a na iPhonie „interrupted”). Muzyka rusza od teraz, bez nadrabiania zaległych nut.
+function audioWake() {
+  if (!AC) return;
+  const sync = () => (nextNote = Math.max(nextNote, AC.currentTime + 0.1));
+  if ("running" !== AC.state) {
+    try {
+      const pr = AC.resume();
+      pr && pr.then && pr.then(sync, () => {});
+    } catch (t) {}
+  }
+  sync();
+}
+// W tle wyciszamy dźwięk, po powrocie wznawiamy (i przy pierwszym dotknięciu/klawiszu, gdyby przeglądarka czekała na gest)
+document.addEventListener("visibilitychange", () => {
+  if (!AC) return;
+  if (document.hidden) {
+    try {
+      AC.suspend();
+    } catch (t) {}
+  } else audioWake();
+});
+addEventListener("pageshow", audioWake);
+addEventListener("focus", audioWake);
+addEventListener("pointerdown", audioWake, true);
+addEventListener("keydown", audioWake, true);
 function noteAt(t, l, e, c, o, i, a, r) {
   if (!AC) return;
   const x = AC.createOscillator(),
