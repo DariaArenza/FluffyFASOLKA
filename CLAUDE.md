@@ -51,7 +51,8 @@ Ten plik czyta Claude na początku pracy. Dzięki niemu otwiera tylko potrzebne 
 | `js/23_piraci_pagoda.js` | poziomy: piracki i pagoda, stalaktyty, beczki, flaga, brama |
 | `js/24_podwodna_dane.js` | Podwodna twierdza: paleta TDC, wieże (TD_TOWERS, 5 poziomów; perłopław `fa` i mutacje z `mut: 1`), tabela łączenia (TD_MIX, tdMixOf), wrogowie (TD_EN, m.in. pancerz, leczenie), trzy mapy (TD_LEVELS), fale (tdWave), czapki-nagrody (TD_HATS), zapis TDS |
 | `js/25_podwodna_logika.js` | Podwodna twierdza: stan TD, trasy, ruch wrogów (trucizna, leczenie konika), strzały, miny, farma energii (tdFarm), łączenie wież (tdMergeStart/tdMerge), fale, koniec gry i nagrody (updateTD) |
-| `js/26_podwodna_wyglad.js` | Podwodna twierdza, część 1: stałe interfejsu (TDUI, TDF, tdTf), tło, ściany i dno, wyspy w stylu lawendowej wieży (tdMakeIsle/tdIsle), ścieżka, morskie dekoracje (korale, gorgonie, ukwiały, gąbki, rurkowce, wodorosty tdFrond), scena (tdScene), brama, kryształ-baza, myszka-strażniczka |
+| `js/26_podwodna_wyglad.js` | Podwodna twierdza, część 1: stałe interfejsu (TDUI, TDF, tdTf), tło, zwierzęta w tle, wyspy w stylu lawendowej wieży (tdMakeIsle/tdIsle), scena (tdScene), ściany, dno, ścieżka |
+| `js/26a_podwodna_dekoracje.js` | Podwodna twierdza, część 1b: morskie dekoracje (korale, gorgonie, ukwiały, gąbki, rurkowce, wodorosty tdFrond), tdDeco, tdStatic, brama, kryształ-baza, myszka-strażniczka |
 | `js/26b_podwodna_wieze_hud.js` | Podwodna twierdza, część 2: wieże (tdTower, mutacje tdTowerMore), stworzenia (tdEnemy), algi, zator, ruiny, miny |
 | `js/26c_podwodna_hud.js` | Podwodna twierdza, część 3: zasięg, pociski, prądy i bąbelki, HUD, zapowiedź fali, menu budowy, wybór mapy, ekran końca, główna funkcja drawTD |
 | `js/27_podwodna_sterowanie.js` | Podwodna twierdza: dotyk i klawiatura (tdTap, tdKey), menu budowy, panel w menu gry, dźwięki i muzyka |
