@@ -100,13 +100,13 @@ const TD_TOWERS = {
   fa: {
     n: "Perłopław",
     d: "Farma kryształków: nie strzela, ale w czasie fali wyhodowuje energię ◆.",
-    cost: 80,
+    cost: 50,
     farm: 1,
     up: [
+      [40, 0],
       [60, 0],
       [90, 0],
       [130, 0],
-      [180, 0],
     ],
     gen: [16, 13.5, 11.5, 9.5, 8],
     dmg: [0, 0, 0, 0, 0],
