@@ -204,42 +204,85 @@
 }
 #rstBtn.arm #rstTip { opacity: 1; transform: none; }
 /* Podwodna twierdza: przycisk opisu stworów pod resetem i okienko #bestP (js/45) */
-#bestBtn {
+#bestBtn, #kwiBtn {
   position: fixed; top: 136px; right: 10px; width: 34px; height: 34px; border-radius: 50%;
   background: rgba(255, 248, 238, 0.92); border: 1.5px solid #e0d7f3; color: #7a5cc7;
   display: none; align-items: center; justify-content: center; z-index: 6; cursor: pointer;
   box-sizing: border-box; -webkit-tap-highlight-color: transparent;
 }
-#bestBtn svg { width: 17px; height: 17px; }
-#bestBtn.on { background: #8f73d6; border-color: #8f73d6; color: #fff; }
-#bestP {
-  position: fixed; top: 136px; right: 52px; width: min(300px, calc(100vw - 64px)); max-height: calc(100vh - 200px);
-  overflow-y: auto; display: none; z-index: 6; box-sizing: border-box; padding: 10px 10px 8px;
-  background: rgba(255, 253, 248, 0.96); border: 1.5px solid #e0d7f3; border-radius: 16px;
-  box-shadow: 0 6px 18px rgba(67, 63, 122, 0.22); color: #5b4a8e;
+#bestBtn svg, #kwiBtn svg { width: 17px; height: 17px; }
+#bestBtn.on, #kwiBtn.on { background: #8f73d6; border-color: #8f73d6; color: #fff; }
+/* Okienka informacji: #bestP (Podwodna twierdza, js/45) i #kwiP (Kraina kawy, js/53) – wspólny wygląd, kolory przez zmienne */
+#bestP, #kwiP {
+  --pc: #8f73d6; --pcL: #efe9fb; --tx: #4b3f78; --mu: #8a7fb0; --card: #ffffff; --bg: rgba(252, 249, 255, 0.97); --bd: #e0d7f3; --av: #f1ecfc;
+  position: fixed; top: 136px; right: 52px; width: min(320px, calc(100vw - 64px)); max-height: calc(100vh - 200px);
+  overflow-y: auto; display: none; z-index: 6; box-sizing: border-box; padding: 12px 10px 10px;
+  background: var(--bg); border: 1.5px solid var(--bd); border-radius: 18px;
+  box-shadow: 0 8px 22px rgba(67, 63, 122, 0.25); color: var(--tx);
   font: 600 12px -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif; -webkit-overflow-scrolling: touch;
 }
-#bestP .bHead { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
-#bestP .bHead b { font-size: 15px; color: #4b3f78; }
-#bestP .bHead span { flex: 1; color: #8a7fb0; font-size: 11.5px; }
-#bestP .bHead button { border: 0; background: #efe9fb; color: #7a5cc7; border-radius: 50%; width: 24px; height: 24px; font: 700 12px sans-serif; cursor: pointer; }
-#bestP .bLeg { color: #8a7fb0; font-size: 10.5px; margin-bottom: 6px; }
-#bestP .bRow { background: #f6f1ff; border-radius: 12px; padding: 6px 8px; margin-bottom: 6px; }
-#bestP .bRow.dim { opacity: 0.55; }
-#bestP .bTop { display: flex; align-items: center; gap: 6px; }
-#bestP .bIco { width: 30px; height: 30px; flex: none; }
-#bestP .bTop b { color: #4b3f78; font-size: 13px; }
-#bestP .bTop em { margin-left: auto; font-style: normal; font-size: 11px; color: #fff; background: #3fb8c9; border-radius: 9px; padding: 2px 7px; white-space: nowrap; }
-#bestP .bTop em.later { background: #c9bfe6; }
-#bestP .bStats { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 4px 0 3px; font-size: 12px; color: #4b3f78; }
-#bestP .bTxt { font-size: 11px; line-height: 1.35; color: #6d6198; font-weight: 500; }
-#bestP .bTxt i { color: #8a7fb0; }
-#bestP .bTabs { display: flex; gap: 6px; margin: 2px 0 8px; }
-#bestP .bTabs button { flex: 1; border: 0; border-radius: 10px; padding: 6px 4px; background: #efe9fb; color: #7a5cc7; font: 700 11.5px -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif; cursor: pointer; }
-#bestP .bTabs button.on { background: #8f73d6; color: #fff; }
-#bestP .bPair { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: #4b3f78; margin: 2px 0 0 10px; }
-#bestP .bPair .bIco { width: 22px; height: 22px; }
-#bestP .bNote { font-size: 10.5px; color: #8a7fb0; text-align: center; margin-top: 2px; }
+#kwiP { --pc: #c77f2e; --pcL: #f8ead8; --tx: #5a3328; --mu: #9c7468; --bg: rgba(255, 250, 243, 0.97); --bd: #ecd6c0; --av: #fbeee0; }
+:is(#bestP, #kwiP) .bHead { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+:is(#bestP, #kwiP) .bHead b { font-size: 17px; color: var(--tx); }
+:is(#bestP, #kwiP) .bHead span { flex: 1; min-width: 0; }
+:is(#bestP, #kwiP) .bHead span i { display: inline-block; font-style: normal; font-size: 11px; color: var(--pc); background: var(--pcL); border-radius: 9px; padding: 3px 8px; }
+:is(#bestP, #kwiP) .bHead button { flex: none; border: 0; background: var(--pcL); color: var(--pc); border-radius: 50%; width: 28px; height: 28px; font: 700 13px sans-serif; cursor: pointer; }
+:is(#bestP, #kwiP) .bPause { text-align: center; font-size: 11px; color: #fff; background: var(--pc); border-radius: 10px; padding: 4px 8px; margin: -2px 0 8px; }
+:is(#bestP, #kwiP) .bLeg { color: var(--mu); font-size: 11px; line-height: 1.4; margin: 0 2px 8px; }
+:is(#bestP, #kwiP) .bLeg b { color: var(--tx); }
+:is(#bestP, #kwiP) .bH { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; color: var(--tx); margin: 12px 2px 6px; }
+:is(#bestP, #kwiP) .bH::after { content: ""; flex: 1; height: 1.5px; background: var(--bd); border-radius: 1px; }
+:is(#bestP, #kwiP) .bRow { background: var(--card); border: 1.5px solid var(--bd); border-radius: 14px; padding: 8px; margin-bottom: 7px; box-shadow: 0 2px 0 rgba(67, 63, 122, 0.06); }
+:is(#bestP, #kwiP) .bRow.dim { opacity: 0.6; }
+:is(#bestP, #kwiP) .bRow.cur { border-color: var(--pc); box-shadow: 0 0 0 2px var(--pcL); }
+:is(#bestP, #kwiP) .bTop { display: flex; align-items: center; gap: 8px; }
+:is(#bestP, #kwiP) .bAv { width: 40px; height: 40px; flex: none; border-radius: 12px; background: var(--av); display: flex; align-items: center; justify-content: center; }
+:is(#bestP, #kwiP) .bAv .bIco { width: 36px; height: 36px; }
+:is(#bestP, #kwiP) .bIco { width: 30px; height: 30px; flex: none; }
+:is(#bestP, #kwiP) .bTop b { color: var(--tx); font-size: 13.5px; line-height: 1.2; }
+:is(#bestP, #kwiP) .bTop em { margin-left: auto; font-style: normal; font-size: 10.5px; color: #fff; background: #3fb8c9; border-radius: 9px; padding: 3px 8px; white-space: nowrap; }
+:is(#bestP, #kwiP) .bTop em.later { background: #c9bfe6; }
+#kwiP .bTop em { background: var(--pc); }
+#kwiP .bTop em.later { background: #d8c3b4; }
+:is(#bestP, #kwiP) .bStats { display: grid; grid-template-columns: repeat(auto-fit, minmax(50px, 1fr)); gap: 5px; margin: 8px 0 6px; }
+:is(#bestP, #kwiP) .st { display: flex; flex-direction: column; align-items: center; border-radius: 10px; padding: 4px 2px 3px; background: #f3f0fa; min-width: 0; }
+:is(#bestP, #kwiP) .st i { font-style: normal; font-size: 12px; line-height: 1; }
+:is(#bestP, #kwiP) .st b { font-size: 14px; color: var(--tx); line-height: 1.25; white-space: nowrap; }
+:is(#bestP, #kwiP) .st small { font-size: 9px; color: var(--mu); font-weight: 700; white-space: nowrap; }
+:is(#bestP, #kwiP) .st.hp { background: #ffe9ee; }
+:is(#bestP, #kwiP) .st.arm { background: #e8eef7; }
+:is(#bestP, #kwiP) .st.sp { background: #e2f6f4; }
+:is(#bestP, #kwiP) .st.lv { background: #fde6e6; }
+:is(#bestP, #kwiP) .st.gd { background: #fff3d3; }
+:is(#bestP, #kwiP) .st.sh { background: #f1e8fb; }
+:is(#bestP, #kwiP) .st.off b { color: #b9b0cf; }
+:is(#bestP, #kwiP) .bTxt { font-size: 11.5px; line-height: 1.4; color: var(--tx); opacity: 0.85; font-weight: 500; }
+:is(#bestP, #kwiP) .bTop + .bTxt { margin-top: 6px; }
+:is(#bestP, #kwiP) .bTags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+:is(#bestP, #kwiP) .bTags span { font-size: 10px; color: var(--pc); background: var(--pcL); border-radius: 8px; padding: 2px 7px; }
+:is(#bestP, #kwiP) .bTabs { display: flex; gap: 6px; margin: 0 0 8px; padding: 3px; background: var(--pcL); border-radius: 13px; }
+:is(#bestP, #kwiP) .bTabs button { flex: 1; border: 0; border-radius: 10px; padding: 7px 4px; background: transparent; color: var(--pc); font: 800 12px -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif; cursor: pointer; }
+:is(#bestP, #kwiP) .bTabs button.on { background: var(--pc); color: #fff; box-shadow: 0 2px 6px rgba(67, 63, 122, 0.2); }
+:is(#bestP, #kwiP) .bPair { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--tx); margin: 4px 0 0 4px; }
+:is(#bestP, #kwiP) .bPair .bIco { width: 24px; height: 24px; }
+:is(#bestP, #kwiP) .bSoon { display: flex; flex-wrap: wrap; gap: 5px; }
+:is(#bestP, #kwiP) .bSoon span { display: flex; align-items: center; gap: 3px; background: var(--card); border: 1.5px solid var(--bd); border-radius: 10px; padding: 2px 7px 2px 2px; font-size: 11px; color: var(--tx); }
+:is(#bestP, #kwiP) .bSoon .bIco { width: 24px; height: 24px; }
+:is(#bestP, #kwiP) .bSoon i { font-style: normal; font-size: 10px; color: var(--mu); }
+:is(#bestP, #kwiP) .bNote { font-size: 10.5px; line-height: 1.4; color: var(--mu); text-align: center; margin-top: 8px; }
+/* Kraina kawy: poziomy broni jako pięć kolumn */
+#kwiP .kwLv { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+#kwiP .kwLv > div { background: var(--card); border: 1.5px solid var(--bd); border-radius: 11px; padding: 5px 2px 4px; text-align: center; position: relative; }
+#kwiP .kwLv > div.cur { border-color: var(--pc); background: #fff6ea; box-shadow: 0 0 0 2px var(--pcL); }
+#kwiP .kwLv > div.dim { opacity: 0.6; }
+#kwiP .kwLv u { display: block; text-decoration: none; font-size: 10px; color: var(--mu); font-weight: 800; }
+#kwiP .kwLv .dots { display: flex; justify-content: center; gap: 2px; height: 14px; align-items: center; margin: 2px 0; }
+#kwiP .kwLv .dots i { width: 5px; height: 8px; border-radius: 50%; background: #8c5638; transform: rotate(18deg); }
+#kwiP .kwLv b { display: block; font-size: 13px; color: var(--tx); }
+#kwiP .kwLv small { display: block; font-size: 9px; color: var(--mu); line-height: 1.2; }
+#kwiP .kwLv em { position: absolute; top: -7px; left: 50%; transform: translateX(-50%); font-style: normal; font-size: 8.5px; color: #fff; background: var(--pc); border-radius: 6px; padding: 0 4px; }
+#kwiP .kwBar { height: 6px; background: var(--pcL); border-radius: 3px; overflow: hidden; margin: 6px 2px 0; }
+#kwiP .kwBar i { display: block; height: 100%; background: var(--pc); border-radius: 3px; }
 /* suwaki głośności pod przełącznikami dźwięku */
 .volRow {
   display: flex;
