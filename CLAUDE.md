@@ -38,7 +38,7 @@ Ten plik czyta Claude na początku pracy. Dzięki niemu otwiera tylko potrzebne 
 | `js/13_myszka_hud_draw.js` | rysowanie myszki, pierwszy plan, HUD, główna funkcja draw() |
 | `js/14_kolekcja_sklep_skrzynie.js` | rekordy, ulepszenia (UPGS), losowanie czapek, polaroid, album, sklep, okno skrzyni (showChest) z animacją otwierania (chestAnimFrame/drawChestAnim, poświata w kolorze najrzadszej czapki RAR_GLOW) |
 | `js/15_pokoje_drzwi.js` | wchodzenie do pokoi, drzwi, szyldy, dekoracje pokoi (koi, lotos, latarnie) |
-| `js/16_akcje_skrzynie.js` | przycisk akcji 'Otwórz' (getAct, doAct, drawActUI), wiewiórka, nowa wiewiórka sqNew (z żołędziem, opcje happy/scarf – sklepikarka na polanie w grzybach glSquirrel w `31c` i nurek w hełmie tdDiver w `26d`; domek w lawendzie dalej używa sqOrig z `18c`), ikony, pad dotykowy, rysowanie skrzyń |
+| `js/16_akcje_skrzynie.js` | przycisk akcji 'Otwórz' (getAct, doAct, drawActUI), wiewiórka, nowa wiewiórka sqNew (proste płaskie kształty, żołądź, opcja happy – sklepikarka na polanie w grzybach glSquirrel w `31c` i nurek w hełmie tdDiver w `26d`; domek w lawendzie dalej używa sqOrig z `18c`), ikony, pad dotykowy, rysowanie skrzyń |
 | `js/17_poziomy_sekretne_logika.js` | sekretne poziomy (SL): klucze, gwiazdki, wejście/wyjście, kamera, rzadka skrzynia |
 | `js/18_poziomy_sekretne_wyglad.js` | wygląd sekretnych poziomów, cz. 1: jaskinia wrzosowa (buildHeather) i drobne rekwizyty (wazy, zwoje, bonsai, latarnie, lotos) |
 | `js/18b_sekretne_komnata_koi.js` | wygląd sekretnych poziomów, cz. 2: komnata z ołtarzem (buildChamber) i ogród koi (buildKoi, mostek, kapliczka) |
