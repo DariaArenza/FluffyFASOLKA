@@ -53,17 +53,17 @@ const TD_PALS = [
     path: "#EFE3C8", pathL: "#FAF3E2", pathE: "#CDB98F", arrow: "rgba(170,140,90,.55)", stone: "#C7B58E", stoneL: "#E2D4AE", stoneD: "#A08E68",
     wall: "#3E4866", wallB: "#4A5578", wallBL: "#5E6A90", sky1: "#7FD3E6", sky2: "#3A8FB8", sky3: "#24507E", tint: "rgba(255,200,120,.10)" },
   // Głębina – ciemny granat i świecący turkusowy nalot
-  { rock: "#3A3F8C", rockL: "#4D53A6", rockD: "#2E3274", rockDD: "#22265A", crust: "#5FD3D8", crustL: "#A6F0EE", crustD: "#3EA8B4",
-    path: "#BCD3EE", pathL: "#D9E8F8", pathE: "#8FA9D0", arrow: "rgba(90,130,200,.55)", stone: "#8C9CC8", stoneL: "#B2C0E4", stoneD: "#6A79A6",
-    wall: "#232A5C", wallB: "#2C346C", wallBL: "#3B4584", sky1: "#2E6FB4", sky2: "#1D3F86", sky3: "#0F1D50", tint: "rgba(10,20,70,.25)" },
+  { rock: "#3A3F8C", rockL: "#4D53A6", rockD: "#2E3274", rockDD: "#22265A", crust: "#58BCCF", crustL: "#9FE0EA", crustD: "#3B96AA",
+    path: "#C8CCF0", pathL: "#E0E2FA", pathE: "#999FD4", arrow: "rgba(90,130,200,.55)", stone: "#8C9CC8", stoneL: "#B2C0E4", stoneD: "#6A79A6",
+    wall: "#232A5C", wallB: "#2C346C", wallBL: "#3B4584", sky1: "#2E6FB4", sky2: "#1D3F86", sky3: "#0F1D50", tint: "rgba(8,14,60,.38)" },
   // Las wodorostów – zielony mech i zielonkawa woda
-  { rock: "#4F7A6E", rockL: "#65957F", rockD: "#3F6358", rockDD: "#304E46", crust: "#9BD67A", crustL: "#CDEFA8", crustD: "#6FB45C",
-    path: "#DCEBC8", pathL: "#EEF6E2", pathE: "#B0CC98", arrow: "rgba(100,150,90,.55)", stone: "#A3BE9A", stoneL: "#C6DABC", stoneD: "#7F9C78",
+  { rock: "#4F7A6E", rockL: "#65957F", rockD: "#3F6358", rockDD: "#304E46", crust: "#8CC870", crustL: "#C4E8A0", crustD: "#62A452",
+    path: "#EDE6CC", pathL: "#F8F3E2", pathE: "#C9BE98", arrow: "rgba(150,130,80,.55)", stone: "#A3BE9A", stoneL: "#C6DABC", stoneD: "#7F9C78",
     wall: "#2F4A44", wallB: "#3A5A52", wallBL: "#4C7266", sky1: "#7FD9C0", sky2: "#2F9A8C", sky3: "#1B4E5E", tint: "rgba(60,170,110,.14)" },
   // Rów krakena – fioletowa skała, czerwone korale, mroczna woda
-  { rock: "#5A3A78", rockL: "#70499A", rockD: "#472E62", rockDD: "#36224C", crust: "#F07A8E", crustL: "#F9B3BE", crustD: "#C85470",
+  { rock: "#5A3A78", rockL: "#70499A", rockD: "#472E62", rockDD: "#36224C", crust: "#E2829A", crustL: "#F3B6C4", crustD: "#B85A76",
     path: "#E2CDE6", pathL: "#F0E3F2", pathE: "#BB9AC4", arrow: "rgba(150,100,170,.55)", stone: "#AE90BE", stoneL: "#CDB5DA", stoneD: "#866A99",
-    wall: "#2E1F48", wallB: "#3A2858", wallBL: "#4E3870", sky1: "#8E6FD0", sky2: "#4A3496", sky3: "#20164E", tint: "rgba(80,20,90,.22)" },
+    wall: "#2E1F48", wallB: "#3A2858", wallBL: "#4E3870", sky1: "#8E6FD0", sky2: "#4A3496", sky3: "#20164E", tint: "rgba(50,10,70,.36)" },
 ];
 function tdPal(i) {
   Object.assign(TDC, TDC0, TD_PALS[i] || {});
