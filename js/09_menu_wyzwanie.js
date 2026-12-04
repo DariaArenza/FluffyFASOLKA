@@ -499,3 +499,15 @@ function openSave(t) {
       ($("saveGo").querySelector("span").textContent = "Wczytaj"));
   showPop("saveP");
 }
+// Okrągły krzyżyk ✕ w prawym górnym rogu okienek – klika ich przycisk „Zamknij”/„Wróć” (ta sama logika zamykania)
+["setClose", "rapClose", "wardClose", "phClose", "rulesClose", "saveClose", "albClose", "shopClose"].forEach((id) => {
+  const b = $(id),
+    c = b && b.closest(".card, .page");
+  if (!c) return;
+  const x = document.createElement("button");
+  ((x.className = "cardX"),
+    x.setAttribute("aria-label", "Zamknij"),
+    (x.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>'),
+    (x.onclick = (e) => (e.stopPropagation(), b.click())),
+    c.appendChild(x));
+});

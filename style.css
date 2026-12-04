@@ -1678,3 +1678,34 @@ canvas {
 #bioCurtain.on i {
   transform: scale(1);
 }
+/* Krzyżyk ✕ w rogu okienek (dodawany w 09_menu_wyzwanie.js) */
+.cardX {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--acc);
+  color: #fff;
+  box-shadow: 0 3px 0 rgba(62, 54, 114, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 3;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.1s, background 0.15s;
+}
+.cardX svg {
+  width: 18px;
+  height: 18px;
+}
+.cardX:active {
+  transform: translateY(2px) scale(0.95);
+  background: var(--accD);
+  box-shadow: 0 1px 0 rgba(62, 54, 114, 0.45);
+}
