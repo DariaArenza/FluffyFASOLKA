@@ -1,5 +1,5 @@
 // 26h_podwodna_prozur.js — Podwodna twierdza, część 8: wygląd mapy „Podwodny Skarb Prozura” (pole look: "pz" w TD_LEVELS).
-// Płaska grafika bez cieni, wzorowana na referencji: malowany obraz z wrakiem (20% przezroczystości), animowana poświata z góry
+// Płaska grafika bez cieni, wzorowana na referencji: malowany obraz z wrakiem (35% krycia), animowana poświata z góry
 // i miękkie pasma światła (gradienty, bez kresek); fioletowe podesty ze złotym piaskiem, kapiącym brzegiem i wyrytymi spiralami (tdPzIsle),
 // złote kręgi pod wieże (tdPzPad), złote kryształy (tdPzCrys), flaga z muszlą (tdPzFlag), łuk z latarniami i złotym kryształem
 // zamiast zwykłego serca twierdzy (tdPzBase), piaszczyste dno z koralami (tdPzFloor), gęste ozdoby podestów (tdPzDeco, tdPzFace).
@@ -22,7 +22,7 @@ function tdPzOn() {
 }
 
 // ---------- tło ----------
-// Tło tylko malowane: obraz z referencji (TD.L.bg) z 20% przezroczystości, na nim animowana poświata z powierzchni i pasma światła
+// Tło tylko malowane: obraz z referencji (TD.L.bg) w 35% krycia, na nim animowana poświata z powierzchni i pasma światła
 function tdPzBG() {
   const f = tdTf(),
     g = ctx.createLinearGradient(0, 0, 0, VH);
@@ -32,7 +32,7 @@ function tdPzBG() {
   g.addColorStop(1, "#122A68");
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, VW, VH);
-  tdBgPic(0.8); // malowany obrazek z wrakiem (26) – 20% przezroczystości; gradient pod nim tylko na czas wczytywania
+  tdBgPic(0.35); // malowany obrazek z wrakiem (26) – 35% krycia jak na innych mapach, pod nim gradient wody
   tdPzGlow(f);
   ctx.save();
   ctx.translate(f.mx, f.my);
