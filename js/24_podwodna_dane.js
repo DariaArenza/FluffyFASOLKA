@@ -724,6 +724,14 @@ function tdRng(t) {
 // Co 5. fala jest specjalna (TD_THEMES): więcej stworów jednego rodzaju.
 const TD_THEMES = ["Ławica!", "Pancerna fala!", "Szybka fala!", "Fala atramentu!"];
 // Fala n (0..N-1) poziomu L → lista [rodzaj, odstęp w s przed pojawieniem się]; out.theme – nazwa fali specjalnej
+// Ilu bossów płynie w fali w (licząc od 1): od TD_BOSS_FROM co TD_BOSS_EVERY fal, za każdym razem o jednego więcej.
+// Ostatnia fala ma swoich bossów (final), więc tu się nie liczy.
+const TD_BOSS_FROM = 10,
+  TD_BOSS_EVERY = 3;
+function tdBossCount(L, w) {
+  if (w < TD_BOSS_FROM || w >= L.waves || (w - TD_BOSS_FROM) % TD_BOSS_EVERY) return 0;
+  return (w - TD_BOSS_FROM) / TD_BOSS_EVERY + 1;
+}
 function tdWave(L, n) {
   const w = n + 1,
     li = Math.min(2, L.diff - 1),
@@ -776,6 +784,10 @@ function tdWave(L, n) {
   // boss w środku mapy płynie na końcu swojej fali, z konikiem morskim
   const mid = (L.mid || []).find((m) => m[0] === w);
   if (mid) out.push([mid[1], 2.5], ["horse", 0.6]);
+  // od 10. fali co 3 fale (10, 13, 16…) bossowie – za każdym razem o jednego więcej (boss środka mapy się wlicza)
+  const bossN = tdBossCount(L, w),
+    bossAdd = bossN - (mid ? 1 : 0);
+  for (let i = 0; i < bossAdd; i++) out.push(["boss", i || mid ? 3.2 : 2.5], ["horse", 0.6]);
   if (last) {
     (L.final || ["boss"]).forEach((b, i) => out.push([b, i ? 4 : 2.5], ["horse", 0.6]));
     if (li > 0) out.push(["ray", 1.5], ["crab", 1], ["puff", 1]);
@@ -784,7 +796,7 @@ function tdWave(L, n) {
   const tight = Math.max(0.6, 1 - 0.012 * n);
   for (const e of out) e[1] *= tight;
   out.length && (out[0][1] = 0.6);
-  out.theme = mid ? "Boss: " + TD_EN[mid[1]].n + "!" : theme >= 0 ? TD_THEMES[theme] : "";
+  out.theme = bossN > 1 ? `Bossowie: ${bossN}!` : mid ? "Boss: " + TD_EN[mid[1]].n + "!" : bossN ? "Boss: " + TD_EN.boss.n + "!" : theme >= 0 ? TD_THEMES[theme] : "";
   return out;
 }
 // Zapis postępu: unl – ile map odblokowanych, best – najwięcej pokonanych fal, won/perf – wygrane / bez straty życia
