@@ -18,7 +18,7 @@ Ten plik czyta Claude na początku pracy. Dzięki niemu otwiera tylko potrzebne 
 ## Pliki
 | Plik | Co zawiera |
 |---|---|
-| `index.html` | układ menu i okien (HTML; menu ma 4 strony: Ustawienia, Graj, Przygoda, Dodatkowe tryby), kolejność ładowania skryptów, mały skrypt błędów i rejestracja trybu offline |
+| `index.html` | układ menu i okien (HTML; menu ma 4 zakładki: Graj, Biomy, Tryby, Przygoda; u góry ikonki ⚙️ Ustawienia – okienko `#setP` – i 📘 Zasady gry), kolejność ładowania skryptów, mały skrypt błędów i rejestracja trybu offline |
 | `style.css` | wygląd menu, okien, przycisków |
 | `js/00_podstawy.js` | płótno, skalowanie ekranu, jakość grafiki, biomy (BIOMES), paleta kolorów C |
 | `js/01_ksztalty_rosliny.js` | pomocnicze kształty (rr, circ, ell) i drobne rośliny: lawenda, kwiatki, paprocie, wisteria, trawa |
@@ -29,7 +29,7 @@ Ten plik czyta Claude na początku pracy. Dzięki niemu otwiera tylko potrzebne 
 | `js/06_gracz_fizyka.js` | myszka P, grawitacja, skok, prędkości, kamera camY, cząsteczki |
 | `js/07_dzwieki_muzyka.js` | dźwięki (sfx), muzyka obu biomów, tło dźwiękowe, wibracje |
 | `js/08_sterowanie.js` | klawiatura i dotyk |
-| `js/09_menu_wyzwanie.js` | menu, zmiana biomu, przełączniki, tryb wyzwania, szafa, kod zapisu |
+| `js/09_menu_wyzwanie.js` | menu, zmiana biomu, strona Biomy (renderBiomes: BIO_MINI, BIO_DESC, grupy BIO_GROUPS), karta biomu na stronie Graj (#curBio), przełączniki, tryb wyzwania, szafa, kod zapisu |
 | `js/10_logika_gry.js` | cząsteczki (burst), śmierć, główna aktualizacja gry update(), wygrana |
 | `js/11_tlo_paralaksa.js` | niebo, pora dnia, dalekie wyspy, paralaksa, obrazki tła z referencji (drawLavRef) |
 | `js/12_rysowanie_mapy.js` | rysowanie mapy, cz. 1: wyspy, dekoracje, pnącza, liny, huśtawki, ściany, kolce, dzwonek-trampolina (drawBell), kielich-platforma (drawPetal), wiatr, mgła, ser (drawCheese), kryształy, start/kapliczka |
@@ -77,6 +77,7 @@ Ten plik czyta Claude na początku pracy. Dzięki niemu otwiera tylko potrzebne 
 | `img/tlo_wisnia.webp` | tło z referencji – wiśniowy ogród (40%, paralaksa) |
 | `img/kielich.png` | grafika kielicha-platformy w lawendowym biomie |
 | `img/tlo_grzyby.webp` | tło z referencji – Grzybna nieskończoność (30%, zapętlone, paralaksa) |
+| `img/mini_*.webp` | małe miniaturki teł (132×132) na kartach strony Biomy w menu |
 | `img/tlo_podwodna.webp` | tło z referencji – Podwodna twierdza (35%, lekki ruch) |
 | `icons/fasolka-*.png` | ikony aplikacji. Przy zmianie ikony nadaj plikom **nowe nazwy** (i popraw je w `manifest.webmanifest`, `index.html`, `sw.js`) – telefony z zainstalowaną grą wtedy szybciej zauważają nową ikonę |
 | `sw.js` | działanie offline, numer wersji |
@@ -95,7 +96,9 @@ Ten plik czyta Claude na początku pracy. Dzięki niemu otwiera tylko potrzebne 
 - Podwodna twierdza ma wyłącznie morski motyw: zamiast trawy i liści – różowy nalot (TDC.crust), pąkle, wodorosty, korale.
 - Podwodna twierdza – dodatki: moc myszki (tdMousePower, dotknięcie myszki, przycisk „Bańka!” w dolnym pasku lub M, raz na falę, wrogowie w bańce na 3 s), zapowiedź fali (tdWavePreview), pełny zwrot za wieżę sprzedaną w tej samej przerwie (tdRefund), poświata wież na 3. poziomie, żółw/płaszczka w tle (TDamb.big), refleksy na podestach, rozbłysk bramy na starcie fali, pasek zdrowia bossa w HUD, kółko odliczania ogłuszenia na wieży, przygaszone boki ekranu (tdSideShade). Dźwięki: tdSfx w `27_podwodna_sterowanie.js` (m.in. power, spl, slow, ready, nope, start, fast, win, whale).
 - Zasady gry (okno `#rulesP` w `index.html`) mają dwie listy: `#rulesPlat` (platformówka) i `#rulesTD` (Podwodna twierdza); przycisk „Zasady gry” pokazuje tę dla aktualnego biomu. Przy zmianie mechaniki zaktualizuj odpowiednią listę.
-- Strona menu „Dodatkowe tryby” (`.mpan.mX`, zakładka „✨ Tryby”) zbiera tryby, które nie zmieniają mapy ani nie wprowadzają nowej mechaniki (wieża dnia, wyzwanie czaszki) – każdy z krótkim opisem. Nowe takie tryby dopisuj tam, nie na stronę Graj. Biomy i Podwodna twierdza zostają na stronie Graj.
+- Strona menu „Dodatkowe tryby” (`.mpan.mX`, zakładka „✨ Tryby”) zbiera tryby, które nie zmieniają mapy ani nie wprowadzają nowej mechaniki (wieża dnia, wyzwanie czaszki) – każdy z krótkim opisem. Nowe takie tryby dopisuj tam, nie na stronę Graj. Biomy (w tym Podwodna twierdza i Grzybna nieskończoność) są na osobnej stronie „🗺️ Biomy”, pogrupowane według rodzaju gry.
+- Nowy biom w menu: miniaturka `img/mini_<nazwa>.webp` (dopisz też do `FILES` w `sw.js`), wpis w `BIO_MINI`, `BIO_DESC` i numer w odpowiedniej grupie `BIO_GROUPS` (`09_menu_wyzwanie.js`). W czasie pauzy strona Biomy pokazuje tylko napis `#bioLock`.
+- Ustawienia to okienko `#setP` (jak inne `.ovl`, na liście okienek w `08` i `14`). Sterowanie dla danego urządzenia (`#mkeys`) jest na dole okna Zasady gry.
 - Wieża dnia i combo: `28_dzien_combo.js`. Modyfikatory dnia działają przez `dm("g" | "wind" | "mist" | "petal" | "bounce" | "combo")` w `update()` (`10_logika_gry.js`); poza wieżą dnia zwraca 1. Mimika: `drawMouse` woła `drawFace`, a licznik bezczynności `P.idle` liczy się na końcu `update()`.
 - Podwodna twierdza – energia ◆: +1 za falę i perłopławy (tdFarm, tylko w czasie fali); kryształów do zbierania na mapie już nie ma. Łączenie: wieża → „Połącz” → dotknięcie sąsiedniej (TD.merge), koszt TD_MERGE=10◆, odległość TD_MERGE_D. Mutacje rysuje tdTowerMore w `26b`.
 - Grzybna nieskończoność (BI=3) to osobny tryb jak Podwodna twierdza: `update()`/`draw()` oddają sterowanie do `updateGL()`/`drawGL()`, muzyka do `glMusicTick`. Ruch i skok są wspólne (K/TK z `08_sterowanie.js`), ale na ekranie końca dotyk i klawisze idą do `glTap`/`glKey`. Świat: ziemia startowa na y = 0, w górę y maleje; piętro = numer rzędu `p.n`. Ulepszenia wiewiórki tu nie działają, nie ma sekretów ani borsuka. Tło składa się jak w innych biomach: obrazek z referencji `img/tlo_grzyby.webp` tylko w 30% + rysowane warstwy i mgiełki, żeby tło nie konkurowało z platformami (pełna widoczność obrazka była zbyt inwazyjna); pory dnia zmieniają się co GL_SKYF = 50 pięter (GL_SKY, przejście przez ostatnie 10 pięter odcinka). Każda strefa ma własną paletę i kształty wysp (`39_grzyby_strefy.js`) – kolory wysp bierz z `GLC` (podmieniane na czas rysowania), nie wpisuj na sztywno. Uwaga: `rng(małe ziarno)` daje najpierw liczbę bliską 0 – do losowania wariantów używaj `glRn`. Ser z biegu trafia do plecaka w `glOver`.
