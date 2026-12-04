@@ -137,7 +137,7 @@ function tdDrawShots() {
       ctx.fillStyle = `rgba(255,246,210,${0.8 * (1 - p)})`;
       circ(g.x2, g.y2, 5);
     } else if (g.k === "spl") {
-      ctx.fillStyle = g.c === "poi" ? `rgba(170,220,110,${0.4 * (1 - p)})` : g.c ? `rgba(197,155,242,${0.4 * (1 - p)})` : `rgba(247,168,201,${0.35 * (1 - p)})`;
+      ctx.fillStyle = g.c === "poi" ? `rgba(170,220,110,${0.4 * (1 - p)})` : g.c === "bub" ? `rgba(190,235,255,${0.4 * (1 - p)})` : g.c ? `rgba(197,155,242,${0.4 * (1 - p)})` : `rgba(247,168,201,${0.35 * (1 - p)})`;
       circ(g.x, g.y, g.r * (0.5 + 0.5 * p));
     } else if (g.k === "power") {
       ctx.strokeStyle = `rgba(200,245,255,${0.7 * (1 - p)})`;

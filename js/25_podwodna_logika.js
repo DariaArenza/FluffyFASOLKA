@@ -173,6 +173,7 @@ function tdHit(e, dmg, pierce, quiet, src) {
   const arm = TD_EN[e.t].armor;
   if (arm && !pierce) dmg = Math.max(0.3 * dmg, dmg - arm);
   if (e.infl > 0) dmg *= 0.6;
+  if (e.wk > 0) dmg *= 1 + (e.wkF || 0);
   e.hp -= dmg;
   if (!quiet) e.hit = 0.12;
   // Rozdymka nadmuchuje się raz, gdy straci połowę zdrowia: jest twardsza i wolniejsza przez 3 s.
@@ -228,6 +229,7 @@ function tdUpdEnemies(dt) {
       if (e.hp <= 0) continue;
     }
     if (e.slow > 0 && (e.slow -= dt) <= 0) e.slowF = 1;
+    if (e.wk > 0) e.wk -= dt;
     if (e.infl > 0) e.infl -= dt;
     if (e.freeze > 0) e.freeze -= dt;
     e.d += tdEnemySpeed(e) * dt;
@@ -283,28 +285,39 @@ function tdFire(w) {
     tdSfx("slow");
     return true;
   }
-  // Cel: wróg w zasięgu, który przepłynął największą część trasy.
-  let target = null,
-    best = -1;
-  for (const e of TD.enemies) {
-    if (!inR(e)) continue;
-    const prog = e.d / e.route.len;
-    if (prog > best) {
-      best = prog;
-      target = e;
-    }
-  }
-  if (!target) return false;
+  // Cel zależy od wieży: Strażnica i Diamentowa iglica – najsilniejszy stwór, Koralowa i ukwiał – najgęstsza grupa,
+  // Bąbelkowa – stwór jeszcze niespowolniony; reszta – ten, który przepłynął największą część trasy.
+  const T0 = TD_TOWERS[w.k],
+    spl = T0.spl ? tdStat(w, "spl") : 0,
+    score = (e) => {
+      const prog = e.d / e.route.len;
+      if (w.k === "st" || w.k === "dia") return e.hp + prog;
+      if (spl) {
+        let n = 0;
+        for (const o of TD.enemies) if (o.hp > 0 && Math.hypot(o.x - e.x, o.y - e.y) < spl) n++;
+        return n + prog;
+      }
+      if (w.k === "ba") return (e.slow > 0 ? 0 : 2) + prog;
+      return prog;
+    };
+  const cand = TD.enemies.filter(inR).map((e) => [score(e), e]);
+  if (!cand.length) return false;
+  cand.sort((a, b) => b[0] - a[0]);
+  const target = cand[0][1];
   w.aim = Math.atan2(target.y - ty, target.x - tx);
   w.anim = 1;
   const dmg = tdStat(w, "dmg");
-  if (w.k === "kr" || w.k === "dia" || w.k === "lod") {
+  if (w.k === "kr") {
+    // Kryształowa: od 3. poziomu strzela w kilka stworów naraz
+    const n = tdStat(w, "multi");
+    for (let i = 0; i < Math.min(n, cand.length); i++) TD.shots.push({ k: "kr", x: tx, y: ty - 6, tgt: cand[i][1], src: w, sp: 300, dmg });
+  } else if (w.k === "dia" || w.k === "lod") {
     TD.shots.push({ k: w.k, x: tx, y: ty - 6, tgt: target, src: w, sp: w.k === "dia" ? 430 : 280, dmg, frz: w.k === "lod" ? tdStat(w, "frz") : 0 });
   } else if (w.k === "ko" || w.k === "uk") {
     const dist = Math.hypot(target.x - tx, target.y - ty);
-    TD.shots.push({ k: w.k, x: tx, y: ty - 4, sx: tx, sy: ty - 4, tx: target.x, ty: target.y, t: 0, dur: Math.max(0.25, dist / 190), src: w, dmg, spl: tdStat(w, "spl"), poi: w.k === "uk" ? tdStat(w, "poi") : 0 });
+    TD.shots.push({ k: w.k, x: tx, y: ty - 4, sx: tx, sy: ty - 4, tx: target.x, ty: target.y, t: 0, dur: Math.max(0.25, dist / 190), src: w, dmg, spl, poi: w.k === "uk" ? tdStat(w, "poi") : 0, ks: w.k === "ko" ? tdStat(w, "kslow") : 0 });
   } else if (w.k === "ba") {
-    TD.shots.push({ k: "ba", x: tx, y: ty - 4, tgt: target, src: w, sp: 170, dmg, slow: tdStat(w, "slow"), sd: tdStat(w, "sd") });
+    TD.shots.push({ k: "ba", x: tx, y: ty - 4, tgt: target, src: w, sp: 170, dmg, slow: tdStat(w, "slow"), sd: tdStat(w, "sd"), bspl: tdStat(w, "bspl"), weak: tdStat(w, "weak") });
   } else if (w.k === "lm") {
     // Latarnia morska: promień przeskakuje na kolejne najbliższe stwory
     const hitList = [target],
@@ -331,9 +344,13 @@ function tdFire(w) {
       tdHit(e, dmg * (i ? 0.75 : 1), false, false, w);
     });
   } else {
-    // Strażnica trafia od razu promieniem światła.
-    tdHit(target, dmg, false, false, w);
-    TD.rings.push({ k: "beam", x: tx, y: ty - 12, x2: target.x, y2: target.y, t: 0, max: 0.25 });
+    // Strażnica (snajper) trafia od razu promieniem światła; od 3. poziomu przebija pancerz, na 5. co 3. strzał podwójnie.
+    const cr = tdStat(w, "crit"),
+      crit = cr && (w.sh = (w.sh || 0) + 1) % cr === 0;
+    tdHit(target, crit ? 2 * dmg : dmg, !!tdStat(w, "pierce"), false, w);
+    TD.rings.push({ k: "beam", x: tx, y: ty - 12, x2: target.x, y2: target.y, t: 0, max: crit ? 0.4 : 0.3 });
+    tdFx(target.x, target.y, crit ? "#FFE79A" : "#FFF3C4", crit ? 10 : 5);
+    if (crit) tdText(target.x, target.y - 16, "×2", "#FFE07A");
   }
   tdSfx({ dia: "kr", lod: "kr", uk: "ko", lm: "st" }[w.k] || w.k);
   return true;
@@ -352,6 +369,7 @@ function tdUpdShots(dt) {
           if (e.hp > 0 && Math.hypot(e.x - s.tx, e.y - s.ty) < s.spl) {
             tdHit(e, s.dmg, false, false, s.src);
             if (s.poi) (e.poi = Math.max(e.poi, s.poi)), (e.poiT = 3), (e.poiSrc = s.src);
+            if (s.ks && e.hp > 0) tdSlow(e, s.ks, 1);
           }
         TD.rings.push({ k: "spl", x: s.tx, y: s.ty, r: s.spl, t: 0, max: 0.35, c: s.poi ? "poi" : 0 });
         tdFx(s.tx, s.ty, s.poi ? "#B6E37A" : "#F7A8C9", 6);
@@ -371,7 +389,13 @@ function tdUpdShots(dt) {
       s.done = true;
       tdHit(e, s.dmg, s.k === "dia", false, s.src);
       if (s.k === "ba") {
-        tdSlow(e, s.slow, s.sd);
+        // od 3. poziomu bańka pęka i spowalnia też stwory obok; na 5. stwory w bańce są osłabione
+        for (const o of TD.enemies)
+          if (o.hp > 0 && (o === e || (s.bspl && Math.hypot(o.x - e.x, o.y - e.y) < s.bspl))) {
+            tdSlow(o, s.slow, s.sd);
+            if (s.weak) (o.wk = Math.max(o.wk || 0, s.sd)), (o.wkF = s.weak);
+          }
+        if (s.bspl) TD.rings.push({ k: "spl", x: e.x, y: e.y, r: s.bspl, t: 0, max: 0.3, c: "bub" });
         tdFx(e.x, e.y, "#CFEFFF", 4, true);
         tdSfx("slow");
       } else if (s.k === "lod") {
