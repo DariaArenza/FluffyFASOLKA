@@ -871,7 +871,7 @@ function drawTD() {
   ctx.restore();
   if (!TD.L) return void tdDrawSelect();
   tdStatic(f);
-  tdRays();
+  if (TD.L.look !== "pz") tdRays(); // w Skarbie Prozura pasma światła są w tle (26h)
   tdSideShade(f);
   ctx.save();
   ctx.translate(f.mx, f.my);

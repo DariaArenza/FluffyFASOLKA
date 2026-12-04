@@ -35,12 +35,33 @@ function tdTf() {
 
 // ---------- tło ----------
 function tdBG() {
+  if (TD.L && TD.L.look === "pz") return tdPzBG(); // Skarb Prozura – tło rysowane kodem (26h)
   const g = ctx.createLinearGradient(0, 0, 0, VH);
   g.addColorStop(0, TDC.sky1);
   g.addColorStop(0.45, TDC.sky2);
   g.addColorStop(1, TDC.sky3);
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, VW, VH);
+  tdBgPic(0.35); // obraz powoli faluje w górę i w dół (35% krycia, jak ustalono)
+  // Odcień wody danej mapy (tdPal) na obrazku tła
+  ctx.fillStyle = TDC.tint;
+  ctx.fillRect(0, 0, VW, VH);
+  // Smugi światła z powierzchni
+  for (let i = 0; i < 4; i++) {
+    const x = VW * (0.28 + 0.16 * i) + 14 * Math.sin(0.3 * T + i),
+      a = 0.05 + 0.03 * Math.sin(0.7 * T + 2 * i);
+    ctx.fillStyle = `rgba(225,250,255,${a})`;
+    ctx.beginPath();
+    ctx.moveTo(x - 10, 0);
+    ctx.lineTo(x + 16, 0);
+    ctx.lineTo(x + 70 - 30 * i, 0.75 * VH);
+    ctx.lineTo(x + 20 - 30 * i, 0.75 * VH);
+    ctx.closePath();
+    ctx.fill();
+  }
+}
+// Obrazek tła z referencji (TD.L.bg albo wspólny), przeskalowany raz do TDBGC, z krycia alpha
+function tdBgPic(alpha) {
   const TDBG = tdBgImg();
   if (TDBG.complete && TDBG.naturalWidth) {
     const iw = TDBG.naturalWidth,
@@ -62,29 +83,12 @@ function tdBG() {
       c2.drawImage(TDBG, 0, 0, W2, H2);
       TDBGC.k = key;
     }
-    // Obraz powoli faluje w górę i w dół (35% krycia, jak ustalono).
     const drift = (0.5 + 0.5 * Math.sin(0.12 * T)) * (h - VH);
     ctx.save();
-    ctx.globalAlpha = 0.35;
+    ctx.globalAlpha = alpha;
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(TDBGC.cv, Math.round(((VW - w) / 2) * k) / k, Math.round(-drift * k) / k, W2 / k, H2 / k);
     ctx.restore();
-  }
-  // Odcień wody danej mapy (tdPal) na obrazku tła
-  ctx.fillStyle = TDC.tint;
-  ctx.fillRect(0, 0, VW, VH);
-  // Smugi światła z powierzchni
-  for (let i = 0; i < 4; i++) {
-    const x = VW * (0.28 + 0.16 * i) + 14 * Math.sin(0.3 * T + i),
-      a = 0.05 + 0.03 * Math.sin(0.7 * T + 2 * i);
-    ctx.fillStyle = `rgba(225,250,255,${a})`;
-    ctx.beginPath();
-    ctx.moveTo(x - 10, 0);
-    ctx.lineTo(x + 16, 0);
-    ctx.lineTo(x + 70 - 30 * i, 0.75 * VH);
-    ctx.lineTo(x + 20 - 30 * i, 0.75 * VH);
-    ctx.closePath();
-    ctx.fill();
   }
 }
 // Rybki w oddali, bąbelki i świecący plankton (w przestrzeni mapy)
@@ -199,7 +203,7 @@ function tdKeepOut() {
   const L = TD.L;
   return {
     small: [...L.pads, ...L.crys, ...L.algae.map((a) => a.pad), ...(L.jam ? [[L.jam.x, L.jam.y]] : [])],
-    big: [L.gate, L.base, L.mouse, ...(L.ruins ? [[L.ruins.x, L.ruins.y]] : []), ...(L.chests || [])],
+    big: [L.gate, L.base, L.mouse, ...(L.flag ? [L.flag] : []), ...(L.ruins ? [[L.ruins.x, L.ruins.y]] : []), ...(L.chests || [])],
   };
 }
 function tdScene() {
@@ -225,10 +229,12 @@ function tdScene() {
     t.top = 28;
     t.ends = 1;
     // Spokojne ozdoby na ścianie skały: rozgwiazdy, muszle i pąkle, z dala od kręgów i schodów
-    for (let i = 0; i < 3; i++) {
+    const pz = L.look === "pz"; // Skarb Prozura: gęsto obsadzona ściana skały (tdPzFace w 26h)
+    for (let i = 0; i < (pz ? Math.round((x1 - x0) / 9) : 3); i++) {
       const x = x0 + 24 + r() * (x1 - x0 - 48);
-      if (x < 14 || x > TD_W - 14 || vert.some((e) => Math.abs(x - e.a[0]) < 28) || K.small.some(([px, py]) => Math.abs(x - px) < 30 && py > y)) continue;
-      sc.face.push({ x, y: y + 22 + 4 * r(), k: i % 3, c: Math.floor(4 * r()) });
+      if (x < 14 || x > TD_W - 14 || vert.some((e) => Math.abs(x - e.a[0]) < 28) || K.small.some(([px, py]) => Math.abs(x - px) < (pz ? 24 : 30) && py > y)) continue;
+      if (pz && ((((x - x0 - 38) % 74) + 74) % 74 < 10 || (((x - x0 - 38) % 74) + 74) % 74 > 64 || sc.face.some((d) => d.y > y && d.y < y + 50 && Math.abs(d.x - x) < 11))) continue;
+      sc.face.push({ x, y: pz ? y + 29 + 6 * r() : y + 22 + 4 * r(), k: pz ? Math.floor(7 * r()) : i % 3, c: Math.floor(4 * r()), v: r() });
     }
     sc.isles.push(t);
     // Pnącza-wodorosty pod skałą – nie mogą sięgać kręgów, kryształów ani pionowej ścieżki
@@ -268,13 +274,14 @@ function tdGenDeco(r, K, vert, bands) {
   const L = TD.L,
     out = [],
     W = L.deco,
+    M = W.misc == null ? 1 : W.misc, // drobne ozdoby (ukwiały, gąbki, kępki, rurkowce)
     ok = (x, y, h) => {
       for (const e of vert) {
         const y0 = Math.min(e.a[1], e.b[1]),
           y1 = Math.max(e.a[1], e.b[1]);
         if (Math.abs(x - e.a[0]) < 30 && y > y0 - 30 && y - h < y1 + 30) return false;
       }
-      for (const [px, py] of K.small) if (Math.abs(x - px) < 30 && y - h < py + 22 && y > py - 34) return false;
+      for (const [px, py] of K.small) if (Math.abs(x - px) < 30 && y - Math.min(h, W.hcap || 99) < py + 22 && y > py - 34) return false; // hcap: wysokie ozdoby mogą chować się za wysepką kręgu
       for (const [px, py] of K.big) if (Math.abs(x - px) < 46 && Math.abs(y - py) < 70) return false;
       return true;
     },
@@ -282,10 +289,14 @@ function tdGenDeco(r, K, vert, bands) {
       ["coral", 2 * W.coral, 20],
       ["fan", 1 * W.coral, 22],
       ["kelp", 1.4 * W.kelp, 30],
-      ["anem", 1.2, 12],
-      ["sponge", 0.8, 16],
-      ["sbush", 1, 18],
+      ["anem", 1.2 * M, 12],
+      ["sponge", 0.8 * M, 16],
+      ["sbush", 1 * M, 18],
       ["shell", 0.6, 6],
+      ["gcrys", W.gcrys || 0, 22], // złote kryształy (Skarb Prozura, 26h)
+      ["pebble", W.pebble || 0, 8], // kamyki z muszelką (26h)
+      ["cbush", W.cbush || 0, 26], // kępa kilku korali (26h)
+      ["pstar", W.pstar || 0, 8], // rozgwiazda i muszla na piasku (26h)
       // mapa wraku: ozdoby z zatopionego statku (rysuje tdWreckDeco w 26g)
       ...(W.wreck
         ? [
@@ -308,10 +319,10 @@ function tdGenDeco(r, K, vert, bands) {
     };
   for (const [x0, x1, y] of bands) {
     const top = y - 14; // tylny brzeg podestu, za trasą
-    for (let x = Math.max(x0, -6) + 10; x < Math.min(x1, TD_W + 6) - 8; x += 12 + 15 * r()) {
+    for (let x = Math.max(x0, -6) + 10; x < Math.min(x1, TD_W + 6) - 8; x += (12 + 15 * r()) * (W.gap || 1)) {
       const [k, , h] = pick();
-      if (ok(x, top, h)) out.push({ k, x, y: top + 1, s: 0.75 + 0.45 * r(), c: Math.floor(4 * r()), v: r() });
-      if (r() < 0.45 && ok(x + 7, top, 10)) out.push({ k: "worms", x: x + 7, y: top, s: 0.7 + 0.3 * r(), c: Math.floor(4 * r()), v: r() });
+      if (ok(x, top, h)) out.push({ k, x, y: top + 1, s: (0.75 + 0.45 * r()) * (W.scale || 1), c: Math.floor(4 * r()), v: r() });
+      if (r() < 0.45 * (W.worms == null ? M : W.worms) && ok(x + 7, top, 10)) out.push({ k: "worms", x: x + 7, y: top, s: 0.7 + 0.3 * r(), c: Math.floor(4 * r()), v: r() });
     }
   }
   if (L.ruins) out.push({ k: "arch", x: L.ruins.x, y: L.ruins.y - 14, s: 1, c: 0, v: 0 });

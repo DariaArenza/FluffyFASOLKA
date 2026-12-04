@@ -73,11 +73,12 @@ const TD_PALS = [
     path: "#E2CDE6", pathL: "#F0E3F2", pathE: "#BB9AC4", arrow: "rgba(150,100,170,.55)", stone: "#AE90BE", stoneL: "#CDB5DA", stoneD: "#866A99",
     wall: "#2E1F48", wallB: "#3A2858", wallBL: "#4E3870", sky1: "#8E6FD0", sky2: "#4A3496", sky3: "#20164E", tint: "rgba(50,10,70,.36)",
     pathP: "#D8D6F0", pathM: "#D8BCD8", seam: "rgba(140,90,150,.32)", roadSh: "rgba(70,20,70,.38)" },
-  // Podwodny Skarb Prozura – granatowa skała, złoty piasek, trasa z desek pokładu, morska zieleń wody
-  { rock: "#3F5A7A", rockL: "#52708F", rockD: "#324966", rockDD: "#263851", crust: "#D6B278", crustL: "#EED4A0", crustD: "#B08A52",
-    path: "#D9B98C", pathL: "#ECD3A8", pathE: "#A9845A", arrow: "rgba(120,80,40,.5)", stone: "#B7A58C", stoneL: "#D6C6AA", stoneD: "#8E7C64",
-    wall: "#26354F", wallB: "#30425F", wallBL: "#435A7E", sky1: "#5FC0D2", sky2: "#2A7598", sky3: "#163F66", tint: "rgba(16,50,70,.22)",
-    pathP: "#D2CFA6", pathM: "#CDAA80", seam: "rgba(110,70,40,.38)", roadSh: "rgba(70,45,30,.38)" },
+  // Podwodny Skarb Prozura – fioletowa skała, złoty piasek (rysowany w 26h), trasa z szarego kamienia, granatowa głębia
+  { rock: "#5D4FA8", rockL: "#7262C0", rockD: "#4A3E8E", rockDD: "#382E72", crust: "#F6C552", crustL: "#FFE49A", crustD: "#DE9C34",
+    path: "#DCD3C8", pathL: "#EEE8DF", pathE: "#AFA294", arrow: "rgba(214,150,46,.9)", stone: "#BEB4A8", stoneL: "#DDD5CA", stoneD: "#958A7E",
+    wall: "#1A2E74", wallB: "#223B88", wallBL: "#2D4A9C", sky1: "#2D6FC2", sky2: "#1C428F", sky3: "#122A68", tint: "rgba(0,0,0,0)",
+    pathP: "#D3E0E4", pathM: "#E2D3CC", seam: "rgba(130,112,96,.42)", roadSh: "rgba(50,34,110,.45)",
+    coral1: "#F7A43C", coral2: "#B486F2", coral3: "#45C4B4", coral4: "#FFC857", kelp: "#3BB89C", kelpD: "#2A8E86" },
 ];
 function tdPal(i) {
   Object.assign(TDC, TDC0, TD_PALS[i] || {});
