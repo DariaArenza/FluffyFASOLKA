@@ -95,6 +95,7 @@ function kwStart(i, o) {
   kwSideReset();
   kwTrailReset();
   kwBgLoad(i);
+  kwVendPlan(); // statek borsuka-handlarza (54)
   rapKw("start");
 }
 function kwToSelect() {
@@ -556,7 +557,9 @@ function updateKW(dt) {
     try {
       qEvt("kwwave", 1);
     } catch (t) {}
+    KW.wave === KW.vdW && kwVendCome(); // w tej przerwie podlatuje borsuk (54)
   }
+  kwVendUpd(dt); // dopóki borsuk czeka, przerwa się nie kończy
   KW.waveT > 0 && (KW.waveT -= dt) <= 0 && ((KW.waveT = 0), kwNextWave());
   KW.endT > 0 && (KW.endT -= dt) <= 0 && kwEnd(!0);
 }

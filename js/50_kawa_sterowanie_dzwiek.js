@@ -28,6 +28,8 @@ function kwKey(e, down) {
   if (m) return (e.preventDefault(), void (KWK[m] = 1));
   const c = e.code;
   if ("play" === KW.mode) {
+    // borsuk czeka obok – E/Enter/spacja dobija targu zamiast Wybuchu espresso (54)
+    if (kwVendReady() && ("Space" === c || "KeyE" === c || "Enter" === c)) return (e.preventDefault(), void kwVendDeal());
     ("Space" === c || "KeyE" === c || "Enter" === c || "KeyM" === c) && (e.preventDefault(), kwPower());
     ("Escape" === c || "KeyP" === c) && (e.preventDefault(), openMenu("pause"));
   } else if ("select" === KW.mode) {

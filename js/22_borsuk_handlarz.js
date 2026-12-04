@@ -28,7 +28,11 @@ function placeVendor() {
     });
   if (!c.length) return void l(t + 1);
   const o = c[Math.floor(Math.random() * c.length)];
-  l(0);
+  (l(0), (VENDOR = { x: o.x + 0.7 * o.w, y: o.y, p: o, stock: vendStock() }));
+}
+// towar borsuka: 4 skórki (najpierw te, których jeszcze nie masz) rozłożone losowo w 6 sakiewkach; -1 = pusta
+// (wspólne z jego statkiem w Krainie kawy – 54_kawa_borsuk.js)
+function vendStock() {
   const i = [];
   SKINS.forEach((t, l) => {
     l > 0 && (void 0 === t.bio || t.bio === BI) && i.push(l);
@@ -41,7 +45,7 @@ function placeVendor() {
   const a = i.slice(0, 4),
     r = [0, 1, 2, 3, 4, 5].sort(() => Math.random() - 0.5),
     x = [-1, -1, -1, -1, -1, -1];
-  (a.forEach((t, l) => (x[r[l]] = t)), (VENDOR = { x: o.x + 0.7 * o.w, y: o.y, p: o, stock: x }));
+  return (a.forEach((t, l) => (x[r[l]] = t)), x);
 }
 function nearVendor() {
   return (
@@ -266,7 +270,7 @@ function drawVendorHint() {
     ctx.fill(),
     (ctx.globalAlpha = 1));
 }
-function openVendor() {
+function openVendor(stock) {
   const t = cv.width,
     l = cv.height;
   let e = cv;
@@ -280,7 +284,7 @@ function openVendor() {
       (e = o));
   }
   const c = e,
-    o = VENDOR.stock;
+    o = stock || VENDOR.stock;
   let i = o.findIndex((t) => t >= 0 && SKINS[t].id === SKIN);
   (i < 0 && (i = o.findIndex((t) => t >= 0)),
     (VEND = { t: 0, sel: i, stock: o, snap: c, msg: "", msgT: 0 }),
@@ -288,6 +292,7 @@ function openVendor() {
     sfx("crystal"));
 }
 function closeVendor() {
+  if (4 === BI) return ((VEND = null), void kwVendBye(1)); // statek borsuka w Krainie kawy odlatuje
   ((VEND = null),
     (playT = T - 8),
     VENDOR &&
