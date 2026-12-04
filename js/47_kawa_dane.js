@@ -113,6 +113,10 @@ const KW_STAGES = [
 const KW_WAVES = 8, // fale w etapie (ostatnia to boss)
   KW_RAIN = 4, // fala karmelowego deszczu
   KW_GOLD = 6; // fala złotych ziaren
+// karmelowy deszcz: średnio co ile s spada kropla (mniej o 0,03 s na etap), część kropli celuje w statek, ostrzeżenie u góry (s)
+const KW_RAIN_EVERY = 0.68,
+  KW_RAIN_AIM = 0.2,
+  KW_RAIN_WARN = 1.05;
 
 // ---------- wrogowie ----------
 // hp – wytrzymałość (× mnożnik etapu), r – promień trafienia, sh – strzela (rodzaj pocisku), fr – średnio co ile s strzela,

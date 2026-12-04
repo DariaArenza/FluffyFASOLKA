@@ -7,9 +7,9 @@
 const KW_BOSS = {
   mlynek: { n: "Mechaniczny Młynek", hp: 140, hw: 52, hh: 58, cd: 2.2, att: [["fan", "fan2"], ["fan", "spiral", "minions"], ["spiral", "rainB", "fan2", "minions"]], min: "ziarno" },
   cupcake: { n: "Cupcake Golem", hp: 170, hw: 60, hh: 50, cd: 2.2, att: [["cherry", "sprinkle"], ["cherry", "stomp", "sprinkle"], ["stomp", "cherry", "minions", "sprinkle"]], min: "babeczka" },
-  latte: { n: "Golem Latte", hp: 200, hw: 62, hh: 50, cd: 2.1, att: [["wall", "aim"], ["wall", "steam", "aim"], ["steam", "wall", "minions", "aim"]], min: "filizanka" },
-  ekspres: { n: "Wielki Ekspres", hp: 230, hw: 58, hh: 60, cd: 2.1, att: [["jet", "fan"], ["jet", "steam", "fan2"], ["jet2", "steam", "fan2", "minions"]], min: "motyl" },
-  krol: { n: "Król Cappuccino", hp: 260, hw: 56, hh: 52, cd: 2, att: [["wall", "cups"], ["cups", "spiral", "wall"], ["spiral2", "cups", "wall", "minions"]], min: "duch" },
+  latte: { n: "Golem Latte", hp: 170, hw: 62, hh: 50, cd: 2.5, att: [["wall", "aim"], ["wall", "steam", "aim"], ["steam", "wall", "minions", "aim"]], min: "filizanka" },
+  ekspres: { n: "Wielki Ekspres", hp: 196, hw: 58, hh: 60, cd: 2.5, att: [["jet", "fan"], ["jet", "steam", "fan2"], ["jet2", "steam", "fan2", "minions"]], min: "motyl" },
+  krol: { n: "Król Cappuccino", hp: 221, hw: 56, hh: 52, cd: 2.4, att: [["wall", "cups"], ["cups", "spiral", "wall"], ["spiral2", "cups", "wall", "minions"]], min: "duch" },
 };
 function kwBossStart(k) {
   const D = KW_BOSS[k],

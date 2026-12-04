@@ -85,7 +85,7 @@ function kwInfoGunHTML() {
   return `<div class="bH">☕ Broń</div>
 <div class="bRow"><div class="bStats">${infoSt("sh", "☕", KW_GUNS[p.lv - 1].length, "strumienie")}${infoSt("hp", "💥", 1, "na ziarno")}${infoSt("sp", "⏱️", String(KW_FIRE).replace(".", ",") + " s", "co tyle strzał")}${infoSt("gd", "📈", p.lv + "/" + KW_LVMAX, "poziom")}</div><div class="bTxt">${now}</div><div class="kwBar"><i style="width:${Math.round((100 * have) / need)}%"></i></div></div>
 <div class="kwLv">${lv.join("")}</div>
-<div class="bNote">Kropki = strumienie ziaren, liczba = obrażenia na sekundę. Trafienie zabiera 1 serce i <b>1 poziom broni</b> (zebrane ziarna zostają).</div>
+<div class="bNote">Kropki = strumienie ziaren, liczba = obrażenia na sekundę. Trafienie zabiera 1 serce i <b>1 poziom broni</b> (zebrane ziarna zostają). W walce z bossem broń nie traci poziomu.</div>
 <div class="bH">✨ Wybuch espresso</div>
 <div class="bRow"><div class="bTop">${kwiAv(kwiSym("power"))}<b>Wybuch espresso</b><em>${KW.pow}/${KW_POWMAX} ładunki</em></div><div class="bStats">${infoSt("hp", "💥", 4, "każdemu stworkowi")}${infoSt("lv", "👑", "6%", "zdrowia bossa")}${infoSt("sh", "🧹", "wszystkie", "pociski znikają")}</div><div class="bTxt">Przycisk na dole ekranu (albo spacja). Na start etapu masz ${KW_POW0} ładunek, najwyżej ${KW_POWMAX}.</div></div>
 <div class="bH">🫘 Co zbierasz</div>
