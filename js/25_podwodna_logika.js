@@ -167,7 +167,8 @@ function tdStartWave() {
   tdSfx("wave");
 }
 // pierce – ignoruje pancerz (Diamentowa iglica, trucizna, miny); quiet – bez białego błysku (trucizna)
-function tdHit(e, dmg, pierce, quiet) {
+// src – wieża, która zadała cios (liczy pokonane stwory w src.kills)
+function tdHit(e, dmg, pierce, quiet, src) {
   if (e.hp <= 0) return;
   const arm = TD_EN[e.t].armor;
   if (arm && !pierce) dmg = Math.max(0.3 * dmg, dmg - arm);
@@ -182,6 +183,7 @@ function tdHit(e, dmg, pierce, quiet) {
     tdSfx("puff");
   }
   if (e.hp > 0) return;
+  if (src) src.kills = (src.kills || 0) + 1;
   const def = TD_EN[e.t],
     boss = e.t === "boss";
   TD.coins += def.gold;
@@ -222,7 +224,7 @@ function tdUpdEnemies(dt) {
     // trucizna parzącego ukwiału
     if (e.poiT > 0) {
       e.poiT -= dt;
-      tdHit(e, e.poi * dt, true, true);
+      tdHit(e, e.poi * dt, true, true, e.poiSrc);
       if (e.hp <= 0) continue;
     }
     if (e.slow > 0 && (e.slow -= dt) <= 0) e.slowF = 1;
@@ -273,7 +275,7 @@ function tdFire(w) {
     if (!list.length) return false;
     const dmg = tdStat(w, "dmg");
     for (const e of list) {
-      tdHit(e, dmg);
+      tdHit(e, dmg, false, false, w);
       tdSlow(e, tdStat(w, "slow"), tdStat(w, "sd"));
     }
     w.anim = 1;
@@ -297,12 +299,12 @@ function tdFire(w) {
   w.anim = 1;
   const dmg = tdStat(w, "dmg");
   if (w.k === "kr" || w.k === "dia" || w.k === "lod") {
-    TD.shots.push({ k: w.k, x: tx, y: ty - 6, tgt: target, sp: w.k === "dia" ? 430 : 280, dmg, frz: w.k === "lod" ? tdStat(w, "frz") : 0 });
+    TD.shots.push({ k: w.k, x: tx, y: ty - 6, tgt: target, src: w, sp: w.k === "dia" ? 430 : 280, dmg, frz: w.k === "lod" ? tdStat(w, "frz") : 0 });
   } else if (w.k === "ko" || w.k === "uk") {
     const dist = Math.hypot(target.x - tx, target.y - ty);
-    TD.shots.push({ k: w.k, x: tx, y: ty - 4, sx: tx, sy: ty - 4, tx: target.x, ty: target.y, t: 0, dur: Math.max(0.25, dist / 190), dmg, spl: tdStat(w, "spl"), poi: w.k === "uk" ? tdStat(w, "poi") : 0 });
+    TD.shots.push({ k: w.k, x: tx, y: ty - 4, sx: tx, sy: ty - 4, tx: target.x, ty: target.y, t: 0, dur: Math.max(0.25, dist / 190), src: w, dmg, spl: tdStat(w, "spl"), poi: w.k === "uk" ? tdStat(w, "poi") : 0 });
   } else if (w.k === "ba") {
-    TD.shots.push({ k: "ba", x: tx, y: ty - 4, tgt: target, sp: 170, dmg, slow: tdStat(w, "slow"), sd: tdStat(w, "sd") });
+    TD.shots.push({ k: "ba", x: tx, y: ty - 4, tgt: target, src: w, sp: 170, dmg, slow: tdStat(w, "slow"), sd: tdStat(w, "sd") });
   } else if (w.k === "lm") {
     // Latarnia morska: promień przeskakuje na kolejne najbliższe stwory
     const hitList = [target],
@@ -326,11 +328,11 @@ function tdFire(w) {
       TD.rings.push({ k: "beam", x: px, y: py, x2: e.x, y2: e.y, t: 0, max: 0.3, c: 1 });
       px = e.x;
       py = e.y;
-      tdHit(e, dmg * (i ? 0.75 : 1));
+      tdHit(e, dmg * (i ? 0.75 : 1), false, false, w);
     });
   } else {
     // Strażnica trafia od razu promieniem światła.
-    tdHit(target, dmg);
+    tdHit(target, dmg, false, false, w);
     TD.rings.push({ k: "beam", x: tx, y: ty - 12, x2: target.x, y2: target.y, t: 0, max: 0.25 });
   }
   tdSfx({ dia: "kr", lod: "kr", uk: "ko", lm: "st" }[w.k] || w.k);
@@ -348,8 +350,8 @@ function tdUpdShots(dt) {
         s.done = true;
         for (const e of TD.enemies)
           if (e.hp > 0 && Math.hypot(e.x - s.tx, e.y - s.ty) < s.spl) {
-            tdHit(e, s.dmg);
-            if (s.poi) (e.poi = Math.max(e.poi, s.poi)), (e.poiT = 3);
+            tdHit(e, s.dmg, false, false, s.src);
+            if (s.poi) (e.poi = Math.max(e.poi, s.poi)), (e.poiT = 3), (e.poiSrc = s.src);
           }
         TD.rings.push({ k: "spl", x: s.tx, y: s.ty, r: s.spl, t: 0, max: 0.35, c: s.poi ? "poi" : 0 });
         tdFx(s.tx, s.ty, s.poi ? "#B6E37A" : "#F7A8C9", 6);
@@ -367,7 +369,7 @@ function tdUpdShots(dt) {
       dist = Math.hypot(dx, dy);
     if (dist < 6 + TD_EN[e.t].r * 0.5) {
       s.done = true;
-      tdHit(e, s.dmg, s.k === "dia");
+      tdHit(e, s.dmg, s.k === "dia", false, s.src);
       if (s.k === "ba") {
         tdSlow(e, s.slow, s.sd);
         tdFx(e.x, e.y, "#CFEFFF", 4, true);
@@ -574,12 +576,18 @@ function tdCanMerge(w) {
 // Sąsiednie wieże, z którymi można połączyć wieżę w
 function tdMergeNear(w) {
   if (!tdCanMerge(w)) return [];
+  return tdMergeAround(w).filter((o) => o.lv === w.lv);
+}
+// Sąsiednie wieże do łączenia bez względu na poziom (do podpowiedzi)
+function tdMergeAround(w) {
+  if (!tdCanMerge(w)) return [];
   return TD.towers.filter((o) => o !== w && tdCanMerge(o) && Math.hypot(o.x - w.x, o.y - w.y) <= TD_MERGE_D);
 }
 function tdMergeStart(w) {
   TD.menu = null;
   if (TD.en < TD_MERGE) return void (tdSfx("nope"), tdMsg(`Łączenie kosztuje ${TD_MERGE}◆ energii – zbuduj perłopław`, 2.2));
-  if (!tdMergeNear(w).length) return void (tdSfx("nope"), tdMsg("Obok nie stoi żadna wieża do połączenia", 2));
+  if (!tdMergeNear(w).length)
+    return void (tdSfx("nope"), tdMsg(tdMergeAround(w).length ? `Połączyć można tylko wieże na tym samym poziomie (${w.lv + 1})` : "Obok nie stoi żadna wieża do połączenia", 2.2));
   TD.merge = w;
   tdMsg("Dotknij sąsiedniej wieży, żeby je połączyć", 3);
   tdSfx("tap");
@@ -587,10 +595,11 @@ function tdMergeStart(w) {
 function tdMerge(a, b) {
   const m = tdMixOf(a.k, b.k);
   TD.merge = null;
-  if (!m || !tdPay(0, TD_MERGE)) return;
+  if (!m || a.lv !== b.lv || !tdPay(0, TD_MERGE)) return;
   a.k = m;
-  a.lv = Math.max(a.lv, b.lv);
+  // mutacja zostaje na tym samym poziomie co łączone wieże
   a.spent += b.spent;
+  a.kills = (a.kills || 0) + (b.kills || 0);
   a.fresh = 0;
   a.cd = 0.4;
   a.stun = 0;
