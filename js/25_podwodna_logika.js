@@ -39,6 +39,7 @@ function tdPosAt(e) {
 // ---------- start, pomocnicze ----------
 function tdStart(levelIndex) {
   const L = TD_LEVELS[levelIndex];
+  tdPal(levelIndex);
   TD = {
     mode: "build",
     lv: levelIndex,

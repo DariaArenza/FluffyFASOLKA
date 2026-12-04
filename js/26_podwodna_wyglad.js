@@ -30,9 +30,9 @@ function tdTf() {
 // ---------- tło ----------
 function tdBG() {
   const g = ctx.createLinearGradient(0, 0, 0, VH);
-  g.addColorStop(0, "#63C2F0");
-  g.addColorStop(0.45, "#3079C9");
-  g.addColorStop(1, "#1E3A8C");
+  g.addColorStop(0, TDC.sky1);
+  g.addColorStop(0.45, TDC.sky2);
+  g.addColorStop(1, TDC.sky3);
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, VW, VH);
   if (TDBG.complete && TDBG.naturalWidth) {
@@ -63,6 +63,9 @@ function tdBG() {
     ctx.drawImage(TDBGC.cv, Math.round(((VW - w) / 2) * k) / k, Math.round(-drift * k) / k, W2 / k, H2 / k);
     ctx.restore();
   }
+  // Odcień wody danej mapy (tdPal) na obrazku tła
+  ctx.fillStyle = TDC.tint;
+  ctx.fillRect(0, 0, VW, VH);
   // Smugi światła z powierzchni
   for (let i = 0; i < 4; i++) {
     const x = VW * (0.28 + 0.16 * i) + 14 * Math.sin(0.3 * T + i),
@@ -362,7 +365,7 @@ function tdWalls(f) {
   for (const side of ["L", "R"]) {
     const outer = side === "L" ? -f.mx / f.sc - 20 : TD_W + f.mx / f.sc + 20,
       dir = side === "L" ? 1 : -1;
-    ctx.fillStyle = C.wall;
+    ctx.fillStyle = TDC.wall;
     ctx.beginPath();
     ctx.moveTo(outer, top);
     for (let y = top; y <= bottom; y += 8) ctx.lineTo(tdWallEdge(side, y) - 4 * dir, y);
@@ -371,10 +374,10 @@ function tdWalls(f) {
     for (const b of sc.rocks[side]) {
       const cx = tdWallEdge(side, b.y) - dir * b.rad * 0.35,
         y = b.y - 0.75 * b.rad;
-      ctx.fillStyle = C.wallB;
+      ctx.fillStyle = TDC.wallB;
       rr(cx - b.rad, y, 2 * b.rad, 1.55 * b.rad, 0.7 * b.rad);
       ctx.fill();
-      ctx.fillStyle = C.wallBL;
+      ctx.fillStyle = TDC.wallBL;
       rr(cx - 0.75 * b.rad, y + 3, 1.5 * b.rad, 0.42 * b.rad, 0.21 * b.rad);
       ctx.fill();
       if (b.moss) {
