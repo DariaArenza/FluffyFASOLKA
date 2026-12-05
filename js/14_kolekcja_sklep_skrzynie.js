@@ -62,6 +62,33 @@ const UPGS = [
   { id: "climb", n: "Szybkie łapki", d: "Szybsza wspinaczka po lianach", p: 10, e: "🌿" },
   { id: "comp", n: "Kompas sekretów", d: "Strzałka wskazuje ukryte pokoje", p: 8, e: "🧭" },
 ];
+// Ulepszenia wiewiórki w trybach (BI 2–5): małe bonusy na start gry, kupowane czapkami jak UPGS.
+// Działają tylko w swoim biomie – efekty: tdStart/tdMousePower (25/25b), glReset/glLand (31/32), kwStart (48), kmReset (60).
+const UPGS_B = {
+  2: [
+    { id: "td_coin", n: "Skarbonka", d: "Więcej monet na start mapy (+25%)", p: 30, e: "🪙" },
+    { id: "td_en", n: "Perłowy zapas", d: "+2 ◆ energii na start mapy", p: 25, e: "💎" },
+    { id: "td_bub", n: "Mocna bańka", d: "Bańka myszki trzyma stwory 4,5 s zamiast 3 s", p: 20, e: "🫧" },
+  ],
+  3: [
+    { id: "gl_shield", n: "Grzybkowa tarcza", d: "Start biegu z tarczą", p: 30, e: "🛡️" },
+    { id: "gl_combo", n: "Długie combo", d: "Na następny skok combo masz 4 s zamiast 3 s", p: 25, e: "🔗" },
+    { id: "gl_mag", n: "Magnes na zarodniki", d: "Start biegu z magnesem na ser i zarodniki", p: 20, e: "🧲" },
+  ],
+  4: [
+    { id: "kw_gun", n: "Mocny młynek", d: "Start etapu z bronią na 2. poziomie", p: 30, e: "☕" },
+    { id: "kw_pow", n: "Zapas espresso", d: "+1 Wybuch espresso na start etapu", p: 25, e: "💥" },
+    { id: "kw_shield", n: "Piankowa tarcza", d: "Start etapu z tarczą", p: 20, e: "🛡️" },
+  ],
+  5: [
+    { id: "km_shield", n: "Kosmiczna tarcza", d: "Start lotu z tarczą", p: 30, e: "🛡️" },
+    { id: "km_orb", n: "Długa lina", d: "Dłuższa orbita i większe pole planet od startu", p: 25, e: "🪐" },
+    { id: "km_mag", n: "Gwiezdny magnes", d: "Magnes na gwiazdki do pierwszego przystanku", p: 20, e: "🧲" },
+  ],
+};
+function shopUpgs() {
+  return UPGS_B[BI] || UPGS;
+}
 function magPull(t, l, e, c) {
   for (const o of t) {
     if (o.got) continue;
@@ -228,7 +255,27 @@ function shopBar() {
   );
 }
 function openShop() {
-  ((pickFor = null), renderShop(), showPop("shop"));
+  ((pickFor = null), shopPortrait(), renderShop(), showPop("shop"));
+}
+// portret wiewiórki w stroju aktualnego biomu nad tytułem sklepu (sqNew z 16)
+function shopPortrait() {
+  let c = $("shopSq");
+  c ||
+    ((c = document.createElement("canvas")),
+    (c.id = "shopSq"),
+    (c.width = c.height = 132),
+    $("shopTitle").before(c));
+  const g = c.getContext("2d"),
+    a = ctx;
+  (g.setTransform(1, 0, 0, 1, 0, 0), g.clearRect(0, 0, 132, 132), (ctx = g));
+  try {
+    (ctx.setTransform(2, 0, 0, 2, 0, 0),
+      (ctx.fillStyle = "rgba(180,160,220,.25)"),
+      ell(33, 58, 18, 3.5),
+      sqNew(31, 58, 1.05, { fit: BI, happy: 1 }));
+  } finally {
+    ctx = a;
+  }
 }
 function myValue() {
   let t = 0;
@@ -245,8 +292,8 @@ function renderShop() {
     !pickFor)
   ) {
     ((shopBar().innerHTML = ""),
-      ($("shopTitle").textContent = "Wymień czapeczki na ulepszenia"),
-      UPGS.forEach((l) => {
+      ($("shopTitle").textContent = "Ulepszenia: " + BIOMES[BI].name),
+      shopUpgs().forEach((l) => {
         const e = UPG[l.id] || {},
           c = document.createElement("div");
         ((c.className = "uprow"),
@@ -269,7 +316,10 @@ function renderShop() {
     const l = document.createElement("div");
     return (
       (l.className = "keys"),
-      (l.textContent = "★ za czas liczy się tylko bez podwójnego skoku i tarczy."),
+      (l.textContent =
+        BI < 2
+          ? "Działają w Lawendowej wieży i Wiśniowym ogrodzie. ★ za czas liczy się tylko bez podwójnego skoku i tarczy."
+          : "Działają tylko w tym biomie – w innym biomie wiewiórka ma inne ulepszenia."),
       void t.appendChild(l)
     );
   }

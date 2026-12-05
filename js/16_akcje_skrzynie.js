@@ -439,11 +439,13 @@ function drawChest(t, l, e, c) {
 
 // Wiewiórka w nowych biomach (sklepikarka na polanie w grzybach, nurek w twierdzy) – proste płaskie kształty jak myszka i borsuk.
 // (x, y) = miejsce pod łapkami, s = skala, patrzy w lewo. o.happy – oczko-łuk (uśmiech).
+// o.fit – strój biomu (SQ_FIT niżej): 0 lawenda, 1 wiśnia, 2 morze, 3 grzyby, 4 kawa, 5 kosmos.
 // Głowa ma środek w (-6, -26) i mieści się w kuli o promieniu 16 – tam rysuje się hełm nurka (tdDiver w 26d).
 const SQ = { fur: "#DE8A48", furD: "#C2703A", cream: "#F8E1C0", ear: "#F2A9A0", eye: "#2E2A36", nose: "#6E3B2E" };
 function sqNew(x, y, s, o) {
   o = o || {};
-  const C = SQ;
+  const C = SQ,
+    F = SQ_FIT[o.fit];
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(s, s);
@@ -462,6 +464,7 @@ function sqNew(x, y, s, o) {
   ctx.closePath();
   ctx.fill();
   ctx.restore();
+  F && F.pre && F.pre();
   // tylne ucho, tułów, stopa, brzuszek
   ctx.fillStyle = C.furD;
   ell(-1.5, -35, 2.6, 4.5, 0.25);
@@ -471,6 +474,7 @@ function sqNew(x, y, s, o) {
   ell(-6, -1, 6, 2.2);
   ctx.fillStyle = C.cream;
   ell(-6.5, -10.5, 5, 7.5);
+  F && F.body && F.body();
   // żołądź w łapce
   ctx.fillStyle = "#D9A25A";
   ell(-11, -9, 3.4, 4);
@@ -503,5 +507,170 @@ function sqNew(x, y, s, o) {
   circ(-16, -23.6, 1.3);
   ctx.fillStyle = "rgba(255,130,130,.4)";
   ell(-8, -22, 2, 1.2);
+  F && F.head && F.head();
   ctx.restore();
 }
+
+// ---------- stroje wiewiórki (o.fit w sqNew) ----------
+// pre – za głową (np. gałązka za uchem), body – na tułowiu (przed żołędziem w łapce), head – na głowie.
+// Płaskie kształty bez konturu; rysowane w układzie sqNew (patrzy w lewo, łapki na y = 0).
+function sqApron(col, pk) {
+  // fartuszek: pasek na szyi i klapka na brzuszku z kieszonką
+  ctx.fillStyle = col;
+  rr(-13, -19.5, 13, 2.2, 1.1);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(-12.5, -17.5);
+  ctx.lineTo(-1.5, -17.5);
+  ctx.quadraticCurveTo(0.5, -9, -0.5, -2.5);
+  ctx.quadraticCurveTo(-6.5, -0.5, -13, -2.5);
+  ctx.quadraticCurveTo(-14, -10, -12.5, -17.5);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = pk;
+  rr(-10.5, -8.5, 6.5, 4.2, 1.6);
+  ctx.fill();
+}
+const SQ_FIT = {
+  // Lawendowa wieża: fioletowy fartuszek sklepikarki i gałązka lawendy za uchem
+  0: {
+    pre() {
+      ctx.strokeStyle = "#6FA35A";
+      ctx.lineWidth = 1.2;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(-3, -30);
+      ctx.quadraticCurveTo(1.5, -35, 6.5, -39);
+      ctx.stroke();
+      ctx.fillStyle = "#9A78D4";
+      for (let i = 0; i < 5; i++) {
+        const k = i / 4,
+          px = 0.5 + 6 * k,
+          py = -33.5 - 5.5 * k;
+        ell(px + (i % 2 ? 0.9 : -0.9), py + (i % 2 ? 0.9 : -0.9), 1.3, 1.9, 0.9);
+      }
+      ctx.fillStyle = "#B99BEA";
+      ell(7.3, -39.8, 1.1, 1.6, 0.9);
+    },
+    body() {
+      sqApron("#9B7FD0", "#B9A2E2");
+      ctx.fillStyle = "#7D60B6";
+      ell(-8.2, -8.5, 1.2, 1.7, 0.3);
+    },
+  },
+  // Wiśniowy ogród: krótkie czerwone haori z kremowymi wyłogami i kwiat wiśni na uchu
+  1: {
+    body() {
+      ctx.fillStyle = "#D65A60";
+      ell(-2.5, -9.5, 10.8, 9.8);
+      ctx.fillStyle = SQ.cream;
+      ctx.beginPath();
+      ctx.moveTo(-10.5, -18.8);
+      ctx.lineTo(-4, -18.8);
+      ctx.lineTo(-7.2, -9);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = "#F6EAD8";
+      ctx.lineWidth = 1.8;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(-11, -18.4);
+      ctx.lineTo(-7.2, -8.4);
+      ctx.lineTo(-3.4, -18.4);
+      ctx.stroke();
+      ctx.fillStyle = "#F2C14E"; // pasek obi
+      rr(-13, -5.6, 13.5, 2.4, 1.2);
+      ctx.fill();
+      ctx.fillStyle = "#FFD3DC";
+      for (const [px, py] of [[3, -14], [5, -8], [-1.5, -12.5], [-11.5, -12]]) circ(px, py, 1.15);
+      ctx.fillStyle = "#C84E55"; // rękaw do łapki z żołędziem
+      ell(-6.5, -12.8, 3.4, 5.2, 0.55);
+      ctx.fillStyle = "#FFD3DC";
+      circ(-5.6, -14.6, 0.9);
+    },
+    head() {
+      const cx = -3.8,
+        cy = -37.5;
+      ctx.fillStyle = "#F7B3C6";
+      for (let i = 0; i < 5; i++) {
+        const a = -1.57 + (i * 6.283) / 5;
+        ell(cx + 2.2 * Math.cos(a), cy + 2.2 * Math.sin(a), 1.7, 1.2, a);
+      }
+      ctx.fillStyle = "#E06A82";
+      circ(cx, cy, 1);
+    },
+  },
+  // Podwodna twierdza: marynarski kołnierz z czerwoną chustką
+  2: {
+    body() {
+      ctx.fillStyle = "#4F86C6";
+      ctx.beginPath();
+      ctx.moveTo(-13.5, -19.5);
+      ctx.lineTo(0, -19.5);
+      ctx.lineTo(-6.5, -10.5);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(-11.5, -18.2);
+      ctx.lineTo(-6.5, -12.6);
+      ctx.lineTo(-1.8, -18.2);
+      ctx.stroke();
+      ctx.fillStyle = "#E25A5A";
+      circ(-6.5, -11.5, 1.8);
+      ell(-7.8, -8.6, 1.1, 2.4, 0.3);
+      ell(-5.2, -8.6, 1.1, 2.4, -0.3);
+    },
+  },
+  // Grzybna nieskończoność: kapelusik muchomora
+  3: {
+    head() {
+      ctx.fillStyle = "#E0525A";
+      ctx.beginPath();
+      ctx.ellipse(-5, -33, 9, 6.5, -0.12, Math.PI, 6.283);
+      ctx.fill();
+      ctx.fillStyle = "#F6E8D6";
+      rr(-14, -33.6, 18, 2, 1);
+      ctx.fill();
+      ctx.fillStyle = "#FFFFFF";
+      for (const [px, py, r] of [[-9, -36, 1.4], [-4, -38, 1.6], [0.5, -35, 1.2]]) circ(px, py, r);
+    },
+  },
+  // Kraina kawy: brązowy fartuszek baristy z serduszkiem latte
+  4: {
+    body() {
+      sqApron("#8C5638", "#C99A6B");
+      ctx.fillStyle = "#F6E3C8";
+      circ(-8, -7.2, 0.9);
+      circ(-6.4, -7.2, 0.9);
+      ctx.beginPath();
+      ctx.moveTo(-8.9, -6.8);
+      ctx.lineTo(-5.5, -6.8);
+      ctx.lineTo(-7.2, -5);
+      ctx.closePath();
+      ctx.fill();
+    },
+  },
+  // Serowy Księżyc: szklany hełm kosmonauty
+  5: {
+    head() {
+      ctx.fillStyle = "rgba(205,242,255,.28)";
+      circ(-6, -28, 14.5);
+      ctx.strokeStyle = "rgba(255,255,255,.8)";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.arc(-6, -28, 14.5, 0, 6.283);
+      ctx.stroke();
+      ctx.strokeStyle = "rgba(255,255,255,.9)";
+      ctx.lineWidth = 1.8;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.arc(-6, -28, 10.5, 3.6, 4.4);
+      ctx.stroke();
+      ctx.fillStyle = "#B9B2D6";
+      rr(-15, -15.5, 18, 3, 1.5);
+      ctx.fill();
+    },
+  },
+};

@@ -33,7 +33,7 @@ function glComboEnd() {
 }
 function glLand(n) {
   const d = n - GL.lastN;
-  (d >= 2 ? ((GL.combo += d), (GL.comboT = 3), GL.combo >= 3 && glSfx("comboUp", GL.combo)) : 0 !== d && GL.combo && glComboEnd(), (GL.lastN = n));
+  (d >= 2 ? ((GL.combo += d), (GL.comboT = up("gl_combo") ? 4 : 3), GL.combo >= 3 && glSfx("comboUp", GL.combo)) : 0 !== d && GL.combo && glComboEnd(), (GL.lastN = n));
   GL.combo >= 3 && qEvt("glcombo", GL.combo);
   if (n > GL.fl) {
     const old = GL.fl;

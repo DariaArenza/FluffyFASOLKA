@@ -572,7 +572,7 @@ function shopInt(t) {
     (ctx.strokeStyle = SHG.woodD),
     (ctx.lineWidth = 1.2));
   for (const t of [400, 462]) (ctx.beginPath(), ctx.moveTo(t, 166), ctx.lineTo(t, 206), ctx.stroke());
-  (sqOrig(424, 156, 1.15),
+  (sqNew(424, 156, 1.15, { fit: BI ? 1 : 0, happy: shopNear4(t) === "sq" }),
     (ctx.fillStyle = SHG.woodL),
     rr(360, 154, 142, 9, 3),
     ctx.fill(),

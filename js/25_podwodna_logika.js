@@ -46,8 +46,8 @@ function tdStart(levelIndex) {
     L,
     wave: 0,
     lives: L.lives,
-    coins: L.coins,
-    en: 2,
+    coins: Math.round(L.coins * (up("td_coin") ? 1.25 : 1)), // ulepszenia wiewiórki (UPGS_B w 14)
+    en: up("td_en") ? 4 : 2,
     towers: [],
     enemies: [],
     shots: [],

@@ -29,7 +29,7 @@ KM_SEGX.station = (x) => {
   } catch (t) {}
   KM.obj.push({ k: "station", x: x, w: KM_ST_W, vd: vd, seed: Math.floor(1e5 * Math.random()) });
   // trzy bańki sklepiku na różnych wysokościach
-  const pool = ["heart", "shield", "mag", "orb"].filter((k) => !("orb" === k && KM.orbX > 0)).sort(() => Math.random() - 0.5),
+  const pool = ["heart", "shield", "mag", "orb"].filter((k) => !("orb" === k && KM.orbX >= 2)).sort(() => Math.random() - 0.5),
     fs = [0.34, 0.6, 0.44].sort(() => Math.random() - 0.5);
   for (let i = 0; i < 3; i++) KM.obj.push({ k: "buy", x: x + 460 + 240 * i, f: fs[i], it: pool[i % pool.length], got: 0, no: 0 });
   kmDustArc(x + 120, x + 380, 0.5, 0.42, 6, 0.06);

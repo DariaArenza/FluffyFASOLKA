@@ -96,7 +96,7 @@ function rapKw(ev) {
     if (!KW.rapOn || (ev === "quit" && KW.wave < 1)) return;
     KW.rapOn = 0;
     RAP.kw || (RAP.kw = []);
-    rapPush(RAP.kw, { d: rapDay(), m: KW.lv, w: KW.wave, r: ev, lost: KW.lost, lv: KW.pl.lv, s: Math.round(KW.rt || 0), k: KW.kills, pw: KW_POW0 - KW.pow });
+    rapPush(RAP.kw, { d: rapDay(), m: KW.lv, w: KW.wave, r: ev, lost: KW.lost, lv: KW.pl.lv, s: Math.round(KW.rt || 0), k: KW.kills, pw: (KW.pow0 || KW_POW0) - KW.pow });
     rapSave();
   } catch (t) {}
 }
