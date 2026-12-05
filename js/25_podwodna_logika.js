@@ -758,6 +758,8 @@ function tdOpenChest(i) {
   tdFx(x, y - 14, "#FFD45E", 16);
   tdFx(x, y - 10, "#F7C844", 10, true);
   tdMsg("Skarb Prozura! +" + gold + " monet", 2.2);
+  // monety lecą łukiem do licznika (rysuje tdPzCoinFly w 26h); przy „Mniej ruchu” bez animacji
+  if (!CALM) for (let k = 0; k < 9; k++) (TD.cfly = TD.cfly || []).push({ x: x + 8 * Math.sin(k * 2.3), y: y - 16, t0: T, d: 0.07 * k, k: 40 * Math.sin(k * 1.7) });
   TD.joy = 1.5;
   tdSfx("crys");
   tdSfx("coin");

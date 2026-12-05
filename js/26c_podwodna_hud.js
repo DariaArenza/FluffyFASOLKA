@@ -283,8 +283,9 @@ function tdDynamic(f) {
     st = TD.st,
     sc = tdScene();
   for (const v of sc.vines) tdVine(v);
-  // bardzo delikatne refleksy światła na podestach, wolno wędrujące
-  for (const [x0, x1, y] of sc.bands) {
+  // bardzo delikatne refleksy światła na podestach, wolno wędrujące (w Prozurze kaustyka na piasku – 26h)
+  if (L.look === "pz") tdPzCaustics(sc);
+  else for (const [x0, x1, y] of sc.bands) {
     ctx.save();
     rr(Math.max(x0, -10), y - 22, Math.min(x1, TD_W + 10) - Math.max(x0, -10), 37, 8);
     ctx.clip();
@@ -329,7 +330,7 @@ function tdDynamic(f) {
   tdGate(L.gate[0], L.gate[1]);
   tdBase(L.base[0], L.base[1]);
   L.mines.forEach(([x, y], i) => tdDrawMine(x, y, st.mines[i]));
-  (L.chests || []).forEach(([x, y], i) => tdDrawChest(x, y, st.chests[i])); // skrzynie Prozura (26g)
+  (L.chests || []).forEach(([x, y], i) => (tdDrawChest(x, y, st.chests[i]), st.chests[i] || tdPzGlint(x, y))); // skrzynie Prozura (26g) i błysk (26h)
   tdDrawRange();
   // wieże, stworzenia i myszka – od tyłu do przodu
   const all = [...TD.towers.map((w) => ({ y: w.y, draw: () => tdTower(w) })), ...TD.enemies.map((e) => ({ y: e.y + 0.5, draw: () => tdEnemy(e) })), { y: L.mouse[1] + 0.2, draw: tdGuard }];
@@ -484,15 +485,18 @@ function tdHUD() {
     const m = TD.msg;
     ctx.globalAlpha = Math.max(0, Math.min(1, m.t / 0.3, (m.max - m.t) / 0.2 + 0.2));
     ctx.font = TDF(700, 13);
-    const w = Math.min(VW - 16, ctx.measureText(m.s).width + 32);
+    // dymek omija kolumnę okrągłych przycisków po prawej (menu, pauza, restart, stwory)
+    const room = VW - 66,
+      w = Math.min(room, ctx.measureText(m.s).width + 32),
+      mx = 8 + (room - w) / 2;
     ctx.fillStyle = TDUI.card;
     const my = boss ? 74 : 48; // pod paskiem bossa
-    rr((VW - w) / 2, my, w, 30, 15);
+    rr(mx, my, w, 30, 15);
     ctx.fill();
     ctx.fillStyle = TDUI.title;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText(m.s, VW / 2, my + 15.5, VW - 30);
+    ctx.fillText(m.s, mx + w / 2, my + 15.5, w - 22);
     ctx.textBaseline = "alphabetic";
     ctx.globalAlpha = 1;
   }
@@ -879,6 +883,7 @@ function drawTD() {
   tdDynamic(f);
   ctx.restore();
   tdHUD();
+  tdPzCoinFly(f); // monety lecące ze skrzyni do licznika (26h)
   tdVendUI(); // dymek i przycisk „Dobij targu” (56)
   tdMenuDraw(f);
   if (TD.mode === "win" || TD.mode === "lose") tdDrawEnd();

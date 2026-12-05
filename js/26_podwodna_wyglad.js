@@ -297,6 +297,7 @@ function tdGenDeco(r, K, vert, bands) {
       ["pebble", W.pebble || 0, 8], // kamyki z muszelką (26h)
       ["cbush", W.cbush || 0, 26], // kępa kilku korali (26h)
       ["pstar", W.pstar || 0, 8], // rozgwiazda i muszla na piasku (26h)
+      ["pcoin", W.pcoin || 0, 8], // rozsypane monety i perły (26h)
       // mapa wraku: ozdoby z zatopionego statku (rysuje tdWreckDeco w 26g)
       ...(W.wreck
         ? [
