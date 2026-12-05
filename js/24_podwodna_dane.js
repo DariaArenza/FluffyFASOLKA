@@ -95,10 +95,11 @@ function tdPal(i) {
 const TD_ALL = 999;
 const TD_TOWERS = {
   // Każda wieża ma swoją rolę i trzy progi: na 3., 5. i 8. poziomie dostaje nową umiejętność (opis: lv3, lv5, lv8).
-  // Kryształowa – szybkostrzelna. Celuje w stwora najbliżej kryształu. Słaba na pancerz (małe trafienia).
+  // Kryształowa – szybkostrzelna, w jeden cel. Celuje w stwora najbliżej kryształu i trzyma się go aż do końca:
+  // od 3. poziomu „skupienie” – każde kolejne trafienie w ten sam cel mocniejsze o foc (najwyżej fmax), zmiana celu zeruje.
   kr: {
     n: "Kryształowa",
-    d: "Szybkie strzały w stwory najbliżej kryształu. Świetna na ławice i węgorze, słaba na pancerz krabów.",
+    d: "Szybkie strzały w jednego stwora – tego najbliżej kryształu. Im dłużej strzela w ten sam cel, tym mocniej bije.",
     cost: 45,
     up: [
       [35, 1],
@@ -109,13 +110,15 @@ const TD_TOWERS = {
       [250, 6],
       [330, 7],
     ],
-    dmg: [6, 8, 11, 14, 18, 23, 29, 36],
+    dmg: [8, 12, 21, 31, 47, 63, 84, 112],
     rng: [82, 86, 90, 94, 98, 102, 106, 112],
     rate: [0.5, 0.45, 0.4, 0.36, 0.32, 0.29, 0.26, 0.23],
-    multi: [1, 1, 2, 2, 3, 3, 3, 4],
-    lv3: "strzela w 2 stwory naraz",
-    lv5: "strzela w 3 stwory naraz",
-    lv8: "strzela w 4 stwory naraz i przebija pancerz",
+    foc: [0, 0, 0.1, 0.1, 0.1, 0.1, 0.1, 0.2],
+    fmax: [0, 0, 0.5, 0.5, 0.5, 0.5, 0.5, 1],
+    pierce: [0, 0, 0, 0, 1, 1, 1, 1],
+    lv3: "skupienie: każde kolejne trafienie w ten sam cel +10% obrażeń (najwyżej +50%)",
+    lv5: "przebija pancerz krabów",
+    lv8: "skupienie +20% za trafienie, najwyżej +100%",
   },
   // Koralowa – moździerz. Celuje tam, gdzie stworów jest najwięcej, wolno, ale mocno w obszarze.
   ko: {

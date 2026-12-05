@@ -411,10 +411,16 @@ function tdFire(w) {
   } else if (w.k === "sg") {
     // Spadająca gwiazda: spada z góry na cel (śledzi go), wybucha przy trafieniu
     tdShot({ k: "sg", fall: 1, x: target.x, y: target.y - 230, tgt: target, src: w, t: 0, dur: 0.5, dmg, bl: tdStat(w, "blast"), shred: tdStat(w, "shred"), full: master });
-  } else if (w.k === "kr" || w.k === "jez") {
-    // Kryształowa: od 3. poziomu strzela w kilka stworów naraz; Kryształowy jeżowiec – od razu w kilka
+  } else if (w.k === "kr") {
+    // Kryształowa: jeden cel; skupienie – kolejne trafienia w ten sam cel coraz mocniejsze (zmiana celu zeruje)
+    const fo = tdStat(w, "foc");
+    if (w.ft !== target) (w.ft = target), (w.fs = 0);
+    else if (fo) w.fs = Math.min(tdStat(w, "fmax"), (w.fs || 0) + fo);
+    tdShot({ k: "kr", x: tx, y: ty - 6, tgt: target, src: w, sp: 300, dmg: dmg * (1 + (w.fs || 0)), pc: !!tdStat(w, "pierce") });
+  } else if (w.k === "jez") {
+    // Kryształowy jeżowiec – strzela w kilka stworów naraz
     const n = tdStat(w, "multi");
-    for (let i = 0; i < Math.min(n, cand.length); i++) tdShot({ k: w.k, x: tx, y: ty - 6, tgt: cand[i][1], src: w, sp: w.k === "jez" ? 330 : 300, dmg, pc: master });
+    for (let i = 0; i < Math.min(n, cand.length); i++) tdShot({ k: w.k, x: tx, y: ty - 6, tgt: cand[i][1], src: w, sp: 330, dmg, pc: master });
   } else if (w.k === "dia" || w.k === "lod") {
     tdShot({ k: w.k, x: tx, y: ty - 6, tgt: target, src: w, sp: w.k === "dia" ? 520 : 280, dmg, frz: w.k === "lod" ? tdStat(w, "frz") : 0, bl: w.k === "dia" ? tdStat(w, "blast") : 0, full: master, fspl: w.k === "lod" && master ? 40 : 0 });
   } else if (spl) {
