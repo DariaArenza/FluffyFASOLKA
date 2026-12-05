@@ -7,7 +7,8 @@ const P_TEMPA = [1, 2, 4];
 const P = {
   linie: { bruno: "F", igielka: "F", lukrecja: "B", pestka: "B", rumianka: "B" },
   lider: "bruno", grupa: "patrol", tempoI: 0, auto: true, pauza: false,
-  B: null, acc: 0, ost: 0, seed: 1, karty: {}
+  B: null, acc: 0, ost: 0, seed: 1, karty: {},
+  lok: null                   // nr lokacji wyprawy (22_osada.js) albo null = Poligon
 };
 
 function $(id) { return document.getElementById(id); }
@@ -76,9 +77,9 @@ function pSymulacja() {
 // ---------- walka ----------
 function pStart(nowySeed) {
   if (nowySeed !== false) P.seed = 1 + Math.floor(Math.random() * 1e6);
-  P.B = wStworz(pCfg(P.seed));
+  P.B = wStworz(P.lok !== null ? oCfg(O, RPG_LOK[P.lok], P.seed, P.auto) : pCfg(P.seed));
   P.acc = 0; pFloat.length = 0;
-  $("ekWybor").hidden = true; $("ekWalka").hidden = false;
+  document.querySelectorAll(".ekran").forEach(e => e.hidden = e.id !== "ekWalka");
   $("okWynik").hidden = true; $("okLog").hidden = true;
   P.pauza = false; P.wynikPokazany = false;
   pKarty(); pRozmiar(); pPrzyciski();
@@ -142,6 +143,8 @@ function pWynik() {
   B.units.filter(u => u.side === "H").forEach(u => {
     L.push((u.name + (u.dead ? " ✖" : "") + "            ").slice(0, 12) + [u.stats.dmg, u.stats.heal, u.stats.tarcza].map(x => String(x).padStart(8)).join("") + String(u.stats.um).padStart(7));
   });
+  if (P.lok !== null) L.push("", ...oNagrodaTekst(oNagroda(O, P.lok, B.win)));
+  $("btSklad").textContent = P.lok !== null ? "🗺️ Mapa" : "Zmień skład";
   $("wynTxt").textContent = L.join("\n");
   $("okWynik").hidden = false;
 }
@@ -176,7 +179,8 @@ function pInit() {
   $("btTempo").onclick = () => { P.tempoI = (P.tempoI + 1) % P_TEMPA.length; pZapisz(); pPrzyciski(); };
   $("btLog").onclick = pPokazLog;
   $("btRestart").onclick = () => pStart(false);
-  $("btWyjdz").onclick = () => { $("ekWalka").hidden = true; $("ekWybor").hidden = false; P.B = null; };
+  $("btWyjdz").onclick = () => { P.B = null; P.lok !== null ? oEkran("ekMapa") : oEkran("ekWybor"); };
+  $("btPomin").onclick = () => { const B = P.B; if (!B || B.over) return; let k = 0; while (!B.over && k++ < 5000) wKrok(B); P.acc = 1.2; };
   $("btSuper").onclick = () => { if (P.B && wSuperGotowa(P.B)) P.B.superQ = true; };
   $("btZnowu").onclick = () => pStart();
   $("btSklad").onclick = () => { $("okWynik").hidden = true; $("btWyjdz").onclick(); };

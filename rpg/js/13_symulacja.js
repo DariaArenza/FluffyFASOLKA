@@ -29,7 +29,7 @@ function wSymuluj(cfg, n) {
 function wSymTekst(cfg, W) {
   const p = x => Math.round(x);
   const L = [];
-  L.push("Grupa: " + RPG_GRUPY[cfg.group].nazwa + " | lider: " + RPG_BOH[cfg.leader].krotko + " | walk: " + W.n);
+  L.push("Grupa: " + (cfg.grupaDef || RPG_GRUPY[cfg.group]).nazwa + " | lider: " + RPG_BOH[cfg.leader].krotko + " | walk: " + W.n);
   L.push("Wygrane: " + p(100 * W.wygrane / W.n) + "%  | średnio rund: " + (W.rundy / W.n).toFixed(1) +
     (W.wygrane ? "  | w wygranych: " + (W.rundyWyg / W.wygrane).toFixed(1) + ", żywych po walce: " + (W.ocaleni / W.wygrane).toFixed(1) : ""));
   L.push("Koniec: " + Object.keys(W.powody).map(k => k + " " + W.powody[k]).join(", "));
