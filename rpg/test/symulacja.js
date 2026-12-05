@@ -5,7 +5,7 @@
 // Wczytuje te same pliki silnika co rpg/index.html.
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const ctx = vm.createContext({ console, Math, Object, Map });
-["00_bohaterowie.js", "01_wrogowie.js", "10_walka.js", "12_umiejetnosci.js", "13_symulacja.js"].forEach(f =>
+["00_bohaterowie.js", "01_wrogowie.js", "03_bohaterowie_studnia.js", "10_walka.js", "12_umiejetnosci.js", "12b_umiejetnosci_studnia.js", "13_symulacja.js"].forEach(f =>
   vm.runInContext(fs.readFileSync(path.join(__dirname, "..", "js", f), "utf8"), ctx, { filename: f }));
 
 const a = process.argv.slice(2);

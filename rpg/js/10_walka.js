@@ -40,6 +40,8 @@ function wStworz(cfg) {
   cfg.heroes.forEach((h, i) => {
     const u = wJednostka(RPG_BOH[h.id], "H", h.line, i);
     wMnoz(u, h.mn);
+    u.pelna = !!h.pelna;        // ★5: pasywna w pełni w obu liniach
+    u.tani1 = h.tani1 || 0;     // ★3: umiejętność 1 tańsza
     B.units.push(u);
     if (h.id === cfg.leader) B.leader = u;
   });
@@ -57,6 +59,9 @@ function wStworz(cfg) {
     if (ile[e.t] > 1) u.name = d.name + " " + nr[e.t];
     B.units.push(u);
   });
+  // Dowódca (Kapitan Cynamon): drużyna zaczyna z większą energią.
+  B.units.filter(u => u.typ === "cynamon" && u.side === "H").forEach(c =>
+    wZywi(B, "H").forEach(x => x.en = Math.min(100, x.en + Math.round(10 * wPas(c)))));
   // Runda = czas ruchu najwolniejszej jednostki (C8).
   B.roundLen = 1000 / Math.min(...B.units.map(u => u.spd));
   B.maxTime = RPG_STROJ.limitRund * B.roundLen;
@@ -132,10 +137,12 @@ function wNajranniejszy(B, u) {
 }
 
 // Pasywna działa w pełni w swojej linii, w drugiej za połowę (sekcja 30); ★5 później.
-function wPas(u) { return u.line === RPG_BOH[u.typ].linia ? 1 : 0.5; }
+function wPas(u) { return u.pelna || u.line === RPG_BOH[u.typ].linia ? 1 : 0.5; }
+function wKoszt(u, k) { return RPG_BOH[u.typ].um[k].koszt - (k == 1 ? u.tani1 || 0 : 0); }
 
 function wUnik(u) {
   if (u.typ === "igielka") return 0.15 + (u.line === "B" ? 0.10 : 0);
+  if (u.typ === "kminek") return 0.10 * wPas(u);
   return 0;
 }
 
@@ -154,11 +161,14 @@ function wAtak(B, u, c, mult, o) {
   if (u.typ === "lukrecja" && (c.st.lepki || c.st.zam)) m *= 1 + 0.2 * wPas(u);
   if (u.typ === "pestka" && !u.hurt) m *= 1 + 0.25 * wPas(u);
   if (c.st.namierz) m *= 1 + RPG_STROJ.namierz;
+  if (u.st.sila) m *= 1 + u.st.sila.v;
+  if (u.typ === "okruszka" && c.line === "F") m *= 1 + 0.15 * wPas(u);
   let kryt = o.kryt || 0;
   if (u.typ === "igielka" && u.line === "F") kryt += 0.10;
   const czyKryt = (u.typ === "igielka" && u.first) || B.rng() < kryt;
   if (czyKryt) m *= RPG_STROJ.kryt;
-  const obrona = c.def * (c.st.obr ? 1 + c.st.obr.v : 1);
+  let obrona = c.def * (c.st.obr ? 1 + c.st.obr.v : 1);
+  if (c.typ === "guzik" && c.st.tarcza) obrona *= 1 + 0.3 * wPas(c);
   const los = 1 - RPG_STROJ.los + B.rng() * 2 * RPG_STROJ.los;
   const dmg = Math.max(1, Math.round(u.atk * m * 100 / (100 + obrona) * los));
   u.first = false;
@@ -303,12 +313,14 @@ function wTuraBohatera(B, u) {
   const D = RPG_BOH[u.typ], U = RPG_UM[u.typ];
   let k = null;
   // Umiejętność z kolejki – gdy brak energii, czeka dalej (nie znika po cichu).
-  if (u.queued && u.en >= D.um[u.queued].koszt) { k = u.queued; u.queued = null; }
+  if (u.queued && u.en >= wKoszt(u, u.queued)) { k = u.queued; u.queued = null; }
   else if (!u.queued && B.auto) k = wAutoUm(B, u);
   if (k) {
-    u.en -= D.um[k].koszt;
+    u.en -= wKoszt(u, k);
     u.stats.um++;
     U[k](B, u);
+    // Blask Księżyca (Selenka): sojusznik z najmniejszą energią dostaje energię.
+    if (u.typ === "selenka") { const s = wSojusznicy(B, u); if (s.length) { const c = s.reduce((a, b) => b.en < a.en ? b : a); c.en = Math.min(100, c.en + Math.round(15 * wPas(u))); } }
     B.superBar = Math.min(100, B.superBar + RPG_STROJ.superUm);
     u.aim = k === 1 ? 2 : 1;
   } else {
@@ -321,7 +333,7 @@ function wTuraBohatera(B, u) {
 function wAutoUm(B, u) {
   const D = RPG_BOH[u.typ], U = RPG_UM[u.typ];
   const ok = k => !U["ok" + k] || U["ok" + k](B, u);
-  const stac = k => u.en >= D.um[k].koszt;
+  const stac = k => u.en >= wKoszt(u, k);
   const a = u.aim, b = a === 1 ? 2 : 1;
   if (ok(a)) return stac(a) ? a : null;
   if (ok(b) && stac(b)) return b;

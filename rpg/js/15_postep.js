@@ -3,16 +3,27 @@
 
 const O_KLUCZ = "fasolka_rpg_wyprawa";
 
+// S.boh – zdobyci bohaterowie (poz, xp, bron, stroj, gw = ranga ★, fr = fragmenty); S.druzyna – 5 w walce;
+// S.rez – Rezerwa XP (dla Mysiej Szkoły); S.st – licznik Studni (sekcja 31).
+function oBohNowy(poz) { return { poz: poz || 1, xp: 0, bron: 0, stroj: 0, gw: 1, fr: 0 }; }
 function oNowy() {
   const S = { wersja: 1, monety: RPG_KAMP_STROJ.monetyStart, kr: 0, boh: {}, linie: { bruno: "F", igielka: "F", lukrecja: "B", pestka: "B", rumianka: "B" },
-    lider: "bruno", odbl: 1, wyg: {}, walki: 0 };
-  RPG_BOH_LISTA.forEach(id => S.boh[id] = { poz: 1, xp: 0, bron: 0, stroj: 0 });
+    lider: "bruno", odbl: 1, wyg: {}, walki: 0, druzyna: RPG_BOH_LISTA.slice(), rez: 0,
+    st: { ile: 0, odEp: 0, odLeg: 0, znaczki: 0, darmo: true } };
+  RPG_BOH_LISTA.forEach(id => S.boh[id] = oBohNowy());
   return S;
 }
 function oWczytaj() {
   try {
     const z = JSON.parse(localStorage.getItem(O_KLUCZ) || "null");
-    if (z && z.wersja === 1) { const S = oNowy(); Object.assign(S, z); RPG_BOH_LISTA.forEach(id => S.boh[id] = Object.assign({ poz: 1, xp: 0, bron: 0, stroj: 0 }, z.boh[id])); return S; }
+    if (z && z.wersja === 1) {
+      const S = oNowy(); Object.assign(S, z);
+      S.st = Object.assign(oNowy().st, z.st);
+      Object.keys(z.boh).forEach(id => { if (RPG_BOH[id]) S.boh[id] = Object.assign(oBohNowy(), z.boh[id]); });
+      S.druzyna = (S.druzyna || []).filter(id => S.boh[id]);
+      Object.keys(S.boh).forEach(id => { if (!S.linie[id]) S.linie[id] = RPG_BOH[id].linia; });
+      return S;
+    }
   } catch (e) {}
   return oNowy();
 }
@@ -20,7 +31,8 @@ function oZapisz(S) { try { localStorage.setItem(O_KLUCZ, JSON.stringify(S)); } 
 
 function oXpDo(poz) { return 100 * poz; }                     // do następnego poziomu (sekcja 31)
 function oMn(S, id) {                                          // mnożnik statystyk bohatera
-  const h = S.boh[id], K = RPG_KAMP_STROJ, p = 1 + K.hpPoz * (h.poz - 1);
+  const h = S.boh[id], K = RPG_KAMP_STROJ, g = 1 + RPG_STUDNIA_STROJ.rangaStat * ((h.gw >= 2) + (h.gw >= 4));
+  const p = (1 + K.hpPoz * (h.poz - 1)) * g;
   return { hp: p * (1 + K.kuzniaProc * h.stroj), atk: p * (1 + K.kuzniaProc * h.bron), def: p * (1 + K.kuzniaProc * h.stroj) };
 }
 function oWrogMn(lok) {
@@ -28,8 +40,10 @@ function oWrogMn(lok) {
   return { hp: m, atk: m, def: m };
 }
 function oCfg(S, lok, seed, auto) {
-  const kol = RPG_BOH_LISTA.slice().sort((a, b) => (S.linie[a] === "F" ? 0 : 1) - (S.linie[b] === "F" ? 0 : 1));
-  return { heroes: kol.map(id => ({ id, line: S.linie[id], mn: oMn(S, id) })), leader: S.lider,
+  const kol = S.druzyna.slice().sort((a, b) => (S.linie[a] === "F" ? 0 : 1) - (S.linie[b] === "F" ? 0 : 1));
+  const ST = RPG_STUDNIA_STROJ;
+  return { heroes: kol.map(id => ({ id, line: S.linie[id], mn: oMn(S, id), pelna: S.boh[id].gw >= 5, tani1: S.boh[id].gw >= 3 ? ST.ranga3Koszt : 0 })),
+    leader: S.druzyna.includes(S.lider) ? S.lider : S.druzyna[0],
     grupaDef: { nazwa: lok.nazwa, sklad: lok.sklad }, wrogMn: oWrogMn(lok), seed, auto };
 }
 
@@ -47,12 +61,22 @@ function oDodajXp(S, id, xp) {
 function oNagroda(S, i, wygrana) {
   const lok = RPG_LOK[i], K = RPG_KAMP_STROJ, R = { xp: {}, monety: 0, kr: 0, nowa: null, boss: !!lok.boss };
   const xpBaza = K.xpWalka * lok.poz * (lok.boss ? K.xpBoss : 1) * (wygrana ? 1 : K.xpPorazka);
-  RPG_BOH_LISTA.forEach(id => {
+  let suma = 0;
+  S.druzyna.forEach(id => {
     const nad = Math.max(0, S.boh[id].poz - lok.poz);
     const xp = Math.round(xpBaza * Math.max(0, 1 - K.xpNadPoz * nad));
+    suma += xp;
     R.xp[id] = { xp, awans: oDodajXp(S, id, xp) };
   });
+  // Rezerwa XP: dodatkowe 20% sumy XP drużyny (sekcja 31) – wyda ją Mysia Szkoła.
+  R.rez = Math.round(K.rezerwa * suma); S.rez += R.rez;
   S.walki++;
+  // Fragmenty startowych za powtórzoną wygraną w okolicach Osady (sekcja 31).
+  if (wygrana && S.wyg[lok.id]) {
+    const F = RPG_STUDNIA_STROJ.fragKamp, id = RPG_BOH_LISTA[Math.floor(Math.random() * RPG_BOH_LISTA.length)];
+    const n = F[0] + Math.floor(Math.random() * (F[1] - F[0] + 1));
+    S.boh[id].fr += n; R.frag = { id, n };
+  }
   if (wygrana) {
     R.monety = K.monetyWalka * lok.poz * (lok.boss ? K.monetyBoss : 1);
     if (!S.wyg[lok.id]) { R.kr = lok.kr; R.pierwsza = true; }
