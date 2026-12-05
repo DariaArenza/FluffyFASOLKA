@@ -27,3 +27,16 @@ Plik: `biala_mysz_arkusz.html` (799 linii). Oryginał zostaje bez zmian do czasu
 2. Nowy czysty plik `biala_mysz.svg`: jedna paleta (zmienne CSS), każda poza z punktem zerowym między stopami, części z tymi samymi nazwami (`ogon`, `noga-dalsza`, `tulow`, `cien-tulowia`, `lapka-dalsza`, `lapka-blizsza`, `ucho-dalsze`, `glowa`, `ucho-blizsze`, `oko`, `nos`, `wasy`, strój osobno).
 3. Poprawić punkty 1–9 według decyzji; porównać obok starej wersji.
 4. Dopiero potem eksport części do Path2D dla gry.
+
+## Decyzje (5.12.2026)
+- Poza główna i obroty na dwóch łapach; na czterech łapach tylko bieg po mapie.
+- Głowa jak w pozie głównej, wszędzie ta sama (jeden kształt w generatorze).
+- Bez wąsów. Oko: migdał; do mimiki oko okrągłe.
+- Od razu czysty plik z poprawkami.
+
+## Wersja 2 (zrobione)
+- `biala_mysz_gen.py` – generator (źródło; zmiany tylko tu), `biala_mysz.html` – wynik (sam SVG, bez internetu), `biala_mysz_v2.png` – podgląd.
+- Jedna paleta (klasy CSS), każda poza ma zero na ziemi pod środkiem, wspólne „jednostki bohatera”.
+- Poprawione: 1 (głowa z pozy głównej także na czterech łapach), 2, 3, 4, 5 (obie stopy do przodu, noga z udem), 6 (łapka oparta o pas), 7 (3/4 z przodu: widać oba oczy i uszy), 8 (popiersie bez zygzaku, mniejsze dalsze ucho), 9 (łapy zwężane, ze stawami).
+- Nowy tułów z profilu (pod płaszczem też ten sam). Ekwipunek pozy głównej bez zmian.
+- Do oceny: łapy w pozach na czterech, kształt tyłu, oczy z przodu.
