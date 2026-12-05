@@ -1351,5 +1351,12 @@ ZOSTAJE (następne czaty, po kolei):
 3. Na później: „zwrot bez kary” (cofnięcie XP do Rezerwy), Sery
    treningowe.
 
+BRIEF DLA GRAFIKA – WROGOWIE (czat 13): docs/rpg_koncepty/
+brief_grafik_wrogowie.md. PROPOZYCJA do zatwierdzenia: 5 zwykłych
+(Żuk, Komar, nowi: Ślimak Ociężały i Szara Ćma, Mglarz-pomocnik),
+mini-boss Mglarz Młynarz (młyn), boss Zamglona Ropucha; każdy w dwóch
+paletach (zamglona w walce / uwolniona po walce) + warstwa mgły.
+Etap 1 = sam Żuk jako test. Osada i mapa – osobne, późniejsze zlecenie.
+
 ============================================================ KONIEC
 DOKUMENTU ============================================================
