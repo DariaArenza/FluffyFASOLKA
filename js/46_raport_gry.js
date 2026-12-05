@@ -45,6 +45,7 @@ function rapTd(ev, a) {
     else if (ev === "power") c.pw++, c.pwW.push(TD.wave);
     else if (ev === "leak") (c.lk[a] = (c.lk[a] || 0) + 1), (c.lkW[TD.wave] = (c.lkW[TD.wave] || 0) + 1);
     else if (ev === "fast") c.fast += a;
+    else if (ev === "swap") c.sw = (c.sw || 0) + 1;
     else if (ev === "end" || ev === "quit") rapTdDone(ev === "end" ? (a ? "win" : "lose") : "quit");
   } catch (t) {}
 }
@@ -70,6 +71,7 @@ function rapTdDone(res) {
     mg: c.mg,
     pw: c.pw,
     pwW: c.pwW,
+    sw: c.sw || 0, // wymiany monet na energię
     lk: c.lk, // które stwory dopłynęły do kryształu
     lkW: c.lkW, // na których falach
     $: TD.coins,

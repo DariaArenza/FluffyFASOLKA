@@ -359,15 +359,15 @@ function tdDrawChest(x, y, open) {
         ctx.fillStyle = `rgba(255,236,160,${Math.sin(Math.PI * q)})`;
         tdStar(x - 10 + 10 * i, by - 8 - 14 * q, 2.2);
       }
-    // plakietka z ceną w energii
+    // plakietka z nagrodą w energii
     if (TD.mode === "build" || TD.mode === "wave") {
       ctx.font = TDF(800, 9);
       ctx.textAlign = "center";
-      const t = TD_CHEST + "◆";
+      const t = "+" + TD_CHEST + "◆";
       ctx.fillStyle = "rgba(255,253,248,.92)";
-      rr(x - 11, y - 2, 22, 12, 6);
+      rr(x - 13, y - 2, 26, 12, 6);
       ctx.fill();
-      ctx.fillStyle = TD.en >= TD_CHEST ? TDUI.text : TDUI.warn;
+      ctx.fillStyle = TD.en < TD_EN_MAX ? TDUI.text : TDUI.warn;
       ctx.fillText(t, x, y + 7);
     }
   }

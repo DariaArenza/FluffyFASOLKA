@@ -440,7 +440,17 @@ function tdChip(x, y, w, ico, txt) {
 function tdHUD() {
   tdChip(10, 10, 62, "heart", String(TD.lives));
   tdChip(78, 10, 76, "coin", String(TD.coins));
-  tdChip(160, 10, 78, "en", TD.en + "/" + TD_EN_MAX);
+  // licznik energii jest przyciskiem: „+” otwiera wymianę monet na ◆ (tdSwapEn w 25)
+  tdChip(160, 10, 100, "en", TD.en + "/" + TD_EN_MAX);
+  if (TD.mode === "build" || TD.mode === "wave") {
+    const can = TD.en < TD_EN_MAX && TD.coins >= tdSwapCost();
+    ctx.fillStyle = can ? TDUI.violet : "rgba(120,110,160,.35)";
+    circ(244, 25, 10);
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(239, 23.6, 10, 2.8);
+    ctx.fillRect(242.6, 20, 2.8, 10);
+    TDui.push({ x: 160, y: 6, w: 104, h: 38, fn: () => (TD.menu && TD.menu.kind === "swap" ? (TD.menu = null) : tdOpen("swap", 0, 0, null)) });
+  }
   // pasek zdrowia bossa (Wielka płaszczka, Kraken), gdy jest na mapie
   const boss = TD.enemies.find((e) => TD_EN[e.t].boss && e.hp > 0);
   if (boss) {
