@@ -29,7 +29,7 @@ const RPG_BOH = {
       1: { nazwa: "Na mnie!", koszt: 40, opis: "Prowokuje wszystkich wrogów na 2 tury, Obrona +30%." },
       2: { nazwa: "Pokrywka w górę", koszt: 80, opis: "Tarcza dla drużyny = 15% jego max HP, 2 tury." },
       pas: { nazwa: "Twardy naparstek", opis: "Trafiony w zwarciu: 20% szansy na kontratak (z tyłu 10%)." },
-      s: { nazwa: "Mur z pokrywek", opis: "Tarcza 25% jego max HP dla drużyny, 2 tury + prowokacja." }
+      s: { nazwa: "Mur z pokrywek", opis: "Tarcza 12% jego max HP dla drużyny, 2 tury + prowokacja." }
     }
   },
   igielka: {
@@ -41,7 +41,7 @@ const RPG_BOH = {
       1: { nazwa: "Zatruta igła", koszt: 40, opis: "Cios + trucizna na 3 tury." },
       2: { nazwa: "Skok w cień", koszt: 80, opis: "Dowolny cel: ×3 obrażenia, ×2 więcej przy celu poniżej 40% HP. Zabicie = zwrot połowy energii." },
       pas: { nazwa: "Zwinność", opis: "15% uniku; pierwszy atak w walce krytyczny. Z przodu +10% krytyka, z tyłu +10% uniku." },
-      s: { nazwa: "Taniec szpilek", opis: "Trafia wszystkich wrogów, ×2 w rannych (poniżej 50% HP)." }
+      s: { nazwa: "Taniec szpilek", opis: "Trafia wszystkich wrogów (×3, w rannych poniżej 50% HP ×6) + trucizna na 3 tury." }
     }
   },
   lukrecja: {
@@ -53,7 +53,7 @@ const RPG_BOH = {
       1: { nazwa: "Deszcz posypki", koszt: 50, opis: "Wszyscy wrogowie: średnie obrażenia + Lepki." },
       2: { nazwa: "Cukrowa skorupa", koszt: 90, opis: "1 cel Zamrożony na 1 turę (boss: −50% szybkości)." },
       pas: { nazwa: "Klejąca słodycz", opis: "+20% obrażeń przeciw Lepkim i Zamrożonym (z przodu +10%)." },
-      s: { nazwa: "Lukrowa zamieć", opis: "Wszyscy wrogowie Lepcy i lekko ranni, 1 losowy Zamrożony." }
+      s: { nazwa: "Lukrowa zamieć", opis: "Wszyscy wrogowie ranni (×2,5), Lepcy i Zamrożeni na 1 turę; tracą 30 energii." }
     }
   },
   pestka: {
@@ -65,7 +65,7 @@ const RPG_BOH = {
       1: { nazwa: "Namierzenie", koszt: 40, opis: "Strzał + cel Namierzony na 3 tury (+20% obrażeń od wszystkich)." },
       2: { nazwa: "Grad pestek", koszt: 80, opis: "3 strzały w cel, +50% przeciw Zamrożonym i Namierzonym." },
       pas: { nazwa: "Cierpliwość", opis: "Bez obrażeń od poprzedniej tury: +25% obrażeń (z przodu +12%)." },
-      s: { nazwa: "Salwa", opis: "Cała drużyna od razu strzela w Namierzonego (albo cel drużyny)." }
+      s: { nazwa: "Salwa", opis: "Namierza cel; cała drużyna od razu strzela (×2,5, Pestka ×5), cel traci 40 energii." }
     }
   },
   rumianka: {
@@ -77,7 +77,7 @@ const RPG_BOH = {
       1: { nazwa: "Kubek rumianku", koszt: 40, opis: "Duże leczenie najbardziej rannego + zdjęcie 1 złego efektu." },
       2: { nazwa: "Herbatka dla wszystkich", koszt: 90, opis: "Leczy całą drużynę + leczenie w czasie na 2 tury." },
       pas: { nazwa: "Troskliwa łapka", opis: "Raz na walkę sojusznik poniżej 30% HP dostaje tarczę (z przodu słabszą)." },
-      s: { nazwa: "Wielki dzbanek", opis: "Leczy wszystkich o 30% max HP i zdejmuje wszystkie złe efekty." }
+      s: { nazwa: "Wielki dzbanek", opis: "Leczy wszystkich o 12% max HP i zdejmuje wszystkie złe efekty." }
     }
   }
 };

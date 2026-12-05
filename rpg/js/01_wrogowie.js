@@ -23,7 +23,7 @@ const RPG_WROG = {
   },
   ropucha: {
     id: "ropucha", name: "Zamglona Ropucha", icon: "🐸", kolor: "#6F8F7A", kind: "wrecz", boss: 1,
-    hp: 6000, atk: 170, def: 60, spd: 90, en: 0,
+    hp: 7200, atk: 145, def: 60, spd: 90, en: 0,
     um: { nazwa: "Rechot", koszt: 60, opis: "Fala dźwięku: wszyscy bohaterowie (×0,9).",
       fn: function (B, u) { wWrogowie(B, u).forEach(c => wAtak(B, u, c, 0.9, { nazwa: "Rechot" })); } }
   }

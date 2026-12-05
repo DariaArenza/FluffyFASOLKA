@@ -20,7 +20,7 @@ const RPG_UM = {
     },
     2(B, u) { wSojusznicy(B, u).forEach(c => wTarcza(B, u, c, 0.15 * u.maxHp, 2, "Pokrywka w górę")); },
     s(B, u) {
-      wSojusznicy(B, u).forEach(c => wTarcza(B, u, c, 0.25 * u.maxHp, 2, "Mur z pokrywek"));
+      wSojusznicy(B, u).forEach(c => wTarcza(B, u, c, 0.12 * u.maxHp, 2, "Mur z pokrywek"));
       wStatus(B, u, "prow", 2, 0, u);
     },
     ok1(B, u) { return !u.st.prow; },
@@ -40,7 +40,11 @@ const RPG_UM = {
       wAtak(B, u, c, m, { nazwa: "Skok w cień" });
       if (c.dead) { u.en = Math.min(100, u.en + 40); wLog(B, u.name + " odzyskuje energię."); }
     },
-    s(B, u) { wWrogowie(B, u).forEach(c => wAtak(B, u, c, 1.5 * (wProc(c) < 0.5 ? 2 : 1), { nazwa: "Taniec szpilek" })); },
+    s(B, u) {
+      wWrogowie(B, u).forEach(c => {
+        if (wAtak(B, u, c, 3 * (wProc(c) < 0.5 ? 2 : 1), { nazwa: "Taniec szpilek" }) >= 0 && !c.dead) wStatus(B, c, "truc", 3, 0.35 * u.atk, u);
+      });
+    },
     ok1(B, u) { const c = wCel(B, u, "wrecz"); return !!c && !c.st.truc; }
   },
 
@@ -59,9 +63,9 @@ const RPG_UM = {
     },
     s(B, u) {
       const wr = wWrogowie(B, u);
-      wr.forEach(c => { if (wAtak(B, u, c, 0.5, { nazwa: "Lukrowa zamieć" }) >= 0 && !c.dead) wStatus(B, c, "lepki", 2, 0, u); });
-      const mozna = wWrogowie(B, u).filter(c => !c.st.odp);
-      if (mozna.length) wStatus(B, mozna[Math.floor(B.rng() * mozna.length)], "zam", 1, 0, u);
+      wr.forEach(c => { if (wAtak(B, u, c, 2.5, { nazwa: "Lukrowa zamieć" }) >= 0 && !c.dead) wStatus(B, c, "lepki", 2, 0, u); });
+      wWrogowie(B, u).filter(c => !c.st.odp).forEach(c => wStatus(B, c, "zam", 1, 0, u));
+      wWrogowie(B, u).forEach(c => { c.en = Math.max(0, c.en - 30); });
     },
     ok1(B, u) { return wWrogowie(B, u).filter(c => !c.st.lepki).length >= 2; },
     ok2(B, u) { return wWrogowie(B, u).some(c => !c.st.odp && !c.st.zam); }
@@ -84,7 +88,9 @@ const RPG_UM = {
     },
     s(B, u) {
       let c = wWrogowie(B, u).find(x => x.st.namierz) || wCelDowolny(B, u);
-      wSojusznicy(B, u).forEach(h => { if (c && !c.dead) wAtak(B, h, c, 1.0, { nazwa: "Salwa" }); });
+      if (c && !c.dead) wStatus(B, c, "namierz", 3, 0, u);
+      wSojusznicy(B, u).forEach(h => { if (c && !c.dead) wAtak(B, h, c, h === u ? 5 : 2.5, { nazwa: "Salwa" }); });
+      if (c && !c.dead) { c.en = Math.max(0, c.en - 40); wLog(B, c.name + " traci rytm (−40 energii)."); }
     },
     ok1(B, u) { return !wWrogowie(B, u).some(c => c.st.namierz); }
   },
@@ -105,7 +111,7 @@ const RPG_UM = {
       wSojusznicy(B, u).forEach(c => { wLecz(B, u, c, 3 * u.atk, "Herbatka"); wStatus(B, c, "hot", 2, 1 * u.atk, u); });
     },
     s(B, u) {
-      wSojusznicy(B, u).forEach(c => { wLecz(B, u, c, 0.3 * c.maxHp, "Wielki dzbanek"); wOczysc(B, c, 9); });
+      wSojusznicy(B, u).forEach(c => { wLecz(B, u, c, 0.12 * c.maxHp, "Wielki dzbanek"); wOczysc(B, c, 9); });
     },
     ok1(B, u) { const r = wNajranniejszy(B, u); return !!r && (wProc(r) < 0.7 || RPG_ZLE.some(k => r.st[k])); },
     ok2(B, u) { const s = wSojusznicy(B, u); return s.filter(c => wProc(c) < 0.75).length >= 2; }
