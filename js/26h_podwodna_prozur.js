@@ -760,27 +760,50 @@ function tdPzCoins(x, y, s, c) {
     coin(x + 7 * s, y + 0.6, 3.4);
   }
 }
-// Deski pokładu na poziomym odcinku trasy: trzy deski wzdłuż drogi, przesunięte łączenia i gwoździki
-function tdPzPlanks(e) {
+// Bordowy chodnik na poziomym odcinku trasy: złota lamówka przy brzegach i wzór wg prądu –
+// "+" złote jodełki w stronę ruchu, "-" blade jodełki pod prąd, zwykła droga – złote romby między strzałkami
+function tdPzCarpet(e) {
   const dx = e.b[0] - e.a[0],
     len = Math.abs(dx),
+    dir = Math.sign(dx) || 1,
     xa = Math.min(e.a[0], e.b[0]),
     y = e.a[1] - 1.5; // środek wierzchu drogi (szer. 20)
-  ctx.fillStyle = TDC.seam;
-  ctx.fillRect(xa + 2, y - 3.6, len - 4, 1.1);
-  ctx.fillRect(xa + 2, y + 3, len - 4, 1.1);
-  for (let b = 0; b < 3; b++) {
-    const y0 = y - 10 + b * 6.6,
-      y1 = y0 + 6.6;
-    for (let d = 14 + b * 13; d < len - 6; d += 39) {
-      const x = xa + d;
-      ctx.fillStyle = TDC.seam;
-      ctx.fillRect(x - 0.6, y0 + 0.6, 1.2, y1 - y0 - 0.6);
-      ctx.fillStyle = "rgba(70,44,26,.6)";
-      circ(x - 2.6, y0 + 3.3, 0.7);
-      circ(x + 2.6, y0 + 3.3, 0.7);
+  // złota lamówka i różowa nitka wewnątrz
+  ctx.fillStyle = "#E2B85E";
+  ctx.fillRect(xa + 1, y - 8, len - 2, 1.4);
+  ctx.fillRect(xa + 1, y + 6.6, len - 2, 1.4);
+  ctx.fillStyle = "rgba(246,160,170,.4)";
+  ctx.fillRect(xa + 2, y - 5.6, len - 4, 0.9);
+  ctx.fillRect(xa + 2, y + 4.7, len - 4, 0.9);
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  if (e.k === "+" || e.k === "-") {
+    const f = e.k === "+" ? dir : -dir,
+      gap = e.k === "+" ? 11 : 15;
+    ctx.strokeStyle = e.k === "+" ? "rgba(255,214,140,.85)" : "rgba(255,196,200,.5)";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    for (let d = 8; d < len - 6; d += gap) {
+      const x = e.a[0] + dir * d;
+      ctx.moveTo(x - 2.5 * f, y - 3.5);
+      ctx.lineTo(x + 1.5 * f, y);
+      ctx.lineTo(x - 2.5 * f, y + 3.5);
+    }
+    ctx.stroke();
+  } else {
+    ctx.fillStyle = "rgba(240,196,110,.7)";
+    for (let d = 46; d < len - 10; d += 40) {
+      const x = e.a[0] + dir * d;
+      ctx.beginPath();
+      ctx.moveTo(x, y - 3);
+      ctx.lineTo(x + 2.4, y);
+      ctx.lineTo(x, y + 3);
+      ctx.lineTo(x - 2.4, y);
+      ctx.closePath();
+      ctx.fill();
     }
   }
+  ctx.lineCap = "round";
 }
 // Refleksy światła na piasku (kaustyka): drgające jasne oczka na wierzchu podestów; przy „Mniej ruchu” nieruchome
 function tdPzCaustics(sc) {
@@ -792,7 +815,7 @@ function tdPzCaustics(sc) {
     const a = Math.max(x0, -10),
       b = Math.min(x1, TD_W + 10);
     ctx.save();
-    // tylko piasek: wierzch podestu bez desek trasy (evenodd wycina drogę)
+    // tylko piasek: wierzch podestu bez chodnika trasy (evenodd wycina drogę)
     ctx.beginPath();
     ctx.rect(a, y - 22, b - a, 34);
     for (const e of tdEdges())
