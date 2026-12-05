@@ -22,9 +22,87 @@ const PZ = {
   arch: "#BEB4A8",
   archL: "#DDD5CA",
   archD: "#958A7E",
+  // kryształy (ozdoby i serce twierdzy): ciemna i jasna ściana, środek, blask, poświata (rgb)
+  cD: "#C49552",
+  c: "#E3B862",
+  cM: "#E2B25C",
+  cL: "#F3D79C",
+  cHi: "#FFF8DC",
+  cG: "255,228,140",
+  // krąg pod wieżę: cień, brzeg, płyta, wnętrze, romb (ciemny/jasny), poświata (rgb)
+  padDD: "#A27A46",
+  padD: "#C49552",
+  pad: "#E3B862",
+  padIn: "#F4E0AE",
+  padHi: "#FFF6D2",
+  padG: "255,240,180",
+  // tło: poświata z góry, pasma światła, rybki, przygaszone boki (rgb), dalsza wydma, wnętrze łuku
+  glow: "200,245,255",
+  glow2: "140,220,255",
+  glowK: 1,
+  ray: "185,235,255",
+  fish: "#D9B25E",
+  fishL: "#F1D592",
+  side: "14,24,78",
+  far: "#3B4A9A",
+  in1: "#2A3784",
+  in2: "#3B4FA6",
 };
+const PZ0 = Object.assign({}, PZ);
 function tdPzOn() {
   return !!(TD.L && TD.L.look === "pz");
+}
+// Bogaty wygląd (podesty ze wzorami, gęste ozdoby, poświata, rybki, łuk z latarniami) – na wszystkich mapach twierdzy;
+// Prozur ma do tego swoje pirackie dodatki (deski, chodniki, flaga, monety) – tdPzOn
+function tdRich() {
+  return !!TD.L;
+}
+// Kolory bogatego wyglądu dla mapy i (wołane z tdPal w 24): Prozur – złoto (PZ0), inne mapy – z własnej palety TDC
+// (wierzch podestu = nalot crust, łuk i kręgi = kamień stone, kryształy = crys) i drobne różnice z TD_LOOK
+const TD_LOOK = [
+  // Rafa koralowa – różowe rybki
+  { fish: "#F59BBE", fishL: "#FFD3E4" },
+  // Stare ruiny – złote rybki, ciepła poświata
+  { fish: "#E0B45E", fishL: "#F6DCA0", glow: "255,240,205", glow2: "255,215,160", ray: "255,236,200" },
+  // Głębina – świecące turkusowe rybki, słabsza poświata
+  { fish: "#6FD8EC", fishL: "#C8F6FF", glowK: 0.7, glow: "170,235,255", glow2: "110,190,250" },
+  // Las wodorostów – żółtozielone rybki, zielonkawe światło
+  { fish: "#C9DE6E", fishL: "#EFF8B4", glow: "215,255,225", glow2: "150,230,190", ray: "205,250,215" },
+  // Rów krakena – czerwone rybki, mroczna różowa poświata
+  { fish: "#E8869E", fishL: "#FFC6D4", glowK: 0.6, glow: "240,200,255", glow2: "190,150,240", ray: "225,200,255" },
+];
+function tdLookPal(i) {
+  Object.assign(PZ, PZ0);
+  if (TD_LEVELS[i] && TD_LEVELS[i].look === "pz") return;
+  const m = (a, b, u) => glMixAny(a, b, u),
+    rgb = (c) => m(c, c, 0).slice(4, -1);
+  Object.assign(PZ, {
+    gold: TDC.crust,
+    goldL: TDC.crustL,
+    goldD: TDC.crustD,
+    goldDD: m(TDC.crustD, TDC.rockDD, 0.35),
+    top: m(TDC.crust, TDC.crustL, 0.28),
+    swirl: TDC.rockD,
+    arch: TDC.stone,
+    archL: TDC.stoneL,
+    archD: TDC.stoneD,
+    cD: TDC.crysD,
+    c: TDC.crys,
+    cM: m(TDC.crys, TDC.crysD, 0.4),
+    cL: TDC.crysL,
+    cHi: "#F4FDFF",
+    cG: rgb(TDC.crys),
+    padDD: m(TDC.stoneD, TDC.rockDD, 0.4),
+    padD: TDC.stoneD,
+    pad: TDC.stone,
+    padIn: TDC.stoneL,
+    padHi: TDC.crysL,
+    padG: rgb(TDC.crysL),
+    side: rgb(m(TDC.sky3, "#000000", 0.25)),
+    far: TDC.rockD,
+    in1: TDC.wall,
+    in2: TDC.wallBL,
+  }, TD_LOOK[i] || {});
 }
 
 // ---------- tło ----------
@@ -39,6 +117,10 @@ function tdPzBG() {
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, VW, VH);
   tdBgPic(0.35); // malowany obrazek z wrakiem (26) – 35% krycia jak na innych mapach, pod nim gradient wody
+  tdPzLight(f);
+}
+// Poświata, pasma światła, rybki i przygaszone boki – na tle każdej mapy (tdBG w 26)
+function tdPzLight(f) {
   tdPzGlow(f);
   ctx.save();
   ctx.translate(f.mx, f.my);
@@ -53,9 +135,9 @@ function tdPzSides(f) {
   const w = f.mx + 96 * f.sc;
   for (const left of [true, false]) {
     const g = ctx.createLinearGradient(left ? 0 : VW, 0, left ? w : VW - w, 0);
-    g.addColorStop(0, "rgba(14,24,78,.5)");
-    g.addColorStop(0.55, "rgba(14,24,78,.18)");
-    g.addColorStop(1, "rgba(14,24,78,0)");
+    g.addColorStop(0, `rgba(${PZ.side},.5)`);
+    g.addColorStop(0.55, `rgba(${PZ.side},.18)`);
+    g.addColorStop(1, `rgba(${PZ.side},0)`);
     ctx.fillStyle = g;
     ctx.fillRect(left ? 0 : VW - w, 0, w, VH);
   }
@@ -78,7 +160,7 @@ function tdPzFish(f) {
       ctx.translate(fx, fy);
       ctx.scale(dir * s, s);
       ctx.globalAlpha = 0.55;
-      ctx.fillStyle = "#D9B25E";
+      ctx.fillStyle = PZ.fish;
       ell(0, 0, 4.5, 2.2);
       ctx.beginPath();
       ctx.moveTo(-3.5, 0);
@@ -86,7 +168,7 @@ function tdPzFish(f) {
       ctx.lineTo(-7.5, 2.6 + 0.8 * Math.sin(8 * T + i));
       ctx.closePath();
       ctx.fill();
-      ctx.fillStyle = "#F1D592";
+      ctx.fillStyle = PZ.fishL;
       ell(0.8, -0.6, 2.6, 0.9);
       ctx.restore();
     }
@@ -102,10 +184,11 @@ function tdPzGlow(f) {
   ctx.save();
   ctx.scale(1, 0.62); // spłaszczona – jak światło rozlane pod taflą
   const g = ctx.createRadialGradient(cx, 0, 0, cx, 0, R);
-  g.addColorStop(0, "rgba(200,245,255,.75)");
-  g.addColorStop(0.18, "rgba(140,220,255,.5)");
-  g.addColorStop(0.5, "rgba(90,180,245,.18)");
-  g.addColorStop(1, "rgba(90,180,245,0)");
+  const k = PZ.glowK;
+  g.addColorStop(0, `rgba(${PZ.glow},${0.75 * k})`);
+  g.addColorStop(0.18, `rgba(${PZ.glow2},${0.5 * k})`);
+  g.addColorStop(0.5, `rgba(${PZ.glow2},${0.18 * k})`);
+  g.addColorStop(1, `rgba(${PZ.glow2},0)`);
   ctx.fillStyle = g;
   ctx.fillRect(cx - R, 0, 2 * R, R);
   ctx.restore();
@@ -134,9 +217,9 @@ function tdPzRays(f) {
       a = 0.12 + 0.04 * ((i * 5) % 3) + m * 0.06 * Math.sin(0.45 * T + 2.3 * i),
       L = (H - sy) / Math.cos(ang),
       g = ctx.createLinearGradient(0, sy, 0, H);
-    g.addColorStop(0, `rgba(185,235,255,${a})`);
-    g.addColorStop(0.5, `rgba(150,215,255,${a * 0.4})`);
-    g.addColorStop(1, "rgba(150,215,255,0)");
+    g.addColorStop(0, `rgba(${PZ.ray},${a * PZ.glowK})`);
+    g.addColorStop(0.5, `rgba(${PZ.ray},${a * 0.4 * PZ.glowK})`);
+    g.addColorStop(1, `rgba(${PZ.ray},0)`);
     ctx.fillStyle = g;
     ctx.beginPath();
     ctx.moveTo(sx + Math.sin(ang) * 14, sy);
@@ -263,22 +346,22 @@ function tdPzRamp(x, y0, y1) {
 }
 // Krąg pod wieżę: złota płyta z pierścieniem i świecącym rombem
 function tdPzPad(x, y) {
-  ctx.fillStyle = PZ.goldDD;
+  ctx.fillStyle = PZ.padDD;
   ell(x, y + 2, 15.5, 6.8);
-  ctx.fillStyle = PZ.goldD;
+  ctx.fillStyle = PZ.padD;
   ell(x, y + 0.6, 15.5, 6.4);
-  ctx.fillStyle = PZ.gold;
+  ctx.fillStyle = PZ.pad;
   ell(x, y - 0.4, 13.5, 5.4);
-  ctx.fillStyle = PZ.goldD;
+  ctx.fillStyle = PZ.padD;
   ell(x, y - 0.4, 10, 3.9);
-  ctx.fillStyle = "#F4E0AE";
+  ctx.fillStyle = PZ.padIn;
   ell(x, y - 0.6, 8.4, 3.2);
   const g = ctx.createRadialGradient(x, y - 0.6, 0, x, y - 0.6, 9);
-  g.addColorStop(0, "rgba(255,255,230,.9)");
-  g.addColorStop(1, "rgba(255,240,180,0)");
+  g.addColorStop(0, `rgba(${PZ.padG},.9)`);
+  g.addColorStop(1, `rgba(${PZ.padG},0)`);
   ctx.fillStyle = g;
   ell(x, y - 0.6, 9, 3.6);
-  ctx.fillStyle = PZ.goldD;
+  ctx.fillStyle = PZ.padD;
   ctx.beginPath();
   ctx.moveTo(x, y - 2.8);
   ctx.lineTo(x + 4.5, y - 0.6);
@@ -286,7 +369,7 @@ function tdPzPad(x, y) {
   ctx.lineTo(x - 4.5, y - 0.6);
   ctx.closePath();
   ctx.fill();
-  ctx.fillStyle = "#FFF6D2";
+  ctx.fillStyle = PZ.padHi;
   ctx.beginPath();
   ctx.moveTo(x, y - 2);
   ctx.lineTo(x + 2.6, y - 0.6);
@@ -298,8 +381,8 @@ function tdPzPad(x, y) {
 // Złoty kryształ z miękką poświatą
 function tdPzCrys(x, y, s) {
   const g = ctx.createRadialGradient(x, y - 9 * s, 0, x, y - 9 * s, 20 * s);
-  g.addColorStop(0, "rgba(255,228,140,.5)");
-  g.addColorStop(1, "rgba(255,228,140,0)");
+  g.addColorStop(0, `rgba(${PZ.cG},.5)`);
+  g.addColorStop(1, `rgba(${PZ.cG},0)`);
   ctx.fillStyle = g;
   circ(x, y - 9 * s, 20 * s);
   const shard = (dx, h, w, rot, c1, c2) => {
@@ -322,10 +405,10 @@ function tdPzCrys(x, y, s) {
     ctx.fill();
     ctx.restore();
   };
-  shard(-5, 10, 3, -0.4, PZ.goldD, PZ.gold);
-  shard(5, 9, 3, 0.42, PZ.goldD, PZ.gold);
-  shard(0, 16, 3.8, 0, "#E2B25C", PZ.goldL);
-  ctx.fillStyle = "#FFF8DC";
+  shard(-5, 10, 3, -0.4, PZ.cD, PZ.c);
+  shard(5, 9, 3, 0.42, PZ.cD, PZ.c);
+  shard(0, 16, 3.8, 0, PZ.cM, PZ.cL);
+  ctx.fillStyle = PZ.cHi;
   ctx.beginPath();
   ctx.moveTo(0.6 * s + x, y - 13 * s);
   ctx.lineTo(2 * s + x, y - 10 * s);
@@ -430,7 +513,7 @@ function tdPzFloor(f) {
     x1 = TD_W + f.mx / f.sc + 20,
     yAt = (x) => 606 + 7 * Math.sin(0.028 * x + 1) + 4 * Math.sin(0.085 * x);
   // dalsza wydma
-  ctx.fillStyle = "#3B4A9A";
+  ctx.fillStyle = PZ.far;
   ctx.beginPath();
   ctx.moveTo(x0, bottom);
   for (let x = x0; x <= x1; x += 8) ctx.lineTo(x, yAt(x + 60) - 10);
@@ -477,8 +560,8 @@ function tdPzBase(x, y) {
     ay = y - 38; // środek łuku
   // wnętrze łuku
   const gi = ctx.createLinearGradient(0, ay - 24, 0, y);
-  gi.addColorStop(0, "#2A3784");
-  gi.addColorStop(1, "#3B4FA6");
+  gi.addColorStop(0, PZ.in1);
+  gi.addColorStop(1, PZ.in2);
   ctx.fillStyle = gi;
   ctx.beginPath();
   ctx.moveTo(x - 22, y - 4);
@@ -490,8 +573,8 @@ function tdPzBase(x, y) {
   // poświata kryształu
   const cy = y - 26 + 2 * s;
   const g = ctx.createRadialGradient(x, cy, 0, x, cy, 34);
-  g.addColorStop(0, ok ? `rgba(255,226,130,${0.6 + 0.12 * s})` : "rgba(200,205,235,.4)");
-  g.addColorStop(1, "rgba(255,226,130,0)");
+  g.addColorStop(0, ok ? `rgba(${PZ.cG},${0.6 + 0.12 * s})` : "rgba(200,205,235,.4)");
+  g.addColorStop(1, `rgba(${PZ.cG},0)`);
   ctx.fillStyle = g;
   circ(x, cy, 34);
   // kamienny łuk z bloków
@@ -578,9 +661,9 @@ function tdPzBase(x, y) {
   // złoty kryształ (pęka, gdy ubywa żyć)
   ctx.save();
   ctx.translate(x + shake, cy);
-  const c1 = ok ? PZ.goldD : "#9AA3C8",
-    c2 = ok ? PZ.gold : "#B8C0DE",
-    c3 = ok ? PZ.goldL : "#DDE2F2";
+  const c1 = ok ? PZ.cD : "#9AA3C8",
+    c2 = ok ? PZ.c : "#B8C0DE",
+    c3 = ok ? PZ.cL : "#DDE2F2";
   const shard = (dx, dy, h, w, rot, a, b) => {
     ctx.save();
     ctx.translate(dx, dy);

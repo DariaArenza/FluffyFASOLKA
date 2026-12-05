@@ -46,19 +46,9 @@ function tdBG() {
   // Odcień wody danej mapy (tdPal) na obrazku tła
   ctx.fillStyle = TDC.tint;
   ctx.fillRect(0, 0, VW, VH);
-  // Smugi światła z powierzchni
-  for (let i = 0; i < 4; i++) {
-    const x = VW * (0.28 + 0.16 * i) + 14 * Math.sin(0.3 * T + i),
-      a = 0.05 + 0.03 * Math.sin(0.7 * T + 2 * i);
-    ctx.fillStyle = `rgba(225,250,255,${a})`;
-    ctx.beginPath();
-    ctx.moveTo(x - 10, 0);
-    ctx.lineTo(x + 16, 0);
-    ctx.lineTo(x + 70 - 30 * i, 0.75 * VH);
-    ctx.lineTo(x + 20 - 30 * i, 0.75 * VH);
-    ctx.closePath();
-    ctx.fill();
-  }
+  tdVista(tdTf()); // wielki widok w tle w temacie mapy (26k)
+  // Poświata z góry, miękkie pasma światła, ławice rybek i przygaszone boki – jak w Skarbie Prozura (26h)
+  tdPzLight(tdTf());
 }
 // Obrazek tła z referencji (TD.L.bg albo wspólny), przeskalowany raz do TDBGC, z krycia alpha
 function tdBgPic(alpha) {
@@ -229,7 +219,7 @@ function tdScene() {
     t.top = 28;
     t.ends = 1;
     // Spokojne ozdoby na ścianie skały: rozgwiazdy, muszle i pąkle, z dala od kręgów i schodów
-    const pz = L.look === "pz"; // Skarb Prozura: gęsto obsadzona ściana skały (tdPzFace w 26h)
+    const pz = tdRich(); // gęsto obsadzona ściana skały (tdPzFace w 26h) – na wszystkich mapach
     for (let i = 0; i < (pz ? Math.round((x1 - x0) / 9) : 3); i++) {
       const x = x0 + 24 + r() * (x1 - x0 - 48);
       if (x < 14 || x > TD_W - 14 || vert.some((e) => Math.abs(x - e.a[0]) < 28) || K.small.some(([px, py]) => Math.abs(x - px) < (pz ? 24 : 30) && py > y)) continue;
@@ -299,6 +289,7 @@ function tdGenDeco(r, K, vert, bands) {
       ["pstar", W.pstar || 0, 8], // rozgwiazda i muszla na piasku (26h)
       ["pcoin", W.pcoin || 0, 8], // rozsypane monety i perły (26h)
       // mapa wraku: ozdoby z zatopionego statku (rysuje tdWreckDeco w 26g)
+      ...Object.keys(W.props || {}).map((k) => [k, W.props[k], TD_PROP_H[k] || 14]), // rekwizyty w temacie mapy (26j)
       ...(W.wreck
         ? [
             ["barrel", 1.3 * W.wreck, 18],

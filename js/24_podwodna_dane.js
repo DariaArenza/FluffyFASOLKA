@@ -84,6 +84,7 @@ const TD_PALS = [
 ];
 function tdPal(i) {
   Object.assign(TDC, TDC0, TD_PALS[i] || {});
+  if (typeof tdLookPal === "function") tdLookPal(i); // kolory bogatego wyglądu (26h)
 }
 // Wieże: cost – cena w monetach, up – ulepszenia [monety, energia], wartości dla poziomów 1–8 (9–15 dopisuje tdExtend niżej).
 // multi – ile celów naraz, kslow – spowolnienie od kolców, bspl – zasięg pękającej bańki, weak – premia do obrażeń na stwory w bańce,
