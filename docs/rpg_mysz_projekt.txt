@@ -1351,12 +1351,16 @@ ZOSTAJE (następne czaty, po kolei):
 3. Na później: „zwrot bez kary” (cofnięcie XP do Rezerwy), Sery
    treningowe.
 
-BRIEF DLA GRAFIKA – WROGOWIE (czat 13): docs/rpg_koncepty/
-brief_grafik_wrogowie.md. PROPOZYCJA do zatwierdzenia: 5 zwykłych
-(Żuk, Komar, nowi: Ślimak Ociężały i Szara Ćma, Mglarz-pomocnik),
-mini-boss Mglarz Młynarz (młyn), boss Zamglona Ropucha; każdy w dwóch
-paletach (zamglona w walce / uwolniona po walce) + warstwa mgły.
-Etap 1 = sam Żuk jako test. Osada i mapa – osobne, późniejsze zlecenie.
+BRIEF DLA GRAFIKA – PIERWSZA KRAINA (czat 13): docs/rpg_koncepty/
+brief_grafik_kraina1.pdf (źródło .md). USTALONE przez użytkowniczkę:
+nowi wrogowie Ślimak Ociężały i Szara Ćma, mini-boss Mglarz Młynarz
+(młyn), boss Zamglona Ropucha; każdy wróg w dwóch paletach (zamglona
+w walce / uwolniona po walce) + warstwa mgły. W tym samym briefie:
+14 bohaterów (stroje na szkielecie białej myszy, futra – propozycja
+kolorów), mapa Okolic Osady (9 miejsc), 4 tła walki, Mysia Osada
+(7 budynków). Etapy: 1 Żuk (test) → wrogowie → mini-boss i boss →
+5 startowych → 9 ze Studni → mapa i tła → Osada.
+Briefy dla grafika zawsze także w PDF.
 
 ============================================================ KONIEC
 DOKUMENTU ============================================================
