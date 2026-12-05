@@ -286,6 +286,7 @@ function kmMouse() {
   }
   ctx.globalAlpha = a0;
   (ctx.save(), ctx.translate(m.x, m.y), ctx.rotate(face * m.a), ctx.scale(1.15, 1.15));
+  kmJetpack(face, fly, m.thr > 0 || KM.sling > 0);
   const saved = Object.assign({}, P),
     sw = won,
     sm = menuOpen;
@@ -297,10 +298,40 @@ function kmMouse() {
   } catch (e) {}
   for (const k in P) k in saved || delete P[k];
   (Object.assign(P, saved), (won = sw), (menuOpen = sm));
+  kmHelmet(face);
   ctx.restore();
   // tarcza
   m.shield && ((ctx.strokeStyle = "rgba(159,227,247,.8)"), (ctx.lineWidth = 2), ctx.beginPath(), ctx.arc(m.x, m.y, 24 + (CALM ? 0 : Math.sin(4 * KM.t)), 0, 6.2832), ctx.stroke(), (ctx.fillStyle = "rgba(159,227,247,.12)"), circ(m.x, m.y, 24));
   ctx.globalAlpha = 1;
+}
+
+// plecak odrzutowy (pastelowy, płasko): dwie butle, gwiazdka, dysza i płomyk przy podskoku/procy
+function kmJetpack(face, fly, burn) {
+  ctx.save();
+  ctx.scale(face, 1);
+  if (burn || !fly) {
+    const fl = burn ? 9 + (CALM ? 0 : 5 * Math.random()) : 3 + (CALM ? 0 : 1.5 * Math.sin(20 * KM.t));
+    ((ctx.fillStyle = "#FF9EC8"), ctx.beginPath(), ctx.moveTo(-20, 7), ctx.quadraticCurveTo(-16, 9 + fl * 1.5, -12, 7), ctx.fill());
+    ((ctx.fillStyle = "#FFE08A"), ctx.beginPath(), ctx.moveTo(-18.4, 7), ctx.quadraticCurveTo(-16, 8 + fl * 0.9, -13.6, 7), ctx.fill());
+  }
+  ((ctx.fillStyle = "#8E7AE6"), rr(-19.5, 3, 7, 4.5, 1.6), ctx.fill());
+  ((ctx.fillStyle = "#B7A4F0"), rr(-23, -10, 8, 15, 4), ctx.fill(), rr(-17, -10, 8, 15, 4), ctx.fill());
+  ((ctx.fillStyle = "#DCD0FF"), rr(-22, -9, 3, 12, 1.5), ctx.fill(), rr(-16, -9, 3, 12, 1.5), ctx.fill());
+  ((ctx.fillStyle = "#F2EDFF"), rr(-23.5, -12, 15, 3.2, 1.6), ctx.fill());
+  kmStar(-16, -3, 2.6, "#FFD45E");
+  ctx.restore();
+}
+// szklany hełm wokół główki – półprzezroczysta bańka, blik i lawendowy kołnierz
+function kmHelmet(face) {
+  const hx = 4 * face,
+    hy = -7.5,
+    R = 17.5;
+  ((ctx.fillStyle = "rgba(214,236,255,.2)"), circ(hx, hy, R));
+  ((ctx.strokeStyle = "rgba(236,246,255,.9)"), (ctx.lineWidth = 1.5), ctx.beginPath(), ctx.arc(hx, hy, R, 0, 6.2832), ctx.stroke());
+  ((ctx.fillStyle = "rgba(255,255,255,.75)"), ctx.beginPath(), ctx.ellipse(hx - 7.5 * face, hy - 9, 4.6, 2.2, -0.6 * face, 0, 6.2832), ctx.fill());
+  ((ctx.fillStyle = "rgba(255,255,255,.6)"), circ(hx - 12 * face, hy - 3, 1.3));
+  ((ctx.strokeStyle = "#E6DCFF"), (ctx.lineWidth = 3.4), (ctx.lineCap = "round"), ctx.beginPath(), ctx.arc(hx, hy, R, 0.75, 2.4), ctx.stroke(), (ctx.lineCap = "butt"));
+  ((ctx.fillStyle = "#FFD45E"), circ(hx + Math.cos(1.57) * R, hy + R, 1.6));
 }
 
 // wszystko w świecie, po kolei od tyłu
