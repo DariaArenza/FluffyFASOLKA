@@ -1,0 +1,62 @@
+/* RPG „Mysia Wyprawa” – Poligon (beta). Własne style, niezależne od Fasolki. */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; background: #2B2450; color: #F4EFEA;
+  font-family: -apple-system, BlinkMacSystemFont, Roboto, "Segoe UI", Helvetica, Arial, sans-serif; }
+body { overflow: hidden; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+[hidden] { display: none !important; }
+
+.ekran { position: fixed; inset: 0; display: flex; flex-direction: column; max-width: 520px; margin: 0 auto; }
+#ekWybor { padding: 10px 12px; overflow-y: auto; gap: 6px; }
+.naglowek { display: flex; align-items: center; gap: 10px; }
+.naglowek h1 { font-size: 22px; margin: 0; }
+.wroc { color: #CFC3FF; text-decoration: none; font-size: 14px; }
+h2 { font-size: 16px; margin: 8px 0 2px; }
+.opis { font-size: 13px; opacity: .85; margin: 2px 0; }
+.uwaga { color: #FFB3A7; font-size: 13px; min-height: 1em; margin: 0; }
+
+.boh { display: flex; align-items: center; gap: 8px; background: #3B3270; border-radius: 12px; padding: 6px 8px; }
+.boh .ik { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; flex: none; }
+.boh .nm { flex: 1; font-size: 14px; line-height: 1.15; }
+.boh .nm small { opacity: .7; display: block; font-size: 11px; }
+.bt { font: inherit; font-size: 14px; color: #fff; background: #6A55C2; border: 0; border-radius: 10px; padding: 8px 10px; cursor: pointer; }
+.bt:active { transform: scale(.96); }
+.bt.on { background: #F2B84B; color: #3A2A00; }
+.bt.duzy { font-size: 17px; padding: 11px 16px; font-weight: 600; }
+.bt.mal { padding: 7px 8px; min-width: 38px; }
+.bt:disabled { opacity: .4; }
+.lin { min-width: 56px; }
+.lider { background: #4B4287; font-size: 16px; }
+.grupy { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.przyciski { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.sym { font-size: 10.5px; line-height: 1.3; white-space: pre; overflow-x: auto; background: #1E1938; border-radius: 10px; padding: 8px; margin: 6px 0 0; }
+.sym:empty { display: none; }
+
+/* Walka */
+.walka { background: #2B2450; }
+#pole { flex: 1; width: 100%; min-height: 0; display: block; }
+.karty { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 4px 6px; }
+.karta { background: #3B3270; border-radius: 10px; padding: 4px; display: flex; flex-direction: column; gap: 3px; align-items: stretch; }
+.karta.martwy { opacity: .35; }
+.karta.akt { box-shadow: 0 0 0 2px #F2B84B inset; }
+.karta .gl { display: flex; align-items: center; gap: 3px; font-size: 11px; white-space: nowrap; overflow: hidden; }
+.karta .gl b { font-size: 15px; }
+.pas { height: 6px; border-radius: 3px; background: #1E1938; overflow: hidden; position: relative; }
+.pas i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; }
+.pas .hp { background: #7BD37B; }
+.pas .ta { background: rgba(200, 220, 255, .85); }
+.pas .en { background: #6EC8F5; }
+.um { font: inherit; font-size: 10px; line-height: 1.1; color: #fff; background: #4B4287; border: 0; border-radius: 8px; padding: 5px 2px; min-height: 30px; cursor: pointer; }
+.um.gotowa { background: #8E6CF0; box-shadow: 0 0 8px #B9A2FF; }
+.um.kolejka { background: #F2B84B; color: #3A2A00; box-shadow: none; }
+.um:disabled { opacity: .35; box-shadow: none; }
+.ster { display: flex; gap: 4px; padding: 4px 6px 8px; }
+.super { flex: 1; position: relative; overflow: hidden; font-weight: 600; background: #4B4287; }
+.super span { position: relative; z-index: 1; }
+.super i { position: absolute; left: 0; top: 0; bottom: 0; background: #7A5CC7; }
+.super.gotowa { background: #F2B84B; color: #3A2A00; box-shadow: 0 0 10px #F2B84B; }
+.super.gotowa i { display: none; }
+
+.okno { position: fixed; inset: 0; background: rgba(20, 16, 40, .8); display: grid; place-items: center; z-index: 5; padding: 12px; }
+.okBox { background: #3B3270; border-radius: 14px; padding: 12px; width: min(500px, 100%); max-height: 90vh; display: flex; flex-direction: column; gap: 6px; }
+.okBox pre { font-size: 11px; line-height: 1.3; white-space: pre-wrap; overflow-y: auto; background: #1E1938; border-radius: 10px; padding: 8px; margin: 0; flex: 1; min-height: 0; }
+#okWynik pre { white-space: pre; overflow-x: auto; }

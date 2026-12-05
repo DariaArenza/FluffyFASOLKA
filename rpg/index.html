@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Mysia Wyprawa – Poligon (beta)</title>
+<meta name="theme-color" content="#4E3C96">
+<link rel="icon" type="image/png" href="../icons/fasolka-favicon.png">
+<link rel="stylesheet" href="rpg.css">
+</head>
+<body>
+<!-- Ekran wyboru: drużyna, linie, lider, grupa wrogów -->
+<div id="ekWybor" class="ekran">
+  <div class="naglowek"><a class="wroc" href="../index.html">← Fasolka</a><h1>🧪 Poligon</h1></div>
+  <p class="opis">Ustaw drużynę: 2 bohaterów z przodu, 3 z tyłu. ★ = lider (jego superumiejętność).</p>
+  <div id="listaBoh"></div>
+  <p id="uwagaLinie" class="uwaga"></p>
+  <h2>Wrogowie (testowi)</h2>
+  <div id="listaGrup" class="grupy"></div>
+  <div class="przyciski">
+    <button id="btWalcz" class="bt duzy">⚔️ Walcz!</button>
+    <button id="btSym" class="bt">📊 Symulacja 1000 walk</button>
+  </div>
+  <pre id="symWynik" class="sym"></pre>
+</div>
+
+<!-- Ekran walki: u góry pole walki i kolejka, na dole drużyna i przyciski (sekcja 29) -->
+<div id="ekWalka" class="ekran walka" hidden>
+  <canvas id="pole"></canvas>
+  <div id="karty" class="karty"></div>
+  <div class="ster">
+    <button id="btSuper" class="bt super"><span id="superTxt">★ Super</span><i id="superPas"></i></button>
+    <button id="btPauza" class="bt mal">⏸</button>
+    <button id="btAuto" class="bt mal">Auto</button>
+    <button id="btTempo" class="bt mal">×1</button>
+    <button id="btLog" class="bt mal">📜</button>
+    <button id="btRestart" class="bt mal">↻</button>
+    <button id="btWyjdz" class="bt mal">✕</button>
+  </div>
+</div>
+
+<div id="okLog" class="okno" hidden><div class="okBox"><h2>Dziennik walki</h2><pre id="logTxt"></pre><button class="bt" data-zamknij>Zamknij</button></div></div>
+<div id="okWynik" class="okno" hidden><div class="okBox"><h2 id="wynTyt"></h2><pre id="wynTxt"></pre>
+  <div class="przyciski"><button id="btZnowu" class="bt duzy">↻ Jeszcze raz</button><button id="btSklad" class="bt">Zmień skład</button><button id="btWynLog" class="bt">📜 Dziennik</button></div></div></div>
+
+<script src="js/00_bohaterowie.js"></script>
+<script src="js/01_wrogowie.js"></script>
+<script src="js/10_walka.js"></script>
+<script src="js/12_umiejetnosci.js"></script>
+<script src="js/13_symulacja.js"></script>
+<script src="js/21_rysowanie.js"></script>
+<script src="js/20_poligon.js"></script>
+</body>
+</html>
