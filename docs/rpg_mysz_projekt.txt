@@ -704,5 +704,67 @@ ZASADY BEZPIECZEŃSTWA DLA FASOLKI:
 5. Przed każdym wysłaniem zmian sprawdzenie, że Fasolka startuje bez
    błędów.
 
+============================================================ 29.
+DECYZJE Z 5 GRUDNIA 2026 (CZAT 2)
+============================================================
+
+USTALONE — WALUTA: tylko dwie waluty.
+- Monety: zwykła waluta (ulepszenia, usługi, baza). Ta sama nazwa
+  co w Fasolce; wymiana między grami później, przez jedną funkcję
+  (zasada 2 z sekcji 28). Na razie osobny licznik fasolka_rpg_….
+- Serowe kryształki: rzadka waluta na rekrutację i funkcje specjalne.
+  Zdobywane tylko w grze (bossowie, sekrety, misje). Bez płatności.
+- Materiały regionalne i fragmenty bohaterów to przedmioty, nie waluty.
+
+USTALONE — POLIGON WALKI WCZEŚNIE: pierwsza rzecz do zbudowania
+(etap 1 z sekcji 23) to „Poligon” – osobny ekran w rpg/, gdzie
+wybiera się 5 bohaterów i grupę wrogów, a walka toczy się od razu.
+Ma: przyspieszenie, dziennik walki (kto, co, ile), restart, test
+balansu symulacją w kodzie (np. 1000 walk bez rysowania).
+Dopiero potem bohaterowie, nagrody i mapa.
+
+USTALONE — WIDOK WALKI: widok z boku na ekranie w pionie (telefon
+trzymany pionowo). Drużyna po lewej (przednia linia bliżej środka,
+tylna z tyłu), wrogowie po prawej. Górna część ekranu: pole walki
+i pasek kolejki tur. Dolna część: portrety drużyny, energia,
+przyciski umiejętności i superumiejętności.
+
+PROPOZYCJA — ŚWIAT I FABUŁA (szkic do akceptacji):
+- Ton: połączenie (urocza oprawa, ale świat ma tajemnice i
+  poważniejsze momenty).
+- Kapitan wyprawy: Fasolka – mostek między grami. Nie walczy w
+  drużynie, prowadzi wyprawę (mapa, rozmowy, wydarzenia).
+- Problem: Szara Mgła. Kraina po krainie traci zapach, smak i kolor;
+  stworzenia w mgle stają się drażliwe i agresywne. Przeciwnicy to
+  zwykle „zamglone” miejscowe stworzenia, nie z natury złe – po walce
+  wracają do siebie (miejsce na humor i sympatię).
+- Antagonista: Wielki Kot Mruk, śpiący na Serowym Księżycu. Mgła to
+  jego niespokojny sen. Na początku nikt o nim nie wie; ślady
+  odkrywane po kolei. Cel kampanii: nie zabić kota, tylko dotrzeć do
+  niego i go uspokoić/obudzić. Po drodze sługa-pomocnik (np. Szczur
+  Mglarz), który celowo rozsiewa mgłę dla zysku – mini-antagonista
+  przewijający się przez krainy.
+- Jak dołączają bohaterowie: w każdej krainie uwolnionej z mgły
+  miejscowe myszy dołączają do wyprawy (bohaterowie kampanijni);
+  reszta przez rekrutację w Mysiej Osadzie.
+- Kolejność krain: Mysia Osada → Kraina Kawy → Las Grzybów →
+  Podwodna Kraina → Kraina Lawendowo-Wiśniowa → Serowy Księżyc (finał)
+  → później Wielka Kraina Nieznana.
+
+GRAFIKI KONCEPCYJNE DO PRZYGOTOWANIA (kolejność):
+1. Fasolka-kapitan w stylu RPG (cała postać) – wzór proporcji myszy.
+2. Pięciu bohaterów startowych (Obrońca, Zabójca, Mag, Strzelec,
+   Uzdrowiciel) na jednym arkuszu – różne sylwetki.
+3. Szkic ekranu walki w pionie (9:16) – układ z tej sekcji.
+4. Przeciwnicy Krainy Kawy: 3–4 zwykłych + mini-boss + boss.
+5. Mapa Krainy Kawy (5 lokacji, ścieżki, sekret).
+6. Mapa całego świata (krainy, Księżyc na niebie).
+7. Mysia Osada – baza.
+8. Nastrój: Szara Mgła, Szczur Mglarz, sylwetka Kota Mruka.
+Pliki do folderu docs/rpg_koncepty/ (PNG, pion).
+
+NASTĘPNY KROK: akceptacja szkicu świata, potem system bohaterów
+(sekcja 26 E/F), potem dokładny model walki (26 C/D) i Poligon.
+
 ============================================================ KONIEC
 DOKUMENTU ============================================================
