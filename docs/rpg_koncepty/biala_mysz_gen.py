@@ -125,12 +125,12 @@ LAPKA_DALSZA = [
 # bliższa łapka luźno (obroty) – z cieniem rzucanym, żeby odcinała się od brzucha
 def reka(d, palec):
     # podstawa w kolorze cienia + futro przesunięte w lewo-górę = cień od strony brzucha
-    return [P('c', d), P('f', d, ' transform="translate(-5 -4)"'), P('r', palec)]
+    return [P('c', d), P('f', d, ' transform="translate(-8 -5)"'), P('r', palec)]
 REKA_LUZNA = reka('M 318 328 C 318 372, 336 412, 368 436 C 378 442, 390 432, 384 422 C 362 402, 348 370, 346 330 Z',
                   'M 372 422 C 386 414, 404 420, 408 434 C 412 448, 398 456, 386 452 C 374 448, 366 434, 372 422 Z')
 LAPKA_DALSZA_LUZNA = [P('rc', 'M 404 410 C 418 410, 432 420, 434 432 C 436 442, 426 446, 418 440 C 412 432, 406 424, 400 420 Z')]
 # bliższa łapka trzyma pasek na piersi (poza główna)
-REKA_PASEK = reka('M 246 368 C 238 410, 246 448, 270 470 L 304 452 C 288 430, 284 402, 290 366 Z',
+REKA_PASEK = reka('M 252 330 C 236 380, 240 440, 270 470 L 304 452 C 286 426, 284 386, 296 336 Z',
                   'M 270 446 C 288 436, 310 442, 314 460 C 318 476, 302 486, 288 482 C 274 478, 264 462, 270 446 Z')
 
 STROJ_TYL = [P('pc', 'M 232 296 L 122 522 C 128 564, 168 594, 224 598 L 414 606 C 452 600, 464 576, 462 544 L 382 326 Z')]
@@ -161,10 +161,11 @@ def glowa_na(x, y, rot=0, **kw):
 
 def poza_glowna():
     return (b(OGON_PROFIL + STROJ_TYL + NOGA_DALSZA + TULOW + NOGA_BLIZSZA + STROJ[:5])
-            + b(STROJ[5:] + LAPKA_DALSZA + REKA_PASEK) + glowa_na(*GLOWA_NA_CIELE))
+            + b(REKA_PASEK[:2] + STROJ[5:] + LAPKA_DALSZA + REKA_PASEK[2:]) + glowa_na(*GLOWA_NA_CIELE))
 
 def profil():
-    return b(OGON_PROFIL + NOGA_DALSZA + TULOW + NOGA_BLIZSZA + LAPKA_DALSZA_LUZNA + REKA_LUZNA) + glowa_na(*GLOWA_NA_CIELE)
+    # dalsza łapka schowana za ciałem (stoi bokiem)
+    return b(OGON_PROFIL + NOGA_DALSZA + TULOW + NOGA_BLIZSZA + REKA_LUZNA) + glowa_na(*GLOWA_NA_CIELE)
 
 # =====================================================================
 # PRZÓD / 3/4 / TYŁ (te same jednostki: ziemia 0, czubek ucha ≈ -650)
@@ -180,7 +181,7 @@ def ucho_przod(x, y, rot, s=1.0, tyl=False):
     return g(f'translate({x} {y}) rotate({rot}) scale({s})',
              '<ellipse class="uo" rx="66" ry="80"/>', '<ellipse class="r" cx="0" cy="6" rx="52" ry="66"/>')
 
-OKO_MIGDAL_L = 'M -20 -2 C -12 -12, 8 -12, 20 0 C 14 10, 0 14, -10 10 C -18 7, -22 3, -20 -2 Z'  # ostrym końcem do nosa (w prawo, w dół)
+OKO_MIGDAL_L = 'M -19 -2 C -14 -10, 12 -10, 19 -2 C 18 7, 8 12, 0 12 C -8 12, -18 7, -19 -2 Z'  # spokojny owal, płaska górna powieka, bez skosu
 
 def oko(x, y, lustro=False, s=1.0):
     sc = f'scale({-s} {s})' if lustro else f'scale({s})'
@@ -190,9 +191,14 @@ def stopy_przod():
     return (P('r', 'M -40 -40 L -66 -40 C -70 -24, -96 -8, -122 -2 C -126 6, -106 10, -82 6 C -62 2, -44 -8, -36 -18 Z')
             + P('r', 'M 40 -40 L 66 -40 C 70 -24, 96 -8, 122 -2 C 126 6, 106 10, 82 6 C 62 2, 44 -8, 36 -18 Z'))
 
+RAMIE_PRZOD = 'M -112 -330 C -138 -292, -146 -250, -138 -222 C -132 -210, -116 -212, -114 -226 C -112 -252, -106 -282, -92 -312 Z'
+DLON_PRZOD = 'M -140 -228 C -138 -242, -122 -246, -114 -236 C -106 -226, -110 -208, -124 -206 C -136 -206, -142 -216, -140 -228 Z'
 def lapki_przod():
-    return (P('r', 'M -120 -300 C -136 -270, -142 -236, -134 -212 C -128 -200, -112 -204, -110 -218 C -108 -244, -104 -270, -96 -292 Z')
-            + P('r', 'M 120 -300 C 136 -270, 142 -236, 134 -212 C 128 -200, 112 -204, 110 -218 C 108 -244, 104 -270, 96 -292 Z'))
+    out = ''
+    for sx in (1, -1):
+        m = f'scale({sx} 1)'
+        out += g(m, P('c', RAMIE_PRZOD), P('f', RAMIE_PRZOD, ' transform="translate(-7 -4)"'), P('r', DLON_PRZOD))
+    return out
 
 def przod():
     return (stopy_przod()
@@ -222,18 +228,18 @@ def trzy_czwarte():
             + P('f', 'M -60 -420 C -104 -360, -138 -252, -132 -150 C -128 -64, -76 -22, 4 -22 C 84 -22, 132 -64, 132 -150 C 134 -252, 108 -360, 74 -420 Z')
             + P('c', 'M -130 -120 C -120 -54, -72 -22, 4 -22 C 80 -22, 124 -54, 130 -120 C 110 -74, 66 -50, 4 -50 C -60 -50, -110 -74, -130 -120 Z')
             + P('r', 'M -36 -40 L -60 -40 C -56 -22, -40 -8, -10 -2 C 14 4, 30 0, 26 -8 C 6 -14, -20 -24, -36 -40 Z')
-            + P('rc', 'M 116 -300 C 132 -272, 136 -240, 128 -218 C 122 -208, 108 -212, 108 -226 C 108 -250, 104 -274, 98 -292 Z')
+            + g('scale(-.92 1) translate(-6 0)', P('c', RAMIE_PRZOD), P('rc', DLON_PRZOD))
             + reka_34()
             + P('c', 'M -50 -430 C -10 -402, 60 -404, 100 -430 C 70 -400, 40 -394, 20 -392 C -10 -394, -34 -406, -50 -430 Z')
             + ucho_przod(-92, -612, -22)
             + P('f', glowa34)
             + P('c', 'M 40 -414 C 80 -424, 108 -440, 124 -458 C 118 -440, 76 -418, 30 -409 Z')
-            + oko(-22, -506) + oko(68, -496, s=.72)
+            + oko(-22, -504) + g('translate(70 -498) scale(.62 .9)', P('o', OKO_MIGDAL_L))
             + P('r', 'M 116 -470 C 124 -472, 132 -468, 132 -460 C 130 -452, 122 -450, 116 -452 C 112 -458, 112 -466, 116 -470 Z'))
 
 def reka_34():
     d = 'M -92 -350 C -112 -312, -114 -270, -96 -244 C -88 -234, -74 -238, -74 -250 C -84 -276, -80 -312, -66 -344 Z'
-    return (P('c', d) + P('f', d, ' transform="translate(-5 -4)"')
+    return (P('c', d) + P('f', d, ' transform="translate(-8 -5)"')
             + P('r', 'M -98 -256 C -88 -264, -72 -262, -68 -248 C -64 -234, -76 -224, -88 -228 C -98 -232, -102 -246, -98 -256 Z'))
 
 # =====================================================================
