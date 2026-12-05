@@ -62,7 +62,7 @@ const TD_LEVELS = [
     crys: [],
     jam: null,
     ruins: null,
-    deco: { coral: 1.2, kelp: 1, ruin: 0.4, crys: 0.5 },
+    deco: { coral: 1.2, kelp: 1, ruin: 0.4, crys: 0.5, pebble: 0.5, cbush: 0.9, pstar: 0.7, gap: 0.8 }, // pebble/cbush/pstar – gęstszy tylny brzeg jak w Prozurze (26h)
     seed: 11,
   },
   {
@@ -141,7 +141,7 @@ const TD_LEVELS = [
     crys: [],
     jam: { x: 250, y: 383 },
     ruins: { x: 120, y: 328, door: 160 },
-    deco: { coral: 0.8, kelp: 0.8, ruin: 1.4, crys: 0.6 },
+    deco: { coral: 0.8, kelp: 0.8, ruin: 1.4, crys: 0.6, pebble: 0.9, cbush: 0.4, pstar: 0.5, gap: 0.85 },
     seed: 23,
   },
   {
@@ -219,7 +219,7 @@ const TD_LEVELS = [
     crys: [],
     jam: { x: 200, y: 273 },
     ruins: { x: 240, y: 548, door: 196 },
-    deco: { coral: 1, kelp: 1.2, ruin: 1, crys: 1.2 },
+    deco: { coral: 1, kelp: 1.2, ruin: 1, crys: 1.2, pebble: 0.8, cbush: 0.5, pstar: 0.4, gap: 0.85 },
     seed: 37,
   },
   {
@@ -292,7 +292,7 @@ const TD_LEVELS = [
     crys: [],
     jam: { x: 44, y: 273 },
     ruins: null,
-    deco: { coral: 0.6, kelp: 2.2, ruin: 0.3, crys: 0.5 },
+    deco: { coral: 0.6, kelp: 2.2, ruin: 0.3, crys: 0.5, pebble: 0.5, cbush: 0.4, pstar: 0.5, gap: 0.85 },
     seed: 51,
   },
   {
@@ -365,7 +365,7 @@ const TD_LEVELS = [
     crys: [],
     jam: { x: 312, y: 383 },
     ruins: null,
-    deco: { coral: 0.7, kelp: 0.6, ruin: 1, crys: 1.6 },
+    deco: { coral: 0.7, kelp: 0.6, ruin: 1, crys: 1.6, pebble: 0.9, cbush: 0.6, pstar: 0.3, gap: 0.85 },
     seed: 67,
   },
   {

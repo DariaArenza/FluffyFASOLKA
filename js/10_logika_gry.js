@@ -465,10 +465,11 @@ function update(t) {
         navigator.clipboard &&
           navigator.clipboard.writeText(t.value).then(
             () => {
-              $("saveMsg").textContent = "✓ Skopiowano!";
+              (($("saveMsg").textContent = "✓ Skopiowano!"), bkpDone());
             },
             () => {},
           ),
+        l && bkpDone(),
         void ($("saveMsg").textContent = l ? "✓ Skopiowano!" : "Zaznaczone – skopiuj ręcznie")
       );
     }

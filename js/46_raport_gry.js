@@ -2,7 +2,7 @@
 // a w Ustawieniach → „📊 Raport gry” można zobaczyć podsumowanie i skopiować kod raportu.
 // Nic nie jest nigdzie wysyłane – kod trzeba samemu przekazać (np. wkleić Claude'owi do analizy).
 // Zapis: localStorage `fasolka_rap` (nie wchodzi do kodu zapisu gry – saveCode w 09).
-// Wołane z gry: rapTd(...) z 25 (Podwodna twierdza), rapGl z glOver (32), rapPlDie z die / rapPlWin z wygranej (10),
+// Wołane z gry: rapTd(...) z 25/25b (Podwodna twierdza), rapGl z glOver (32), rapPlDie z die / rapPlWin z wygranej (10),
 // rapKw z 48 (Kraina kawy: start, win, lose, quit).
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 

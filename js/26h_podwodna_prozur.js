@@ -645,12 +645,20 @@ function tdPzDeco(d) {
   tdShell(x + 7 * s, y, 0.6 * s, 0);
 }
 function tdPzPebbles(x, y, s, c) {
-  const cols = [
-    ["#6D60B8", "#8A7ED0"],
-    ["#5B6EB8", "#7C8ED4"],
-    ["#C98A3A", "#E6AE5A"],
-    ["#7E62B0", "#9D84CC"],
-  ][c];
+  // w Prozurze stałe kolory, na innych mapach – z palety mapy (skała, kamień, nalot)
+  const cols = (tdPzOn()
+    ? [
+        ["#6D60B8", "#8A7ED0"],
+        ["#5B6EB8", "#7C8ED4"],
+        ["#C98A3A", "#E6AE5A"],
+        ["#7E62B0", "#9D84CC"],
+      ]
+    : [
+        [TDC.rockD, TDC.rockL],
+        [TDC.stoneD, TDC.stone],
+        [TDC.crustD, TDC.crust],
+        [TDC.rockDD, TDC.rock],
+      ])[c];
   for (const [dx, rx, ry] of [
     [-4, 4.5, 3.4],
     [3, 3.4, 2.6],
@@ -823,10 +831,11 @@ function tdPzFlow(x, y, ang, fast) {
   }
   ctx.restore();
 }
-// Refleksy światła na piasku (kaustyka): drgające jasne oczka na wierzchu podestów; przy „Mniej ruchu” nieruchome
+// Refleksy światła na piasku (kaustyka): drgające jasne oczka na wierzchu podestów; przy „Mniej ruchu” nieruchome.
+// Na wszystkich mapach twierdzy (tdDynamic w 26c), kolor z palety mapy – TDC.caus
 function tdPzCaustics(sc) {
   const t = CALM ? 0 : T;
-  ctx.strokeStyle = "rgba(255,248,222,.28)";
+  ctx.strokeStyle = TDC.caus || "rgba(255,248,222,.28)";
   ctx.lineWidth = 1.1;
   ctx.lineJoin = "round";
   for (const [x0, x1, y] of sc.bands) {
@@ -874,7 +883,7 @@ function tdPzGlint(x, y) {
   ctx.closePath();
   ctx.fill();
 }
-// Kryształki energii wylatujące łukiem ze skrzyni do licznika ◆ (TD.cfly – dodaje tdOpenChest w 25; współrzędne ekranu)
+// Kryształki energii wylatujące łukiem ze skrzyni do licznika ◆ (TD.cfly – dodaje tdOpenChest w 25b; współrzędne ekranu)
 function tdPzCoinFly(f) {
   if (!TD.cfly || !TD.cfly.length) return;
   const ex = 176,

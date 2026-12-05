@@ -15,6 +15,7 @@ const TDC = {
   crust: "#D99BCB",
   crustL: "#EFC8E2",
   crustD: "#B97FB0",
+  caus: "rgba(255,240,250,.22)", // refleksy światła na podestach (kaustyka – tdPzCaustics w 26h)
   path: "#DCD6F4",
   pathL: "#EDE9FC",
   pathE: "#B6ACE0",
@@ -57,28 +58,28 @@ const TD_PALS = [
   { rock: "#6B7A9E", rockL: "#8290B4", rockD: "#56638A", rockDD: "#434E70", crust: "#E8C07A", crustL: "#F6DDA6", crustD: "#C99E5C",
     path: "#EFE3C8", pathL: "#FAF3E2", pathE: "#CDB98F", arrow: "rgba(170,140,90,.55)", stone: "#C7B58E", stoneL: "#E2D4AE", stoneD: "#A08E68",
     wall: "#3E4866", wallB: "#4A5578", wallBL: "#5E6A90", sky1: "#7FD3E6", sky2: "#3A8FB8", sky3: "#24507E", tint: "rgba(255,200,120,.10)",
-    pathP: "#E4EEDD", pathM: "#E3D2B2", seam: "rgba(160,130,80,.3)", roadSh: "rgba(110,80,40,.3)" },
+    pathP: "#E4EEDD", pathM: "#E3D2B2", caus: "rgba(255,244,210,.26)", seam: "rgba(160,130,80,.3)", roadSh: "rgba(110,80,40,.3)" },
   // Głębina – ciemny granat i świecący turkusowy nalot
   { rock: "#3A3F8C", rockL: "#4D53A6", rockD: "#2E3274", rockDD: "#22265A", crust: "#58BCCF", crustL: "#9FE0EA", crustD: "#3B96AA",
     path: "#C8CCF0", pathL: "#E0E2FA", pathE: "#999FD4", arrow: "rgba(90,130,200,.55)", stone: "#8C9CC8", stoneL: "#B2C0E4", stoneD: "#6A79A6",
     wall: "#232A5C", wallB: "#2C346C", wallBL: "#3B4584", sky1: "#2E6FB4", sky2: "#1D3F86", sky3: "#0F1D50", tint: "rgba(8,14,60,.38)",
-    pathP: "#C4E4F4", pathM: "#BBBDE6", seam: "rgba(90,100,180,.32)", roadSh: "rgba(20,30,90,.4)" },
+    pathP: "#C4E4F4", pathM: "#BBBDE6", caus: "rgba(170,240,255,.22)", seam: "rgba(90,100,180,.32)", roadSh: "rgba(20,30,90,.4)" },
   // Las wodorostów – zielony mech i zielonkawa woda
   { rock: "#4F7A6E", rockL: "#65957F", rockD: "#3F6358", rockDD: "#304E46", crust: "#8CC870", crustL: "#C4E8A0", crustD: "#62A452",
     path: "#EDE6CC", pathL: "#F8F3E2", pathE: "#C9BE98", arrow: "rgba(150,130,80,.55)", stone: "#A3BE9A", stoneL: "#C6DABC", stoneD: "#7F9C78",
     wall: "#2F4A44", wallB: "#3A5A52", wallBL: "#4C7266", sky1: "#7FD9C0", sky2: "#2F9A8C", sky3: "#1B4E5E", tint: "rgba(60,170,110,.14)",
-    pathP: "#E2EFD4", pathM: "#E0D6B6", seam: "rgba(130,120,80,.3)", roadSh: "rgba(40,70,50,.35)" },
+    pathP: "#E2EFD4", pathM: "#E0D6B6", caus: "rgba(228,255,205,.22)", seam: "rgba(130,120,80,.3)", roadSh: "rgba(40,70,50,.35)" },
   // Rów krakena – fioletowa skała, czerwone korale, mroczna woda
   { rock: "#5A3A78", rockL: "#70499A", rockD: "#472E62", rockDD: "#36224C", crust: "#E2829A", crustL: "#F3B6C4", crustD: "#B85A76",
     path: "#E2CDE6", pathL: "#F0E3F2", pathE: "#BB9AC4", arrow: "rgba(150,100,170,.55)", stone: "#AE90BE", stoneL: "#CDB5DA", stoneD: "#866A99",
     wall: "#2E1F48", wallB: "#3A2858", wallBL: "#4E3870", sky1: "#8E6FD0", sky2: "#4A3496", sky3: "#20164E", tint: "rgba(50,10,70,.36)",
-    pathP: "#D8D6F0", pathM: "#D8BCD8", seam: "rgba(140,90,150,.32)", roadSh: "rgba(70,20,70,.38)" },
+    pathP: "#D8D6F0", pathM: "#D8BCD8", caus: "rgba(255,214,236,.2)", seam: "rgba(140,90,150,.32)", roadSh: "rgba(70,20,70,.38)" },
   // Podwodny Skarb Prozura – jaśniejsza lila skała (odcina się od granatowego tła), przygaszone złoto piasku (rysowany w 26h),
   // trasa z desek pokładu (path*), odcinek z prądem „+” to bordowy chodnik (pathP, brzeg pathPE, jasny tylny brzeg pathPL), a „-” – turkusowy (pathM, pathME, pathML), mosiężne okucia wież, bramy i kolumny bąbelków (stone*), granatowa głębia
   { rock: "#8466BE", rockL: "#9D82D4", rockD: "#694DA2", rockDD: "#513984", crust: "#E3BC6E", crustL: "#F2D9A2", crustD: "#C29452",
     path: "#B4835C", pathL: "#D2A57A", pathE: "#7A5238", arrow: "rgba(255,236,196,.85)", stone: "#C39D68", stoneL: "#E2C690", stoneD: "#8F6D48",
     wall: "#1A2E74", wallB: "#223B88", wallBL: "#2D4A9C", sky1: "#2D6FC2", sky2: "#1C428F", sky3: "#122A68", tint: "rgba(0,0,0,0)",
-    pathP: "#9E2C45", pathPE: "#4E1626", pathPL: "#B8455E", pathM: "#2E8A8C", pathME: "#16474F", pathML: "#55B5AE", seam: "rgba(84,50,28,.5)", roadSh: "rgba(40,26,90,.5)",
+    pathP: "#9E2C45", pathPE: "#4E1626", pathPL: "#B8455E", pathM: "#2E8A8C", pathME: "#16474F", pathML: "#55B5AE", caus: "rgba(255,248,222,.28)", seam: "rgba(84,50,28,.5)", roadSh: "rgba(40,26,90,.5)",
     coral1: "#EFA24A", coral2: "#B48AEA", coral3: "#45C4B4", coral4: "#F0C468", kelp: "#3BB89C", kelpD: "#2A8E86" },
 ];
 function tdPal(i) {
