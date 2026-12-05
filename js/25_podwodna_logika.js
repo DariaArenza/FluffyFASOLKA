@@ -62,6 +62,7 @@ function tdStart(levelIndex) {
     menu: null,
     msg: null,
     lost: 0,
+    swapN: 0, // ile razy wymieniono monety na energię (tdSwapCost)
     joy: 0,
     fear: 0,
     back: 0,
@@ -764,7 +765,7 @@ function tdEnd(win) {
 // ---------- akcje gracza ----------
 function tdPay(coins, energy) {
   if (TD.coins < coins) return void (tdMsg("Za mało monet", 1.4), tdSfx("nope")), false;
-  if (TD.en < energy) return void tdSfx("nope"), void tdMsg(energy > 1 ? `Potrzeba ${energy} energii – zbieraj kryształy` : "Za mało energii – zbieraj kryształy", 1.8), false;
+  if (TD.en < energy) return void tdSfx("nope"), void tdMsg(`Potrzeba ${energy}◆ – dokup energię: dotknij licznika ◆`, 2.4), false;
   TD.coins -= coins;
   TD.en -= energy;
   TD.menu = null;
@@ -829,22 +830,35 @@ function tdOpenRuins() {
   tdMsg("Ruiny otwarte – wrogowie płyną dłuższą drogą!", 2.6);
   tdSfx("upg");
 }
-// Skrzynia kapitana Prozura (mapa wraku): za TD_CHEST◆ monety – tym więcej, im późniejsza fala
+// Skrzynia kapitana Prozura (mapa wraku): otwierana za darmo, w środku TD_CHEST◆ energii (nadmiar ponad TD_EN_MAX przepada)
 function tdOpenChest(i) {
-  if (TD.st.chests[i] || !tdPay(0, TD_CHEST)) return;
+  if (TD.st.chests[i]) return;
+  if (TD.en >= TD_EN_MAX) return void (tdSfx("nope"), tdMsg(`Energia pełna (${TD_EN_MAX}◆) – najpierw ją wydaj`, 1.8));
   const [x, y] = TD.L.chests[i],
-    gold = tdChestGold();
+    got = tdAddEn(TD_CHEST);
   TD.st.chests[i] = 1;
-  TD.coins += gold;
-  tdText(x, y - 30, "+" + gold, "#FFD24A");
+  TD.menu = null;
+  tdText(x, y - 30, "+" + got + "◆", TDC.crys);
   tdFx(x, y - 14, "#FFD45E", 16);
-  tdFx(x, y - 10, "#F7C844", 10, true);
-  tdMsg("Skarb Prozura! +" + gold + " monet", 2.2);
-  // monety lecą łukiem do licznika (rysuje tdPzCoinFly w 26h); przy „Mniej ruchu” bez animacji
-  if (!CALM) for (let k = 0; k < 9; k++) (TD.cfly = TD.cfly || []).push({ x: x + 8 * Math.sin(k * 2.3), y: y - 16, t0: T, d: 0.07 * k, k: 40 * Math.sin(k * 1.7) });
+  tdFx(x, y - 10, TDC.crys, 10, true);
+  tdMsg("Skarb Prozura! +" + got + "◆ energii", 2.2);
+  // kryształki lecą łukiem do licznika energii (rysuje tdPzCoinFly w 26h); przy „Mniej ruchu” bez animacji
+  if (!CALM) for (let k = 0; k < 2 * got; k++) (TD.cfly = TD.cfly || []).push({ x: x + 8 * Math.sin(k * 2.3), y: y - 16, t0: T, d: 0.08 * k, k: 40 * Math.sin(k * 1.7) });
   TD.joy = 1.5;
   tdSfx("crys");
-  tdSfx("coin");
+  tdSfx("upg");
+}
+// Wymiana monet na 1◆ (okienko z licznika energii w HUD); każda kolejna droższa
+function tdSwapEn() {
+  if (TD.en >= TD_EN_MAX) return void (tdSfx("nope"), tdMsg(`Energia pełna (${TD_EN_MAX}◆)`, 1.6));
+  const cost = tdSwapCost();
+  if (!tdPay(cost, 0)) return;
+  TD.swapN += 1;
+  tdAddEn(1);
+  tdMsg(`+1◆ za ${cost} monet · następna: ${tdSwapCost()}`, 1.8);
+  tdSfx("crys");
+  rapTd("swap", cost);
+  tdOpen("swap", 0, 0, null); // okienko zostaje otwarte – można kupić kolejną
 }
 function tdBuyMine(i) {
   if (TD.st.mines[i] || !tdPay(TD_MINE.cost, 0)) return;

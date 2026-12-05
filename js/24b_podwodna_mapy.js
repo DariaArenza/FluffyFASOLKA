@@ -430,7 +430,7 @@ const TD_LEVELS = [
       [150, 218],
     ],
     crys: [],
-    // skrzynie kapitana Prozura: [x, y] na podeście obok trasy; otwierane za TD_CHEST◆, w środku monety (tdChestGold)
+    // skrzynie kapitana Prozura: [x, y] na podeście obok trasy; otwierane za darmo, w środku TD_CHEST◆ energii
     chests: [
       [80, 548], // przesunięta w prawo, z dala od przycisku z lunetą
       [295, 218],
@@ -583,11 +583,8 @@ function tdLvOpen(i) {
   const L = TD_LEVELS[i];
   return i < TDS.unl || (L.req !== undefined && !!TDS.won[L.req]);
 }
-// Skrzynia skarbów (mapa wraku): koszt w energii i monety w środku – im później, tym więcej
-const TD_CHEST = 2;
-function tdChestGold() {
-  return 60 + 15 * TD.wave;
-}
+// Skrzynia skarbów (mapa wraku): otwierana za darmo, w środku TD_CHEST◆ energii (ponad limit TD_EN_MAX nie wejdzie)
+const TD_CHEST = 4;
 function tdSave() {
   try {
     localStorage.setItem("fasolka_td", JSON.stringify(TDS));

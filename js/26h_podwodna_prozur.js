@@ -874,10 +874,10 @@ function tdPzGlint(x, y) {
   ctx.closePath();
   ctx.fill();
 }
-// Monety wylatujące łukiem ze skrzyni do licznika monet (TD.cfly – dodaje tdOpenChest w 25; współrzędne ekranu)
+// Kryształki energii wylatujące łukiem ze skrzyni do licznika ◆ (TD.cfly – dodaje tdOpenChest w 25; współrzędne ekranu)
 function tdPzCoinFly(f) {
   if (!TD.cfly || !TD.cfly.length) return;
-  const ex = 94,
+  const ex = 176,
     ey = 25;
   TD.cfly = TD.cfly.filter((c) => T - c.t0 < c.d + 0.75);
   for (const c of TD.cfly) {
@@ -890,12 +890,14 @@ function tdPzCoinFly(f) {
       my = Math.min(sy, ey) - 60,
       x = (1 - e) * (1 - e) * sx + 2 * (1 - e) * e * mx + e * e * ex,
       y = (1 - e) * (1 - e) * sy + 2 * (1 - e) * e * my + e * e * ey,
-      r = 5.5 - 2 * e;
-    ctx.fillStyle = "#A27A46";
-    ell(x, y + 1, r, r * 0.9);
-    ctx.fillStyle = "#EFC766";
-    ell(x, y, r, r * 0.9);
-    ctx.fillStyle = "#FBE6A8";
-    ell(x - 1.2, y - 1.2, r * 0.4, r * 0.3);
+      r = 6.5 - 2.5 * e;
+    for (const [s, col] of [[-1, TDC.crysD], [1, TDC.crys]]) {
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.moveTo(x, y - r);
+      ctx.lineTo(x + s * 0.7 * r, y - 0.15 * r);
+      ctx.lineTo(x, y + r);
+      ctx.fill();
+    }
   }
 }

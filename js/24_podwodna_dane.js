@@ -652,6 +652,10 @@ function tdAddEn(n) {
   TD.en += a;
   return a;
 }
+// Wymiana monet na energię (dotknięcie licznika ◆): 1◆ za TD_SWAP monet, każda kolejna w tej grze o TD_SWAP_UP droższa (TD.swapN)
+const TD_SWAP = 150,
+  TD_SWAP_UP = 50;
+const tdSwapCost = () => TD_SWAP + TD_SWAP_UP * (TD.swapN || 0);
 const TD_MERGE = 8,
   TD_MERGE_D = 150,
   // Każda para daje inną mutację (5 wież, które strzelają → 15 par). Mutacje z zasięgiem na całą mapę (dia, lm, wul, gej, sg) wymagają Strażnicy.

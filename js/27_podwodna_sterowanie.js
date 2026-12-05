@@ -148,10 +148,17 @@ function tdOpen(kind, x, y, ref) {
       ],
       chest: [
         "Skrzynia kapitana Prozura",
-        `Zatopiona skrzynia z wraku. Otwórz ją za ${TD_CHEST}◆ – w środku ${tdChestGold()} monet (im późniejsza fala, tym więcej).`,
-        `Otwórz · ${TD_CHEST}◆`,
-        () => TD.en >= TD_CHEST,
+        `Zatopiona skrzynia z wraku. W środku ${TD_CHEST}◆ energii – otwórz ją, kiedy zechcesz (ponad ${TD_EN_MAX}◆ nie wejdzie, nadmiar przepada).`,
+        `Otwórz · +${TD_CHEST}◆`,
+        () => TD.en < TD_EN_MAX,
         () => tdOpenChest(ref),
+      ],
+      swap: [
+        "Wymiana monet na energię",
+        `Kup 1◆ za ${tdSwapCost()} monet. Każda kolejna wymiana w tej grze kosztuje o ${TD_SWAP_UP} więcej.` + (TD.en >= TD_EN_MAX ? ` Energia pełna (${TD_EN_MAX}◆).` : ""),
+        `Kup 1◆ · ${tdSwapCost()}`,
+        () => TD.coins >= tdSwapCost() && TD.en < TD_EN_MAX,
+        tdSwapEn,
       ],
       mine: [
         "Rafa-mina",
