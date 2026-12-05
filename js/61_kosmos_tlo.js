@@ -1,6 +1,6 @@
 // 61_kosmos_tlo.js — Kosmiczna orbita (BI=5): tło w stylu referencji – niebo sektora, obrazek img/tlo_kosmos.webp (KMBG_A, zapętlony
 // w poziomie), gwiazdy, wielka pastelowa planeta lub czarna dziura (kmVista), dwie warstwy ozdób (kmDeco: latające wysepki z kryształami,
-// ruiny z trawą, stacje z kopułą i kiełkiem, UFO, satelity, rakiety, galaktyki, pierścienie stacji), kosmiczny wieloryb,
+// asteroidy z kraterami, stacje z kopułą i kiełkiem, UFO, satelity, rakiety, galaktyki, pierścienie stacji), kosmiczny wieloryb,
 // chmury na dole ekranu (kmClouds – dotknięcie = utrata serca), efekty wydarzeń (kmEvFx)
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 // Styl: płasko, pastelowo – poświaty to półprzezroczyste koła, bez filtrów rozmycia.
@@ -133,7 +133,7 @@ function kmDeco(cam, f, s0, al, seed) {
       k = Math.floor(r() * 9);
     if (x < -160 || x > VW + 160) continue;
     (ctx.save(), (ctx.globalAlpha = al), ctx.translate(x, y), ctx.scale(s, s));
-    [kmDIsle, kmDIsle, kmDRuin, kmDStation, kmDUfo, kmDSat, kmDRocket, kmDGalaxy, kmDRing][k](r, tI);
+    [kmDIsle, kmDAst, kmDAst, kmDStation, kmDUfo, kmDSat, kmDRocket, kmDGalaxy, kmDRing][k](r, tI);
     ctx.restore();
   }
 }
@@ -151,17 +151,26 @@ function kmDIsle(r) {
     ((ctx.fillStyle = c2), ctx.beginPath(), ctx.moveTo(-6, 0), ctx.lineTo(-6, -h * 0.7), ctx.lineTo(0, -h), ctx.lineTo(0, 0), ctx.closePath(), ctx.fill(), ctx.restore());
   }
 }
-// wysepka z trawą i ruinami łuku
-function kmDRuin(r) {
-  ((ctx.fillStyle = "#8C7ACC"), ctx.beginPath(), ctx.moveTo(-60, 0), ctx.lineTo(60, 0), ctx.lineTo(30, 30), ctx.lineTo(8, 62), ctx.lineTo(-14, 36), ctx.lineTo(-40, 24), ctx.closePath(), ctx.fill());
-  ((ctx.fillStyle = "#A898E0"), ctx.beginPath(), ctx.moveTo(-60, 0), ctx.lineTo(10, 0), ctx.lineTo(-4, 30), ctx.lineTo(-40, 22), ctx.closePath(), ctx.fill());
-  ((ctx.fillStyle = "#6CB860"), rr(-64, -8, 128, 12, 6), ctx.fill(), (ctx.fillStyle = "#8FD07A"), rr(-62, -9, 122, 6, 3), ctx.fill());
-  // łuk
-  ((ctx.fillStyle = "#8A9AE0"), ctx.fillRect(-28, -54, 12, 46), ctx.fillRect(14, -54, 12, 46));
-  ((ctx.strokeStyle = "#8A9AE0"), (ctx.lineWidth = 12), ctx.beginPath(), ctx.arc(-1, -54, 21, Math.PI, 0), ctx.stroke());
-  ((ctx.fillStyle = "#B4C0F4"), ctx.fillRect(-28, -54, 5, 46), ctx.fillRect(14, -54, 5, 46));
-  ((ctx.fillStyle = "#8A9AE0"), ctx.fillRect(36, -30, 10, 22), (ctx.fillStyle = "#B4C0F4"), ctx.fillRect(36, -30, 4, 22));
-  ((ctx.fillStyle = "#8FE0D0"), ctx.beginPath(), ctx.moveTo(-50, -8), ctx.lineTo(-46, -26), ctx.lineTo(-42, -8), ctx.fill());
+// asteroida z kraterami (bez kryształów), lekko obrócona, czasem z małym kamykiem obok
+function kmDAst(r) {
+  ctx.rotate((r() - 0.5) * 1.2 + (CALM ? 0 : 0.05 * T));
+  const n = 9,
+    pts = [];
+  for (let k = 0; k < n; k++) {
+    const a = (k / n) * 6.2832,
+      d = 40 * (0.78 + 0.3 * r());
+    pts.push([Math.cos(a) * d * 1.25, Math.sin(a) * d]);
+  }
+  const path = (dx, dy, sc) => {
+    ctx.beginPath();
+    pts.forEach(([x, y], k) => (k ? ctx.lineTo(dx + x * sc, dy + y * sc) : ctx.moveTo(dx + x * sc, dy + y * sc)));
+    ctx.closePath();
+  };
+  ((ctx.fillStyle = "#8C7ACC"), path(0, 0, 1), ctx.fill());
+  ((ctx.fillStyle = "#B8A6E6"), path(-4, -5, 0.86), ctx.fill());
+  ((ctx.fillStyle = "#D2C4F4"), ell(-14, -16, 16, 7, -0.4));
+  for (const [cx, cy, cr] of [[-18, 4, 9], [12, -8, 7], [16, 14, 5], [-4, 18, 4]]) ((ctx.fillStyle = "#9A86D2"), circ(cx, cy, cr), (ctx.fillStyle = "#C4B4EE"), circ(cx + 1.5, cy + 1.5, cr * 0.7));
+  r() < 0.5 && ((ctx.fillStyle = "#A898E0"), circ(62, 22, 9), (ctx.fillStyle = "#C9BCF0"), circ(60, 20, 6));
 }
 // stacja na wysepce: okienka, kopuła z kiełkiem, latarenki z gwiazdkami, antena
 function kmDStation(r) {
