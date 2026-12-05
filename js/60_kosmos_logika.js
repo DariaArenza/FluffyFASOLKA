@@ -101,7 +101,7 @@ function kmSeg() {
   if ("gate" === k || "move" === k) {
     const gc = kmNextGc(),
       gh = kmGap() + ("move" === k ? 14 : 0),
-      o = { k: "gate", x: x, w: 58, gc: gc, gc0: gc, gh: gh, st: sec.st, rocks: null, seed: 1 + Math.floor(1e5 * Math.random()), num: ++KM.gates, md: 1e9, passed: 0 };
+      o = { k: "gate", x: x, w: 62, gc: gc, gc0: gc, gh: gh, st: sec.st, rocks: null, seed: 1 + Math.floor(1e5 * Math.random()), num: ++KM.gates, md: 1e9, passed: 0 };
     "move" === k && ((o.amp = Math.min(0.14, 0.62 - gc, gc - 0.36) + 0.04), (o.amp = Math.max(0.06, o.amp)), (o.sp = kmR(0.9, 1.5)), (o.ph = 6 * Math.random()), (o.mv = 1));
     o.rec = KMS.best > 0 && o.num === KMS.best;
     KM.obj.push(o);
@@ -135,7 +135,7 @@ function kmSeg() {
     const gc = kmNextGc(),
       gh = kmGap(),
       pf = gc < 0.5 ? Math.min(0.78, gc + 0.27) : Math.max(0.22, gc - 0.27);
-    KM.obj.push({ k: "gate", x: x + 110, w: 58, gc: gc, gc0: gc, gh: gh, st: sec.st, seed: 1 + Math.floor(1e5 * Math.random()), num: ++KM.gates, md: 1e9, passed: 0 });
+    KM.obj.push({ k: "gate", x: x + 110, w: 62, gc: gc, gc0: gc, gh: gh, st: sec.st, seed: 1 + Math.floor(1e5 * Math.random()), num: ++KM.gates, md: 1e9, passed: 0 });
     KM.obj.push({ k: "portal", x: x + 20, f: pf, x2: x + 250, f2: gc, used: 0 });
     w = 330;
   } else if ("hole" === k) {
@@ -248,7 +248,7 @@ function kmPress() {
   if (KM.over) return;
   (KM.hold = 1), (KM.holdT = 0);
   if (!KM.started) ((KM.started = 1), kmSfx("start"));
-  // przy planecie: zaczep linę, inaczej odrzut plecaka
+  // przy planecie: zaczep linę, inaczej podskok w górę
   kmTryOrbit(1) || kmThrust();
 }
 function kmRelease() {
@@ -257,7 +257,7 @@ function kmRelease() {
 function kmThrust() {
   const m = KM.m;
   ((m.vy = KM_JV), (m.thr = 0.22), kmSfx("thrust"));
-  CALM || parts.push({ x: m.x - 12, y: m.y + 10, vx: -50, vy: 80, life: 0.3, max: 0.3, c: "#FFC878", r: 2, g: 0 });
+  CALM || parts.push({ x: m.x - 12, y: m.y + 10, vx: -50, vy: 80, life: 0.3, max: 0.3, c: "#C8D4FF", r: 3.5, g: 0 }, { x: m.x - 8, y: m.y + 6, vx: -80, vy: 40, life: 0.25, max: 0.25, c: "#E6ECFF", r: 2.5, g: 0 });
 }
 function kmDown(x, y) {
   if (KM.over) return void kmTap(x, y);
@@ -378,7 +378,7 @@ function updateKM(t) {
   m.a += (Math.max(-0.6, Math.min(0.8, Math.atan2(m.vy, Math.max(60, Math.abs(m.vx))) * 0.9)) - m.a) * Math.min(1, 10 * t);
   // krawędzie: u góry miękko, na dole gorąca atmosfera olbrzyma
   m.y < 8 && ((m.y = 8), (m.vy = Math.max(m.vy, 40)));
-  m.y > VH - 26 && (kmHurt(-1), (m.y = Math.min(m.y, VH - 26)), (m.vy = Math.min(m.vy, -420)), tip("km_floor", "Atmosfera olbrzyma parzy – nie opadaj na sam dół!"));
+  m.y > VH - 26 && (kmHurt(-1), (m.y = Math.min(m.y, VH - 26)), (m.vy = Math.min(m.vy, -420)), tip("km_floor", "Burzowe chmury na dole parzą – nie opadaj tak nisko!"));
   // kamera
   const tgt = m.x - 0.3 * VW;
   ((KM.cam += (tgt - KM.cam) * Math.min(1, 5 * t)), (KM.cam = Math.max(KM.cam, KM.camMax - 160)), (KM.camMax = Math.max(KM.camMax, KM.cam)));
@@ -413,8 +413,8 @@ function kmCollide(t) {
     } else if ("junk" === o.k) {
       const [x0, y0, x1, y1] = kmJunkEnds(o),
         d = kmSegDist(m.x, m.y, x0, y0, x1, y1);
-      Math.abs(m.x - o.x) < o.L && (o.md = Math.min(o.md, d - R - 8));
-      d < R + 8 && (kmHurt(m.y < o.f * VH ? -1 : 1), (o.md = -1));
+      Math.abs(m.x - o.x) < o.L && (o.md = Math.min(o.md, d - R - 11));
+      d < R + 11 && (kmHurt(m.y < o.f * VH ? -1 : 1), (o.md = -1));
       !o.passed && m.x > o.x + o.L / 2 && kmPass(o);
     } else if ("planet" === o.k) {
       if (KM.orb && KM.orb.p === o) continue;
@@ -453,7 +453,7 @@ function kmPickups(t) {
     if (Math.hypot(it.x - m.x, y - m.y) > 22) continue;
     it.got = 1;
     "moon" === it.k
-      ? ((KM.ch += 2), kmFtx("Serowy księżyc! +2 sera", m.x, m.y - 30), sfx("cheese"), burst(it.x, y, 14, "#FFE27A", 140, 0, 0), (P.joy = 0.45))
+      ? ((KM.ch += 2), kmFtx("Złoty ser! +2 sera", m.x, m.y - 30), sfx("cheese"), burst(it.x, y, 14, "#FFE27A", 140, 0, 0), (P.joy = 0.45))
       : "heart" === it.k
         ? ((KM.hearts = Math.min(KM_HEARTS, KM.hearts + 1)), kmFtx("+1 serce", m.x, m.y - 30), kmSfx("heart"))
         : ((m.shield = 1), kmFtx("Tarcza!", m.x, m.y - 30), kmSfx("shieldOn"));
@@ -522,7 +522,7 @@ function kmMenuInfo() {
   menuHats(KM_HATS.map((h) => h.id));
   $("mPackSub").textContent = "sera w plecaku";
   $("mkeys").innerHTML = isTouch
-    ? "Dotknij – odrzut plecaka · przytrzymaj przy planecie – orbita, puść – proca"
-    : "Spacja, ↑ lub W – odrzut (przytrzymaj przy planecie – orbita, puść – proca)<br>Esc lub P – menu · Enter – jeszcze raz";
+    ? "Dotknij – podskok w górę · przytrzymaj przy planecie – orbita, puść – proca"
+    : "Spacja, ↑ lub W – podskok (przytrzymaj przy planecie – orbita, puść – proca)<br>Esc lub P – menu · Enter – jeszcze raz";
 }
 5 === BI && kmReset();

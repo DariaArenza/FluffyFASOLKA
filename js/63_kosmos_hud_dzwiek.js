@@ -7,9 +7,8 @@
 function drawKM() {
   const p = kmPal(KM.gf);
   kmBack(p);
-  kmHorizon(p);
   (ctx.save(), ctx.translate(-KM.cam, 0), kmDrawWorld(), ctx.restore());
-  kmFore(p);
+  kmClouds(p);
   kmEvFx();
   KM.flash > 0 && ((ctx.fillStyle = `rgba(255,90,110,${0.5 * KM.flash})`), ctx.fillRect(0, 0, VW, VH));
   drawFtx();
@@ -70,7 +69,7 @@ function kmHud(p) {
   if (!KM.over && (!KM.started || KM.rt < 5)) {
     ((ctx.globalAlpha = KM.started ? Math.min(1, (5 - KM.rt) / 1.5) : 1), (ctx.textAlign = "center"));
     const y = VH - 92,
-      s1 = isTouch ? "Dotknij – odrzut plecaka" : "Spacja / ↑ – odrzut plecaka",
+      s1 = isTouch ? "Dotknij – podskok w górę" : "Spacja / ↑ – podskok w górę",
       s2 = isTouch ? "Przytrzymaj przy planecie – orbita, puść – proca!" : "Przytrzymaj przy planecie – orbita, puść – proca!";
     ((ctx.fillStyle = "rgba(20,24,70,.82)"), rr(VW / 2 - 170, y - 22, 340, 44, 16), ctx.fill(), (ctx.fillStyle = "#fff"), (ctx.font = `700 12px ${F}`), ctx.fillText(s1, VW / 2, y - 8));
     ((ctx.font = `600 11px ${F}`), (ctx.fillStyle = "#BFD0FF"), ctx.fillText(s2, VW / 2, y + 9), (ctx.textAlign = "left"), (ctx.globalAlpha = 1));
@@ -106,7 +105,7 @@ function kmEnd() {
       ["🔗", KM.bestCombo, "combo"],
       ["🪐", KM.slings, "proce"],
       ["✨", KM.grazes, "o włos"],
-      ["⭐", KM.dustAll, "pył"],
+      ["⭐", KM.dustAll, "gwiazdki"],
     ],
     tw = (cw - 40) / st.length;
   st.forEach(([i, v, l], k) => {

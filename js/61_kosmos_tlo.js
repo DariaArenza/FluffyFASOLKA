@@ -1,22 +1,14 @@
-// 61_kosmos_tlo.js — Kosmiczna orbita (BI=5): tło – niebo sektora, obrazek z referencji (img/tlo_kosmos.webp w 30%, jeśli jest),
-// gwiazdy w trzech warstwach paralaksy, mgławice, dalekie planety, wielki widok sektora (kmVista), kosmiczny wieloryb,
-// olbrzym na dole ekranu z gorącą atmosferą (kmHorizon), drobiazgi na pierwszym planie (kmFore), efekty wydarzeń (kmEvFx)
+// 61_kosmos_tlo.js — Kosmiczna orbita (BI=5): tło w stylu referencji – niebo sektora, obrazek img/tlo_kosmos.webp (KMBG_A, zapętlony
+// w poziomie), gwiazdy, wielka pastelowa planeta lub czarna dziura (kmVista), dwie warstwy ozdób (kmDeco: latające wysepki z kryształami,
+// ruiny z trawą, stacje z kopułą i kiełkiem, UFO, satelity, rakiety, galaktyki, pierścienie stacji), kosmiczny wieloryb,
+// chmury na dole ekranu (kmClouds – dotknięcie = utrata serca), efekty wydarzeń (kmEvFx)
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
-// Styl: płasko i ostro – poświaty to półprzezroczyste koła, bez filtrów rozmycia.
-const KMBG_A = 0.3,
+// Styl: płasko, pastelowo – poświaty to półprzezroczyste koła, bez filtrów rozmycia.
+const KMBG_A = 0.42,
   KMBG_F = 0.06;
 const KMBG = new Image();
 let KMBG_OK = 0;
 5 === BI && ((KMBG.onload = () => (KMBG_OK = 1)), (KMBG.src = "img/tlo_kosmos.webp"));
-// kolory dalekich planet (stałe, żeby planety nie zmieniały barwy przy zmianie sektora)
-const KM_FARPL = [
-  ["#F2C14E", "#C98A2E", "#FFE2A0"],
-  ["#8FD9C2", "#4FA08A", "#C8F2E4"],
-  ["#F59AB8", "#C8628A", "#FFD0E0"],
-  ["#9FB8F0", "#5F78C0", "#D0DEFF"],
-  ["#C9A0F0", "#8A5AC8", "#E8D4FF"],
-  ["#FF9A5A", "#C8562E", "#FFD0A8"],
-];
 
 function kmBack(p) {
   const cam = KM.cam,
@@ -31,14 +23,12 @@ function kmBack(p) {
     for (let x = x0; x < VW; x += w) ctx.drawImage(KMBG, x, 0, w + 1, h);
     ctx.globalAlpha = 1;
   }
-  kmStars(cam, 0.03, 0, 30, 0.5);
-  kmNebula(cam, p);
+  kmStars(cam, 0.04, 0, 22, 0.8);
   kmVista(p);
-  kmStars(cam, 0.1, 1, 16, 1);
-  kmFarPlanets(cam);
+  kmDeco(cam, 0.14, 0.42, 0.5, 11);
   kmWhale();
-  kmStars(cam, 0.22, 2, 7, 1.5);
-  kmFarRocks(cam, p);
+  kmStars(cam, 0.2, 2, 6, 1.6);
+  kmDeco(cam, 0.3, 0.68, 0.82, 29);
 }
 // gwiazdy w kafelkach 360 px – każdy kafelek ma własne ziarno, więc niebo jest stałe
 function kmStars(cam, f, L, n, sz) {
@@ -60,79 +50,26 @@ function kmStars(cam, f, L, n, sz) {
   }
   ctx.globalAlpha = 1;
 }
-// mgławice: gromady półprzezroczystych kół w dwóch kolorach sektora
-function kmNebula(cam, p) {
-  const off = cam * 0.05,
-    t0 = Math.floor(off / 520);
-  for (let tI = t0; tI <= t0 + Math.ceil(VW / 520) + 1; tI++) {
-    const r = rng(5113 * tI + 17);
-    for (let b = 0; b < 2; b++) {
-      const cx = tI * 520 + 520 * r() - off,
-        cy = VH * (0.15 + 0.6 * r()),
-        R = 70 + 70 * r(),
-        col = p.neb[b];
-      for (let i = 0; i < 7; i++) {
-        const a = 6.283 * r(),
-          d = R * 0.7 * r();
-        ((ctx.globalAlpha = 0.06 + 0.06 * r()), (ctx.fillStyle = col), circ(cx + Math.cos(a) * d * 1.5, cy + Math.sin(a) * d * 0.7, R * (0.4 + 0.5 * r())));
-      }
-    }
-  }
-  ctx.globalAlpha = 1;
-}
-// planeta płasko: kolor, cień-półksiężyc, pasy i ewentualny pierścień
+// planeta pastelowo: ukośny gradient, delikatne pasy, blask i ewentualny lawendowy pierścień
 function kmPlanetShape(x, y, R, c, ring, seed, ringC) {
-  const r = rng(seed);
-  ring && ((ctx.strokeStyle = ringC || c[2]), (ctx.lineWidth = Math.max(2, R * 0.14)), ctx.beginPath(), ctx.ellipse(x, y, R * 1.75, R * 0.42, -0.25, Math.PI, 2 * Math.PI), ctx.stroke());
-  (ctx.save(), (ctx.fillStyle = c[0]), circ(x, y, R), ctx.clip());
-  // pasy
-  ctx.fillStyle = c[2];
-  ctx.globalAlpha = 0.35;
-  for (let i = 0; i < 3; i++) {
+  const r = rng(seed),
+    rc = ringC || "#C9B8F4",
+    rw = Math.max(2.5, R * 0.16);
+  ring && ((ctx.strokeStyle = rc), (ctx.lineWidth = rw), ctx.beginPath(), ctx.ellipse(x, y, R * 1.7, R * 0.46, -0.3, Math.PI, 2 * Math.PI), ctx.stroke());
+  ((ctx.fillStyle = c[0]), (ctx.globalAlpha *= 0.3), circ(x, y, R * 1.12), (ctx.globalAlpha /= 0.3));
+  const g = ctx.createLinearGradient(x - R, y - R, x + R, y + R);
+  (g.addColorStop(0, c[0]), g.addColorStop(1, c[1]));
+  (ctx.save(), (ctx.fillStyle = g), circ(x, y, R), ctx.clip());
+  ctx.fillStyle = c[2] || "#FFFFFF";
+  const a0 = ctx.globalAlpha;
+  ctx.globalAlpha = a0 * 0.28;
+  for (let i = 0; i < 4; i++) {
     const yy = y - R + 2 * R * r();
-    ctx.fillRect(x - R, yy, 2 * R, R * (0.08 + 0.14 * r()));
+    ell(x, yy, R * 1.2, R * (0.04 + 0.06 * r()), -0.3);
   }
-  ctx.globalAlpha = 1;
-  // kratery
-  ctx.fillStyle = c[1];
-  for (let i = 0; i < 3; i++) {
-    const a = 6.283 * r(),
-      d = R * 0.6 * r();
-    ell(x + Math.cos(a) * d, y + Math.sin(a) * d, R * (0.08 + 0.1 * r()), R * (0.06 + 0.08 * r()));
-  }
-  // cień
-  ((ctx.fillStyle = c[1]), (ctx.globalAlpha = 0.75), circ(x + R * 0.45, y + R * 0.3, R * 1.02), (ctx.globalAlpha = 1));
-  // blask
-  ((ctx.fillStyle = "rgba(255,255,255,.28)"), ell(x - R * 0.42, y - R * 0.45, R * 0.28, R * 0.16, -0.6));
+  ((ctx.globalAlpha = a0), (ctx.fillStyle = "rgba(255,255,255,.3)"), ell(x - R * 0.4, y - R * 0.45, R * 0.3, R * 0.17, -0.6));
   ctx.restore();
-  ring && ((ctx.strokeStyle = ringC || c[2]), (ctx.lineWidth = Math.max(2, R * 0.14)), ctx.beginPath(), ctx.ellipse(x, y, R * 1.75, R * 0.42, -0.25, 0, Math.PI), ctx.stroke());
-}
-function kmFarPlanets(cam) {
-  const off = cam * 0.15,
-    t0 = Math.floor(off / 700);
-  for (let tI = t0; tI <= t0 + Math.ceil(VW / 700) + 1; tI++) {
-    const r = rng(7741 * tI + 3);
-    if (r() < 0.35) continue;
-    const R = 18 + 46 * r(),
-      x = tI * 700 + 700 * r() - off,
-      y = VH * (0.12 + 0.55 * r()),
-      c = KM_FARPL[Math.floor(r() * KM_FARPL.length)];
-    if (x < -R * 2 || x > VW + R * 2) continue;
-    ((ctx.globalAlpha = 0.85), kmPlanetShape(x, y, R, c, r() < 0.45, 77 * tI + 5), (ctx.globalAlpha = 1));
-  }
-}
-// dalekie skały: ciemne sylwetki w kolorze mgławicy (wolniej niż przeszkody)
-function kmFarRocks(cam, p) {
-  const off = cam * 0.35,
-    t0 = Math.floor(off / 300);
-  for (let tI = t0; tI <= t0 + Math.ceil(VW / 300) + 1; tI++) {
-    const r = rng(3301 * tI + 91);
-    if (r() < 0.4) continue;
-    const x = tI * 300 + 300 * r() - off,
-      y = VH * (0.1 + 0.8 * r()),
-      s = 6 + 12 * r();
-    ((ctx.globalAlpha = 0.35), (ctx.fillStyle = p.neb[0]), kmRockPath(x, y, s, 1e3 * tI + 7), ctx.fill(), (ctx.globalAlpha = 1));
-  }
+  ring && ((ctx.strokeStyle = rc), (ctx.lineWidth = rw), ctx.beginPath(), ctx.ellipse(x, y, R * 1.7, R * 0.46, -0.3, 0, Math.PI), ctx.stroke(), (ctx.strokeStyle = "rgba(255,255,255,.45)"), (ctx.lineWidth = 1.2), ctx.beginPath(), ctx.ellipse(x, y, R * 1.7, R * 0.46, -0.3, 0.3, 2.4), ctx.stroke());
 }
 // kamień: wielokąt o nieregularnym brzegu
 function kmRockPath(x, y, s, seed) {
@@ -147,71 +84,151 @@ function kmRockPath(x, y, s, seed) {
   ctx.closePath();
 }
 
-// ---------- wielkie widoki sektorów (stoją prawie w miejscu, przenikają się przy zmianie sektora) ----------
+// ---------- wielki widok sektora: pastelowa planeta z pierścieniem albo (ostatni sektor) czarna dziura ----------
+const KM_VIS = [
+  [["#FFB8DC", "#B98AE6", "#FFE0F0"], 52, 1],
+  [["#FFD8A8", "#E89AC0", "#FFF0D8"], 46, 0],
+  [["#F7A8D8", "#8E7AE6", "#FFE0F4"], 56, 1],
+  [["#FFE6B8", "#C8A0E8", "#FFF6E0"], 74, 1],
+  [["#B8E0FF", "#9A8AEA", "#E8F6FF"], 48, 1],
+];
 function kmVista(p) {
   const k = p.k;
   k < 1 && kmVistaOne(p.i, 1 - k);
   k > 0 && kmVistaOne((p.i + 1) % KM_SECT.length, k);
 }
 function kmVistaOne(i, a) {
-  const sx = -((KM.cam * 0.02) % (VW + 600)),
-    x = VW * 0.72 + sx * 0.2,
-    y = VH * 0.24;
+  const x = VW * 0.22 - ((KM.cam * 0.02) % (VW + 300)) * 0.15,
+    y = VH * 0.17;
   ctx.save();
   ctx.globalAlpha = a;
-  if (0 === i) {
-    // wielki księżyc z kraterami
-    ((ctx.fillStyle = "rgba(220,230,255,.08)"), circ(x, y, 112), circ(x, y, 98));
-    kmPlanetShape(x, y, 84, ["#D8DCF0", "#A6ACCB", "#EEF0FA"], 0, 41);
-    ctx.fillStyle = "#B8BED8";
-    for (const [dx, dy, r] of [[-30, -20, 14], [18, 26, 10], [-8, 40, 7], [30, -34, 8], [-46, 18, 6]]) (circ(x + dx, y + dy, r), (ctx.fillStyle = "#C6CBE2"), circ(x + dx - 2, y + dy - 2, r * 0.7), (ctx.fillStyle = "#B8BED8"));
-  } else if (1 === i) {
-    // ogromna asteroida z kraterami i drobnymi skałkami obok
-    ((ctx.fillStyle = "#6E5048"), kmRockPath(x, y + 20, 92, 501), ctx.fill(), (ctx.fillStyle = "#A07966"), kmRockPath(x - 10, y + 8, 80, 501), ctx.fill());
-    ctx.fillStyle = "#8A6658";
-    for (const [dx, dy, r] of [[-20, -10, 16], [26, 30, 12], [-36, 34, 9]]) circ(x + dx, y + dy, r);
-    ctx.fillStyle = "#6E5048";
-    for (const [dx, dy, s] of [[-130, 60, 14], [-160, 10, 9], [110, 110, 11]]) (kmRockPath(x + dx, y + dy, s, dx * 7), ctx.fill());
-  } else if (2 === i) {
-    // filary mgławicy
-    const c = ["#C04FB0", "#7A3AA8", "#4FD0E0"];
-    for (let j = 0; j < 3; j++) {
-      ((ctx.fillStyle = c[j]), (ctx.globalAlpha = a * (0.22 - 0.04 * j)), ctx.beginPath());
-      const bx = x - 120 + 90 * j;
-      (ctx.moveTo(bx - 40, VH), ctx.quadraticCurveTo(bx - 50, y + 60, bx - 10, y - 40 + 30 * j), ctx.quadraticCurveTo(bx + 20, y - 70 + 30 * j, bx + 30, y + 10), ctx.quadraticCurveTo(bx + 50, y + 120, bx + 50, VH), ctx.fill());
-    }
-    ((ctx.globalAlpha = a * 0.9), (ctx.fillStyle = "#FFFFFF"));
-    for (let j = 0; j < 5; j++) circ(x - 120 + 60 * j, y - 20 + 25 * Math.sin(j * 2.1), 1.6);
-  } else if (3 === i) {
-    // olbrzym z szerokimi pierścieniami
-    kmPlanetShape(x - 20, y + 10, 92, ["#F3D29A", "#C9925A", "#FFF0D0"], 0, 77);
-    ctx.lineCap = "round";
-    for (const [w, c, al] of [[10, "#EAF8FF", 0.7], [6, "#AEDCF2", 0.8], [4, "#FFFFFF", 0.6]]) {
-      ((ctx.strokeStyle = c), (ctx.globalAlpha = a * al), (ctx.lineWidth = w), ctx.beginPath(), ctx.ellipse(x - 20, y + 10, 170 - w * 3, 34 - w * 0.6, -0.18, -0.1, Math.PI + 0.1), ctx.stroke());
-    }
-  } else if (4 === i) {
-    // stacja-koło: obracające się szprychy i moduły
-    const rot = CALM ? 0 : 0.06 * T;
-    ((ctx.strokeStyle = "#5E6A80"), (ctx.lineWidth = 12), ctx.beginPath(), ctx.arc(x, y, 80, 0, 6.2832), ctx.stroke());
-    ((ctx.strokeStyle = "#9EA9BC"), (ctx.lineWidth = 6), ctx.beginPath(), ctx.arc(x, y, 80, 0, 6.2832), ctx.stroke());
-    ((ctx.strokeStyle = "#5E6A80"), (ctx.lineWidth = 4));
-    for (let j = 0; j < 6; j++) {
-      const an = rot + (j / 6) * 6.283;
-      (ctx.beginPath(), ctx.moveTo(x, y), ctx.lineTo(x + Math.cos(an) * 80, y + Math.sin(an) * 80), ctx.stroke());
-      ((ctx.fillStyle = "#DCE2EC"), ctx.save(), ctx.translate(x + Math.cos(an) * 80, y + Math.sin(an) * 80), ctx.rotate(an), rr(-9, -12, 18, 24, 4), ctx.fill(), (ctx.fillStyle = j % 2 ? "#5AF0FF" : "#FFD45E"), ctx.fillRect(-3, -6, 6, 4), ctx.restore());
-    }
-    ((ctx.fillStyle = "#9EA9BC"), circ(x, y, 18), (ctx.fillStyle = "#DCE2EC"), circ(x, y, 12), (ctx.fillStyle = "#5AF0FF"), circ(x, y, 4));
-    // panele słoneczne
-    ((ctx.fillStyle = "#2E4A7A"), ctx.fillRect(x - 150, y - 8, 46, 16), ctx.fillRect(x + 104, y - 8, 46, 16), (ctx.fillStyle = "#5E6A80"), ctx.fillRect(x - 104, y - 2, 16, 4), ctx.fillRect(x + 88, y - 2, 16, 4));
+  if (i < 5) {
+    const [c, R, ring] = KM_VIS[i];
+    kmPlanetShape(x, y, R, c, ring, 41 + i);
   } else {
-    // czarna dziura: dysk akrecyjny i soczewkowanie
-    const rot = CALM ? 0 : 0.3 * T;
-    for (const [rx, ry, c, w] of [[120, 26, "#FF8A3A", 10], [100, 20, "#FFD45E", 5], [140, 32, "#C8462E", 4]]) ((ctx.strokeStyle = c), (ctx.lineWidth = w), ctx.beginPath(), ctx.ellipse(x, y, rx, ry, -0.2, Math.PI, 2 * Math.PI), ctx.stroke());
-    ((ctx.fillStyle = "rgba(255,160,80,.2)"), circ(x, y, 62), (ctx.fillStyle = "#FFB060"), circ(x, y, 52), (ctx.fillStyle = "#06050F"), circ(x, y, 48));
-    ((ctx.strokeStyle = "rgba(255,200,140,.5)"), (ctx.lineWidth = 2), ctx.beginPath(), ctx.arc(x, y, 56, rot, rot + 2.4), ctx.stroke());
-    for (const [rx, ry, c, w] of [[120, 26, "#FF8A3A", 10], [100, 20, "#FFD45E", 5], [140, 32, "#C8462E", 4]]) ((ctx.strokeStyle = c), (ctx.lineWidth = w), ctx.beginPath(), ctx.ellipse(x, y, rx, ry, -0.2, 0, Math.PI), ctx.stroke());
+    // czarna dziura w pastelowym dysku
+    const rot = CALM ? 0 : 0.3 * T,
+      disk = (s0, e0) => {
+        for (const [rx, ry, c, w] of [[110, 24, "#C88AE6", 9], [92, 19, "#FFA8C8", 5], [128, 30, "#8E7AE6", 4]]) ((ctx.strokeStyle = c), (ctx.lineWidth = w), ctx.beginPath(), ctx.ellipse(x + 40, y, rx, ry, -0.2, s0, e0), ctx.stroke());
+      };
+    disk(Math.PI, 2 * Math.PI);
+    ((ctx.fillStyle = "rgba(255,200,230,.25)"), circ(x + 40, y, 60), (ctx.fillStyle = "#FFD0E8"), circ(x + 40, y, 48), (ctx.fillStyle = "#140C30"), circ(x + 40, y, 44));
+    ((ctx.strokeStyle = "rgba(255,230,245,.6)"), (ctx.lineWidth = 2), ctx.beginPath(), ctx.arc(x + 40, y, 52, rot, rot + 2.4), ctx.stroke());
+    disk(0, Math.PI);
   }
   ctx.restore();
+}
+
+// ---------- ozdoby tła (jak w referencji) – kafelki z ziarnem, dwie warstwy paralaksy ----------
+function kmDeco(cam, f, s0, al, seed) {
+  const TW = 260,
+    off = cam * f,
+    t0 = Math.floor(off / TW);
+  for (let tI = t0 - 1; tI <= t0 + Math.ceil(VW / TW) + 1; tI++) {
+    const r = rng(seed * 1009 + 7919 * tI);
+    if (r() < 0.25) continue;
+    const x = tI * TW + TW * r() - off,
+      y = VH * (0.12 + 0.68 * r()),
+      s = s0 * (0.8 + 0.4 * r()),
+      k = Math.floor(r() * 9);
+    if (x < -160 || x > VW + 160) continue;
+    (ctx.save(), (ctx.globalAlpha = al), ctx.translate(x, y), ctx.scale(s, s));
+    [kmDIsle, kmDIsle, kmDRuin, kmDStation, kmDUfo, kmDSat, kmDRocket, kmDGalaxy, kmDRing][k](r, tI);
+    ctx.restore();
+  }
+}
+// wysepka-asteroida z kraterami i kryształami na wierzchu
+function kmDIsle(r) {
+  const pink = r() < 0.35;
+  ((ctx.fillStyle = "#9A86D2"), ctx.beginPath(), ctx.moveTo(-58, -8), ctx.quadraticCurveTo(-62, 30, -20, 52), ctx.quadraticCurveTo(0, 70, 22, 50), ctx.quadraticCurveTo(60, 28, 56, -8), ctx.closePath(), ctx.fill());
+  ((ctx.fillStyle = "#B8A6E6"), ctx.beginPath(), ctx.moveTo(-58, -8), ctx.quadraticCurveTo(-56, 22, -18, 40), ctx.quadraticCurveTo(10, 50, 30, 30), ctx.quadraticCurveTo(52, 14, 56, -8), ctx.closePath(), ctx.fill());
+  ((ctx.fillStyle = "#D2C4F4"), ell(0, -8, 58, 14));
+  for (const [cx, cy, cr] of [[-26, 12, 10], [14, 24, 7], [30, 4, 5], [-8, 36, 5]]) ((ctx.fillStyle = "#9A86D2"), circ(cx, cy, cr), (ctx.fillStyle = "#C4B4EE"), circ(cx + 1.5, cy + 1.5, cr * 0.72));
+  const c1 = pink ? "#F59AD8" : "#FFD45E",
+    c2 = pink ? "#FFC8EC" : "#FFEE9A";
+  for (const [dx, h, a] of [[-12, 30, -0.25], [2, 40, 0], [16, 28, 0.25], [-24, 18, -0.5], [27, 16, 0.5]]) {
+    (ctx.save(), ctx.translate(dx, -10), ctx.rotate(a), (ctx.fillStyle = c1), ctx.beginPath(), ctx.moveTo(-6, 0), ctx.lineTo(-6, -h * 0.7), ctx.lineTo(0, -h), ctx.lineTo(6, -h * 0.7), ctx.lineTo(6, 0), ctx.closePath(), ctx.fill());
+    ((ctx.fillStyle = c2), ctx.beginPath(), ctx.moveTo(-6, 0), ctx.lineTo(-6, -h * 0.7), ctx.lineTo(0, -h), ctx.lineTo(0, 0), ctx.closePath(), ctx.fill(), ctx.restore());
+  }
+}
+// wysepka z trawą i ruinami łuku
+function kmDRuin(r) {
+  ((ctx.fillStyle = "#8C7ACC"), ctx.beginPath(), ctx.moveTo(-60, 0), ctx.lineTo(60, 0), ctx.lineTo(30, 30), ctx.lineTo(8, 62), ctx.lineTo(-14, 36), ctx.lineTo(-40, 24), ctx.closePath(), ctx.fill());
+  ((ctx.fillStyle = "#A898E0"), ctx.beginPath(), ctx.moveTo(-60, 0), ctx.lineTo(10, 0), ctx.lineTo(-4, 30), ctx.lineTo(-40, 22), ctx.closePath(), ctx.fill());
+  ((ctx.fillStyle = "#6CB860"), rr(-64, -8, 128, 12, 6), ctx.fill(), (ctx.fillStyle = "#8FD07A"), rr(-62, -9, 122, 6, 3), ctx.fill());
+  // łuk
+  ((ctx.fillStyle = "#8A9AE0"), ctx.fillRect(-28, -54, 12, 46), ctx.fillRect(14, -54, 12, 46));
+  ((ctx.strokeStyle = "#8A9AE0"), (ctx.lineWidth = 12), ctx.beginPath(), ctx.arc(-1, -54, 21, Math.PI, 0), ctx.stroke());
+  ((ctx.fillStyle = "#B4C0F4"), ctx.fillRect(-28, -54, 5, 46), ctx.fillRect(14, -54, 5, 46));
+  ((ctx.fillStyle = "#8A9AE0"), ctx.fillRect(36, -30, 10, 22), (ctx.fillStyle = "#B4C0F4"), ctx.fillRect(36, -30, 4, 22));
+  ((ctx.fillStyle = "#8FE0D0"), ctx.beginPath(), ctx.moveTo(-50, -8), ctx.lineTo(-46, -26), ctx.lineTo(-42, -8), ctx.fill());
+}
+// stacja na wysepce: okienka, kopuła z kiełkiem, latarenki z gwiazdkami, antena
+function kmDStation(r) {
+  ((ctx.fillStyle = "#9A86D2"), ctx.beginPath(), ctx.moveTo(-56, 10), ctx.lineTo(56, 10), ctx.lineTo(30, 40), ctx.lineTo(0, 54), ctx.lineTo(-34, 36), ctx.closePath(), ctx.fill());
+  ((ctx.fillStyle = "#C9BCF0"), rr(-66, -10, 132, 24, 9), ctx.fill(), (ctx.fillStyle = "#ECE6FC"), rr(-66, -10, 132, 11, 6), ctx.fill());
+  ctx.fillStyle = "#FFD45E";
+  for (let k = 0; k < 4; k++) (rr(-10 + 13 * k, -3, 10, 10, 2), ctx.fill());
+  ((ctx.fillStyle = "rgba(170,225,255,.5)"), ctx.beginPath(), ctx.arc(-30, -10, 20, Math.PI, 0), ctx.fill(), (ctx.strokeStyle = "rgba(230,248,255,.9)"), (ctx.lineWidth = 2), ctx.stroke());
+  ((ctx.fillStyle = "#F09090"), ell(-30, -12, 7, 4), (ctx.strokeStyle = "#6CB860"), (ctx.lineWidth = 2), ctx.beginPath(), ctx.moveTo(-30, -14), ctx.lineTo(-30, -21), ctx.stroke(), (ctx.fillStyle = "#8FD07A"), ell(-34, -22, 4, 2.4, -0.4), ell(-26, -22, 4, 2.4, 0.4));
+  ((ctx.fillStyle = "rgba(255,255,255,.6)"), ctx.beginPath(), ctx.arc(-30, -10, 15, 3.6, 4.4), ctx.lineTo(-30, -10), ctx.fill());
+  for (const lx of [10, 50]) {
+    ((ctx.fillStyle = "#9C8CD6"), ctx.fillRect(lx - 1.5, -32, 3, 22));
+    ((ctx.fillStyle = "rgba(255,212,94,.35)"), circ(lx, -35, 8));
+    kmStar(lx, -35, 6, "#FFD45E");
+  }
+  ((ctx.fillStyle = "#ECE6FC"), ctx.beginPath(), ctx.ellipse(30, -18, 11, 6, -0.6, 0, Math.PI), ctx.fill(), (ctx.fillStyle = "#9C8CD6"), ctx.fillRect(29, -18, 2, 8));
+}
+function kmDUfo(r) {
+  const b = CALM ? 0 : 3 * Math.sin(2 * T + r() * 6);
+  ctx.translate(0, b);
+  ((ctx.fillStyle = "rgba(255,212,94,.2)"), ctx.beginPath(), ctx.moveTo(-14, 10), ctx.lineTo(14, 10), ctx.lineTo(26, 46), ctx.lineTo(-26, 46), ctx.fill());
+  ((ctx.fillStyle = "rgba(160,225,255,.7)"), ctx.beginPath(), ctx.arc(0, -4, 16, Math.PI, 0), ctx.fill(), (ctx.fillStyle = "#C88AE6"), circ(0, -4, 6));
+  ((ctx.fillStyle = "#B8A6E6"), ell(0, 2, 40, 11), (ctx.fillStyle = "#ECE6FC"), ell(0, -1, 40, 7));
+  ((ctx.fillStyle = "#FFB866"), ell(0, 9, 22, 4));
+  ctx.fillStyle = "#FFD45E";
+  for (const lx of [-26, -9, 9, 26]) circ(lx, 3, 2.6);
+}
+function kmDSat(r) {
+  ctx.rotate(0.5 * (r() - 0.5) + (CALM ? 0 : 0.1 * Math.sin(0.6 * T + r())));
+  for (const d of [-1, 1]) ((ctx.fillStyle = "#E6DEFA"), rr(d < 0 ? -62 : 16, -12, 46, 24, 3), ctx.fill(), (ctx.fillStyle = "#7A8CE6"), rr(d < 0 ? -60 : 18, -10, 42, 20, 2), ctx.fill(), (ctx.fillStyle = "#AFC0FF"), ctx.fillRect(d < 0 ? -40 : 38, -10, 2, 20));
+  ((ctx.fillStyle = "#C9BCF0"), rr(-12, -20, 24, 40, 8), ctx.fill(), (ctx.fillStyle = "#ECE6FC"), rr(-12, -20, 14, 40, 8), ctx.fill());
+  ((ctx.fillStyle = "#9FDCF5"), circ(0, -4, 5), (ctx.fillStyle = "#FFD45E"), circ(0, 10, 3), (ctx.fillStyle = "#FFB866"), rr(-3, 20, 6, 6, 2), ctx.fill());
+}
+function kmDRocket(r) {
+  ctx.rotate(-0.35);
+  const fl = CALM ? 14 : 12 + 5 * Math.sin(25 * T + r() * 9);
+  ((ctx.fillStyle = "#FFB866"), ctx.beginPath(), ctx.moveTo(-26, -7), ctx.lineTo(-26 - fl, 0), ctx.lineTo(-26, 7), ctx.fill(), (ctx.fillStyle = "#FFE89A"), ctx.beginPath(), ctx.moveTo(-26, -4), ctx.lineTo(-26 - fl * 0.6, 0), ctx.lineTo(-26, 4), ctx.fill());
+  ((ctx.fillStyle = "#9A7AE0"), ctx.beginPath(), ctx.moveTo(-16, -10), ctx.lineTo(-30, -22), ctx.lineTo(-24, -8), ctx.fill(), ctx.beginPath(), ctx.moveTo(-16, 10), ctx.lineTo(-30, 22), ctx.lineTo(-24, 8), ctx.fill());
+  ((ctx.fillStyle = "#F6F2FF"), ctx.beginPath(), ctx.moveTo(-26, -11), ctx.lineTo(14, -11), ctx.quadraticCurveTo(36, -6, 40, 0), ctx.quadraticCurveTo(36, 6, 14, 11), ctx.lineTo(-26, 11), ctx.closePath(), ctx.fill());
+  ((ctx.fillStyle = "#F59AC8"), ctx.beginPath(), ctx.moveTo(24, -9), ctx.quadraticCurveTo(36, -6, 40, 0), ctx.quadraticCurveTo(36, 6, 24, 9), ctx.closePath(), ctx.fill());
+  ((ctx.fillStyle = "#9C8CD6"), circ(4, 0, 7), (ctx.fillStyle = "#9FDCF5"), circ(4, 0, 5), (ctx.fillStyle = "#FFFFFF"), circ(2.6, -1.4, 1.6));
+}
+function kmDGalaxy(r) {
+  const rot = (CALM ? 0 : 0.25 * T) + 6 * r();
+  ((ctx.fillStyle = "rgba(120,130,240,.25)"), ell(0, 0, 54, 18, -0.25));
+  ctx.lineCap = "round";
+  for (let k = 0; k < 2; k++)
+    for (let j = 0; j < 3; j++) {
+      ((ctx.strokeStyle = ["#7FD8F8", "#B48AF0", "#E6A8F0"][j]), (ctx.lineWidth = 4 - j), ctx.beginPath());
+      for (let u = 0; u <= 1.001; u += 0.1) {
+        const a = rot + k * Math.PI + u * 3.4,
+          d = 6 + 40 * u + 4 * j;
+        u ? ctx.lineTo(Math.cos(a) * d, Math.sin(a) * d * 0.36) : ctx.moveTo(Math.cos(a) * d, Math.sin(a) * d * 0.36);
+      }
+      ctx.stroke();
+    }
+  ((ctx.fillStyle = "rgba(200,245,255,.5)"), circ(0, 0, 9), (ctx.fillStyle = "#FFFFFF"), circ(0, 0, 4));
+}
+function kmDRing(r) {
+  ((ctx.strokeStyle = "#9F90D8"), (ctx.lineWidth = 22), ctx.beginPath(), ctx.arc(0, 2, 46, 0, 6.2832), ctx.stroke());
+  ((ctx.strokeStyle = "#D2C6F4"), (ctx.lineWidth = 16), ctx.beginPath(), ctx.arc(0, 0, 46, 0, 6.2832), ctx.stroke());
+  ctx.fillStyle = "#FFD45E";
+  for (let k = 0; k < 7; k++) {
+    const a = (k / 7) * 6.2832 + 0.3;
+    (ctx.save(), ctx.translate(Math.cos(a) * 46, Math.sin(a) * 46), ctx.rotate(a + 1.571), rr(-5, -3, 10, 6, 2), ctx.fill(), ctx.restore());
+  }
+  ((ctx.fillStyle = "#9C8CD6"), ctx.fillRect(-2, 56, 4, 18), (ctx.fillStyle = "#C88AE6"), circ(0, 78, 5));
 }
 
 // kosmiczny wieloryb: płaska sylwetka z jaśniejszym brzuchem i świecącymi plamkami
@@ -223,52 +240,40 @@ function kmWhale() {
     s = w.s,
     tail = CALM ? 0 : 0.25 * Math.sin(1.6 * T);
   (ctx.save(), ctx.translate(x, y), ctx.scale(s, s), (ctx.globalAlpha = 0.55));
-  ctx.fillStyle = "#3E4C9A";
+  ctx.fillStyle = "#8E7AE6";
   (ctx.beginPath(), ctx.moveTo(-110, 0), ctx.bezierCurveTo(-100, -46, 40, -50, 90, -14), ctx.quadraticCurveTo(120, -2, 140, -14 + 30 * tail), ctx.lineTo(160, -34 + 30 * tail), ctx.lineTo(150, 0 + 20 * tail), ctx.lineTo(166, 22 + 20 * tail), ctx.lineTo(132, 10), ctx.bezierCurveTo(60, 40, -60, 42, -110, 0), ctx.fill());
-  ((ctx.fillStyle = "#7F92E6"), ctx.beginPath(), ctx.moveTo(-104, 8), ctx.bezierCurveTo(-60, 36, 60, 34, 120, 8), ctx.bezierCurveTo(40, 22, -40, 24, -104, 8), ctx.fill());
-  ((ctx.fillStyle = "#2E3A7A"), ctx.beginPath(), ctx.moveTo(-10, 14), ctx.lineTo(20, 40), ctx.lineTo(30, 16), ctx.fill());
+  ((ctx.fillStyle = "#C9BCF0"), ctx.beginPath(), ctx.moveTo(-104, 8), ctx.bezierCurveTo(-60, 36, 60, 34, 120, 8), ctx.bezierCurveTo(40, 22, -40, 24, -104, 8), ctx.fill());
+  ((ctx.fillStyle = "#7A66D2"), ctx.beginPath(), ctx.moveTo(-10, 14), ctx.lineTo(20, 40), ctx.lineTo(30, 16), ctx.fill());
   ((ctx.globalAlpha = 0.9), (ctx.fillStyle = "#FFFFFF"), circ(-78, -6, 3.4), (ctx.fillStyle = "#1A1A3A"), circ(-77, -6, 1.8));
   ctx.fillStyle = "#BFF4FF";
   for (const [dx, dy] of [[-40, -24], [-10, -30], [20, -28], [50, -20], [-20, -16], [10, -18]]) circ(dx, dy, 2);
   ctx.restore();
 }
 
-// olbrzym na dole ekranu: łuk planety i gorąca atmosfera (granica – dotknięcie parzy)
-function kmHorizon(p) {
-  const R = 1100,
-    cy = VH + R - 30,
-    cx = VW / 2 + 40 * Math.sin(KM.cam * 0.0004);
-  ((ctx.fillStyle = p.atm), (ctx.globalAlpha = 0.18 + (CALM ? 0 : 0.05 * Math.sin(3 * T))), circ(cx, cy, R + 16), (ctx.globalAlpha = 0.35), circ(cx, cy, R + 7), (ctx.globalAlpha = 1));
-  ((ctx.fillStyle = p.hz[0]), circ(cx, cy, R));
-  // pasy chmur olbrzyma przesuwają się z lotem
-  (ctx.save(), ctx.beginPath(), ctx.arc(cx, cy, R, 0, 6.2832), ctx.clip());
-  ((ctx.fillStyle = p.hz[1]), (ctx.globalAlpha = 0.55));
-  const off = (KM.cam * 0.6) % 180;
-  for (let i = -1; i < VW / 180 + 2; i++) {
-    const x = i * 180 - off;
-    (ell(x + 40, VH - 14, 70, 5), ell(x + 120, VH - 4, 50, 4));
+// chmury na dole ekranu (jak w referencji): trzy rzędy kłębów przesuwają się z lotem; ich górny brzeg to granica – dotknięcie zabiera serce
+function kmClouds(p) {
+  const rows = [
+    [0.55, VH - 30, p.hz[0], 40],
+    [0.8, VH - 16, p.hz[1], 46],
+    [1.1, VH + 2, p.atm, 40],
+  ];
+  for (const [f, y0, col, R] of rows) {
+    const off = KM.cam * f,
+      TW = 70,
+      t0 = Math.floor(off / TW);
+    for (let tI = t0 - 1; tI <= t0 + Math.ceil(VW / TW) + 1; tI++) {
+      const r = rng(977 * tI + Math.round(f * 100)),
+        x = tI * TW - off + 20 * r(),
+        rr0 = R * (0.75 + 0.45 * r()),
+        y = y0 + 10 * r();
+      ((ctx.fillStyle = col), circ(x, y, rr0));
+      ((ctx.fillStyle = "rgba(255,255,255,.22)"), circ(x - rr0 * 0.25, y - rr0 * 0.35, rr0 * 0.5));
+    }
   }
-  ((ctx.globalAlpha = 1), ctx.restore());
-  ((ctx.strokeStyle = p.atm), (ctx.lineWidth = 2.5), ctx.beginPath(), ctx.arc(cx, cy, R + 1, Math.PI * 1.3, Math.PI * 1.7), ctx.stroke());
   // górna granica: przerywana linia pola
   ((ctx.globalAlpha = 0.25), (ctx.fillStyle = p.atm));
   for (let x = -((KM.cam * 0.8) % 24); x < VW; x += 24) ctx.fillRect(x, 3, 12, 2);
   ctx.globalAlpha = 1;
-}
-
-// pierwszy plan: drobne skałki przy górnej i dolnej krawędzi (nigdy na środku drogi)
-function kmFore(p) {
-  const off = KM.cam * 1.35,
-    t0 = Math.floor(off / 240);
-  for (let tI = t0; tI <= t0 + Math.ceil(VW / 240) + 1; tI++) {
-    const r = rng(8123 * tI + 11);
-    if (r() < 0.45) continue;
-    const top = r() < 0.5,
-      x = tI * 240 + 240 * r() - off,
-      y = top ? 6 + 20 * r() : VH - 48 - 10 * r(),
-      s = 5 + 7 * r();
-    ((ctx.fillStyle = p.neb[0]), (ctx.globalAlpha = 0.85), kmRockPath(x, y, s, tI * 31 + 1), ctx.fill(), (ctx.fillStyle = "rgba(255,255,255,.18)"), kmRockPath(x - 1, y - 1, s * 0.6, tI * 31 + 2), ctx.fill(), (ctx.globalAlpha = 1));
-  }
 }
 
 // efekty wydarzeń: burza słoneczna (pomarańczowy odcień i smugi), zaćmienie (ciemno, światło hełmu)
