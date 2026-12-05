@@ -407,18 +407,20 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.slist .slbl {
-  font-size: 10.5px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #9a8cc4;
-  margin: 6px 0 0;
-  text-align: left;
-}
 .mpan .slist .srow {
   padding-top: 3.5px;
   padding-bottom: 3.5px;
+}
+/* Przygoda jako książka (55): treść w #advBox, strzałki i kropki jak w Zasadach, w kolorze menu */
+.advBox {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mpan.mR .rnav {
+  --pAc: var(--acc);
+  --covD: var(--accD);
+  --pLn: rgba(160, 140, 190, 0.3);
 }
 /* Czapki biomu w zakładce Przygoda – rządek ikonek zamiast długiej listy nazw */
 .hstrip {

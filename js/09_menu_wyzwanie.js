@@ -225,6 +225,7 @@ function refreshMenu() {
   2 === BI && tdMenuInfo();
   3 === BI && glMenuInfo();
   4 === BI && kwMenuInfo();
+  typeof advLay === "function" && advLay();
   try {
     renderBiomes();
   } catch (t) {}
@@ -419,6 +420,7 @@ function setTab(t) {
   (document.querySelectorAll(".mpan").forEach((l) => l.classList.toggle("on", l.dataset.t === t)),
     document.querySelectorAll(".mtabs button").forEach((l) => l.classList.toggle("on", l.dataset.t === t)));
   "X" === t && (qRender(), seenSet("X", dKey()));
+  "R" === t && typeof advLay === "function" && advLay();
 }
 function withCtx(t, l) {
   const e = ctx;

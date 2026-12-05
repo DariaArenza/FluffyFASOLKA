@@ -167,6 +167,28 @@ pgDef("kwi", {
   sig: () => KWinfo.tab,
 });
 
+// Zakładka „Przygoda” w menu (09): gdy lista jest za długa na ekran, kartkuje się jak książka.
+// Elementy to pojedyncze wiersze (.srow), nagłówki (.lbl) i ikonki czapek (.hcell); miejsce = ekran bez
+// górnego marginesu menu (72 px) i paska zakładek na dole.
+pgDef("adv", {
+  root: () => document.querySelector(".mpan.mR"),
+  card: () => document.querySelector(".mpan.mR"),
+  box: () => $("advBox"),
+  items: () => {
+    const b = $("advBox");
+    return b ? [...b.querySelectorAll(":scope > .ipanel, :scope > .lbl, :scope > .tags, .srow, .slist > .lbl, .hcell")] : [];
+  },
+  nav: () => $("advNav"),
+  avail: () => innerHeight - (innerWidth > 760 ? 110 : 162),
+  sig: () => BI,
+  keys: 1,
+});
+// po przebudowie menu albo przejściu na zakładkę – ułożenie stron od nowa (ta sama strona)
+function advLay() {
+  try {
+    pgLay("adv", 1);
+  } catch (e) {}
+}
 // Garderoba i sklep przebudowują się po każdym kliknięciu – po przebudowie układ stron na nowo (ta sama strona)
 {
   const rw = renderWardrobe,
