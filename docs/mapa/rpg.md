@@ -6,7 +6,7 @@ RPG to osobna strona `rpg/index.html` – startuje w Mysiej Osadzie (baza), z ni
 ## Pliki
 | Plik | Co zawiera |
 |---|---|
-| `rpg/index.html` | Ekrany wyprawy: `#ekOsada` (budynki `#budynki`), `#ekMapa` (`#mapa`), `#ekSala`, `#ekKuznia`, okienko lokacji `#okLok`; Poligon: ekran wyboru `#ekWybor` (linie, lider ★, grupa wrogów, symulacja), ekran walki `#ekWalka` (canvas `#pole`, karty drużyny `#karty`, przyciski `.ster`), okienka `#okLog` (dziennik), `#okWynik` |
+| `rpg/index.html` | Ekrany wyprawy: `#ekOsada` (budynki `#budynki`), `#ekMapa` (`#mapa`), `#ekSala`, `#ekKuznia`, okienko lokacji `#okLok`, karta bohatera `#okKarta`, TYMCZASOWE zasady dla testerów `#okZasady` (statyczny tekst – aktualizuj przy zmianie mechaniki); Poligon: ekran wyboru `#ekWybor` (linie, lider ★, grupa wrogów, symulacja), ekran walki `#ekWalka` (canvas `#pole`, karty drużyny `#karty`, przyciski `.ster`), okienka `#okLog` (dziennik), `#okWynik` |
 | `rpg/rpg.css` | Własne style RPG (niezależne od Fasolki) |
 | `rpg/js/00_bohaterowie.js` | RPG_STROJ (liczby do strojenia: energia, pasek super, limit rund, krytyk, Lepki, mnożniki wrogów `wrogHp`/`wrogAtk`), RPG_BOH (5 startowych: statystyki, futro, linia, `kind` wrecz/dal, umiejętności p/1/2/pas/s z kosztami i opisami), RPG_BOH_LISTA, RPG_STATUS (nazwy i ikonki), RPG_ZLE (kolejność oczyszczania) |
 | `rpg/js/01_wrogowie.js` | TYMCZASOWI wrogowie testowi RPG_WROG (Żuk, Komar, Mglarz-pomocnik, boss Ropucha; każdy: atak + 1 umiejętność `um.fn`) i grupy RPG_GRUPY / RPG_GRUPY_LISTA |

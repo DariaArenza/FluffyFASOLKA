@@ -1263,6 +1263,11 @@ i role nowych bohaterów pasują (USTALONE). Nowy bohater dołącza na
 poz. 1 (USTALONE) – dogania drużynę w trudniejszych lokacjach,
 a potem pomoże Mysia Szkoła.
 
+ZASADY DLA TESTERÓW ✔ (TYMCZASOWE): w Osadzie przycisk „📖 Zasady gry
+(dla testerów)” – okienko #okZasady w rpg/index.html. Później
+zastąpi je samouczek (decyzja użytkowniczki). Przy zmianie mechaniki
+aktualizuj ten tekst.
+
 ZOSTAJE (następne czaty, po kolei):
 1. (zrobione – patrz decyzje wyżej)
 2. Mysia Szkoła – wydawanie Rezerwy XP (do poziomu 5. najlepszego).
