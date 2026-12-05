@@ -327,6 +327,7 @@ function tdDeco(d) {
     case "pebble":
     case "cbush":
     case "pstar":
+    case "pcoin":
       return tdPzDeco(d); // ozdoby Skarbu Prozura (26h)
     default:
       return tdWreckDeco(d); // ozdoby wraku (26g)
@@ -396,8 +397,9 @@ function tdDrawStatic(f) {
         ang = Math.atan2(dy, dx);
       ctx.fillStyle = TDC.seam;
       if (dy === 0) {
-        // spoiny płyt i jasny tylny brzeg
-        for (let d = 12; d < len - 4; d += 24) ctx.fillRect(e.a[0] + Math.sign(dx) * d - 0.8, e.a[1] - 10, 1.6, 17);
+        // spoiny płyt i jasny tylny brzeg (w Prozurze deski pokładu – tdPzPlanks w 26h)
+        if (pz) tdPzPlanks(e);
+        else for (let d = 12; d < len - 4; d += 24) ctx.fillRect(e.a[0] + Math.sign(dx) * d - 0.8, e.a[1] - 10, 1.6, 17);
         ctx.fillStyle = TDC.pathL;
         ctx.fillRect(Math.min(e.a[0], e.b[0]), e.a[1] - 11.5, Math.abs(dx), 2.5);
       } else {

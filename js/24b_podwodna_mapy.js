@@ -386,7 +386,7 @@ const TD_LEVELS = [
     final: ["boss"],
     first: [2, 3, 4, 3, 4, 5, 7, 9, 10, 6],
     A: [
-      [338, 548],
+      [326, 548],
       [120, 548, ""],
       [120, 438, "s"],
       [300, 438, "+"],
@@ -405,7 +405,7 @@ const TD_LEVELS = [
       [30, 330, 218],
       [30, 300, 118],
     ],
-    gate: [338, 548],
+    gate: [326, 548], // brama cała na ekranie (przy 338 wystawała za prawą krawędź)
     base: [116, 118],
     mouse: [62, 118],
     pads: [
@@ -428,16 +428,16 @@ const TD_LEVELS = [
     crys: [],
     // skrzynie kapitana Prozura: [x, y] na podeście obok trasy; otwierane za TD_CHEST◆, w środku monety (tdChestGold)
     chests: [
-      [72, 548],
+      [80, 548], // przesunięta w prawo, z dala od przycisku z lunetą
       [295, 218],
     ],
     jam: null,
     ruins: null,
     bg: "img/tlo_podwodna_wrak.webp", // obraz z referencji w tle (35% krycia – tdPzBG w 26h)
-    look: "pz", // własny wygląd: tło rysowane kodem, złoty piasek, łuk z kryształem (26h)
+    look: "pz", // własny wygląd: tło z obrazem, złoty piasek, trasa z desek pokładu, mosiężne wieże, łuk z kryształem (26h)
     flag: [282, 118], // maszt z flagą z muszlą na górnym podeście
     // gęste ozdoby: korale, wodorosty i złote kryściały, mało drobiazgów (gap – odstęp, misc – drobne ozdoby, worms – rurkowce, scale – wielkość; pebble/cbush/pstar – 26h)
-    deco: { coral: 1.1, kelp: 0.5, ruin: 0, crys: 0, gcrys: 0.9, misc: 0.9, worms: 0, pebble: 1.2, cbush: 1.4, pstar: 1, gap: 0.5, scale: 1.15, hcap: 18 },
+    deco: { coral: 1.1, kelp: 0.5, ruin: 0, crys: 0, gcrys: 0.9, misc: 0.9, worms: 0, pebble: 1.2, cbush: 1.4, pstar: 1, pcoin: 1.1, gap: 0.5, scale: 1.15, hcap: 18 },
     seed: 83,
   },
 ];
