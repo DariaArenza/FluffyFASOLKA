@@ -95,3 +95,28 @@ function oUlepsz(S, id, co) {
   if (!k || S.monety < k) return false;
   S.monety -= k; S.boh[id][co]++; oZapisz(S); return true;
 }
+
+// Mysia Szkoła (sekcja 31/36): Rezerwę XP przelewa się na bohatera do progu doganiania =
+// poziom 5. najwyżej rozwiniętego bohatera (nie wyżej niż limit krainy). Wyżej – tylko walki.
+function oProgSzkoly(S) {
+  const p = Object.keys(S.boh).map(id => S.boh[id].poz).sort((a, b) => b - a);
+  return Math.min(RPG_KAMP_STROJ.limitPoz, p[Math.min(4, p.length - 1)] || 1);
+}
+// XP brakujące bohaterowi do poziomu cel (0, gdy już tam jest).
+function oXpDoPoz(S, id, cel) {
+  const h = S.boh[id]; let x = 0;
+  for (let p = h.poz; p < cel; p++) x += oXpDo(p);
+  return Math.max(0, x - h.xp);
+}
+// Koszt szkolenia: ile = "1" (następny poziom) albo "max" (do progu, ile pozwala Rezerwa).
+function oKosztSzkoly(S, id, ile) {
+  const h = S.boh[id], prog = oProgSzkoly(S);
+  if (h.poz >= prog) return 0;
+  const k = oXpDoPoz(S, id, ile === "1" ? h.poz + 1 : prog);
+  return ile === "1" ? k : Math.min(k, S.rez);
+}
+function oSzkol(S, id, ile) {
+  const k = oKosztSzkoly(S, id, ile);
+  if (!k || S.rez < k) return 0;
+  S.rez -= k; const aw = oDodajXp(S, id, k); oZapisz(S); return aw;
+}

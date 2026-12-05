@@ -10,6 +10,7 @@ function oEkran(id) {
   if (id === "ekMapa") oMapa();
   if (id === "ekSala") oSala();
   if (id === "ekKuznia") oKuznia();
+  if (id === "ekSzkola") oSzkola();
   if (id === "ekStudnia") sEkran();
   if (id === "ekWybor") pWybor();
 }
@@ -24,7 +25,7 @@ function oOsada() {
     { ik: "🛡️", nm: "Sala Bohaterów", op: "Poziomy, ustawienie i lider drużyny", go: "ekSala" },
     { ik: "⚒️", nm: "Kuźnia", op: "Ulepszenia broni i strojów za monety", go: "ekKuznia" },
     { ik: "🧀", nm: "Serowa Studnia", op: "Przywoływanie nowych bohaterów" + (O.st.darmo ? " – pierwsze za darmo!" : " · " + Object.keys(O.boh).length + " w kolekcji"), go: "ekStudnia" },
-    { ik: "🎓", nm: "Mysia Szkoła", op: "Rezerwa XP: " + O.rez + " – szkolenie wkrótce", off: 1 },
+    { ik: "🎓", nm: "Mysia Szkoła", op: "Rezerwa XP: " + O.rez + " – szkolenie do poz. " + oProgSzkoly(O), go: "ekSzkola" },
     { ik: "🧪", nm: "Poligon", op: "Walki testowe bez nagród", go: "ekWybor" }
   ];
   const el = $("budynki"); el.innerHTML = "";
@@ -143,6 +144,28 @@ function oKuznia() {
       b.innerHTML = RPG_KUZNIA[co].icon + " " + h[co] + "/" + RPG_KAMP_STROJ.kuzniaMax + "<small>" + (k ? "🪙 " + k : "maks.") + "</small>";
       b.disabled = !k || O.monety < k;
       b.onclick = () => { if (oUlepsz(O, id, co)) oEkran("ekKuznia"); };
+      w.appendChild(b);
+    });
+    el.appendChild(w);
+  });
+}
+
+// Mysia Szkoła: bohaterowie poniżej progu (najpierw najniżsi), +1 poziom albo do progu.
+function oSzkola() {
+  const prog = oProgSzkoly(O), el = $("szkola"); el.innerHTML = "";
+  $("szkRez").innerHTML = "🎓 Rezerwa XP: <b>" + O.rez + "</b> · próg szkolenia: <b>poz. " + prog + "</b>";
+  const kol = RPG_WSZYSCY.filter(id => O.boh[id] && O.boh[id].poz < prog).sort((a, b) => O.boh[a].poz - O.boh[b].poz);
+  if (!kol.length) { el.innerHTML = '<p class="opis">Wszyscy bohaterowie są na progu albo wyżej – nikogo nie trzeba doganiać. Rezerwa poczeka na nowych bohaterów.</p>'; return; }
+  kol.forEach(id => {
+    const D = RPG_BOH[id], h = O.boh[id], wD = O.druzyna.includes(id);
+    const w = document.createElement("div"); w.className = "boh" + (wD ? "" : " rez");
+    w.innerHTML = `<span class="ik" style="background:${D.futro}">${D.icon}</span><span class="nm">${D.krotko} · <b>poz. ${h.poz}</b><small>${wD ? "w drużynie" : "w rezerwie"} · do progu ${oXpDoPoz(O, id, prog)} XP</small>
+      <span class="xp"><i style="width:${100 * h.xp / oXpDo(h.poz)}%"></i></span></span>`;
+    [["1", "+1 poz."], ["max", "Do progu"]].forEach(([ile, nm]) => {
+      const k = oKosztSzkoly(O, id, ile), b = document.createElement("button");
+      b.className = "bt kuz"; b.innerHTML = nm + "<small>" + (k ? "🎓 " + k : "brak XP") + "</small>";
+      b.disabled = !k || O.rez < k;
+      b.onclick = () => { oSzkol(O, id, ile); oSzkola(); };
       w.appendChild(b);
     });
     el.appendChild(w);

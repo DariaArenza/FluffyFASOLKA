@@ -1270,9 +1270,34 @@ aktualizuj ten tekst.
 
 ZOSTAJE (następne czaty, po kolei):
 1. (zrobione – patrz decyzje wyżej)
-2. Mysia Szkoła – wydawanie Rezerwy XP (do poziomu 5. najlepszego).
+2. Mysia Szkoła – wydawanie Rezerwy XP (zrobione – sekcja 36).
 3. Kramik (nadmiar fragmentów), więcej bohaterów w puli.
 4. Prawdziwi wrogowie i boss pierwszej krainy, grafika Osady i mapy.
+
+============================================================ 36.
+MYSIA SZKOŁA – WYDAWANIE REZERWY XP (CZAT 11, 5.12.2026)
+============================================================
+
+1. MYSIA SZKOŁA ✔ (zasady z sekcji 31) – budynek w Osadzie, ekran
+   #ekSzkola. Próg doganiania = poziom 5. najwyżej rozwiniętego
+   bohatera (nie wyżej niż limit krainy, poz. 10). Lista: bohaterowie
+   poniżej progu (najniżsi na górze), przyciski „+1 poz.” i „Do progu”
+   (wydaje tyle, ile jest w Rezerwie – można dojść częściowo).
+   Kod: oProgSzkoly, oXpDoPoz, oKosztSzkoly, oSzkol (15_postep.js),
+   oSzkola (22_osada.js). Sprawdzone testem w przeglądarce.
+2. PODPOWIEDŹ W STUDNI ✔ – gdy wypadnie nowy bohater: „zaczyna od
+   poz. 1 i czeka w Rezerwie – dodaj w Sali (+), doszkol w Szkole”.
+3. ZASADY DLA TESTERÓW ✔ – nowy akapit „Nowy bohater ze Studni”
+   (poz. 1, trafia do Rezerwy, jak dodać do drużyny, jak doszkolić)
+   i opis Mysiej Szkoły z przykładem progu.
+
+NIE ZROBIONE (PROPOZYCJA na później): „zwrot bez kary” z sekcji 31
+(cofnięcie bohatera oddaje 100% XP do Rezerwy) – przyda się dopiero,
+gdy bohaterów będzie więcej; Sery treningowe (przedmioty z XP).
+
+ZOSTAJE (następne czaty, po kolei):
+1. Kramik (nadmiar fragmentów), więcej bohaterów w puli.
+2. Prawdziwi wrogowie i boss pierwszej krainy, grafika Osady i mapy.
 
 ============================================================ KONIEC
 DOKUMENTU ============================================================
