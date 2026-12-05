@@ -535,14 +535,14 @@ function kmEvForce() {
   if (!KM.ev || "storm" !== KM.ev.k) return 0;
   const u = Math.min(1, KM.ev.t / 1.2, (KM.ev.d - KM.ev.t) / 1.2);
   const e = KM.ev;
-  // główny wiatr (mocniejszy niż połowa grawitacji) + krótkie podmuchy
-  return 1050 * u * (0.75 * Math.sin(1.6 * e.t + e.ph) + 0.4 * Math.sin(4.3 * e.t + 2 * e.ph));
+  // główny wiatr (prawie połowa grawitacji) + krótkie podmuchy
+  return 800 * u * (0.75 * Math.sin(1.6 * e.t + e.ph) + 0.2 * Math.sin(4.3 * e.t + 2 * e.ph)); // siła sprawdzona symulacją (zob. CLAUDE.md)
 }
 // burza: wiatr także w poziomie – raz popycha do przodu, raz hamuje
 function kmEvWindX() {
   if (!KM.ev || "storm" !== KM.ev.k) return 0;
   const u = Math.min(1, KM.ev.t / 1.2, (KM.ev.d - KM.ev.t) / 1.2);
-  return 300 * u * Math.sin(0.9 * KM.ev.t + 1.7 * KM.ev.ph);
+  return 200 * u * Math.sin(0.9 * KM.ev.t + 1.7 * KM.ev.ph);
 }
 
 // kosmiczny wieloryb w tle: co jakiś czas przepływa (tylko ozdoba)

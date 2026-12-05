@@ -296,8 +296,8 @@ function kmEvFx() {
     const fy = kmEvForce(),
       fx = kmEvWindX(),
       dir = Math.sign(fy) || 1,
-      L = 18 + 30 * Math.min(1, Math.abs(fy) / 900),
-      sx = (fx / 300) * 0.6 * L,
+      L = 18 + 30 * Math.min(1, Math.abs(fy) / 700),
+      sx = (fx / 200) * 0.6 * L,
       n = CALM ? 14 : 30;
     ((ctx.strokeStyle = `rgba(255,225,170,${0.55 * u})`), (ctx.lineWidth = 2), ctx.beginPath());
     for (let i = 0; i < n; i++) {
