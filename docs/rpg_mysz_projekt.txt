@@ -1258,9 +1258,13 @@ w 100%; boss: startowa 100%, z Kminkiem 81%, Guzikiem 99%,
 Szałwią 95%, Cynamonem i Selenką 100%, z Okruszką zamiast
 Igiełki 0% (brak zasięgu na tylnego Mglarza – walka na czas).
 
+DECYZJE UŻYTKOWNICZKI (po grze): wszystko działa; imiona, wygląd
+i role nowych bohaterów pasują (USTALONE). Nowy bohater dołącza na
+poz. 1 (USTALONE) – dogania drużynę w trudniejszych lokacjach,
+a potem pomoże Mysia Szkoła.
+
 ZOSTAJE (następne czaty, po kolei):
-1. Uwagi z gry v0.1 + ocena Studni i nowych bohaterów (imiona,
-   wygląd, role). Czy nowy bohater na poz. 1 nie jest za słaby?
+1. (zrobione – patrz decyzje wyżej)
 2. Mysia Szkoła – wydawanie Rezerwy XP (do poziomu 5. najlepszego).
 3. Kramik (nadmiar fragmentów), więcej bohaterów w puli.
 4. Prawdziwi wrogowie i boss pierwszej krainy, grafika Osady i mapy.
