@@ -92,7 +92,7 @@ function clearInput() {
     const l = (t.clientX - GX) / S,
       e = t.clientY / S,
       c = actPos();
-    if (Math.hypot(l - c.x, e - c.y) < c.r + 6) return void doAct();
+    if (Math.hypot(l - c.x, e - c.y) < c.r + c.hit) return void doAct();
   }
   const l = zoneOf(t.clientX);
   ("J" !== l || TK.jump || (K.jp = 1), ptr.set(t.pointerId, l));

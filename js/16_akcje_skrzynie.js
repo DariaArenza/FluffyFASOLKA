@@ -68,7 +68,8 @@ function actArmed() {
   return !!ACT && T - ACTT >= ACT_ARM;
 }
 function actPos() {
-  return { x: 0.75 * VW, y: VH - 136, r: 30 };
+  // w grzybach przycisk stoi wyżej i ma większe pole dotyku, żeby nie trafiać w skok (▲ na VH-54)
+  return 3 === BI ? { x: 0.75 * VW, y: VH - 205, r: 32, hit: 24 } : { x: 0.75 * VW, y: VH - 136, r: 30, hit: 6 };
 }
 function drawActUI() {
   if (((ACT = getAct()), !ACT)) return void (ACTK = null);
