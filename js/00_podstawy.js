@@ -1,13 +1,13 @@
 // 00_podstawy.js — płótno, skalowanie ekranu, jakość grafiki, biomy (BIOMES), paleta kolorów C
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 // Wersja gry widoczna w menu – zawsze ta sama co VERSION w sw.js
-const GAME_VERSION = "fasolka-2.26.0";
+const GAME_VERSION = "fasolka-2.27.2";
 var needFar = !0,
   BI = 0;
 try {
   BI = +localStorage.getItem("fasolka_biome") || 0;
 } catch (t) {}
-(BI >= 0 && BI <= 4) || (BI = 0);
+(BI >= 0 && BI <= 5) || (BI = 0);
 var SK = BI ? "_" + BI : "";
 // „Mniej ruchu” (Ustawienia): mniej cząsteczek, bez błysków i pulsowania, skrzynia bez animacji
 var CALM = 0;
@@ -72,6 +72,18 @@ const BIOMES = [
       rib: "#A8664A",
       mist: [255, 236, 222],
       mistDot: "220,170,140",
+      mistTxt: "",
+      hz: "",
+    },
+    {
+      name: "Kosmiczna orbita",
+      side: "#0E1433",
+      menu: "rgba(30,40,100,.62)",
+      acc: "#4FA3E0",
+      accD: "#3A8AC8",
+      rib: "#3E5BC0",
+      mist: [200, 214, 255],
+      mistDot: "150,170,240",
       mistTxt: "",
       hz: "",
     },

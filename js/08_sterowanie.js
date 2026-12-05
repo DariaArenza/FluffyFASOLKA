@@ -37,6 +37,7 @@ const K = { left: 0, right: 0, jump: 0, jp: 0 },
   if (2 === BI && !menuOpen) return void tdKey(t);
   if (3 === BI && !menuOpen && GL.over) return void glKey(t);
   if (4 === BI && !menuOpen) return void kwKey(t, 1);
+  if (5 === BI && !menuOpen && kmKey(t, 1)) return;
   if (
     !menuOpen &&
     ("KeyE" === t.code || "Enter" === t.code || "ArrowDown" === t.code || "KeyS" === t.code) &&
@@ -54,6 +55,7 @@ const K = { left: 0, right: 0, jump: 0, jp: 0 },
   addEventListener("keyup", (t) => {
     const l = map[t.code];
     (4 === BI && kwKey(t, 0),
+      5 === BI && kmKey(t, 0),
       l && (K[l] = 0), ("Meta" !== t.key && "Alt" !== t.key && "Control" !== t.key) || clearInput());
   }));
 const TK = { left: 0, right: 0, jump: 0 },
@@ -67,7 +69,7 @@ function recomputeTouch() {
   for (const t of ptr.values()) "L" === t ? (TK.left = 1) : "R" === t ? (TK.right = 1) : (TK.jump = 1);
 }
 function clearInput() {
-  ((K.left = K.right = K.jump = K.jp = 0), ptr.clear(), recomputeTouch(), 4 === BI && kwClearInput());
+  ((K.left = K.right = K.jump = K.jp = 0), ptr.clear(), recomputeTouch(), 4 === BI && kwClearInput(), 5 === BI && kmClear());
 }
 (cv.addEventListener("pointerdown", (t) => {
   if ((t.preventDefault(), startAudio(), menuOpen)) return;
@@ -79,6 +81,12 @@ function clearInput() {
       cv.setPointerCapture(t.pointerId);
     } catch (e) {}
     return void kwDown((t.clientX - GX) / S, t.clientY / S, t.pointerId);
+  }
+  if (5 === BI) {
+    try {
+      cv.setPointerCapture(t.pointerId);
+    } catch (e) {}
+    return void kmDown((t.clientX - GX) / S, t.clientY / S);
   }
   if (ACT && actArmed() && !TK.jump) {
     const l = (t.clientX - GX) / S,
@@ -101,7 +109,7 @@ function clearInput() {
   }),
   ["pointerup", "pointercancel", "lostpointercapture"].forEach((t) => {
     cv.addEventListener(t, (t) => {
-      (4 === BI && kwUp(t.pointerId), ptr.delete(t.pointerId), recomputeTouch());
+      (4 === BI && kwUp(t.pointerId), 5 === BI && kmUp(), ptr.delete(t.pointerId), recomputeTouch());
     });
   }),
   ["pointerup", "pointercancel"].forEach((t) =>

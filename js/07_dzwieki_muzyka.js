@@ -154,6 +154,7 @@ function ambientTick() {
   if (2 === BI) return void tdAmbTick();
   if (3 === BI) return void glAmbTick();
   if (4 === BI) return void kwAmbTick();
+  if (5 === BI) return void kmAmbTick();
   const t = AC.currentTime,
     l = camY + VH / 2;
   let e = 0;
@@ -353,6 +354,7 @@ function musicTick() {
   if (2 === BI) return void tdMusicTick();
   if (3 === BI) return void glMusicTick();
   if (4 === BI) return void kwMusicTick();
+  if (5 === BI) return void kmMusicTick();
   if (AC && musicOn)
     if (SL && "shop4" === SL.style)
       for (; nextNote < AC.currentTime + 0.3;) {

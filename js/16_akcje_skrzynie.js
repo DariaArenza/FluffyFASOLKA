@@ -14,6 +14,7 @@ function slNearChest(t) {
 function getAct() {
   if (menuOpen || popupOpen || trans || (won && !SL)) return null;
   if (3 === BI) return glAct();
+  if (5 === BI) return null; // Kosmiczna orbita nie ma przycisku akcji
   if (SL && "shop4" === SL.style) {
     const t = shopNear4(SL);
     return "in" === t

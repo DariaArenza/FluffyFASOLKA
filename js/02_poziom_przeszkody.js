@@ -488,6 +488,10 @@ const cheeses = [
     ["kw_korona", "Korona Króla Cappuccino", "l", "capcrown", ["#FFD45E", "#E3A52C", "#F6EEE4"], "Za Latte nocą w Krainie kawy.", 1],
     ["kw_latte", "Latte z serduszkiem", "e", "cupcap", ["#FFF1DE", "#B47E56", "#E8505F"], "Za Karmelową rzekę bez utraty serca w Krainie kawy.", 1],
     ["kw_espresso", "Korona Podwójnego espresso", "l", "capcrown", ["#6A3C27", "#E1A146", "#FFF1DE"], "Za Latte nocą w trybie Podwójne espresso.", 1],
+    // Czapki z Kosmicznej orbity (7. pole = 1: tylko za bramy w jednym locie – KM_HATS w 59_kosmos_dane.js)
+    ["km_antenka", "Antenka z kulkami", "r", "antenna", ["#3E5BC0", "#FFD45E", "#5AF0FF"], "Za 50 bram w Kosmicznej orbicie.", 1],
+    ["km_gogle", "Czapka pilota z goglami", "e", "goggles", ["#8A5A3E", "#9FE3F7", "#E3A52C"], "Za 150 bram w Kosmicznej orbicie.", 1],
+    ["km_korona", "Korona galaktyki", "l", "galaxy", ["#2E3A7A", "#F2C14E", "#C9A0F0"], "Za 300 bram w Kosmicznej orbicie.", 1],
   ],
   HD = {};
 HDB.forEach((t) => (HD[t[0]] = { id: t[0], n: t[1], r: t[2], t: t[3], c: t[4], d: t[5], td: t[6] }));

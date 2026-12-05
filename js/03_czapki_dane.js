@@ -613,6 +613,39 @@ function hatShape(t) {
       ((ctx.strokeStyle = "#5A9A45"), (ctx.lineWidth = 1.6), ctx.beginPath(), ctx.moveTo(3, -40), ctx.quadraticCurveTo(6, -45, 10, -46), ctx.stroke());
       break;
     }
+    case "antenna": {
+      // opaska z dwiema sprężynkami-antenkami i świecącymi kulkami
+      ((ctx.fillStyle = e), rr(-24, -5, 48, 8, 4), ctx.fill(), (ctx.fillStyle = "rgba(255,255,255,.3)"), rr(-22, -5, 44, 3, 1.5), ctx.fill());
+      ((ctx.strokeStyle = e), (ctx.lineWidth = 2.4), (ctx.lineCap = "round"));
+      for (const s of [-1, 1]) {
+        ctx.beginPath();
+        ctx.moveTo(10 * s, -4);
+        for (let k = 1; k <= 6; k++) ctx.lineTo(10 * s + 2.6 * s * k + (k % 2 ? 3 : -3), -4 - 4.4 * k);
+        ctx.stroke();
+        ((ctx.fillStyle = o), (ctx.globalAlpha = 0.35), circ(10 * s + 16 * s, -34, 9), (ctx.globalAlpha = 1));
+        ((ctx.fillStyle = c), circ(10 * s + 16 * s, -34, 6), (ctx.fillStyle = "#FFFFFF"), circ(10 * s + 14 * s, -36, 1.8));
+      }
+      break;
+    }
+    case "goggles": {
+      // skórzana czapka pilota z nausznikami i goglami na czole
+      (i(25, 24, 2, e), (ctx.fillStyle = "#6E4530"), ell(-22, 4, 7, 11), ell(22, 4, 7, 11));
+      ((ctx.fillStyle = "#A6755A"), ctx.beginPath(), ctx.ellipse(-6, -10, 10, 9, -0.3, Math.PI, 0), ctx.fill());
+      ((ctx.fillStyle = "#3A2A2A"), rr(-24, -12, 48, 6, 3), ctx.fill());
+      for (const x of [-10, 10]) ((ctx.fillStyle = o), circ(x, -10, 9), (ctx.fillStyle = c), circ(x, -10, 6.4), (ctx.fillStyle = "rgba(255,255,255,.8)"), ell(x - 2, -12.5, 2.6, 1.6, -0.5));
+      ((ctx.fillStyle = o), rr(-2, -12, 4, 4, 1.5), ctx.fill());
+      break;
+    }
+    case "galaxy": {
+      // granatowa korona z gwiazdkami i planetą z pierścieniem nad środkiem
+      ((ctx.fillStyle = e), ctx.beginPath(), ctx.moveTo(-23, -1), ctx.lineTo(-25, -22), ctx.lineTo(-13, -12), ctx.lineTo(0, -26), ctx.lineTo(13, -12), ctx.lineTo(25, -22), ctx.lineTo(23, -1), ctx.closePath(), ctx.fill());
+      ((ctx.fillStyle = c), rr(-25, -6, 50, 8, 4), ctx.fill(), circ(-25, -22, 3), circ(25, -22, 3));
+      ((ctx.fillStyle = "#FFFFFF"), circ(-14, -18, 1.2), circ(8, -16, 1), circ(16, -9, 1.3), circ(-6, -10, 0.9));
+      ((ctx.strokeStyle = o), (ctx.lineWidth = 2.4), ctx.beginPath(), ctx.ellipse(0, -36, 15, 4, -0.25, Math.PI, 2 * Math.PI), ctx.stroke());
+      ((ctx.fillStyle = c), circ(0, -36, 8), (ctx.fillStyle = "#D9952E"), ctx.beginPath(), ctx.arc(0, -36, 8, -1.2, 1.9), ctx.fill(), (ctx.fillStyle = "#FFFFFF"), circ(-3, -39, 1.6));
+      ((ctx.strokeStyle = o), ctx.beginPath(), ctx.ellipse(0, -36, 15, 4, -0.25, 0, Math.PI), ctx.stroke());
+      break;
+    }
     case "capcrown": {
       // złota korona z pianką na obręczy i ziarnem kawy jak klejnot
       ((ctx.fillStyle = c), ctx.beginPath(), ctx.moveTo(-22, -2), ctx.lineTo(-24, -26), ctx.lineTo(-12, -14), ctx.lineTo(0, -32), ctx.lineTo(12, -14), ctx.lineTo(24, -26), ctx.lineTo(22, -2), ctx.closePath(), ctx.fill());
