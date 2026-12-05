@@ -79,18 +79,21 @@ function tdOpen(kind, x, y, ref) {
       back = tdRefund(w);
     let slot = 0;
     m.info = { t: `${t.n} · poziom ${w.lv + 1}/${TD_LVMAX}`, k: w.k, lv: w.lv, kills: tdPassive(w.k) ? undefined : w.kills || 0 };
+    // Brakuje ◆, a monet starczy na wymianę i ulepszenie → przycisk „Dokup ◆ i ulepsz” (wymiana tdBuyEnFor w 25b)
+    const lack = up ? Math.max(0, up[1] - TD.en) : 0,
+      buy = lack && TD.coins >= up[0] + tdSwapCostN(lack) ? tdSwapCostN(lack) : 0;
     if (up)
       m.opts.push({
         id: "up",
         ico: "⬆",
         x: pos[slot][0],
         y: pos[slot++][1],
-        cost: up[0] + (up[1] ? "+" + up[1] + "◆" : ""),
-        okf: () => TD.coins >= up[0] && TD.en >= up[1],
+        cost: buy ? String(up[0] + buy) : up[0] + (up[1] ? "+" + up[1] + "◆" : ""),
+        okf: () => (TD.coins >= up[0] && TD.en >= up[1]) || (buy > 0 && TD.coins >= up[0] + tdSwapCostN(Math.max(0, up[1] - TD.en))),
         act: 1,
-        btn: "Ulepsz · " + up[0] + (up[1] ? " +" + up[1] + "◆" : ""),
+        btn: buy ? `Dokup ${lack}◆ i ulepsz · ${up[0] + buy}` : "Ulepsz · " + up[0] + (up[1] ? " +" + up[1] + "◆" : ""),
         info: { t: `Ulepsz do poziomu ${w.lv + 2}/${TD_LVMAX}`, k: w.k, lv: w.lv + 1, up: 1 },
-        fn: () => tdUpgrade(w),
+        fn: () => (!buy || tdBuyEnFor(up[1], up[0])) && tdUpgrade(w),
       });
     if (mix) {
       const near = tdMergeNear(w),

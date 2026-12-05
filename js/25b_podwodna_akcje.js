@@ -134,6 +134,29 @@ function tdSwapEn() {
   rapTd("swap", cost);
   tdOpen("swap", 0, 0, null); // okienko zostaje otwarte – można kupić kolejną
 }
+// Koszt k kolejnych wymian monet na ◆ (każda o TD_SWAP_UP droższa)
+function tdSwapCostN(k) {
+  let s = 0;
+  for (let i = 0; i < k; i++) s += TD_SWAP + TD_SWAP_UP * ((TD.swapN || 0) + i);
+  return s;
+}
+// Dokupuje brakującą energię (do need◆), gdy po zakupie zostanie jeszcze keep monet – przycisk „Dokup ◆ i ulepsz” w menu wieży
+function tdBuyEnFor(need, keep) {
+  const k = Math.max(0, Math.min(need, TD_EN_MAX) - TD.en);
+  if (!k) return true;
+  const all = tdSwapCostN(k);
+  if (TD.coins < all + keep) return false;
+  for (let i = 0; i < k; i++) {
+    const c = tdSwapCost();
+    TD.coins -= c;
+    TD.swapN += 1;
+    tdAddEn(1);
+    rapTd("swap", c);
+  }
+  tdMsg(`+${k}◆ za ${all} monet`, 1.8);
+  tdSfx("crys");
+  return true;
+}
 function tdBuyMine(i) {
   if (TD.st.mines[i] || !tdPay(TD_MINE.cost, 0)) return;
   TD.st.mines[i] = 1;
