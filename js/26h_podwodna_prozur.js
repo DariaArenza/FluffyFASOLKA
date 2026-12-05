@@ -782,30 +782,14 @@ function tdPzPlanks(e) {
     }
   }
 }
-// Bordowy chodnik na odcinku z prądem „+” (reszta trasy to deski – tdPzPlanks): złota lamówka przy brzegach,
-// różowa nitka i złote jodełki w stronę ruchu stworów
+// Bordowy chodnik na odcinku z prądem „+” (reszta trasy to deski – tdPzPlanks): gładki, z cienką różową nitką przy brzegach
 function tdPzCarpet(e) {
-  const dx = e.b[0] - e.a[0],
-    len = Math.abs(dx),
-    dir = Math.sign(dx) || 1,
+  const len = Math.abs(e.b[0] - e.a[0]),
     xa = Math.min(e.a[0], e.b[0]),
     y = e.a[1] - 1.5; // środek wierzchu drogi (szer. 20)
-  ctx.fillStyle = TDC.pathPL;
-  ctx.fillRect(xa + 1, y - 8, len - 2, 1.4);
-  ctx.fillRect(xa + 1, y + 6.6, len - 2, 1.4);
   ctx.fillStyle = "rgba(246,160,170,.4)";
   ctx.fillRect(xa + 2, y - 5.6, len - 4, 0.9);
   ctx.fillRect(xa + 2, y + 4.7, len - 4, 0.9);
-  ctx.strokeStyle = "rgba(255,214,140,.85)";
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  for (let d = 8; d < len - 6; d += 11) {
-    const x = e.a[0] + dir * d;
-    ctx.moveTo(x - 2.5 * dir, y - 3.5);
-    ctx.lineTo(x + 1.5 * dir, y);
-    ctx.lineTo(x - 2.5 * dir, y + 3.5);
-  }
-  ctx.stroke();
 }
 // Refleksy światła na piasku (kaustyka): drgające jasne oczka na wierzchu podestów; przy „Mniej ruchu” nieruchome
 function tdPzCaustics(sc) {

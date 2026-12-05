@@ -74,11 +74,11 @@ const TD_PALS = [
     wall: "#2E1F48", wallB: "#3A2858", wallBL: "#4E3870", sky1: "#8E6FD0", sky2: "#4A3496", sky3: "#20164E", tint: "rgba(50,10,70,.36)",
     pathP: "#D8D6F0", pathM: "#D8BCD8", seam: "rgba(140,90,150,.32)", roadSh: "rgba(70,20,70,.38)" },
   // Podwodny Skarb Prozura – jaśniejsza lila skała (odcina się od granatowego tła), przygaszone złoto piasku (rysowany w 26h),
-  // trasa z desek pokładu (path*), odcinek z prądem „+” to bordowy chodnik (pathP, brzeg pathPE, lamówka pathPL), mosiężne okucia wież, bramy i kolumny bąbelków (stone*), granatowa głębia
+  // trasa z desek pokładu (path*), odcinek z prądem „+” to bordowy chodnik (pathP, brzeg pathPE, jasny tylny brzeg pathPL), mosiężne okucia wież, bramy i kolumny bąbelków (stone*), granatowa głębia
   { rock: "#8466BE", rockL: "#9D82D4", rockD: "#694DA2", rockDD: "#513984", crust: "#E3BC6E", crustL: "#F2D9A2", crustD: "#C29452",
     path: "#B4835C", pathL: "#D2A57A", pathE: "#7A5238", arrow: "rgba(255,236,196,.85)", stone: "#C39D68", stoneL: "#E2C690", stoneD: "#8F6D48",
     wall: "#1A2E74", wallB: "#223B88", wallBL: "#2D4A9C", sky1: "#2D6FC2", sky2: "#1C428F", sky3: "#122A68", tint: "rgba(0,0,0,0)",
-    pathP: "#9E2C45", pathPE: "#4E1626", pathPL: "#E2B85E", pathM: "#B57862", seam: "rgba(84,50,28,.5)", roadSh: "rgba(40,26,90,.5)",
+    pathP: "#9E2C45", pathPE: "#4E1626", pathPL: "#B8455E", pathM: "#B57862", seam: "rgba(84,50,28,.5)", roadSh: "rgba(40,26,90,.5)",
     coral1: "#EFA24A", coral2: "#B48AEA", coral3: "#45C4B4", coral4: "#F0C468", kelp: "#3BB89C", kelpD: "#2A8E86" },
 ];
 function tdPal(i) {
