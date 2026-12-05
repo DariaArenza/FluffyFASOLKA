@@ -292,31 +292,54 @@ function kmEvFx() {
   if (!e) return;
   const u = Math.max(0, Math.min(1, e.t / 1, (e.d - e.t) / 1));
   if ("storm" === e.k) {
-    ((ctx.fillStyle = `rgba(255,150,60,${0.12 * u})`), ctx.fillRect(0, 0, VW, VH));
-    const dir = Math.sign(kmEvForce()) || 1;
-    ((ctx.strokeStyle = `rgba(255,220,160,${0.35 * u})`), (ctx.lineWidth = 1.5), ctx.beginPath());
-    for (let i = 0; i < 14; i++) {
-      const x = (i * 53 + 17 * Math.sin(i)) % VW,
-        y = (((T * 520 * dir + i * 97) % VH) + VH) % VH;
-      (ctx.moveTo(x, y), ctx.lineTo(x, y - 26 * dir));
+    ((ctx.fillStyle = `rgba(255,140,50,${0.2 * u})`), ctx.fillRect(0, 0, VW, VH));
+    const fy = kmEvForce(),
+      fx = kmEvWindX(),
+      dir = Math.sign(fy) || 1,
+      L = 18 + 30 * Math.min(1, Math.abs(fy) / 900),
+      sx = (fx / 300) * 0.6 * L,
+      n = CALM ? 14 : 30;
+    ((ctx.strokeStyle = `rgba(255,225,170,${0.55 * u})`), (ctx.lineWidth = 2), ctx.beginPath());
+    for (let i = 0; i < n; i++) {
+      const x = (((i * 53 + 17 * Math.sin(i) - T * 40 * Math.sign(fx || 1)) % VW) + VW) % VW,
+        y = (((T * (420 + Math.abs(fy) * 0.6) * dir + i * 97) % VH) + VH) % VH;
+      (ctx.moveTo(x, y), ctx.lineTo(x - sx, y - L * dir));
     }
     ctx.stroke();
   } else if ("dark" === e.k) {
     const m = KM.m,
       x = m.x - KM.cam,
-      y = m.y;
+      y = m.y,
+      fl = CALM ? 1 : 0.96 + 0.04 * Math.sin(13 * T) * Math.sin(5.3 * T),
+      r0 = 38,
+      r1 = 105 * fl;
     ctx.save();
-    const P2 = 2 * Math.PI;
-    ((ctx.fillStyle = `rgba(4,4,16,${0.8 * u})`), ctx.beginPath(), ctx.rect(0, 0, VW, VH), ctx.moveTo(x + 150, y), ctx.arc(x, y, 150, 0, P2), ctx.fill("evenodd"));
-    ((ctx.fillStyle = `rgba(4,4,16,${0.45 * u})`), ctx.beginPath(), ctx.moveTo(x + 150, y), ctx.arc(x, y, 150, 0, P2), ctx.moveTo(x + 110, y), ctx.arc(x, y, 110, 0, P2), ctx.fill("evenodd"));
-    // światełka luk w bramach świecą przez ciemność, żeby było wiadomo, gdzie lecieć
+    // prawie czarno; tylko mała plama światła hełmu z miękkim brzegiem
+    const g = ctx.createRadialGradient(x, y, r0, x, y, r1);
+    (g.addColorStop(0, "rgba(2,2,10,0)"), g.addColorStop(0.55, `rgba(2,2,10,${0.55 * u})`), g.addColorStop(1, `rgba(2,2,10,${0.97 * u})`));
+    ((ctx.fillStyle = g), ctx.fillRect(0, 0, VW, VH));
+    // daleko od myszki ciemność jest pełna
+    ((ctx.fillStyle = `rgba(2,2,10,${0.97 * u})`), ctx.beginPath(), ctx.rect(0, 0, VW, VH), ctx.moveTo(x + r1, y), ctx.arc(x, y, r1, 0, 2 * Math.PI), ctx.fill("evenodd"));
+    // przez ciemność widać tylko światełka: luki w bramach, lasery, zarysy planet i dziur, satelity
+    const cx = KM.cam;
     ctx.fillStyle = KM_SECT[KM.sec].glow;
-    for (const o of KM.obj)
-      if ("gate" === o.k && o.x - KM.cam > -70 && o.x - KM.cam < VW + 10) {
-        const [a, b] = kmGapY(o),
-          gx = o.x - KM.cam;
-        (circ(gx + 8, a - 3, 2.8), circ(gx + o.w - 8, a - 3, 2.8), circ(gx + 8, b + 3, 2.8), circ(gx + o.w - 8, b + 3, 2.8));
+    for (const o of KM.obj) {
+      const ox = o.x - cx;
+      if (ox < -90 || ox > VW + 90) continue;
+      if ("gate" === o.k) {
+        const [a, b] = kmGapY(o);
+        (circ(ox + 8, a - 3, 2.8), circ(ox + o.w - 8, a - 3, 2.8), circ(ox + 8, b + 3, 2.8), circ(ox + o.w - 8, b + 3, 2.8));
+      } else if ("laser" === o.k) {
+        const s = kmLaserSt(o);
+        ((ctx.fillStyle = "#FF6AB0"), (ctx.globalAlpha = 2 === s ? 0.85 : 1 === s ? 0.45 : 0.18), ctx.fillRect(ox - 1.5, 30, 3, VH - 80), (ctx.globalAlpha = 1));
+        ctx.fillStyle = KM_SECT[KM.sec].glow;
+      } else if ("planet" === o.k || "hole" === o.k) {
+        ((ctx.strokeStyle = "hole" === o.k ? "rgba(200,140,255,.55)" : "rgba(255,255,255,.4)"), (ctx.lineWidth = 1.5), ctx.setLineDash([4, 6]), ctx.beginPath(), ctx.arc(ox, o.f * VH, o.r, 0, 2 * Math.PI), ctx.stroke(), ctx.setLineDash([]));
+      } else if ("junk" === o.k) {
+        const [x0, y0, x1, y1] = kmJunkEnds(o);
+        ((ctx.fillStyle = "#FFB46A"), circ(x0 - cx, y0, 3), circ(x1 - cx, y1, 3), (ctx.fillStyle = KM_SECT[KM.sec].glow));
       }
+    }
     ctx.restore();
   }
 }
