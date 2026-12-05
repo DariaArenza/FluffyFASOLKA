@@ -70,9 +70,11 @@ G0 = (300, 280)  # przesunięcie oryginalnych współrzędnych
 GLOWA_TYL = [  # rysowane przed tułowiem? nie – dalsze ucho jest w grupie głowy
     P('ud', 'M 258 176 C 256 128, 268 96, 290 90 C 312 86, 330 110, 334 168 Z'),
 ]
+GLOWA_KSZTALT = 'M 244 274 L 244 236 C 228 216, 224 186, 236 160 C 248 134, 284 128, 336 138 C 376 146, 412 168, 448 194 C 448 206, 438 220, 424 232 C 406 248, 384 264, 358 274 L 362 284 C 322 286, 280 284, 244 274 Z'
 GLOWA = [
     P('f', 'M 244 274 L 244 236 C 228 216, 224 186, 236 160 C 248 134, 284 128, 336 138 C 376 146, 412 168, 448 194 C 448 206, 438 220, 424 232 C 406 248, 384 264, 358 274 L 362 284 C 322 286, 280 284, 244 274 Z'),
-    P('c', 'M 326 266 C 354 256, 382 242, 408 226 C 388 246, 370 260, 358 274 L 362 284 L 348 283 C 344 276, 336 270, 326 266 Z'),
+    # cień pod żuchwą: przycięty do kształtu głowy, więc zawsze idzie po jej konturze
+    P('c', 'M 320 300 L 320 290 C 360 274, 404 242, 448 202 L 470 300 Z', ' clip-path="url(#klip-glowa)"'),
     P('uo', 'M 262 162 C 258 100, 212 50, 170 62 C 134 72, 136 144, 174 182 C 198 206, 234 208, 260 188 Z'),
     P('r', 'M 250 158 C 244 108, 206 66, 174 76 C 146 84, 148 144, 180 174 C 200 192, 230 192, 250 158 Z'),
     P('r', 'M 426 194 C 436 192, 446 194, 449 200 C 449 206, 442 214, 436 214 C 430 212, 426 202, 426 194 Z'),
@@ -325,7 +327,7 @@ def arkusz():
         poza('mina-zla', '13. Mina: zła / zdeterminowana', 1375, 958, R, portret('zle')),
     ]
     return (f'<svg id="biala-mysz" viewBox="0 0 1536 1024" xmlns="http://www.w3.org/2000/svg">'
-            f'<style>{css}</style><rect class="pa" width="1536" height="1024"/>' + ''.join(pozy) + '</svg>')
+            f'<style>{css}</style><defs><clipPath id="klip-glowa"><path d="{GLOWA_KSZTALT}"/></clipPath></defs><rect class="pa" width="1536" height="1024"/>' + ''.join(pozy) + '</svg>')
 
 def strona():
     legenda = ''.join(f'<span><i style="background:{v[0]}"></i>{k} – {v[1]}</span>' for k, v in PALETA.items())
