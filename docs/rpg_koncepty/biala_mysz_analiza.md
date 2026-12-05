@@ -40,3 +40,9 @@ Plik: `biala_mysz_arkusz.html` (799 linii). Oryginał zostaje bez zmian do czasu
 - Poprawione: 1 (głowa z pozy głównej także na czterech łapach), 2, 3, 4, 5 (obie stopy do przodu, noga z udem), 6 (łapka oparta o pas), 7 (3/4 z przodu: widać oba oczy i uszy), 8 (popiersie bez zygzaku, mniejsze dalsze ucho), 9 (łapy na czterech: proste plamki wystające spod brzuszka, jak na 1. arkuszu – decyzja 5.12).
 - Nowy tułów z profilu (pod płaszczem też ten sam). Ekwipunek pozy głównej bez zmian.
 - Do oceny: kształt tyłu, oczy z przodu, tułów z profilu.
+
+## Podział pracy nad grafiką (ustalone 5.12.2026, na próbę)
+- Wygląd rysuje użytkowniczka w programie wektorowym (np. Inkscape) i wrzuca plik SVG do `docs/rpg_koncepty/`.
+- Claude: porządkuje plik (nazwy części, paleta, punkty zerowe), sprawdza spójność, dzieli na części do gry; drobne poprawki kształtów.
+- Wskazówki do pliku: płaskie wypełnienia bez konturów i efektów, każda część osobno (warstwa/grupa z nazwą: glowa, ucho-blizsze, oko, tulow, ogon…), każda poza w osobnej grupie, zapis jako „Zwykły SVG”.
+- Najpierw test: sama głowa → sprawdzamy, czy obieg działa.
