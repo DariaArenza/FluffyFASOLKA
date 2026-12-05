@@ -147,7 +147,7 @@ function tdMousePower() {
   const [x, y] = TD.L.mouse;
   TD.rings.push({ k: "power", x, y: y - 12, r: 420, t: 0, max: 0.8 });
   for (const e of TD.enemies) if (e.hp > 0) {
-    e.freeze = 3;
+    e.freeze = up("td_bub") ? 4.5 : 3; // ulepszenie wiewiórki (14)
     tdFx(e.x, e.y, "#DFF6FF", 5, true);
   }
   try {

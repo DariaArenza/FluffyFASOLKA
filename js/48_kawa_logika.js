@@ -56,11 +56,12 @@ function kwStart(i, o) {
     rt: 0,
     wave: 0,
     waveT: 1.8, // odliczanie do następnej fali
-    pl: { x: VW / 2, y: VH - 160, tx: VW / 2, ty: VH - 160, hp: KW_HP, lv: 1, inv: 0, shield: 0, sugar: 0, dbl: 0, mill: 0, turbo: 0, fireT: 0.4, tilt: 0, vx: 0 },
+    pl: { x: VW / 2, y: VH - 160, tx: VW / 2, ty: VH - 160, hp: KW_HP, lv: up("kw_gun") ? 2 : 1, inv: 0, shield: up("kw_shield") ? 1 : 0, sugar: 0, dbl: 0, mill: 0, turbo: 0, fireT: 0.4, tilt: 0, vx: 0 },
     beans: 0, // ziarna do następnego poziomu broni
     maxB: 0, // ziarna zebrane na najwyższym poziomie (co KW_MAXBEANS = ser)
     ch: 0, // ser zebrany w tym etapie
-    pow: KW_POW0,
+    pow: KW_POW0 + (up("kw_pow") ? 1 : 0), // ulepszenia wiewiórki (UPGS_B w 14)
+    pow0: KW_POW0 + (up("kw_pow") ? 1 : 0),
     lost: 0, // stracone serca
     kills: 0,
     en: [],

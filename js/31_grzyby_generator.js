@@ -59,7 +59,7 @@ function glReset() {
     evLast: "",
     cg: 0,
     shop: [],
-    shield: 0,
+    shield: up("gl_shield") ? 1 : 0, // ulepszenia wiewiórki (UPGS_B w 14)
     jb: 1,
     // statystyki biegu, magnes, duch rekordu (40)
     rt: 0,
@@ -67,7 +67,7 @@ function glReset() {
     gm: 0,
     gold: 0,
     buys: 0,
-    mag: 0,
+    mag: up("gl_mag") ? 1 : 0,
     shopSel: null,
     bestY: null,
     bestX: null,

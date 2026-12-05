@@ -947,6 +947,12 @@
   max-height: none;
   overflow: visible;
 }
+#shopSq {
+  display: block;
+  width: 66px;
+  height: 66px;
+  margin: -4px auto -6px;
+}
 .pbook .rpaper input[type="range"] {
   touch-action: none;
 }
