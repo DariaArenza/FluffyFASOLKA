@@ -19,6 +19,11 @@ const TD_TCOL = {
   wul: "#C8502A",
   gej: "#2F86C6",
   rg: "#D8643A",
+  kc: "#9C3E8E",
+  kg: "#3D84C4",
+  rf: "#D2507F",
+  pn: "#4A8FC8",
+  sg: "#B8821A",
   sy: "#B0509E",
   sk: "#A87812",
 };

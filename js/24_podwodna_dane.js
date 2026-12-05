@@ -406,14 +406,13 @@ const TD_TOWERS = {
     lv8: "gejzer odrzuca też stwory tuż obok",
   },
 };
-// ---------- nowe wieże do budowy (nie łączą się w mutacje – nomix) ----------
+// ---------- nowe wieże do budowy (Muszla syreny i Skarbiec nie łączą się w mutacje – nomix; Rozgwiazda tak) ----------
 // Rozgwiazda – bumerang: rzuca wirującą rozgwiazdę, która leci prosto aż do końca zasięgu i wraca,
 // raniąc po drodze wszystko, przez co przeleci (w obie strony). Kruszy pancerz (shred – o tyle mniej pancerza na stałe).
 TD_TOWERS.rg = {
   n: "Rozgwiazda",
   d: "Bumerang: rzuca wirującą rozgwiazdę, która leci do końca zasięgu i wraca – rani każdego stwora po drodze, tam i z powrotem. Świetna na długich prostych odcinkach trasy.",
   cost: 55,
-  nomix: 1,
   up: [
     [40, 1],
     [65, 2],
@@ -485,6 +484,84 @@ TD_TOWERS.sk = {
   lv3: "złoty pył: +1 moneta za stwora w zasięgu",
   lv5: "odsetki: po fali +2% monet (najwyżej 25)",
   lv8: "złoty pył +2, odsetki 4% (najwyżej 45)",
+};
+// ---------- mutacje Rozgwiazdy (rg + każda wieża, która strzela – razem z dawnymi 15 par) ----------
+const TD_UP_MUT = [
+  [90, 2],
+  [140, 3],
+  [200, 4],
+  [270, 5],
+  [350, 6],
+  [440, 7],
+  [560, 8],
+];
+// Korona cierniowa (rg+rg): pięć rozgwiazd naraz gwiazdą we wszystkie strony (jedna prosto w cel), każda zdziera pancerz
+TD_TOWERS.kc = {
+  n: "Korona cierniowa",
+  d: "Mutacja: kolczasta rozgwiazda rzuca naraz pięć bumerangów we wszystkie strony – świetna w środku zakrętów, gdzie trasa jest dookoła. Każde trafienie zdziera pancerz.",
+  mut: 1,
+  up: TD_UP_MUT.map((u) => u.slice()),
+  dmg: [13, 18, 24, 32, 42, 54, 69, 88],
+  rng: [96, 100, 104, 108, 113, 118, 123, 130],
+  rate: [1.35, 1.28, 1.21, 1.14, 1.08, 1.02, 0.96, 0.9],
+  multi: [5, 5, 5, 5, 5, 5, 5, 5],
+  shred: [1, 1, 1, 1, 1, 1, 1, 2],
+  lv8: "każda rozgwiazda zdziera 2 pancerza",
+};
+// Kryształowa gwiazdka (kr+rg): gwiazdka odbija się od stwora do stwora (każde odbicie trochę słabsze), potem znika
+TD_TOWERS.kg = {
+  n: "Kryształowa gwiazdka",
+  d: "Mutacja: ostra kryształowa gwiazdka odbija się od stwora do stwora – trafia kilka po kolei, zaczynając od tego najbliżej kryształu.",
+  mut: 1,
+  up: TD_UP_MUT.map((u) => u.slice()),
+  dmg: [16, 22, 29, 38, 50, 64, 82, 104],
+  rng: [102, 106, 110, 114, 119, 124, 129, 136],
+  rate: [1, 0.95, 0.9, 0.86, 0.82, 0.78, 0.74, 0.7],
+  chain: [3, 3, 4, 4, 5, 5, 6, 7],
+  shred: [0, 0, 0, 0, 0, 0, 0, 1],
+  lv8: "odbicia nie słabną, a każde trafienie zdziera 1 pancerza",
+};
+// Rafowa gwiazda (ko+rg): bumerang leci do największej grupy, tam wybucha koralowym pyłem (spowalnia) i wraca
+TD_TOWERS.rf = {
+  n: "Rafowa gwiazda",
+  d: "Mutacja: koralowa rozgwiazda leci do największej grupy stworów, rani wszystko po drodze, nad grupą wybucha koralowym pyłem (spowalnia) i wraca.",
+  mut: 1,
+  up: TD_UP_MUT.map((u) => u.slice()),
+  dmg: [12, 17, 23, 30, 40, 51, 66, 84],
+  rng: [94, 98, 102, 106, 111, 116, 121, 128],
+  rate: [1.45, 1.38, 1.31, 1.24, 1.17, 1.1, 1.04, 0.98],
+  spl: [30, 33, 36, 39, 42, 45, 48, 52],
+  kslow: [0.7, 0.67, 0.64, 0.61, 0.58, 0.55, 0.52, 0.48],
+  multi: [1, 1, 1, 1, 1, 1, 1, 2],
+  lv8: "rzuca dwie rozgwiazdy w dwie różne grupy",
+};
+// Pienista gwiazda (ba+rg): bumerang z piany – każdy trafiony stwór zwalnia i dostaje więcej obrażeń od wszystkich wież
+TD_TOWERS.pn = {
+  n: "Pienista gwiazda",
+  d: "Mutacja: rozgwiazda z piany – bumerang, który prawie nie rani, ale każdy trafiony stwór (tam i z powrotem) zwalnia i dostaje więcej obrażeń od wszystkich wież.",
+  mut: 1,
+  up: TD_UP_MUT.map((u) => u.slice()),
+  dmg: [7, 10, 13, 17, 22, 28, 36, 46],
+  rng: [96, 100, 104, 108, 113, 118, 123, 130],
+  rate: [1.25, 1.19, 1.13, 1.07, 1.02, 0.97, 0.92, 0.87],
+  slow: [0.65, 0.62, 0.59, 0.56, 0.53, 0.5, 0.47, 0.44],
+  sd: [1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.1],
+  weak: [0.15, 0.16, 0.17, 0.18, 0.2, 0.22, 0.24, 0.26],
+  multi: [1, 1, 1, 1, 1, 1, 1, 2],
+  lv8: "rzuca dwie pieniste rozgwiazdy naraz",
+};
+// Spadająca gwiazda (rg+st): na całej mapie gwiazda spada z góry na najsilniejszego stwora – wybuch i mocne kruszenie pancerza
+TD_TOWERS.sg = {
+  n: "Spadająca gwiazda",
+  d: "Mutacja: na całej mapie z góry spada gwiazda na najsilniejszego stwora – wybuch rani też stwory obok, a trafiony traci dużo pancerza (na stałe, więc inne wieże też go łatwiej ranią).",
+  mut: 1,
+  up: TD_UP_MUT.map((u) => u.slice()),
+  dmg: [44, 62, 84, 110, 145, 186, 238, 305],
+  rng: [TD_ALL, TD_ALL, TD_ALL, TD_ALL, TD_ALL, TD_ALL, TD_ALL, TD_ALL],
+  rate: [2.3, 2.2, 2.1, 2, 1.9, 1.8, 1.7, 1.6],
+  blast: [24, 26, 28, 30, 33, 36, 39, 42],
+  shred: [2, 2, 2, 3, 3, 3, 3, 4],
+  lv8: "wybuch zdziera pancerz także stworom obok",
 };
 // Wieże do zbudowania na pustym kręgu (mutacje powstają tylko z łączenia).
 // Pierwsze cztery to wewnętrzny łuk menu budowy, reszta – zewnętrzny (tdArc w 27).
@@ -577,8 +654,11 @@ function tdAddEn(n) {
 }
 const TD_MERGE = 8,
   TD_MERGE_D = 150,
-  // Każda para daje inną mutację. Mutacje z zasięgiem na całą mapę (dia, lm, wul, gej) wymagają Strażnicy.
-  TD_MIX = { "kr+kr": "jez", "kr+st": "dia", "ko+ko": "uk", "ko+kr": "grad", "ba+ba": "wir", "ba+ko": "gab", "st+st": "lm", "ko+st": "wul", "ba+kr": "lod", "ba+st": "gej" };
+  // Każda para daje inną mutację (5 wież, które strzelają → 15 par). Mutacje z zasięgiem na całą mapę (dia, lm, wul, gej, sg) wymagają Strażnicy.
+  TD_MIX = {
+    "kr+kr": "jez", "kr+st": "dia", "ko+ko": "uk", "ko+kr": "grad", "ba+ba": "wir", "ba+ko": "gab", "st+st": "lm", "ko+st": "wul", "ba+kr": "lod", "ba+st": "gej",
+    "rg+rg": "kc", "kr+rg": "kg", "ko+rg": "rf", "ba+rg": "pn", "rg+st": "sg",
+  };
 function tdMixOf(a, b) {
   return TD_MIX[[a, b].sort().join("+")] || null;
 }
