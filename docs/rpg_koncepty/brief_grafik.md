@@ -3,7 +3,7 @@
 ## O co chodzi
 Postać do gry przeglądarkowej (RPG, walka turowa, mapa świata). Biała myszka-poszukiwaczka przygód.
 Potrzebuję **grafiki wektorowej w częściach** – animację robimy w kodzie, więc **nie trzeba rysować klatek animacji**.
-Wzór obecnego wyglądu: `biala_mysz_v2.png` / `biala_mysz.html` (w załączniku) – proporcje i charakter zostają, chodzi o dopracowanie rysunku.
+Wzór obecnego wyglądu: ostatnia strona tego PDF – proporcje i charakter zostają, chodzi o dopracowanie rysunku.
 
 ## Styl
 - Flat, płaskie wypełnienia, **bez konturów**, bez gradientów, cieni rozmytych, filtrów i tekstur.
