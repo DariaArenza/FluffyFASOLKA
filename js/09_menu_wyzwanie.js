@@ -232,6 +232,7 @@ function refreshMenu() {
   try {
     (qRender(), newDots());
   } catch (t) {}
+  typeof bkpCheck === "function" && bkpCheck(); // przypomnienie o kodzie zapisu: 58
 }
 function openMenu(t) {
   ((menuMode = t), clearInput());
@@ -253,6 +254,7 @@ function openMenu(t) {
     ($("rstBtn").style.display = "none"));
 }
 function closeMenu() {
+  typeof bkpHide === "function" && bkpHide();
   ((menuOpen = !1),
     clearInput(),
     ($("menu").style.display = "none"),

@@ -284,19 +284,8 @@ function tdDynamic(f) {
     st = TD.st,
     sc = tdScene();
   for (const v of sc.vines) tdVine(v);
-  // bardzo delikatne refleksy światła na podestach, wolno wędrujące (w Prozurze kaustyka na piasku – 26h)
-  if (L.look === "pz") tdPzCaustics(sc);
-  else for (const [x0, x1, y] of sc.bands) {
-    ctx.save();
-    rr(Math.max(x0, -10), y - 22, Math.min(x1, TD_W + 10) - Math.max(x0, -10), 37, 8);
-    ctx.clip();
-    ctx.fillStyle = "rgba(255,255,255,.07)";
-    for (let i = 0; i < 4; i++) {
-      const f = (i * 0.29 + 0.012 * T + y * 0.0013) % 1;
-      ell(x0 + (x1 - x0) * f, y - 4 + 9 * Math.sin(0.5 * T + i * 1.7), 16 + 6 * Math.sin(0.7 * T + i), 6, 0.2 * Math.sin(0.4 * T + i));
-    }
-    ctx.restore();
-  }
+  // refleksy światła (kaustyka) na wierzchu podestów, bez trasy – na każdej mapie w jej kolorze (tdPzCaustics w 26h, TDC.caus)
+  tdPzCaustics(sc);
   // prądy i bąbelki na aktywnej trasie
   const pz = TD.L.look === "pz";
   for (const e of tdEdges()) {
@@ -440,7 +429,7 @@ function tdChip(x, y, w, ico, txt) {
 function tdHUD() {
   tdChip(10, 10, 62, "heart", String(TD.lives));
   tdChip(78, 10, 76, "coin", String(TD.coins));
-  // licznik energii jest przyciskiem: „+” otwiera wymianę monet na ◆ (tdSwapEn w 25)
+  // licznik energii jest przyciskiem: „+” otwiera wymianę monet na ◆ (tdSwapEn w 25b)
   tdChip(160, 10, 100, "en", TD.en + "/" + TD_EN_MAX);
   if (TD.mode === "build" || TD.mode === "wave") {
     const can = TD.en < TD_EN_MAX && TD.coins >= tdSwapCost();
