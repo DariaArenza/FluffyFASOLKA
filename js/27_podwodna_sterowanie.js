@@ -23,6 +23,11 @@ function tdTowerStats(k, lv) {
       wul: () => `Obrażenia ${v("dmg")} w obszarze ${v("spl")} + oparzenie ${v("poi")}/s co ${v("rate")} s · zasięg: ${rg()}`,
       gej: () => `Obrażenia ${v("dmg")} co ${v("rate")} s · odrzuca o ${v("kb")} · zasięg: ${rg()}`,
       rg: () => `${v("multi") > 1 ? v("multi") + " rozgwiazdy" : "Rozgwiazda"} po ${v("dmg")} obrażeń tam i z powrotem co ${v("rate")} s · zasięg ${v("rng")}` + (v("shred") ? ` · zdziera ${v("shred")} pancerza` : ""),
+      kc: () => `${v("multi")} rozgwiazd we wszystkie strony po ${v("dmg")} obrażeń tam i z powrotem co ${v("rate")} s · zasięg ${v("rng")} · zdziera ${v("shred")} pancerza`,
+      kg: () => `Obrażenia ${v("dmg")} co ${v("rate")} s · odbija się od ${v("chain")} stworów` + (lv >= TD_LVM - 1 ? " bez osłabienia" : " (każde odbicie −15%)") + ` · zasięg ${v("rng")}`,
+      rf: () => `${v("multi") > 1 ? v("multi") + " rozgwiazdy" : "Rozgwiazda"} po ${v("dmg")} obrażeń po drodze i w wybuchu ${v("spl")} co ${v("rate")} s · spowalnia o ${pc(v("kslow"))}% · zasięg ${v("rng")}`,
+      pn: () => `${v("multi") > 1 ? v("multi") + " rozgwiazdy" : "Rozgwiazda"} po ${v("dmg")} obrażeń co ${v("rate")} s · spowalnia o ${pc(v("slow"))}% na ${v("sd")} s · +${Math.round(100 * v("weak"))}% obrażeń od wszystkich wież · zasięg ${v("rng")}`,
+      sg: () => `Obrażenia ${v("dmg")} co ${v("rate")} s · wybuch ${v("blast")} · zdziera ${v("shred")} pancerza · zasięg: ${rg()}`,
       sy: () => `Wieże w zasięgu ${v("rng")} strzelają o ${Math.round(100 * v("haste"))}% częściej` + (v("srng") ? ` · sięgają o ${Math.round(100 * v("srng"))}% dalej` : "") + (v("amp") ? ` · +${Math.round(100 * v("amp"))}% obrażeń` : "") + (lv >= TD_LVM - 1 ? " · przebijają pancerz" : ""),
       sk: () => `Po każdej fali +${v("pay")} monet` + (v("dust") ? ` · +${v("dust")} za stwora pokonanego w zasięgu ${v("rng")}` : "") + (v("int") ? ` · odsetki ${tdNum(100 * v("int"))}% monet (najwyżej ${v("imax")})` : ""),
     }[k];

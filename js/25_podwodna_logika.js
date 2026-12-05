@@ -360,13 +360,13 @@ function tdFire(w) {
     spl = T0.spl ? tdStat(w, "spl") : 0,
     score = (e) => {
       const prog = e.d / e.route.len;
-      if (w.k === "st" || w.k === "dia") return e.hp + prog;
+      if (w.k === "st" || w.k === "dia" || w.k === "sg") return e.hp + prog;
       if (spl) {
         let n = 0;
         for (const o of TD.enemies) if (o.hp > 0 && Math.hypot(o.x - e.x, o.y - e.y) < spl) n++;
         return n + prog;
       }
-      if (w.k === "ba") return (e.slow > 0 ? 0 : 2) + prog;
+      if (w.k === "ba" || w.k === "pn") return (e.slow > 0 ? 0 : 2) + prog;
       return prog;
     };
   // Stwory, które i tak zginą od pocisków już w locie (e.pend), wybierane są dopiero na końcu – bez marnowania strzałów
@@ -377,14 +377,39 @@ function tdFire(w) {
   w.aim = Math.atan2(target.y - ty, target.x - tx);
   w.anim = 1;
   const dmg = tdStat(w, "dmg");
-  if (w.k === "rg") {
-    // Rozgwiazda: kilka rozgwiazd wachlarzem (środkowa prosto w cel); każda leci do końca zasięgu i wraca
-    const n = tdStat(w, "multi"),
-      a0 = Math.atan2(target.y - (ty - 6), target.x - tx);
-    for (let i = 0; i < n; i++) {
-      const a = a0 + (i - (n - 1) / 2) * 0.32;
-      TD.shots.push({ k: "rg", boom: 1, x: tx, y: ty - 6, ox: tx, oy: ty - 6, vx: Math.cos(a), vy: Math.sin(a), out: range + 8, back: 0, sp: 250, src: w, dmg, shred: tdStat(w, "shred"), hit: [] });
-    }
+  if (w.k === "rg" || w.k === "kc" || w.k === "rf" || w.k === "pn") {
+    // Bumerangi: Rozgwiazda – kilka wachlarzem (środkowa prosto w cel), każda leci do końca zasięgu i wraca;
+    // Korona cierniowa – gwiazdą we wszystkie strony; Rafowa gwiazda – do grupy (tam wybucha) i z powrotem;
+    // Pienista gwiazda – jak Rozgwiazda, ale spowalnia i osłabia trafione stwory
+    const k = w.k,
+      n = tdStat(w, "multi"),
+      sy = ty - 6,
+      T1 = TD_TOWERS[k],
+      boom = (t, a) =>
+        TD.shots.push({
+          k, boom: 1, x: tx, y: sy, ox: tx, oy: sy, vx: Math.cos(a), vy: Math.sin(a), back: 0, sp: k === "kc" ? 230 : 250, src: w, dmg, hit: [],
+          out: k === "rf" ? Math.max(30, Math.min(range + 8, Math.hypot(t.x - tx, t.y - sy))) : range + 8,
+          shred: T1.shred ? tdStat(w, "shred") : 0,
+          spl, ks: k === "rf" ? tdStat(w, "kslow") : 0,
+          slow: k === "pn" ? tdStat(w, "slow") : 0, sd: T1.sd ? tdStat(w, "sd") : 1, weak: k === "pn" ? tdStat(w, "weak") : 0,
+        }),
+      a0 = Math.atan2(target.y - sy, target.x - tx);
+    if (k === "kc") for (let i = 0; i < n; i++) boom(target, a0 + (i * 2 * Math.PI) / n);
+    else if (k === "rf") {
+      // każda kolejna Rafowa gwiazda leci do innej grupy (dalej od już wybranych)
+      const picked = [target];
+      for (const [, e] of cand) {
+        if (picked.length >= n) break;
+        if (picked.every((o) => Math.hypot(o.x - e.x, o.y - e.y) > spl)) picked.push(e);
+      }
+      for (const t of picked) boom(t, Math.atan2(t.y - sy, t.x - tx));
+    } else for (let i = 0; i < n; i++) boom(target, a0 + (i - (n - 1) / 2) * 0.32);
+  } else if (w.k === "kg") {
+    // Kryształowa gwiazdka: odbija się od stwora do stwora (tdUpdShots)
+    tdShot({ k: "kg", x: tx, y: ty - 6, tgt: target, src: w, sp: 360, dmg, hops: tdStat(w, "chain") - 1, hit: [], shred: tdStat(w, "shred"), full: master });
+  } else if (w.k === "sg") {
+    // Spadająca gwiazda: spada z góry na cel (śledzi go), wybucha przy trafieniu
+    tdShot({ k: "sg", fall: 1, x: target.x, y: target.y - 230, tgt: target, src: w, t: 0, dur: 0.5, dmg, bl: tdStat(w, "blast"), shred: tdStat(w, "shred"), full: master });
   } else if (w.k === "kr" || w.k === "jez") {
     // Kryształowa: od 3. poziomu strzela w kilka stworów naraz; Kryształowy jeżowiec – od razu w kilka
     const n = tdStat(w, "multi");
@@ -480,7 +505,7 @@ function tdFire(w) {
     tdFx(ex, ey, crit ? "#FFE79A" : "#FFF3C4", crit ? 14 : 9);
     if (crit) tdText(target.x, target.y - 16, "×2", "#FFE07A");
   }
-  tdSfx({ dia: "kr", lod: "kr", jez: "kr", uk: "ko", grad: "ko", gab: "ko", wul: "ko", lm: "st", gej: "slow", rg: "rg" }[w.k] || w.k);
+  tdSfx({ dia: "kr", lod: "kr", jez: "kr", uk: "ko", grad: "ko", gab: "ko", wul: "ko", lm: "st", gej: "slow", rg: "rg", kc: "rg", rf: "rg", pn: "rg", kg: "kr", sg: "st" }[w.k] || w.k);
   return true;
 }
 // Pocisk w jeden cel: zapamiętuje obrażenia „w drodze”, żeby inne wieże nie celowały w stwora, który i tak zginie
@@ -496,7 +521,21 @@ function tdUpdShots(dt) {
       if (!s.back) {
         s.x += s.vx * step;
         s.y += s.vy * step;
-        if (Math.hypot(s.x - s.ox, s.y - s.oy) >= s.out) (s.back = 1), (s.hit = []);
+        if (Math.hypot(s.x - s.ox, s.y - s.oy) >= s.out) {
+          s.back = 1;
+          s.hit = [];
+          // Rafowa gwiazda: nad grupą wybucha koralowym pyłem (rani i spowalnia stwory wokół)
+          if (s.k === "rf") {
+            for (const e of TD.enemies)
+              if (e.hp > 0 && Math.hypot(e.x - s.x, e.y - s.y) < s.spl) {
+                tdHit(e, s.dmg, false, false, s.src);
+                if (e.hp > 0) tdSlow(e, s.ks, s.sd);
+              }
+            TD.rings.push({ k: "spl", x: s.x, y: s.y, r: s.spl, t: 0, max: 0.35, c: 0 });
+            tdFx(s.x, s.y, "#F7A8C9", 6);
+            tdSfx("spl");
+          }
+        }
       } else {
         const dx = s.ox - s.x,
           dy = s.oy - s.y,
@@ -512,7 +551,9 @@ function tdUpdShots(dt) {
         if (e.hp > 0 && !s.hit.includes(e) && Math.hypot(e.x - s.x, e.y - s.y) < 8 + 0.6 * TD_EN[e.t].r) {
           s.hit.push(e);
           tdHit(e, s.dmg, false, false, s.src, s.shred);
-          tdFx(e.x, e.y, "#FFB38A", 3);
+          // Pienista gwiazda: trafiony stwór zwalnia i dostaje więcej obrażeń od wszystkich wież
+          if (s.slow && e.hp > 0) tdSlow(e, s.slow, s.sd), (e.wk = Math.max(e.wk || 0, s.sd)), (e.wkF = Math.max(e.wkF || 0, s.weak));
+          tdFx(e.x, e.y, { kc: "#E79AD6", rf: "#F7A8C9", pn: "#E6F7FF" }[s.k] || "#FFB38A", 3);
         }
       continue;
     }
@@ -546,6 +587,47 @@ function tdUpdShots(dt) {
     const dx = e.x - s.x,
       dy = e.y - s.y,
       dist = Math.hypot(dx, dy);
+    if (s.fall) {
+      // Spadająca gwiazda: spada pionowo nad celem i wybucha – kruszy pancerz celu (mistrz – także stworów obok)
+      s.t += dt;
+      const f = Math.min(1, s.t / s.dur);
+      s.x = e.x;
+      s.y = e.y - 230 * (1 - f * f);
+      if (f < 1) continue;
+      s.done = true;
+      e.pend = Math.max(0, (e.pend || 0) - s.dmg);
+      const ex = e.x,
+        ey = e.y;
+      tdHit(e, s.dmg, false, false, s.src, s.shred);
+      for (const o of TD.enemies) if (o !== e && o.hp > 0 && Math.hypot(o.x - ex, o.y - ey) < s.bl) tdHit(o, s.dmg / 2, false, false, s.src, s.full ? s.shred : 0);
+      TD.rings.push({ k: "spl", x: ex, y: ey, r: s.bl, t: 0, max: 0.4, c: "boom" });
+      tdFx(ex, ey, "#FFE79A", 12);
+      tdSfx("spl");
+      continue;
+    }
+    if (dist < 6 + TD_EN[e.t].r * 0.5 && s.k === "kg") {
+      // Kryształowa gwiazdka: trafia i odbija się do najbliższego stwora, którego jeszcze nie trafiła (każde odbicie −15%, mistrz bez strat)
+      e.pend = Math.max(0, (e.pend || 0) - s.dmg);
+      tdHit(e, s.dmg, false, false, s.src, s.shred);
+      tdFx(e.x, e.y, TDC.crysL, 4);
+      s.hit.push(e);
+      let nx = null,
+        nd = 75;
+      if (s.hops > 0)
+        for (const o of TD.enemies) {
+          if (o.hp <= 0 || s.hit.includes(o) || tdInInk(o)) continue;
+          const d = Math.hypot(o.x - e.x, o.y - e.y);
+          if (d < nd) (nd = d), (nx = o);
+        }
+      if (!nx) {
+        s.done = true;
+        continue;
+      }
+      s.hops--;
+      s.tgt = nx;
+      if (!s.full) s.dmg *= 0.85;
+      continue;
+    }
     if (dist < 6 + TD_EN[e.t].r * 0.5) {
       s.done = true;
       e.pend = Math.max(0, (e.pend || 0) - s.dmg);

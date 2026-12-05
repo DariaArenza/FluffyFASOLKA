@@ -82,6 +82,7 @@ function tdDrawRange() {
 }
 function tdDrawShots() {
   for (const s of TD.shots) {
+    if (tdGwShot(s)) continue; // pociski mutacji Rozgwiazdy (26i)
     if (s.k === "rg") {
       // wirująca rozgwiazda z lekką smugą
       ctx.fillStyle = "rgba(255,190,150,.35)";

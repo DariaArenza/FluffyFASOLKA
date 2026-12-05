@@ -4,6 +4,7 @@
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 function tdTowerNew(w, x, y, k, lv, anim, charge, t, p) {
   if (k === "rg" || k === "sy" || k === "sk") return tdTowerNew2(w, x, y, k, lv, anim, charge, t, p);
+  if (TD_GW[k]) return tdTowerGw(w, x, y, k, lv, anim, charge, t, p); // mutacje Rozgwiazdy (26i)
   if (k === "jez") {
     // Kryształowy jeżowiec: ciemnofioletowa kula z kryształowymi kolcami dookoła
     tdPlinth(x, y, "#5E52A8", "#8A80CC");
