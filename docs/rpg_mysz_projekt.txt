@@ -763,6 +763,13 @@ GRAFIKI KONCEPCYJNE DO PRZYGOTOWANIA (kolejność):
 8. Nastrój: Szara Mgła, Szczur Mglarz, sylwetka Kota Mruka.
 Pliki do folderu docs/rpg_koncepty/ (PNG, pion).
 
+PROPOZYCJA — STYL POSTACI (czeka na decyzję): myszy w kształcie
+fasolki (zwarta sylwetka, głowa zlana z tułowiem, ok. 1/3 wzrostu,
+duże uszy). Jedno ciało bazowe dla wszystkich; klasy różnią się
+kolorem futra, strojem, nakryciem głowy i bronią. Powagę dają stroje,
+kolory, pozy, przeciwnicy i fabuła, nie proporcje. Na mały ekran:
+większe oczy, większe łapki trzymające broń, krótszy ogon.
+
 NASTĘPNY KROK: akceptacja szkicu świata, potem system bohaterów
 (sekcja 26 E/F), potem dokładny model walki (26 C/D) i Poligon.
 
