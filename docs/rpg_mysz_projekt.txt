@@ -779,14 +779,14 @@ docs/rpg_koncepty/biala_mysz_analiza.md.
 Nowy wzorzec w budowie: docs/rpg_koncepty/biala_mysz.html (z generatora
 biala_mysz_gen.py). Stary arkusz zostaje jako odniesienie.
 
-NASTĘPNY KROK: akceptacja szkicu świata i bohaterów startowych
-(sekcja 30), potem system bohaterów (sekcja 26 E/F), potem dokładny model walki (26 C/D) i Poligon.
+NASTĘPNY KROK: akceptacja szkicu świata, potem system bohaterów (sekcja 26 E/F), potem dokładny model walki (26 C/D) i Poligon.
 
 ============================================================ 30.
-BOHATEROWIE STARTOWI — PROPOZYCJA (5.12.2026, czat 4)
+BOHATEROWIE STARTOWI — USTALONE (5.12.2026, czat 4)
 ============================================================
 
-PROPOZYCJA (do akceptacji, liczby do strojenia na Poligonie):
+USTALONE: bohaterowie, imiona, kolory futra, mag lukru, model energii,
+zależność pasywnych od pozycji. Liczby do strojenia na Poligonie.
 
 ZASADY WSPÓLNE
 - Wszyscy startowi mają rzadkość Zwykły – pokazują zasadę z sekcji 13
@@ -864,8 +864,13 @@ SYNERGIA DRUŻYNY STARTOWEJ: Bruno prowokuje i osłania → Lukrecja
 oblepia i zamraża → Pestka namierza i strzela w zamrożonych → Igiełka
 dobija słabych lub skacze w tylną linię → Rumianka leczy i oczyszcza.
 
-DO ZATWIERDZENIA: imiona i kolory futra; lukier zamiast zwykłego lodu
-u Maga; model energii; czy pasywne zależą od pozycji (26 D).
+USTALONE — PASYWNE ZALEŻĄ OD POZYCJI (26 D, częściowo):
+- Pasywna działa w pełni w „swojej” linii, w drugiej linii za połowę
+  (Bruno: przód; Lukrecja, Pestka, Rumianka: tył).
+- Igiełka ma dwa warianty: z przodu +10% szansy na krytyk, z tyłu
+  +10% uniku (pierwszy atak krytyczny działa zawsze).
+- Pozostałe pytania z 26 D (stały układ 2+3, inne formacje, wpływ
+  pozycji na zwykłe ataki) nadal otwarte.
 
 ============================================================ KONIEC
 DOKUMENTU ============================================================
