@@ -782,12 +782,13 @@ function tdPzPlanks(e) {
     }
   }
 }
-// Bordowy chodnik na odcinku z prądem „+” (reszta trasy to deski – tdPzPlanks): gładki, z cienką różową nitką przy brzegach
+// Chodniki na odcinkach z prądem (reszta trasy to deski – tdPzPlanks): „+” bordowy (szybciej), „-” turkusowy (wolniej);
+// gładkie, z cienką jasną nitką przy brzegach
 function tdPzCarpet(e) {
   const len = Math.abs(e.b[0] - e.a[0]),
     xa = Math.min(e.a[0], e.b[0]),
     y = e.a[1] - 1.5; // środek wierzchu drogi (szer. 20)
-  ctx.fillStyle = "rgba(246,160,170,.4)";
+  ctx.fillStyle = e.k === "-" ? "rgba(170,240,230,.4)" : "rgba(246,160,170,.4)";
   ctx.fillRect(xa + 2, y - 5.6, len - 4, 0.9);
   ctx.fillRect(xa + 2, y + 4.7, len - 4, 0.9);
 }
