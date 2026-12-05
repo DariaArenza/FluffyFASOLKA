@@ -58,21 +58,8 @@ function kmPillar(o, y0, y1, d, S) {
   let [yy, hh] = box(104, 120);
   ((ctx.fillStyle = c[1]), rr(x0 - 1, yy, w + 2, hh, 6), ctx.fill(), (ctx.fillStyle = c[0]), rr(x0 - 1, yy, w + 2, hh * 0.55, 5), ctx.fill());
   ((ctx.fillStyle = S.glow), rr(cx - 12, yy + hh / 2 - 2, 24, 4, 2), ctx.fill());
-  // Stacja orbitalna: migające lampki pozycyjne na końcach kołnierza
-  if (4 === si) {
-    const on = CALM || Math.sin(5 * KM.t + o.num) > -0.3;
-    ((ctx.fillStyle = "#FF6F8E"), (ctx.globalAlpha = on ? 1 : 0.35), circ(x0 + 2, yy + hh / 2, 3), (ctx.fillStyle = "#7CF2B0"), circ(x0 + w - 2, yy + hh / 2, 3), (ctx.globalAlpha = 1));
-  }
-  // kryształki na kołnierzu (co któryś filar): różowe na Księżycowej orbicie, lodowe w Pierścieniach olbrzyma
-  const kr = r();
-  if ((0 === si && kr < 0.4) || (3 === si && kr < 0.7)) {
-    const kx = x0 + w - 8,
-      ky = d < 0 ? yy : yy + hh,
-      KC = 3 === si ? ["#BFE8FF", "#E8F8FF", "#8FCDF2"] : ["#F59AD8", "#FFC8EC", "#E880C8"];
-    for (const [dx, h, a, col] of [[0, 18, 0.2, KC[0]], [-8, 13, -0.25, KC[1]], [7, 11, 0.6, KC[2]]]) {
-      (ctx.save(), ctx.translate(kx + dx, ky), ctx.rotate(a + (d < 0 ? 0 : Math.PI)), (ctx.fillStyle = col), ctx.beginPath(), ctx.moveTo(-4, 0), ctx.lineTo(0, -h), ctx.lineTo(4, 0), ctx.closePath(), ctx.fill(), (ctx.fillStyle = "rgba(255,255,255,.45)"), ctx.beginPath(), ctx.moveTo(-1.5, -2), ctx.lineTo(0, -h + 3), ctx.lineTo(0.8, -2), ctx.fill(), ctx.restore());
-    }
-  }
+  // ozdoby kołnierza w temacie sektora (62b)
+  kmCollarDeco(si, x0, w, d < 0 ? yy : yy + hh, yy + hh / 2, d, o.num, r());
   // szklana rura z kryształem
   [yy, hh] = box(50, 104);
   ((ctx.fillStyle = "rgba(150,215,255,.38)"), rr(x0 + 9, yy, w - 18, hh, 6), ctx.fill(), (ctx.strokeStyle = "rgba(220,245,255,.8)"), (ctx.lineWidth = 1.5), ctx.stroke());
@@ -95,107 +82,6 @@ function kmPillar(o, y0, y1, d, S) {
     bl = CALM ? 1 : 0.75 + 0.25 * Math.sin(4 * KM.t + o.num);
   ((ctx.fillStyle = S.glow), (ctx.globalAlpha = 0.3 * bl), rr(x0 - 3, ly - 4, w + 6, 14, 7), ctx.fill(), (ctx.globalAlpha = 1), rr(x0 + 4, ly, w - 8, 6, 3), ctx.fill());
   ((ctx.fillStyle = "rgba(255,255,255,.7)"), rr(x0 + 10, ly + 1.5, w * 0.3, 2, 1), ctx.fill());
-}
-// ozdoby trzonu filara – każdy sektor inne (tylko na trzonie, z dala od luki: t ≥ 135, wystają w bok najwyżej ~16 px)
-function kmPillarDeco(si, x0, w, Y, d, num, bh) {
-  if (bh <= 0) return;
-  const cx = x0 + w / 2,
-    tMax = 120 + bh,
-    r = rng(977 * num + (d < 0 ? 3 : 11)),
-    T0 = CALM ? 0 : KM.t;
-  r();
-  if (1 === si) {
-    // Pas asteroid: skałki z kraterami przyklejone do trzonu (na zmianę z obu stron)
-    for (let k = 0, t = 145 + 25 * r(); k < 5 && t < tMax; k++, t += 85 + 35 * r()) {
-      const sd = k % 2 ? 1 : -1,
-        sx = sd > 0 ? x0 + w - 2 : x0 + 2,
-        y = Y(t),
-        R = 12 + 5 * r();
-      ((ctx.fillStyle = "#8D7CB8"), circ(sx, y, R), circ(sx + sd * 6, y + 5, R * 0.75), circ(sx - sd * 3, y - 7, R * 0.55));
-      ((ctx.fillStyle = "#B9AADC"), circ(sx - R * 0.2, y - R * 0.3, R * 0.68));
-      ((ctx.fillStyle = "#DCD0F4"), circ(sx - R * 0.42, y - R * 0.5, R * 0.22));
-      ((ctx.fillStyle = "#6F5F9C"), circ(sx + sd * R * 0.35, y + R * 0.15, R * 0.28), circ(sx - R * 0.15, y + R * 0.45, R * 0.18), circ(sx + R * 0.1, y - R * 0.55, R * 0.14));
-    }
-  } else if (2 === si) {
-    // Mgławica: pastelowa wstęga owinięta wokół trzonu i iskierki
-    for (const [col, ph, lw] of [["rgba(255,168,216,.75)", 0, 5], ["rgba(150,226,240,.7)", Math.PI, 4]]) {
-      ((ctx.strokeStyle = col), (ctx.lineWidth = lw), (ctx.lineCap = "round"), ctx.beginPath());
-      for (let t = 135; t <= Math.min(tMax, 560); t += 6) {
-        const x = cx + Math.sin(0.035 * t + ph + 0.6 * T0) * (w / 2 + 4);
-        t === 135 ? ctx.moveTo(x, Y(t)) : ctx.lineTo(x, Y(t));
-      }
-      (ctx.stroke(), (ctx.lineCap = "butt"));
-    }
-    for (let k = 0, t = 170; k < 4 && t < tMax; k++, t += 90) {
-      const tw = CALM ? 1 : 0.6 + 0.4 * Math.sin(3 * KM.t + k + num);
-      ((ctx.globalAlpha = tw), kmStar(cx + (k % 2 ? 1 : -1) * (w / 2 + 9), Y(t + 30 * r()), 4, "#FFF0FA"), (ctx.globalAlpha = 1));
-    }
-  } else if (3 === si) {
-    // Pierścienie olbrzyma: przechylone lodowe pierścienie wokół trzonu z soplami
-    for (let t = 160; t < Math.min(tMax, 600); t += 105) {
-      const y = Y(t),
-        R = w / 2 + 15;
-      ((ctx.strokeStyle = "rgba(160,215,250,.55)"), (ctx.lineWidth = 5), ctx.beginPath(), ctx.ellipse(cx, y, R, 7, -0.12, Math.PI + 0.25, 2 * Math.PI - 0.25), ctx.stroke());
-      ((ctx.strokeStyle = "#BFE8FF"), (ctx.lineWidth = 6), ctx.beginPath(), ctx.ellipse(cx, y, R, 7, -0.12, -0.1, Math.PI + 0.1), ctx.stroke());
-      ((ctx.strokeStyle = "#F2FBFF"), (ctx.lineWidth = 2), ctx.beginPath(), ctx.ellipse(cx, y - 1, R, 7, -0.12, 0.35, 2.7), ctx.stroke());
-      ctx.fillStyle = "#DDF3FF";
-      for (const fx of [-0.55, -0.15, 0.3, 0.65]) {
-        const ix = cx + fx * R,
-          iy = y + 7 * Math.sqrt(1 - fx * fx) + 1,
-          ih = 5 + 5 * ((fx + 1) % 0.37) * 3;
-        (ctx.beginPath(), ctx.moveTo(ix - 2.2, iy - 1), ctx.lineTo(ix, iy + ih), ctx.lineTo(ix + 2.2, iy - 1), ctx.closePath(), ctx.fill());
-      }
-    }
-  } else if (4 === si) {
-    // Stacja orbitalna: skrzydła paneli słonecznych, okrągłe iluminatory i antena-talerz
-    let t = 150 + 20 * r();
-    for (let k = 0; k < 3 && t < tMax; k++, t += 120 + 30 * r()) {
-      const y = Y(t);
-      if (k % 2 === 0) {
-        for (const sg of [-1, 1]) {
-          const px = sg < 0 ? x0 - 20 : x0 + w + 2;
-          ((ctx.fillStyle = "#9F90D8"), ctx.fillRect(sg < 0 ? x0 - 4 : x0 + w - 1, y - 2, 6, 4));
-          ((ctx.fillStyle = "#6E94DE"), rr(px, y - 15, 18, 30, 2.5), ctx.fill());
-          ctx.fillStyle = "#A9CCF7";
-          for (let i = 0; i < 2; i++) for (let j = 0; j < 3; j++) ctx.fillRect(px + 2 + 7.5 * i, y - 13 + 9.5 * j, 6.5, 8);
-          ((ctx.fillStyle = "rgba(255,255,255,.55)"), ctx.fillRect(px + 2, y - 13, 2, 26));
-        }
-      } else {
-        const sx = x0 + w + 1;
-        ((ctx.strokeStyle = "#9F90D8"), (ctx.lineWidth = 2.5), ctx.beginPath(), ctx.moveTo(sx - 2, y), ctx.lineTo(sx + 8, y), ctx.stroke());
-        ((ctx.fillStyle = "#ECE6FC"), ctx.beginPath(), ctx.ellipse(sx + 10, y, 5, 12, 0, -Math.PI / 2, Math.PI / 2), ctx.fill());
-        ((ctx.fillStyle = "#C9BCF0"), ctx.beginPath(), ctx.ellipse(sx + 10, y, 2, 12, 0, -Math.PI / 2, Math.PI / 2), ctx.fill());
-        ((ctx.strokeStyle = "#9F90D8"), (ctx.lineWidth = 1.5), ctx.beginPath(), ctx.moveTo(sx + 10, y), ctx.lineTo(sx + 19, y), ctx.stroke());
-        ((ctx.fillStyle = "#FF6F8E"), circ(sx + 19, y, 2.4));
-      }
-      // iluminator na trzonie
-      const py = Y(t + 55);
-      ((ctx.fillStyle = "#9F90D8"), circ(cx - 3, py, 7), (ctx.fillStyle = "#9FDCF5"), circ(cx - 3, py, 5), (ctx.fillStyle = "rgba(255,255,255,.7)"), circ(cx - 5, py - 2, 1.6));
-    }
-  } else if (5 === si) {
-    // Horyzont czarnej dziury: świecące runy na trzonie i ciemne odłamki krążące obok
-    const pul = CALM ? 0.9 : 0.7 + 0.3 * Math.sin(2.5 * KM.t + num);
-    for (let t = 150, k = 0; t < Math.min(tMax, 640); t += 62, k++) {
-      const y = Y(t),
-        g = (num + k) % 3,
-        rx = cx - 3;
-      ((ctx.fillStyle = "#3A2A6E"), (ctx.globalAlpha = 0.55), rr(rx - 10, y - 11, 20, 22, 5), ctx.fill());
-      ((ctx.fillStyle = "#C88AFF"), (ctx.globalAlpha = 0.3 * pul), circ(rx, y, 13));
-      ((ctx.globalAlpha = pul), (ctx.strokeStyle = "#E2B8FF"), (ctx.lineWidth = 2.4), (ctx.lineCap = "round"), ctx.beginPath());
-      0 === g ? (ctx.moveTo(rx - 6, y - 7), ctx.lineTo(rx, y + 7), ctx.lineTo(rx + 6, y - 7)) : 1 === g ? (ctx.arc(rx, y, 6, 0.5, 5.8), ctx.moveTo(rx, y - 8), ctx.lineTo(rx, y + 8)) : (ctx.moveTo(rx - 7, y), ctx.lineTo(rx + 7, y), ctx.moveTo(rx - 4, y - 7), ctx.lineTo(rx + 4, y + 7));
-      (ctx.stroke(), (ctx.globalAlpha = 1), (ctx.lineCap = "butt"));
-    }
-    for (let k = 0; k < 3; k++) {
-      const t = 160 + 95 * k + 30 * r();
-      if (t > tMax) break;
-      const a = 0.8 * T0 + 2.1 * k + num,
-        x = cx + Math.cos(a) * (w / 2 + 13),
-        y = Y(t) + 7 * Math.sin(a),
-        S2 = 1.4;
-      ((ctx.fillStyle = "rgba(200,138,255,.35)"), circ(x, y, 9 * S2 * 0.8), (ctx.fillStyle = "#2A1E52"), ctx.beginPath(), ctx.moveTo(x, y - 6 * S2), ctx.lineTo(x + 4 * S2, y), ctx.lineTo(x, y + 6 * S2), ctx.lineTo(x - 4 * S2, y), ctx.closePath(), ctx.fill());
-      ((ctx.fillStyle = "#C88AFF"), ctx.beginPath(), ctx.moveTo(x, y - 6 * S2), ctx.lineTo(x + 4 * S2, y), ctx.lineTo(x + 1, y), ctx.closePath(), ctx.fill());
-    }
-  }
 }
 function kmRecFlag(x) {
   ((ctx.strokeStyle = "rgba(255,226,122,.55)"), (ctx.lineWidth = 2), ctx.setLineDash([6, 6]), ctx.beginPath(), ctx.moveTo(x, 20), ctx.lineTo(x, VH - 30), ctx.stroke(), ctx.setLineDash([]));
