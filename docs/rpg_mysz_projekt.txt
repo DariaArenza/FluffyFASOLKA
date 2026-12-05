@@ -673,5 +673,36 @@ Zachowaj wszystkie ustalone decyzje. Następnym krokiem jest dopracowanie
 świata i fabuły, a potem systemu bohaterów i walki. Nie zaczynaj
 projektu od zera.”
 
+
+============================================================ 28.
+USTALENIA TECHNICZNE (5 grudnia 2026)
+============================================================
+
+USTALONE: Gra RPG powstaje w repozytorium Fasolki (FluffyFASOLKA), w
+osobnym folderze rpg/ z własną stroną rpg/index.html. Wejście przez
+zakładkę „Beta testy” w menu Fasolki. Ten sam adres strony, więc ten
+sam zapis w przeglądarce. Nie zakładamy osobnego repozytorium ani
+osobnej usługi na Renderze. Fasolka to strona statyczna, więc limit
+pamięci serwera jej nie dotyczy: gra działa na telefonie gracza.
+
+USTALONE: Docelowo światy Fasolki i RPG mają się przenikać (np.
+wspólne postacie, nagrody, biomy). Teraz najważniejsze jest, żeby
+prace nad RPG nie zepsuły Fasolki.
+
+ZASADY BEZPIECZEŃSTWA DLA FASOLKI:
+1. Fasolka nie wczytuje żadnych plików z rpg/. Jedyne połączenie to
+   przycisk w zakładce Beta testy.
+2. RPG zapisuje dane tylko pod kluczami fasolka_rpg_… i nie zmienia
+   kluczy Fasolki. Wymiana między grami (gdy światy zaczną się
+   przenikać) tylko przez jedną, wyraźnie opisaną funkcję.
+3. Pliki RPG nie trafiają do listy FILES w głównym sw.js, dopóki RPG
+   jest w becie. Brakujący plik na tej liście psuje tryb offline
+   całej Fasolki. RPG może później dostać własny tryb offline.
+4. RPG ma własne pliki JS i CSS. Może kopiować z Fasolki potrzebne
+   fragmenty (dźwięki, kształty, styl), ale nie zmienia plików
+   Fasolki na potrzeby RPG.
+5. Przed każdym wysłaniem zmian sprawdzenie, że Fasolka startuje bez
+   błędów.
+
 ============================================================ KONIEC
 DOKUMENTU ============================================================
