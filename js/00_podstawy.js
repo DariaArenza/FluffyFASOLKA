@@ -1,7 +1,7 @@
 // 00_podstawy.js — płótno, skalowanie ekranu, jakość grafiki, biomy (BIOMES), paleta kolorów C
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 // Wersja gry widoczna w menu – zawsze ta sama co VERSION w sw.js
-const GAME_VERSION = "fasolka-2.27.2";
+const GAME_VERSION = "fasolka-2.29.0";
 var needFar = !0,
   BI = 0;
 try {
@@ -76,7 +76,7 @@ const BIOMES = [
       hz: "",
     },
     {
-      name: "Kosmiczna orbita",
+      name: "Serowy Księżyc",
       side: "#0E1433",
       menu: "rgba(30,40,100,.62)",
       acc: "#4FA3E0",

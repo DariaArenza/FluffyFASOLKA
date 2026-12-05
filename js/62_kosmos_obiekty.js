@@ -51,18 +51,15 @@ function kmPillar(o, y0, y1, d, S) {
       ((ctx.fillStyle = c[1]), rr(x0 + 1, yy, w - 2, 12, 5), ctx.fill(), (ctx.fillStyle = c[0]), rr(x0 + 1, yy, w - 2, 6, 3), ctx.fill());
     }
   }
+  // ozdoby sektora na trzonie (asteroidy, wstęgi mgławicy, pierścienie, panele, runy)
+  const si = kmSec(o.num - 1) % KM_SECT.length;
+  kmPillarDeco(si, x0, w, Y, d, o.num, bh);
   // kołnierz
   let [yy, hh] = box(104, 120);
   ((ctx.fillStyle = c[1]), rr(x0 - 1, yy, w + 2, hh, 6), ctx.fill(), (ctx.fillStyle = c[0]), rr(x0 - 1, yy, w + 2, hh * 0.55, 5), ctx.fill());
   ((ctx.fillStyle = S.glow), rr(cx - 12, yy + hh / 2 - 2, 24, 4, 2), ctx.fill());
-  // różowe kryształki na kołnierzu (co któryś filar)
-  if (r() < 0.4) {
-    const kx = x0 + w - 8,
-      ky = d < 0 ? yy : yy + hh;
-    for (const [dx, h, a, col] of [[0, 18, 0.2, "#F59AD8"], [-8, 13, -0.25, "#FFC8EC"], [7, 11, 0.6, "#E880C8"]]) {
-      (ctx.save(), ctx.translate(kx + dx, ky), ctx.rotate(a + (d < 0 ? 0 : Math.PI)), (ctx.fillStyle = col), ctx.beginPath(), ctx.moveTo(-4, 0), ctx.lineTo(0, -h), ctx.lineTo(4, 0), ctx.closePath(), ctx.fill(), (ctx.fillStyle = "rgba(255,255,255,.45)"), ctx.beginPath(), ctx.moveTo(-1.5, -2), ctx.lineTo(0, -h + 3), ctx.lineTo(0.8, -2), ctx.fill(), ctx.restore());
-    }
-  }
+  // ozdoby kołnierza w temacie sektora (62b)
+  kmCollarDeco(si, x0, w, d < 0 ? yy : yy + hh, yy + hh / 2, d, o.num, r());
   // szklana rura z kryształem
   [yy, hh] = box(50, 104);
   ((ctx.fillStyle = "rgba(150,215,255,.38)"), rr(x0 + 9, yy, w - 18, hh, 6), ctx.fill(), (ctx.strokeStyle = "rgba(220,245,255,.8)"), (ctx.lineWidth = 1.5), ctx.stroke());
@@ -286,6 +283,7 @@ function kmMouse() {
   }
   ctx.globalAlpha = a0;
   (ctx.save(), ctx.translate(m.x, m.y), ctx.rotate(face * m.a), ctx.scale(1.15, 1.15));
+  kmJetpack(face, fly, m.thr > 0 || KM.sling > 0);
   const saved = Object.assign({}, P),
     sw = won,
     sm = menuOpen;
@@ -297,10 +295,40 @@ function kmMouse() {
   } catch (e) {}
   for (const k in P) k in saved || delete P[k];
   (Object.assign(P, saved), (won = sw), (menuOpen = sm));
+  kmHelmet(face);
   ctx.restore();
   // tarcza
   m.shield && ((ctx.strokeStyle = "rgba(159,227,247,.8)"), (ctx.lineWidth = 2), ctx.beginPath(), ctx.arc(m.x, m.y, 24 + (CALM ? 0 : Math.sin(4 * KM.t)), 0, 6.2832), ctx.stroke(), (ctx.fillStyle = "rgba(159,227,247,.12)"), circ(m.x, m.y, 24));
   ctx.globalAlpha = 1;
+}
+
+// plecak odrzutowy (pastelowy, płasko): dwie butle, gwiazdka, dysza i płomyk przy podskoku/procy
+function kmJetpack(face, fly, burn) {
+  ctx.save();
+  ctx.scale(face, 1);
+  if (burn || !fly) {
+    const fl = burn ? 9 + (CALM ? 0 : 5 * Math.random()) : 3 + (CALM ? 0 : 1.5 * Math.sin(20 * KM.t));
+    ((ctx.fillStyle = "#FF9EC8"), ctx.beginPath(), ctx.moveTo(-20, 7), ctx.quadraticCurveTo(-16, 9 + fl * 1.5, -12, 7), ctx.fill());
+    ((ctx.fillStyle = "#FFE08A"), ctx.beginPath(), ctx.moveTo(-18.4, 7), ctx.quadraticCurveTo(-16, 8 + fl * 0.9, -13.6, 7), ctx.fill());
+  }
+  ((ctx.fillStyle = "#8E7AE6"), rr(-19.5, 3, 7, 4.5, 1.6), ctx.fill());
+  ((ctx.fillStyle = "#B7A4F0"), rr(-23, -10, 8, 15, 4), ctx.fill(), rr(-17, -10, 8, 15, 4), ctx.fill());
+  ((ctx.fillStyle = "#DCD0FF"), rr(-22, -9, 3, 12, 1.5), ctx.fill(), rr(-16, -9, 3, 12, 1.5), ctx.fill());
+  ((ctx.fillStyle = "#F2EDFF"), rr(-23.5, -12, 15, 3.2, 1.6), ctx.fill());
+  kmStar(-16, -3, 2.6, "#FFD45E");
+  ctx.restore();
+}
+// szklany hełm wokół główki – półprzezroczysta bańka, blik i lawendowy kołnierz
+function kmHelmet(face) {
+  const hx = 4 * face,
+    hy = -7.5,
+    R = 17.5;
+  ((ctx.fillStyle = "rgba(214,236,255,.2)"), circ(hx, hy, R));
+  ((ctx.strokeStyle = "rgba(236,246,255,.9)"), (ctx.lineWidth = 1.5), ctx.beginPath(), ctx.arc(hx, hy, R, 0, 6.2832), ctx.stroke());
+  ((ctx.fillStyle = "rgba(255,255,255,.75)"), ctx.beginPath(), ctx.ellipse(hx - 7.5 * face, hy - 9, 4.6, 2.2, -0.6 * face, 0, 6.2832), ctx.fill());
+  ((ctx.fillStyle = "rgba(255,255,255,.6)"), circ(hx - 12 * face, hy - 3, 1.3));
+  ((ctx.strokeStyle = "#E6DCFF"), (ctx.lineWidth = 3.4), (ctx.lineCap = "round"), ctx.beginPath(), ctx.arc(hx, hy, R, 0.75, 2.4), ctx.stroke(), (ctx.lineCap = "butt"));
+  ((ctx.fillStyle = "#FFD45E"), circ(hx + Math.cos(1.57) * R, hy + R, 1.6));
 }
 
 // wszystko w świecie, po kolei od tyłu

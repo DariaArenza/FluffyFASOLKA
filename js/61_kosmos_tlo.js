@@ -4,7 +4,7 @@
 // chmury na dole ekranu (kmClouds – dotknięcie = utrata serca), efekty wydarzeń (kmEvFx)
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 // Styl: płasko, pastelowo – poświaty to półprzezroczyste koła, bez filtrów rozmycia.
-const KMBG_A = 0.42,
+const KMBG_A = 0.3,
   KMBG_F = 0.06;
 const KMBG = new Image();
 let KMBG_OK = 0;
@@ -98,8 +98,8 @@ function kmVista(p) {
   k > 0 && kmVistaOne((p.i + 1) % KM_SECT.length, k);
 }
 function kmVistaOne(i, a) {
-  const x = VW * 0.22 - ((KM.cam * 0.02) % (VW + 300)) * 0.15,
-    y = VH * 0.17;
+  const x = VW * 0.72 - ((KM.cam * 0.02) % (VW + 300)) * 0.15,
+    y = VH * 0.3;
   ctx.save();
   ctx.globalAlpha = a;
   if (i < 5) {
