@@ -12,13 +12,15 @@ const RB_SPRIG = [
   '<path d="M17 58 C17 48 18 40 17 32" stroke="#EDE3F7" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M4 33 C4 20 30 20 30 33 C24 36 10 36 4 33Z" fill="#B56FD6"/><circle cx="11" cy="28" r="2" fill="#F3D9FF"/><circle cx="20" cy="26" r="2.6" fill="#F3D9FF"/><circle cx="25" cy="31" r="1.5" fill="#F3D9FF"/><path d="M29 58 C29 52 30 48 29 44" stroke="#EDE3F7" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M22 45 C22 37 37 37 37 45 C33 47 26 47 22 45Z" fill="#7FD0B8"/><circle cx="28" cy="41" r="1.5" fill="#E2FFF6"/><path d="M8 58 C9 54 12 52 14 52" stroke="#6CB65A" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
   // 4 – gałązka kawy
   '<path d="M20 59 C20 44 21 28 23 6" stroke="#6B8E3E" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M21 48 C12 47 6 41 5 34 C13 35 18 40 21 48Z" fill="#5E9A45"/><path d="M21 36 C30 35 35 29 36 22 C28 23 23 28 21 36Z" fill="#78B85A"/><path d="M22 20 C15 18 12 13 12 7 C18 9 21 13 22 20Z" fill="#5E9A45"/><g fill="#C8423B"><ellipse cx="16" cy="28" rx="3.6" ry="4.2"/><ellipse cx="24.5" cy="44" rx="3.4" ry="4"/></g><g fill="#8E2C2A"><ellipse cx="21" cy="29" rx="3.4" ry="4"/><ellipse cx="28.5" cy="13" rx="3.2" ry="3.8"/></g><g fill="#6A3E2E"><ellipse cx="9" cy="52" rx="3.6" ry="4.8" transform="rotate(-25 9 52)"/><ellipse cx="31" cy="54" rx="3.4" ry="4.6" transform="rotate(30 31 54)"/></g><g stroke="#A8775A" stroke-width="1" fill="none" stroke-linecap="round"><path d="M10.6 48.6 C8.4 51 9.2 54 7.6 55.6"/><path d="M29.4 50.6 C31.6 53 30.4 56 32.6 57.2"/></g>',
+  // 5 – planeta z pierścieniem i gwiazdki
+  '<path d="M20 58 C17 46 23 34 20 22" stroke="#7F92E6" stroke-width="2" stroke-dasharray="3 4" fill="none" stroke-linecap="round"/><circle cx="20" cy="13" r="8" fill="#F2C14E"/><path d="M20 5a8 8 0 0 1 0 16a10 10 0 0 0 0-16z" fill="#D9952E"/><ellipse cx="20" cy="13" rx="14" ry="3.4" fill="none" stroke="#FFD45E" stroke-width="1.8" transform="rotate(-18 20 13)"/><path d="M8 30l.9 2.3 2.3.9-2.3.9L8 36.4l-.9-2.3-2.3-.9 2.3-.9z" fill="#fff"/><circle cx="32" cy="36" r="1.6" fill="#BFF4FF"/><circle cx="29" cy="49" r="1.2" fill="#fff"/>',
 ];
-const RB_ICO = ["💜", "🌸", "🐚", "🍄", "☕"];
+const RB_ICO = ["💜", "🌸", "🐚", "🍄", "☕", "🪐"];
 const RB = { pg: 0, pages: [] };
 
 // Wiersze zasad aktualnego biomu i na końcu sterowanie
 function rbItems() {
-  const id = BI < 2 ? "rulesPlat" : ["rulesTD", "rulesGL", "rulesKW"][BI - 2];
+  const id = BI < 2 ? "rulesPlat" : ["rulesTD", "rulesGL", "rulesKW", "rulesKM"][BI - 2];
   return [...$(id).querySelectorAll(".rrow"), $("rkeysBox")];
 }
 
@@ -66,9 +68,10 @@ function rulesOpen() {
   ($("rulesPlat").style.display = BI < 2 ? "" : "none"),
     ($("rulesTD").style.display = 2 === BI ? "" : "none"),
     ($("rulesGL").style.display = 3 === BI ? "" : "none"),
-    ($("rulesKW").style.display = 4 === BI ? "" : "none");
+    ($("rulesKW").style.display = 4 === BI ? "" : "none"),
+    ($("rulesKM").style.display = 5 === BI ? "" : "none");
   const book = $("rulesP").querySelector(".rbook"),
-    b = Math.max(0, Math.min(4, BI | 0));
+    b = Math.max(0, Math.min(5, BI | 0));
   ((book.dataset.b = b),
     book.querySelectorAll(".sprig svg").forEach((s) => (s.innerHTML = RB_SPRIG[b])),
     ($("rHead").textContent = RB_ICO[b] + " " + ((BIOMES[b] && BIOMES[b].name) || "")),

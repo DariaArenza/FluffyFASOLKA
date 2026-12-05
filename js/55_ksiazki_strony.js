@@ -107,7 +107,7 @@ function pgTurn(k, d) {
 // Okładka w kolorach biomu (jak Zasady gry) – data-b i gałązki z RB_SPRIG (51)
 function rbDress(card) {
   if (!card || !card.classList.contains("rbook")) return;
-  const b = Math.max(0, Math.min(4, BI | 0));
+  const b = Math.max(0, Math.min(5, BI | 0));
   ((card.dataset.b = b), card.querySelectorAll(".sprig svg").forEach((s) => (s.innerHTML = RB_SPRIG[b])));
 }
 // wołane z showPop (14) zaraz po pokazaniu okienka

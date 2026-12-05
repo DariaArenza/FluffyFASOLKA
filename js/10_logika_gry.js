@@ -44,6 +44,7 @@ function update(t) {
   if (2 === BI) return void updateTD(t);
   if (3 === BI) return void updateGL(t);
   if (4 === BI) return void updateKW(t);
+  if (5 === BI) return void updateKM(t);
   if (menuOpen || popupOpen) {
     for (const l of ftx) l.t += t;
     return;

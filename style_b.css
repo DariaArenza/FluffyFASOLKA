@@ -886,6 +886,16 @@
   --pAc: #b07a52;
   --pLn: rgba(170, 120, 80, 0.16);
 }
+.rbook[data-b="5"] {
+  --cov: #24357a;
+  --covD: #1b2860;
+  --covK: #111a40;
+  --pRow: #eceffa;
+  --pTi: #2e3a7a;
+  --pTx: #5c6488;
+  --pAc: #4f7ad0;
+  --pLn: rgba(90, 120, 200, 0.15);
+}
 
 /* Okienka jako książki ze stronami (55_ksiazki_strony.js): Garderoba, sklep wiewiórki, Ustawienia, #bestP, #kwiP.
    Okładka i kartka jak w Zasadach gry (.card.rbook, .rpaper), strzałki i kropki .rnav. */
