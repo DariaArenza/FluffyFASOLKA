@@ -62,7 +62,8 @@ const TD_LEVELS = [
     crys: [],
     jam: null,
     ruins: null,
-    deco: { coral: 1.2, kelp: 0.9, ruin: 0.3, crys: 0.4, misc: 0.9, pebble: 1, cbush: 1.4, pstar: 1, props: { clam: 1.3 }, gap: 0.5, scale: 1.15, hcap: 18 }, // gęsto jak w Prozurze (26h), rekwizyty `props` – 26j
+    vista: "coral", // wielki widok w tle (26k)
+    deco: { coral: 1.2, kelp: 0.9, ruin: 0.3, crys: 0.4, misc: 0.9, pebble: 1, cbush: 1.4, pstar: 1, props: { clam: 1, urchin: 0.8, brain: 0.9, conch: 0.8, horse: 0.6 }, gap: 0.5, scale: 1.15, hcap: 18 }, // gęsto jak w Prozurze (26h), rekwizyty `props` – 26j
     seed: 11,
   },
   {
@@ -141,7 +142,8 @@ const TD_LEVELS = [
     crys: [],
     jam: { x: 250, y: 383 },
     ruins: { x: 120, y: 328, door: 160 },
-    deco: { coral: 0.8, kelp: 0.6, ruin: 1.4, crys: 0.4, misc: 0.9, pebble: 1.2, cbush: 1, pstar: 0.7, props: { amph: 1.6 }, gap: 0.5, scale: 1.15, hcap: 18 },
+    vista: "temple", // wielki widok w tle (26k)
+    deco: { coral: 0.8, kelp: 0.6, ruin: 1.4, crys: 0.4, misc: 0.9, pebble: 1.2, cbush: 1, pstar: 0.7, props: { amph: 1.1, cap: 0.9, tile: 0.8, tri: 0.5, statue: 0.6 }, gap: 0.5, scale: 1.15, hcap: 18 },
     seed: 23,
   },
   {
@@ -219,7 +221,8 @@ const TD_LEVELS = [
     crys: [],
     jam: { x: 200, y: 273 },
     ruins: { x: 240, y: 548, door: 196 },
-    deco: { coral: 0.9, kelp: 0.9, ruin: 0.7, crys: 1, gcrys: 0.7, misc: 0.9, pebble: 1, cbush: 1, pstar: 0.5, props: { glowm: 1.5 }, gap: 0.5, scale: 1.15, hcap: 18 },
+    vista: "angler", // wielki widok w tle (26k)
+    deco: { coral: 0.9, kelp: 0.9, ruin: 0.7, crys: 1, gcrys: 0.7, misc: 0.9, pebble: 1, cbush: 1, pstar: 0.5, props: { glowm: 1.1, lure: 0.7, geode: 0.9, pods: 0.9, jelly: 0.5 }, gap: 0.5, scale: 1.15, hcap: 18 },
     seed: 37,
   },
   {
@@ -292,7 +295,8 @@ const TD_LEVELS = [
     crys: [],
     jam: { x: 44, y: 273 },
     ruins: null,
-    deco: { coral: 0.6, kelp: 2, ruin: 0.3, crys: 0.4, misc: 0.9, pebble: 0.9, cbush: 0.9, pstar: 0.7, props: { moss: 1.5 }, gap: 0.5, scale: 1.15, hcap: 18 },
+    vista: "kelp", // wielki widok w tle (26k)
+    deco: { coral: 0.6, kelp: 2, ruin: 0.3, crys: 0.4, misc: 0.9, pebble: 0.9, cbush: 0.9, pstar: 0.7, props: { moss: 0.9, bulb: 0.8, log: 0.8, snail: 0.9, lettuce: 1 }, gap: 0.5, scale: 1.15, hcap: 18 },
     seed: 51,
   },
   {
@@ -365,7 +369,8 @@ const TD_LEVELS = [
     crys: [],
     jam: { x: 312, y: 383 },
     ruins: null,
-    deco: { coral: 0.9, kelp: 0.5, ruin: 0.8, crys: 1.2, gcrys: 0.6, misc: 0.9, pebble: 1.1, cbush: 1.1, pstar: 0.4, props: { bone: 1.3 }, gap: 0.5, scale: 1.15, hcap: 18 },
+    vista: "kraken", // wielki widok w tle (26k)
+    deco: { coral: 0.9, kelp: 0.5, ruin: 0.8, crys: 1.2, gcrys: 0.6, misc: 0.9, pebble: 1.1, cbush: 1.1, pstar: 0.4, props: { bone: 0.8, tent: 0.7, eggs: 0.9, spike: 0.8, skull: 0.7 }, gap: 0.5, scale: 1.15, hcap: 18 },
     seed: 67,
   },
   {

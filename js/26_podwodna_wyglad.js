@@ -46,6 +46,7 @@ function tdBG() {
   // Odcień wody danej mapy (tdPal) na obrazku tła
   ctx.fillStyle = TDC.tint;
   ctx.fillRect(0, 0, VW, VH);
+  tdVista(tdTf()); // wielki widok w tle w temacie mapy (26k)
   // Poświata z góry, miękkie pasma światła, ławice rybek i przygaszone boki – jak w Skarbie Prozura (26h)
   tdPzLight(tdTf());
 }

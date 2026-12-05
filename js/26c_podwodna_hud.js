@@ -880,7 +880,7 @@ function drawTD() {
   ctx.restore();
   if (!TD.L) return void tdDrawSelect();
   tdStatic(f);
-  if (!tdRich()) tdRays(); // pasma światła są w tle (tdPzLight w 26h)
+  tdRays(); // promienie z góry nad mapą – na wszystkich mapach, także w Prozurze
   tdSideShade(f);
   ctx.save();
   ctx.translate(f.mx, f.my);
