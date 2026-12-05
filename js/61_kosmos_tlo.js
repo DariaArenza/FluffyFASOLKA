@@ -4,7 +4,7 @@
 // chmury na dole ekranu (kmClouds – dotknięcie = utrata serca), efekty wydarzeń (kmEvFx)
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 // Styl: płasko, pastelowo – poświaty to półprzezroczyste koła, bez filtrów rozmycia.
-const KMBG_A = 0.42,
+const KMBG_A = 0.38,
   KMBG_F = 0.06;
 const KMBG = new Image();
 let KMBG_OK = 0;
