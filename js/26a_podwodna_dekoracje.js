@@ -330,6 +330,7 @@ function tdDeco(d) {
     case "pcoin":
       return tdPzDeco(d); // ozdoby Skarbu Prozura (26h)
     default:
+      if (TD_PROPS[d.k]) return TD_PROPS[d.k](d); // rekwizyty w temacie mapy (26j)
       return tdWreckDeco(d); // ozdoby wraku (26g)
   }
 }
@@ -338,7 +339,8 @@ function tdDrawStatic(f) {
   const L = TD.L,
     E = tdEdges(),
     sc = tdScene(),
-    pz = L.look === "pz", // Skarb Prozura – własny wygląd (26h)
+    pz = tdRich(), // bogaty wygląd jak w Skarbie Prozura (26h) – wszystkie mapy
+    pzOnly = L.look === "pz", // pirackie dodatki tylko w Prozurze: deski, chodniki
     isle = pz ? tdPzIsle : tdIsle;
   if (!pz) tdWalls(f); // w Prozurze skały po bokach są w tle (26h)
   if (pz) tdPzFloor(f);
@@ -398,9 +400,9 @@ function tdDrawStatic(f) {
       ctx.fillStyle = TDC.seam;
       if (dy === 0) {
         // spoiny płyt i jasny tylny brzeg (w Prozurze deski pokładu – tdPzPlanks, a odcinki „+” i „-” to chodniki – tdPzCarpet; oba w 26h)
-        if (pz) (e.k === "+" || e.k === "-" ? tdPzCarpet : tdPzPlanks)(e);
-        else for (let d = 12; d < len - 4; d += 24) ctx.fillRect(e.a[0] + Math.sign(dx) * d - 0.8, e.a[1] - 10, 1.6, 17);
-        const rug = pz && (e.k === "+" || e.k === "-") ? 12 : 0; // na chodniku pasek nie wchodzi na schody w rogu
+        if (pzOnly) (e.k === "+" || e.k === "-" ? tdPzCarpet : tdPzPlanks)(e);
+        else tdSlabs(e); // płyty na mijankę (26j)
+        const rug = pzOnly && (e.k === "+" || e.k === "-") ? 12 : 0; // na chodniku pasek nie wchodzi na schody w rogu
         ctx.fillStyle = e.k === "+" && TDC.pathPL ? TDC.pathPL : e.k === "-" && TDC.pathML ? TDC.pathML : TDC.pathL;
         ctx.fillRect(Math.min(e.a[0], e.b[0]) + rug, e.a[1] - 11.5, Math.abs(dx) - 2 * rug, 2.5);
       } else {
@@ -531,7 +533,7 @@ function tdGate(x, y) {
 }
 // Kryształ-serce twierdzy; pęka, gdy ubywa żyć
 function tdBase(x, y) {
-  if (TD.L.look === "pz") return tdPzBase(x, y); // łuk ze złotym kryształem (26h)
+  if (tdRich()) return tdPzBase(x, y); // kamienny łuk z latarniami i kryształem (26h; kolory mapy – tdLookPal)
   const hp = TD.lives / TD.L.lives,
     s = Math.sin(2 * T);
   ctx.fillStyle = "rgba(214,196,248,.28)";
