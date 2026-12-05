@@ -1,0 +1,677 @@
+PROJEKT GRY RPG Z MYSZKĄ Dokument główny projektu — wersja 1.0 Data: 5
+grudnia 2026
+
+============================================================ 1. PO CO
+JEST TEN DOKUMENT
+============================================================
+
+Ten plik jest głównym punktem odniesienia dla projektu gry. Jeśli
+rozmowa z ChatGPT zniknie albo będziemy kontynuować projekt w nowym
+czacie, należy wkleić cały dokument i poprosić o kontynuowanie pracy na
+jego podstawie.
+
+Dokument zbiera: - ustalone już decyzje projektowe; - główną koncepcję
+gry; - system walki i drużyny; - rozwój bohaterów; - mapę świata, biomy
+i kampanie; - rekrutację, ekwipunek, bazę i ekonomię; - tryby gry; -
+proponowany zakres pierwszej grywalnej wersji; - architekturę
+techniczną; - decyzje, które nadal wymagają zatwierdzenia.
+
+WAŻNE: Nie traktować wszystkich propozycji jako ostatecznie
+zatwierdzonych. Sekcje oznaczone jako „PROPOZYCJA” są kierunkiem
+projektowym do dalszego omówienia. Sekcje „USTALONE” opisują decyzje
+podjęte w rozmowie.
+
+============================================================ 2. USTALONY
+FUNDAMENT GRY
+============================================================
+
+Gatunek: Kolekcjonerskie RPG fantasy z mysią drużyną, eksploracją mapy
+świata i walką turową.
+
+Główne założenia — USTALONE: - Gracz zbiera bohaterów i buduje z nich
+drużynę. - Drużyna składa się z dokładnie 5 aktywnych postaci. - Walki
+są turowe i mieszane: podstawowe działania mogą odbywać się
+automatycznie, natomiast gracz podejmuje decyzje o użyciu ważnych
+umiejętności specjalnych. - Gracz eksploruje mapę świata i odblokowuje
+kolejne lokacje. - Gra zawiera zarówno kampanie z kolejnymi etapami, jak
+i lochy. - Każdy bohater rozwija się indywidualnie: ma własny poziom,
+doświadczenie i rozwój. - Nowych bohaterów zdobywa się na dwa sposoby:
+poprzez odkrywanie ich w świecie oraz przez system przywoływania. -
+Inspiracją dla progresji i długoterminowej pętli rozgrywki jest Shakes &
+Fidget, ale gra ma mieć własną tożsamość i własne mechaniki.
+
+Główna fantazja gracza: Gracz jest organizatorem mysiej wyprawy. Zbiera
+bohaterów, dobiera ich w pięcioosobową drużynę, przygotowuje
+wyposażenie, wyrusza na mapę, walczy z przeciwnikami, zdobywa nagrody,
+odkrywa nowe postacie i rozwija bazę.
+
+Nie jest to wyłącznie gra zręcznościowa ani Flappy Bird z dodatkami.
+Głównym gatunkiem jest drużynowe RPG turowe.
+
+============================================================ 3. GŁÓWNA
+PĘTLA ROZGRYWKI
+============================================================
+
+Podstawowa pętla:
+
+1.  Gracz wraca do bazy.
+2.  Zarządza kolekcją bohaterów.
+3.  Wybiera pięciu bohaterów do aktywnej drużyny.
+4.  Ustawia formację i przygotowuje wyposażenie.
+5.  Otwiera mapę świata.
+6.  Wybiera biom, lokację lub loch.
+7.  Rozgrywa walki turowe.
+8.  Zdobywa doświadczenie, złoto, materiały, wyposażenie i inne nagrody.
+9.  Odkrywa lub przywołuje nowych bohaterów.
+10. Rozwija postacie, bazę i ekwipunek.
+11. Odblokowuje kolejne obszary i podejmuje trudniejsze wyzwania.
+
+Gra powinna stale dawać graczowi kolejny sensowny cel: nową lokację,
+postać, element wyposażenia, umiejętność, budynek, osiągnięcie lub
+trudniejszą walkę.
+
+============================================================ 4. ŚWIAT I
+MAPA ============================================================
+
+USTALONE: Świat jest przedstawiony jako mapa, po której gracz odkrywa
+kolejne miejsca. Nie ma to być wyłącznie menu z kafelkami biomów.
+
+Mapa może zawierać: - główne krainy i biomy; - ścieżki łączące
+lokacje; - boczne odnogi i ukryte przejścia; - obozy i punkty
+odpoczynku; - wejścia do lochów; - legowiska bossów; - skarby i
+sekrety; - miejsca spotkania lub odkrycia bohaterów; - punkty wydarzeń
+specjalnych.
+
+Dostęp do całego świata nie jest od razu otwarty. Kolejne obszary są
+odblokowywane dzięki postępowi kampanii, pokonywaniu bossów lub
+spełnianiu określonych warunków.
+
+PROPOZYCJA STRUKTURY: - Mysia Osada — początkowa baza i punkt wypraw. -
+Kraina Kawy — pierwsza kampania. - Las Grzybów — kolejna kraina. -
+Podwodna Kraina — kolejna kraina. - Kraina Kwiatów / Lawendowa — kolejna
+kraina. - Wielka Kraina Nieznana — późniejszy obszar gry.
+
+To przykładowa kolejność, a nie zatwierdzona ostateczna mapa. Należy
+zachować możliwość wykorzystania biomów już projektowanych w projekcie
+gry.
+
+Każdy biom powinien mieć własną tożsamość: - charakterystyczną paletę
+barw i środowisko; - przeciwników pasujących do motywu; - własnych
+bossów; - materiały i przedmioty; - bohaterów, których można tam
+odkryć; - unikalne wydarzenia lub mechaniki.
+
+Przykład: Kraina Kawy może zawierać plantacje, Mleczną Dolinę, Karmelowy
+Most, Fabrykę Kawy i Stare Palarnie. To tylko przykład struktury
+kampanii.
+
+Nie wszystkie lokacje muszą mieć identyczną liczbę walk. Warto stosować
+rozgałęzienia, sekrety i alternatywne ścieżki, aby mapa nie była
+wyłącznie liniowa.
+
+============================================================ 5. BIOMY I
+KAMPANIE ============================================================
+
+Każdy biom jest osobną kampanią z własną zawartością.
+
+Przykładowa zawartość biomu: - kilka lokacji; - zwykli przeciwnicy; -
+trudniejsze starcia; - mini-boss; - główny boss; - skrzynie i nagrody; -
+materiały regionalne; - postacie możliwe do odkrycia; - zadania
+fabularne; - wejście do specjalnego lochu lub ukrytej lokacji.
+
+Przykładowa Kraina Kawy: 1. Plantacja — podstawowi przeciwnicy. 2.
+Mleczna Dolina — nowe typy przeciwników i mechaniki. 3. Karmelowy Most —
+mini-boss. 4. Fabryka Kawy — trudniejsze starcia. 5. Stare Palarnie —
+główny boss.
+
+Biomy powinny różnić się nie tylko grafiką. Powinny wprowadzać własne
+wyzwania, statusy, zachowania przeciwników i sposoby komponowania
+drużyny.
+
+Przykłady: - biom kawowy: przeciwnicy związani z kawą, mlekiem, karmelem
+i ziarnami; - biom podwodny: prądy, spowolnienia, trucizny lub efekty
+wodne; - biom grzybowy: zarodniki, trucizny, regeneracja lub przeciwnicy
+rosnący w siłę; - biom kwiatowy: pyłki, sen, leczenie lub kontrola pola
+walki.
+
+Są to propozycje mechanik, nie ostateczne reguły.
+
+============================================================ 6. DRUŻYNA
+I FORMACJA ============================================================
+
+USTALONE: Aktywna drużyna składa się z 5 bohaterów.
+
+PROPOZYCJA: Dwie linie formacji: - przednia linia: zwykle 2 miejsca; -
+tylna linia: zwykle 3 miejsca.
+
+Przykładowa formacja: - przednia linia: Obrońca, Zabójca; - tylna linia:
+Mag, Strzelec, Uzdrowiciel.
+
+Formacja ma znaczenie taktyczne: - część przeciwników atakuje przednią
+linię; - niektóre ataki mogą dosięgać tylnej linii; - obrońcy mogą
+chronić sojuszników; - niektóre umiejętności zależą od pozycji
+postaci; - gracz może zmieniać ustawienie przed walką.
+
+Nie należy zakładać, że każdy bohater musi mieć jedną sztywną pozycję.
+Niektóre postacie mogą być skuteczne w więcej niż jednej linii.
+
+============================================================ 7. KLASY
+BOHATERÓW ============================================================
+
+Przykładowe klasy:
+
+OBROŃCA - przyjmuje obrażenia; - chroni sojuszników; - może prowokować
+przeciwników; - może stosować tarcze lub kontrataki.
+
+MAG - zadaje obrażenia magiczne; - może atakować wielu przeciwników; -
+używa efektów żywiołów i osłabień.
+
+STRZELEC - zadaje silne obrażenia pojedynczym celom; - może trafiać
+wybrane cele; - może wykorzystywać osłabienia przeciwników.
+
+UZDROWICIEL / WSPARCIE - leczy; - nakłada osłony; - usuwa negatywne
+efekty; - wzmacnia drużynę.
+
+INŻYNIER - stawia pułapki; - przywołuje lub uruchamia urządzenia; -
+wzmacnia sojuszników; - kontroluje pole walki.
+
+ZABÓJCA - zadaje wysokie obrażenia wybranym celom; - wykorzystuje
+krytyczne trafienia; - może nakładać trucizny; - może atakować tylną
+linię.
+
+WAŻNE: Klasa nie może oznaczać, że wszystkie postacie tej klasy są
+identyczne. Można mieć kilku magów, ale każdy powinien mieć własną
+specjalizację, styl walki i zestaw zdolności. Przykładowo mag ognia, mag
+lodu i mag przywołujący stworzenia.
+
+============================================================ 8.
+STATYSTYKI BOHATERÓW
+============================================================
+
+Proponowany podstawowy zestaw:
+
+-   HP — punkty życia.
+-   Atak — siła ataku.
+-   Obrona — redukcja otrzymywanych obrażeń.
+-   Szybkość — wpływa na kolejność tur.
+-   Energia — zasób wykorzystywany do umiejętności specjalnych.
+
+Każdy bohater powinien mieć: - atak podstawowy; - dwie umiejętności
+aktywne; - jedną umiejętność pasywną; - klasę i specjalizację; -
+rzadkość; - poziom i doświadczenie; - wyposażenie; - unikalny wygląd.
+
+Liczba i rodzaj umiejętności mogą zostać dopracowane podczas
+projektowania pierwszych bohaterów.
+
+============================================================ 9. SYSTEM
+WALKI TUROWEJ — MIESZANY
+============================================================
+
+USTALONE: Walka jest turowa, ale mieszana: - podstawowe działania mogą
+wykonywać się automatycznie; - gracz decyduje o aktywowaniu ważnych
+umiejętności specjalnych.
+
+PROPOZYCJA PRZEBIEGU: 1. Gra ustala kolejność jednostek na podstawie
+szybkości. 2. Bohaterowie wykonują podstawowe ataki automatycznie. 3.
+Gracz może aktywować gotowe umiejętności specjalne. 4. Przeciwnicy
+wykonują swoje akcje. 5. Rozliczane są efekty statusu, trucizny,
+podpalenia, leczenia i osłon. 6. Rozpoczyna się kolejny cykl.
+
+Sterowanie: - ataki podstawowe — automatyczne; - umiejętności specjalne
+— decyzja gracza; - celowanie — gracz wybiera cel, jeśli umiejętność
+tego wymaga; - ataki obszarowe — obejmują grupę lub wybrany obszar; -
+superumiejętność drużynowa — może być aktywowana po naładowaniu
+wspólnego wskaźnika.
+
+Dodatkowe funkcje: - przyspieszenie animacji; - opcjonalne automatyczne
+używanie umiejętności w łatwiejszych walkach; - czytelny podgląd
+kolejności tur; - jasne informacje o obrażeniach, leczeniu i efektach; -
+możliwość sprawdzenia umiejętności przeciwników.
+
+Przykładowa synergia: - Mag zamraża przeciwników. - Inżynier zastawia
+pułapkę. - Strzelec zadaje dodatkowe obrażenia zamrożonym celom. -
+Obrońca chroni drużynę. - Uzdrowiciel regeneruje zdrowie.
+
+Synergie mają sprawiać, że dobór drużyny jest ważniejszy niż samo
+posiadanie postaci o najwyższych statystykach.
+
+============================================================ 10.
+PRZECIWNICY I BOSSOWIE
+============================================================
+
+Przykładowe role przeciwników: - Tank — chroni innych przeciwników. -
+Zabójca — próbuje zaatakować tylną linię. - Mag — atakuje obszarowo. -
+Uzdrowiciel — leczy sojuszników. - Kontroler — ogłusza, spowalnia lub
+osłabia. - Przywoływacz — sprowadza dodatkowych przeciwników.
+
+Bossowie powinni mieć własne mechaniki, a nie tylko większą liczbę HP.
+
+Możliwe mechaniki bossów: - przygotowywanie potężnego ataku; - zmiana
+fazy walki; - przywoływanie pomocników; - osłabianie określonej linii; -
+odporność na wybrane efekty; - specjalne warunki zwycięstwa.
+
+============================================================ 11. DWA
+GŁÓWNE TRYBY WALKI
+============================================================
+
+USTALONE: Gra ma zawierać zarówno etapy kampanii, jak i lochy.
+
+KAMPANIA: - kolejne lokacje na mapie; - kilka walk w obrębie lokacji; -
+nagrody i odkrycia; - mini-bossowie i główni bossowie; - trwały
+postęp; - możliwość ponownego odwiedzania ukończonych miejsc.
+
+LOCHY: - seria coraz trudniejszych walk; - drużyna nie odzyskuje
+automatycznie całego zdrowia po każdej walce; - stan bohaterów i zasoby
+mają znaczenie; - po walce można wybierać nagrody lub modyfikatory; -
+specjalne warianty i ograniczenia.
+
+Przykładowe ograniczenia lochów: - maksymalnie jeden uzdrowiciel; -
+określone klasy niedostępne; - dodatkowe obrażenia od konkretnego
+żywiołu; - przeciwnicy odporni na wybrane statusy.
+
+Lochy mogą mieć zwykłe, rzadkie i specjalne nagrody.
+
+============================================================ 12.
+INDYWIDUALNY ROZWÓJ BOHATERÓW
+============================================================
+
+USTALONE: Każdy bohater rozwija się indywidualnie.
+
+Proponowane elementy rozwoju: 1. Poziom — zwiększa podstawowe
+statystyki. 2. Umiejętności — odblokowywanie i wzmacnianie zdolności. 3.
+Ekwipunek — broń, zbroja i akcesoria. 4. Ewolucja — specjalny etap
+rozwoju postaci. 5. Więzi — premie za określone relacje lub wspólne
+wyprawy bohaterów.
+
+Każda postać ma własne doświadczenie i poziom.
+
+WAŻNY PROBLEM DO ROZWIĄZANIA: Indywidualne poziomy nie mogą karać gracza
+za eksperymentowanie z drużyną. Jeśli gracz ma 30 bohaterów, nie
+powinien być zmuszony do wielogodzinnego nadrabiania poziomów za każdym
+razem, gdy chce zmienić skład.
+
+PROPOZYCJA ROZWIĄZANIA: - część doświadczenia z misji trafia do
+rezerwy; - rezerwa może służyć do szkolenia nowych postaci; - można
+dodać przedmioty treningowe; - nowe postacie powinny mieć sensowny
+poziom startowy zależny od postępu kampanii, jeśli zostanie to uznane za
+potrzebne.
+
+Nie należy automatycznie wyrównywać wszystkich postaci do jednego
+poziomu, ponieważ ustalono indywidualny rozwój. Trzeba jednak zadbać, by
+rozwijanie rezerwowych bohaterów nie było uciążliwe.
+
+============================================================ 13.
+RZADKOŚĆ BOHATERÓW I DUPLIKATY
+============================================================
+
+Proponowane poziomy rzadkości: - Zwykły; - Niezwykły; - Rzadki; -
+Epicki; - Legendarny.
+
+Rzadkość może wpływać na unikalność zdolności i trudność zdobycia, ale
+nie powinna automatycznie oznaczać, że bohater jest zawsze lepszy od
+postaci o niższej rzadkości.
+
+Duplikaty: - duplikat daje fragmenty danego bohatera; - fragmenty
+pozwalają zwiększać rangę; - ranga może odblokowywać premie lub
+dodatkowe możliwości; - bohaterowie zdobywani w kampanii również powinni
+dać się rozwijać bez konieczności losowania.
+
+ZASADA: Dobrze zbudowana drużyna ze zwykłych postaci powinna móc pokonać
+źle skomponowany zespół legendarnych bohaterów.
+
+============================================================ 14.
+REKRUTACJA BOHATERÓW
+============================================================
+
+USTALONE: Nowych bohaterów zdobywa się dwoma sposobami.
+
+A. ODKRYWANIE W ŚWIECIE - postacie spotykane w biomach; - bohaterowie
+potrzebujący pomocy; - postacie dołączające po wykonaniu zadania; -
+nagrody za pokonanie konkretnego bossa; - ukryte postacie dostępne przez
+sekrety lub alternatywne ścieżki.
+
+B. PRZYWOŁYWANIE - specjalne miejsce w bazie; - wykorzystuje kryształy
+lub inne zasoby; - może dawać postacie, których nie spotyka się w
+zwykłej kampanii; - powinno mieć przejrzyste zasady i uczciwe szanse.
+
+ZASADA PROJEKTOWA: Rekrutacja losowa nie może być jedyną drogą do
+najlepszych postaci. Ważni bohaterowie powinni mieć również historie,
+zadania lub inne sposoby zdobycia.
+
+============================================================ 15.
+EKWIPUNEK ============================================================
+
+Proponowane sloty: - broń; - zbroja; - nakrycie głowy; - akcesorium; -
+dodatkowy przedmiot lub artefakt.
+
+Ekwipunek może: - zwiększać statystyki; - wzmacniać konkretne
+umiejętności; - dawać odporności; - tworzyć zestawy z premiami; -
+zmieniać wygląd bohatera.
+
+Przedmioty mogą pochodzić z: - walk; - bossów; - lochów; - skrzyń; -
+zadań; - wytwarzania w bazie.
+
+Nie należy wprowadzać nadmiernej liczby slotów i statystyk na początku.
+System powinien być łatwy do zrozumienia, ale dawać możliwość
+długoterminowego rozwoju.
+
+============================================================ 16. BAZA
+============================================================
+
+Baza jest centrum zarządzania wyprawami i może rozbudowywać się razem z
+graczem.
+
+Proponowane budynki: - Główna Siedziba — centrum zarządzania. - Sala
+Bohaterów — kolekcja i drużyny. - Kuźnia — wyposażenie. - Portal —
+przywoływanie. - Laboratorium — badania i ulepszenia. - Akademia —
+rozwój umiejętności. - Skarbiec — zasoby. - Tablica Zadań — misje. -
+Obozowisko / Ekspedycje — wysyłanie rezerwowych bohaterów.
+
+Nie wszystkie budynki są dostępne od początku. Kolejne powinny
+odblokowywać się w miarę postępu kampanii.
+
+============================================================ 17.
+EKONOMIA I ZASOBY
+============================================================
+
+Proponowane podstawowe zasoby:
+
+ZŁOTO - ulepszanie wyposażenia; - rozwój wybranych elementów bazy; -
+podstawowe usługi.
+
+KRYSZTAŁY - rekrutacja; - wybrane funkcje specjalne; - powinny być
+dostępne również w rozgrywce, nie tylko za płatność.
+
+MATERIAŁY - wytwarzanie i ulepszanie przedmiotów; - materiały mogą być
+powiązane z konkretnymi biomami.
+
+DOŚWIADCZENIE - rozwój bohaterów.
+
+Dodatkowo każdy biom może mieć regionalne materiały, np. ziarna kawy,
+karmel, mleczne kryształy, zarodniki lub podwodne surowce.
+
+Nie należy na początku wprowadzać zbyt wielu walut. Ekonomia ma być
+czytelna.
+
+============================================================ 18. MISJE I
+ZADANIA ============================================================
+
+Proponowane kategorie:
+
+MISJE FABULARNE - prowadzą przez świat; - odblokowują biomy, postacie i
+budynki; - przedstawiają historię.
+
+MISJE DZIENNE - wygraj określoną liczbę walk; - ulepsz bohatera; -
+ukończ loch; - zbierz materiały.
+
+MISJE SPECJALNE - ograniczone czasowo historie; - nietypowe wyzwania; -
+unikalne nagrody.
+
+OSIĄGNIĘCIA - zebranie określonej liczby bohaterów; - pokonanie
+bossów; - skompletowanie kolekcji z biomu; - rozwinięcie bazy; -
+ukończenie trudnych lochów.
+
+============================================================ 19.
+DODATKOWE TRYBY GRY
+============================================================
+
+Propozycje na późniejszy etap produkcji:
+
+ARENA - drużyna gracza przeciwko drużynie innego gracza; - walki mogą
+być symulowane automatycznie według ustawionych składów.
+
+WIEŻA WYZWAN - kolejne coraz trudniejsze piętra; - nagrody za postęp.
+
+BOSS ŚWIATA - wspólne pokonywanie potężnego przeciwnika; - wydarzenie
+dla społeczności.
+
+EKSPEDYCJE - wysyłanie bohaterów, którzy nie są w aktywnej drużynie; -
+zdobywanie materiałów i zasobów; - kolekcja bohaterów ma wartość także
+poza głównym składem.
+
+WYDARZENIA - specjalne kampanie; - sezonowe nagrody; - ograniczone
+czasowo postacie lub kosmetyka.
+
+GILDIE - współpraca z innymi graczami; - wspólne cele; - ewentualne
+wojny gildii w dalszym rozwoju.
+
+============================================================ 20. GŁÓWNE
+MENU I NAWIGACJA
+============================================================
+
+Proponowane główne sekcje: - Świat — mapa, biomy, lokacje i kampanie. -
+Bohaterowie — kolekcja, statystyki i rozwój. - Drużyna — wybór pięciu
+postaci i formacja. - Baza — budynki i ulepszenia. - Rekrutacja —
+zdobywanie nowych bohaterów. - Misje — zadania i osiągnięcia. - Arena —
+rywalizacja. - Lochy — wyprawy wytrzymałościowe. - Sklep — przedmioty i
+ewentualne funkcje dodatkowe.
+
+Interfejs powinien być osadzony w świecie gry i zachować jego bajkową
+tożsamość. Nie powinien wyglądać jak panel administracyjny.
+
+============================================================ 21.
+DŁUGOTERMINOWA PROGRESJA
+============================================================
+
+Gra powinna mieć cele na różne okresy:
+
+PIERWSZA GODZINA - poznanie walki; - zdobycie pierwszych bohaterów; -
+przejście pierwszych lokacji.
+
+OKOŁO 10 GODZIN - zbudowanie pierwszej wyspecjalizowanej drużyny; -
+poznanie kilku klas; - odblokowanie pierwszych systemów bazy.
+
+OKOŁO 30 GODZIN - odkrycie kilku biomów; - rozwinięcie kolekcji; -
+eksperymentowanie z różnymi składami.
+
+OKOŁO 50 GODZIN - synergie drużynowe; - trudniejsze lochy; - rzadkie
+wyposażenie; - rozbudowa bazy.
+
+OKOŁO 100 GODZIN - rzadkie postacie; - trudne wyzwania; - kompletowanie
+kolekcji; - zaawansowane kombinacje drużyn; - nowe kampanie i
+wydarzenia.
+
+Nie należy zwiększać w nieskończoność wyłącznie poziomów i statystyk.
+Nowa zawartość powinna wprowadzać nowe decyzje i mechaniki.
+
+============================================================ 22.
+PIERWSZA GRYWALNA WERSJA — MVP
+============================================================
+
+Nie należy od razu tworzyć kilkudziesięciu bohaterów i wielu biomów.
+Najpierw należy zbudować małą, ale kompletną wersję gry.
+
+Proponowany zakres MVP:
+
+-   1 baza główna;
+-   1 biom — Kraina Kawy;
+-   5 bohaterów startowych;
+-   5 dodatkowych bohaterów do zdobycia;
+-   10–15 rodzajów przeciwników;
+-   3 bossów;
+-   2 lochy;
+-   1 system rekrutacji;
+-   1 system ekwipunku;
+-   indywidualny rozwój bohaterów;
+-   1 kompletna kampania;
+-   podstawowe misje i osiągnięcia.
+
+MVP ma sprawdzić, czy podstawowa pętla gry jest przyjemna: wybór drużyny
+-> walka -> nagrody -> rozwój -> kolejna wyprawa.
+
+============================================================ 23.
+KOLEJNOŚĆ PRODUKCJI
+============================================================
+
+Proponowana kolejność implementacji:
+
+ETAP 1 — SILNIK WALKI - kolejka tur; - statystyki; - ataki podstawowe; -
+umiejętności; - efekty statusu; - śmierć jednostek; - warunki zwycięstwa
+i porażki.
+
+ETAP 2 — SYSTEM BOHATERÓW - dane postaci; - poziomy; - doświadczenie; -
+umiejętności; - wyposażenie; - formacja.
+
+ETAP 3 — NAGRODY I PROGRESJA - XP; - złoto; - materiały; - skrzynie; -
+odblokowywanie zawartości.
+
+ETAP 4 — MAPA I KAMPANIA - lokacje; - etapy; - odgałęzienia; -
+bossowie; - odblokowywanie kolejnych obszarów.
+
+ETAP 5 — BAZA I REKRUTACJA - kolekcja; - przywoływanie; - budynki; -
+rozbudowa.
+
+ETAP 6 — LOCHY I DODATKOWE TRYBY - wyprawy wytrzymałościowe; - dodatkowe
+wyzwania; - tryby długoterminowe.
+
+============================================================ 24.
+PROPONOWANA ARCHITEKTURA TECHNICZNA
+============================================================
+
+Systemy powinny być rozdzielone na niezależne moduły. Dane bohaterów,
+przeciwników, przedmiotów i umiejętności należy przechowywać oddzielnie
+od logiki walki.
+
+Proponowane moduły:
+
+CharacterSystem - bohaterowie; - statystyki; - poziomy; - doświadczenie.
+
+PartySystem - skład drużyny; - formacja; - wybór aktywnych postaci.
+
+CombatSystem - kolejka tur; - przebieg walki; - obrażenia; - zwycięstwo
+i porażka.
+
+SkillSystem - umiejętności; - efekty; - koszt energii; - synergie.
+
+ProgressionSystem - poziomy; - doświadczenie; - rozwój postaci.
+
+InventorySystem - przedmioty; - sloty; - wyposażenie; - ulepszanie.
+
+RecruitmentSystem - odkrywanie postaci; - przywoływanie; - duplikaty; -
+fragmenty.
+
+WorldMapSystem - mapa; - lokacje; - odblokowywanie obszarów.
+
+DungeonSystem - lochy; - kolejne starcia; - nagrody i modyfikatory.
+
+QuestSystem - misje; - osiągnięcia; - nagrody.
+
+EconomySystem - waluty; - materiały; - koszty ulepszeń.
+
+SaveSystem - zapis postępu; - kolekcja; - drużyny; - mapa; - zasoby.
+
+Należy dopasować nazwy i strukturę modułów do rzeczywistego silnika i
+istniejącego kodu projektu. Nie zakładać z góry konkretnego silnika ani
+języka programowania.
+
+============================================================ 25. ZASADY
+PROJEKTOWE, KTÓRYCH NALEŻY PILNOWAĆ
+============================================================
+
+1.  Nie kopiować Shakes & Fidget. Wykorzystać inspirację dla progresji,
+    kolekcjonowania i długoterminowej motywacji, ale stworzyć własny
+    świat i systemy.
+
+2.  Dobór drużyny ma mieć znaczenie. Nie wystarczy wybrać pięciu postaci
+    o najwyższej mocy.
+
+3.  Nowa postać nie musi być silniejsza od poprzednich. Może oferować
+    inną strategię.
+
+4.  Indywidualny rozwój nie może zniechęcać do eksperymentowania z
+    drużyną.
+
+5.  Rekrutacja losowa nie może być jedyną drogą do najlepszych postaci.
+
+6.  Biomy muszą różnić się mechanicznie, a nie tylko wizualnie.
+
+7.  Bossowie muszą mieć własne mechaniki.
+
+8.  Ekonomia powinna być czytelna. Nie wprowadzać wielu walut bez
+    wyraźnej potrzeby.
+
+9.  Gra powinna być przyjemna bez płacenia. Mikropłatności, jeśli
+    kiedykolwiek zostaną dodane, nie powinny być obowiązkową drogą do
+    siły.
+
+10. Najpierw zbudować kompletny, mały fragment gry, a dopiero później
+    rozszerzać zawartość.
+
+============================================================ 26. DECYZJE
+NADAL OTWARTE
+============================================================
+
+Poniższe kwestie nie zostały jeszcze ostatecznie zatwierdzone. Nie
+należy traktować propozycji jako gotowych decyzji.
+
+A. TON I CHARAKTER ŚWIATA Do wyboru: - bajkowy i humorystyczny; -
+fantasy przygodowe z poważniejszą historią; - połączenie obu: urocza,
+kolorowa oprawa, ale świat ma tajemnice, niebezpieczeństwa i
+poważniejsze momenty.
+
+Wstępna rekomendacja: połączenie obu.
+
+B. FABUŁA Do ustalenia: - kim jest główna myszka lub kapitan wyprawy; -
+dlaczego drużyna wyrusza w świat; - skąd pochodzą przeciwnicy; - jaki
+jest główny cel kampanii; - czy istnieje główny antagonista; - jak
+bohaterowie poznają się i dołączają do drużyny.
+
+C. DOKŁADNY MODEL WALKI Do ustalenia: - czy automatyczne ataki odbywają
+się według szybkości jednostek; - jak dokładnie działa energia; - czy
+każda postać ma dwie umiejętności aktywne i jedną pasywną; - jak działa
+wspólna superumiejętność drużyny; - czy gracz może zmieniać cele w
+każdej turze; - jakie efekty statusu będą dostępne.
+
+D. FORMATION I POZYCJE Do ustalenia: - czy formacja zawsze ma 2 miejsca
+z przodu i 3 z tyłu; - czy można odblokować alternatywne formacje; - czy
+pozycja wpływa na wszystkie ataki, czy tylko wybrane.
+
+E. ROZWÓJ I DOŚWIADCZENIE Do ustalenia: - dokładne tempo zdobywania
+poziomów; - maksymalny poziom; - sposób szkolenia rezerwowych postaci; -
+zasady ewolucji; - rozwój więzi między bohaterami.
+
+F. REKRUTACJA Do ustalenia: - waluty i koszty przywoływania; -
+prawdopodobieństwa rzadkości; - system gwarantowanej nagrody; - liczba
+fragmentów potrzebna do rozwoju rangi; - lista bohaterów zdobywanych
+wyłącznie przez kampanię.
+
+G. MAPA Do ustalenia: - ostateczna kolejność biomów; - liczba lokacji w
+każdym biomie; - liczba etapów i walk; - zasady odblokowywania bocznych
+ścieżek; - zawartość sekretów.
+
+H. MULTIPLAYER Do ustalenia: - czy gra będzie jednoosobowa; - czy
+planujemy PvP; - czy będą gildie; - czy boss świata będzie wspólnym
+wydarzeniem.
+
+I. TECHNOLOGIA Do ustalenia po sprawdzeniu obecnego projektu: - silnik
+gry; - język programowania; - aktualna struktura plików; - sposób zapisu
+danych; - docelowe platformy.
+
+============================================================ 27. OD
+CZEGO KONTYNUOWAĆ PRACĘ W NOWYM CZACIE
+============================================================
+
+Po wklejeniu tego dokumentu należy:
+
+1.  Przeczytać cały dokument i potraktować go jako kontekst projektu.
+2.  Zachować wszystkie decyzje oznaczone jako USTALONE.
+3.  Nie zmieniać samodzielnie zatwierdzonych założeń.
+4.  Odróżniać ustalenia od propozycji i pytań otwartych.
+5.  Nie zaczynać od nowa i nie proponować ponownie rzeczy, które zostały
+    już ustalone.
+6.  Kontynuować projekt od decyzji otwartych, w logicznej kolejności.
+7.  Dopracować koncepcję świata i fabuły, następnie system bohaterów, a
+    później dokładne zasady walki.
+8.  Przed implementacją sprawdzić istniejący kod i środowisko projektu.
+    Nie zakładać, że można bezpiecznie przebudować istniejące elementy
+    bez ich analizy.
+
+SUGEROWANA PIERWSZA WIADOMOŚĆ PO WKLEJENIU PLIKU:
+
+„To jest główny dokument projektu mojej gry RPG z myszką. Przeczytaj go
+uważnie i kontynuujmy dokładnie od miejsca, w którym skończyliśmy.
+Zachowaj wszystkie ustalone decyzje. Następnym krokiem jest dopracowanie
+świata i fabuły, a potem systemu bohaterów i walki. Nie zaczynaj
+projektu od zera.”
+
+============================================================ KONIEC
+DOKUMENTU ============================================================
