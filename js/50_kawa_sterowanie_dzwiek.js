@@ -57,11 +57,11 @@ function kwMenuInfo() {
   $("modesTD") && ($("modesTD").style.display = "");
   const won = KWS.won.filter(Boolean).length;
   $("minfo").innerHTML = `<span class="tag">☕ ${won}/${KW_STAGES.length} etapów</span><span class="tag">${ICO.cheese}${CHW}</span><span class="tag">${ICO.hat}${discCount()}/${HATN}</span>`;
-  const sec = $("msec");
-  (sec.previousElementSibling && (sec.previousElementSibling.textContent = "Etapy"),
-    (sec.innerHTML =
-      KW_STAGES.map((L, i) => `<div class="srow${KWS.won[i] ? " ok" : ""}"><span>${["🌱", "🧇", "🍯", "⚙️", "🌙"][i]}</span>${L.n}<b>${KWS.won[i] ? (KWS.perf[i] ? "★" : "✓") : (KWS.best[i] || 0) + "/" + KW_WAVES}</b></div>`).join("") +
-      KW_HATS.map((h) => `<div class="srow${HS.disc[h.id] ? " ok" : ""}"><span>🎩</span>${HD[h.id] ? HD[h.id].n : h.id}<b>${HS.disc[h.id] ? "✓" : "–"}</b></div>`).join("")));
+  menuSecSet(
+    "Etapy",
+    KW_STAGES.map((L, i) => `<div class="srow${KWS.won[i] ? " ok" : ""}"><span>${["🌱", "🧇", "🍯", "⚙️", "🌙"][i]}</span>${L.n}<b>${KWS.won[i] ? (KWS.perf[i] ? "★" : "✓") : (KWS.best[i] || 0) + "/" + KW_WAVES}</b></div>`).join(""),
+  );
+  menuHats(KW_HATS.map((h) => h.id));
   $("mkeys").innerHTML = isTouch
     ? "Przesuwaj palcem – statek leci za nim i sam strzela<br>Przycisk z filiżanką w rogu – Wybuch espresso"
     : "← → ↑ ↓ lub WASD (albo przeciągnij myszą) – lot · statek strzela sam<br>Spacja lub E – Wybuch espresso · Esc lub P – menu<br>Wybór etapu: H – tryb Podwójne espresso · po porażce przy bossie B – od bossa";

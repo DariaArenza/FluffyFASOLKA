@@ -184,6 +184,7 @@ function refreshMenu() {
   (($("bPlay").querySelector("span").textContent =
     "start" !== menuMode ? "Wróć do gry" : hasSave ? "Kontynuuj" : "Graj"),
     ($("rstWrap").style.display = "start" !== menuMode || hasSave ? "" : "none"),
+    refreshMapsBtn(),
     setTog("bMist", mistEnabled),
     setTog("bCalm", !!CALM),
     setTog("bSfx", !sfxOff),
@@ -224,6 +225,7 @@ function refreshMenu() {
   2 === BI && tdMenuInfo();
   3 === BI && glMenuInfo();
   4 === BI && kwMenuInfo();
+  typeof advLay === "function" && advLay();
   try {
     renderBiomes();
   } catch (t) {}
@@ -274,6 +276,61 @@ function setChalOn(t) {
   } catch (t) {}
 }
 $("bPlay").onclick = () => closeMenu();
+// Przycisk „Wybierz mapę / etap” w menu w czasie gry (Podwodna twierdza, Kraina kawy).
+// Pierwsze dotknięcie pyta „Na pewno?”, bo bieżąca gra przepada.
+let mapsArm = 0,
+  mapsArmT = 0;
+function mapsInGame() {
+  if (2 === BI) return typeof TD !== "undefined" && TD.mode !== "select";
+  if (4 === BI) return typeof KW !== "undefined" && KW.mode !== "select";
+  return !1;
+}
+function mapsLabel() {
+  return 4 === BI ? "Wybierz etap" : "Wybierz mapę";
+}
+function refreshMapsBtn() {
+  const b = $("bMaps");
+  if (!b) return;
+  ((mapsArm = 0), clearTimeout(mapsArmT), b.classList.remove("arm"));
+  b.style.display = "start" !== menuMode && mapsInGame() ? "" : "none";
+  b.querySelector("span").textContent = mapsLabel();
+}
+$("bMaps").onclick = () => {
+  const b = $("bMaps");
+  if (!mapsArm) {
+    ((mapsArm = 1), b.classList.add("arm"), (b.querySelector("span").textContent = "Na pewno? Ta gra przepadnie"));
+    clearTimeout(mapsArmT);
+    mapsArmT = setTimeout(refreshMapsBtn, 3000);
+    return;
+  }
+  (closeMenu(), 4 === BI ? kwToSelect() : tdToSelect(), refreshMapsBtn());
+};
+// Lista w zakładce Przygoda: nagłówek, wiersze (2 kolumny przy długich listach) i pasek ikonek czapek.
+// Wszystko ma się zmieścić bez przewijania.
+function menuSecSet(label, rows, g2) {
+  const sec = $("msec");
+  (sec.previousElementSibling && (sec.previousElementSibling.textContent = label), (sec.innerHTML = rows), sec.classList.toggle("g2", !!g2));
+}
+function menuHats(ids) {
+  const box = $("mhats"),
+    lb = $("mhatL");
+  if (!box || !lb) return;
+  ids = (ids || []).filter((id) => HD[id]);
+  box.innerHTML = "";
+  box.style.display = lb.style.display = ids.length ? "" : "none";
+  if (!ids.length) return;
+  const got = ids.filter((id) => HS.disc[id]).length;
+  lb.textContent = `Czapki tego biomu · ${got}/${ids.length}`;
+  for (const id of ids) {
+    const own = !!HS.disc[id],
+      d = document.createElement("div");
+    ((d.className = "hcell" + (own ? " ok" : "")), (d.title = own ? HD[id].n : "jeszcze nie zdobyta"));
+    try {
+      d.appendChild(hatCanvas(id, 17, !own));
+    } catch (e) {}
+    box.appendChild(d);
+  }
+}
 try {
   CHAL = "1" === localStorage.getItem("fasolka_chalon" + SK);
 } catch (t) {}
@@ -363,6 +420,7 @@ function setTab(t) {
   (document.querySelectorAll(".mpan").forEach((l) => l.classList.toggle("on", l.dataset.t === t)),
     document.querySelectorAll(".mtabs button").forEach((l) => l.classList.toggle("on", l.dataset.t === t)));
   "X" === t && (qRender(), seenSet("X", dKey()));
+  "R" === t && typeof advLay === "function" && advLay();
 }
 function withCtx(t, l) {
   const e = ctx;

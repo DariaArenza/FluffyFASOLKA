@@ -379,17 +379,20 @@ function glMenuInfo() {
     `<span class="tag">🏆 ${GLS.best} pięter</span>` +
     (GLS.combo ? `<span class="tag">🔗 combo ${GLS.combo}</span>` : "") +
     `<span class="tag">${ICO.hat}${discCount()}/${HATN}</span>`;
-  const sec = $("msec");
-  (sec.previousElementSibling && (sec.previousElementSibling.textContent = "Strefy grzybni"),
-    (sec.innerHTML =
-      GL_ZONES.map((z) => `<div class="srow${GLS.best >= z.f && z.f > 0 ? " ok" : ""}"><span>${z.ico}</span>${z.n}<b>${z.f ? "od " + z.f : "start"}</b></div>`).join("") +
+  // strefy, pory dnia (co GL_SKYF pięter) i czapki – za długie na ekran kartkują się jak książka (adv w 55)
+  menuSecSet(
+    "Strefy grzybni",
+    GL_ZONES.map((z) => `<div class="srow${GLS.best >= z.f && z.f > 0 ? " ok" : ""}"><span>${z.ico}</span>${z.n}<b>${z.f ? "od " + z.f : "start"}</b></div>`).join("") +
+      `<div class="lbl">Pory dnia</div><div class="slist">` +
       GL_SKY.slice(1)
         .map((s, i) => {
           const f = GL_SKYF * (i + 1);
           return `<div class="srow${GLS.best >= f ? " ok" : ""}"><span>${glSkyIco(i + 1)}</span>${s.n}<b>${f}</b></div>`;
         })
         .join("") +
-      `<div class="srow${GLS.best >= GL_SKYF * GL_SKY.length ? " ok" : ""}"><span>🔁</span>znów noc i od nowa<b>${GL_SKYF * GL_SKY.length}</b></div>`));
+      `<div class="srow${GLS.best >= GL_SKYF * GL_SKY.length ? " ok" : ""}"><span>🔁</span>znów noc i od nowa<b>${GL_SKYF * GL_SKY.length}</b></div></div>`,
+  );
+  menuHats(GL_HATS.map((h) => h.id));
   ($("mPackSub").textContent = "sera w plecaku");
 }
 3 === BI && glReset();
