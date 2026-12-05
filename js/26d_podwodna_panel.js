@@ -65,6 +65,7 @@ function tdChips(k, lv) {
   add("rate", "⏱", tdNum(v("rate")) + " s");
   add("rng", "◎", v("rng") >= TD_ALL ? "cała mapa" : v("rng"));
   if (v("multi") > 1) add("multi", "🎯", "×" + v("multi"));
+  if (v("foc")) add("foc", "🔥", "+" + Math.round(100 * v("foc")) + "% ≤" + Math.round(100 * v("fmax")) + "%");
   if (v("chain")) add("chain", "⚡", "×" + v("chain"));
   if (v("spl")) add("spl", "💥", v("spl"));
   if (v("blast")) add("blast", "💥", v("blast"));

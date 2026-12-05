@@ -8,7 +8,7 @@ function tdTowerStats(k, lv) {
     pc = (f) => Math.round(100 - 100 * f),
     rg = () => (v("rng") >= TD_ALL ? "cała mapa" : v("rng")),
     stats = {
-      kr: () => `Obrażenia ${v("dmg")} co ${v("rate")} s · zasięg ${v("rng")}` + (v("multi") > 1 ? ` · ${v("multi")} cele naraz` : ""),
+      kr: () => `Obrażenia ${v("dmg")} co ${v("rate")} s w jeden cel · zasięg ${v("rng")}` + (v("foc") ? ` · skupienie +${Math.round(100 * v("foc"))}% za trafienie (do +${Math.round(100 * v("fmax"))}%)` : "") + (v("pierce") ? " · przebija pancerz" : ""),
       ko: () => `Obrażenia ${v("dmg")} w obszarze ${v("spl")} co ${v("rate")} s · zasięg ${v("rng")}` + (v("kslow") ? ` · spowalnia o ${pc(v("kslow"))}%` : ""),
       ba: () => `Spowalnia o ${pc(v("slow"))}% na ${v("sd")} s · zasięg ${v("rng")}` + (v("bspl") ? " · bańka pęka na sąsiadów" : "") + (v("weak") ? ` · +${Math.round(100 * v("weak"))}% obrażeń` : ""),
       st: () => `Obrażenia ${v("dmg")} co ${v("rate")} s · zasięg: ${rg()}` + (v("pierce") ? " · przebija pancerz" : "") + (v("crit") ? ` · co ${v("crit")}. strzał ×2` : ""),
