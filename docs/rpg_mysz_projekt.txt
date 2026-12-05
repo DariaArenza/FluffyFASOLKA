@@ -773,6 +773,10 @@ go 1:1 (plik docs/rpg_koncepty/biala_mysz_arkusz.html; jedyna zmiana:
 W grze kształty SVG wczytywane wprost do
 canvas (Path2D), części osobno: animacja, miny, wymienne stroje.
 
+ZMIANA (5.12.2026, czat 3): na prośbę użytkowniczki arkusz NIE jest
+już nietykalny – mysz jest dopracowywana. Analiza i plan:
+docs/rpg_koncepty/biala_mysz_analiza.md.
+
 NASTĘPNY KROK: akceptacja szkicu świata, potem system bohaterów
 (sekcja 26 E/F), potem dokładny model walki (26 C/D) i Poligon.
 
