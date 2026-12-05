@@ -945,5 +945,96 @@ fabularne → nowy strój i mocniejsza superumiejętność), więzi.
 
 NASTĘPNY KROK: dokładny model walki (26 C/D – reszta), potem Poligon.
 
+============================================================ 32.
+MODEL WALKI I FORMACJA (5.12.2026, czat 5)
+============================================================
+
+USTALONE przez użytkowniczkę: C1 a, C2 a, C5 a, D2 a.
+PRZYJĘTE BEZ UWAG (wstępnie; liczby do strojenia na Poligonie):
+C3, C4, C6, C7, C8, D1, D3, D4.
+
+C1. KOLEJKA TUR — USTALONE: oś czasu. Każda jednostka działa tym
+    częściej, im większa szybkość (Igiełka 125 ≈ 1,5× częściej niż
+    Bruno 85; Lepki −20% realnie opóźnia). Pasek kolejki u góry
+    pokazuje 8 najbliższych ruchów. Remis: wyższa szybkość, potem
+    drużyna gracza.
+
+C2. UŻYWANIE UMIEJĘTNOŚCI — USTALONE: walka płynie bez zatrzymania.
+    Gotowa umiejętność = świecący przycisk; dotknięcie wstawia ją
+    w miejsce najbliższego ataku podstawowego tego bohatera.
+    Przycisk pauzy; tryb „auto” do łatwych walk.
+
+C3. ENERGIA (uzupełnienie sekcji 30): +20 tylko za atak podstawowy
+    (nie za umiejętność); +10 za otrzymany cios liczone raz na akcję
+    wroga (nie za każde trafienie), także gdy cios przyjęła tarcza;
+    maks. 100, nadmiar przepada.
+
+C4. UMIEJĘTNOŚCI: każdy bohater = podstawowy + 2 aktywne + 1 pasywna,
+    bez wyjątków (rzadsze postaci różnią się siłą i pomysłem).
+
+C5. SUPERUMIEJĘTNOŚĆ — USTALONE: wspólny pasek drużyny 0–100
+    (+8 za użytą umiejętność, +15 za pokonanie wroga; zwykle 1–2 użycia
+    na walkę). Superumiejętność należy do LIDERA wybranego spośród
+    piątki przed walką (jak „lider drużyny” w grach tego typu); pasuje
+    do pomysłu: ewolucja → mocniejsza superumiejętność.
+    Szkice dla startowych:
+    - Bruno „Mur z pokrywek”: tarcza + prowokacja dla całej drużyny.
+    - Igiełka „Taniec szpilek”: trafia wszystkich wrogów, mocniej
+      rannych.
+    - Lukrecja „Lukrowa zamieć”: wszyscy wrogowie Lepcy, 1 losowy
+      Zamrożony.
+    - Pestka „Salwa”: cała drużyna od razu strzela w Namierzonego.
+    - Rumianka „Wielki dzbanek”: leczy wszystkich o 30% + zdejmuje
+      wszystkie złe efekty.
+
+C6. CELE: ataki podstawowe celują same (najpierw wróg z Prowokacją,
+    potem najmniejszy % HP wśród osiągalnych). Dotknięcie wroga =
+    „cel drużyny” – podstawowe idą w niego, póki sięgają i póki żyje;
+    zmiana w każdej chwili, za darmo. Umiejętność jednocelowa: cel
+    drużyny albo wroga dotkniętego po wyborze umiejętności
+    (Rumianka wybiera sojusznika).
+
+C7. STATUSY (lista z sekcji 30 bez zmian):
+    - czas w turach nosiciela, odliczany na początku jego tury;
+    - ten sam status się nie sumuje: odświeża czas, zostaje silniejsza
+      wersja; tarcze też się nie sumują (zostaje większa);
+    - Trucizna co turę = % ataku rzucającego, omija Obronę, nie tarczę;
+    - po Zamrożeniu 1 tura odporności na zamrożenie;
+    - krytyk ×1,5; unik = 0 obrażeń; losowość obrażeń ±5%;
+    - na później (wrogowie, nowi bohaterowie): Podpalenie,
+      Osłabienie, Ogłuszenie, Uśpienie (pasuje do mgły).
+
+C8. KONIEC WALKI: pokonany bohater wypada do końca walki (w lochach
+    także w kolejnych walkach, do odpoczynku). Limit 30 rund (liczonych
+    ruchami najwolniejszej jednostki) → przegrana.
+
+D1. FORMACJA: na start zawsze 2 z przodu + 3 z tyłu; wrogowie też mają
+    dwie linie.
+
+D2. INNE FORMACJE — USTALONE: tak, ale później i ostrożnie.
+    - Nie na Poligonie v1 i nie w pierwszych krainach – najpierw
+      sprawdzić, czy 2+3 się nie nudzi.
+    - Odblokowanie w Mysiej Osadzie (np. po 2. krainie), 2–3 warianty,
+      np. „Mur” 3+2, „Klin” 1+4.
+    - Każda formacja to wymiana, nie ulepszenie: coś daje, coś
+      zabiera (np. „Klin”: przód +Obrona, ale sam przyjmuje wszystkie
+      ciosy wręcz). Żadna nie może być zawsze najlepsza.
+
+D3. WPŁYW POZYCJI:
+    - ataki wręcz (nasze i wrogów) trafiają tylko przednią linię, póki
+      ktoś w niej stoi; strzały i magia – obie linie; skoki (np. „Skok
+      w cień”) – dowolny cel;
+    - gdy przód padnie, nikt się nie przesuwa – tył jest odsłonięty
+      i ataki wręcz trafiają go;
+    - bohater walczący wręcz z tyłu: −25% obrażeń ataku podstawowego;
+      strzelec z przodu bez kary, ale łatwiej go trafić;
+    - pasywne – jak w sekcji 30.
+
+D4. Ustawienie zmienia się tylko przed walką (w walce najwyżej przez
+    przyszłą umiejętność).
+
+NASTĘPNY KROK: Poligon (etap 1, sekcja 29) – silnik walki w rpg/
+według tej sekcji, symulacja 1000 walk do strojenia liczb.
+
 ============================================================ KONIEC
 DOKUMENTU ============================================================
