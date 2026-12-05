@@ -13,6 +13,8 @@ const KM_HEARTS = 3,
   KM_ORB_MAX = 3.2, // najdłuższa orbita (s) – potem lina sama się odczepia
   KM_FIELD = 92; // zasięg przyciągania planety ponad jej promień
 
+// Rodzaje odcinków (wagi `k`): gate, move, laser, planet, junk, portal, hole oraz nowe z 64: swarm (rój meteorków za planetą),
+// flip (pole odwróconej grawitacji), twin (planeta z dwoma księżycami). Przystanek station (65) wstawia się sam co sektor.
 // Sektory (pastelowa lawenda jak w referencji): niebo top/bot, mgławice neb, filary bram rock (jasny, średni, ciemny),
 // kryształ w szklanej rurze filaru cry, światła glow, chmury na dole hz (dwa odcienie) i ich różowy brzeg atm,
 // kolory planet do orbity pl, wagi rodzajów odcinków k
@@ -43,7 +45,7 @@ const KM_SECT = [
     hz: ["#AE86DC", "#E6A8DC"],
     atm: "#FFD2EA",
     pl: [["#A8E8D8", "#7AB0E0"], ["#FFD98A", "#F2A6B8"], ["#D6B0F8", "#A08AE8"]],
-    k: { gate: 4, move: 3, planet: 2 },
+    k: { gate: 4, move: 3, planet: 2, swarm: 1.6 },
   },
   {
     n: "Mgławica",
@@ -57,7 +59,7 @@ const KM_SECT = [
     hz: ["#A07AE2", "#E0A2EC"],
     atm: "#FFC8F0",
     pl: [["#9FF0EA", "#7AA8E8"], ["#FFB8E0", "#C88AE6"], ["#FFE6A0", "#F2B0C0"]],
-    k: { gate: 3, move: 2, planet: 2.5, portal: 1.6 },
+    k: { gate: 3, move: 2, planet: 2, portal: 1.6, flip: 1.4, twin: 1.2 },
   },
   {
     n: "Pierścienie olbrzyma",
@@ -71,7 +73,7 @@ const KM_SECT = [
     hz: ["#7EA2E8", "#B8D2F8"],
     atm: "#E4F6FF",
     pl: [["#FFE0B0", "#F0A8C0"], ["#C2E8FF", "#94A8F0"], ["#F8B0D0", "#C890E8"]],
-    k: { gate: 4, move: 2, planet: 2, junk: 1.6 },
+    k: { gate: 4, move: 2, planet: 1.6, junk: 1.6, twin: 1.4, flip: 1 },
   },
   {
     n: "Stacja orbitalna",
@@ -85,7 +87,7 @@ const KM_SECT = [
     hz: ["#8C8CE2", "#BAB2F2"],
     atm: "#E8C8F8",
     pl: [["#FFC0A0", "#F09AC0"], ["#A8D8F8", "#8A9AEA"], ["#D8F0A0", "#9AD0C0"]],
-    k: { laser: 3, gate: 2, junk: 2.4, planet: 1.6, move: 1.4 },
+    k: { laser: 3, gate: 2, junk: 2.4, planet: 1.6, move: 1.4, swarm: 1.2 },
   },
   {
     n: "Horyzont czarnej dziury",
@@ -99,7 +101,7 @@ const KM_SECT = [
     hz: ["#7C5CCA", "#C08ADA"],
     atm: "#FFCAB4",
     pl: [["#FFC0A0", "#E08AB8"], ["#D6B0F8", "#9A7AE0"], ["#FFE6A0", "#F0A0A8"]],
-    k: { hole: 2, gate: 2, move: 2, laser: 1.4, planet: 1.6, portal: 1 },
+    k: { hole: 2, gate: 2, move: 2, laser: 1.4, planet: 1.6, portal: 1, flip: 1, swarm: 1, twin: 1 },
   },
 ];
 // sektor (z zapętleniem) dla liczby bram
@@ -140,7 +142,7 @@ const KM_HATS = [
 ];
 
 // Zapis: rekord bram, najlepsze combo, liczba lotów i proc
-const KMS = { best: 0, combo: 0, runs: 0, slings: 0 };
+const KMS = { best: 0, combo: 0, runs: 0, slings: 0, cats: 0 };
 try {
   Object.assign(KMS, JSON.parse(localStorage.getItem("fasolka_km") || "{}"));
 } catch (t) {}

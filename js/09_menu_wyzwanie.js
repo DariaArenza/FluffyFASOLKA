@@ -467,7 +467,7 @@ function renderWardrobe() {
       const c = SKOWN[l.id],
         o = document.createElement("div");
       o.className = "wcell" + (SKIN === l.id ? " on" : "") + (c ? "" : " lock");
-      const i = void 0 === l.bio ? "" : ["Lawendowa wieża", "Wiśniowy ogród", "Podwodna twierdza", "Grzybna nieskończoność", "Kraina kawy"][l.bio] || "";
+      const i = void 0 === l.bio ? "" : ["Lawendowa wieża", "Wiśniowy ogród", "Podwodna twierdza", "Grzybna nieskończoność", "Kraina kawy", "Serowy Księżyc"][l.bio] || "";
       ((o.innerHTML = `<canvas width="168" height="140"></canvas><div class="wn">${l.n}</div><div class="wp">${c ? (SKIN === l.id ? "✓ noszona" : "założ") : l.p + " sera"}</div>${c ? "" : '<span class="wl">🔒</span>'}`),
         t.appendChild(o));
       const a = o.querySelector("canvas").getContext("2d");
@@ -556,7 +556,7 @@ function saveCode() {
   const t = {};
   for (let l = 0; l < localStorage.length; l++) {
     const e = localStorage.key(l);
-    e && e.startsWith("fasolka") && "fasolka_rap" !== e && (t[e] = localStorage.getItem(e));
+    e && e.startsWith("fasolka") && "fasolka_rap" !== e && "fasolka_kmgh" !== e && (t[e] = localStorage.getItem(e));
   }
   return "FASOLKA1:" + btoa(unescape(encodeURIComponent(JSON.stringify(t))));
 }

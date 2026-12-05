@@ -322,6 +322,7 @@ function blinkNow() {
 }
 function faceMood(o, a) {
   if (o || (P.idle > 14 && !won)) return "sleep";
+  if (P.kmMood) return P.kmMood; // Serowy Księżyc: mina z kmMood (66)
   if (won || a > 0.3) return "happy";
   if (P.blush > 1.2) return "shy";
   if (P.inv > 0) return "ouch";

@@ -428,6 +428,40 @@ function skinOverlay(t) {
     const t = (1.3 * T) % 1;
     circ(70 + 80 * t, 84 + 6 * Math.sin(2 * T), 2.4 * (1 - t));
   }
+  if (t.astro) {
+    // skafander: pas z klamrą, panel z kolorowymi guzikami na piersi, naszywka z gwiazdką
+    (ctx.save(), ctx.clip(BODY));
+    ((ctx.fillStyle = "#FF9A5A"), ctx.fillRect(40, 122, 80, 8), (ctx.fillStyle = "#C9C4DC"), rr(76, 120, 12, 12, 3), ctx.fill());
+    ((ctx.fillStyle = "#C9C4DC"), rr(84, 96, 26, 18, 4), ctx.fill(), (ctx.fillStyle = "#8E88A8"), rr(86, 98, 22, 14, 3), ctx.fill());
+    [["#FF6A8A", 91, 103], ["#7FF0E8", 98, 103], ["#FFE27A", 105, 103], ["#9FE3F7", 94.5, 108.5], ["#C9A0F0", 101.5, 108.5]].forEach(([c, x, y]) => ((ctx.fillStyle = c), circ(x, y, 1.9)));
+    ((ctx.fillStyle = "#5A6AD8"), circ(66, 104, 8), (ctx.fillStyle = "#FFE27A"));
+    (ctx.beginPath());
+    for (let k = 0; k < 10; k++) {
+      const a = -1.5708 + (k * Math.PI) / 5,
+        r = k % 2 ? 2.3 : 5;
+      ctx.lineTo(66 + Math.cos(a) * r, 104 + Math.sin(a) * r);
+    }
+    (ctx.closePath(), ctx.fill(), ctx.restore());
+  }
+  if (t.nebula) {
+    // mgławica: miękkie różowe i turkusowe obłoki z drobnymi gwiazdkami
+    (ctx.save(), ctx.clip(BODY));
+    for (const [x, y, rx, ry, c] of [[74, 100, 22, 13, "rgba(247,140,210,.45)"], [100, 118, 20, 11, "rgba(110,220,240,.4)"], [66, 124, 16, 9, "rgba(200,150,255,.45)"], [96, 94, 12, 7, "rgba(255,190,230,.4)"]]) ((ctx.fillStyle = c), ell(x, y, rx, ry, -0.3));
+    for (const [x, y, s] of [[70, 96, 1.6], [88, 108, 1.2], [104, 100, 1.4], [62, 116, 1.1], [96, 126, 1.5], [80, 122, 1]]) {
+      const g = CALM ? 1 : 0.6 + 0.4 * Math.sin(3 * T + x);
+      ((ctx.fillStyle = `rgba(255,250,220,${g})`), ctx.fillRect(x - s / 2, y - 2 * s, s, 4 * s), ctx.fillRect(x - 2 * s, y - s / 2, 4 * s, s));
+    }
+    ctx.restore();
+  }
+  if (t.cheesemoon) {
+    // serowy księżyc: dziurki z jaśniejszym brzegiem
+    (ctx.save(), ctx.clip(BODY));
+    for (const [x, y, r] of [[74, 98, 6], [96, 92, 3.6], [90, 112, 5], [66, 118, 3.4], [108, 108, 3.2], [80, 128, 3], [104, 124, 2.6]]) {
+      ((ctx.fillStyle = "#E39A3A"), ell(x, y, r, r * 0.85), (ctx.fillStyle = "#C97E2A"), ell(x - r * 0.15, y - r * 0.12, r * 0.75, r * 0.6));
+      ((ctx.strokeStyle = "rgba(255,246,200,.8)"), (ctx.lineWidth = 1.2), ctx.beginPath(), ctx.ellipse(x, y, r, r * 0.85, 0, 0.3, 2.6), ctx.stroke());
+    }
+    ctx.restore();
+  }
 }
 function drawMouseSkin(t, l, e, c, o) {
   const i = {

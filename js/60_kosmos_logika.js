@@ -56,6 +56,27 @@ function kmReset() {
     evNext: 14 + Math.floor(8 * Math.random()),
     whale: null,
     whaleT: 25 + 20 * Math.random(),
+    // nowości (64–66): przyczyny trafień do raportu, ślad, kot-boss, przystanek i borsuk, duch, sklepik
+    hitBy: {},
+    trail: [],
+    boss: null,
+    st: null,
+    vd: null,
+    gh: [],
+    ghT: 0,
+    ghPass: 0,
+    warp: 0,
+    joyT: 0,
+    perf: 0,
+    hops: 0,
+    slingAt: -9,
+    lastOrbP: null,
+    mag: 0,
+    orbX: 0,
+    spent: 0,
+    flip: 0,
+    fl: 1,
+    tut: (KMS.slings || 0) < 5 ? 1 : 0,
   });
   parts = [];
 }
@@ -92,13 +113,17 @@ function kmSeg() {
     x = KM.nx,
     sec = KM_SECT[kmSec(KM.gates)],
     loop = Math.floor(KM.gates / (KM_SECN * KM_SECT.length));
-  let k = n < 3 ? "gate" : n === 3 ? "planet" : kmPickK(sec.k);
-  loop > 0 && Math.random() < 0.25 && (k = kmPickK({ move: 2, laser: 1.5, junk: 1.2, hole: 0.8, portal: 0.8 }));
-  // bez dwóch planet ani dwóch dziur pod rząd
-  KM.lastK === k && ("planet" === k || "hole" === k || "portal" === k) && (k = "gate");
+  // łagodny start: nowa osoba (mniej niż 5 proc w ogóle) dostaje dwie spokojne planety do nauki z podpowiedzią
+  let k = KM.tut ? (n === 2 || n === 4 ? "planet" : n < 6 ? "gate" : kmPickK(sec.k)) : n < 3 ? "gate" : n === 3 ? "planet" : kmPickK(sec.k);
+  loop > 0 && Math.random() < 0.25 && (k = kmPickK({ move: 2, laser: 1.5, junk: 1.2, hole: 0.8, portal: 0.8, flip: 0.8, swarm: 0.8, twin: 0.6 }));
+  // bez dwóch takich samych „dużych” odcinków pod rząd
+  KM.lastK === k && ("planet" === k || "hole" === k || "portal" === k || "flip" === k || "swarm" === k || "twin" === k) && (k = "gate");
+  // przystanek ze sklepikiem (i czasem borsukiem) zaraz po pierwszej bramie każdego sektora
+  KM.gates > 0 && KM.gates % KM_SECN === 0 && KM.stAt !== KM.gates && ((KM.stAt = KM.gates), (k = "station"));
   KM.lastK = k;
   let w = 250 + kmR(0, 40);
-  if ("gate" === k || "move" === k) {
+  if (KM_SEGX[k]) w = KM_SEGX[k](x, sec);
+  else if ("gate" === k || "move" === k) {
     const gc = kmNextGc(),
       gh = kmGap() + ("move" === k ? 14 : 0),
       o = { k: "gate", x: x, w: 62, gc: gc, gc0: gc, gh: gh, st: sec.st, rocks: null, seed: 1 + Math.floor(1e5 * Math.random()), num: ++KM.gates, md: 1e9, passed: 0 };
@@ -117,7 +142,7 @@ function kmSeg() {
     const f = kmR(0.38, 0.62),
       r = kmR(24, 34),
       c = sec.pl[Math.floor(Math.random() * sec.pl.length)];
-    KM.obj.push({ k: "planet", x: x + 90, f: f, r: r, c: c, ring: Math.random() < 0.4, seed: Math.floor(1e5 * Math.random()), spin: kmR(-0.4, 0.4) });
+    KM.obj.push({ k: "planet", x: x + 90, f: f, r: r, c: c, ring: Math.random() < 0.4, seed: Math.floor(1e5 * Math.random()), spin: kmR(-0.4, 0.4), tut: KM.tut && n < 6 ? 1 : 0 });
     // pierścień pyłu na orbicie – nagroda za krążenie
     for (let i = 0; i < 10; i++) {
       const a = (i / 10) * 6.283;
@@ -193,9 +218,10 @@ function kmComboEnd() {
   }
   ((KM.combo = 0), (KM.comboT = 0));
 }
-function kmHurt(dir) {
+function kmHurt(dir, why) {
   const m = KM.m;
   if (m.inv > 0 || KM.over) return;
+  why && (KM.hitBy[why] = (KM.hitBy[why] || 0) + 1);
   if (m.shield) {
     ((m.shield = 0), (m.inv = 1.2), (m.vy = 260 * (dir || -1)), burst(m.x, m.y, 16, "#9FE3F7", 160, 0, 0), kmSfx("shield"), buzz(20));
     return;
@@ -209,8 +235,10 @@ function kmOver(why) {
   ((KM.over = 1), kmComboEnd(), (KM.why = why), (KM.overT = 0), (KM.orb = null));
   (burst(KM.m.x, KM.m.y, 26, "#FFD45E", 200, 0, 0), burst(KM.m.x, KM.m.y, 14, "#FFFFFF", 140, 0, 0), sfx("die"), buzz(50));
   setTimeout(() => kmSfx("over"), 450);
+  KM.g > KMS.best && kmGhostSave();
   ((KMS.runs = (KMS.runs || 0) + 1), KM.g > KMS.best && (KMS.best = KM.g), (KMS.combo = Math.max(KMS.combo || 0, KM.bestCombo)), (KMS.slings = (KMS.slings || 0) + KM.slings), kmSave());
   KM.ch > 0 && addCheese(KM.ch);
+  (rapKm(why), qEvt("kmgate", KM.g));
 }
 function kmRestart() {
   (kmReset(), (playT = T));
@@ -229,15 +257,16 @@ function kmMilestone(n) {
 function kmPass(o) {
   o.passed = 1;
   KM.g++;
+  KM.lastPassX = KM.m.x;
   const n = KM.g,
     s = kmSec(n);
-  s !== KM.sec && n % KM_SECN === 0 && ((KM.sec = s), (KM.banner = { s: KM_SECT[s].ico + " " + KM_SECT[s].n, sub: n >= KM_SECN * KM_SECT.length ? "znów od początku – szybciej!" : "nowy sektor · brama " + n, t: 0 }), kmSfx("sector"), buzz(20));
+  s !== KM.sec && n % KM_SECN === 0 && ((KM.sec = s), (KM.banner = { s: KM_SECT[s].ico + " " + KM_SECT[s].n, sub: n >= KM_SECN * KM_SECT.length ? "znów od początku – szybciej!" : "nowy sektor · brama " + n, t: 0 }), (KM.warp = 1.4), kmSfx("sector"), buzz(20));
   kmMilestone(n);
   !KM.newBest && KMS.best > 0 && n > KMS.best && ((KM.newBest = 1), kmFtx("Nowy rekord!", KM.m.x, KM.m.y - 40), kmSfx("record"));
   n % 10 === 0 && kmSfx("ten");
   kmSfx("pass");
   // przelot o włos
-  o.md < 13 && o.md >= 0 && KM.m.inv <= 0 && (KM.grazes++, kmComboAdd("O włos!", KM.m.x, KM.m.y), (KM.dustN += 2), (KM.dustAll += 2), kmDustCh(), burst(KM.m.x, KM.m.y, 8, "#FFF3A8", 120, 0, 0));
+  o.md < 13 && o.md >= 0 && KM.m.inv <= 0 && (KM.grazes++, qEvt("kmgraze", 1), kmComboAdd("O włos!", KM.m.x, KM.m.y), (KM.dustN += 2), (KM.dustAll += 2), kmDustCh(), burst(KM.m.x, KM.m.y, 8, "#FFF3A8", 120, 0, 0));
 }
 function kmDustCh() {
   for (; KM.dustN >= KM_DUST_CH;) ((KM.dustN -= KM_DUST_CH), KM.ch++, kmFtx("+1 ser", KM.m.x, KM.m.y - 30), sfx("cheese"));
@@ -256,11 +285,12 @@ function kmRelease() {
 }
 function kmThrust() {
   const m = KM.m;
-  ((m.vy = KM_JV), (m.thr = 0.22), kmSfx("thrust"));
+  ((m.vy = KM.flip ? -KM_JV : KM_JV), (m.thr = 0.22), kmSfx("thrust"));
   CALM || parts.push({ x: m.x - 12, y: m.y + 10, vx: -50, vy: 80, life: 0.3, max: 0.3, c: "#C8D4FF", r: 3.5, g: 0 }, { x: m.x - 8, y: m.y + 6, vx: -80, vy: 40, life: 0.25, max: 0.25, c: "#E6ECFF", r: 2.5, g: 0 });
 }
 function kmDown(x, y) {
   if (KM.over) return void kmTap(x, y);
+  if (kmVendHit(x, y)) return;
   kmPress();
 }
 function kmUp() {
@@ -278,6 +308,7 @@ function kmKey(e, down) {
     if (KM.overT < 0.9) return 1;
     return "Enter" === c || "Space" === c ? (e.preventDefault(), kmRestart(), 1) : "Escape" === c || "KeyM" === c ? (e.preventDefault(), kmToMenu(), 1) : 1;
   }
+  if ("KeyE" === c && kmVendReady()) return (e.preventDefault(), kmVendDeal(), 1);
   if (j) return (e.preventDefault(), e.repeat || KM.hold || kmPress(), 1);
   return 0;
 }
@@ -295,9 +326,12 @@ function kmTryOrbit(press) {
   for (const o of KM.obj) {
     if ("planet" !== o.k) continue;
     const d = Math.hypot(m.x - o.x, m.y - o.f * VH);
-    d < o.r + KM_FIELD && d < bd && ((best = o), (bd = d));
+    d < o.r + (o.fld || KM_FIELD + 12 * KM.orbX) && d < bd && ((best = o), (bd = d));
   }
   if (!best) return 0;
+  // przeskok: szybko z jednej orbity na inną (np. z planety na jej księżyc)
+  KM.t - KM.slingAt < 1.4 && KM.lastOrbP && KM.lastOrbP !== best && (KM.hops++, kmComboAdd("Przeskok!", m.x, m.y), (KM.joyT = 0.8));
+  KM.lastOrbP = best;
   const py = best.f * VH,
     rx = m.x - best.x,
     ry = m.y - py,
@@ -314,12 +348,13 @@ function kmSling() {
   const o = KM.orb,
     m = KM.m;
   if (!o) return;
+  const perf = o.t > 0.4 && kmAim().perf;
   KM.orb = null;
-  const sp = Math.max(260, Math.min(520, Math.abs(o.w) * o.r * 1.12)),
-    s = Math.sign(o.w);
-  ((m.vx = -Math.sin(o.a) * s * sp), (m.vy = Math.cos(o.a) * s * sp), (KM.sling = 0.55), (m.thr = 0.3));
+  const [vx, vy] = kmSlingV(o);
+  ((m.vx = vx), (m.vy = vy), (KM.sling = 0.55), (m.thr = 0.3), (KM.slingAt = KM.t));
   (kmSfx("sling"), burst(m.x, m.y, 10, KM_SECT[KM.sec].glow, 140, 0, 0));
-  o.t > 0.6 && (KM.slings++, kmComboAdd("Proca!", m.x, m.y));
+  o.t > 0.6 && (KM.slings++, kmComboAdd("Proca!", m.x, m.y), qEvt("kmsling", 1));
+  perf && kmPerfect();
 }
 
 // ---------- główna aktualizacja ----------
@@ -332,6 +367,7 @@ function updateKM(t) {
   (KM.flash > 0 && (KM.flash -= t), KM.banner && (KM.banner.t += t) > 3 && (KM.banner = null));
   KM.gf += (KM.g - KM.gf) * Math.min(1, 1.5 * t);
   kmWhaleUpd(t);
+  KM.warp > 0 && (KM.warp -= t);
   if (KM.over) return void (KM.overT += t);
   const m = KM.m;
   if (!KM.started) {
@@ -341,6 +377,7 @@ function updateKM(t) {
   }
   KM.rt += t;
   KM.hold && (KM.holdT += t);
+  (KM.joyT > 0 && (KM.joyT -= t), kmNewUpd(t));
   (m.inv > 0 && (m.inv -= t), m.thr > 0 && (m.thr -= t));
   const cruise = kmSpeed();
   if (KM.orb) {
@@ -351,25 +388,25 @@ function updateKM(t) {
     const nx = o.p.x + Math.cos(o.a) * o.r,
       ny = o.p.f * VH + Math.sin(o.a) * o.r;
     ((m.vx = (nx - m.x) / t), (m.vy = (ny - m.y) / t), (m.x = nx), (m.y = ny));
-    (o.t > KM_ORB_MAX && kmSling(), KM.orb && (ny < 14 || ny > VH - 22) && kmSling());
+    (o.t > KM_ORB_MAX + KM.orbX && kmSling(), KM.orb && (ny < 14 || ny > VH - 22) && kmSling());
   } else {
     KM.hold && KM.holdT > 0.12 && kmTryOrbit(0);
     if (!KM.orb) {
       let ax = 0,
-        ay = KM_G * (KM.sling > 0 ? 0.35 : 1);
+        ay = KM_G * (KM.sling > 0 ? 0.35 : 1) * (KM.flip ? -1 : 1);
       // przyciąganie planet i czarnych dziur
       for (const o of KM.obj) {
         if ("planet" !== o.k && "hole" !== o.k) continue;
         const dx = o.x - m.x,
           dy = o.f * VH - m.y,
           d = Math.hypot(dx, dy),
-          R = "hole" === o.k ? 190 : o.r + KM_FIELD;
+          R = "hole" === o.k ? 190 : o.r + (o.fld || KM_FIELD);
         if (d > R || d < 1) continue;
         const f = "hole" === o.k ? Math.min(1500, 60000 / Math.max(900, d * d) * 40) : 260 * (1 - d / R);
         ((ax += (f * dx) / d), (ay += (f * dy) / d));
       }
       kmEvForce && (ay += kmEvForce());
-      ((m.vy = Math.min(KM_VMAX, m.vy + ay * t)), (m.vx += ax * t));
+      ((m.vy = Math.max(-KM_VMAX, Math.min(KM_VMAX, m.vy + ay * t))), (m.vx += ax * t));
       // prędkość pozioma wraca do tempa lotu
       KM.sling > 0 ? (KM.sling -= t) : (m.vx += (cruise - m.vx) * Math.min(1, 1.6 * t));
       ((m.x += m.vx * t), (m.y += m.vy * t));
@@ -378,7 +415,7 @@ function updateKM(t) {
   m.a += (Math.max(-0.6, Math.min(0.8, Math.atan2(m.vy, Math.max(60, Math.abs(m.vx))) * 0.9)) - m.a) * Math.min(1, 10 * t);
   // krawędzie: u góry miękko, na dole gorąca atmosfera olbrzyma
   m.y < 8 && ((m.y = 8), (m.vy = Math.max(m.vy, 40)));
-  m.y > VH - 26 && (kmHurt(-1), (m.y = Math.min(m.y, VH - 26)), (m.vy = Math.min(m.vy, -420)), tip("km_floor", "Burzowe chmury na dole parzą – nie opadaj tak nisko!"));
+  m.y > VH - 26 && (kmHurt(-1, "floor"), (m.y = Math.min(m.y, VH - 26)), (m.vy = Math.min(m.vy, -420)), tip("km_floor", "Burzowe chmury na dole parzą – nie opadaj tak nisko!"));
   // kamera
   const tgt = m.x - 0.3 * VW;
   ((KM.cam += (tgt - KM.cam) * Math.min(1, 5 * t)), (KM.cam = Math.max(KM.cam, KM.camMax - 160)), (KM.camMax = Math.max(KM.camMax, KM.cam)));
@@ -388,6 +425,8 @@ function updateKM(t) {
   kmPickups(t);
   kmComets(t);
   kmEvUpd(t);
+  kmBossUpd(t);
+  kmGhostRec(t);
   KM.comboT > 0 && (KM.comboT -= t) <= 0 && kmComboEnd();
   kmGen();
 }
@@ -400,12 +439,12 @@ function kmCollide(t) {
       const [a, b] = kmGapY(o);
       if (m.x + R > o.x && m.x - R < o.x + o.w) {
         o.md = Math.min(o.md, m.y - R - a, b - (m.y + R));
-        (m.y - R + 3 < a || m.y + R - 3 > b) && (kmHurt(m.y < (a + b) / 2 ? 1 : -1), (o.md = -1));
+        (m.y - R + 3 < a || m.y + R - 3 > b) && (kmHurt(m.y < (a + b) / 2 ? 1 : -1, "gate"), (o.md = -1));
       }
       !o.passed && m.x > o.x + o.w && kmPass(o);
     } else if ("laser" === o.k) {
       const s = kmLaserSt(o);
-      Math.abs(m.x - o.x) < 7 + R && (2 === s ? (kmHurt(m.vy > 0 ? -1 : 1), (o.md = -1)) : (o.md = Math.min(o.md, 1 === s ? 6 : 20)));
+      Math.abs(m.x - o.x) < 7 + R && (2 === s ? (kmHurt(m.vy > 0 ? -1 : 1, "laser"), (o.md = -1)) : (o.md = Math.min(o.md, 1 === s ? 6 : 20)));
       const near = Math.abs(o.x - m.x) < 0.75 * VW;
       2 === s && !o.on && near && kmSfx("laser");
       ((o.on = 2 === s), near && tip("km_laser", "Laser satelity mruga – przeleć, gdy zgaśnie. Cienka kreska = zaraz się włączy!"));
@@ -414,16 +453,16 @@ function kmCollide(t) {
       const [x0, y0, x1, y1] = kmJunkEnds(o),
         d = kmSegDist(m.x, m.y, x0, y0, x1, y1);
       Math.abs(m.x - o.x) < o.L && (o.md = Math.min(o.md, d - R - 11));
-      d < R + 11 && (kmHurt(m.y < o.f * VH ? -1 : 1), (o.md = -1));
+      d < R + 11 && (kmHurt(m.y < o.f * VH ? -1 : 1, "junk"), (o.md = -1));
       !o.passed && m.x > o.x + o.L / 2 && kmPass(o);
     } else if ("planet" === o.k) {
       if (KM.orb && KM.orb.p === o) continue;
       const d = Math.hypot(m.x - o.x, m.y - o.f * VH);
-      d < o.r + R - 4 && kmHurt(m.y < o.f * VH ? -1 : 1);
-      d < o.r + KM_FIELD && !KM.hold && tip("km_field", "Przytrzymaj palec przy planecie, a myszka złapie orbitę!");
+      d < o.r + R - 4 && kmHurt(m.y < o.f * VH ? -1 : 1, "planet");
+      d < o.r + (o.fld || KM_FIELD) && !KM.hold && tip("km_field", "Przytrzymaj palec przy planecie, a myszka złapie orbitę!");
     } else if ("hole" === o.k) {
       const d = Math.hypot(m.x - o.x, m.y - o.f * VH);
-      d < o.r + R && (kmHurt(m.y < o.f * VH ? -1 : 1), (m.vx = 380), (o.used = 1));
+      d < o.r + R && (kmHurt(m.y < o.f * VH ? -1 : 1, "hole"), (m.vx = 380), (o.used = 1));
       d < 190 && tip("km_hole", "Czarna dziura wciąga! Przeleć blisko, ale nie wpadnij – dostaniesz wyrzut.");
       !o.used && d < 78 && (o.near = 1);
       !o.used && o.near && m.x > o.x + 40 && ((o.used = 1), (KM.sling = 0.5), (m.vx = 420), kmComboAdd("Wyrzut!", m.x, m.y), (KM.dustN += 3), (KM.dustAll += 3), kmDustCh(), kmSfx("sling"));
@@ -434,7 +473,7 @@ function kmCollide(t) {
         // brama, nad którą przeskoczył portal, liczy się jako minięta
         for (const g of KM.obj) "gate" === g.k && !g.passed && g.x < m.x && kmPass(g);
       } else Math.abs(m.x - o.x) < 140 && tip("km_portal", "Portal! Wleć w niego – wyrzuci cię za bramą.");
-    }
+    } else KM_COLX[o.k] && KM_COLX[o.k](o, t);
   }
 }
 
@@ -442,9 +481,10 @@ function kmPickups(t) {
   const m = KM.m;
   for (const d of KM.dust) {
     if (d.got) continue;
+    KM.mag && kmMagnet(d, t);
     const y = d.f * VH;
     if (Math.abs(d.x - m.x) < 15 && Math.abs(y - m.y) < 15) {
-      ((d.got = 1), KM.dustN++, KM.dustAll++, kmSfx("dust", KM.dustN), kmDustCh(), CALM || burst(d.x, y, 4, "#FFF3A8", 70, 0, 0));
+      ((d.got = 1), KM.dustN++, KM.dustAll++, kmSfx("dust", KM.dustN), kmDustCh(), qEvt("kmdust", 1), CALM || burst(d.x, y, 4, "#FFF3A8", 70, 0, 0));
     }
   }
   for (const it of KM.items) {
@@ -463,7 +503,7 @@ function kmPickups(t) {
 // komety: od sektora 1 (Pas asteroid) – ostrzeżenie przy prawej krawędzi, potem przelot przez ekran
 function kmComets(t) {
   const m = KM.m;
-  if ((KM.g >= KM_SECN || (KM.ev && "rain" === KM.ev.k)) && (KM.cometT -= t) <= 0) {
+  if ((KM.g >= KM_SECN || (KM.ev && "rain" === KM.ev.k)) && !KM.boss && !kmInStation() && (KM.cometT -= t) <= 0) {
     const rain = KM.ev && "rain" === KM.ev.k;
     ((KM.cometT = rain ? kmR(0.7, 1.3) : kmR(5, 9)), KM.warns.push({ f: kmR(0.18, 0.82), t: 1.1, sm: rain }));
   }
@@ -473,7 +513,7 @@ function kmComets(t) {
   KM.warns = KM.warns.filter((w) => w.t > 0);
   for (const c of KM.comets) {
     ((c.x += c.vx * t), (c.y += c.vy * t), (c.rot += 3 * t));
-    Math.hypot(c.x - m.x, c.y - m.y) < c.r + KM_R && !c.hit && ((c.hit = 1), kmHurt(m.y < c.y ? -1 : 1));
+    Math.hypot(c.x - m.x, c.y - m.y) < c.r + KM_R && !c.hit && ((c.hit = 1), kmHurt(m.y < c.y ? -1 : 1, "comet"));
   }
   KM.comets = KM.comets.filter((c) => c.x > KM.cam - 80);
 }
@@ -483,7 +523,7 @@ const KM_EVS = { rain: "☄️ Deszcz meteorów", storm: "🌞 Burza słoneczna"
 function kmEvUpd(t) {
   if (KM.ev) {
     ((KM.ev.t += t), KM.ev.t > KM.ev.d && (KM.ev = null));
-  } else if (KM.g >= KM.evNext) {
+  } else if (KM.g >= KM.evNext && !KM.boss) {
     const pool = ["storm", "dark"];
     KM.g >= KM_SECN && pool.push("rain", "rain");
     const k = pool.filter((p) => p !== KM.evLast)[Math.floor(Math.random() * (pool.length - 1))] || "storm";
@@ -511,6 +551,7 @@ function kmMenuInfo() {
     `<span class="tag">🏆 ${KMS.best} bram</span>` +
     (KMS.combo ? `<span class="tag">🔗 combo ${KMS.combo}</span>` : "") +
     (KMS.slings ? `<span class="tag">🪐 ${KMS.slings} proc</span>` : "") +
+    (KMS.cats ? `<span class="tag">😼 ${KMS.cats}× ucieczka</span>` : "") +
     `<span class="tag">${ICO.hat}${discCount()}/${HATN}</span>`;
   menuSecSet(
     "Sektory kosmosu",
@@ -523,6 +564,6 @@ function kmMenuInfo() {
   $("mPackSub").textContent = "sera w plecaku";
   $("mkeys").innerHTML = isTouch
     ? "Dotknij – podskok w górę · przytrzymaj przy planecie – orbita, puść – proca"
-    : "Spacja, ↑ lub W – podskok (przytrzymaj przy planecie – orbita, puść – proca)<br>Esc lub P – menu · Enter – jeszcze raz";
+    : "Spacja, ↑ lub W – podskok (przytrzymaj przy planecie – orbita, puść – proca)<br>E – handel z borsukiem · Esc lub P – menu · Enter – jeszcze raz";
 }
 5 === BI && kmReset();

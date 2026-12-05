@@ -7,12 +7,15 @@
 function drawKM() {
   const p = kmPal(KM.gf);
   kmBack(p);
+  kmWarpDraw();
   (ctx.save(), ctx.translate(-KM.cam, 0), kmDrawWorld(), ctx.restore());
+  kmBossDraw();
   kmClouds(p);
   kmEvFx();
   KM.flash > 0 && ((ctx.fillStyle = `rgba(255,90,110,${0.5 * KM.flash})`), ctx.fillRect(0, 0, VW, VH));
   drawFtx();
   kmHud(p);
+  KM.over || kmVendUI();
   KM.over && kmEnd();
 }
 
@@ -41,6 +44,9 @@ function kmHud(p) {
   const u = (KM.g % KM_SECN) / KM_SECN;
   ((ctx.fillStyle = "rgba(255,255,255,.18)"), rr(10, 82, 112, 5, 2.5), ctx.fill(), (ctx.fillStyle = p.glow), rr(10, 82, Math.max(5, 112 * u), 5, 2.5), ctx.fill());
   ((ctx.fillStyle = "rgba(255,253,248,.7)"), (ctx.font = `600 10px ${F}`), ctx.fillText(KM_SECT[KM.sec].ico + " " + KM_SECT[KM.sec].n, 10, 97));
+  // zakupy ze sklepiku: magnes (do następnego przystanku), długa orbita (do końca lotu)
+  let ix = 20;
+  for (const [on, it] of [[KM.mag, "mag"], [KM.orbX, "orb"]]) on && ((ctx.fillStyle = "rgba(255,253,248,.85)"), circ(ix, 116, 11), kmBuyIco(it, ix, 116, 0.9), (ix += 26));
   // combo
   if (KM.combo >= 2) {
     const pul = CALM ? 1 : 1 + 0.06 * Math.sin(10 * T);
@@ -103,6 +109,7 @@ function kmEnd() {
   const st = [
       ["⏱️", Math.round(KM.rt) + " s", "czas"],
       ["🔗", KM.bestCombo, "combo"],
+      ["🎯", KM.perf, "idealne"],
       ["🪐", KM.slings, "proce"],
       ["✨", KM.grazes, "o włos"],
       ["⭐", KM.dustAll, "gwiazdki"],
@@ -116,7 +123,7 @@ function kmEnd() {
   let yy = y + 204;
   KM.hats.length && ((ctx.fillStyle = "#C44D88"), (ctx.font = `800 13px ${F}`), ctx.fillText("🎩 Nowa czapka: " + KM.hats.map((h) => HD[h].n).join(", "), cx, yy + 6), (yy += 22));
   ((ctx.fillStyle = "#F7EFD9"), rr(cx - cw / 2 + 20, yy, cw - 40, 34, 17), ctx.fill(), (ctx.fillStyle = ink), (ctx.font = `700 13px ${F}`));
-  ctx.fillText(`🎒 +${KM.ch} sera${KM.bonus ? ` (w tym combo +${KM.bonus})` : ""} · razem ${CHW}`, cx, yy + 17);
+  ctx.fillText(`🎒 +${KM.ch} sera${KM.bonus ? ` (w tym premie +${KM.bonus})` : ""}${KM.spent ? ` · sklepik −${KM.spent}` : ""}`, cx, yy + 17);
   const bw = (cw - 52) / 2,
     by = y + ch - 70;
   KM.btns = [
@@ -199,6 +206,27 @@ function kmSfx(t, v) {
     case "ev":
       ([294, 349, 440].forEach((f, k) => n(f, 0.8, 0.03, "sawtooth", f * 1.02, 0.06 * k)), n(1760, 0.4, 0.01, "sine", 0, 0.3));
       break;
+    case "flip": // wejście w odwróconą grawitację: ton w dół i w górę
+      (n(880, 0.25, 0.03, "sine", 440), n(440, 0.3, 0.025, "sine", 990, 0.18));
+      break;
+    case "cat": // miauknięcie Kosmicznego Kota
+      (n(520, 0.5, 0.05, "sawtooth", 760), n(760, 0.45, 0.04, "triangle", 430, 0.35), noiseHit(l, 0.2, 900, 0.03, sfxBus, "bandpass"));
+      break;
+    case "swipe": // świst łapy
+      (noiseHit(l, 0.28, 1300, 0.07, sfxBus, "bandpass"), n(300, 0.25, 0.03, "sawtooth", 120));
+      break;
+    case "dock": // przystanek: dwutonowy sygnał stacji
+      (n(988, 0.18, 0.035, "sine", 0), n(1318, 0.3, 0.03, "sine", 0, 0.16));
+      break;
+    case "buy":
+      [784, 1046, 1318].forEach((f, k) => n(f, 0.18, 0.045, "triangle", 0, 0.06 * k));
+      break;
+    case "nope":
+      n(240, 0.18, 0.05, "square", 180);
+      break;
+    case "perfect": // idealna proca: błyszczący arpeggio w górę
+      [784, 988, 1175, 1568, 1976].forEach((f, k) => (n(f, 0.22, 0.04, "triangle", 0, 0.05 * k), n(2 * f, 0.15, 0.01, "sine", 0, 0.05 * k)));
+      break;
     case "whale": // daleka pieśń wieloryba
       if (!ambOff) (noteAt(220, l, 2.2, 0.012, "sine", 330, ambBus, 0.6), noteAt(330, l + 1.6, 2.4, 0.01, "sine", 196, ambBus, 0.6));
       break;
@@ -226,14 +254,14 @@ let kmmTr = 0;
 function kmMusicTick() {
   if (!AC || !musicOn) return;
   const run = KM.started && !KM.over,
-    s16 = run ? Math.max(0.118, 0.134 - 0.00008 * KM.g) : 0.15,
+    s16 = run ? Math.max(0.118, 0.134 - 0.00008 * KM.g) * (KM.boss ? 0.9 : 1) : 0.15,
     sec = KM.sec,
     cb = run ? KM.combo : 0;
   for (; nextNote < AC.currentTime + 0.3;) {
     const c = nextNote,
       o = step % 16,
       bar = Math.floor(step / 16) % 4;
-    o === 0 && bar === 0 && (kmmTr = run ? KMM_KEYS[sec % KMM_KEYS.length] : 0);
+    o === 0 && bar === 0 && (kmmTr = run ? KMM_KEYS[sec % KMM_KEYS.length] - (KM.boss ? 1 : 0) : 0);
     const k = Math.pow(2, kmmTr / 12),
       fq = (m) => mF(m) * k,
       ch = KMM.ch[bar],
@@ -250,7 +278,7 @@ function kmMusicTick() {
         // bas ósemkami z oktawą
         o % 2 === 0 && mBass(fq(KMM.root[bar] + (o % 4 === 2 ? 12 : 0)), c, s16 * 1.7, 0.026, 520);
         // perkusja
-        const four = sec >= 2 || KM.g >= 2 * KM_SECN;
+        const four = sec >= 2 || KM.g >= 2 * KM_SECN || KM.boss;
         (o === 0 || o === 8 || (four && (o === 4 || o === 12))) && mKick(c, 0.11);
         (o === 4 || o === 12) && (mSnare(c, 0.03), noiseHit(c + 0.03, 0.22, 1400, 0.012, musBus));
         o % 2 === 0 && mHat(c, o % 4 === 2 ? 0.008 : 0.004, cb >= 3 && o === 14);
