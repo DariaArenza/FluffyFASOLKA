@@ -766,11 +766,11 @@ Pliki do folderu docs/rpg_koncepty/ (PNG, pion).
 USTALONE — WZORZEC POSTACI (5.12.2026): arkusz SVG „Biała Mysz
 Poszukiwacz Przygód” (13 póz, płaskie plamy bez konturów; kolory:
 futro #F4EFEA, cień #DBD4CC, ucho/łapki #E2B4AD, dalsze ucho #C6BEB5,
-oko #231F20). NIETYKALNE: kształt głowy i ciała myszy w pozach
-przód, profil, 3/4, tył, przyczajenie, chód, skok – zostają 1:1.
-Poprawiać wolno tylko resztę: ekwipunek pozy głównej (płaszcz, koc,
-sakwa, pasy), ułożenie łapek, nóg i ogona tam, gdzie są błędy,
-oraz ustawienie portretów. W grze kształty SVG wczytywane wprost do
+oko #231F20). NIETYKALNE: cały arkusz, razem z ekwipunkiem pozy głównej – używamy
+go 1:1 (plik docs/rpg_koncepty/biala_mysz_arkusz.html; jedyna zmiana:
+3 ostatnie portrety dostały brakujące ustawienie pozycji). Próby
+„poprawiania” ekwipunku odrzucone – nie przerysowywać bez prośby.
+W grze kształty SVG wczytywane wprost do
 canvas (Path2D), części osobno: animacja, miny, wymienne stroje.
 
 NASTĘPNY KROK: akceptacja szkicu świata, potem system bohaterów

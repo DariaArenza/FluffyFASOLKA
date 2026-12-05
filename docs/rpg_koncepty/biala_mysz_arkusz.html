@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arkusz Postaci – Biała Mysz Poszukiwacz Przygód (13 Póz)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: #FBF9F7;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+      color: #231F20;
+    }
+    #viewport {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: grab;
+      position: relative;
+      background-color: #FBF9F7;
+    }
+    #viewport:active {
+      cursor: grabbing;
+    }
+    #canvas-wrapper {
+      transform-origin: center center;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 97vw;
+      max-width: 1536px;
+    }
+    #canvas-wrapper.dragging {
+      transition: none;
+    }
+    svg#character-sheet {
+      width: 100%;
+      height: auto;
+      max-height: 95vh;
+      display: block;
+      background-color: #FBF9F7;
+      user-select: none;
+    }
+    .pose-group {
+      transition: opacity 0.22s ease, filter 0.22s ease;
+    }
+    .inspector-active .pose-group {
+      cursor: pointer;
+    }
+    .inspector-active .pose-group:hover {
+      filter: drop-shadow(0 6px 14px rgba(59, 51, 46, 0.14));
+    }
+    .inspector-active.has-selection .pose-group:not(.selected-pose) {
+      opacity: 0.24;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Minimalny pasek narzędzi -->
+  <div id="toolbar" class="fixed top-3 right-3 z-50 flex flex-wrap items-center gap-1 bg-white/85 backdrop-blur-md border border-stone-200/80 shadow-sm rounded-xl px-2 py-1 text-xs font-medium text-stone-700 opacity-85 hover:opacity-100 transition-opacity">
+    <button id="btn-zoom-out" title="Oddal" class="px-2 py-1 rounded-lg hover:bg-stone-100 active:bg-stone-200 transition">−</button>
+    <span id="zoom-label" class="px-1 tabular-nums text-stone-500 min-w-[42px] text-center">100%</span>
+    <button id="btn-zoom-in" title="Przybliż" class="px-2 py-1 rounded-lg hover:bg-stone-100 active:bg-stone-200 transition">+</button>
+    <button id="btn-fit" title="Dopasuj do ekranu" class="px-2 py-1 rounded-lg hover:bg-stone-100 active:bg-stone-200 transition">Dopasuj</button>
+
+    <div class="h-3.5 w-[1px] bg-stone-200 mx-0.5"></div>
+
+    <button id="btn-inspector" title="Kliknij dowolną pozę, aby przybliżyć" class="px-2 py-1 rounded-lg hover:bg-stone-100 transition flex items-center gap-1.5">
+      <span id="inspector-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+      <span>Inspektor</span>
+    </button>
+
+    <div class="h-3.5 w-[1px] bg-stone-200 mx-0.5"></div>
+
+    <button id="btn-dl-svg" class="px-2 py-1 rounded-lg bg-stone-800 text-white hover:bg-stone-700 transition">SVG</button>
+    <button id="btn-dl-png" class="px-2 py-1 rounded-lg bg-[#7D4135] text-white hover:bg-[#5C2E25] transition">PNG</button>
+  </div>
+
+  <!-- Etykieta aktywnej pozy -->
+  <div id="pose-badge" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden bg-[#2D2623]/95 text-white text-xs px-4 py-2 rounded-full shadow-md flex items-center gap-3">
+    <span id="pose-badge-title" class="font-medium tracking-wide"></span>
+    <button id="btn-clear-pose" class="text-stone-300 hover:text-white underline">Pokaż cały arkusz</button>
+  </div>
+
+  <!-- Główny obszar arkusza -->
+  <div id="viewport">
+    <div id="canvas-wrapper">
+      <svg id="character-sheet" class="inspector-active" viewBox="0 0 1536 1024" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Subtelny szum papieru -->
+          <filter id="paper-texture" x="0%" y="0%" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="14" result="noise" />
+            <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.025 0" />
+            <feComposite in2="SourceGraphic" operator="in" />
+          </filter>
+        </defs>
+
+        <!-- Tło arkusza -->
+        <rect width="1536" height="1024" fill="#FBF9F7" />
+
+        <!-- =================================================================== -->
+        <!-- 1. POZA GŁÓWNA BOHATERA Z EKWIPIUNKIEM (LEWA STRONA)                -->
+        <!-- =================================================================== -->
+        <g id="pose-hero" class="pose-group" data-title="1. Poza główna — Poszukiwacz przygód">
+          <!-- Długi esowaty różowy ogon (#E2B4AD) po lewej stronie -->
+          <path d="M 206 614 C 98 622, 26 574, 34 470 C 42 378, 146 318, 152 242 C 156 196, 114 166, 68 186 C 56 191, 48 197, 43 203 C 54 186, 74 172, 102 174 C 146 177, 170 216, 154 268 C 134 334, 54 394, 51 476 C 48 556, 106 600, 206 596 Z" fill="#E2B4AD" />
+          <!-- Cień na dole łuku ogona (#D39E96) -->
+          <path d="M 206 614 C 118 621, 56 584, 38 518 C 58 574, 118 606, 206 604 Z" fill="#D39E96" />
+
+          <!-- Ciemne wnętrze płaszcza z tyłu (#5C2E25) schowane całkowicie pod prawą połową peleryny -->
+          <path d="M 232 296 L 122 522 C 128 564, 168 594, 224 598 L 414 606 C 452 600, 464 576, 462 544 L 382 326 Z" fill="#5C2E25" />
+
+          <!-- Tylna prawa (dalsza) noga i stopa -->
+          <path d="M 328 594 L 332 646 C 368 650, 416 656, 434 668 C 436 675, 418 678, 388 674 C 356 670, 326 666, 308 662 C 304 646, 304 618, 304 594 Z" fill="#E2B4AD" />
+          <path d="M 308 654 C 338 661, 394 668, 434 670 C 428 676, 406 677, 378 673 C 348 669, 322 665, 308 662 Z" fill="#D39E96" />
+
+          <!-- Tułów / Brzuch (ciepłe kremowo-białe futro #F4EFEA) -->
+          <path d="M 244 282 C 216 338, 184 432, 182 522 C 180 572, 184 606, 198 624 L 240 626 C 264 604, 290 594, 324 592 C 382 590, 424 560, 436 502 C 446 448, 436 376, 402 318 Z" fill="#F4EFEA" />
+          <!-- Geometryczny cień cel-shaded u dołu brzucha (#DBD4CC) -->
+          <path d="M 183 546 C 185 588, 189 610, 198 624 L 240 626 C 264 604, 290 594, 324 592 C 382 590, 424 560, 436 502 C 422 552, 376 576, 318 576 C 266 576, 214 568, 183 546 Z" fill="#DBD4CC" />
+
+          <!-- Tylna lewa (bliższa) noga i stopa -->
+          <path d="M 198 618 C 194 644, 186 666, 174 684 C 170 692, 178 700, 194 698 C 212 696, 226 682, 232 660 C 236 644, 238 630, 240 618 Z" fill="#E2B4AD" />
+          <path d="M 174 688 C 184 694, 202 690, 218 674 C 224 664, 228 652, 232 640 C 230 660, 222 680, 208 690 C 194 700, 174 700, 172 690 Z" fill="#D39E96" />
+
+          <!-- Plecak i zwinięty koc (Bedroll) na plecach -->
+          <g id="hero-bedroll">
+            <!-- Ciemniejszy tobołek pod kocem (#665643) -->
+            <path d="M 164 358 L 222 358 L 216 422 C 214 432, 204 438, 192 438 L 166 438 C 158 438, 154 428, 158 416 Z" fill="#665643" />
+            <!-- Walec zwiniętego koca (#A3947C) -->
+            <path d="M 186 286 L 258 286 C 276 286, 286 306, 286 328 C 286 350, 276 370, 258 370 L 186 370 Z" fill="#A3947C" />
+            <!-- Cień spodu koca -->
+            <path d="M 186 346 L 278 346 C 272 362, 264 370, 258 370 L 186 370 Z" fill="#8C7E68" />
+            <!-- Lewy przekrój ze spiralą (#6E614E) -->
+            <ellipse cx="186" cy="328" rx="34" ry="42" fill="#A3947C" />
+            <path d="M 186 304 C 173 304, 165 316, 165 328 C 165 342, 175 352, 188 352 C 200 352, 207 342, 207 330 C 207 320, 200 314, 192 314 C 184 314, 180 320, 180 326 C 180 332, 185 335, 190 334" fill="none" stroke="#6E614E" stroke-width="4.5" stroke-linecap="round" />
+          </g>
+
+          <!-- Płaszcz z terakoty (#7D4135) -->
+          <g id="hero-cloak">
+            <!-- Tylny kołnierz -->
+            <path d="M 244 274 C 284 278, 348 274, 386 280 C 398 288, 396 308, 386 320 L 244 312 Z" fill="#5C2E25" />
+            <!-- Główna poła płaszcza -->
+            <path d="M 240 274 C 234 292, 234 310, 240 322 C 194 376, 152 446, 122 522 C 144 508, 168 498, 192 492 C 212 434, 248 374, 296 336 C 322 340, 346 336, 366 326 C 408 374, 438 452, 452 546 C 464 546, 472 540, 470 524 C 462 448, 434 368, 388 318 C 398 302, 396 284, 382 276 C 354 282, 304 284, 240 274 Z" fill="#7D4135" />
+            <!-- Cień wewnętrzny lewej poły -->
+            <path d="M 240 322 C 212 362, 180 412, 156 466 C 178 446, 212 400, 254 352 Z" fill="#5C2E25" />
+          </g>
+
+          <!-- Pasy, klamra, złota broszka i sakwa -->
+          <g id="hero-equipment">
+            <!-- Skośny pasek piersiowy (#5E4E3D) -->
+            <path d="M 356 328 C 328 370, 286 416, 254 450 L 274 460 C 308 422, 348 378, 376 338 Z" fill="#5E4E3D" />
+
+            <!-- Duża idealnie okrągła złota broszka (#D6AE4F) -->
+            <circle cx="374" cy="316" r="24" fill="#D6AE4F" />
+
+            <!-- Poziomy pas biodrowy (#5E4E3D) -->
+            <path d="M 222 442 C 282 454, 354 450, 404 434 L 408 468 C 354 486, 282 490, 218 476 Z" fill="#5E4E3D" />
+
+            <!-- Złota prostokątna klamra pasa (#D6AE4F) -->
+            <g transform="translate(346, 438)">
+              <rect x="0" y="0" width="40" height="48" rx="6" fill="#D6AE4F" />
+              <rect x="9" y="9" width="22" height="30" rx="2.5" fill="#5E4E3D" />
+              <rect x="19" y="21" width="19" height="6" rx="2.5" fill="#D6AE4F" />
+            </g>
+
+            <!-- Zaokrąglona skórzana sakwa przy pasie -->
+            <g transform="translate(204, 456)">
+              <!-- Korpus sakwy (#5E4E3D) -->
+              <path d="M 4 14 L 84 14 L 80 76 C 78 88, 66 96, 52 96 L 26 96 C 12 96, 4 86, 4 72 Z" fill="#5E4E3D" />
+              <!-- Jaśniejsza klapa sakwy (#786550) -->
+              <path d="M 2 10 C 28 4, 60 4, 86 10 L 82 40 C 60 50, 26 50, 4 40 Z" fill="#786550" />
+              <!-- Mały złoty guzik (#D6AE4F) -->
+              <circle cx="43" cy="42" r="6" fill="#D6AE4F" />
+            </g>
+          </g>
+
+          <!-- Przednie łapki -->
+          <!-- Dalsza (prawa) łapka -->
+          <path d="M 404 416 C 422 422, 436 436, 436 452 C 436 462, 428 466, 422 458 C 418 446, 412 436, 404 432 Z" fill="#E2B4AD" />
+          <!-- Bliższa (lewa) ręka i różowa łapka -->
+          <path d="M 262 378 C 254 418, 264 454, 288 468 L 308 452 C 292 434, 290 402, 296 368 Z" fill="#F4EFEA" />
+          <path d="M 262 396 C 256 426, 264 454, 288 468 L 294 462 C 276 446, 268 422, 268 398 Z" fill="#DBD4CC" />
+          <path d="M 288 454 C 308 452, 326 466, 328 486 C 330 502, 316 512, 304 506 C 294 500, 288 482, 286 466 Z" fill="#E2B4AD" />
+
+          <!-- Głowa głównej postaci (skorygowane szare ucho tylne #C6BEB5 oraz migdałowate oko #231F20) -->
+          <g id="hero-head">
+            <!-- Dalsze szare ucho (#C6BEB5) za głową, chowające się płynnie za górną krzywizną czaszki -->
+            <path d="M 254 176 C 260 116, 280 82, 300 84 C 320 86, 336 118, 336 168 L 254 176 Z" fill="#C6BEB5" />
+
+            <!-- Głowa i szyja (#F4EFEA) -->
+            <path d="M 244 274 L 244 236 C 228 216, 224 186, 236 160 C 248 134, 284 128, 336 138 C 376 146, 412 168, 448 194 C 448 206, 438 220, 424 232 C 406 248, 384 264, 358 274 L 362 284 C 322 286, 280 284, 244 274 Z" fill="#F4EFEA" />
+
+            <!-- Gładki cień pod żuchwą i szyją (#DBD4CC) bez wystającego uskoku -->
+            <path d="M 326 266 C 354 256, 382 242, 408 226 C 388 246, 370 260, 358 274 L 362 284 L 348 283 C 344 276, 336 270, 326 266 Z" fill="#DBD4CC" />
+
+            <!-- Bliższe duże okrągłe ucho -->
+            <path d="M 262 162 C 258 100, 212 50, 170 62 C 134 72, 136 144, 174 182 C 198 206, 234 208, 260 188 Z" fill="#EFEAE4" />
+            <path d="M 250 158 C 244 108, 206 66, 174 76 C 146 84, 148 144, 180 174 C 200 192, 230 192, 250 158 Z" fill="#E2B4AD" />
+
+            <!-- Migdałowate ciemne oko (#231F20) pochylone ok. 19° w stronę nosa -->
+            <path d="M 320 172 C 336 172, 354 176, 362 184 C 360 194, 345 198, 332 192 C 323 188, 319 180, 320 172 Z" fill="#231F20" />
+
+            <!-- Różowy nosek (#E2B4AD) -->
+            <path d="M 426 194 C 436 192, 446 194, 449 200 C 449 206, 442 214, 436 214 C 430 212, 426 202, 426 194 Z" fill="#E2B4AD" />
+          </g>
+        </g>
+
+        <!-- =================================================================== -->
+        <!-- 2. WIDOK Z PRZODU (FRONT VIEW — x=615)                              -->
+        <!-- =================================================================== -->
+        <g id="pose-front" class="pose-group" data-title="2. Widok z przodu (Front)" transform="translate(615, 76)">
+          <!-- Dwie różowe stopy skierowane na zewnątrz -->
+          <path d="M -38 318 C -52 326, -72 330, -84 338 C -86 344, -68 346, -46 342 C -30 340, -20 334, -18 324 Z" fill="#E2B4AD" />
+          <path d="M 38 318 C 52 326, 72 330, 84 338 C 86 344, 68 346, 46 342 C 30 340, 20 334, 18 324 Z" fill="#E2B4AD" />
+
+          <!-- Obła, gruszkowata sylwetka tułowia (#F4EFEA) -->
+          <path d="M -38 140 C -52 170, -64 202, -68 230 C -76 254, -76 290, -62 314 C -48 334, -22 338, 0 338 C 22 338, 48 334, 62 314 C 76 290, 76 254, 68 230 C 64 202, 52 170, 38 140 Z" fill="#F4EFEA" />
+          <!-- Cień pod szyją (#DBD4CC) -->
+          <path d="M -38 140 C -22 156, 22 156, 38 140 C 28 164, -28 164, -38 140 Z" fill="#DBD4CC" />
+          <!-- Delikatny cień u dołu brzucha (#DBD4CC) -->
+          <path d="M -58 308 C -42 326, -18 334, 0 334 C 18 334, 42 326, 58 308 C 46 328, 24 338, 0 338 C -24 338, -46 328, -58 308 Z" fill="#DBD4CC" />
+
+          <!-- Krótkie przednie łapki z różowymi końcówkami przylegające do boków -->
+          <path d="M -66 206 C -74 220, -78 234, -76 244 C -74 252, -64 252, -58 242 C -54 232, -52 218, -52 206 Z" fill="#E2B4AD" />
+          <path d="M 66 206 C 74 220, 78 234, 76 244 C 74 252, 64 252, 58 242 C 54 232, 52 218, 52 206 Z" fill="#E2B4AD" />
+
+          <!-- Symetryczna para uszu z obwódką #EFEAE4 i różowym środkiem #E2B4AD -->
+          <path d="M -36 68 C -44 30, -62 -4, -78 2 C -94 10, -94 60, -70 82 C -58 92, -44 86, -36 72 Z" fill="#EFEAE4" />
+          <path d="M -42 66 C -48 34, -64 6, -76 12 C -88 18, -88 58, -68 76 C -58 84, -46 78, -42 66 Z" fill="#E2B4AD" />
+
+          <path d="M 36 68 C 44 30, 62 -4, 78 2 C 94 10, 94 60, 70 82 C 58 92, 44 86, 36 72 Z" fill="#EFEAE4" />
+          <path d="M 42 66 C 48 34, 64 6, 76 12 C 88 18, 88 58, 68 76 C 58 84, 46 78, 42 66 Z" fill="#E2B4AD" />
+
+          <!-- Głowa -->
+          <path d="M -48 80 C -42 54, -22 42, 0 42 C 22 42, 42 54, 48 80 C 60 96, 58 120, 38 136 C 24 146, 12 152, 0 152 C -12 152, -24 146, -38 136 C -58 120, -60 96, -48 80 Z" fill="#F4EFEA" />
+          <!-- Cień pod brodą (#DBD4CC) -->
+          <path d="M -38 136 C -22 146, 22 146, 38 136 C 24 148, 12 154, 0 154 C -12 154, -24 148, -38 136 Z" fill="#DBD4CC" />
+
+          <!-- Dwa symetryczne, lekko pionowe owalne oczy (#231F20) -->
+          <ellipse cx="-27" cy="95" rx="7" ry="10.5" fill="#231F20" />
+          <ellipse cx="27" cy="95" rx="7" ry="10.5" fill="#231F20" />
+
+          <!-- Mały trójkątny różowy nosek -->
+          <path d="M -9 118 C -3 116, 3 116, 9 118 L 0 128 Z" fill="#E2B4AD" />
+
+          <!-- Po dwa gładkie wąsy z każdej strony (#6E655F) -->
+          <g stroke="#6E655F" stroke-width="2" fill="none" stroke-linecap="round">
+            <path d="M -46 108 C -68 104, -88 104, -108 108" />
+            <path d="M -46 118 C -68 120, -86 126, -104 134" />
+            <path d="M 46 108 C 68 104, 88 104, 108 108" />
+            <path d="M 46 118 C 68 120, 86 126, 104 134" />
+          </g>
+        </g>
+
+        <!-- =================================================================== -->
+        <!-- 3. PROFIL PRAWY (SIDE PROFILE RIGHT — x=890)                        -->
+        <!-- =================================================================== -->
+        <g id="pose-profile" class="pose-group" data-title="3. Profil prawy (Side Profile)" transform="translate(890, 76)">
+          <!-- Długi różowy ogon w kształcie S w lewo -->
+          <path d="M -52 322 C -104 322, -132 288, -122 230 C -112 174, -64 132, -62 84 C -60 58, -80 44, -102 52 C -82 40, -54 54, -52 84 C -50 138, -100 178, -108 232 C -116 282, -92 308, -48 310 Z" fill="#E2B4AD" />
+
+          <!-- Dwie różowe stopy w prawo -->
+          <path d="M 10 318 C 34 318, 66 324, 82 334 C 82 340, 64 340, 36 338 L 10 334 Z" fill="#D39E96" />
+          <path d="M -30 324 C -6 324, 26 330, 42 340 C 42 346, 24 346, -4 344 L -34 340 Z" fill="#E2B4AD" />
+
+          <!-- Gładka gruszkowata sylwetka tułowia (#F4EFEA) -->
+          <path d="M -14 142 C -38 174, -74 228, -74 280 C -74 320, -42 342, 8 340 C 44 338, 66 312, 64 272 C 62 236, 52 204, 52 172 C 52 148, 42 130, 30 122 Z" fill="#F4EFEA" />
+          <!-- Gładki łuk cienia wzdłuż tylnej krawędzi pleców/biodra (#DBD4CC) -->
+          <path d="M -14 142 C -38 174, -74 228, -74 280 C -74 320, -42 342, 8 340 C 44 338, 66 312, 64 272 C 54 306, 28 324, -8 324 C -42 324, -64 306, -66 272 C -68 226, -34 174, -14 142 Z" fill="#DBD4CC" />
+
+          <!-- Czubek dalszej łapki wystający zza piersi -->
+          <path d="M 56 196 C 68 202, 76 212, 76 222 C 76 230, 68 232, 64 224 C 60 216, 56 208, 52 204 Z" fill="#D39E96" />
+          <!-- Mała przednia łapka z przodu -->
+          <path d="M 16 196 C 32 204, 50 216, 56 228 C 58 236, 48 240, 42 232 C 34 222, 22 214, 10 208 Z" fill="#E2B4AD" />
+
+          <!-- Tylne szare ucho (#C6BEB5) za głową, chowające się płynnie za górną krzywizną czaszki -->
+          <path d="M 4 78 C 10 38, 25 18, 39 20 C 53 22, 63 44, 60 76 L 4 78 Z" fill="#C6BEB5" />
+
+          <!-- Gładka głowa bez wąsów i bez linii ust -->
+          <path d="M -14 142 C -24 124, -24 96, -12 74 C -4 52, 22 46, 56 52 C 82 57, 106 69, 130 82 C 130 90, 122 100, 112 108 C 96 120, 78 130, 58 138 L 60 150 Z" fill="#F4EFEA" />
+          <!-- Gładki cień pod żuchwą i szyją (#DBD4CC) bez uskoku -->
+          <path d="M 42 134 C 62 128, 82 118, 98 108 C 84 122, 70 132, 58 138 L 60 150 L 52 148 C 50 142, 46 137, 42 134 Z" fill="#DBD4CC" />
+
+          <!-- Przednie różowe ucho -->
+          <path d="M 8 70 C 4 30, -24 -4, -50 6 C -72 14, -68 60, -44 82 C -26 96, -4 96, 8 82 Z" fill="#EFEAE4" />
+          <path d="M 2 68 C -2 34, -28 6, -48 16 C -66 24, -62 60, -42 76 C -26 88, -8 86, 2 68 Z" fill="#E2B4AD" />
+
+          <!-- Migdałowate ciemne oko (#231F20) pochylone ok. 19° ku nosowi -->
+          <path d="M 48 69 C 60 69, 72 72, 78 78 C 77 85, 66 88, 57 84 C 50 81, 47 75, 48 69 Z" fill="#231F20" />
+          <!-- Różowy nosek -->
+          <path d="M 116 82 C 124 80, 130 82, 132 86 C 132 90, 126 96, 122 96 C 118 94, 116 88, 116 82 Z" fill="#E2B4AD" />
+        </g>
+
+        <!-- =================================================================== -->
+        <!-- 4. WIDOK 3/4 OD TYŁU/BOKU W PRAWO (3/4 VIEW — x=1145)               -->
+        <!-- =================================================================== -->
+        <g id="pose-three-quarter" class="pose-group" data-title="4. Widok 3/4 od tyłu/boku (3/4 Back-Right)" transform="translate(1145, 76)">
+          <!-- Ogon opadający łukiem w dół w lewo -->
+          <path d="M -78 232 C -96 280, -82 332, -22 344 C -6 346, 6 346, 14 348 C -4 354, -28 354, -48 348 C -98 334, -108 284, -84 232 Z" fill="#E2B4AD" />
+
+          <!-- Stopy -->
+          <path d="M 14 316 C 36 316, 64 322, 78 332 C 78 338, 60 338, 36 336 L 14 332 Z" fill="#D39E96" />
+          <path d="M -28 320 C -4 320, 26 326, 42 336 C 42 342, 22 342, -2 340 L -28 336 Z" fill="#E2B4AD" />
+
+          <!-- Obłe ciało (#F4EFEA) -->
+          <path d="M -26 138 C -50 172, -82 228, -82 280 C -82 320, -48 340, 4 338 C 46 336, 70 310, 68 268 C 66 232, 54 198, 52 168 C 50 144, 40 126, 28 118 Z" fill="#F4EFEA" />
+          <!-- Cień wzdłuż prawej krawędzi (#DBD4CC) -->
+          <path d="M 38 148 C 52 184, 62 226, 60 268 C 58 306, 36 328, -4 332 C -34 334, -56 326, -70 312 C -50 330, -24 338, 4 338 C 46 336, 70 310, 68 268 C 66 232, 54 198, 52 168 C 48 158, 44 152, 38 148 Z" fill="#DBD4CC" />
+
+          <!-- Tylna łapka z różową końcówką na boku brzucha -->
+          <path d="M 62 198 C 72 204, 78 216, 76 226 C 74 234, 66 234, 62 224 Z" fill="#D39E96" />
+          <path d="M 4 184 C 12 206, 22 224, 32 232 C 40 238, 46 232, 42 222 C 36 208, 26 192, 20 178 Z" fill="#E2B4AD" />
+
+          <!-- Tylne szare lewe ucho (#C6BEB5) za głową -->
+          <path d="M -32 88 C -40 56, -36 24, -19 24 C -3 24, 5 50, 5 80 L -32 88 Z" fill="#C6BEB5" />
+
+          <!-- Głowa odwrócona lekko w głąb (tylko obrys policzka po prawej, bez oczu i nosa) -->
+          <path d="M -28 138 C -40 120, -44 92, -30 68 C -16 44, 18 34, 44 52 C 58 64, 66 82, 64 102 L 68 116 L 54 128 L 50 146 Z" fill="#F4EFEA" />
+          <path d="M 40 134 L 54 128 L 50 146 L 44 143 Z" fill="#DBD4CC" />
+
+          <!-- Dwa wąsy wystające po lewej stronie głowy (#6E655F) -->
+          <g stroke="#6E655F" stroke-width="2" fill="none" stroke-linecap="round">
+            <path d="M -40 106 C -60 102, -78 102, -96 106" />
+            <path d="M -40 116 C -58 118, -76 124, -92 132" />
+          </g>
+
+          <!-- Przednie prawe ucho z różowym wnętrzem -->
+          <path d="M 2 68 C -2 28, 16 -4, 42 2 C 70 8, 86 52, 68 80 C 54 98, 28 98, 12 82 Z" fill="#EFEAE4" />
+          <path d="M 8 66 C 4 32, 20 4, 42 10 C 64 16, 76 52, 60 76 C 48 90, 26 90, 8 66 Z" fill="#E2B4AD" />
+        </g>
+
+        <!-- =================================================================== -->
+        <!-- 5. WIDOK Z TYŁU (BACK VIEW — x=1380)                                -->
+        <!-- =================================================================== -->
+        <g id="pose-back" class="pose-group" data-title="5. Widok z tyłu (Back View)" transform="translate(1380, 76)">
+          <!-- Płaskie stopy -->
+          <path d="M -32 316 C -52 322, -76 328, -82 336 C -82 342, -62 342, -34 340 L -18 334 Z" fill="#E2B4AD" />
+          <path d="M 32 316 C 52 322, 76 328, 82 336 C 82 342, 62 342, 34 340 L 18 334 Z" fill="#E2B4AD" />
+
+          <!-- Wystające po bokach różowe końcówki przednich łapek -->
+          <path d="M -64 196 C -74 208, -76 222, -70 228 C -64 232, -58 224, -56 212 Z" fill="#D39E96" />
+          <path d="M 64 196 C 74 208, 76 222, 70 228 C 64 232, 58 224, 56 212 Z" fill="#D39E96" />
+
+          <!-- Gładkie plecy (#F4EFEA) -->
+          <path d="M -36 142 C -52 174, -66 210, -68 242 C -76 266, -74 300, -58 318 C -42 334, -20 338, 0 338 C 20 338, 42 334, 58 318 C 74 300, 76 266, 68 242 C 66 210, 52 174, 36 142 Z" fill="#F4EFEA" />
+          <path d="M -58 308 C -40 326, 40 326, 58 308 C 48 328, 26 338, 0 338 C -26 338, -48 328, -58 308 Z" fill="#DBD4CC" />
+
+          <!-- Różowy ogon wychodzący ze środka dołu pleców i zakręcający w lewo po ziemi -->
+          <path d="M -10 286 C -10 314, -14 340, -44 350 C -70 358, -96 358, -114 356 C -88 364, -52 366, -22 356 C 4 348, 12 322, 12 286 C 12 276, -10 276, -10 286 Z" fill="#E2B4AD" />
+
+          <!-- Dwa kremowe uszy (#EFEAE4) z ciepłym cieniem u podstawy (#D6CFC7) -->
+          <path d="M -36 70 C -44 32, -62 -2, -78 4 C -94 12, -92 62, -68 82 C -56 92, -42 86, -36 74 Z" fill="#EFEAE4" />
+          <path d="M -78 64 C -66 78, -48 80, -36 72 C -40 86, -56 92, -68 82 C -74 76, -76 70, -78 64 Z" fill="#D6CFC7" />
+
+          <path d="M 36 70 C 44 32, 62 -2, 78 4 C 94 12, 92 62, 68 82 C 56 92, 42 86, 36 74 Z" fill="#EFEAE4" />
+          <path d="M 78 64 C 66 78, 48 80, 36 72 C 40 86, 56 92, 68 82 C 74 76, 76 70, 78 64 Z" fill="#D6CFC7" />
+
+          <!-- Tył głowy -->
+          <path d="M -48 82 C -42 56, -22 44, 0 44 C 22 44, 42 56, 48 82 C 58 98, 54 122, 36 142 L -36 142 C -54 122, -58 98, -48 82 Z" fill="#F4EFEA" />
+        </g>
+
+        <!-- =================================================================== -->
+        <!-- 6. POZA DYNAMICZNA 1: PRZYCZAJONA / WĘSZĄCA (x=625, y=610)          -->
+        <!-- =================================================================== -->
+        <g id="pose-sneak" class="pose-group" data-title="6. Poza dynamiczna — Przyczajona / Węsząca" transform="translate(625, 610)">
+          <!-- Ogon zawinięty w C w lewo (#E2B4AD) -->
+          <path d="M -82 34 C -118 18, -132 -26, -112 -64 C -94 -94, -54 -100, -30 -82 C -52 -94, -86 -86, -102 -58 C -118 -24, -106 10, -80 18 Z" fill="#E2B4AD" />
+
+          <!-- Tylna noga zgięta -->
+          <path d="M -48 48 C -64 52, -82 62, -84 74 C -86 82, -64 86, -34 86 L -16 80 Z" fill="#E2B4AD" />
+
+          <!-- Nisko pochylony tułów (#F4EFEA) -->
+          <path d="M -84 22 C -84 -28, -42 -66, 8 -58 C 42 -52, 64 -26, 78 0 L 58 70 C 22 78, -20 74, -52 62 C -72 56, -84 40, -84 22 Z" fill="#F4EFEA" />
+          <!-- Płaski cień na udzie i pod brzuchem (#DBD4CC) -->
+          <path d="M -64 48 C -40 60, 4 64, 40 58 L 48 72 C 14 76, -30 74, -58 60 Z" fill="#DBD4CC" />
+
+          <!-- Przednie łapki (bliższa wysunięta do przodu) -->
+          <path d="M 44 52 C 54 62, 68 72, 82 78 C 82 84, 64 84, 48 80 L 34 72 Z" fill="#D39E96" />
+          <path d="M 20 46 C 32 60, 50 72, 64 80 C 66 88, 50 88, 32 82 C 20 76, 12 64, 8 52 Z" fill="#E2B4AD" />
+
+          <!-- Dalsze szarobeżowe ucho (#C6BEB5) za głową -->
+          <path d="M 38 -12 C 49 -44, 66 -52, 74 -42 C 82 -32, 77 -6, 62 12 L 38 -12 Z" fill="#C6BEB5" />
+
+          <!-- Głowa blisko ziemi — płaska, prosta linia grzbietu nosa od ucha do czubka nosa -->
+          <path d="M 24 -22 C 46 -26, 78 -12, 108 16 C 122 29, 134 44, 142 56 C 138 64, 122 68, 104 66 C 80 62, 54 52, 34 40 Z" fill="#F4EFEA" />
+          <path d="M 54 44 C 78 54, 104 61, 128 62 C 112 67, 88 67, 64 56 Z" fill="#DBD4CC" />
+
+          <!-- Bliższe różowe ucho -->
+          <path d="M 50 -14 C 62 -44, 48 -78, 24 -74 C 4 -70, -4 -34, 14 -10 C 26 4, 42 2, 50 -14 Z" fill="#EFEAE4" />
+          <path d="M 44 -14 C 54 -40, 42 -68, 24 -64 C 8 -60, 2 -32, 16 -12 C 26 0, 38 -2, 44 -14 Z" fill="#E2B4AD" />
+
+          <!-- Migdałowate ciemne oko (#231F20) ustawione równolegle do pochylonej linii czoła -->
+          <path d="M 80 12 C 91 16, 101 24, 102 33 C 95 36, 85 31, 81 23 C 79 19, 79 15, 80 12 Z" fill="#231F20" />
+          <!-- Różowy nosek niemal dotyka podłoża -->
+          <path d="M 132 50 C 138 48, 144 52, 144 58 C 142 62, 134 64, 132 60 Z" fill="#E2B4AD" />
+        </g>
+
+        <!-- =================================================================== -->
+        <!-- 7. POZA DYNAMICZNA 2: CHÓD / TRUCHT (x=975, y=600)                  -->
+        <!-- =================================================================== -->
+        <g id="pose-walk" class="pose-group" data-title="7. Poza dynamiczna — Chód / Trucht" transform="translate(975, 600)">
+          <!-- Długi ogon w kształcie S uniesiony w górę w lewo -->
+          <path d="M -84 12 C -120 -12, -118 -64, -104 -100 C -94 -124, -118 -138, -140 -122 C -148 -116, -154 -108, -158 -100 C -150 -116, -134 -130, -116 -130 C -92 -130, -82 -108, -92 -82 C -106 -48, -104 -10, -78 0 Z" fill="#E2B4AD" />
+
+          <!-- Tylna prawa noga z przodu / dalsza -->
+          <path d="M -48 48 L -42 78 L -24 84 L -26 88 L -52 86 L -62 52 Z" fill="#D39E96" />
+          <path d="M 32 48 L 46 76 L 62 80 L 60 84 L 38 82 L 20 52 Z" fill="#D39E96" />
+
+          <!-- Tułów w marszu (#F4EFEA) -->
+          <path d="M -88 14 C -88 -26, -46 -54, 2 -50 C 34 -48, 58 -30, 78 -12 L 64 50 C 28 58, -18 56, -52 48 C -74 48, -88 34, -88 14 Z" fill="#F4EFEA" />
+          <!-- Cień pod brzuchem (#DBD4CC) -->
+          <path d="M -64 40 C -28 50, 20 52, 58 42 L 52 54 C 16 60, -30 58, -60 48 Z" fill="#DBD4CC" />
+
+          <!-- Tylna lewa noga z tyłu -->
+          <path d="M -80 38 C -90 60, -98 76, -102 86 L -80 88 C -80 76, -72 62, -62 44 Z" fill="#E2B4AD" />
+          <!-- Przednia łapka w kroku -->
+          <path d="M 44 36 C 58 54, 74 72, 88 86 L 108 88 C 108 82, 96 76, 88 72 C 78 60, 68 44, 62 32 Z" fill="#E2B4AD" />
+
+          <!-- Dalsze szare ucho (#C6BEB5) za głową -->
+          <path d="M 56 -14 C 68 -44, 84 -54, 94 -44 C 104 -36, 101 -10, 86 6 L 56 -14 Z" fill="#C6BEB5" />
+
+          <!-- Głowa bez linii ust — wygładzony grzbiet pyska -->
+          <path d="M 48 -30 C 70 -36, 104 -26, 130 -10 C 138 -4, 144 1, 148 6 C 144 14, 130 22, 112 28 C 90 34, 70 32, 54 22 Z" fill="#F4EFEA" />
+          <path d="M 74 22 C 98 23, 120 17, 136 10 C 120 20, 98 28, 74 28 Z" fill="#DBD4CC" />
+
+          <!-- Bliższe ucho -->
+          <path d="M 68 -22 C 62 -50, 40 -74, 20 -66 C 4 -58, 8 -24, 28 -8 C 42 2, 58 -4, 68 -22 Z" fill="#EFEAE4" />
+          <path d="M 62 -22 C 56 -46, 38 -64, 22 -58 C 10 -52, 12 -24, 30 -10 C 42 -2, 54 -6, 62 -22 Z" fill="#E2B4AD" />
+
+          <!-- Oko (#231F20) pochylone ok. 19° ku nosowi -->
+          <path d="M 93 -17 C 104 -16, 115 -11, 120 -4 C 118 2, 108 4, 100 0 C 94 -3, 92 -10, 93 -17 Z" fill="#231F20" />
+          <!-- Nosek -->
+          <path d="M 138 2 C 144 0, 148 2, 150 6 C 148 10, 144 14, 140 12 Z" fill="#E2B4AD" />
+        </g>
+
+        <!-- =================================================================== -->
+        <!-- 8. POZA DYNAMICZNA 3: SKOK (x=1330, y=605)                          -->
+        <!-- =================================================================== -->
+        <g id="pose-leap" class="pose-group" data-title="8. Poza dynamiczna — Skok w powietrzu" transform="translate(1330, 605)">
+          <!-- Płaski owalny cień na ziemi pod skaczącą myszą (#E2DDD8) -->
+          <ellipse cx="4" cy="86" rx="110" ry="6.5" fill="#E2DDD8" />
+
+          <!-- Ogon w podwójnej fali S w lewo (#E2B4AD) -->
+          <path d="M -84 16 C -136 16, -162 -18, -152 -54 C -142 -86, -98 -96, -66 -72 C -98 -86, -134 -76, -142 -48 C -150 -18, -126 4, -82 2 Z" fill="#E2B4AD" />
+
+          <!-- Tylne łapy wyprostowane do tyłu -->
+          <path d="M -84 28 C -108 40, -130 52, -146 58 C -150 62, -144 70, -134 66 C -116 58, -94 46, -72 34 Z" fill="#E2B4AD" />
+
+          <!-- Wydłużone ciało zawieszone w powietrzu (#F4EFEA) -->
+          <path d="M -88 12 C -82 -26, -40 -50, 10 -44 C 44 -40, 68 -22, 88 -8 L 74 42 C 38 50, -12 46, -54 38 C -72 38, -84 28, -88 12 Z" fill="#F4EFEA" />
+          <path d="M -64 30 C -24 40, 24 42, 68 34 L 62 46 C 22 52, -26 50, -60 38 Z" fill="#DBD4CC" />
+
+          <!-- Przednie łapki wyciągnięte do przodu -->
+          <path d="M 74 28 C 96 38, 120 46, 134 52 C 136 58, 128 62, 118 58 C 100 50, 80 42, 62 34 Z" fill="#D39E96" />
+          <path d="M 62 32 C 86 44, 112 56, 130 64 C 132 70, 122 74, 112 68 C 92 58, 70 48, 50 38 Z" fill="#E2B4AD" />
+
+          <!-- Dalsze szare ucho (#C6BEB5) za głową -->
+          <path d="M 60 -12 C 72 -42, 88 -52, 98 -42 C 108 -34, 105 -8, 90 8 L 60 -12 Z" fill="#C6BEB5" />
+
+          <!-- Głowa — wygładzony grzbiet pyska -->
+          <path d="M 52 -28 C 74 -34, 108 -24, 134 -8 C 142 -2, 148 3, 152 8 C 148 16, 134 24, 116 30 C 94 36, 74 34, 58 24 Z" fill="#F4EFEA" />
+          <path d="M 78 24 C 102 25, 124 19, 140 12 C 124 22, 102 30, 78 30 Z" fill="#DBD4CC" />
+
+          <!-- Bliższe ucho -->
+          <path d="M 72 -20 C 66 -48, 44 -72, 24 -64 C 8 -56, 12 -22, 32 -6 C 46 4, 62 -2, 72 -20 Z" fill="#EFEAE4" />
+          <path d="M 66 -20 C 60 -44, 42 -62, 26 -56 C 14 -50, 16 -22, 34 -8 C 46 0, 58 -4, 66 -20 Z" fill="#E2B4AD" />
+
+          <!-- Oko (#231F20) pochylone ok. 19° ku nosowi -->
+          <path d="M 97 -15 C 108 -14, 119 -9, 124 -2 C 122 4, 112 6, 104 2 C 98 -1, 96 -8, 97 -15 Z" fill="#231F20" />
+          <!-- Nosek -->
+          <path d="M 142 4 C 148 2, 152 4, 154 8 C 152 12, 148 16, 144 14 Z" fill="#E2B4AD" />
+        </g>
+
+        <!-- =================================================================== -->
+        <!-- 9. PORTRET 1: NEUTRALNY / SPOKOJNY (x=175, ścięty na y=972)         -->
+        <!-- =================================================================== -->
+        <g id="pose-expr-neutral" class="pose-group" data-title="9. Portret 1 — Neutralny / Spokojny" transform="translate(175, 868)">
+          <!-- Dalsze szare ucho (#C6BEB5) za głową, chowające się płynnie za górnym konturem czaszki -->
+          <path d="M -14 -4 C -7 -60, 10 -88, 27 -86 C 44 -84, 58 -56, 56 -6 L -14 -4 Z" fill="#C6BEB5" />
+
+          <!-- Głowa i szyja ścięta na y=104 (globalnie y=972) -->
+          <path d="M -60 104 L -52 88 L -78 88 L -58 62 L -76 62 L -52 34 C -44 4, -14 -8, 36 0 C 72 6, 104 19, 130 32 C 130 44, 122 56, 108 66 C 90 78, 72 92, 54 104 Z" fill="#F4EFEA" />
+          <!-- Gładki cień pod żuchwą i szyją (#DBD4CC) bez wystającego dzióbka -->
+          <path d="M 38 104 C 55 93, 73 81, 92 70 C 76 84, 64 94, 54 104 Z" fill="#DBD4CC" />
+          <path d="M -52 34 L -76 62 L -58 62 L -78 88 L -52 88 L -60 104 L -42 104 L -42 44 Z" fill="#DBD4CC" />
+
+          <!-- Bliższe duże ucho -->
+          <path d="M -16 -22 C -24 -72, -64 -110, -96 -98 C -124 -86, -118 -26, -88 2 C -68 20, -40 18, -18 2 Z" fill="#EFEAE4" />
+          <path d="M -28 -24 C -34 -66, -68 -96, -94 -86 C -116 -76, -110 -28, -84 -4 C -66 10, -42 8, -28 -24 Z" fill="#E2B4AD" />
+
+          <!-- Spokojne migdałowate ciemne oko (#231F20) pochylone ok. 19° ku nosowi -->
+          <path d="M 20 -3 C 35 -3, 51 1, 59 9 C 57 18, 43 21, 30 16 C 22 12, 18 5, 20 -3 Z" fill="#231F20" />
+          <!-- Różowy nosek (#E2B4AD) -->
+          <path d="M 110 26 C 118 24, 126 26, 128 32 C 128 38, 122 44, 116 44 C 110 42, 108 32, 110 26 Z" fill="#E2B4AD" />
+        </g>
+
+        <!-- =================================================================== -->
+        <!-- 10. PORTRET 2: ZASKOCZONY / CZUJNY (x=480, ścięty na y=972)         -->
+        <!-- =================================================================== -->
+        <g id="pose-expr-alert" class="pose-group" data-title="10. Portret 2 — Zaskoczony / Czujny" transform="translate(480, 868)">
+          <!-- 3 grube ciemnobrązowe kreski czujności (#231F20) rozchodzące się promieniście w górę -->
+          <g fill="#231F20">
+            <path d="M 48 -76 L 54 -116 L 64 -113 L 53 -74 Z" />
+            <path d="M 64 -68 L 90 -100 L 98 -93 L 68 -65 Z" />
+            <path d="M 78 -56 L 110 -72 L 113 -63 L 80 -52 Z" />
+          </g>
+          <!-- Dalsze szare ucho (#C6BEB5) za głową, chowające się płynnie za górnym konturem czaszki -->
+          <path d="M -14 -4 C -7 -60, 10 -88, 27 -86 C 44 -84, 58 -56, 56 -6 L -14 -4 Z" fill="#C6BEB5" />
+
+          <!-- Głowa i szyja ścięta na y=104 (globalnie y=972) -->
+          <path d="M -60 104 L -52 88 L -78 88 L -58 62 L -76 62 L -52 34 C -44 4, -14 -8, 36 0 C 72 6, 104 19, 130 32 C 130 44, 122 56, 108 66 C 90 78, 72 92, 54 104 Z" fill="#F4EFEA" />
+          <!-- Gładki cień pod żuchwą i szyją (#DBD4CC) bez wystającego dzióbka -->
+          <path d="M 38 104 C 55 93, 73 81, 92 70 C 76 84, 64 94, 54 104 Z" fill="#DBD4CC" />
+          <path d="M -52 34 L -76 62 L -58 62 L -78 88 L -52 88 L -60 104 L -42 104 L -42 44 Z" fill="#DBD4CC" />
+
+          <!-- Bliższe ucho -->
+          <path d="M -16 -22 C -24 -72, -64 -110, -96 -98 C -124 -86, -118 -26, -88 2 C -68 20, -40 18, -18 2 Z" fill="#EFEAE4" />
+          <path d="M -28 -24 C -34 -66, -68 -96, -94 -86 C -116 -76, -110 -28, -84 -4 C -66 10, -42 8, -28 -24 Z" fill="#E2B4AD" />
+
+          <!-- Migdałowate ciemne oko (#231F20) pochylone ok. 19° ku nosowi -->
+          <path d="M 20 -3 C 35 -3, 51 1, 59 9 C 57 18, 43 21, 30 16 C 22 12, 18 5, 20 -3 Z" fill="#231F20" />
+          <!-- Nosek -->
+          <path d="M 110 26 C 118 24, 126 26, 128 32 C 128 38, 122 44, 116 44 C 110 42, 108 32, 110 26 Z" fill="#E2B4AD" />
+        </g>
+
+        <!-- =================================================================== -->
+        <!-- 11. PORTRET 3: ZADOWOLONY / UŚMIECHNIĘTY OCZAMI (x=775, y=972)      -->
+        <!-- =================================================================== -->
+        <g id="pose-expr-happy" class="pose-group" data-title="11. Portret 3 — Zadowolony" transform="translate(775, 868)">
+          <!-- Dalsze szare ucho (#C6BEB5) za głową, chowające się płynnie za górnym konturem czaszki -->
+          <path d="M -14 -4 C -7 -60, 10 -88, 27 -86 C 44 -84, 58 -56, 56 -6 L -14 -4 Z" fill="#C6BEB5" />
+
+          <!-- Głowa i szyja ścięta na y=104 (globalnie y=972) -->
+          <path d="M -60 104 L -52 88 L -78 88 L -58 62 L -76 62 L -52 34 C -44 4, -14 -8, 36 0 C 72 6, 104 19, 130 32 C 130 44, 122 56, 108 66 C 90 78, 72 92, 54 104 Z" fill="#F4EFEA" />
+          <!-- Gładki cień pod żuchwą i szyją (#DBD4CC) bez wystającego dzióbka -->
+          <path d="M 38 104 C 55 93, 73 81, 92 70 C 76 84, 64 94, 54 104 Z" fill="#DBD4CC" />
+          <path d="M -52 34 L -76 62 L -58 62 L -78 88 L -52 88 L -60 104 L -42 104 L -42 44 Z" fill="#DBD4CC" />
+
+          <!-- Bliższe ucho -->
+          <path d="M -16 -22 C -24 -72, -64 -110, -96 -98 C -124 -86, -118 -26, -88 2 C -68 20, -40 18, -18 2 Z" fill="#EFEAE4" />
+          <path d="M -28 -24 C -34 -66, -68 -96, -94 -86 C -116 -76, -110 -28, -84 -4 C -66 10, -42 8, -28 -24 Z" fill="#E2B4AD" />
+
+          <!-- Zamknięte oko wygięte w gładki łuk ku górze, podążający za pochyleniem pyska (#231F20) -->
+          <path d="M 22 6 C 32 -7, 50 -3, 56 12" stroke="#231F20" stroke-width="5.5" fill="none" stroke-linecap="round" />
+
+          <!-- Nosek -->
+          <path d="M 110 26 C 118 24, 126 26, 128 32 C 128 38, 122 44, 116 44 C 110 42, 108 32, 110 26 Z" fill="#E2B4AD" />
+        </g>
+
+        <!-- =================================================================== -->
+        <!-- 12. PORTRET 4: ZIEWAJĄCY / KRZYCZĄCY (x=1075, ścięty na y=972)      -->
+        <!-- =================================================================== -->
+        <g id="pose-expr-yawn" class="pose-group" data-title="12. Portret 4 — Ziewający / Krzyczący" transform="translate(1075, 868)">
+          <!-- Dalsze szare ucho (#C6BEB5) za głową, chowające się płynnie za górnym konturem czaszki -->
+          <path d="M -18 -14 C -18 -72, -6 -102, 11 -104 C 28 -106, 46 -80, 50 -28 L -18 -14 Z" fill="#C6BEB5" />
+
+          <!-- Głowa odchylona do tyłu, ścięcie poziome na y=104 (globalnie y=972) -->
+          <path d="M -56 104 L -48 88 L -72 88 L -54 62 L -70 62 L -52 34 C -46 2, -20 -24, 28 -26 C 64 -28, 96 -22, 122 -18 C 124 -6, 120 10, 114 24 C 104 44, 92 62, 76 74 C 66 84, 58 94, 52 104 Z" fill="#F4EFEA" />
+          <!-- Gładki cień pod żuchwą i szyją (#DBD4CC) bez uskoku -->
+          <path d="M 38 104 C 54 90, 68 78, 82 64 C 70 80, 60 92, 52 104 Z" fill="#DBD4CC" />
+          <path d="M -52 34 L -70 62 L -54 62 L -72 88 L -48 88 L -56 104 L -40 104 L -40 44 Z" fill="#DBD4CC" />
+
+          <!-- Bliższe ucho płynnie połączone z odchyloną czaszką -->
+          <path d="M -16 -28 C -28 -78, -70 -110, -100 -94 C -126 -78, -114 -18, -82 6 C -62 22, -34 16, -16 -6 Z" fill="#EFEAE4" />
+          <path d="M -28 -28 C -38 -72, -74 -98, -96 -84 C -116 -70, -106 -20, -78 0 C -60 14, -38 8, -28 -28 Z" fill="#E2B4AD" />
+
+          <!-- Zamknięte radosne łukowate oko (#231F20) wyrównane z pochyleniem odchylonej głowy -->
+          <path d="M 16 -16 C 25 -29, 43 -28, 50 -14" stroke="#231F20" stroke-width="5.5" fill="none" stroke-linecap="round" />
+
+          <!-- Szeroko otwarty pyszczek z różowym wnętrzem (#C98F88) i jasną obwódką wargi -->
+          <path d="M 114 -2 C 98 -2, 78 18, 70 42 C 64 58, 72 68, 84 64 C 98 58, 112 32, 116 10 C 118 4, 116 -2, 114 -2 Z" fill="#E2B4AD" />
+          <path d="M 110 4 C 96 4, 80 22, 74 42 C 70 54, 76 62, 84 58 C 96 52, 108 30, 112 12 Z" fill="#C98F88" />
+
+          <!-- Nosek -->
+          <path d="M 104 -22 C 112 -26, 120 -24, 122 -18 C 122 -12, 116 -6, 110 -6 C 104 -8, 102 -16, 104 -22 Z" fill="#E2B4AD" />
+        </g>
+
+        <!-- =================================================================== -->
+        <!-- 13. PORTRET 5: ZŁY / ZDETERMINOWANY (x=1375, ścięty na y=972)       -->
+        <!-- =================================================================== -->
+        <g id="pose-expr-angry" class="pose-group" data-title="13. Portret 5 — Zły / Zdeterminowany" transform="translate(1375, 868)">
+          <!-- Dalsze szare ucho (#C6BEB5) za głową, chowające się płynnie za górnym konturem czaszki -->
+          <path d="M -14 -4 C -7 -60, 10 -88, 27 -86 C 44 -84, 58 -56, 56 -6 L -14 -4 Z" fill="#C6BEB5" />
+
+          <!-- Głowa i szyja ścięta na y=104 (globalnie y=972) -->
+          <path d="M -60 104 L -52 88 L -78 88 L -58 62 L -76 62 L -52 34 C -44 4, -14 -8, 36 0 C 72 6, 104 19, 130 32 C 130 44, 122 56, 108 66 C 90 78, 72 92, 54 104 Z" fill="#F4EFEA" />
+          <!-- Gładki cień pod żuchwą i szyją (#DBD4CC) bez wystającego dzióbka -->
+          <path d="M 38 104 C 55 93, 73 81, 92 70 C 76 84, 64 94, 54 104 Z" fill="#DBD4CC" />
+          <path d="M -52 34 L -76 62 L -58 62 L -78 88 L -52 88 L -60 104 L -42 104 L -42 44 Z" fill="#DBD4CC" />
+
+          <!-- Bliższe ucho -->
+          <path d="M -16 -22 C -24 -72, -64 -110, -96 -98 C -124 -86, -118 -26, -88 2 C -68 20, -40 18, -18 2 Z" fill="#EFEAE4" />
+          <path d="M -28 -24 C -34 -66, -68 -96, -94 -86 C -116 -76, -110 -28, -84 -4 C -66 10, -42 8, -28 -24 Z" fill="#E2B4AD" />
+
+          <!-- Zmrużone oko z prostą brwią wyraźnie pochyloną w dół ku nosowi (#231F20), bezpośrednio dotykającą górnej krawędzi oka -->
+          <path d="M 22 -2 L 58 10 C 52 19, 34 19, 25 8 Z" fill="#231F20" />
+          <path d="M 15 -6 L 64 11" stroke="#231F20" stroke-width="4.5" stroke-linecap="round" />
+
+          <!-- Nosek -->
+          <path d="M 110 26 C 118 24, 126 26, 128 32 C 128 38, 122 44, 116 44 C 110 42, 108 32, 110 26 Z" fill="#E2B4AD" />
+        </g>
+
+        <!-- Subtelna faktura papieru na całym arkuszu -->
+        <rect width="1536" height="1024" fill="#FFFFFF" filter="url(#paper-texture)" pointer-events="none" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- Obsługa interakcji (Zoom, Pan, Inspektor z przybliżaniem pozy, Eksport SVG/PNG) -->
+  <script>
+    (function () {
+      const viewport = document.getElementById('viewport');
+      const wrapper = document.getElementById('canvas-wrapper');
+      const svgEl = document.getElementById('character-sheet');
+      const zoomLabel = document.getElementById('zoom-label');
+      const btnZoomIn = document.getElementById('btn-zoom-in');
+      const btnZoomOut = document.getElementById('btn-zoom-out');
+      const btnFit = document.getElementById('btn-fit');
+      const btnInspector = document.getElementById('btn-inspector');
+      const inspectorDot = document.getElementById('inspector-dot');
+      const poseBadge = document.getElementById('pose-badge');
+      const poseBadgeTitle = document.getElementById('pose-badge-title');
+      const btnClearPose = document.getElementById('btn-clear-pose');
+      const btnDlSvg = document.getElementById('btn-dl-svg');
+      const btnDlPng = document.getElementById('btn-dl-png');
+      const poseGroups = document.querySelectorAll('.pose-group');
+
+      let scale = 1;
+      let panX = 0;
+      let panY = 0;
+      let isDragging = false;
+      let dragMoved = false;
+      let startX = 0;
+      let startY = 0;
+      let inspectorMode = true;
+
+      function updateTransform() {
+        wrapper.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+        zoomLabel.textContent = `${Math.round(scale * 100)}%`;
+      }
+
+      function setZoom(newScale) {
+        scale = Math.min(4.5, Math.max(0.5, newScale));
+        if (scale === 1) {
+          panX = 0;
+          panY = 0;
+        }
+        updateTransform();
+      }
+
+      function resetView() {
+        scale = 1;
+        panX = 0;
+        panY = 0;
+        clearPoseSelection();
+        updateTransform();
+      }
+
+      btnZoomIn.addEventListener('click', () => setZoom(scale + 0.35));
+      btnZoomOut.addEventListener('click', () => setZoom(scale - 0.35));
+      btnFit.addEventListener('click', resetView);
+
+      viewport.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const delta = e.deltaY < 0 ? 0.2 : -0.2;
+        setZoom(scale + delta);
+      }, { passive: false });
+
+      viewport.addEventListener('mousedown', (e) => {
+        if (e.target.closest('#toolbar') || e.target.closest('#pose-badge')) return;
+        isDragging = true;
+        dragMoved = false;
+        wrapper.classList.add('dragging');
+        startX = e.clientX - panX;
+        startY = e.clientY - panY;
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        if (Math.abs(e.clientX - startX - panX) > 3 || Math.abs(e.clientY - startY - panY) > 3) {
+          dragMoved = true;
+        }
+        panX = e.clientX - startX;
+        panY = e.clientY - startY;
+        updateTransform();
+      });
+
+      window.addEventListener('mouseup', () => {
+        isDragging = false;
+        wrapper.classList.remove('dragging');
+      });
+
+      function clearPoseSelection() {
+        svgEl.classList.remove('has-selection');
+        poseGroups.forEach(g => g.classList.remove('selected-pose'));
+        poseBadge.classList.add('hidden');
+      }
+
+      btnInspector.addEventListener('click', () => {
+        inspectorMode = !inspectorMode;
+        svgEl.classList.toggle('inspector-active', inspectorMode);
+        inspectorDot.classList.toggle('bg-emerald-500', inspectorMode);
+        inspectorDot.classList.toggle('bg-stone-300', !inspectorMode);
+        if (!inspectorMode) {
+          resetView();
+        }
+      });
+
+      btnClearPose.addEventListener('click', resetView);
+
+      // Kliknięcie w dowolną z 13 póz przybliża i centruje ją na ekranie
+      poseGroups.forEach((group) => {
+        group.addEventListener('click', (e) => {
+          if (!inspectorMode || dragMoved) return;
+          e.stopPropagation();
+
+          svgEl.classList.add('has-selection');
+          poseGroups.forEach(g => g.classList.remove('selected-pose'));
+          group.classList.add('selected-pose');
+          poseBadgeTitle.textContent = group.getAttribute('data-title') || 'Wybrana poza';
+          poseBadge.classList.remove('hidden');
+
+          // Oblicz środek wybranej grupy w układzie SVG i wyśrodkuj z powiększeniem
+          const bbox = group.getBBox();
+          const svgRect = svgEl.getBoundingClientRect();
+          const currentScale = scale;
+          const baseWidth = svgRect.width / currentScale;
+          const baseHeight = svgRect.height / currentScale;
+
+          const poseCenterX = (bbox.x + bbox.width / 2) / 1536;
+          const poseCenterY = (bbox.y + bbox.height / 2) / 1024;
+
+          const targetScale = bbox.height > 400 ? 1.55 : 2.25;
+          scale = targetScale;
+          panX = (0.5 - poseCenterX) * baseWidth * targetScale;
+          panY = (0.5 - poseCenterY) * baseHeight * targetScale;
+          updateTransform();
+        });
+      });
+
+      // Eksport do czystego pliku SVG
+      btnDlSvg.addEventListener('click', () => {
+        const serializer = new XMLSerializer();
+        const svgStr = serializer.serializeToString(svgEl);
+        const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'biala_mysz_arkusz_13_poz.svg';
+        link.click();
+        URL.revokeObjectURL(url);
+      });
+
+      // Eksport do PNG w wysokiej rozdzielczości (3072x2048px)
+      btnDlPng.addEventListener('click', () => {
+        const serializer = new XMLSerializer();
+        const svgStr = serializer.serializeToString(svgEl);
+        const img = new Image();
+        const svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(svgBlob);
+
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          canvas.width = 3072;
+          canvas.height = 2048;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#FBF9F7';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          URL.revokeObjectURL(url);
+
+          canvas.toBlob((pngBlob) => {
+            const pngUrl = URL.createObjectURL(pngBlob);
+            const link = document.createElement('a');
+            link.href = pngUrl;
+            link.download = 'biala_mysz_arkusz_13_poz_HD.png';
+            link.click();
+            URL.revokeObjectURL(pngUrl);
+          }, 'image/png');
+        };
+        img.src = url;
+      });
+    })();
+  </script>
+</body>
+</html>
