@@ -1,6 +1,8 @@
 # Brief dla grafika – pierwsza kraina (RPG „Mysia Wyprawa”)
 
-Ten brief jest **kompletny** – nie trzeba zaglądać do wcześniejszego briefu „Biała mysz” (poza samym rysunkiem myszy jako wzorem ciała). Jeśli coś nie jest tu napisane wprost – proszę zapytać, zanim zaczniesz rysować.
+*Wersja 2 – uzupełniona o odpowiedzi na pytania grafika (artboardy, punkty obrotu, podmiana kolorów, portrety, ścieżka mapy).*
+
+Ten brief jest **kompletny** – nie trzeba zaglądać do wcześniejszego briefu „Biała mysz”. Wzór ciała myszy jest w załączonym pliku **`biala_mysz_wzor.svg`** (wszystkie pozy i miny; to wzór proporcji i budowy – rysunek można dopracować). Jeśli coś nie jest tu napisane wprost – proszę zapytać, zanim zaczniesz rysować.
 
 ## 1. O co chodzi
 Gra przeglądarkowa na telefon (RPG, walka turowa, mapa świata), ekran w **pionie 9:16**. Zamawiam grafikę całej **pierwszej krainy – Okolic Mysiej Osady**: bohaterów, wrogów z bossem, mapę, tła walki i Osadę.
@@ -18,12 +20,24 @@ Wszystko jako **wektor SVG w nazwanych częściach**. Animację (oddech, ruch sk
 
 ## 3. Jak przygotować pliki (dla wszystkich etapów)
 1. Program wektorowy (Illustrator, Inkscape, Affinity). Zapis: **zwykły SVG**, bez osadzonych obrazków.
-2. **Jeden plik = jedna postać / jedna mapa / jedno tło.** Nazwy plików podane przy każdym etapie.
+2. **Jeden plik = jedna rzecz** (postać, portret, mapa, tło, Osada). Nazwy plików podane przy każdym etapie. Portret to **osobny plik** z końcówką `-portret`.
 3. **Każda część w osobnej, nazwanej grupie.** Nazwy: małe litery, bez polskich znaków, łącznik zamiast spacji, **bez powtórzeń w obrębie pliku** (jeśli coś występuje dwa razy, dodaj przedrostek, np. `portret-glowa`).
 4. Części **zachodzą na siebie** w miejscu łączenia (noga wchodzi pod ciało), żeby przy ruchu nie było dziur.
 5. Ręce, nogi, uszy, ogony, skrzydła, czułki – w miejscu „stawu” **zaokrąglone**, bo kod będzie je obracał.
 6. Wszystko w **tej samej skali**: mysz ma **200 px wysokości** (od ziemi do czubka uszu, bez ogona). Postacie stoją na **wspólnej linii ziemi**.
 7. Rzeczy całkowicie schowane za ciałem – **nie rysować**.
+8. **Obszar roboczy (artboard) postaci – stały, kwadratowy:**
+
+   | Plik | Artboard | Linia ziemi (od góry) | Postać |
+   |---|---|---|---|
+   | wrogowie, Mglarz Młynarz, bohaterowie | **400 × 400 px** | **y = 360 px** | wyśrodkowana w poziomie (środek stóp/ciała na x = 200) |
+   | Zamglona Ropucha | **800 × 800 px** | **y = 720 px** | wyśrodkowana (x = 400) |
+   | portrety (`…-portret.svg`) | **256 × 256 px** | – | głowa i ramiona, wypełniają kadr, dół ramion przycięty krawędzią |
+
+   Nic nie wystaje poza artboard (ogon, mgła, broń – zmieścić).
+9. **Kolejność warstw = kolejność rysowania:** pierwsza grupa w pliku jest na samym dole. Dalsze części (dalsze ucho, dalsza noga, dalsze skrzydło) **pod** ciałem, bliższe **nad**.
+10. **Punkt obrotu każdej ruchomej części** zaznacz kółkiem **r = 3 px, kolor `#FF00FF`**, umieszczonym **w środku grupy tej części**, z nazwą `os-<nazwa części>` (np. w grupie `noga-blizsza-1` kółko `os-noga-blizsza-1`) – w miejscu stawu (bark, biodro, nasada skrzydła, czułka, ogona). Kod je odczyta i usunie.
+11. **Cienie i połyski części** to zwykłe kształty (`<path>`, bez nazwy) **wewnątrz grupy tej części** – ruszają się razem z nią.
 
 **Eksport z Illustratora (okno „Opcje SVG”):**
 
@@ -45,9 +59,10 @@ Sprawdzenie: „Pokaż kod” – musi być widać np. `id="glowa"` i `fill="#F4
 ## 4. Wrogowie i boss
 
 ### 4.1 Co ma być na arkuszu jednego wroga (DOKŁADNIE to, nic więcej)
-1. **Jedna poza walki**: z boku lub 3/4, **patrzy w LEWO**. (Nie trzeba widoku z przodu, z tyłu ani innych kątów.)
+1. **Jedna poza walki**: z boku lub 3/4, **patrzy w LEWO** – przodem do bohaterów, którzy stoją po lewej stronie ekranu. Dotyczy **wszystkich** wrogów, także Żuka w teście. (Nie trzeba widoku z przodu, z tyłu ani innych kątów.)
 2. Narysowana w wersji **uwolnionej** (naturalne kolory) – to jest plik SVG.
-3. **Tabelka kolorów**: każdy kolor wersji uwolnionej (hex) → jego odpowiednik w wersji **zamglonej** (hex). Kod podmienia kolory. Zamglone = przygaszone, szaro-fioletowe (mniej więcej `#7C7F9E`, `#9BA7B4`, `#8C8396`, `#6F8F7A`).
+3. **Tabelka kolorów**: każdy kolor wersji uwolnionej (hex) → jego odpowiednik w wersji **zamglonej** (hex). Zamglone = przygaszone, szaro-fioletowe (mniej więcej `#7C7F9E`, `#9BA7B4`, `#8C8396`, `#6F8F7A`). **Kod podmienia kolory w całym pliku naraz** (nie osobno dla części): jeden kolor uwolniony = zawsze jeden kolor zamglony. Jeśli dwie części w tym samym kolorze mają się zamglić różnie – daj im w wersji uwolnionej minimalnie różne odcienie.
+   **Bez podmiany** (rysuj od razu w docelowych kolorach): `mgla` (szaro-fioletowa), `oko-zle` (wersja zamglona), `cien`, `skala-mysz`. Kod pokazuje `mgla` i `oko-zle` tylko w walce, a po zwycięstwie je ukrywa.
 4. Na podglądzie JPG pokazać **obie wersje obok siebie** (zamgloną i uwolnioną).
 5. **Oczy w 4 wersjach** jako osobne grupy w tym samym miejscu: `oko-zle` (wersja zamglona, w walce), `oko-spokojne` (uwolniona), `oko-zaskoczone` (trafienie), `oko-spiace` (uśpienie/zamrożenie).
 6. Grupa **`mgla`**: 2–3 płaskie smużki mgły wokół postaci, pełny kolor, bez przezroczystości.
@@ -75,17 +90,17 @@ Sprawdzenie: „Pokaż kod” – musi być widać np. `id="glowa"` i `fill="#F4
 - Ślimak: `muszla`, `czulek-blizszy`, `czulek-dalszy`, `sluz`.
 - Ćma: `skrzydlo-blizsze`, `skrzydlo-dalsze`, `odwlok`, `czulek-blizszy`, `czulek-dalszy`, `pylek`, nogi jak u Komara.
 - Mglarz / Młynarz: `plaszcz` / `fartuch`, `reka-blizsza`, `reka-dalsza`, `noga-blizsza`, `noga-dalsza`, `ucho-blizsze`, `ucho-dalsze`, `ogon`, `miech` / `worek`, `chmura` (mgła wylatująca z miecha/worka).
-- Ropucha: `worek-gardlowy` i `worek-gardlowy-nadety` (dwa rozmiary w tym samym miejscu), `pysk-otwarty`, `noga-przednia`, `noga-tylna`, `korona`, `lisc`. Dodatkowo **portret** (głowa i ramiona, do okienka przed walką) – części z przedrostkiem `portret-`.
+- Ropucha: `worek-gardlowy` i `worek-gardlowy-nadety` (dwa rozmiary w tym samym miejscu), `pysk-otwarty`, `noga-przednia`, `noga-tylna`, `korona`, `lisc`. Dodatkowo **portret** `wrog-ropucha-portret.svg` (256 × 256 px, głowa, patrzy w lewo, wersja zamglona w docelowych kolorach) – do okienka przed walką.
 
 ---
 
 ## 5. Bohaterowie (myszy)
 
 ### 5.1 Co ma być na arkuszu jednego bohatera (DOKŁADNIE to)
-1. **Ciało = biała mysz z poprzedniego zlecenia**, ta sama budowa i nazwy części (`glowa`, `ucho-blizsze`, `ucho-dalsze`, `oko`, `nos`, `tulow`, `reka-blizsza`, `reka-dalsza`, `noga-blizsza`, `noga-dalsza`, `ogon`). Ciało w **kolorach białej myszy** (tabela niżej) – kod podmienia je na futro bohatera. Na podglądzie JPG pokaż już w docelowym futrze.
+1. **Ciało = biała mysz** z pliku `biala_mysz_wzor.svg`, **poza `poza-glowna`** (patrzy w prawo) **bez jej stroju podróżnika** (płaszcz, koc, pas, sakwa – pomijamy). Ta sama budowa i nazwy części (`glowa`, `ucho-blizsze`, `ucho-dalsze`, `oko`, `nos`, `tulow`, `reka-blizsza`, `reka-dalsza`, `noga-blizsza`, `noga-dalsza`, `ogon`). Ciało w **kolorach białej myszy** (tabela niżej) – kod podmienia je na futro bohatera. Na podglądzie JPG pokaż już w docelowym futrze.
 2. **Grafik rysuje strój i dodatki** – każdy jako osobna grupa: `czapka`, `stroj`, `bron`, `tarcza`, `torba`, `dodatek-1`, `dodatek-2`… Dopasowane do części ciała (czapka do głowy, broń w `reka-blizsza`).
 3. **Poza walki**: 3/4, **patrzy w PRAWO**, w stroju, broń w łapie.
-4. **Portret**: głowa i ramiona, ta sama strona; części z przedrostkiem `portret-`.
+4. **Portret**: osobny plik `bohater-<imię>-portret.svg` (256 × 256 px), głowa i ramiona, patrzy w prawo; nazwy części jak w postaci (w osobnym pliku nie ma powtórzeń).
 5. Rozpoznawalność: **jeden wyraźny element na głowie albo w łapie** (podany w tabeli jako pierwszy).
 6. Rzadkość widać po stroju: Zwykli – proste, domowe rzeczy; Niezwykli i Rzadcy – staranniejsze; Epiccy i Legendarna – bogate, „odświętne”.
 7. Bez widoków z przodu/z tyłu/z profilu.
@@ -126,7 +141,8 @@ Kolory futer to propozycja – grafik może je dostroić; prosimy wtedy o nowe k
 ## 6. Mapa „Okolice Osady” – plik `mapa-okolice.svg`
 - Rozmiar **1080 × 1920 px** (pion), widok z góry, lekko z ukosa.
 - **9 miejsc połączonych jedną krętą ścieżką** od dołu (Osada, poza mapą) do góry (legowisko bossa). Mgła gęstnieje im wyżej.
-- Grupy: `tlo`, `sciezka`, `mgla`, każde miejsce osobno: `lok-1-ogrodek`, `lok-2-kamyki`, `lok-3-studzienka`, `lok-4-laka`, `lok-5-most`, `lok-6-mlyn`, `lok-7-trzciny`, `lok-8-bagienko`, `lok-10-ropucha`.
+- **Ścieżka w odcinkach** (kod odkrywa je po kolei): `sciezka-0-1` (od dolnej krawędzi do miejsca 1), `sciezka-1-2`, `sciezka-2-3`, … `sciezka-8-9`. Odcinki stykają się końcami, razem tworzą jedną ciągłą drogę.
+- Grupy: `tlo`, odcinki ścieżki, `mgla`, każde miejsce osobno: `lok-1-ogrodek`, `lok-2-kamyki`, `lok-3-studzienka`, `lok-4-laka`, `lok-5-most`, `lok-6-mlyn`, `lok-7-trzciny`, `lok-8-bagienko`, `lok-9-ropucha`.
 - Każde miejsce to mała ilustracja ok. **200 × 200 px**, od siebie wyraźnie oddzielone (kod kładzie na nich znaczniki i robi z nich przyciski).
 - Osobno: `znacznik-tu` (chorągiewka wyprawy, ok. 80 px) i `znacznik-zablokowane` (kłębek gęstej mgły z kłódką, ok. 120 px).
 - Bez napisów.
@@ -141,7 +157,7 @@ Kolory futer to propozycja – grafik może je dostroić; prosimy wtedy o nowe k
 | `lok-6-mlyn` | Opuszczony młyn | mały młyn z łopatami, z których leci mgła |
 | `lok-7-trzciny` | Szumiące trzciny | gęste trzciny i pałki wodne |
 | `lok-8-bagienko` | Bagienko | kałuże, liście, rój komarów w oddali |
-| `lok-10-ropucha` | Legowisko Ropuchy (boss) | wielki liść/kamień w środku bagna, najgęstsza mgła |
+| `lok-9-ropucha` | Legowisko Ropuchy (boss) | wielki liść/kamień w środku bagna, najgęstsza mgła |
 
 ## 7. Tła walki – pliki `tlo-1-ogrodek.svg` … `tlo-4-ropucha.svg`
 - Rozmiar **1080 × 1080 px** (górna część ekranu; dół ekranu zajmują przyciski – tła nie rysujemy).
@@ -165,7 +181,7 @@ Kolory futer to propozycja – grafik może je dostroić; prosimy wtedy o nowe k
 | `bud-sala` | Sala Bohaterów | największy dom, z chorągiewkami |
 | `bud-kuznia` | Kuźnia | domek z naparstkowym kominem, kowadło z guzika |
 | `bud-poligon` | Poligon | plac z kukłami ze słomy |
-| `bud-studnia` | Serowa Studnia | studnia z sera, z której świeci światło (pełnym kolorem, bez poświaty) |
+| `bud-studnia` | Serowa Studnia | studnia z sera, z której świeci światło: **płaskie, ostre promienie/snop w jednolitym jasnym kolorze, 100% krycia**, jako osobna grupa `swiatlo` (kod może je lekko pulsować) |
 | `bud-szkola` | Mysia Szkoła | domek z tablicą i dzwonkiem |
 | `bud-kramik` | Kramik | budka z koszykiem i markizą |
 
@@ -188,7 +204,9 @@ Kolory futer to propozycja – grafik może je dostroić; prosimy wtedy o nowe k
 - Eksportu PNG (poza podglądem do akceptacji).
 
 ## 11. Lista kontrolna przed wysłaniem SVG
-- [ ] Jeden plik = jedna rzecz, nazwa pliku jak w briefie.
+- [ ] Jeden plik = jedna rzecz, nazwa pliku jak w briefie; portret osobno.
+- [ ] Artboard i linia ziemi wg tabeli z punktu 3.8.
+- [ ] Kolejność warstw: dalsze części pod ciałem; punkty obrotu `os-…` (`#FF00FF`) w każdej ruchomej części.
 - [ ] Każda część w nazwanej grupie, nazwy jak w briefie, bez powtórzeń.
 - [ ] Brak `opacity`, gradientów, filtrów, obrazków i konturów (sprawdź „Pokaż kod”).
 - [ ] Skala: mysz 200 px, wspólna linia ziemi; jest `skala-mysz` (wrogowie).
