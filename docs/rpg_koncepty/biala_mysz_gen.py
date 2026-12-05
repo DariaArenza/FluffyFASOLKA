@@ -164,7 +164,8 @@ def poza_glowna():
             + b(REKA_PASEK[:2] + STROJ[5:] + LAPKA_DALSZA + REKA_PASEK[2:]) + glowa_na(*GLOWA_NA_CIELE))
 
 def profil():
-    return b(OGON_PROFIL + NOGA_DALSZA + TULOW + NOGA_BLIZSZA + LAPKA_DALSZA_LUZNA + REKA_LUZNA) + glowa_na(*GLOWA_NA_CIELE)
+    # dalsza łapka schowana za ciałem (stoi bokiem)
+    return b(OGON_PROFIL + NOGA_DALSZA + TULOW + NOGA_BLIZSZA + REKA_LUZNA) + glowa_na(*GLOWA_NA_CIELE)
 
 # =====================================================================
 # PRZÓD / 3/4 / TYŁ (te same jednostki: ziemia 0, czubek ucha ≈ -650)
