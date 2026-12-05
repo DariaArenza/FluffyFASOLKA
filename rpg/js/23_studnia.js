@@ -40,5 +40,10 @@ function sPokaz(W) {
     d.onclick = () => oKarta(w.id);
     el.appendChild(d);
   });
+  if (W.some(w => w.nowy)) {
+    const p = document.createElement("p"); p.className = "opis mal studRada";
+    p.textContent = "Nowy bohater zaczyna od poz. " + RPG_KAMP_STROJ.pozStart + " i czeka w Rezerwie – dodaj go do drużyny w Sali Bohaterów (+), a doszkol w Mysiej Szkole.";
+    el.appendChild(p);
+  }
   oEkran("ekStudnia");
 }
