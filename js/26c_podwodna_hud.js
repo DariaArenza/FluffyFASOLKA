@@ -433,6 +433,11 @@ function tdHUD() {
   tdChip(160, 10, 100, "en", TD.en + "/" + TD_EN_MAX);
   if (TD.mode === "build" || TD.mode === "wave") {
     const can = TD.en < TD_EN_MAX && TD.coins >= tdSwapCost();
+    // mało ◆, a monet dużo – „+” delikatnie świeci, żeby było widać wymianę (przy „Mniej ruchu” bez pulsowania)
+    if (can && TD.en < 8 && TD.coins >= tdSwapCost() + 300) {
+      ctx.fillStyle = "rgba(190,160,255,.45)";
+      circ(244, 25, CALM ? 14 : 13 + 2.5 * Math.sin(T * 4));
+    }
     ctx.fillStyle = can ? TDUI.violet : "rgba(120,110,160,.35)";
     circ(244, 25, 10);
     ctx.fillStyle = "#fff";
