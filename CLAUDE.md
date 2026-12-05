@@ -25,7 +25,7 @@ Każdy plik ma tabelę „plik → co zawiera” i szybkie odnośniki (nazwy fun
 | Grzybna nieskończoność (BI=3) | `js/30`–`40`, `57` | `docs/mapa/grzyby.md` |
 | Kraina kawy (BI=4) | `js/47`–`50`, `53`, `54` | `docs/mapa/kawa.md` |
 | Serowy Księżyc (BI=5) | `js/59`–`66` | `docs/mapa/kosmos.md` |
-| RPG „Mysia Wyprawa” (beta) | `rpg/`, projekt: `docs/rpg_mysz_projekt.txt` | niżej |
+| RPG „Mysia Wyprawa” (beta) | `rpg/`, projekt: `docs/rpg_mysz_projekt.txt` | `docs/mapa/rpg.md` |
 
 ## Najważniejsze wspólne zasady
 - Tryby BI=2…5 są osobne: `update()`/`draw()` oddają sterowanie do `updateTD/GL/KW/KM` i `drawTD/GL/KW/KM`; nazwy funkcji z przedrostkiem (`td…`, `gl…`, `kw…`, `km…`) są globalne – nie powtarzaj istniejących.
@@ -37,5 +37,5 @@ Każdy plik ma tabelę „plik → co zawiera” i szybkie odnośniki (nazwy fun
 - Raport gry: gdy użytkowniczka wklei kod `FASOLKA-RAPORT:…`, zdekoduj base64 → JSON i na tej podstawie proponuj zmiany balansu (szczegóły w `docs/mapa/wspolne.md`).
 
 ## RPG „Mysia Wyprawa”
-- Zakładka „🧪 Beta testy” (`.mpan.mT`, `data-t="T"`, w `.mcolR` pod Trybami; style `.mode.beta`/`.btn.beta` na końcu `style_b.css`) – nowe gry w budowie. Pierwsza: RPG „Mysia Wyprawa” (kolekcja mysich bohaterów, drużyna 5 postaci, walka turowa mieszana, mapa świata). Projekt w `docs/rpg_mysz_projekt.txt`; kolejność: świat i fabuła → bohaterowie → silnik walki. Przycisk karty jest na razie wyłączony („Wkrótce do testów”).
+- Zakładka „🧪 Beta testy” (`.mpan.mT`, `data-t="T"`, w `.mcolR` pod Trybami; style `.mode.beta`/`.btn.beta` na końcu `style_b.css`) – nowe gry w budowie. Pierwsza: RPG „Mysia Wyprawa” (kolekcja mysich bohaterów, drużyna 5 postaci, walka turowa mieszana, mapa świata). Projekt w `docs/rpg_mysz_projekt.txt`; kolejność: świat i fabuła → bohaterowie → silnik walki. Przycisk karty „Poligon walki” otwiera `rpg/index.html` (Poligon v1 – sekcja 33; symulacja: `node rpg/test/symulacja.js`).
 - RPG = folder `rpg/` (własna strona `rpg/index.html`, ten sam adres i zapis). Zasady bezpieczeństwa (sekcja 28 w `docs/rpg_mysz_projekt.txt`): Fasolka nie wczytuje plików z `rpg/`; RPG zapisuje tylko klucze `fasolka_rpg_…`; pliki RPG **nie** idą do `FILES` w `sw.js` w czasie bety; RPG nie zmienia plików Fasolki na swoje potrzeby; przed wysłaniem sprawdź, że Fasolka startuje bez błędów.

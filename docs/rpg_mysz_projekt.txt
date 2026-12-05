@@ -1034,7 +1034,83 @@ D4. Ustawienie zmienia się tylko przed walką (w walce najwyżej przez
     przyszłą umiejętność).
 
 NASTĘPNY KROK: Poligon (etap 1, sekcja 29) – silnik walki w rpg/
-według tej sekcji, symulacja 1000 walk do strojenia liczb.
+według tej sekcji, symulacja 1000 walk do strojenia liczb. → ZROBIONE, sekcja 33.
+
+============================================================ 33.
+POLIGON v1 – ZBUDOWANY (5.12.2026, czat 6)
+============================================================
+
+GDZIE: rpg/index.html (wejście: Fasolka → zakładka Beta → „Poligon
+walki”). Mapa plików: docs/mapa/rpg.md. Symulacja w konsoli:
+node rpg/test/symulacja.js
+
+CO DZIAŁA: wszystko z sekcji 32 dla 5 startowych – oś czasu i pasek
+8 ruchów, energia, umiejętności wstawiane w miejsce ataku, pasek
+superumiejętności lidera, cel drużyny (dotknięcie wroga), statusy,
+linie i zasięg wręcz/dal/skok, pasywne zależne od linii, limit 30
+rund. Przyciski: pauza, auto, tempo ×1/×2/×4, dziennik, restart,
+wynik z tabelą. Symulacja 1000 walk także przyciskiem na Poligonie.
+
+UPROSZCZENIA v1 (do decyzji później):
+- Grafika: fasolki w kolorze futra z ikonką roli (do podmiany na mysz
+  z briefu dla grafika).
+- Kubek rumianku i leczenie celują same w najbardziej rannego
+  (bez wybierania sojusznika palcem).
+- Umiejętność jednocelowa idzie w cel drużyny, a bez niego – jak atak
+  podstawowy (bez osobnego wybierania celu po dotknięciu umiejętności).
+- Tryb auto: na zmianę umiejętność 1 i 2, czeka na energię; super
+  od razu, gdy gotowa. Wrogowie: umiejętność, gdy mają energię;
+  cel losowy, przednia linia 2× częściej.
+- Wrogowie testowi: Żuk, Komar, Mglarz-pomocnik, boss Ropucha (HP 7200,
+  Atak 145 – po czacie 7) + mnożniki RPG_STROJ.wrogHp 1,4 i wrogAtk 1,8.
+- Liczby umiejętności (mnożniki ataku, leczenia) – pierwsze
+  przybliżenie, w rpg/js/12_umiejetnosci.js.
+
+WYNIKI SYMULACJI (1000 walk, auto, lider Bruno, układ Bruno+Igiełka
+z przodu): Mały patrol 100% wygranych, Patrol mgły 89%, Rój komarów
+65%, Boss 58% (ok. 23 rundy).
+
+DO STROJENIA (następny czat):
+1. Wybór lidera decyduje o walce z bossem: Bruno 58%, Rumianka 76%,
+   Igiełka / Lukrecja / Pestka po 2%. Obronne superumiejętności są
+   dużo silniejsze od ofensywnych – wyrównać.
+2. Bruno zadaje bardzo mało obrażeń (rola OK), ale jego tarcze to
+   ogromna część przetrwania – sprawdzić, czy nie jest obowiązkowy.
+3. Balans jest „ostry”: mała zmiana ataku bossa zmienia wynik z 70%
+   na 7% – po wyrównaniu superumiejętności sprawdzić łagodniejsze
+   krzywe (np. więcej leczenia, mniej jednorazowych ciosów).
+4. Gra ręczna na telefonie: czy tempo ×1 nie jest za wolne, czy
+   przyciski są czytelne.
+
+STROJENIE – czat 7 (5.12.2026)
+------------------------------------------------------------
+1. SUPERUMIEJĘTNOŚCI WYRÓWNANE ✔ Obronne słabsze, ofensywne mocniejsze
+   i z małą korzyścią obronną (wróg traci energię / zamrożenie):
+   - Bruno „Mur z pokrywek”: tarcza 25% → 12% jego max HP (+ prowokacja);
+   - Rumianka „Wielki dzbanek”: leczenie 30% → 12% max HP (+ oczyszczenie);
+   - Igiełka „Taniec szpilek”: ×1,5 → ×3 (ranni ×6) + trucizna 3 tury;
+   - Lukrecja „Lukrowa zamieć”: ×0,5 → ×2,5, Zamrożeni WSZYSCY (nie
+     1 losowy), wrogowie −30 energii;
+   - Pestka „Salwa”: najpierw Namierza cel, drużyna ×1 → ×2,5 (Pestka
+     ×5), cel −40 energii (opóźnia np. Rechot bossa).
+   Boss testowy: HP 6000 → 7200, Atak 170 → 145 (dłuższa, mniej
+   „jednorazowa” walka).
+   Wynik (1000 walk, auto, ten sam skład) – boss przy liderze:
+   Bruno 71%, Igiełka 72%, Lukrecja 60%, Pestka 76%, Rumianka 69%
+   (wcześniej 58 / 2 / 2 / 2 / 76%). Inne grupy: 82–100%.
+   Obronni liderzy wygrywają wolniej (ok. 26 rund, ryzyko limitu 30),
+   ofensywni szybciej (ok. 22–23) – to dobra wymiana.
+
+ZOSTAJE (następny czat):
+2. Bruno w Roju komarów ginie w 97% walk (prowokacja „Na mnie!” ściąga
+   4 strzelców) – jako lider wtedy prawie nie daje super (Rój 64%
+   przy nim, 82–97% przy innych). Sprawdzić skład bez Bruna i czy
+   „Na mnie!” nie jest samobójcze.
+3. Krzywa nadal dość ostra: Atak bossa ±8% → wygrane ±25–30 pkt
+   proc. Spróbować więcej leczenia w zwykłych umiejętnościach
+   i łagodniejszych ciosów obszarowych (Rechot).
+4. Gra ręczna na telefonie – dopiero po scaleniu do main (beta jest
+   widoczna tylko na tej gałęzi, telefon gra wersję z main).
 
 ============================================================ KONIEC
 DOKUMENTU ============================================================
