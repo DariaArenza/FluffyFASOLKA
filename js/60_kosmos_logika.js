@@ -405,7 +405,7 @@ function updateKM(t) {
         const f = "hole" === o.k ? Math.min(1500, 60000 / Math.max(900, d * d) * 40) : 260 * (1 - d / R);
         ((ax += (f * dx) / d), (ay += (f * dy) / d));
       }
-      kmEvForce && (ay += kmEvForce());
+      kmEvForce && ((ay += kmEvForce()), (ax += kmEvWindX()));
       ((m.vy = Math.max(-KM_VMAX, Math.min(KM_VMAX, m.vy + ay * t))), (m.vx += ax * t));
       // prędkość pozioma wraca do tempa lotu
       KM.sling > 0 ? (KM.sling -= t) : (m.vx += (cruise - m.vx) * Math.min(1, 1.6 * t));
@@ -528,13 +528,21 @@ function kmEvUpd(t) {
     KM.g >= KM_SECN && pool.push("rain", "rain");
     const k = pool.filter((p) => p !== KM.evLast)[Math.floor(Math.random() * (pool.length - 1))] || "storm";
     ((KM.ev = { k: k, t: 0, d: "rain" === k ? 9 : 10, ph: 6 * Math.random() }), (KM.evLast = k), (KM.evNext = KM.g + 16 + Math.floor(10 * Math.random())));
-    ((KM.banner = { s: KM_EVS[k], sub: "rain" === k ? "uważaj na komety!" : "storm" === k ? "wiatr szarpie w górę i w dół" : "świeci tylko twój hełm", t: 0 }), kmSfx("ev"));
+    ((KM.banner = { s: KM_EVS[k], sub: "rain" === k ? "uważaj na komety!" : "storm" === k ? "silny wiatr szarpie na wszystkie strony!" : "ciemność – świeci tylko twój hełm", t: 0 }), kmSfx("ev"));
   }
 }
 function kmEvForce() {
   if (!KM.ev || "storm" !== KM.ev.k) return 0;
   const u = Math.min(1, KM.ev.t / 1.2, (KM.ev.d - KM.ev.t) / 1.2);
-  return 520 * u * Math.sin(1.6 * KM.ev.t + KM.ev.ph);
+  const e = KM.ev;
+  // główny wiatr (prawie połowa grawitacji) + krótkie podmuchy
+  return 800 * u * (0.75 * Math.sin(1.6 * e.t + e.ph) + 0.2 * Math.sin(4.3 * e.t + 2 * e.ph)); // siła sprawdzona symulacją (zob. CLAUDE.md)
+}
+// burza: wiatr także w poziomie – raz popycha do przodu, raz hamuje
+function kmEvWindX() {
+  if (!KM.ev || "storm" !== KM.ev.k) return 0;
+  const u = Math.min(1, KM.ev.t / 1.2, (KM.ev.d - KM.ev.t) / 1.2);
+  return 200 * u * Math.sin(0.9 * KM.ev.t + 1.7 * KM.ev.ph);
 }
 
 // kosmiczny wieloryb w tle: co jakiś czas przepływa (tylko ozdoba)
