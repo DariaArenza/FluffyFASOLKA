@@ -136,7 +136,7 @@ function drawGL() {
   (glEvDark(), glComboFx());
   glFore(s);
   GL.flash > 0 && ((ctx.fillStyle = `rgba(224,70,130,${0.5 * GL.flash})`), ctx.fillRect(0, 0, VW, VH));
-  (glHud(s), menuOpen || (glEvHud(), GL.over || drawActUI()), GL.over && glEnd());
+  (glHud(s), menuOpen || (glRecHud(14, 113), glRecArrow()), menuOpen || (glEvHud(), GL.over || drawActUI()), GL.over && glEnd());
 }
 
 // ---------- dźwięk ----------
