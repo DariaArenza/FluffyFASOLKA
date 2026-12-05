@@ -37,6 +37,6 @@ Plik: `biala_mysz_arkusz.html` (799 linii). Oryginał zostaje bez zmian do czasu
 ## Wersja 2 (zrobione)
 - `biala_mysz_gen.py` – generator (źródło; zmiany tylko tu), `biala_mysz.html` – wynik (sam SVG, bez internetu), `biala_mysz_v2.png` – podgląd.
 - Jedna paleta (klasy CSS), każda poza ma zero na ziemi pod środkiem, wspólne „jednostki bohatera”.
-- Poprawione: 1 (głowa z pozy głównej także na czterech łapach), 2, 3, 4, 5 (obie stopy do przodu, noga z udem), 6 (łapka oparta o pas), 7 (3/4 z przodu: widać oba oczy i uszy), 8 (popiersie bez zygzaku, mniejsze dalsze ucho), 9 (łapy zwężane, ze stawami).
+- Poprawione: 1 (głowa z pozy głównej także na czterech łapach), 2, 3, 4, 5 (obie stopy do przodu, noga z udem), 6 (łapka oparta o pas), 7 (3/4 z przodu: widać oba oczy i uszy), 8 (popiersie bez zygzaku, mniejsze dalsze ucho), 9 (łapy na czterech: proste plamki wystające spod brzuszka, jak na 1. arkuszu – decyzja 5.12).
 - Nowy tułów z profilu (pod płaszczem też ten sam). Ekwipunek pozy głównej bez zmian.
-- Do oceny: łapy w pozach na czterech, kształt tyłu, oczy z przodu.
+- Do oceny: kształt tyłu, oczy z przodu, tułów z profilu.
