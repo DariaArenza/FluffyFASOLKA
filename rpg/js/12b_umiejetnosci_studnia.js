@@ -6,6 +6,10 @@ function wPrzodWrogow(B, u) {
   const wr = wWrogowie(B, u), f = wr.filter(c => c.line === "F");
   return f.length ? f : wr;
 }
+// Tylna linia wrogów (może być pusta).
+function wTylWrogow(B, u) { return wWrogowie(B, u).filter(c => c.line === "B"); }
+// Ukojenie Lawendki: po jej umiejętności najbardziej ranny sojusznik +6% max HP.
+function wUkojenie(B, u) { const r = wNajranniejszy(B, u); if (r) wLecz(B, u, r, 0.06 * wPas(u) * r.maxHp, "Ukojenie"); }
 function wDodajEn(c, ile) { if (!c.dead) c.en = Math.min(100, c.en + ile); }
 // Zielona łapka Szałwii: jej trucizny i leczenie w czasie silniejsze.
 function wZiel(u) { return u.typ === "szalwia" ? 1 + 0.25 * wPas(u) : 1; }
@@ -109,5 +113,53 @@ Object.assign(RPG_UM, {
       wSojusznicy(B, u).forEach(c => { wLecz(B, u, c, 0.1 * c.maxHp, "Serowa pełnia"); wDodajEn(c, 20); });
     },
     ok2(B, u) { return wWrogowie(B, u).some(c => !c.st.odp && !c.st.zam); }
+  },
+
+  orzeszek: {
+    p(B, u) { wAtak(B, u, wCel(B, u, "dal"), 1.0, { nazwa: "Rzut orzeszkiem", podst: 1 }); },
+    1(B, u) {
+      const t = wTylWrogow(B, u);
+      if (t.length) t.forEach(c => wAtak(B, u, c, 1.4, { nazwa: "Grad orzechów" }));
+      else wWrogowie(B, u).forEach(c => wAtak(B, u, c, 1.0, { nazwa: "Grad orzechów" }));
+    },
+    2(B, u) {
+      const wr = wWrogowie(B, u), t = wTylWrogow(B, u);
+      const c = B.target && wr.includes(B.target) ? B.target : (t.length ? t : wr).reduce((a, b) => wProc(b) < wProc(a) ? b : a);
+      wAtak(B, u, c, 2.4, { nazwa: "Kokos" });
+    }
+  },
+
+  lawendka: {
+    p(B, u) { wAtak(B, u, wCel(B, u, "dal"), 1.0, { nazwa: "Lawendowy pyłek", podst: 1 }); },
+    1(B, u) {
+      wWrogowie(B, u).forEach(c => { if (wAtak(B, u, c, 0.6, { nazwa: "Senny zapach" }) >= 0 && !c.dead) wStatus(B, c, "lepki", 2, 0, u); });
+      wUkojenie(B, u);
+    },
+    2(B, u) {
+      const wr = wWrogowie(B, u);   // Kołysanka: cel drużyny albo najsilniejszy (najwięcej HP) bez odporności
+      const k = wr.filter(c => !c.st.odp && !c.st.zam), z = k.length ? k : wr;
+      const c = B.target && wr.includes(B.target) ? B.target : z.reduce((a, b) => b.hp > a.hp ? b : a);
+      if (wAtak(B, u, c, 1.5, { nazwa: "Kołysanka" }) >= 0 && !c.dead) wStatus(B, c, "zam", 1, 0, u);
+      wUkojenie(B, u);
+    },
+    s(B, u) {
+      wWrogowie(B, u).forEach(c => { if (wAtak(B, u, c, 2, { nazwa: "Lawendowe pole" }) >= 0 && !c.dead) wStatus(B, c, "lepki", 2, 0, u); });
+      wSojusznicy(B, u).forEach(c => wStatus(B, c, "hot", 2, 1.6 * u.atk, u));
+    },
+    ok1(B, u) { return wWrogowie(B, u).filter(c => !c.st.lepki).length >= 2; },
+    ok2(B, u) { return wWrogowie(B, u).some(c => !c.st.odp && !c.st.zam); }
+  },
+
+  parmezan: {
+    p(B, u) { wAtak(B, u, wCel(B, u, "wrecz"), 1.0, { nazwa: "Cios tarką", wrecz: 1, podst: 1 }); },
+    1(B, u) { wStatus(B, u, "prow", 2, 0, u); wTarcza(B, u, u, 0.2 * u.maxHp, 2, "Twarda skórka"); },
+    2(B, u) {
+      wPrzodWrogow(B, u).forEach(c => { if (wAtak(B, u, c, 1.3, { nazwa: "Tarka", wrecz: 1 }) >= 0 && !c.dead) wStatus(B, c, "namierz", 2, 0, u); });
+    },
+    s(B, u) {
+      wWrogowie(B, u).forEach(c => wAtak(B, u, c, 2.5, { nazwa: "Serowa lawina" }));
+      wSojusznicy(B, u).forEach(c => { wTarcza(B, u, c, 0.12 * u.maxHp, 2, "Serowa lawina"); wLecz(B, u, c, 0.1 * c.maxHp, "Serowa lawina"); });
+    },
+    ok1(B, u) { return !u.st.prow; }
   }
 });

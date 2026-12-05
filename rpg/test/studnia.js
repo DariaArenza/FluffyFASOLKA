@@ -25,6 +25,10 @@ console.log(vm.runInContext(`(() => {
     "+ Szałwia za Rumiankę": ["bruno", "igielka", "lukrecja", "pestka", "szalwia"],
     "+ Cynamon za Igiełkę": ["bruno", "cynamon", "lukrecja", "pestka", "rumianka"],
     "+ Selenka za Lukrecję": ["bruno", "igielka", "selenka", "pestka", "rumianka"],
+    "+ Orzeszek za Pestkę": ["bruno", "igielka", "lukrecja", "orzeszek", "rumianka"],
+    "+ Lawendka za Lukrecję": ["bruno", "igielka", "lawendka", "pestka", "rumianka"],
+    "+ Parmezan za Bruna": ["parmezan", "igielka", "lukrecja", "pestka", "rumianka"],
+    "+ Orzeszek, Okruszka": ["bruno", "okruszka", "lukrecja", "orzeszek", "rumianka"],
     "Same Studnia": ["guzik", "okruszka", "kminek", "szalwia", "selenka"]
   };
   const lok = [3, 6, 7, 8], KUZ = +(process_kuz || 0);

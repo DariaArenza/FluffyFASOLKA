@@ -11,6 +11,7 @@ function oEkran(id) {
   if (id === "ekSala") oSala();
   if (id === "ekKuznia") oKuznia();
   if (id === "ekSzkola") oSzkola();
+  if (id === "ekKramik") oKramik();
   if (id === "ekStudnia") sEkran();
   if (id === "ekWybor") pWybor();
 }
@@ -25,6 +26,7 @@ function oOsada() {
     { ik: "🛡️", nm: "Sala Bohaterów", op: "Poziomy, ustawienie i lider drużyny", go: "ekSala" },
     { ik: "⚒️", nm: "Kuźnia", op: "Ulepszenia broni i strojów za monety", go: "ekKuznia" },
     { ik: "🧀", nm: "Serowa Studnia", op: "Przywoływanie nowych bohaterów" + (O.st.darmo ? " – pierwsze za darmo!" : " · " + Object.keys(O.boh).length + " w kolekcji"), go: "ekStudnia" },
+    { ik: "🧺", nm: "Kramik", op: (() => { const n = RPG_WSZYSCY.reduce((a, id) => a + sNadmiar(O, id), 0); return n ? "Nadmiar fragmentów: " + n + " 🧩 do wymiany" : "Wymiana nadmiaru fragmentów (ponad ★5)"; })(), go: "ekKramik" },
     { ik: "🎓", nm: "Mysia Szkoła", op: "Rezerwa XP: " + O.rez + " – szkolenie do poz. " + oProgSzkoly(O), go: "ekSzkola" },
     { ik: "🧪", nm: "Poligon", op: "Walki testowe bez nagród", go: "ekWybor" }
   ];
@@ -169,6 +171,37 @@ function oSzkola() {
       w.appendChild(b);
     });
     el.appendChild(w);
+  });
+}
+
+// Kramik: nadmiar fragmentów (ponad ★5) → fragmenty wybranego startowego albo monety (16_studnia.js: sKramik).
+let oKramCel = null;
+function oKramik() {
+  const ST = RPG_STUDNIA_STROJ, cele = sKramikCele(O);
+  if (!cele.includes(oKramCel)) oKramCel = cele[0] || null;
+  const ce = $("kramCele"); ce.innerHTML = "";
+  if (!cele.length) ce.innerHTML = '<p class="opis mal">Wszyscy startowi mają już fragmenty do ★5 – zostają monety.</p>';
+  cele.forEach(id => {
+    const D = RPG_BOH[id], b = document.createElement("button");
+    b.className = "bt mal" + (id === oKramCel ? " on" : ""); b.textContent = D.icon + " " + D.krotko + " " + O.boh[id].fr + "/" + sDoPiatej(O, id);
+    b.onclick = () => { oKramCel = id; oKramik(); };
+    ce.appendChild(b);
+  });
+  const el = $("kramik"); el.innerHTML = "";
+  const kol = RPG_WSZYSCY.filter(id => sNadmiar(O, id) > 0);
+  if (!kol.length) { el.innerHTML = '<p class="opis">Nikt nie ma nadmiaru fragmentów. Nadmiar pojawia się, gdy bohater ma więcej 🧩, niż potrzebuje do ★5.</p>'; return; }
+  kol.forEach(id => {
+    const D = RPG_BOH[id], h = O.boh[id], n = sNadmiar(O, id), par = Math.floor(n / ST.kramikZa);
+    const w = document.createElement("div"); w.className = "boh";
+    w.innerHTML = `<span class="ik" style="background:${D.futro}">${D.icon}</span><span class="nm">${D.krotko} <span class="gw">${oGwiazdki(h.gw)}</span><small>nadmiar ${n} 🧩 (z ${h.fr})</small></span>`;
+    const cel = oKramCel && oKramCel !== id ? oKramCel : null, ileFr = cel ? Math.min(par, sDoPiatej(O, cel) - O.boh[cel].fr) : 0;
+    const b1 = document.createElement("button"); b1.className = "bt kuz";
+    b1.innerHTML = (cel ? RPG_BOH[cel].icon + " +" + ileFr + " 🧩" : "🧩 –") + "<small>za " + ileFr * ST.kramikZa + "</small>";
+    b1.disabled = !ileFr; b1.onclick = () => { sKramik(O, id, cel); oEkran("ekKramik"); };
+    const b2 = document.createElement("button"); b2.className = "bt kuz";
+    b2.innerHTML = "🪙 +" + par * ST.kramikMonety + "<small>za " + par * ST.kramikZa + "</small>";
+    b2.disabled = !par; b2.onclick = () => { sKramik(O, id, "monety"); oEkran("ekKramik"); };
+    w.appendChild(b1); w.appendChild(b2); el.appendChild(w);
   });
 }
 

@@ -74,3 +74,19 @@ function sAwansRangi(S, id) {
 function sNagrodaRangi(g) {
   return ["", "", "+5% statystyk", "umiejętność 1 tańsza o " + RPG_STUDNIA_STROJ.ranga3Koszt + " energii", "+5% statystyk", "pasywna w pełni w obu liniach"][g] || "";
 }
+
+// Kramik (sekcja 31/37): nadmiar fragmentów = to, czego bohater nie zużyje do ★5.
+// Wymiana 2:1 na fragmenty wybranego startowego bohatera (tylko z kampanii) albo na monety.
+function sDoPiatej(S, id) { let k = 0; for (let g = S.boh[id].gw + 1; g <= 5; g++) k += RPG_STUDNIA_STROJ.rangi[g]; return k; }
+function sNadmiar(S, id) { const h = S.boh[id]; return h ? Math.max(0, h.fr - sDoPiatej(S, id)) : 0; }
+// Startowi, którym fragmenty jeszcze się przydadzą (brakuje im do ★5).
+function sKramikCele(S) { return RPG_BOH_LISTA.filter(id => S.boh[id] && S.boh[id].fr < sDoPiatej(S, id)); }
+// Wymienia nadmiar bohatera id (całe pary): na = id startowego albo "monety". Zwraca, ile dostał gracz (0 = nic).
+function sKramik(S, id, na) {
+  const ST = RPG_STUDNIA_STROJ, par = Math.floor(sNadmiar(S, id) / ST.kramikZa);
+  if (!par) return 0;
+  if (na === "monety") { S.boh[id].fr -= par * ST.kramikZa; S.monety += par * ST.kramikMonety; oZapisz(S); return par * ST.kramikMonety; }
+  if (!sKramikCele(S).includes(na) || na === id) return 0;
+  const n = Math.min(par, sDoPiatej(S, na) - S.boh[na].fr);   // nie więcej, niż celowi brakuje do ★5
+  S.boh[id].fr -= n * ST.kramikZa; S.boh[na].fr += n; oZapisz(S); return n;
+}

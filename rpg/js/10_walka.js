@@ -163,6 +163,8 @@ function wAtak(B, u, c, mult, o) {
   if (c.st.namierz) m *= 1 + RPG_STROJ.namierz;
   if (u.st.sila) m *= 1 + u.st.sila.v;
   if (u.typ === "okruszka" && c.line === "F") m *= 1 + 0.15 * wPas(u);
+  if (u.typ === "orzeszek" && c.line === "B") m *= 1 + 0.2 * wPas(u);
+  if (u.typ === "parmezan" && wProc(u) < 0.5) m *= 1 + 0.3 * wPas(u);
   let kryt = o.kryt || 0;
   if (u.typ === "igielka" && u.line === "F") kryt += 0.10;
   const czyKryt = (u.typ === "igielka" && u.first) || B.rng() < kryt;
