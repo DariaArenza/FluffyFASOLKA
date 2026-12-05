@@ -36,6 +36,20 @@ Wzór obecnego wyglądu: ostatnia strona tego PDF – proporcje i charakter zost
 6. Każda poza w **tej samej skali**; postać stoi na wspólnej linii ziemi.
 7. Rzeczy schowane za ciałem (np. dalsza łapka, gdy postać stoi bokiem) – **nie rysować**.
 
+## Eksport z Illustratora (okno „Opcje SVG”)
+| Opcja | Ustawienie |
+|---|---|
+| Styl | **Atrybuty prezentacji** (nie „Wewnętrzny CSS”) |
+| Czcionka | **Konwertuj na obrysy** |
+| Obrazy | bez znaczenia – w pliku nie ma być żadnych obrazków (bitmap) |
+| Identyfikatory obiektów | **Nazwy warstw** (najważniejsze – nazwy grup trafiają do pliku) |
+| Dziesiętny | **2** |
+| Zminimalizuj | odznaczone |
+| Responsywny | **odznaczone** (plik zachowa rozmiar) |
+
+- Nazwy warstw i grup: małe litery, bez polskich znaków, **bez powtórzeń** (przy powtórce Illustrator dopisuje np. `glowa_1_`).
+- Sprawdzenie: przycisk „Pokaż kod” – powinno być widać np. `id="glowa"` i `fill="#F4EFEA"`.
+
 ## Co zamawiam (etapami)
 **Etap 1 – test (najpierw tylko to):** głowa z profilu w częściach (`glowa`, `ucho-blizsze`, `ucho-dalsze`, `oko`, `nos`) + wersje oka: migdał, okrągłe, zamknięte (łuk); osobno otwarty pyszczek.
 **Etap 2:** pozy na dwóch łapach – poza główna (w stroju), przód, profil, 3/4, tył.
