@@ -92,12 +92,52 @@ Object.assign(RPG_BOH, {
       pas: { nazwa: "Blask Księżyca", opis: "Po każdej jej umiejętności sojusznik z najmniejszą energią +15 (z przodu +8)." },
       s: { nazwa: "Serowa pełnia", opis: "Wszyscy wrogowie ×3; drużyna leczona o 10% max HP i +20 energii." }
     }
+  },
+  // Czat 12 (sekcja 37, PROPOZYCJA): trzech kolejnych bohaterów do puli Studni.
+  orzeszek: {
+    id: "orzeszek", name: "Orzeszek", krotko: "Orzeszek", rola: "Miotacz", icon: "🥜", rz: "N",
+    wyglad: "Orzechowobrązowy, piegowaty; proca z gałązki, torba pełna laskowych orzechów.",
+    futro: "#B07A4A", linia: "B", kind: "dal",
+    hp: 760, atk: 118, def: 32, spd: 108, en: 20,
+    um: {
+      p: { nazwa: "Rzut orzeszkiem", opis: "1 cel, sięga tylnej linii." },
+      1: { nazwa: "Grad orzechów", koszt: 45, opis: "Cała tylna linia wrogów ×1,4 (gdy jej nie ma – wszyscy ×1)." },
+      2: { nazwa: "Kokos", koszt: 80, opis: "Cios ×2,4 w jeden cel (najchętniej z tylnej linii)." },
+      pas: { nazwa: "Celne oko", opis: "+20% obrażeń przeciw wrogom z tylnej linii (z przodu +10%)." },
+      s: { nazwa: "Orzechowa lawina", opis: "Wszyscy wrogowie ×2,2." }
+    }
+  },
+  lawendka: {
+    id: "lawendka", name: "Lawendka", krotko: "Lawendka", rola: "Usypiaczka", icon: "💜", rz: "R",
+    wyglad: "Srebrzystoszara z fioletowym odcieniem; sukienka z płatków lawendy, woreczek z sennym ziołem.",
+    futro: "#B9AECB", linia: "B", kind: "dal",
+    hp: 800, atk: 105, def: 35, spd: 112, en: 25,
+    um: {
+      p: { nazwa: "Lawendowy pyłek", opis: "1 cel, sięga tylnej linii." },
+      1: { nazwa: "Senny zapach", koszt: 50, opis: "Wszyscy wrogowie ×0,6 + Lepki 2 tury." },
+      2: { nazwa: "Kołysanka", koszt: 85, opis: "Cios ×1,5 w cel + Zamrożony 1 turę (boss: −50% szybkości)." },
+      pas: { nazwa: "Ukojenie", opis: "Po każdej jej umiejętności najbardziej ranny sojusznik +6% max HP (z przodu +3%)." },
+      s: { nazwa: "Lawendowe pole", opis: "Wszyscy wrogowie ×2 + Lepki 2 tury; drużyna: leczenie w czasie 2 tury." }
+    }
+  },
+  parmezan: {
+    id: "parmezan", name: "Sir Parmezan", krotko: "Parmezan", rola: "Rycerz", icon: "🤺", rz: "E",
+    wyglad: "Złocistożółty, potężny; zbroja z twardej skórki sera, tarka zamiast tarczy.",
+    futro: "#E3C565", linia: "F", kind: "wrecz",
+    hp: 1600, atk: 130, def: 90, spd: 95, en: 25,
+    um: {
+      p: { nazwa: "Cios tarką", opis: "1 cel wręcz." },
+      1: { nazwa: "Twarda skórka", koszt: 45, opis: "Prowokuje wrogów na 2 tury + tarcza 20% własnego max HP." },
+      2: { nazwa: "Tarka", koszt: 80, opis: "Przednia linia wrogów ×1,3 + Namierzony 2 tury." },
+      pas: { nazwa: "Dojrzały ser", opis: "Poniżej 50% HP: +30% obrażeń (z tyłu +15%)." },
+      s: { nazwa: "Serowa lawina", opis: "Wszyscy wrogowie ×2,5; drużyna: tarcza 12% max HP Parmezana (2 tury) i leczenie 10% max HP." }
+    }
   }
 });
 
 // Pula Serowej Studni wg rzadkości (rośnie z kampanią – sekcja 31).
-const RPG_STUDNIA_PULA = { Z: ["okruszka", "kminek"], N: ["guzik"], R: ["szalwia"], E: ["cynamon"], L: ["selenka"] };
-const RPG_STUDNIA_LISTA = ["okruszka", "kminek", "guzik", "szalwia", "cynamon", "selenka"];
+const RPG_STUDNIA_PULA = { Z: ["okruszka", "kminek"], N: ["guzik", "orzeszek"], R: ["szalwia", "lawendka"], E: ["cynamon", "parmezan"], L: ["selenka"] };
+const RPG_STUDNIA_LISTA = ["okruszka", "kminek", "guzik", "szalwia", "cynamon", "selenka", "orzeszek", "lawendka", "parmezan"];
 const RPG_WSZYSCY = RPG_BOH_LISTA.concat(RPG_STUDNIA_LISTA);
 
 // Nowy status: Atak+ (Drugie śniadanie, Do boju!, Wielki wypiek).
@@ -112,5 +152,7 @@ const RPG_STUDNIA_STROJ = {
   rangi: [0, 0, 10, 20, 30, 50], // koszt ★2…★5 w fragmentach
   rangaStat: 0.05,           // ★2 i ★4: +5% statystyk
   ranga3Koszt: 10,           // PROPOZYCJA ★3 „ulepszona umiejętność 1” = tańsza o 10 energii
-  fragKamp: [1, 3]           // startowi: 1–3 fragmenty za powtórzoną wygraną w okolicach Osady
+  fragKamp: [1, 3],          // startowi: 1–3 fragmenty za powtórzoną wygraną w okolicach Osady
+  kramikZa: 2,               // Kramik (sekcja 37): 2 nadmiarowe fragmenty → 1 fragment startowego bohatera
+  kramikMonety: 10           // … albo → 10 monet
 };

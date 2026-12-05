@@ -57,6 +57,16 @@
   <div id="szkola"></div>
 </div>
 
+<!-- Kramik: wymiana nadmiaru fragmentów (sekcja 37) -->
+<div id="ekKramik" class="ekran lista" hidden>
+  <div class="naglowek"><button class="wroc" data-osada>← Osada</button><h1>🧺 Kramik</h1></div>
+  <p class="portfel"></p>
+  <p class="opis">Fragmenty, których bohater nie zużyje do ★5, to nadmiar. Kramik wymienia go 2:1 – na fragmenty wybranego startowego bohatera (oni nie wypadają ze Studni) albo 2 🧩 = 10 monet.</p>
+  <p class="opis mal">Fragmenty dla:</p>
+  <div id="kramCele" class="przyciski"></div>
+  <div id="kramik"></div>
+</div>
+
 <!-- Kuźnia: ulepszenia za monety -->
 <div id="ekKuznia" class="ekran lista" hidden>
   <div class="naglowek"><button class="wroc" data-osada>← Osada</button><h1>⚒️ Kuźnia</h1></div>
@@ -106,7 +116,7 @@
 <div id="okZasady" class="okno" hidden><div class="okBox"><h2>📖 Zasady gry – wersja dla testerów</h2><div class="lokTxt karta">
   <p><i>Tymczasowy opis. W gotowej grze zasady wprowadzi samouczek.</i></p>
   <p><b>Cel.</b> Szara Mgła zabrała okolicy zapach, smak i kolor. Prowadzisz drużynę myszy przez kolejne miejsca na mapie i uwalniasz je z mgły. Na końcu czeka boss – Zamglona Ropucha.</p>
-  <p><b>Mysia Osada</b> to baza: Wyprawa (mapa), Sala Bohaterów (drużyna), Kuźnia (ulepszenia), Serowa Studnia (nowi bohaterowie), Mysia Szkoła (szkolenie z Rezerwy XP), Poligon (walki testowe bez nagród).</p>
+  <p><b>Mysia Osada</b> to baza: Wyprawa (mapa), Sala Bohaterów (drużyna), Kuźnia (ulepszenia), Serowa Studnia (nowi bohaterowie), Kramik (wymiana nadmiaru fragmentów), Mysia Szkoła (szkolenie z Rezerwy XP), Poligon (walki testowe bez nagród).</p>
   <p><b>Mapa.</b> Wygrana odblokowuje następne miejsce. Pokonane miejsca można powtarzać – dają doświadczenie i monety. Okienko miejsca pokazuje prognozę: jaki % walk wygrywa Twoja drużyna.</p>
   <p><b>Drużyna.</b> 5 bohaterów: 2 z przodu, 3 z tyłu. Wrogowie walczący wręcz biją najpierw przednią linię. Bohater ma pasywną umiejętność, która działa w pełni w swojej linii, a w drugiej – za połowę. ★ = lider: tylko jego superumiejętność działa w walce.</p>
   <p><b>Walka</b> toczy się sama, kolejno według szybkości (pasek kolejki u góry). Każdy bohater zbiera energię (+20 za własny atak, +10 za otrzymany cios) i wydaje ją na umiejętności 1 i 2. Użyte umiejętności i pokonani wrogowie ładują pasek superumiejętności lidera.</p>
@@ -117,6 +127,7 @@
   <p><b>Serowa Studnia.</b> Za kryształki przywołujesz bohaterów (pierwsze przywołanie za darmo). Szanse i gwarancje są na ekranie Studni. Każde przywołanie daje Znaczek – 100 Znaczków = wybrany bohater. </p>
   <p><b>Nowy bohater ze Studni</b> zaczyna od <b>poziomu 1</b> (nie od poziomu drużyny) i trafia do <b>Rezerwy</b> w Sali Bohaterów – nie walczy sam z siebie. Żeby go użyć: Sala Bohaterów → zdejmij kogoś z drużyny (−), dodaj nowego (+), sprawdź Przód/Tył (z przodu zawsze 2). Na poz. 1 będzie słabszy od reszty – doszkol go w Mysiej Szkole albo zabierz do łatwiejszych miejsc na mapie (bohater poniżej poziomu miejsca dostaje pełne doświadczenie).</p>
   <p><b>Rangi ★.</b> Powtórka ze Studni daje 10 fragmentów 🧩. Startowi bohaterowie dostają fragmenty za powtórzone wygrane. Za fragmenty w Sali Bohaterów podnosisz rangę (★+): więcej statystyk, tańsza umiejętność 1, pełna pasywna.</p>
+  <p><b>Kramik.</b> Fragmenty, których bohater już nie zużyje (ponad koszt do ★5), wymieniasz 2:1 na fragmenty wybranego startowego bohatera albo na monety (2 🧩 = 10 monet).</p>
   <p><b>Rezerwa XP i Mysia Szkoła.</b> Po każdej walce dodatkowe 20% doświadczenia drużyny trafia do wspólnej puli (drużynie nic nie ubywa). W Mysiej Szkole przelewasz ją na dowolnego bohatera: +1 poziom albo „Do progu”. Próg = poziom 5. najlepszego bohatera (np. drużyna ma poz. 8 – nowego doszkolisz do 8). Wyżej bohater rośnie tylko w walkach. Pula się nie przepada – możesz ją zbierać na później.</p>
   <p><b>To wersja testowa:</b> wrogowie są tymczasowi, liczby (nagrody, ceny, siła wrogów) jeszcze się zmienią. Postęp zapisuje się w przeglądarce. Uwagi zapisuj: co było za łatwe, za trudne, niejasne albo nudne.</p>
 </div>

@@ -1299,5 +1299,57 @@ ZOSTAJE (następne czaty, po kolei):
 1. Kramik (nadmiar fragmentów), więcej bohaterów w puli.
 2. Prawdziwi wrogowie i boss pierwszej krainy, grafika Osady i mapy.
 
+============================================================ 37.
+KRAMIK I KOLEJNI BOHATEROWIE W STUDNI (CZAT 12, 5.12.2026)
+============================================================
+
+1. KRAMIK ✔ (zasada z sekcji 31) – budynek 🧺 w Osadzie, ekran
+   #ekKramik. Nadmiar = fragmenty ponad koszt do ★5 (np. bohater ★1
+   ma 130 🧩, do ★5 potrzebuje 110 → nadmiar 20). Wymiana 2:1:
+   - na fragmenty wybranego STARTOWEGO bohatera (tylko tych, którym
+     brakuje do ★5; Kramik nie da więcej, niż brakuje),
+   - albo na monety: PROPOZYCJA 2 🧩 = 10 monet (duplikat ze Studni
+     po ★5 = 50 monet).
+   Wymienia się cały nadmiar bohatera jednym przyciskiem.
+   Kod: sDoPiatej, sNadmiar, sKramikCele, sKramik (16_studnia.js),
+   oKramik (22_osada.js); liczby kramikZa, kramikMonety
+   w RPG_STUDNIA_STROJ. Sprawdzone testem w node i w przeglądarce.
+
+2. NOWI BOHATEROWIE W STUDNI (PROPOZYCJA – imiona, role, wygląd do
+   oceny). Pula: Zwykli 2, Niezwykli 2, Rzadcy 2, Epiccy 2,
+   Legendarny 1.
+- ORZESZEK – Niezwykły, Miotacz, tył, z dystansu. Orzechowobrązowy,
+  piegowaty; proca z gałązki, torba orzechów. Grad orzechów (cała
+  tylna linia wrogów ×1,4), Kokos (×2,4 w jeden cel, najchętniej
+  z tyłu), pas. +20% przeciw tylnej linii. Super: Orzechowa lawina
+  (wszyscy ×2,2). Para z Okruszką: ona bije przód, on tył.
+- LAWENDKA – Rzadka, Usypiaczka, tył. Srebrzystoszara z fioletem;
+  sukienka z płatków lawendy, woreczek sennego ziela. Senny zapach
+  (wszyscy wrogowie Lepcy), Kołysanka (×1,5 + Zamrożony 1 turę),
+  pas. Ukojenie: po jej umiejętności najbardziej ranny sojusznik
+  +6% max HP. Super: Lawendowe pole.
+- SIR PARMEZAN – Epicki, Rycerz, przód, wręcz. Złocistożółty,
+  potężny; zbroja ze skórki sera, tarka zamiast tarczy. Twarda
+  skórka (prowokacja + tarcza 20%), Tarka (przednia linia ×1,3
+  + Namierzony), pas. poniżej 50% HP +30% obrażeń. Super: Serowa
+  lawina (wszyscy ×2,5, drużyna tarcza i leczenie 10%). Druga,
+  mocniejsza opcja zamiast Bruna.
+
+BALANS (node rpg/test/studnia.js – poz. lokacji; bez Kuźni / Kuźnia 3),
+boss: startowa 59/100%, z Orzeszkiem zamiast Pestki 1/99%, z Lawendką
+zamiast Lukrecji 65/100%, z Parmezanem zamiast Bruna 63/100%.
+Lokacje 1–8 jak startowa (Parmezan bez Kuźni w Trzcinach słabszy).
+Orzeszek jak Kminek: bez Kuźni nie zastąpi Pestki przy bossie.
+
+DECYZJE UŻYTKOWNICZKI: kurs monet w Kramiku 10 za 2 🧩 – na razie
+zostaje (USTALONE wstępnie, do oceny po grze); Orzeszek, Lawendka
+i Sir Parmezan – imiona, wygląd i role pasują (USTALONE).
+
+ZOSTAJE (następne czaty, po kolei):
+1. Gra użytkowniczki: Kramik i nowi bohaterowie – uwagi.
+2. Prawdziwi wrogowie i boss pierwszej krainy, grafika Osady i mapy.
+3. Na później: „zwrot bez kary” (cofnięcie XP do Rezerwy), Sery
+   treningowe.
+
 ============================================================ KONIEC
 DOKUMENTU ============================================================
