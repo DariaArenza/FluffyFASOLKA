@@ -16,14 +16,15 @@ const RPG_UM = {
     1(B, u) {
       wLog(B, u.name + ": Na mnie!");
       wStatus(B, u, "prow", 2, 0, u);
-      wStatus(B, u, "obr", 2, 0.3, u);
+      wStatus(B, u, "obr", 2, 0.5, u);
+      wTarcza(B, u, u, 0.15 * u.maxHp, 2, "Na mnie!");
     },
     2(B, u) { wSojusznicy(B, u).forEach(c => wTarcza(B, u, c, 0.15 * u.maxHp, 2, "Pokrywka w górę")); },
     s(B, u) {
       wSojusznicy(B, u).forEach(c => wTarcza(B, u, c, 0.12 * u.maxHp, 2, "Mur z pokrywek"));
       wStatus(B, u, "prow", 2, 0, u);
     },
-    ok1(B, u) { return !u.st.prow; },
+    ok1(B, u) { return !u.st.prow && wProc(u) > 0.45; }, // auto: nie prowokuje, gdy sam ledwo stoi
     ok2(B, u) { return wSojusznicy(B, u).some(c => !c.st.tarcza); }
   },
 
@@ -98,17 +99,17 @@ const RPG_UM = {
   rumianka: {
     p(B, u) {
       const r = wNajranniejszy(B, u);
-      if (r && wProc(r) < 0.6) wLecz(B, u, r, 2.5 * u.atk, "Napar");
+      if (r && wProc(r) < 0.7) wLecz(B, u, r, 0.12 * r.maxHp + 1.5 * u.atk, "Napar");
       else wAtak(B, u, wCel(B, u, "dal"), 0.8, { nazwa: "Zioło", podst: 1 });
     },
     1(B, u) {
       const r = wNajranniejszy(B, u);
       if (!r) return;
-      wLecz(B, u, r, 6 * u.atk, "Kubek rumianku");
+      wLecz(B, u, r, 0.3 * r.maxHp + 2 * u.atk, "Kubek rumianku");
       wOczysc(B, r, 1);
     },
     2(B, u) {
-      wSojusznicy(B, u).forEach(c => { wLecz(B, u, c, 3 * u.atk, "Herbatka"); wStatus(B, c, "hot", 2, 1 * u.atk, u); });
+      wSojusznicy(B, u).forEach(c => { wLecz(B, u, c, 3 * u.atk, "Herbatka"); wStatus(B, c, "hot", 2, 1.5 * u.atk, u); });
     },
     s(B, u) {
       wSojusznicy(B, u).forEach(c => { wLecz(B, u, c, 0.12 * c.maxHp, "Wielki dzbanek"); wOczysc(B, c, 9); });

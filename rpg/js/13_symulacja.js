@@ -43,3 +43,12 @@ function wSymTekst(cfg, W) {
   }
   return L.join("\n");
 }
+
+// Prognoza przed walką: % wygranych w n walkach auto i krótki werdykt.
+function wPrognoza(cfg, n) {
+  const W = wSymuluj(Object.assign({}, cfg, { seed: 1 }), n || 200);
+  const proc = Math.round(100 * W.wygrane / W.n);
+  const werdykt = proc >= 90 ? "Łatwa wygrana" : proc >= 65 ? "Raczej wygrasz" : proc >= 35 ? "Wyrównana walka – zależy od Ciebie"
+    : proc >= 10 ? "Trudno – zmień skład albo lidera" : "Za słaba drużyna na tę grupę";
+  return { proc, werdykt };
+}

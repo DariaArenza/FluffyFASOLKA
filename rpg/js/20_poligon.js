@@ -41,6 +41,7 @@ function pWybor() {
   const ileP = RPG_BOH_LISTA.filter(id => P.linie[id] === "F").length;
   $("uwagaLinie").textContent = ileP === 2 ? "" : "Z przodu musi stać dokładnie 2 bohaterów (teraz: " + ileP + ").";
   $("btWalcz").disabled = $("btSym").disabled = ileP !== 2;
+  pPrognoza(ileP === 2);
   const lg = $("listaGrup"); lg.innerHTML = "";
   RPG_GRUPY_LISTA.forEach(g => {
     const b = document.createElement("button");
@@ -49,6 +50,21 @@ function pWybor() {
     b.onclick = () => { P.grupa = g; pZapisz(); pWybor(); };
     lg.appendChild(b);
   });
+}
+
+// Prognoza: 200 walk auto tym składem; liczona z opóźnieniem, żeby klikanie składu nie zacinało ekranu.
+let pProgT = 0;
+function pPrognoza(ok) {
+  clearTimeout(pProgT);
+  if (!ok) { P.prog = null; $("prognoza").textContent = ""; return; }
+  const klucz = JSON.stringify(pCfg(1));
+  if (P.prog && P.prog.klucz === klucz) return pProgPokaz();
+  $("prognoza").textContent = "Prognoza: liczę…";
+  pProgT = setTimeout(() => { P.prog = Object.assign({ klucz }, wPrognoza(pCfg(1), 200)); pProgPokaz(); }, 250);
+}
+function pProgPokaz() {
+  if (!P.prog) return;
+  $("prognoza").innerHTML = "Prognoza: <b>" + P.prog.proc + "% wygranych</b> – " + P.prog.werdykt + ' <small style="opacity:.6">(przy grze auto)</small>';
 }
 
 function pSymulacja() {
@@ -95,7 +111,8 @@ function pKartyOdswiez() {
     K.en.style.width = u.en + "%";
     K.um.forEach(b => {
       const k = +b.dataset.k, got = u.en >= D.um[k].koszt;
-      b.disabled = u.dead || B.over;
+      // Bez energii nie da się wybrać (świeci tylko gotowa – C2); wybraną można odwołać.
+      b.disabled = u.dead || B.over || (!got && u.queued !== k);
       b.classList.toggle("gotowa", got && u.queued !== k);
       b.classList.toggle("kolejka", u.queued === k);
     });
@@ -109,6 +126,10 @@ function pKartyOdswiez() {
 function pPrzyciski() {
   $("btPauza").textContent = P.pauza ? "▶" : "⏸";
   $("btAuto").classList.toggle("on", P.auto);
+  $("btAuto").textContent = P.auto ? "Auto ✓" : "Ręcznie";
+  const pr = P.prog ? "Prognoza " + P.prog.proc + "% · " : "";
+  $("progWalka").textContent = pr + (P.auto ? "Auto: bohaterowie sami używają umiejętności i ★"
+    : "Ręcznie: bohaterowie sami robią tylko zwykły atak – umiejętności i ★ wybierasz Ty");
   $("btTempo").textContent = "×" + P_TEMPA[P.tempoI];
   if (P.B) P.B.auto = P.auto;
 }

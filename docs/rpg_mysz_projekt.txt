@@ -808,7 +808,8 @@ ZASADY WSPÓLNE
    słoika jako tarcza.
    Statystyki: HP 1400, Atak 60, Obrona 80, Szybkość 85, Energia 20.
    - Podstawowy: Uderzenie pokrywką – 1 cel, małe obrażenia.
-   - Na mnie! (40): prowokuje wszystkich wrogów na 2 tury, Obrona +30%.
+   - Na mnie! (40): prowokuje wszystkich wrogów na 2 tury, Obrona +50%
+     i tarcza 15% jego max HP (po czacie 8; wcześniej Obrona +30%).
    - Pokrywka w górę (80): tarcza dla całej drużyny = 15% jego max HP,
      2 tury.
    - Pasywna Twardy naparstek: trafiony w zwarciu ma 20% szansy na
@@ -1101,16 +1102,56 @@ STROJENIE – czat 7 (5.12.2026)
    Obronni liderzy wygrywają wolniej (ok. 26 rund, ryzyko limitu 30),
    ofensywni szybciej (ok. 22–23) – to dobra wymiana.
 
+STROJENIE + POPRAWKI – czat 8 (5.12.2026)
+------------------------------------------------------------
+Wrażenia z telefonu (użytkowniczka): „auto chyba się nie wyłącza”,
+przyciski nie działają poprawnie, brak ogólnej prognozy. UI i miasto
+– później.
+
+1. PRZYCISKI I TRYB RĘCZNY ✔
+   - Auto działało, ale wyglądało na włączone: bez auto bohaterowie
+     i tak sami robią atak podstawowy (tak ustalono w C2 – walka płynie).
+     Teraz przycisk pisze „Auto ✓” / „Ręcznie”, a nad kartami jest
+     linijka, co robi każdy tryb.
+   - Błąd: umiejętność bez energii dało się kliknąć, a przy turze
+     bohatera po cichu znikała z kolejki. Teraz przycisk bez energii
+     jest wyszarzony, a wybrana umiejętność czeka, aż się wykona.
+2. PROGNOZA ✔ Na ekranie wyboru: „Prognoza: X% wygranych – werdykt”
+   (200 walk auto tym składem, liderem i grupą; liczy się po każdej
+   zmianie). Werdykty: ≥90% łatwa wygrana, ≥65% raczej wygrasz,
+   ≥35% wyrównana – zależy od Ciebie, ≥10% trudno – zmień skład albo
+   lidera, poniżej – za słaba drużyna. Procent widać też w walce.
+3. BRUNO W ROJU ✔ „Na mnie!”: Obrona +30% → +50% i tarcza 15% jego
+   max HP; w auto nie prowokuje, gdy ma ≤45% HP. Bruno ginie w Roju
+   w 12–42% walk (było 83–97%); Rój przy liderach: Bruno 80%,
+   Igiełka 86%, Lukrecja 91%, Pestka 87%, Rumianka 89% (było 64/94/
+   97/91/82). Bez Bruna z przodu boss jest nie do przejścia (0–2%):
+   wręcz można prowokować tylko z przodu, a Bruno to jedyny tank
+   wśród 5 startowych – kolejni bohaterowie mogą to zmienić.
+4. ŁAGODNIEJSZA KRZYWA ✔ (częściowo)
+   - Leczenie Rumianki zależy od max HP rannego: Napar od <70% HP
+     (było 60%), 12% max HP + 1,5×Atak; Kubek 30% max HP + 2×Atak;
+     Herbatka – leczenie w czasie 1,5×Atak (było 1×).
+   - Rechot bossa ×0,9 → ×0,6 (słabszy cios obszarowy), Atak bossa
+     145 → 190; wrogAtk 1,8 → 2,2 (wrogowie mocniejsi, bo drużyna
+     lepiej się leczy).
+   - Wyniki (lider Bruno, 1000 walk): Mały patrol 100%, Patrol 91%,
+     Rój 78%, Boss 76%. Boss przy liderach: Bruno 75%, Igiełka 68%,
+     Lukrecja 70%, Pestka 84%, Rumianka 66%.
+   - Atak wrogów −8% / 0 / +8% (średnia z 5 liderów):
+     Patrol 100/95/80 (było 100/95/77), Rój 98/86/59 (było 99/86/55),
+     Boss 94/71/28 (było 97/69/19). Zwykłe grupy łagodniejsze, boss
+     nadal ostry: długa walka (ok. 27 rund) uśrednia szczęście, więc
+     mała różnica siły szybko przesądza. To cecha długich walk – na
+     razie zostaje; pomaga prognoza przed walką.
+
 ZOSTAJE (następny czat):
-2. Bruno w Roju komarów ginie w 97% walk (prowokacja „Na mnie!” ściąga
-   4 strzelców) – jako lider wtedy prawie nie daje super (Rój 64%
-   przy nim, 82–97% przy innych). Sprawdzić skład bez Bruna i czy
-   „Na mnie!” nie jest samobójcze.
-3. Krzywa nadal dość ostra: Atak bossa ±8% → wygrane ±25–30 pkt
-   proc. Spróbować więcej leczenia w zwykłych umiejętnościach
-   i łagodniejszych ciosów obszarowych (Rechot).
-4. Gra ręczna na telefonie – dopiero po scaleniu do main (beta jest
-   widoczna tylko na tej gałęzi, telefon gra wersję z main).
+1. Gra ręczna na telefonie (po scaleniu do main): czy tryb „Ręcznie”
+   i wyszarzone przyciski są teraz jasne, czy prognoza się zgadza
+   z odczuciem.
+2. UI walki i miasto – później (decyzja użytkowniczki).
+3. Boss: jeśli w grze ręcznej będzie za ostry – np. łagodniejszy
+   limit rund albo słabnięcie bossa z czasem.
 
 ============================================================ KONIEC
 DOKUMENTU ============================================================
