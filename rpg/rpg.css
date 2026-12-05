@@ -64,3 +64,33 @@ h2 { font-size: 16px; margin: 8px 0 2px; }
 .prog { margin: 8px 0 0; font-size: 14px; font-weight: 600; min-height: 1.2em; }
 .prog.mal { margin: 0; padding: 2px 8px; font-size: 11px; font-weight: 400; opacity: .85; }
 .prog b { color: #F2B84B; }
+/* Wyprawa: Osada, mapa, Sala Bohaterów, Kuźnia (22_osada.js) */
+.ekran.lista { padding: 10px 12px; overflow-y: auto; gap: 6px; }
+button.wroc { font: inherit; font-size: 14px; background: none; border: 0; padding: 0; cursor: pointer; }
+.portfel { margin: 0; font-size: 14px; }
+.portfel b { color: #F2B84B; }
+.opis.mal { font-size: 11px; opacity: .6; }
+.budynki { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+.bud { font: inherit; color: #fff; background: #3B3270; border: 0; border-radius: 14px; padding: 10px 8px; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; cursor: pointer; }
+.bud .ik { font-size: 30px; }
+.bud b { font-size: 15px; }
+.bud small { font-size: 11px; opacity: .75; line-height: 1.2; }
+.bud.off { opacity: .45; cursor: default; }
+.bud:not(.off):active { transform: scale(.97); }
+.reset { align-self: center; background: #4B4287; font-size: 12px; margin-top: 10px; }
+.mapa { display: flex; flex-direction: column; gap: 6px; position: relative; }
+.lok { font: inherit; color: #fff; background: #3B3270; border: 0; border-radius: 12px; padding: 8px 10px; display: flex; align-items: center; gap: 10px; text-align: left; cursor: pointer; }
+.lok .ik { font-size: 24px; width: 34px; text-align: center; }
+.lok .nm { flex: 1; font-size: 14px; line-height: 1.2; }
+.lok .nm small { display: block; font-size: 12px; opacity: .75; }
+.lok .st { font-size: 12px; opacity: .85; }
+.lok.nowa { box-shadow: 0 0 0 2px #F2B84B inset; }
+.lok.nowa .st { color: #F2B84B; font-weight: 700; }
+.lok.boss { background: #4E2F5E; }
+.lok.zamk { opacity: .4; cursor: default; }
+.lokTxt { font-size: 14px; line-height: 1.35; }
+.lokTxt p { margin: 4px 0; }
+.xp { display: block; height: 5px; border-radius: 3px; background: #1E1938; overflow: hidden; margin-top: 3px; }
+.xp i { display: block; height: 100%; background: #F2B84B; }
+.kuz { display: flex; flex-direction: column; align-items: center; min-width: 66px; padding: 6px 8px; line-height: 1.15; }
+.kuz small { font-size: 11px; opacity: .85; }

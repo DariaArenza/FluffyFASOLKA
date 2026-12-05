@@ -1153,5 +1153,50 @@ ZOSTAJE (następny czat):
 3. Boss: jeśli w grze ręcznej będzie za ostry – np. łagodniejszy
    limit rund albo słabnięcie bossa z czasem.
 
+============================================================ 34.
+WYPRAWA v0.1 – OSADA, MAPA, NAGRODY, KUŹNIA (CZAT 9, 5.12.2026)
+============================================================
+
+Użytkowniczka: sama walka „nic nie mówi” bez miasta, ulepszeń
+i postaci – potrzebuje reszty pętli, żeby ocenić. Liczby można
+zmieniać później. Zbudowano mały, kompletny fragment pętli
+z sekcji 22: wybór drużyny → walka → nagrody → rozwój → kolejna
+wyprawa.
+
+1. MYSIA OSADA ✔ – rpg/index.html startuje w bazie. Budynki:
+   Wyprawa (mapa), Sala Bohaterów, Kuźnia, Poligon; Serowa Studnia
+   i Mysia Szkoła widoczne jako „wkrótce”. Portfel: monety
+   i Serowe kryształki. Przycisk „Zacznij wyprawę od nowa”.
+2. MAPA „OKOLICE OSADY” ✔ – 9 lokacji po kolei (poz. 1–8 i boss
+   Zamglona Ropucha poz. 10). Wygrana odblokowuje następną;
+   pokonane można powtarzać. Okienko lokacji: opis, wrogowie,
+   nagroda, prognoza % (jak na Poligonie, z poziomami i Kuźnią).
+   Wrogowie wciąż TYMCZASOWI (4 typy z Poligonu, różne składy).
+3. NAGRODY I POZIOMY ✔ (zasady z sekcji 31): 25 × poz. lokacji XP
+   dla każdego z 5 (boss ×4), −25% za poziom ponad lokację, limit
+   poz. 10; +4% HP/Ataku/Obrony za poziom. Monety 12 × poz. (boss
+   ×3), na start 100. Kryształki za pierwsze zwycięstwo (30–60,
+   boss 150; razem 510 – na Studnię). PROPOZYCJA: przegrana daje
+   20% XP, bez monet.
+4. KUŹNIA ✔ (PROPOZYCJA – prosty pierwszy ekwipunek): każdy
+   bohater ma Broń (+6% Ataku) i Strój (+6% HP i Obrony), poz. 0–5,
+   koszt 40 × (poziom + 1).
+5. W WALCE ⏭ – „Pomiń”: wynik od razu (do powtarzania lokacji).
+6. BALANS (symulacja całej wyprawy, node rpg/test/wyprawa.js):
+   gracz z Kuźnią pokonuje bossa średnio po ok. 17 walkach,
+   bez Kuźni ok. 31. Pierwsze podejście: lokacje 1–6 prawie
+   zawsze wygrane (nauka), Trzciny 70%, Bagienko 61%, boss 24%
+   (bez Kuźni: 53 / 39 / 11%). Ulepszenia realnie pomagają.
+
+ZOSTAJE (następne czaty, po kolei):
+1. Gra użytkowniczki: czy pętla Osada → mapa → walka → Kuźnia
+   jest przyjemna; czy tempo zdobywania poziomów i monet pasuje.
+2. Serowa Studnia + nowi bohaterowie (sekcja 31: szanse,
+   gwarancje, Znaczki, fragmenty i rangi) – potrzebni pierwsi
+   bohaterowie do zdobycia (imiona, role, umiejętności).
+3. Mysia Szkoła (Rezerwa XP) – ma sens, gdy bohaterów jest > 5.
+4. Prawdziwi wrogowie i boss pierwszej krainy, grafika Osady
+   i mapy.
+
 ============================================================ KONIEC
 DOKUMENTU ============================================================

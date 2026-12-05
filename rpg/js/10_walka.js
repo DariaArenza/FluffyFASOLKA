@@ -22,7 +22,15 @@ function wJednostka(d, side, line, idx) {
   };
 }
 
-// cfg: { heroes: [{id, line}], leader: id, group: id, seed, auto }
+// cfg: { heroes: [{id, line, mn}], leader: id, group: id, seed, auto }
+// Wyprawa (15_postep.js): h.mn = {hp, atk, def} – mnożnik z poziomu i ulepszeń;
+// cfg.grupaDef = {nazwa, sklad} zamiast RPG_GRUPY[group]; cfg.wrogMn = {hp, atk, def} – siła wrogów lokacji.
+function wMnoz(u, mn) {
+  if (!mn) return;
+  u.maxHp = u.hp = Math.round(u.maxHp * (mn.hp || 1));
+  u.atk = Math.round(u.atk * (mn.atk || 1));
+  u.def = Math.round(u.def * (mn.def || 1));
+}
 function wStworz(cfg) {
   const B = {
     rng: wRng(cfg.seed || 1), time: 0, units: [], log: [], ev: [], over: false, win: false, powod: "",
@@ -31,11 +39,12 @@ function wStworz(cfg) {
   };
   cfg.heroes.forEach((h, i) => {
     const u = wJednostka(RPG_BOH[h.id], "H", h.line, i);
+    wMnoz(u, h.mn);
     B.units.push(u);
     if (h.id === cfg.leader) B.leader = u;
   });
   const ile = {};
-  const sklad = RPG_GRUPY[cfg.group].sklad;
+  const sklad = (cfg.grupaDef || RPG_GRUPY[cfg.group]).sklad;
   sklad.forEach(e => ile[e.t] = (ile[e.t] || 0) + 1);
   const nr = {};
   sklad.forEach((e, i) => {
@@ -43,6 +52,7 @@ function wStworz(cfg) {
     const u = wJednostka(d, "E", e.l, i);
     u.maxHp = u.hp = Math.round(d.hp * RPG_STROJ.wrogHp);
     u.atk = Math.round(d.atk * RPG_STROJ.wrogAtk);
+    wMnoz(u, cfg.wrogMn);
     nr[e.t] = (nr[e.t] || 0) + 1;
     if (ile[e.t] > 1) u.name = d.name + " " + nr[e.t];
     B.units.push(u);

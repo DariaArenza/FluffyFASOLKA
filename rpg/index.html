@@ -3,15 +3,50 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Mysia Wyprawa – Poligon (beta)</title>
+<title>Mysia Wyprawa (beta)</title>
 <meta name="theme-color" content="#4E3C96">
 <link rel="icon" type="image/png" href="../icons/fasolka-favicon.png">
 <link rel="stylesheet" href="rpg.css">
 </head>
 <body>
-<!-- Ekran wyboru: drużyna, linie, lider, grupa wrogów -->
-<div id="ekWybor" class="ekran">
-  <div class="naglowek"><a class="wroc" href="../index.html">← Fasolka</a><h1>🧪 Poligon</h1></div>
+<!-- Mysia Osada: baza i budynki (22_osada.js) -->
+<div id="ekOsada" class="ekran lista">
+  <div class="naglowek"><a class="wroc" href="../index.html">← Fasolka</a><h1>🏡 Mysia Osada</h1></div>
+  <p class="portfel"></p>
+  <p class="opis">Szara Mgła odbiera okolicy zapach, smak i kolor. Zamglone stworzenia nie są złe – po walce wracają do siebie. Ruszaj z drużyną i znajdź źródło mgły!</p>
+  <div id="budynki" class="budynki"></div>
+  <p class="opis mal">Wersja testowa: liczby (nagrody, ceny, siła wrogów) zmienimy po próbach. Wrogowie są jeszcze tymczasowi.</p>
+  <button id="btReset" class="bt mal reset">Zacznij wyprawę od nowa</button>
+</div>
+
+<!-- Mapa wyprawy: lokacje po kolei -->
+<div id="ekMapa" class="ekran lista" hidden>
+  <div class="naglowek"><button class="wroc" data-osada>← Osada</button><h1>🗺️ Okolice Osady</h1></div>
+  <p class="portfel"></p>
+  <p class="opis">Wygraj walkę, żeby odblokować kolejne miejsce. Pokonane lokacje można powtarzać – dają doświadczenie i monety.</p>
+  <div id="mapa" class="mapa"></div>
+</div>
+
+<!-- Sala Bohaterów: poziomy, linie, lider -->
+<div id="ekSala" class="ekran lista" hidden>
+  <div class="naglowek"><button class="wroc" data-osada>← Osada</button><h1>🛡️ Sala Bohaterów</h1></div>
+  <p class="opis">Poziom podnosi HP, Atak i Obronę (+4% za poziom). Limit w okolicach Osady: poz. 10. 2 bohaterów z przodu, 3 z tyłu; ★ = lider.</p>
+  <div id="sala"></div>
+  <p id="salaUwaga" class="uwaga"></p>
+</div>
+
+<!-- Kuźnia: ulepszenia za monety -->
+<div id="ekKuznia" class="ekran lista" hidden>
+  <div class="naglowek"><button class="wroc" data-osada>← Osada</button><h1>⚒️ Kuźnia</h1></div>
+  <p class="portfel"></p>
+  <p class="opis">🗡️ Broń: +6% Ataku za poziom. 🧥 Strój: +6% HP i Obrony za poziom. W okolicach Osady najwyżej poz. 5.</p>
+  <div id="kuznia"></div>
+</div>
+
+<!-- Ekran wyboru Poligonu: drużyna, linie, lider, grupa wrogów -->
+<div id="ekWybor" class="ekran" hidden>
+  <div class="naglowek"><button class="wroc" data-osada>← Osada</button><h1>🧪 Poligon</h1></div>
+  <p class="opis">Poligon to walki testowe bez nagród, bohaterowie na poziomie 1.</p>
   <p class="opis">Ustaw drużynę: 2 bohaterów z przodu, 3 z tyłu. ★ = lider (jego superumiejętność).</p>
   <div id="listaBoh"></div>
   <p id="uwagaLinie" class="uwaga"></p>
@@ -35,6 +70,7 @@
     <button id="btPauza" class="bt mal">⏸</button>
     <button id="btAuto" class="bt mal">Auto</button>
     <button id="btTempo" class="bt mal">×1</button>
+    <button id="btPomin" class="bt mal" title="Pomiń – wynik od razu">⏭</button>
     <button id="btLog" class="bt mal">📜</button>
     <button id="btRestart" class="bt mal">↻</button>
     <button id="btWyjdz" class="bt mal">✕</button>
@@ -42,15 +78,20 @@
 </div>
 
 <div id="okLog" class="okno" hidden><div class="okBox"><h2>Dziennik walki</h2><pre id="logTxt"></pre><button class="bt" data-zamknij>Zamknij</button></div></div>
+<div id="okLok" class="okno" hidden><div class="okBox"><h2 id="lokTyt"></h2><div id="lokTxt" class="lokTxt"></div>
+  <div class="przyciski"><button id="btLokWalcz" class="bt duzy">⚔️ Walcz!</button><button class="bt" data-zamknij>Wróć</button></div></div></div>
 <div id="okWynik" class="okno" hidden><div class="okBox"><h2 id="wynTyt"></h2><pre id="wynTxt"></pre>
   <div class="przyciski"><button id="btZnowu" class="bt duzy">↻ Jeszcze raz</button><button id="btSklad" class="bt">Zmień skład</button><button id="btWynLog" class="bt">📜 Dziennik</button></div></div></div>
 
 <script src="js/00_bohaterowie.js"></script>
 <script src="js/01_wrogowie.js"></script>
+<script src="js/02_kampania.js"></script>
 <script src="js/10_walka.js"></script>
 <script src="js/12_umiejetnosci.js"></script>
 <script src="js/13_symulacja.js"></script>
+<script src="js/15_postep.js"></script>
 <script src="js/21_rysowanie.js"></script>
 <script src="js/20_poligon.js"></script>
+<script src="js/22_osada.js"></script>
 </body>
 </html>
