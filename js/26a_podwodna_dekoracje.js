@@ -383,7 +383,7 @@ function tdDrawStatic(f) {
     ctx.translate(0, 3);
     for (const e of mine) tdRoad(e, TDC.roadSh, 24);
     ctx.restore();
-    for (const e of mine) tdRoad(e, TDC.pathE, 24);
+    for (const e of mine) tdRoad(e, e.k === "+" && TDC.pathPE ? TDC.pathPE : e.k === "-" && TDC.pathME ? TDC.pathME : TDC.pathE, 24);
     for (const e of mine) {
       ctx.save();
       ctx.translate(0, -1.5);
@@ -397,11 +397,12 @@ function tdDrawStatic(f) {
         ang = Math.atan2(dy, dx);
       ctx.fillStyle = TDC.seam;
       if (dy === 0) {
-        // spoiny płyt i jasny tylny brzeg (w Prozurze deski pokładu – tdPzPlanks w 26h)
-        if (pz) tdPzPlanks(e);
+        // spoiny płyt i jasny tylny brzeg (w Prozurze deski pokładu – tdPzPlanks, a odcinki „+” i „-” to chodniki – tdPzCarpet; oba w 26h)
+        if (pz) (e.k === "+" || e.k === "-" ? tdPzCarpet : tdPzPlanks)(e);
         else for (let d = 12; d < len - 4; d += 24) ctx.fillRect(e.a[0] + Math.sign(dx) * d - 0.8, e.a[1] - 10, 1.6, 17);
-        ctx.fillStyle = TDC.pathL;
-        ctx.fillRect(Math.min(e.a[0], e.b[0]), e.a[1] - 11.5, Math.abs(dx), 2.5);
+        const rug = pz && (e.k === "+" || e.k === "-") ? 12 : 0; // na chodniku pasek nie wchodzi na schody w rogu
+        ctx.fillStyle = e.k === "+" && TDC.pathPL ? TDC.pathPL : e.k === "-" && TDC.pathML ? TDC.pathML : TDC.pathL;
+        ctx.fillRect(Math.min(e.a[0], e.b[0]) + rug, e.a[1] - 11.5, Math.abs(dx) - 2 * rug, 2.5);
       } else {
         // stopnie na zejściu
         const y0 = Math.min(e.a[1], e.b[1]),

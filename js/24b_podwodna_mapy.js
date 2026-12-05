@@ -419,6 +419,10 @@ const TD_LEVELS = [
       [230, 273],
       [175, 163],
       [305, 163],
+      // dodatkowe kręgi
+      [334, 383],
+      [45, 163],
+      [108, 163],
     ],
     algae: [{ x: 250, y: 328, pad: [310, 273] }],
     mines: [
@@ -436,8 +440,8 @@ const TD_LEVELS = [
     bg: "img/tlo_podwodna_wrak.webp", // obraz z referencji w tle (35% krycia – tdPzBG w 26h)
     look: "pz", // własny wygląd: tło z obrazem, złoty piasek, trasa z desek pokładu, mosiężne wieże, łuk z kryształem (26h)
     flag: [282, 118], // maszt z flagą z muszlą na górnym podeście
-    // gęste ozdoby: korale, wodorosty i złote kryściały, mało drobiazgów (gap – odstęp, misc – drobne ozdoby, worms – rurkowce, scale – wielkość; pebble/cbush/pstar – 26h)
-    deco: { coral: 1.1, kelp: 0.5, ruin: 0, crys: 0, gcrys: 0.9, misc: 0.9, worms: 0, pebble: 1.2, cbush: 1.4, pstar: 1, pcoin: 1.1, gap: 0.5, scale: 1.15, hcap: 18 },
+    // gęste ozdoby: korale, wodorosty i złote kryściały, pirackie drobiazgi z wraku (wreck – 26g), mało drobiazgów (gap – odstęp, misc – drobne ozdoby, worms – rurkowce, scale – wielkość; pebble/cbush/pstar – 26h)
+    deco: { coral: 1.1, kelp: 0.5, ruin: 0, crys: 0, gcrys: 0.9, misc: 0.9, worms: 0, pebble: 1.2, cbush: 1.4, pstar: 1, pcoin: 1.1, wreck: 0.8, gap: 0.5, scale: 1.15, hcap: 18 },
     seed: 83,
   },
 ];
