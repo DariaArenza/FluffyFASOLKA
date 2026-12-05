@@ -3,12 +3,12 @@
 // Nic nie jest nigdzie wysyłane – kod trzeba samemu przekazać (np. wkleić Claude'owi do analizy).
 // Zapis: localStorage `fasolka_rap` (nie wchodzi do kodu zapisu gry – saveCode w 09).
 // Wołane z gry: rapTd(...) z 25/25b (Podwodna twierdza), rapGl z glOver (32), rapPlDie z die / rapPlWin z wygranej (10),
-// rapKw z 48 (Kraina kawy: start, win, lose, quit).
+// rapKw z 48 (Kraina kawy: start, win, lose, quit), rapKm z kmOver (60 – Serowy Księżyc).
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 
 const RAP_KEY = "fasolka_rap",
   RAP_MAX = 60; // tyle ostatnich gier każdego trybu trzymamy
-let RAP = { v: 1, od: 0, td: [], gl: [], pl: {}, kw: [] },
+let RAP = { v: 1, od: 0, td: [], gl: [], pl: {}, kw: [], km: [] },
   RAPC = null; // bieżąca gra w Podwodnej twierdzy
 try {
   const t = JSON.parse(localStorage.getItem(RAP_KEY) || "null");
@@ -97,6 +97,18 @@ function rapKw(ev) {
     KW.rapOn = 0;
     RAP.kw || (RAP.kw = []);
     rapPush(RAP.kw, { d: rapDay(), m: KW.lv, w: KW.wave, r: ev, lost: KW.lost, lv: KW.pl.lv, s: Math.round(KW.rt || 0), k: KW.kills, pw: KW_POW0 - KW.pow });
+    rapSave();
+  } catch (t) {}
+}
+
+// ---------- Serowy Księżyc ----------
+// g – bramy, why – koniec (hit), s – czas (s), cb – najlepsze combo, sl – proce, pf – idealne proce, gz – o włos,
+// hp – przeskoki, by – co zabrało serca (gate, laser, junk, planet, hole, comet, floor, swarm, cat), $ – wydany ser w sklepiku
+function rapKm(why) {
+  try {
+    if (!KM.started || KM.rt < 2) return;
+    RAP.km || (RAP.km = []);
+    rapPush(RAP.km, { d: rapDay(), g: KM.g, why: why || "", s: Math.round(KM.rt), cb: KM.bestCombo, sl: KM.slings, pf: KM.perf, gz: KM.grazes, hp: KM.hops, by: KM.hitBy, $: KM.spent });
     rapSave();
   } catch (t) {}
 }
@@ -200,6 +212,23 @@ function rapSummary() {
     out.push(`• ${L.name}: ${g.length} gier, ukończone ${win} (${rapPct(win, g.length)})`);
     lose.length && out.push(`   przegrane na falach: ${lose.join(", ")}`);
   });
+  // Serowy Księżyc
+  const km = RAP.km || [];
+  out.push("", "🌙 SEROWY KSIĘŻYC – lotów: " + km.length);
+  if (km.length) {
+    const g = km.map((x) => x.g).sort((a, b) => a - b),
+      by = {};
+    for (const r of km) for (const k in r.by || {}) by[k] = (by[k] || 0) + r.by[k];
+    const nm = { gate: "filary", laser: "laser", junk: "satelita", planet: "planeta", hole: "czarna dziura", comet: "kometa", floor: "chmury", swarm: "rój", cat: "kot" };
+    out.push(`Bramy: najmniej ${g[0]}, połowa lotów do ${g[g.length >> 1]}, najwięcej ${g[g.length - 1]}`);
+    out.push(
+      "Serca zabrały: " +
+        (Object.keys(by)
+          .sort((a, b) => by[b] - by[a])
+          .map((k) => (nm[k] || k) + " " + by[k])
+          .join(", ") || "nic"),
+    );
+  }
   // platformówka
   [
     [0, "💜 LAWENDOWA WIEŻA"],
@@ -240,7 +269,7 @@ function rapShare() {
 }
 function rapClear() {
   if (!rapArm) return void ((rapArm = 1), ($("rapClr").querySelector("span").textContent = "Na pewno?"));
-  RAP = { v: 1, od: rapDay(), td: [], gl: [], pl: {}, kw: [] };
+  RAP = { v: 1, od: rapDay(), td: [], gl: [], pl: {}, kw: [], km: [] };
   rapSave();
   rapOpen();
   $("rapMsg").textContent = "Raport wyczyszczony";

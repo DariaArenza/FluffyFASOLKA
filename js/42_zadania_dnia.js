@@ -2,8 +2,9 @@
 // dymek z nagrodą (#qToast), kropki nowości na zakładkach menu i przycisku Albumu.
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 // Postęp liczy qEvt(rodzaj, ile) wołane z gry: cheese, combo, win (10/28), glfloor, glcombo (32), spore (31b),
-// wave, kill (25), kwkill, kwwave (48 – Kraina kawy). Zadania z max: 1 liczą najlepszy wynik, pozostałe sumę. Ser trafia od razu do plecaka.
-// Trzecie zadanie dnia losuje się z „innych gier”: Podwodnej twierdzy albo Krainy kawy (grupy t i k).
+// wave, kill (25), kwkill, kwwave (48 – Kraina kawy), kmgate, kmsling, kmgraze, kmdust (60 – Serowy Księżyc).
+// Zadania z max: 1 liczą najlepszy wynik, pozostałe sumę. Ser trafia od razu do plecaka.
+// Trzecie zadanie dnia losuje się z „innych gier”: Podwodnej twierdzy, Krainy kawy albo Serowego Księżyca (grupy t, k i m).
 
 // g = grupa (p – wspinaczka, g – grzyby, t – podwodna twierdza); a = progi, r = nagrody (ten sam indeks)
 const Q_POOL = [
@@ -17,15 +18,19 @@ const Q_POOL = [
   { id: "kill", g: "t", n: "Pokonaj {n} morskich stworzeń", e: "kill", a: [40, 90], r: [6, 10] },
   { id: "kwk", g: "k", n: "Zestrzel {n} kawowych stworków", e: "kwkill", a: [40, 90], r: [6, 10] },
   { id: "kww", g: "k", n: "Przetrwaj {n} fal w Krainie kawy", e: "kwwave", a: [5, 10], r: [6, 10] },
+  { id: "kmg", g: "m", n: "Minij {n} bram w jednym locie na Serowym Księżycu", e: "kmgate", max: 1, a: [25, 50, 80], r: [6, 10, 14] },
+  { id: "kms", g: "m", n: "Wystrzel {n} razy z procy na Serowym Księżycu", e: "kmsling", a: [5, 12], r: [6, 10] },
+  { id: "kmz", g: "m", n: "Przeleć o włos {n} razy na Serowym Księżycu", e: "kmgraze", a: [8, 15], r: [6, 10] },
+  { id: "kmd", g: "m", n: "Zbierz {n} gwiazdek na Serowym Księżycu", e: "kmdust", a: [60, 120], r: [6, 10] },
 ];
 const Q_ALL = 10, // premia za wszystkie trzy
-  Q_GRP = { p: "🌸 wspinaczka", g: "🍄 grzyby", t: "🔱 twierdza", k: "☕ kawa" };
+  Q_GRP = { p: "🌸 wspinaczka", g: "🍄 grzyby", t: "🔱 twierdza", k: "☕ kawa", m: "🌙 księżyc" };
 let QS = null;
 function qMake(k) {
   const r = rng(4447 * k + 3),
     out = [];
   for (const g of ["p", "g", "t"]) {
-    const c = Q_POOL.filter((q) => q.g === g || ("t" === g && "k" === q.g)),
+    const c = Q_POOL.filter((q) => q.g === g || ("t" === g && ("k" === q.g || "m" === q.g))),
       q = c[Math.floor(r() * c.length) % c.length],
       i = Math.floor(r() * q.a.length) % q.a.length;
     out.push({ id: q.id, i: i, p: 0, ok: 0 });

@@ -1,5 +1,5 @@
 // Fasolka – działanie offline. Zmień numer wersji przy każdej aktualizacji gry.
-const VERSION = 'fasolka-2.29.0';
+const VERSION = 'fasolka-2.30.0';
 const FILES = [
   './',
   './index.html',
@@ -121,6 +121,9 @@ const FILES = [
   './js/62_kosmos_obiekty.js',
   './js/62b_kosmos_kolumny.js',
   './js/63_kosmos_hud_dzwiek.js',
+  './js/64_kosmos_przeszkody.js',
+  './js/65_kosmos_stacja.js',
+  './js/66_kosmos_duch_efekty.js',
   './js/99_start.js'
 ];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES))); self.skipWaiting(); });

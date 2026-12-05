@@ -102,7 +102,8 @@ function kmVistaOne(i, a) {
     y = VH * 0.3;
   ctx.save();
   ctx.globalAlpha = a;
-  if (i < 5) {
+  if (0 === i) kmCheeseMoon(x, y + 6, 58);
+  else if (i < 5) {
     const [c, R, ring] = KM_VIS[i];
     kmPlanetShape(x, y, R, c, ring, 41 + i);
   } else {

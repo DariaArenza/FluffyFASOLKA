@@ -123,13 +123,16 @@ function kmLaser(o) {
 function kmPlanet(o) {
   const y = o.f * VH,
     m = KM.m,
-    near = Math.hypot(m.x - o.x, m.y - y) < o.r + KM_FIELD,
+    fld = o.fld || KM_FIELD + (o.moon ? 0 : 12 * KM.orbX),
+    near = Math.hypot(m.x - o.x, m.y - y) < o.r + fld,
     orb = KM.orb && KM.orb.p === o;
   // pole przyciągania: przerywany okrąg, jaśniejszy gdy myszka jest w środku
-  (ctx.save(), (ctx.strokeStyle = o.c[0]), (ctx.globalAlpha = orb ? 0.15 : near ? 0.55 : 0.22), (ctx.lineWidth = 2), ctx.setLineDash([5, 9]), (ctx.lineDashOffset = CALM ? 0 : -12 * KM.t), ctx.beginPath(), ctx.arc(o.x, y, o.r + KM_FIELD, 0, 6.2832), ctx.stroke(), ctx.restore());
+  (ctx.save(), (ctx.strokeStyle = o.c[0]), (ctx.globalAlpha = orb ? 0.15 : near ? 0.55 : 0.22), (ctx.lineWidth = 2), ctx.setLineDash([5, 9]), (ctx.lineDashOffset = CALM ? 0 : -12 * KM.t), ctx.beginPath(), ctx.arc(o.x, y, o.r + fld, 0, 6.2832), ctx.stroke(), ctx.restore());
   ((ctx.fillStyle = o.c[0]), (ctx.globalAlpha = 0.12), circ(o.x, y, o.r + 12), (ctx.globalAlpha = 1));
   o.c2 || (o.c2 = glMixC(o.c[0], "#FFFFFF", 0.45));
   kmPlanetShape(o.x, y, o.r, [o.c[0], o.c[1], o.c2], o.ring, o.seed);
+  if (o.moon) return void kmMoonFace(o.x, y, o.r);
+  if (o.twin) return;
   // mały księżyc krąży wokół
   const a = 1.3 * KM.t + o.seed;
   ((ctx.fillStyle = "#E6E8F4"), circ(o.x + Math.cos(a) * (o.r + 16), y + Math.sin(a) * (o.r + 16) * 0.5, 3.4));
@@ -279,15 +282,16 @@ function kmMouse() {
   // obłoczki za myszką
   for (const [d, r, al] of [[17, 4.6, 0.7], [27, 3.6, 0.5], [35, 2.6, 0.32]]) {
     const wob = CALM ? 0 : 1.5 * Math.sin(6 * KM.t + d);
-    ((ctx.globalAlpha = a0 * al), (ctx.fillStyle = "#C8D4FF"), circ(m.x - ux * d, m.y - uy * d + 4 + wob, r));
+    ((ctx.globalAlpha = a0 * al), (ctx.fillStyle = kmTrailCol(d)), circ(m.x - ux * d, m.y - uy * d + 4 + wob, r));
   }
   ctx.globalAlpha = a0;
-  (ctx.save(), ctx.translate(m.x, m.y), ctx.rotate(face * m.a), ctx.scale(1.15, 1.15));
+  // w polu odwróconej grawitacji myszka obraca się do góry nogami (KM.fl: 1 → -1)
+  (ctx.save(), ctx.translate(m.x, m.y), ctx.rotate(face * m.a), ctx.scale(1.15, 1.15 * (Math.abs(KM.fl) < 0.15 ? 0.15 * Math.sign(KM.fl || 1) : KM.fl)));
   kmJetpack(face, fly, m.thr > 0 || KM.sling > 0);
   const saved = Object.assign({}, P),
     sw = won,
     sm = menuOpen;
-  Object.assign(P, { x: -12, y: -12, face: face, onG: !fly, vx: 0, vy: fly ? Math.max(-300, Math.min(300, m.vy)) : 0, climb: null, dead: 0, inv: 0, glide: !1, shield: !1, sq: 0, idle: 0 });
+  Object.assign(P, { x: -12, y: -12, face: face, onG: !fly, vx: 0, vy: fly ? Math.max(-300, Math.min(300, m.vy)) : 0, climb: null, dead: 0, inv: 0, glide: !1, shield: !1, sq: 0, idle: 0, kmMood: kmMood() });
   P.joy = saved.joy || 0;
   ((won = !1), (menuOpen = !1));
   try {
@@ -336,6 +340,7 @@ function kmDrawWorld() {
   const x0 = KM.cam - 120,
     x1 = KM.cam + VW + 120,
     vis = (a, b) => b > x0 && a < x1;
+  for (const o of KM.obj) KM_DRAWB[o.k] && vis(o.x - 60, o.x + (o.w || 0) + 60) && KM_DRAWB[o.k](o);
   for (const o of KM.obj) "hole" === o.k && vis(o.x - 160, o.x + 160) && kmHole(o);
   for (const o of KM.obj) "planet" === o.k && vis(o.x - 140, o.x + 140) && kmPlanet(o);
   for (const o of KM.obj) "portal" === o.k && vis(o.x - 40, o.x2 + 40) && kmPortal(o);
@@ -343,8 +348,11 @@ function kmDrawWorld() {
   for (const it of KM.items) !it.got && vis(it.x - 20, it.x + 20) && kmItem(it);
   for (const o of KM.obj)
     "gate" === o.k ? vis(o.x - 20, o.x + o.w + 60) && kmGate(o) : "laser" === o.k ? vis(o.x - 50, o.x + 50) && kmLaser(o) : "junk" === o.k && vis(o.x - o.L, o.x + o.L) && kmJunk(o);
+  for (const o of KM.obj) KM_DRAWX[o.k] && vis(o.x - 60, o.x + (o.w || 0) + 60) && KM_DRAWX[o.k](o);
   kmTether();
+  (kmGhostDraw(), kmTrailDraw(), kmAimDraw());
   KM.over || kmMouse();
+  (kmVendDraw(), kmTutDraw());
   for (const c of KM.comets) kmComet(c);
   for (const t of parts) ((ctx.globalAlpha = Math.max(0, t.life / t.max)), (ctx.fillStyle = t.c), circ(t.x, t.y, t.r));
   ctx.globalAlpha = 1;
