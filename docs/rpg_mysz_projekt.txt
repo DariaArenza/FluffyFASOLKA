@@ -779,8 +779,93 @@ docs/rpg_koncepty/biala_mysz_analiza.md.
 Nowy wzorzec w budowie: docs/rpg_koncepty/biala_mysz.html (z generatora
 biala_mysz_gen.py). Stary arkusz zostaje jako odniesienie.
 
-NASTĘPNY KROK: akceptacja szkicu świata, potem system bohaterów
-(sekcja 26 E/F), potem dokładny model walki (26 C/D) i Poligon.
+NASTĘPNY KROK: akceptacja szkicu świata i bohaterów startowych
+(sekcja 30), potem system bohaterów (sekcja 26 E/F), potem dokładny model walki (26 C/D) i Poligon.
+
+============================================================ 30.
+BOHATEROWIE STARTOWI — PROPOZYCJA (5.12.2026, czat 4)
+============================================================
+
+PROPOZYCJA (do akceptacji, liczby do strojenia na Poligonie):
+
+ZASADY WSPÓLNE
+- Wszyscy startowi mają rzadkość Zwykły – pokazują zasadę z sekcji 13
+  (dobra drużyna zwykłych postaci wygrywa).
+- Różne myszy (inne futro), ale ten sam szkielet części co biała mysz
+  z briefu: grafik rysuje strój i dodatki, ciało tylko zmienia kolor.
+- Sylwetki rozpoznawalne po jednym elemencie na głowie / w łapie.
+- Energia (sekcja 26 C): każdy bohater ma pasek 0–100. +20 za własną
+  akcję, +10 za otrzymany cios. Umiejętność 1 kosztuje ok. 40–50,
+  umiejętność 2 ok. 70–90. Statystyka „Energia” = energia na start
+  walki (0–30).
+- Obrażenia: Atak × mnożnik × 100 / (100 + Obrona).
+- Efekty statusu potrzebne startowym: Prowokacja, Tarcza, Trucizna,
+  Lepki (−20% szybkości), Zamrożony (traci turę; boss: −50% szybkości),
+  Namierzony (+20% otrzymanych obrażeń), Leczenie w czasie, Oczyszczenie.
+
+1. BRUNO NAPARSTEK — Obrońca (spec.: tarcza i kontra), przód
+   Wygląd: brązowy, niski i szeroki; naparstek jako hełm, pokrywka od
+   słoika jako tarcza.
+   Statystyki: HP 1400, Atak 60, Obrona 80, Szybkość 85, Energia 20.
+   - Podstawowy: Uderzenie pokrywką – 1 cel, małe obrażenia.
+   - Na mnie! (40): prowokuje wszystkich wrogów na 2 tury, Obrona +30%.
+   - Pokrywka w górę (80): tarcza dla całej drużyny = 15% jego max HP,
+     2 tury.
+   - Pasywna Twardy naparstek: trafiony w zwarciu ma 20% szansy na
+     kontratak.
+
+2. IGIEŁKA — Zabójczyni (spec.: trucizna i dobijanie), przód lub tył
+   Wygląd: czarna, smukła, pochylona; szalik zasłania pyszczek, dwie
+   szpilki krawieckie.
+   Statystyki: HP 750, Atak 130, Obrona 25, Szybkość 125, Energia 10.
+   - Podstawowy: Ukłucie – 1 cel, 25% szansy na krytyk.
+   - Zatruta igła (40): trucizna na 3 tury.
+   - Skok w cień (80): dowolny cel, także tylna linia; ×3 obrażenia,
+     ×2 dodatkowo przy celu poniżej 40% HP; jeśli zabije – odzyskuje
+     połowę energii.
+   - Pasywna Zwinność: 15% uniku; pierwszy atak w walce zawsze
+     krytyczny.
+
+3. LUKRECJA — Magini (spec.: lukier – spowalnianie i zamrażanie), tył
+   Wygląd: szara, wysoka; spiczasty kapelusz z rękawa cukierniczego,
+   różdżka-lizak.
+   Statystyki: HP 700, Atak 110, Obrona 25, Szybkość 100, Energia 20.
+   - Podstawowy: Kulka lukru – 1 cel, 30% szansy na Lepki.
+   - Deszcz posypki (50): wszyscy wrogowie, średnie obrażenia + Lepki.
+   - Cukrowa skorupa (90): 1 cel Zamrożony na 1 turę.
+   - Pasywna Klejąca słodycz: +20% obrażeń przeciw Lepkim i Zamrożonym.
+
+4. PESTKA — Strzelczyni (spec.: namierzanie celu), tył
+   Wygląd: ruda; kaptur, proca z gumki recepturki, woreczek pestek.
+   Statystyki: HP 750, Atak 120, Obrona 30, Szybkość 110, Energia 10.
+   - Podstawowy: Strzał z procy – 1 cel, sięga tylnej linii.
+   - Namierzenie (40): strzał + cel Namierzony na 3 tury (cała drużyna
+     zadaje mu więcej).
+   - Grad pestek (80): 3 strzały w wybrany cel, +50% przeciw
+     Zamrożonym i Namierzonym.
+   - Pasywna Cierpliwość: jeśli od jej poprzedniej tury nie dostała
+     obrażeń, +25% obrażeń.
+
+5. RUMIANKA — Uzdrowicielka (spec.: napary – leczenie i oczyszczanie),
+   tył
+   Wygląd: łaciata (biało-brązowa); kwiat rumianku jako kapelusz,
+   torba z ziołami, kubek.
+   Statystyki: HP 850, Atak 60, Obrona 40, Szybkość 105, Energia 30.
+   - Podstawowy (automatyczny i „mądry”): gdy ktoś ma poniżej 60% HP,
+     leczy najbardziej rannego; inaczej rzuca ziołem (małe obrażenia).
+   - Kubek rumianku (40): duże leczenie 1 sojusznika + zdjęcie 1 złego
+     efektu.
+   - Herbatka dla wszystkich (90): leczy całą drużynę + leczenie
+     w czasie na 2 tury.
+   - Pasywna Troskliwa łapka: raz na walkę sojusznik, który spadnie
+     poniżej 30% HP, dostaje tarczę.
+
+SYNERGIA DRUŻYNY STARTOWEJ: Bruno prowokuje i osłania → Lukrecja
+oblepia i zamraża → Pestka namierza i strzela w zamrożonych → Igiełka
+dobija słabych lub skacze w tylną linię → Rumianka leczy i oczyszcza.
+
+DO ZATWIERDZENIA: imiona i kolory futra; lukier zamiast zwykłego lodu
+u Maga; model energii; czy pasywne zależą od pozycji (26 D).
 
 ============================================================ KONIEC
 DOKUMENTU ============================================================
