@@ -43,6 +43,51 @@ function glGhost() {
   ctx.globalAlpha = 1;
 }
 
+// ---------- ile do rekordu (HUD) i strzałka nad ekranem ----------
+// odmiana: 1 piętro, 2–4 piętra, 5+ pięter
+function glFloors(n) {
+  const d = n % 10,
+    h = n % 100;
+  return n + (1 === n ? " piętro" : d >= 2 && d <= 4 && (h < 12 || h > 14) ? " piętra" : " pięter");
+}
+// pod sercami i ikonkami (glEvHud, y 80–100): „🏆 37 · jeszcze 12 pięter”; ostatnie GL_REC_NEAR pięter na złoto
+// (z lekkim pulsem bez „Mniej ruchu”). Po pobiciu rekordu albo bez rekordu nic nie rysuje.
+const GL_REC_NEAR = 10;
+function glRecHud(x, y) {
+  const left = GLS.best - GL.fl;
+  if (GLS.best <= 0 || left <= 0 || GL.over) return;
+  const s = "🏆 " + GLS.best + " · jeszcze " + glFloors(left),
+    near = left <= GL_REC_NEAR;
+  ((ctx.font = "700 11px Roboto,Helvetica,Arial,sans-serif"), (ctx.textBaseline = "middle"));
+  const w = ctx.measureText(s).width + 14;
+  ctx.save();
+  if (near && !CALM) {
+    const k = 1 + 0.04 * Math.sin(6 * T);
+    (ctx.translate(x, y), ctx.scale(k, k), ctx.translate(-x, -y));
+  }
+  ((ctx.fillStyle = near ? "rgba(242,169,59,.94)" : "rgba(255,253,248,.82)"), rr(x, y - 10, w, 20, 10), ctx.fill());
+  ((ctx.fillStyle = near ? "#FFFFFF" : GLC.ink), ctx.fillText(s, x + 7, y + 1));
+  ctx.restore();
+}
+// piętro rekordu już zbudowane, ale jeszcze nad ekranem – złota strzałka przy górnej krawędzi nad wyspą rekordu
+// (rysowane w układzie ekranu, po HUD-zie)
+function glRecArrow() {
+  if (GL.over || menuOpen || GL.bestY == null || GLS.best <= GL.fl) return;
+  const top = GL.bestY - camY;
+  if (top > -60) return; // widać już linię rekordu
+  const F = "Roboto,Helvetica,Arial,sans-serif",
+    x = Math.max(70, Math.min(VW - 70, OX + (GL.bestX != null ? GL.bestX : W / 2))),
+    y = 140 + (CALM ? 0 : 2 * Math.sin(4 * T)),
+    a = Math.max(0.35, Math.min(1, 1 + top / 400));
+  ctx.globalAlpha = 0.9 * a;
+  ((ctx.fillStyle = "rgba(242,169,59,.95)"), ctx.beginPath(), ctx.moveTo(x, y - 12), ctx.lineTo(x + 9, y - 3), ctx.lineTo(x - 9, y - 3), ctx.closePath(), ctx.fill());
+  ((ctx.font = `800 10px ${F}`), (ctx.textAlign = "center"), (ctx.textBaseline = "middle"), (ctx.fillStyle = "#FFFFFF"));
+  const s = "🏆 " + GLS.best,
+    w = ctx.measureText(s).width + 12;
+  ((ctx.fillStyle = "rgba(242,169,59,.95)"), rr(x - w / 2, y - 1, w, 16, 8), ctx.fill(), (ctx.fillStyle = "#FFFFFF"), ctx.fillText(s, x, y + 7.5));
+  ((ctx.textAlign = "left"), (ctx.globalAlpha = 1));
+}
+
 // ---------- statystyki biegu na ekranie końca ----------
 function glTime(t) {
   const s = Math.floor(t);
