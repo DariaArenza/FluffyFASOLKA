@@ -12,9 +12,9 @@ RPG to osobna strona `rpg/index.html`. Fasolka nie wczytuje jej plików, a jedyn
 | `rpg/js/01_wrogowie.js` | TYMCZASOWI wrogowie testowi RPG_WROG (Żuk, Komar, Mglarz-pomocnik, boss Ropucha; każdy: atak + 1 umiejętność `um.fn`) i grupy RPG_GRUPY / RPG_GRUPY_LISTA |
 | `rpg/js/10_walka.js` | Silnik walki bez rysowania: wRng (ziarno), wStworz(cfg) → stan B, oś czasu wKolejny/wPodglad/wInterwal/wSzybkosc, cele wOsiagalni/wCel (C6, D3), wAtak (unik, krytyk, pasywne, kontra Bruna), wZadaj (tarcza, energia za cios raz na akcję, śmierć, Troskliwa łapka), wLecz, wTarcza, wStatus (bez sumowania, spowolnienie przelicza czas), wOczysc, wKrok (1 akcja albo super), wTura (trucizna, leczenie w czasie, odliczanie, zamrożenie + odporność), wTuraBohatera, wAutoUm (auto: na zmianę um. 1 i 2), wTuraWroga, wSuperGotowa/wSuper, wKoniec, wUstawCel, wZakolejkuj |
 | `rpg/js/12_umiejetnosci.js` | RPG_UM: działanie umiejętności każdego bohatera (p, 1, 2, s) i warunki trybu auto ok1/ok2; wCelDowolny |
-| `rpg/js/13_symulacja.js` | wWalkaDoKonca, wSymuluj(cfg, n) – n walk bez rysowania, wSymTekst – tabela wyników |
+| `rpg/js/13_symulacja.js` | wWalkaDoKonca, wSymuluj(cfg, n) – n walk bez rysowania, wSymTekst – tabela wyników, wPrognoza(cfg, n) – % wygranych + werdykt (prognoza na Poligonie) |
 | `rpg/js/21_rysowanie.js` | Canvas: pRozmiar, pPoz (pozycje: drużyna z lewej, wrogowie z prawej), pRysuj (pasek kolejki 8 ruchów, fasolki-zastępniki pFasolka, paski HP/tarczy, statusy, cel drużyny, unoszące się liczby pFloat), pDodajZdarzenia, pKtoPod (dotknięcie wroga) |
-| `rpg/js/20_poligon.js` | Stan ekranu P, zapis ustawień `fasolka_rpg_poligon`, pWybor, pSymulacja, pStart, karty bohaterów pKarty/pKartyOdswiez, pWynik, pPokazLog, pętla pPetla (P_KROK s na akcję × tempo), pInit |
+| `rpg/js/20_poligon.js` | Stan ekranu P, zapis ustawień `fasolka_rpg_poligon`, pWybor, pPrognoza/pProgPokaz (200 walk auto, z opóźnieniem 250 ms), pSymulacja, pStart, karty bohaterów pKarty/pKartyOdswiez, pWynik, pPokazLog, pętla pPetla (P_KROK s na akcję × tempo), pInit |
 | `rpg/test/symulacja.js` | Symulacja w konsoli: `node rpg/test/symulacja.js [n] [grupa] [lider]`, `node rpg/test/symulacja.js log [grupa]` – jedna walka z dziennikiem |
 
 ## Szybkie odnośniki

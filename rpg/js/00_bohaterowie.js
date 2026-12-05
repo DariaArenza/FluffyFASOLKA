@@ -16,7 +16,7 @@ const RPG_STROJ = {
   lepki: 0.8,          // Lepki: −20% szybkości
   bossZam: 0.5,        // boss Zamrożony: −50% szybkości zamiast utraty tury
   wreczZTylu: 0.75,    // bohater walczący wręcz z tyłu: −25% ataku podstawowego (D3)
-  wrogHp: 1.4, wrogAtk: 1.8 // mnożniki siły wrogów testowych (strojenie trudności)
+  wrogHp: 1.4, wrogAtk: 2.2 // mnożniki siły wrogów testowych (strojenie trudności)
 };
 
 const RPG_BOH = {
@@ -26,7 +26,7 @@ const RPG_BOH = {
     hp: 1400, atk: 60, def: 80, spd: 85, en: 20,
     um: {
       p: { nazwa: "Uderzenie pokrywką", opis: "1 cel wręcz, małe obrażenia." },
-      1: { nazwa: "Na mnie!", koszt: 40, opis: "Prowokuje wszystkich wrogów na 2 tury, Obrona +30%." },
+      1: { nazwa: "Na mnie!", koszt: 40, opis: "Prowokuje wszystkich wrogów na 2 tury: Obrona +50% i tarcza 15% jego max HP." },
       2: { nazwa: "Pokrywka w górę", koszt: 80, opis: "Tarcza dla drużyny = 15% jego max HP, 2 tury." },
       pas: { nazwa: "Twardy naparstek", opis: "Trafiony w zwarciu: 20% szansy na kontratak (z tyłu 10%)." },
       s: { nazwa: "Mur z pokrywek", opis: "Tarcza 12% jego max HP dla drużyny, 2 tury + prowokacja." }
@@ -73,8 +73,8 @@ const RPG_BOH = {
     futro: "#F4EFEA", laty: "#B07A55", linia: "B", kind: "dal",
     hp: 850, atk: 60, def: 40, spd: 105, en: 30,
     um: {
-      p: { nazwa: "Napar / zioło", opis: "Ktoś poniżej 60% HP: leczy najbardziej rannego; inaczej rzuca ziołem." },
-      1: { nazwa: "Kubek rumianku", koszt: 40, opis: "Duże leczenie najbardziej rannego + zdjęcie 1 złego efektu." },
+      p: { nazwa: "Napar / zioło", opis: "Ktoś poniżej 70% HP: leczy najbardziej rannego (12% jego max HP + trochę); inaczej rzuca ziołem." },
+      1: { nazwa: "Kubek rumianku", koszt: 40, opis: "Leczy najbardziej rannego o 30% jego max HP (+ trochę) i zdejmuje 1 zły efekt." },
       2: { nazwa: "Herbatka dla wszystkich", koszt: 90, opis: "Leczy całą drużynę + leczenie w czasie na 2 tury." },
       pas: { nazwa: "Troskliwa łapka", opis: "Raz na walkę sojusznik poniżej 30% HP dostaje tarczę (z przodu słabszą)." },
       s: { nazwa: "Wielki dzbanek", opis: "Leczy wszystkich o 12% max HP i zdejmuje wszystkie złe efekty." }

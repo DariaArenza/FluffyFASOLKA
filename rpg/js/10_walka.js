@@ -292,10 +292,9 @@ function wTura(B, u) {
 function wTuraBohatera(B, u) {
   const D = RPG_BOH[u.typ], U = RPG_UM[u.typ];
   let k = null;
-  if (u.queued) {
-    if (u.en >= D.um[u.queued].koszt) k = u.queued;
-    u.queued = null;
-  } else if (B.auto) k = wAutoUm(B, u);
+  // Umiejętność z kolejki – gdy brak energii, czeka dalej (nie znika po cichu).
+  if (u.queued && u.en >= D.um[u.queued].koszt) { k = u.queued; u.queued = null; }
+  else if (!u.queued && B.auto) k = wAutoUm(B, u);
   if (k) {
     u.en -= D.um[k].koszt;
     u.stats.um++;
