@@ -8,7 +8,9 @@ const RPG_KAMP_STROJ = {
   xpWalka: 25,           // 25 × poziom lokacji XP dla każdego bohatera (sekcja 31)
   xpBoss: 4,             // boss ×4
   xpNadPoz: 0.25,        // −25% XP za każdy poziom bohatera ponad poziom lokacji
-  xpPorazka: 0.2,        // PROPOZYCJA: po przegranej 20% XP (bez monet), żeby porażka nie była pusta
+  xpPorazka: 0.2,
+  rezerwa: 0.2,          // Rezerwa XP: +20% sumy XP drużyny po walce (sekcja 31)
+  pozStart: 1,           // poziom nowego bohatera w Mysiej Osadzie (sekcja 31: start bieżącej krainy)        // PROPOZYCJA: po przegranej 20% XP (bez monet), żeby porażka nie była pusta
   monetyWalka: 12,       // monety: 12 × poziom lokacji (boss ×3)
   monetyBoss: 3,
   monetyStart: 100,      // na start, żeby od razu spróbować Kuźni (ustawione w oNowy)

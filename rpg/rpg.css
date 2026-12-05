@@ -94,3 +94,19 @@ button.wroc { font: inherit; font-size: 14px; background: none; border: 0; paddi
 .xp i { display: block; height: 100%; background: #F2B84B; }
 .kuz { display: flex; flex-direction: column; align-items: center; min-width: 66px; padding: 6px 8px; line-height: 1.15; }
 .kuz small { font-size: 11px; opacity: .85; }
+
+/* Serowa Studnia, rangi, karta bohatera (czat 10) */
+.boh.rez { opacity: .8; }
+.boh .gw { color: #F2B84B; font-size: 11px; letter-spacing: -1px; }
+.boh .nm { cursor: pointer; }
+.bt.stud { flex: 1; display: flex; flex-direction: column; align-items: center; }
+.bt.stud small { font-size: 11px; font-weight: 400; opacity: .85; }
+.studWynik { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.los { background: #3B3270; border: 2px solid; border-radius: 12px; padding: 6px 2px; display: flex; flex-direction: column; align-items: center; gap: 1px; text-align: center; cursor: pointer; }
+.los .ik { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; }
+.los b { font-size: 12px; }
+.los small { font-size: 10px; }
+.los.nowy { background: #4B3F8A; }
+.karta { overflow-y: auto; }
+.rangi { margin: 2px 0; padding-left: 18px; font-size: 13px; }
+.rangi li.ma { color: #F2B84B; }

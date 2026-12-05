@@ -16,7 +16,8 @@
   <p class="opis">Szara Mgła odbiera okolicy zapach, smak i kolor. Zamglone stworzenia nie są złe – po walce wracają do siebie. Ruszaj z drużyną i znajdź źródło mgły!</p>
   <div id="budynki" class="budynki"></div>
   <p class="opis mal">Wersja testowa: liczby (nagrody, ceny, siła wrogów) zmienimy po próbach. Wrogowie są jeszcze tymczasowi.</p>
-  <button id="btReset" class="bt mal reset">Zacznij wyprawę od nowa</button>
+  <div class="przyciski"><button class="bt" onclick="$('okZasady').hidden = false">📖 Zasady gry (dla testerów)</button>
+  <button id="btReset" class="bt mal reset">Zacznij wyprawę od nowa</button></div>
 </div>
 
 <!-- Mapa wyprawy: lokacje po kolei -->
@@ -30,9 +31,22 @@
 <!-- Sala Bohaterów: poziomy, linie, lider -->
 <div id="ekSala" class="ekran lista" hidden>
   <div class="naglowek"><button class="wroc" data-osada>← Osada</button><h1>🛡️ Sala Bohaterów</h1></div>
-  <p class="opis">Poziom podnosi HP, Atak i Obronę (+4% za poziom). Limit w okolicach Osady: poz. 10. 2 bohaterów z przodu, 3 z tyłu; ★ = lider.</p>
+  <p class="opis">Poziom podnosi HP, Atak i Obronę (+4% za poziom). Limit w okolicach Osady: poz. 10. Drużyna: 5 bohaterów (+/−), 2 z przodu, 3 z tyłu; ★ = lider. Dotknij imienia – karta bohatera. ★+ = awans rangi za fragmenty 🧩.</p>
   <div id="sala"></div>
   <p id="salaUwaga" class="uwaga"></p>
+</div>
+
+<!-- Serowa Studnia: przywoływanie bohaterów (23_studnia.js) -->
+<div id="ekStudnia" class="ekran lista" hidden>
+  <div class="naglowek"><button class="wroc" data-osada>← Osada</button><h1>🧀 Serowa Studnia</h1></div>
+  <p class="portfel"></p>
+  <p class="opis">Wrzuć Serowe kryształki do studni – wypłynie bohater. Powtórka daje 10 fragmentów 🧩 (rangi w Sali Bohaterów). Startowi bohaterowie nie wypadają ze Studni – ich fragmenty dają powtórzone walki.</p>
+  <p id="studSzanse" class="opis mal"></p>
+  <p id="studLicz" class="opis mal"></p>
+  <div class="przyciski"><button id="btStud1" class="bt duzy stud"></button><button id="btStud10" class="bt duzy stud"></button></div>
+  <div id="studWynik" class="studWynik"></div>
+  <h2>Bohaterowie w Studni</h2>
+  <div id="studPula"></div>
 </div>
 
 <!-- Kuźnia: ulepszenia za monety -->
@@ -80,18 +94,42 @@
 <div id="okLog" class="okno" hidden><div class="okBox"><h2>Dziennik walki</h2><pre id="logTxt"></pre><button class="bt" data-zamknij>Zamknij</button></div></div>
 <div id="okLok" class="okno" hidden><div class="okBox"><h2 id="lokTyt"></h2><div id="lokTxt" class="lokTxt"></div>
   <div class="przyciski"><button id="btLokWalcz" class="bt duzy">⚔️ Walcz!</button><button class="bt" data-zamknij>Wróć</button></div></div></div>
+<!-- TYMCZASOWE zasady dla testerów (sekcja 35) – później zastąpi je samouczek -->
+<div id="okZasady" class="okno" hidden><div class="okBox"><h2>📖 Zasady gry – wersja dla testerów</h2><div class="lokTxt karta">
+  <p><i>Tymczasowy opis. W gotowej grze zasady wprowadzi samouczek.</i></p>
+  <p><b>Cel.</b> Szara Mgła zabrała okolicy zapach, smak i kolor. Prowadzisz drużynę myszy przez kolejne miejsca na mapie i uwalniasz je z mgły. Na końcu czeka boss – Zamglona Ropucha.</p>
+  <p><b>Mysia Osada</b> to baza: Wyprawa (mapa), Sala Bohaterów (drużyna), Kuźnia (ulepszenia), Serowa Studnia (nowi bohaterowie), Mysia Szkoła (wkrótce), Poligon (walki testowe bez nagród).</p>
+  <p><b>Mapa.</b> Wygrana odblokowuje następne miejsce. Pokonane miejsca można powtarzać – dają doświadczenie i monety. Okienko miejsca pokazuje prognozę: jaki % walk wygrywa Twoja drużyna.</p>
+  <p><b>Drużyna.</b> 5 bohaterów: 2 z przodu, 3 z tyłu. Wrogowie walczący wręcz biją najpierw przednią linię. Bohater ma pasywną umiejętność, która działa w pełni w swojej linii, a w drugiej – za połowę. ★ = lider: tylko jego superumiejętność działa w walce.</p>
+  <p><b>Walka</b> toczy się sama, kolejno według szybkości (pasek kolejki u góry). Każdy bohater zbiera energię (+20 za własny atak, +10 za otrzymany cios) i wydaje ją na umiejętności 1 i 2. Użyte umiejętności i pokonani wrogowie ładują pasek superumiejętności lidera.</p>
+  <p><b>Auto / Ręcznie.</b> W trybie auto bohaterowie sami używają umiejętności. W trybie ręcznym dotykasz przycisku umiejętności na karcie bohatera – użyje jej w swojej turze. Dotknięcie wroga = wspólny cel drużyny. ⏭ Pomiń = wynik od razu. Limit: 30 rund – potem przegrana.</p>
+  <p><b>Efekty:</b> 😤 Prowokacja (wrogowie biją tego bohatera), 🔰 Obrona+, 💪 Atak+, 🛡 Tarcza (przyjmuje obrażenia), ☠ Trucizna, 🍯 Lepki (wolniejszy), 🧊 Zamrożony (traci turę; boss tylko zwalnia), 🎯 Namierzony (dostaje więcej obrażeń), 🍵 Leczenie w czasie.</p>
+  <p><b>Nagrody.</b> Wygrana: doświadczenie dla całej drużyny, monety, a za pierwsze zwycięstwo w miejscu – Serowe kryształki. Przegrana: trochę doświadczenia, bez monet. Bohater powyżej poziomu miejsca dostaje mniej doświadczenia. Limit poziomu w okolicach Osady: 10.</p>
+  <p><b>Kuźnia.</b> Za monety: Broń (+6% Ataku) i Strój (+6% HP i Obrony) każdego bohatera, do poziomu 5.</p>
+  <p><b>Serowa Studnia.</b> Za kryształki przywołujesz bohaterów (pierwsze przywołanie za darmo). Szanse i gwarancje są na ekranie Studni. Każde przywołanie daje Znaczek – 100 Znaczków = wybrany bohater. Nowy bohater zaczyna od poziomu 1.</p>
+  <p><b>Rangi ★.</b> Powtórka ze Studni daje 10 fragmentów 🧩. Startowi bohaterowie dostają fragmenty za powtórzone wygrane. Za fragmenty w Sali Bohaterów podnosisz rangę (★+): więcej statystyk, tańsza umiejętność 1, pełna pasywna.</p>
+  <p><b>Rezerwa XP.</b> Po każdej walce część doświadczenia trafia do wspólnej puli. Wkrótce Mysia Szkoła pozwoli nią szkolić bohaterów z rezerwy.</p>
+  <p><b>To wersja testowa:</b> wrogowie są tymczasowi, liczby (nagrody, ceny, siła wrogów) jeszcze się zmienią. Postęp zapisuje się w przeglądarce. Uwagi zapisuj: co było za łatwe, za trudne, niejasne albo nudne.</p>
+</div>
+  <div class="przyciski"><button class="bt" onclick="this.closest('.okno').hidden = true">Zamknij</button></div></div></div>
+<div id="okKarta" class="okno" hidden><div class="okBox"><h2 id="kartaTyt"></h2><div id="kartaTxt" class="lokTxt karta"></div>
+  <div class="przyciski"><button class="bt" onclick="this.closest('.okno').hidden = true">Zamknij</button></div></div></div>
 <div id="okWynik" class="okno" hidden><div class="okBox"><h2 id="wynTyt"></h2><pre id="wynTxt"></pre>
   <div class="przyciski"><button id="btZnowu" class="bt duzy">↻ Jeszcze raz</button><button id="btSklad" class="bt">Zmień skład</button><button id="btWynLog" class="bt">📜 Dziennik</button></div></div></div>
 
 <script src="js/00_bohaterowie.js"></script>
 <script src="js/01_wrogowie.js"></script>
 <script src="js/02_kampania.js"></script>
+<script src="js/03_bohaterowie_studnia.js"></script>
 <script src="js/10_walka.js"></script>
 <script src="js/12_umiejetnosci.js"></script>
+<script src="js/12b_umiejetnosci_studnia.js"></script>
 <script src="js/13_symulacja.js"></script>
 <script src="js/15_postep.js"></script>
+<script src="js/16_studnia.js"></script>
 <script src="js/21_rysowanie.js"></script>
 <script src="js/20_poligon.js"></script>
+<script src="js/23_studnia.js"></script>
 <script src="js/22_osada.js"></script>
 </body>
 </html>

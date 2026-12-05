@@ -1198,5 +1198,81 @@ ZOSTAJE (następne czaty, po kolei):
 4. Prawdziwi wrogowie i boss pierwszej krainy, grafika Osady
    i mapy.
 
+============================================================ 35.
+SEROWA STUDNIA I PIERWSI NOWI BOHATEROWIE (CZAT 10, 5.12.2026)
+============================================================
+
+Uwagi użytkowniczki z gry w Wyprawę v0.1 nie dotarły (w wiadomości
+było „…”) – do uzupełnienia w następnym czacie.
+
+1. SEROWA STUDNIA ✔ (zasady z sekcji 31, bez zmian): ×1 = 100,
+   ×10 = 900 kryształków; szanse 50/30/14/5/1% widoczne; dziesiątka
+   min. 1 Rzadki; pewny Epicki+ najpóźniej co 40, Legendarny co 100
+   (liczniki widoczne); Znaczki 100 = wybrany bohater; pierwsze
+   przywołanie darmowe = pewny Rzadki; duplikat = 10 fragmentów.
+   Test: node rpg/test/studnia.js (100 000 przywołań: gwarancje
+   działają, realne szanse nieco wyższe przez gwarancje).
+2. KOLEKCJA I DRUŻYNA ✔ – Sala Bohaterów: drużyna 5 (+/−), reszta
+   w „Rezerwie”; karta bohatera po dotknięciu imienia; nowy bohater
+   dołącza na poz. 1 (start Mysiej Osady), linia wg roli.
+3. RANGI ✔ – ★+ za fragmenty (10/20/30/50). ★2 i ★4 +5% statystyk,
+   ★5 pasywna w pełni w obu liniach. PROPOZYCJA ★3 („ulepszona
+   umiejętność 1”): umiejętność 1 tańsza o 10 energii (jedna zasada
+   dla wszystkich zamiast osobnych ulepszeń).
+4. FRAGMENTY STARTOWYCH ✔ – powtórzona wygrana w okolicach Osady
+   daje 1–3 fragmenty losowego startowego bohatera.
+5. REZERWA XP ✔ (zbiera się już teraz, +20% sumy XP drużyny) –
+   widać ją na budynku Mysiej Szkoły; wydawanie w następnym kroku.
+
+NOWI BOHATEROWIE (PROPOZYCJA – imiona, role, umiejętności do oceny).
+Wszystkie liczby strojone symulacją; nowy status Atak+ (💪).
+- OKRUSZKA – Zwykła, Wojowniczka, przód, wręcz. Płowa, krępa;
+  fartuch piekarza, wałek. Rozwałkowanie (cała przednia linia),
+  Drugie śniadanie (leczy się + Atak +30%), pas. +15% w przednią
+  linię. Nie sięga tylnej linii – przy bossie potrzebuje Igiełki
+  lub Selenki w drużynie.
+- KMINEK – Zwykły, Zwiadowca, tył. Szarobury; czapka z żołędzia,
+  woreczek przypraw. Pieprz w oczy (cel −35 energii), Mieszanka
+  przypraw (drużyna +20 energii), pas. 10% uniku.
+- GUZIK – Niezwykły, Strażnik, przód. Biało-szary, okrągły; tarcza
+  z guzika, nitka. Przyszyta tarcza (prowokacja + tarcza dla
+  najbardziej rannego), Nić ratunku (leczenie + własna tarcza),
+  pas. z tarczą Obrona +30%. Druga opcja zamiast Bruna.
+- SZAŁWIA – Rzadka, Zielarka, tył. Wianek z szałwii, moździerz.
+  Trucizna na wszystkich (Kolczasty pnącz), leczenie od razu
+  i w czasie (Ożywcza rosa). Słabsza uzdrowicielka niż Rumianka,
+  ale zadaje obrażenia.
+- KAPITAN CYNAMON – Epicki, Wódz, przód. Rudy z wąsami; kapelusz
+  z kory cynamonu, szabla z wykałaczki. Do boju! (drużyna Atak
+  +30%), Szarża (×3 w najsilniejszego z przodu, boss ×6),
+  pas. drużyna zaczyna z +10 energii.
+- SELENKA – Legendarna, Księżycowa czarodziejka, tył. Perłowobiała;
+  płaszcz ze skórki sera w gwiazdki, laska z sierpem księżyca.
+  Promień pełni (×2 + Namierzony), Zaćmienie (wszyscy Zamrożeni),
+  pas. energia dla sojusznika. Najsilniejsza (boss bez Kuźni:
+  92% zamiast 59%) – jak przystało na 1%.
+
+BALANS (node rpg/test/studnia.js 3 – poz. lokacji, Kuźnia 3):
+każda zamiana jednego startowego na nowego wygrywa lokacje 1–8
+w 100%; boss: startowa 100%, z Kminkiem 81%, Guzikiem 99%,
+Szałwią 95%, Cynamonem i Selenką 100%, z Okruszką zamiast
+Igiełki 0% (brak zasięgu na tylnego Mglarza – walka na czas).
+
+DECYZJE UŻYTKOWNICZKI (po grze): wszystko działa; imiona, wygląd
+i role nowych bohaterów pasują (USTALONE). Nowy bohater dołącza na
+poz. 1 (USTALONE) – dogania drużynę w trudniejszych lokacjach,
+a potem pomoże Mysia Szkoła.
+
+ZASADY DLA TESTERÓW ✔ (TYMCZASOWE): w Osadzie przycisk „📖 Zasady gry
+(dla testerów)” – okienko #okZasady w rpg/index.html. Później
+zastąpi je samouczek (decyzja użytkowniczki). Przy zmianie mechaniki
+aktualizuj ten tekst.
+
+ZOSTAJE (następne czaty, po kolei):
+1. (zrobione – patrz decyzje wyżej)
+2. Mysia Szkoła – wydawanie Rezerwy XP (do poziomu 5. najlepszego).
+3. Kramik (nadmiar fragmentów), więcej bohaterów w puli.
+4. Prawdziwi wrogowie i boss pierwszej krainy, grafika Osady i mapy.
+
 ============================================================ KONIEC
 DOKUMENTU ============================================================

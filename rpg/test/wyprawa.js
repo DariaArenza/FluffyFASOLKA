@@ -3,7 +3,7 @@
 //   node rpg/test/wyprawa.js [ile_graczy] [bez_kuzni]
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const ctx = vm.createContext({ console, Math, Object, Map, JSON, localStorage: { getItem: () => null, setItem: () => {} } });
-["00_bohaterowie.js", "01_wrogowie.js", "02_kampania.js", "10_walka.js", "12_umiejetnosci.js", "13_symulacja.js", "15_postep.js"].forEach(f =>
+["00_bohaterowie.js", "01_wrogowie.js", "02_kampania.js", "03_bohaterowie_studnia.js", "10_walka.js", "12_umiejetnosci.js", "12b_umiejetnosci_studnia.js", "13_symulacja.js", "15_postep.js", "16_studnia.js"].forEach(f =>
   vm.runInContext(fs.readFileSync(path.join(__dirname, "..", "js", f), "utf8"), ctx, { filename: f }));
 const a = process.argv.slice(2);
 if (process.env.STROJ) vm.runInContext("Object.assign(RPG_KAMP_STROJ, " + process.env.STROJ + ")", ctx);

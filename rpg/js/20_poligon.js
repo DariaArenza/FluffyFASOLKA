@@ -92,7 +92,7 @@ function pKarty() {
     const el = document.createElement("div"); el.className = "karta";
     el.innerHTML = `<div class="gl"><b>${D.icon}</b>${D.krotko}${P.B.leader === u ? " ★" : ""}</div>
       <div class="pas"><i class="hp"></i><i class="ta"></i></div><div class="pas"><i class="en"></i></div>
-      <button class="um" data-k="1">${D.um[1].nazwa}<br>${D.um[1].koszt}</button>
+      <button class="um" data-k="1">${D.um[1].nazwa}<br>${wKoszt(u, 1)}</button>
       <button class="um" data-k="2">${D.um[2].nazwa}<br>${D.um[2].koszt}</button>`;
     el.querySelectorAll(".um").forEach(b => b.onclick = () => { wZakolejkuj(P.B, u, +b.dataset.k); pKartyOdswiez(); });
     k.appendChild(el);
@@ -111,7 +111,7 @@ function pKartyOdswiez() {
     K.ta.style.height = "2px";
     K.en.style.width = u.en + "%";
     K.um.forEach(b => {
-      const k = +b.dataset.k, got = u.en >= D.um[k].koszt;
+      const k = +b.dataset.k, got = u.en >= wKoszt(u, k);
       // Bez energii nie da się wybrać (świeci tylko gotowa – C2); wybraną można odwołać.
       b.disabled = u.dead || B.over || (!got && u.queued !== k);
       b.classList.toggle("gotowa", got && u.queued !== k);

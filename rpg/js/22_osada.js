@@ -10,18 +10,21 @@ function oEkran(id) {
   if (id === "ekMapa") oMapa();
   if (id === "ekSala") oSala();
   if (id === "ekKuznia") oKuznia();
+  if (id === "ekStudnia") sEkran();
   if (id === "ekWybor") pWybor();
 }
 
-function oFront() { return RPG_BOH_LISTA.filter(id => O.linie[id] === "F").length; }
+function oFront() { return O.druzyna.filter(id => O.linie[id] === "F").length; }
+function oDruzynaOk() { return O.druzyna.length === 5 && oFront() === 2; }
+function oGwiazdki(g) { return "★".repeat(g) + "☆".repeat(5 - g); }
 
 function oOsada() {
   const B = [
     { ik: "🗺️", nm: "Wyprawa", op: "Mapa okolic Osady – " + Object.keys(O.wyg).length + "/" + RPG_LOK.length + " miejsc uwolnionych", go: "ekMapa" },
     { ik: "🛡️", nm: "Sala Bohaterów", op: "Poziomy, ustawienie i lider drużyny", go: "ekSala" },
     { ik: "⚒️", nm: "Kuźnia", op: "Ulepszenia broni i strojów za monety", go: "ekKuznia" },
-    { ik: "🧀", nm: "Serowa Studnia", op: "Przywoływanie nowych bohaterów – wkrótce (zbieraj kryształki)", off: 1 },
-    { ik: "🎓", nm: "Mysia Szkoła", op: "Szkolenie bohaterów z rezerwy – wkrótce", off: 1 },
+    { ik: "🧀", nm: "Serowa Studnia", op: "Przywoływanie nowych bohaterów" + (O.st.darmo ? " – pierwsze za darmo!" : " · " + Object.keys(O.boh).length + " w kolekcji"), go: "ekStudnia" },
+    { ik: "🎓", nm: "Mysia Szkoła", op: "Rezerwa XP: " + O.rez + " – szkolenie wkrótce", off: 1 },
     { ik: "🧪", nm: "Poligon", op: "Walki testowe bez nagród", go: "ekWybor" }
   ];
   const el = $("budynki"); el.innerHTML = "";
@@ -49,12 +52,12 @@ function oMapa() {
 
 // Okienko lokacji: opis, wrogowie, nagrody, prognoza, Walcz.
 function oLokacja(i) {
-  const l = RPG_LOK[i], K = RPG_KAMP_STROJ, ok = oFront() === 2;
+  const l = RPG_LOK[i], K = RPG_KAMP_STROJ, ok = oDruzynaOk();
   $("lokTyt").textContent = l.icon + " " + l.nazwa;
   const xp = K.xpWalka * l.poz * (l.boss ? K.xpBoss : 1), mon = K.monetyWalka * l.poz * (l.boss ? K.monetyBoss : 1);
   $("lokTxt").innerHTML = `<p>${l.opis}</p><p>Poziom lokacji: <b>${l.poz}</b><br>Wrogowie: ${l.sklad.map(e => RPG_WROG[e.t].icon + " " + RPG_WROG[e.t].name).join(", ")}</p>
     <p>Nagroda: ${xp} XP dla każdego bohatera · 🪙 ${mon}${O.wyg[l.id] ? "" : " · 🧀 " + l.kr + " za pierwsze zwycięstwo"}</p>
-    <p id="lokProg" class="prog">${ok ? "Prognoza: liczę…" : "Najpierw ustaw drużynę w Sali Bohaterów (2 z przodu)."}</p>`;
+    <p id="lokProg" class="prog">${ok ? "Prognoza: liczę…" : "Najpierw ustaw drużynę w Sali Bohaterów (5 bohaterów, 2 z przodu)."}</p>`;
   $("btLokWalcz").disabled = !ok;
   $("btLokWalcz").onclick = () => { $("okLok").hidden = true; P.lok = i; pStart(); };
   $("okLok").hidden = false;
@@ -69,37 +72,68 @@ function oNagrodaTekst(R) {
   const L = [];
   if (R.monety || R.kr) L.push("Nagroda: 🪙 +" + R.monety + (R.kr ? "  🧀 +" + R.kr + " (pierwsze zwycięstwo!)" : ""));
   else L.push("Bez monet – ale drużyna trochę się nauczyła.");
-  RPG_BOH_LISTA.forEach(id => {
+  Object.keys(R.xp).forEach(id => {
     const x = R.xp[id], h = O.boh[id];
     L.push((RPG_BOH[id].krotko + "          ").slice(0, 10) + ("+" + x.xp + " XP").padStart(9) + "  poz. " + h.poz +
       (x.awans ? "  ⬆ awans!" : h.poz >= RPG_KAMP_STROJ.limitPoz ? "  (limit)" : ""));
   });
+  if (R.rez) L.push("🎓 Rezerwa XP +" + R.rez + " (dla Mysiej Szkoły)");
+  if (R.frag) L.push("🧩 " + RPG_BOH[R.frag.id].krotko + ": +" + R.frag.n + " fragm.");
   if (R.nowa) L.push("", "🗺️ Nowe miejsce na mapie: " + R.nowa.nazwa);
   if (R.pierwsza && R.boss) L.push("", "🎉 Okolice Osady uwolnione z mgły!");
   return L;
 }
 
+// Sala: drużyna (5) na górze, reszta kolekcji niżej; linia, lider, ranga za fragmenty.
 function oSala() {
   const el = $("sala"); el.innerHTML = "";
-  RPG_BOH_LISTA.forEach(id => {
-    const D = RPG_BOH[id], h = O.boh[id], m = oMn(O, id), lim = h.poz >= RPG_KAMP_STROJ.limitPoz;
-    const w = document.createElement("div"); w.className = "boh";
-    w.innerHTML = `<span class="ik" style="background:${D.futro}">${D.icon}</span>
-      <span class="nm">${D.name} · <b>poz. ${h.poz}</b><small>${D.rola} · HP ${Math.round(D.hp * m.hp)} · Atak ${Math.round(D.atk * m.atk)} · Obr. ${Math.round(D.def * m.def)}</small>
-      <span class="xp"><i style="width:${lim ? 100 : 100 * h.xp / oXpDo(h.poz)}%"></i></span><small>${lim ? "limit poziomu" : h.xp + " / " + oXpDo(h.poz) + " XP"}</small></span>
-      <button class="bt lin">${O.linie[id] === "F" ? "Przód" : "Tył"}</button>
-      <button class="bt lider${O.lider === id ? " on" : ""}" title="Lider">★</button>`;
-    w.querySelector(".lin").onclick = () => { O.linie[id] = O.linie[id] === "F" ? "B" : "F"; oZapisz(O); oSala(); };
-    w.querySelector(".lider").onclick = () => { O.lider = id; oZapisz(O); oSala(); };
+  const wszy = RPG_WSZYSCY.filter(id => O.boh[id]);
+  const kol = O.druzyna.concat(wszy.filter(id => !O.druzyna.includes(id)));
+  kol.forEach((id, n) => {
+    const D = RPG_BOH[id], h = O.boh[id], m = oMn(O, id), lim = h.poz >= RPG_KAMP_STROJ.limitPoz, wD = O.druzyna.includes(id);
+    if (n === O.druzyna.length && n < kol.length) { const t = document.createElement("h2"); t.textContent = "Rezerwa"; el.appendChild(t); }
+    const kR = sKosztRangi(O, id), Rz = RPG_RZ[D.rz];
+    const w = document.createElement("div"); w.className = "boh" + (wD ? "" : " rez");
+    w.innerHTML = `<span class="ik" style="background:${D.futro};box-shadow:0 0 0 2px ${Rz.kolor}">${D.icon}</span>
+      <span class="nm">${D.name} · <b>poz. ${h.poz}</b> <span class="gw">${oGwiazdki(h.gw)}</span><small>${D.rola} · <span style="color:${Rz.kolor}">${Rz.nazwa}</span> · HP ${Math.round(D.hp * m.hp)} · Atak ${Math.round(D.atk * m.atk)} · Obr. ${Math.round(D.def * m.def)}</small>
+      <span class="xp"><i style="width:${lim ? 100 : 100 * h.xp / oXpDo(h.poz)}%"></i></span><small>${lim ? "limit poziomu" : h.xp + " / " + oXpDo(h.poz) + " XP"} · 🧩 ${h.fr}${kR ? "/" + kR : ""}</small></span>
+      ${kR && h.fr >= kR ? '<button class="bt mal ranga" title="Awans rangi">★+</button>' : ""}
+      <button class="bt mal dru">${wD ? "−" : "+"}</button>
+      ${wD ? `<button class="bt lin">${O.linie[id] === "F" ? "Przód" : "Tył"}</button><button class="bt lider${O.lider === id ? " on" : ""}" title="Lider">★</button>` : ""}`;
+    w.querySelector(".nm").onclick = () => oKarta(id);
+    const rg = w.querySelector(".ranga");
+    if (rg) rg.onclick = () => { const g = O.boh[id].gw + 1; if (sAwansRangi(O, id)) { alert(D.krotko + ": ranga " + oGwiazdki(g) + " – " + sNagrodaRangi(g)); oSala(); } };
+    w.querySelector(".dru").onclick = () => {
+      if (wD) O.druzyna = O.druzyna.filter(x => x !== id);
+      else if (O.druzyna.length < 5) O.druzyna.push(id);
+      else { alert("W drużynie jest już 5 bohaterów – najpierw kogoś zdejmij (−)."); return; }
+      if (!O.druzyna.includes(O.lider) && O.druzyna.length) O.lider = O.druzyna[0];
+      oZapisz(O); oSala();
+    };
+    if (wD) {
+      w.querySelector(".lin").onclick = () => { O.linie[id] = O.linie[id] === "F" ? "B" : "F"; oZapisz(O); oSala(); };
+      w.querySelector(".lider").onclick = () => { O.lider = id; oZapisz(O); oSala(); };
+    }
     el.appendChild(w);
   });
-  const f = oFront();
-  $("salaUwaga").textContent = f === 2 ? "" : "Z przodu musi stać dokładnie 2 bohaterów (teraz: " + f + ").";
+  const f = oFront(), n = O.druzyna.length;
+  $("salaUwaga").textContent = n !== 5 ? "W drużynie musi być 5 bohaterów (teraz: " + n + ")." : f === 2 ? "" : "Z przodu musi stać dokładnie 2 bohaterów (teraz: " + f + ").";
+}
+
+// Karta bohatera (dotknięcie imienia): wygląd, umiejętności, rangi.
+function oKarta(id) {
+  const D = RPG_BOH[id], h = O.boh[id], Rz = RPG_RZ[D.rz];
+  $("kartaTyt").textContent = D.icon + " " + D.name;
+  const um = ["p", 1, 2, "pas", "s"].map(k => `<p><b>${{ p: "Podstawowy", 1: "Umiejętność 1", 2: "Umiejętność 2", pas: "Pasywna", s: "★ Super (lider)" }[k]}: ${D.um[k].nazwa}</b>${D.um[k].koszt ? " (" + D.um[k].koszt + ")" : ""} – ${D.um[k].opis}</p>`).join("");
+  const rangi = [2, 3, 4, 5].map(g => `<li${h && h.gw >= g ? ' class="ma"' : ""}>${oGwiazdki(g)} (${RPG_STUDNIA_STROJ.rangi[g]} 🧩): ${sNagrodaRangi(g)}</li>`).join("");
+  $("kartaTxt").innerHTML = `<p><span style="color:${Rz.kolor}">${Rz.nazwa}</span> · ${D.rola} · ${D.linia === "F" ? "przód" : "tył"} · ${D.kind === "wrecz" ? "wręcz" : "z dystansu"}${D.kamp ? " · tylko z kampanii" : ""}</p>
+    ${D.wyglad ? "<p><i>" + D.wyglad + "</i></p>" : ""}<p>HP ${D.hp} · Atak ${D.atk} · Obrona ${D.def} · Szybkość ${D.spd} · Energia ${D.en}</p>${um}<p><b>Rangi</b></p><ul class="rangi">${rangi}</ul>`;
+  $("okKarta").hidden = false;
 }
 
 function oKuznia() {
   const el = $("kuznia"); el.innerHTML = "";
-  RPG_BOH_LISTA.forEach(id => {
+  O.druzyna.concat(RPG_WSZYSCY.filter(id => O.boh[id] && !O.druzyna.includes(id))).forEach(id => {
     const D = RPG_BOH[id], h = O.boh[id];
     const w = document.createElement("div"); w.className = "boh";
     w.innerHTML = `<span class="ik" style="background:${D.futro}">${D.icon}</span><span class="nm">${D.krotko}<small>${D.rola}</small></span>`;
