@@ -400,8 +400,9 @@ function tdDrawStatic(f) {
         // spoiny płyt i jasny tylny brzeg (w Prozurze deski pokładu – tdPzPlanks, a odcinki „+” i „-” to chodniki – tdPzCarpet; oba w 26h)
         if (pz) (e.k === "+" || e.k === "-" ? tdPzCarpet : tdPzPlanks)(e);
         else for (let d = 12; d < len - 4; d += 24) ctx.fillRect(e.a[0] + Math.sign(dx) * d - 0.8, e.a[1] - 10, 1.6, 17);
+        const rug = pz && (e.k === "+" || e.k === "-") ? 12 : 0; // na chodniku pasek nie wchodzi na schody w rogu
         ctx.fillStyle = e.k === "+" && TDC.pathPL ? TDC.pathPL : e.k === "-" && TDC.pathML ? TDC.pathML : TDC.pathL;
-        ctx.fillRect(Math.min(e.a[0], e.b[0]), e.a[1] - 11.5, Math.abs(dx), 2.5);
+        ctx.fillRect(Math.min(e.a[0], e.b[0]) + rug, e.a[1] - 11.5, Math.abs(dx) - 2 * rug, 2.5);
       } else {
         // stopnie na zejściu
         const y0 = Math.min(e.a[1], e.b[1]),

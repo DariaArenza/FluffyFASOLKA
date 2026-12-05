@@ -297,6 +297,7 @@ function tdDynamic(f) {
     ctx.restore();
   }
   // prądy i bąbelki na aktywnej trasie
+  const pz = TD.L.look === "pz";
   for (const e of tdEdges()) {
     if (!tdEdgeOn(e)) continue;
     if (e.k === "b") {
@@ -316,7 +317,11 @@ function tdDynamic(f) {
         shift = ((T * (fast ? 46 : 22)) % 30) * (fast ? 1 : -1);
       for (let s = 10; s < len - 6; s += 30) {
         const p = (s + shift + len) % len;
-        if (p >= 8 && p <= len - 8) tdChevron(e.a[0] + (dx * p) / len, e.a[1] + (dy * p) / len - 1, ang, 1.2, fast ? "rgba(235,252,255,.85)" : "rgba(214,205,255,.8)");
+        if (p < 8 || p > len - 8) continue;
+        const x = e.a[0] + (dx * p) / len,
+          y = e.a[1] + (dy * p) / len - 1;
+        if (pz) tdPzFlow(x, y, ang, fast); // Prozur: inne znaki niż strzałki zwykłej drogi (26h)
+        else tdChevron(x, y, ang, 1.2, fast ? "rgba(235,252,255,.85)" : "rgba(214,205,255,.8)");
       }
     }
   }

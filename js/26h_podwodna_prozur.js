@@ -789,8 +789,39 @@ function tdPzCarpet(e) {
     xa = Math.min(e.a[0], e.b[0]),
     y = e.a[1] - 1.5; // środek wierzchu drogi (szer. 20)
   ctx.fillStyle = e.k === "-" ? "rgba(170,240,230,.4)" : "rgba(246,160,170,.4)";
-  ctx.fillRect(xa + 2, y - 5.6, len - 4, 0.9);
-  ctx.fillRect(xa + 2, y + 4.7, len - 4, 0.9);
+  ctx.fillRect(xa + 12, y - 5.6, len - 24, 0.9); // bez końców – tam zaczynają się schody
+  ctx.fillRect(xa + 12, y + 4.7, len - 24, 0.9);
+}
+// Znaki prądu na chodnikach Prozura (z tdDynamic w 26c), żeby nie myliły się ze strzałkami zwykłej drogi:
+// „+” podwójna strzałka (szybciej), „-” falka prądu płynąca pod prąd (wolniej)
+function tdPzFlow(x, y, ang, fast) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(ang);
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  if (fast) {
+    ctx.strokeStyle = "rgba(255,240,236,.92)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (const o of [-3.2, 1.8]) {
+      ctx.moveTo(o - 2.6, -3.8);
+      ctx.lineTo(o + 1.2, 0);
+      ctx.lineTo(o - 2.6, 3.8);
+    }
+    ctx.stroke();
+  } else {
+    ctx.strokeStyle = "rgba(214,255,248,.85)";
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    for (const o of [-2.6, 2.6]) {
+      ctx.moveTo(-6, o);
+      ctx.bezierCurveTo(-3, o - 2.6, 0, o + 2.6, 3, o);
+      ctx.quadraticCurveTo(4.5, o - 1.3, 6, o);
+    }
+    ctx.stroke();
+  }
+  ctx.restore();
 }
 // Refleksy światła na piasku (kaustyka): drgające jasne oczka na wierzchu podestów; przy „Mniej ruchu” nieruchome
 function tdPzCaustics(sc) {
