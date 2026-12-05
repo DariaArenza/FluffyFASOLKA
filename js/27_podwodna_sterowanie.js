@@ -263,12 +263,14 @@ function tdMenuInfo() {
   if ($("modesTD")) $("modesTD").style.display = "";
   const won = TDS.won.filter(Boolean).length;
   $("minfo").innerHTML = `<span class="tag">🔱 ${won}/${TD_LEVELS.length} map</span><span class="tag">${ICO.hat}${discCount()}/${HATN}</span>`;
-  $("msec").innerHTML =
+  menuSecSet(
+    "Mapy",
     TD_LEVELS.map((L, i) => {
       const ok = TDS.won[i];
       return `<div class="srow${ok ? " ok" : ""}"><span>${["🪸", "🏛️", "🌊", "🌿", "🐙", "⚓"][i] || "🌊"}</span>${L.name}<b>${ok ? (TDS.perf[i] ? "★" : "✓") : (TDS.best[i] || 0) + "/" + L.waves}</b></div>`;
-    }).join("") +
-    TD_HATS.map((h) => `<div class="srow${HS.disc[h.id] ? " ok" : ""}"><span>🎩</span>${HD[h.id] ? HD[h.id].n : h.id}<b>${HS.disc[h.id] ? "✓" : "–"}</b></div>`).join("");
+    }).join(""),
+  );
+  menuHats(TD_HATS.map((h) => h.id));
   $("mkeys").innerHTML = isTouch
     ? "Dotknij kręgu – zbuduj wieżę · dotknij wieży – ulepsz lub połącz<br>Dotknij myszki w czasie fali – bańka ochronna"
     : "Klik w krąg – wieża · klik w wieżę – ulepsz lub połącz<br>Spacja – start fali · M – bańka · F – szybciej · Esc lub P – menu";
