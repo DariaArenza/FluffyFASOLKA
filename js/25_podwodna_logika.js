@@ -275,6 +275,18 @@ function tdSlow(e, f, time) {
   e.slow = Math.max(e.slow, time);
   e.slowF = Math.min(e.slowF, 1 - (1 - f) * (1 - res));
 }
+// Odrzucenie do tyłu trasy (Gejzer, mistrz Wiru): po każdym chwila odporności, a łącznie stwór może się cofnąć
+// najwyżej o TD_KB_MAX – inaczej mocny Wir/Gejzer ze spowolnieniem trzymał stwory w miejscu bez końca (fala się nie kończyła)
+const TD_KB_MAX = 160;
+function tdKnock(e, d) {
+  if (e.kbImm > 0 || (e.kbSum || 0) >= TD_KB_MAX) return;
+  d = Math.min(d, TD_KB_MAX - (e.kbSum || 0), e.d);
+  e.kbSum = (e.kbSum || 0) + d;
+  e.d -= d;
+  e.seg = 0;
+  tdPosAt(e);
+  e.kbImm = 1.5;
+}
 function tdUpdEnemies(dt) {
   for (const e of TD.enemies) {
     if (e.hp <= 0) continue;
@@ -348,7 +360,7 @@ function tdFire(w) {
     for (const e of list) {
       tdHit(e, dmg, false, false, w);
       tdSlow(e, tdStat(w, "slow"), tdStat(w, "sd"));
-      if (master && e.hp > 0 && !TD_EN[e.t].boss && TD_EN[e.t].lives < 3) (e.d = Math.max(0, e.d - 14)), (e.seg = 0), tdPosAt(e);
+      if (master && e.hp > 0 && !TD_EN[e.t].boss && TD_EN[e.t].lives < 3) tdKnock(e, 14);
     }
     w.anim = 1;
     TD.rings.push({ k: "wir", x: tx, y: ty + 6, r: range, t: 0, max: 0.55 });
@@ -466,7 +478,7 @@ function tdFire(w) {
       tdHit(e, e === target ? dmg : dmg / 2, false, false, w);
       if (e.hp <= 0) continue;
       if (TD_EN[e.t].boss) tdSlow(e, 0.6, 1);
-      else if (!(e.kbImm > 0)) (e.d = Math.max(0, e.d - kb * (TD_EN[e.t].lives >= 3 ? 0.5 : 1))), (e.seg = 0), tdPosAt(e), (e.kbImm = 1.5);
+      else tdKnock(e, kb * (TD_EN[e.t].lives >= 3 ? 0.5 : 1));
     }
     TD.rings.push({ k: "gej", x: target.x, y: target.y, r: master ? 34 : 18, t: 0, max: 0.6 });
     tdFx(target.x, target.y, "#E6F9FF", 10, true);
