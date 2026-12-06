@@ -10,7 +10,7 @@
 - Nazwa: **„No outline”**, id `2c40966d-43af-45f2-a739-dadd737808f7`, recraftv4_1_vector.
 - Zrobiony z 2 obrazków białej myszy (płaskie, bez konturu, cienie w kolorze). Obrazki użytkowniczka ma w projekcie Recrafta.
 - Styl jest publiczny – prywatnego nie da się zrobić na planie darmowym (próba przez API odrzucona).
-- Przed użyciem grafik w wydanej grze sprawdzić prawa do obrazków na planie darmowym (prawdopodobnie potrzebny płatny plan).
+- Prawa do obrazków z planu darmowego – sprawdzić w regulaminie Recrafta przed wydaniem gry.
 
 ## Koszty (plan Free: 30 kredytów dziennie)
 - 1 obrazek = ok. 2 kredyty (raster) / 4 kredyty (wektor, także ze stylem).
@@ -33,6 +33,12 @@ Brave but sweet, cozy fantasy RPG game character, plain light background.
 - v2 (prompt z sekcji wyżej): tarcza dobra (duża pokrywka), ale na głowie czapka z daszkiem zamiast naparstka.
 - v3: prawdziwy naparstek z dołkami – działa dopisek: „a tall rounded metal cylinder covered with rows of small round dimples, straight bottom edge, no brim, no visor, ears stick out beside it”. Tarcza OK, szalik powiewa.
 - Najlepsza: v3. Do poprawy ewentualnie: naparstek mógłby być trochę mniejszy/niżej na głowie.
+
+- Poprawka v3 (za darmo, w kodzie): szara obręcz naparstka wchodziła na ucho – zamaskowana kształtem ucha. Plik: `bruno_v3.svg`.
+- Pobieranie: środowisko ma dopuszczone img.recraft.ai i mcp.recraft.ai, więc SVG można ściągać bez eksportu w aplikacji (eksport kosztuje kredyty).
+
+## Ustalenie: tylko plan darmowy
+Użytkowniczka (6.12): nic nie kupujemy w Recrafcie, działamy na free do odwołania.
 
 ## Następny krok
 1. Poprawiony Bruno (styl „No outline”).
