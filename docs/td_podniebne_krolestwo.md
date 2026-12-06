@@ -42,7 +42,7 @@ Opis referencji:
 | `td/js/24…27*.js` | kopia silnika Podwodnej twierdzy (opis plików: `docs/mapa/podwodna.md`). Zmiany względem Fasolki: zapis w `lbd_td`, `lbd_td_tip`, `lbd_td_pow` (nigdy `fasolka_…`), karty map bez czapek |
 | `td/js/99_start.js` | pętla, dotyk → `tdTap`, klawisze → `tdKey` |
 Nie skopiowane: `js/45` (okienko stworów), `js/56` (borsuk-nurek), dźwięki `js/07`.
-2. **Ekran poziomy** (640×360, jak w `docs/projekt_nowy_td.md`) – przestawić silnik z pionu 360×640 na poziom; **mapa nieco większa niż ekran w obie strony** („nie aż tak duża jak wcześniej, ale w kwadracie” – mniejsza niż dawne 3 ekrany szerokości), przesuwana palcem w poziomie i w pionie (prośba użytkowniczki 6.12.2026). Do potwierdzenia wymiar: ok. 960×540 (1,5 ekranu w obie strony) albo kwadrat ok. 720×720. Pierwsza mapa: nowa droga wg referencji (wejście lewy środek, wyjście prawy dół, droga wężem na 2–3 poziomach), kręgi przy drodze + 4–5 wysepek „+”.
+2. **Ekran poziomy** (640×360, jak w `docs/projekt_nowy_td.md`) – przestawić silnik z pionu 360×640 na poziom; **mapa nieco większa niż ekran w obie strony** („nie aż tak duża jak wcześniej, ale w kwadracie” – mniejsza niż dawne 3 ekrany szerokości), przesuwana palcem w poziomie i w pionie (prośba użytkowniczki 6.12.2026). **Wymiar mapy: 960×540** (1,5 ekranu w obie strony, proporcja jak ekran) – wybrane 6.12.2026. Pierwsza mapa: nowa droga wg referencji (wejście lewy środek, wyjście prawy dół, droga wężem na 2–3 poziomach), kręgi przy drodze + 4–5 wysepek „+”.
 3. Wygląd nieba: paleta, wyspy trawa/lawenda, chmury w tle, morze chmur u dołu.
 4. Ozdoby w kompozycjach (nie losowo): portale, łuk z kryształem, drzewa, kwiaty, wiatraczki, wodospady.
 5. Dopiero potem: własne wieże lokacji (5), zwrotnice, kampania.
