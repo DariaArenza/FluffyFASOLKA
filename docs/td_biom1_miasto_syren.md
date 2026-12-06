@@ -268,5 +268,5 @@ Osobna gra, zwykłe skrypty ładowane po kolei z `td/index.html` (jak w Fasolce)
 | `js/30_kamera_hud.js` | kamera (przesuwanie w obu kierunkach, bezwładność), stuknięcia (zwrotnica, pole), mała minimapa w prawym dolnym rogu, HUD |
 | `js/99_start.js` | start, dopasowanie ekranu (wysokość widoku zawsze 360), tło z paralaksą, pętla |
 
-Tła (2000×676, od użytkowniczki 6.12.2026): 1 Rynek (plac z mozaiką), 2 Ogrody (wodospady i korale), 3 Kanały (mosty), 4 Amfiteatr, 5 Pałac.
+Tła (2000×1085, od użytkowniczki 6.12.2026, druga wersja): 1 Rynek (plac z mozaiką muszli i straganami), 2 Ogrody (baseny, wodospady, korale), 3 Kanały (most z muszlą), 4 Amfiteatr (ruiny, posąg syreny z trójzębem), 5 Pałac (Koncha, syreny w niszach).
 Na razie bez wież i wrogów – następny krok.
