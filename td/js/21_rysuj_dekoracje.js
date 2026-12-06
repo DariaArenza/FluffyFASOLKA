@@ -144,7 +144,7 @@ function rysujBrame(c, M) {
   rysujKoral(c, 34, y - 84, 4, 0.9);
 }
 
-// Ciemne sylwetki wodorostów i korali na samym dole i w rogach mapy (jak ramka na referencji).
+// Ciemne sylwetki wodorostów i korali na samym dole mapy (jak ramka na referencji).
 function rysujPierwszyPlan(c, M) {
   c.fillStyle = 'rgba(22,16,70,0.88)';
   const dol = M.wys;
@@ -156,12 +156,6 @@ function rysujPierwszyPlan(c, M) {
       const bx = x + 8, by = dol - h + 6;
       c.beginPath(); c.moveTo(bx, dol); c.lineTo(bx, by - 18); c.moveTo(bx, by - 6); c.lineTo(bx - 10, by - 18); c.moveTo(bx, by - 10); c.lineTo(bx + 9, by - 22); c.stroke();
     }
-  }
-  // wodorosty w lewym górnym rogu
-  for (let k = 0; k < 3; k++) {
-    c.beginPath(); c.moveTo(-4, 40 + k * 26);
-    for (let t = 0; t <= 1.001; t += 0.1) c.lineTo(t * (36 - k * 8), 40 + k * 26 - Math.sin(t * 3) * 14 - t * 10);
-    c.lineTo(-4, 52 + k * 26); c.fill();
   }
 }
 

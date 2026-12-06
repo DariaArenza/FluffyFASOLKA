@@ -4,38 +4,16 @@
 // strugi wodospadów, strzałki trasy i wir-zwrotnica.
 
 const WARSTWA_SKALA = 2;  // warstwa stała w podwójnej rozdzielczości (ostra na telefonach)
-const URWISKO = 54;       // wysokość urwiska pod płaskowyżem (px)
+const URWISKO = 30;       // wysokość urwiska dna nad kanałem (px)
 const UL_SZER = 42;       // szerokość ulicy (px) – szersza niż pole, żeby trasa zajmowała więcej ekranu
-let LAD = null;           // Path2D – kształt wszystkich płaskowyżów (góra)
+let LAD = null;           // Path2D – kształt dna miasta (wszystko poza kanałami i zatoką)
 let WODOSPADY = [];       // [{x, y, w, h}] – policzone przy budowie warstwy
 
 function naMoscieXY(m, x, y) {
   return m.mosty.some(b => Math.abs(y - (b.y + 0.5) * T) < T * 0.6 && x > b.x1 * T - 6 && x < (b.x2 + 1) * T + 6);
 }
 
-// Kształt lądu: koła wzdłuż ulicy (bez przęseł mostów), pod polami, pod dekoracjami i dodatkowe wyspy.
-function zbudujLad(M) {
-  const m = M.dane, P = new Path2D();
-  const kolko = (x, y, r) => { P.moveTo(x + r, y); P.arc(x, y, r, 0, Math.PI * 2); };
-  const owal = (x, y, rx, ry) => { P.moveTo(x + rx, y); P.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); };
-  let n = 0;
-  for (const o of Object.values(M.odc)) for (let i = 0; i < o.px.length; i += 3) {
-    const [x, y] = o.px[i]; if (naMoscieXY(m, x, y)) continue;
-    kolko(x + (losZ(++n) - 0.5) * 6, y + 5, 32 + losZ(n + 99) * 6);
-  }
-  for (const p of m.pola) kolko((p[0] + 0.5) * T, (p[1] + 0.6) * T, 25);
-  for (const d of m.dekoracje) {
-    const r = DEKO_ROZMIAR[d[0]];
-    owal((d[1] + 0.5 + (r[0] % 2 ? 0 : 0.5)) * T, (d[2] + 0.55) * T, r[0] * T / 2 + 6, 18);
-  }
-  for (const w of m.wyspy) {
-    owal(w[0] * T, w[1] * T, w[2] * T, w[3] * T);
-    for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2; kolko(w[0] * T + Math.cos(a) * w[2] * T * 0.92, w[1] * T + Math.sin(a) * w[3] * T * 0.92, 18 + losZ(k + w[0]) * 14); }
-  }
-  // brama przy wejściu stoi na lądzie
-  owal(14, (m.start[1] + 0.5) * T, 40, 46);
-  return P;
-}
+// Kształt lądu (zbudujLad) i tarasy – 26_tarasy.js
 
 function przesun(P, dy) { const Q = new Path2D(); Q.addPath(P, { a: 1, b: 0, c: 0, d: 1, e: 0, f: dy }); return Q; }
 
@@ -47,6 +25,7 @@ function przygotujWarstwe(M) {
   c.scale(WARSTWA_SKALA, WARSTWA_SKALA);
   const m = M.dane;
   LAD = zbudujLad(M);
+  TARASY = zbudujTarasy(M);
   const zc = c;                                   // główne płótno warstwy
   const l2 = document.createElement('canvas');    // ląd osobno, żeby wyciąć przepaście pod mostami
   l2.width = c2.width; l2.height = c2.height;
@@ -88,29 +67,23 @@ function przygotujWarstwe(M) {
   for (const w of WODOSPADY) rysujWodospad(c, w);
 
   // 3. Góra płaskowyżów: jasny brzeg, płaszczyzna, faktura kamienia
-  c.fillStyle = '#9C91E2'; c.fill(LAD);
-  c.fillStyle = '#6C60C0'; c.fill(przesun(LAD, 3));
+  c.fillStyle = '#6F66B8'; c.fill(LAD);   // dno ciemniejsze i spokojne – ulica ma się od niego odcinać
+  c.fillStyle = '#4E4598'; c.fill(przesun(LAD, 3));
   c.save(); c.clip(LAD);
-  for (let n = 0; n < 420; n++) {   // płyty skalne i rysy
+  for (let n = 0; n < 260; n++) {   // płyty skalne i rysy (delikatne)
     const x = losZ(n * 1.7) * M.szer, y = losZ(n * 2.3 + 1) * M.wys, r = 3 + losZ(n * 5.1) * 6;
-    elipsa(c, x, y, r * 1.5, r * 0.6, losZ(n) > 0.5 ? 'rgba(95,84,186,0.45)' : 'rgba(160,150,236,0.22)');
+    elipsa(c, x, y, r * 1.5, r * 0.6, losZ(n) > 0.5 ? 'rgba(80,70,170,0.3)' : 'rgba(150,140,230,0.12)');
   }
-  for (let n = 0; n < 140; n++) {  // kolorowe kamyczki
+  for (let n = 0; n < 40; n++) {   // kolorowe kamyczki (rzadko)
     const x = losZ(n * 9.1) * M.szer, y = losZ(n * 4.7 + 2) * M.wys;
     kolo(c, x, y, 1.6 + losZ(n) * 1.6, ['#F3A8D2', '#9BE3F0', '#FFE3A1', '#C9B8FF'][n % 4]);
   }
   c.restore();
   przebarwStrefy(c, l2, M);
-  // przepaście pod mostami
-  c.globalCompositeOperation = 'destination-out';
-  for (const b of m.mosty) {
-    const x0 = (b.x1 + 0.6) * T, x1 = (b.x2 + 0.4) * T, yc = (b.y + 0.5) * T;
-    c.beginPath(); c.ellipse((x0 + x1) / 2, yc + 30, (x1 - x0) / 2, 62, 0, 0, Math.PI * 2); c.fill();
-  }
-  c.globalCompositeOperation = 'source-over';
   zc.save(); zc.setTransform(1, 0, 0, 1, 0, 0); zc.drawImage(l2, 0, 0); zc.restore();
   c = zc;
   rysujDrobiazgi(c, M);
+  rysujTarasy(c, M);
 
   // 4. Brama przy wejściu wrogów
   rysujBrame(c, M);
@@ -149,19 +122,19 @@ function przebarwStrefy(c, l2, M) {
   k.setTransform(1, 0, 0, 1, 0, 0);
   k.globalCompositeOperation = 'destination-in'; k.drawImage(l2, 0, 0);
   c.save(); c.setTransform(1, 0, 0, 1, 0, 0);
-  c.globalCompositeOperation = 'hue'; c.globalAlpha = 0.55; c.drawImage(t, 0, 0);
-  c.globalCompositeOperation = 'soft-light'; c.globalAlpha = 0.7; c.drawImage(t, 0, 0);
+  c.globalCompositeOperation = 'hue'; c.globalAlpha = 0.3; c.drawImage(t, 0, 0);
+  c.globalCompositeOperation = 'soft-light'; c.globalAlpha = 0.25; c.drawImage(t, 0, 0);
   c.restore();
 }
 
 // Drobne ozdoby rozsiane po skałach z dala od ulicy: korale, muszelki, rozgwiazdy, kępki kelpu.
 function rysujDrobiazgi(c, M) {
   const S = M.siatka, pom = document.createElement('canvas').getContext('2d');
-  const naLadzie = (x, y) => pom.isPointInPath(LAD, x, y);
+  const naLadzie = (x, y) => pom.isPointInPath(LAD, x, y) && !naTarasie(x, y) && !naTarasie(x, y + 14);
   const wolne = (tx, ty, r) => { for (let y = ty - r; y <= ty + r; y++) for (let x = tx - r; x <= tx + r; x++) if (S[y] && S[y][x] && S[y][x] !== 3) return false; return S[ty] && S[ty][tx] === 0; };
   // 1. Płaskie plamy na ziemi (najniżej w hierarchii): mozaika z muszelek, jaśniejszy piasek, kępki trawy morskiej
   const plamy = [];
-  for (let n = 0; n < 1400 && plamy.length < 46; n++) {
+  for (let n = 0; n < 1400 && plamy.length < 8; n++) {
     const x = losZ(n * 5.7 + 0.3) * M.szer, y = losZ(n * 3.1 + 0.9) * M.wys, tx = Math.floor(x / T), ty = Math.floor(y / T);
     if (!naLadzie(x - 22, y) || !naLadzie(x + 22, y) || !naLadzie(x, y + 12) || !wolne(tx, ty, 1)) continue;
     if (plamy.some(q => Math.hypot(q[0] - x, (q[1] - y) * 1.6) < 70)) continue;
@@ -175,7 +148,7 @@ function rysujDrobiazgi(c, M) {
   }
   // 2. Drobiazgi: korale, rozgwiazdy, muszle z perłą, kryształy, misy z koralem, ławki-muszle, kamyczki
   const lista = [];
-  for (let n = 0; n < 1600 && lista.length < 60; n++) {
+  for (let n = 0; n < 1600 && lista.length < 14; n++) {
     const x = losZ(n * 3.3 + 0.5) * M.szer, y = losZ(n * 7.9 + 0.2) * M.wys;
     if (!naLadzie(x, y) || !naLadzie(x, y + 10) || !wolne(Math.floor(x / T), Math.floor(y / T), 1)) continue;
     if (lista.some(q => Math.abs(q[0] - x) < 26 && Math.abs(q[1] - y) < 18)) continue;
@@ -263,7 +236,8 @@ function rysujUlice(c, M) {
     c.strokeStyle = kol; c.lineWidth = w;
     for (const o of linie) { c.beginPath(); o.px.forEach((p, i) => i ? c.lineTo(p[0], p[1] + (dy || 0)) : c.moveTo(p[0], p[1] + (dy || 0))); c.stroke(); }
   };
-  obrys(UL_SZER + 6, 'rgba(25,15,70,0.35)', 9);   // cień na skale
+  obrys(UL_SZER + 14, 'rgba(22,14,66,0.55)', 4);  // ciemna obwódka – oddziela ulicę od tła
+  obrys(UL_SZER + 6, 'rgba(25,15,70,0.45)', 9);   // cień na skale
   obrys(UL_SZER, '#B98D50', 5);                     // bok płyt
   obrys(UL_SZER, '#F1C463');                        // złoty brzeg
   obrys(UL_SZER - 7, '#FCE9CC');                    // kremowa nawierzchnia

@@ -40,6 +40,8 @@ function rysuj() {
   ctx.save(); ctx.translate(-kam.x, -kam.y);
   rysujGlebie(ctx, MAPA);
   ctx.drawImage(WARSTWA, 0, 0, MAPA.szer, MAPA.wys);
+  rysujRefleksy(ctx, MAPA, kam.x, kam.y, VW, VH);
+  rysujLune(ctx, MAPA);
   rysujWodospadyRuch(ctx);
   rysujStrzalkiTrasy(ctx, MAPA);
   for (const z of MAPA.dane.zwrotnice) rysujZwrotnice(ctx, MAPA, z);
