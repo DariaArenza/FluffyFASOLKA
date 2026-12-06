@@ -282,3 +282,22 @@ Wieże: stawianie, ulepszanie i sprzedaż działają (bez strzelania – wrogów
 
 **Zmiany 6.12.2026 (czat o wyspach) – zwarte miasto zamiast pływających wysp:** jedno dno pod całą mapą, woda tylko w 3 kanałach (pod mostami ulicy y=11 i y=20, między tarasami po lewej i po prawej) i w zatoce u góry (przystań, łódka). Na dnie 11 tarasów z murem, każdy z motywem: Plac Fontanny (rozeta z mozaiki), Ogród Koralowy, Kaplica Muszli, Podwórze przy Bramie, Uliczka Targowa, Skwer z Sadzawką, Szklarnia, Przystań z Latarnią, Świątynia Syren, Ogród Posągów, Taras Pałacu. Budynki z `dekoracje_4` i własne, bez powtórek obok siebie; tylne brzegi tarasów gęsto ozdobione, przednie z balustradą i schodami do ulicy. Usunięty most y=2 (pod nim nie było wody). Po uwadze „oczopląs”: dno ciemniejsze, strefy kolorów i drobnica słabsze, wzory tarasów przygaszone, ulica z ciemną obwódką – najjaśniejsza na mapie. Perłowe pola bez zmian (te same miejsca).
 Sprawdzanie układu: każda dekoracja poza ulicą, polami i miejscem wieży nad polem, bez nakładania się; wysokie ozdoby nie stoją tuż pod ulicą (czubek wchodziłby na ulicę).
+
+## 12. NOWY WZÓR MAPY – „dokładnie to chcę widzieć jako gracz” (6.12.2026, wieczór)
+Tarasy z punktu 11 (prostokątne podesty z murem, zwarte dno) **odrzucone**: „nie podobają mi się te podesty, mapa nie wygląda jak mapa”. Wzór to obrazek wklejony przez użytkowniczkę do czatu – **do wrzucenia jako `docs/ref_miasto_syren/mapa_wzor_wyspy.webp`** – i trzeba go oddać jak najwierniej, w tych proporcjach.
+
+Co widać na wzorze:
+- **Głębia:** ciemna, turkusowo-granatowa woda wokół; przy dole świecąca turkusowa woda z falkami; jasnoturkusowe wodospady spadające z wysp do wody; promienie światła z góry; meduzy i rybki w tle; ciemne sylwetki korali i wodorostów w rogach (ramka).
+- **Ląd = organiczne skalne wyspy** (zaokrąglone, nieregularne, jak klocki skały), fioletowe. Wierzch **jednolity fiolet** (bez wzorów, bez kolorowych stref), tylko delikatnie jaśniejsze plamy. **Wysokie urwiska** (ok. 1,5–2 pola), ciemniejszy fiolet, faktura pionowych bloków/słupów skalnych. Wyspy na **różnych wysokościach** (schodkowo), między nimi szczeliny z wodą. Kamienne schody między poziomami.
+- **Ulica złoto-żółta** (miodowa, jaśniejszy środek, ciemniejszy złoty brzeg, drobne gwiazdki/kropki), szeroka ok. 1,2 pola, płynne łuki (wąż), biegnie po wyspach; nad szczelinami **mosty z balustradą i łukami**.
+- **Budynki: mało (ok. 12) i duże** (3–5 pól szerokości), każdy na własnym kawałku skały, wokół dużo pustego fioletu – mapa jest czytelna. Na wzorze (od lewej, od góry): szklarnia pod różowym drzewem koralowym; latarnia-wieża ze sztandarem; brama wejścia z wielką muszlą i dwoma sztandarami (lewy dół, start); akwedukt z bluszczem; pawilon z kopułą; środek: fontanna z muszlą i perłą między dwoma łukami z bluszczem; stragan z perłami; ruiny kolumn; kramik z żaglem-markizą; rotunda ze świecącą perłą; wieżyczka z globusem (obserwatorium); **pałac z Konchą, syrenami i schodami** (prawy górny róg – koniec trasy).
+- **Akcenty:** korale (róż, turkus, pomarańcz, złoto) na brzegach wysp, kryształy (turkus, róż), złote świecące latarnie, sztandary z trójzębem, głazy, rozgwiazdy. Żadnej drobnicy na środku wierzchu.
+- Perłowych pól na wzorze nie ma – zostają nasze kręgi przy ulicy, na skale.
+
+Plan techniczny (nowy czat):
+1. `zbudujLad` (`td/js/26_tarasy.js`): zamiast zwartego dna – wyspy z sumy kół/owali (pas wzdłuż ulicy podzielony na kilka wysp + wyspy pod budynki), szczeliny z wodą tam, gdzie ulica idzie mostem. Wyspy mają poziom (wysokość urwiska) – niższe rysowane wcześniej.
+2. Wyrzucić tarasy (`rysujTarasy`, `MOTYWY`, balustrady, schody tarasów); zostawić łunę (`rysujLune`), refleksy przenieść na wodę.
+3. Urwiska wyższe i ciemniejsze, wierzch jednolity fiolet; strefy kolorów (`przebarwStrefy`) wyłączyć; tło ciemniej-turkusowe + świecąca woda przy dole.
+4. Ulica złoto-żółta (`rysujUlice`), mosty z łukami nad szczelinami.
+5. Dekoracje: ok. 12 dużych budynków wg listy wyżej (większość jest w `22`–`24`, `27`; dopisać: drzewo koralowe, ruiny kolumn, kramik z żaglem, wieżyczka z globusem, schody skalne), korale/kryształy/latarnie na brzegach wysp.
+6. Sprawdzić skrypt układu (dekoracje poza ulicą i polami) i jeden zrzut całej mapy do porównania ze wzorem.
