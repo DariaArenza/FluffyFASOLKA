@@ -27,10 +27,38 @@ const TDUI = {
   violetD: "#7A5CC7",
   warn: "#D0587E",
 };
-// Mapa ma rozmiar 360×640; tdTf() dopasowuje ją do ekranu.
+// Kamera: mapa w skali 1:1 (TD_W×TD_H, np. 960×540), ekran pokazuje jej wycinek; przesuwanie palcem (99_start → tdCamDrag).
+// TD_CAM_T / TD_CAM_B – zapas nad i pod mapą na górny i dolny pasek HUD, żeby dało się odsłonić skraje mapy.
+const TD_CAM_T = 34,
+  TD_CAM_B = 50,
+  TDcam = { x: 0, y: 0 };
+function tdCamClamp() {
+  const x0 = 0,
+    x1 = TD_W - VW,
+    y0 = -TD_CAM_T,
+    y1 = TD_H + TD_CAM_B - VH;
+  TDcam.x = x1 <= x0 ? (x0 + x1) / 2 : Math.max(x0, Math.min(x1, TDcam.x));
+  TDcam.y = y1 <= y0 ? (y0 + y1) / 2 : Math.max(y0, Math.min(y1, TDcam.y));
+}
+// Ustawia widok tak, żeby punkt mapy (x, y) był na środku ekranu (o ile pozwalają brzegi mapy)
+function tdCamTo(x, y) {
+  TDcam.x = x - VW / 2;
+  TDcam.y = y - VH / 2;
+  tdCamClamp();
+}
+function tdCamDrag(dx, dy) {
+  TDcam.x -= dx;
+  TDcam.y -= dy;
+  tdCamClamp();
+}
 function tdTf() {
-  const sc = Math.min(VW / TD_W, VH / TD_H);
-  return { sc, mx: (VW - TD_W * sc) / 2, my: (VH - TD_H * sc) / 2 };
+  if (TD.L) tdCamClamp(); // po obrocie telefonu / zmianie okna
+  return { sc: 1, mx: -TDcam.x, my: -TDcam.y };
+}
+// Widoczny prostokąt mapy (współrzędne mapy) – menu przy kręgu mieści się w nim
+function tdView() {
+  const f = tdTf();
+  return { x0: -f.mx / f.sc, y0: -f.my / f.sc, x1: (VW - f.mx) / f.sc, y1: (VH - f.my) / f.sc };
 }
 
 // ---------- tło ----------
@@ -245,15 +273,15 @@ function tdScene() {
   // Skalne ściany po bokach (jak w lawendowej wieży) – głazy z roślinami tylko tam, gdzie nic nie zasłonią
   const busy = (x, y, dy) =>
     [...K.small, ...K.big].some(([px, py]) => Math.abs(px - x) < 70 && Math.abs(py - y) < dy) ||
-    L.bands.some(([x0, x1, by]) => (x < 180 ? x0 < 4 : x1 > TD_W - 4) && y > by - 70 && y < by + 46);
+    L.bands.some(([x0, x1, by]) => (x < TD_W / 2 ? x0 < 4 : x1 > TD_W - 4) && y > by - 70 && y < by + 46);
   for (const side of ["L", "R"]) {
     const ex = side === "L" ? 0 : TD_W;
-    for (let y = 30 + 20 * r(); y < 620; y += 44 + 34 * r()) {
+    for (let y = 30 + 20 * r(); y < TD_H - 20; y += 44 + 34 * r()) {
       const big = !busy(ex, y, 52);
       sc.rocks[side].push({ y, rad: big ? 9 + 7 * r() : 5 + 3 * r(), k: big ? Math.floor(6 * r()) : -1, s: 0.75 + 0.35 * r(), moss: r() < 0.6 });
     }
     // Liście z pierwszego planu przy krawędzi ekranu
-    for (let y = 70 + 60 * r(); y < 600; y += 110 + 90 * r()) if (!busy(ex, y, 64)) sc.fg.push({ side, y, s: 0.8 + 0.3 * r(), wis: r() < 0.5 });
+    for (let y = 70 + 60 * r(); y < TD_H - 40; y += 110 + 90 * r()) if (!busy(ex, y, 64)) sc.fg.push({ side, y, s: 0.8 + 0.3 * r(), wis: r() < 0.5 });
   }
   // Dno: falisty pas skał z koralami na samym dole mapy
   for (let x = -60; x < TD_W + 60; x += 26 + 30 * r()) sc.floor.push({ x, k: Math.floor(5 * r()), s: 0.8 + 0.5 * r(), c: Math.floor(4 * r()), v: r() });

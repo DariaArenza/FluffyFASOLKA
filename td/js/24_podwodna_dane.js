@@ -1,8 +1,9 @@
 // 24_podwodna_dane.js — Podwodna twierdza (BI=2, tower defense), dane cz. 1: paleta, wieże (15 poziomów: 1–8 w tabelach, 9–15 dopisuje tdExtend), nowe wieże (Rozgwiazda, Muszla syreny, Zatopiony skarbiec), łączenie, wrogowie, miny; mapy i fale – 24b_podwodna_mapy.js
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
-// Mapa jest projektowana w przestrzeni 360×640 i skalowana do ekranu (tdTf w 26_podwodna_wyglad.js).
-const TD_W = 360,
-  TD_H = 640;
+// Wymiar bieżącej mapy: pole w/h w TD_LEVELS (nowe mapy 960×540, stare z Fasolki 360×640) – ustawia tdStart.
+// Mapa w skali 1:1, widok przesuwany palcem (kamera TDcam, tdTf w 26_podwodna_wyglad.js).
+let TD_W = 960,
+  TD_H = 540;
 const TDC = {
   deep: "#1D2C78",
   deep2: "#2B58AE",

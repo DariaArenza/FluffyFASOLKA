@@ -1,6 +1,6 @@
 // 00_baza.js — Little Bean Defense: płótno, skalowanie i zastępniki rzeczy, których silnik TD (skopiowany z Fasolki) używał z innych plików Fasolki.
-// Krok 1 planu (docs/td_podniebne_krolestwo.md): silnik działa jak w Fasolce, w pionie 360×640. Zapis w kluczach "lbd_…" – nigdy "fasolka_…".
-const GAME_VERSION = "lbd-0.1.0";
+// Krok 2 planu (docs/td_podniebne_krolestwo.md): ekran poziomy 640×360, mapa przesuwana palcem (kamera TDcam w 26). Zapis w kluczach "lbd_…" – nigdy "fasolka_…".
+const GAME_VERSION = "lbd-0.2.0";
 const $ = (id) => document.getElementById(id);
 var BI = 2,
   T = 0,
@@ -10,26 +10,30 @@ try {
 } catch (t) {}
 const cv = $("c");
 let ctx = cv.getContext("2d");
-const W = 360;
+// Ekran poziomy: przestrzeń logiczna 640×360 (W×H0), dopasowana do okna; nadmiar okna poszerza widok (VW, VH).
+const W = 640,
+  H0 = 360;
 let S = 1,
-  VW = 360,
-  VH = 640,
+  VW = 640,
+  VH = 360,
   OX = 0,
   dpr = 1,
   GX = 0,
-  GW = 360,
+  GW = 640,
   lastIW = 0,
   lastIH = 0;
-// jak resize() w Fasolce (js/00_podstawy.js), bez przycisków DOM
 function resize() {
   dpr = Math.max(1, Math.min(2, devicePixelRatio || 1));
-  const t = Math.max(200, innerWidth || 360),
-    l = Math.max(300, innerHeight || 640);
+  const t = Math.max(200, innerWidth || 640),
+    l = Math.max(150, innerHeight || 360);
   lastIW = innerWidth;
   lastIH = innerHeight;
-  t / l > 0.62
-    ? ((GW = Math.min(t, (9 * l) / 16)), (S = GW / W), (VW = W), (VH = l / S), (GX = (t - GW) / 2))
-    : ((S = Math.min(t / W, l / 560)), (VW = t / S), (VH = l / S), (GX = 0), (GW = t));
+  // telefon trzymany pionowo: gra i tak w poziomie, tylko mniejsza (pełna szerokość 640)
+  S = Math.min(t / W, l / H0);
+  VW = t / S;
+  VH = l / S;
+  GX = 0;
+  GW = t;
   OX = (VW - W) / 2;
   cv.width = Math.round(t * dpr);
   cv.height = Math.round(l * dpr);

@@ -445,33 +445,47 @@ function tdDrawStatic(f) {
     ctx.globalAlpha = 1;
   }
 }
+// Nieruchoma część mapy rysowana raz do pamięci (cała mapa z zapasem TD_ST_M dookoła), potem tylko kopiowana z przesunięciem kamery.
+// Na czas rysowania VW/VH udają rozmiar tej pamięci, a f – mapę przesuniętą o zapas, więc „brzegi ekranu” to brzegi zapasu.
+const TD_ST_M = 120;
 function tdStatic(f) {
-  const k = S * dpr,
-    W2 = Math.round(VW * k),
-    H2 = Math.round(VH * k),
+  const M = TD_ST_M,
+    cw = TD_W + 2 * M,
+    ch = TD_H + 2 * M,
+    k = Math.min(S * dpr, 2.2, 4096 / cw, 4096 / ch),
+    W2 = Math.round(cw * k),
+    H2 = Math.round(ch * k),
     key = [W2, H2, TD.lv, TD.st.ruins, TD.st.jam, TD.st.alg.join("")].join("|");
   if (TDST.k !== key) {
     TDST.cv = TDST.cv || document.createElement("canvas");
     TDST.cv.width = W2;
     TDST.cv.height = H2;
     // Na chwilę podmieniamy globalny ctx, żeby wszystkie funkcje rysowały do pamięci podręcznej.
-    const main = ctx;
+    const main = ctx,
+      vw = VW,
+      vh = VH,
+      f0 = { sc: 1, mx: M, my: M };
     ctx = TDST.cv.getContext("2d");
     ctx.setTransform(k, 0, 0, k, 0, 0);
-    ctx.translate(f.mx, f.my);
-    ctx.scale(f.sc, f.sc);
+    ctx.translate(M, M);
+    VW = cw;
+    VH = ch;
     try {
-      tdDrawStatic(f);
+      tdDrawStatic(f0);
     } catch (err) {
       console.error(err);
     }
+    VW = vw;
+    VH = vh;
     ctx = main;
     TDST.k = key;
   }
+  // kopiowanie z przesunięciem kamery, wyrównane do pikseli ekranu
+  const px = Math.round((f.mx - M) * S * dpr) / dpr,
+    py = Math.round((f.my - M) * S * dpr) / dpr;
   ctx.save();
   ctx.setTransform(dpr, 0, 0, dpr, GX * dpr, 0);
-  ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(TDST.cv, 0, 0, W2 / dpr, H2 / dpr);
+  ctx.drawImage(TDST.cv, px, py, cw * S, ch * S);
   ctx.restore();
 }
 

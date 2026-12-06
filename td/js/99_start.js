@@ -25,9 +25,54 @@ function loop(t) {
   lbdDraw();
   requestAnimationFrame(loop);
 }
+// Dotyk: krótkie stuknięcie = tdTap (przy puszczeniu palca), przeciągnięcie = przesuwanie mapy (tdCamDrag w 26).
+// Przyciski HUD i menu działają od razu przy dotknięciu, jak wcześniej; mapy nie przesuwa się na ekranie wyboru ani końca gry.
+const DRAG = { id: null, x: 0, y: 0, moved: false };
+function lbdCanDrag() {
+  return TD.L && TD.mode !== "win" && TD.mode !== "lose";
+}
+function lbdOnUi(x, y) {
+  return TDui.some((b) => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h);
+}
 cv.addEventListener("pointerdown", (t) => {
   t.preventDefault();
-  tdTap((t.clientX - GX) / S, t.clientY / S);
+  const x = (t.clientX - GX) / S,
+    y = t.clientY / S;
+  if (!lbdCanDrag() || TD.menu || lbdOnUi(x, y)) return void tdTap(x, y);
+  DRAG.id = t.pointerId;
+  DRAG.x = x;
+  DRAG.y = y;
+  DRAG.sx = x;
+  DRAG.sy = y;
+  DRAG.moved = false;
+  try {
+    cv.setPointerCapture(t.pointerId);
+  } catch (err) {}
 });
+cv.addEventListener("pointermove", (t) => {
+  if (t.pointerId !== DRAG.id) return;
+  const x = (t.clientX - GX) / S,
+    y = t.clientY / S;
+  if (!DRAG.moved && Math.hypot(x - DRAG.sx, y - DRAG.sy) > 8) DRAG.moved = true;
+  if (DRAG.moved && lbdCanDrag()) tdCamDrag(x - DRAG.x, y - DRAG.y);
+  DRAG.x = x;
+  DRAG.y = y;
+});
+function lbdUp(t, cancel) {
+  if (t.pointerId !== DRAG.id) return;
+  DRAG.id = null;
+  if (!cancel && !DRAG.moved) tdTap(DRAG.sx, DRAG.sy);
+}
+cv.addEventListener("pointerup", (t) => lbdUp(t, false));
+cv.addEventListener("pointercancel", (t) => lbdUp(t, true));
+// kółko myszy / gładzik na komputerze też przesuwa mapę
+cv.addEventListener(
+  "wheel",
+  (t) => {
+    t.preventDefault();
+    if (lbdCanDrag()) tdCamDrag(-(t.shiftKey ? t.deltaY : t.deltaX) / S, -(t.shiftKey ? 0 : t.deltaY) / S);
+  },
+  { passive: false }
+);
 addEventListener("keydown", (t) => tdKey(t));
 requestAnimationFrame(loop);

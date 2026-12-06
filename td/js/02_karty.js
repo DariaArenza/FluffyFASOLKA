@@ -276,12 +276,28 @@ const ST_TD = {
 };
 // układ kart w kolumnie pod tabliczką (od y=136 – wyżej po prawej są okrągłe przyciski menu/pauzy); zwraca { x, w, h, gap, top }
 function stLayout(n) {
+  // ekran poziomy (Little Bean Defense): karty w dwóch kolumnach pod nagłówkiem
+  if (VW > VH * 1.2) {
+    const cols = 2,
+      rows = Math.ceil(n / cols),
+      gap = 8,
+      w = Math.min((VW - 24 - gap) / cols, 300),
+      t0 = 98,
+      avail = VH - t0 - 10,
+      h = Math.max(62, Math.min(96, (avail - (rows - 1) * gap) / rows)),
+      total = rows * h + (rows - 1) * gap,
+      x0 = (VW - cols * w - gap) / 2,
+      top = t0 + Math.max(0, (avail - total) / 2);
+    return { x: x0, w, h, gap, top, pos: (i) => [x0 + (i % cols) * (w + gap), top + Math.floor(i / cols) * (h + gap)] };
+  }
   const w = Math.min(VW - 24, 340),
     gap = n > 5 ? 6 : 9,
     t0 = 136,
     avail = VH - t0 - 14,
     // przy 6 i więcej kartach (Podwodna twierdza) karty mogą być niższe, żeby zmieściły się na małym telefonie
     h = Math.max(n > 5 ? 74 : 84, Math.min(112, (avail - (n - 1) * gap) / n)),
-    total = n * h + (n - 1) * gap;
-  return { x: (VW - w) / 2, w, h, gap, top: t0 + Math.max(0, (avail - total) / 2) };
+    total = n * h + (n - 1) * gap,
+    x = (VW - w) / 2,
+    top = t0 + Math.max(0, (avail - total) / 2);
+  return { x, w, h, gap, top, pos: (i) => [x, top + i * (h + gap)] };
 }

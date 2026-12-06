@@ -728,13 +728,13 @@ function tdDrawSelect() {
   const n = TD_LEVELS.length,
     done = TD_LEVELS.filter((_, i) => TDS.won[i]).length,
     nextI = TD_LEVELS.findIndex((_, i) => tdLvOpen(i) && !TDS.won[i]);
-  stHeader("Podwodna twierdza", `Fasolka strzeże kryształu · wygrane ${done}/${n}`, ST_TD, TDF);
+  stHeader("Podniebne Królestwo", `Fasolka strzeże kryształu · wygrane ${done}/${n}`, ST_TD, TDF);
   const Ly = stLayout(n);
   TD_LEVELS.forEach((L, i) => {
-    const y = Ly.top + i * (Ly.h + Ly.gap),
+    const [x, y] = Ly.pos(i),
       open = tdLvOpen(i);
     stCard({
-      x: Ly.x, y, w: Ly.w, h: Ly.h, i, th: ST_TD, F: TDF,
+      x, y, w: Ly.w, h: Ly.h, i, th: ST_TD, F: TDF,
       name: L.name, sub: L.sub, diff: L.diff, best: TDS.best[i] || 0, total: L.waves,
       lock: !open, won: !!TDS.won[i], perf: !!TDS.perf[i], next: i === nextI,
       cheese: L.waves * L.perWave + L.winBonus,
@@ -751,7 +751,7 @@ function tdDrawSelect() {
     });
     if (open)
       TDui.push({
-        x: Ly.x,
+        x,
         y,
         w: Ly.w,
         h: Ly.h,

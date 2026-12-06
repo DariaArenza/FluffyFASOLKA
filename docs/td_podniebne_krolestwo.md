@@ -42,7 +42,18 @@ Opis referencji:
 | `td/js/24…27*.js` | kopia silnika Podwodnej twierdzy (opis plików: `docs/mapa/podwodna.md`). Zmiany względem Fasolki: zapis w `lbd_td`, `lbd_td_tip`, `lbd_td_pow` (nigdy `fasolka_…`), karty map bez czapek |
 | `td/js/99_start.js` | pętla, dotyk → `tdTap`, klawisze → `tdKey` |
 Nie skopiowane: `js/45` (okienko stworów), `js/56` (borsuk-nurek), dźwięki `js/07`.
-2. **Ekran poziomy** (640×360, jak w `docs/projekt_nowy_td.md`) – przestawić silnik z pionu 360×640 na poziom; **mapa nieco większa niż ekran w obie strony** („nie aż tak duża jak wcześniej, ale w kwadracie” – mniejsza niż dawne 3 ekrany szerokości), przesuwana palcem w poziomie i w pionie (prośba użytkowniczki 6.12.2026). **Wymiar mapy: 960×540** (1,5 ekranu w obie strony, proporcja jak ekran) – wybrane 6.12.2026. Pierwsza mapa: nowa droga wg referencji (wejście lewy środek, wyjście prawy dół, droga wężem na 2–3 poziomach), kręgi przy drodze + 4–5 wysepek „+”.
+2. ✅ (6.12.2026) **Ekran poziomy** (640×360, jak w `docs/projekt_nowy_td.md`) – przestawić silnik z pionu 360×640 na poziom; **mapa nieco większa niż ekran w obie strony** („nie aż tak duża jak wcześniej, ale w kwadracie” – mniejsza niż dawne 3 ekrany szerokości), przesuwana palcem w poziomie i w pionie (prośba użytkowniczki 6.12.2026). **Wymiar mapy: 960×540** (1,5 ekranu w obie strony, proporcja jak ekran) – wybrane 6.12.2026. Pierwsza mapa: nowa droga wg referencji (wejście lewy środek, wyjście prawy dół, droga wężem na 2–3 poziomach), kręgi przy drodze + 4–5 wysepek „+”.
+
+### Co zmienił krok 2
+- Ekran: przestrzeń logiczna 640×360 (`W`, `H0` w `td/js/00_baza.js`), nadmiar okna poszerza widok (VW, VH). Na pionowo trzymanym telefonie gra jest w poziomie, tylko mniejsza.
+- Mapa w skali 1:1. Wymiar z pól `w`/`h` mapy w `TD_LEVELS` (domyślnie 360×640 – stare mapy z Fasolki nadal działają, wąskie, przesuwane w pionie); `TD_W`/`TD_H` (`24`) to teraz zmienne ustawiane w `tdStart`.
+- Kamera `TDcam` i funkcje `tdCamClamp`, `tdCamTo`, `tdCamDrag`, `tdView` (widoczny wycinek mapy) w `26_podwodna_wyglad.js`; `tdTf()` zwraca przesunięcie kamery (sc = 1). Zapas nad/pod mapą na paski HUD: `TD_CAM_T` = 34, `TD_CAM_B` = 50. Start mapy – widok przy bramie wejścia.
+- Warstwa stała (`tdStatic` w `26a`) rysowana raz dla całej mapy z zapasem `TD_ST_M` = 120 i kopiowana z przesunięciem kamery.
+- Dotyk (`td/js/99_start.js`): stuknięcie = `tdTap` przy puszczeniu palca, przeciągnięcie ponad 8 px = przesuwanie mapy; przyciski HUD i otwarte menu działają od razu przy dotknięciu. Kółko myszy też przesuwa mapę.
+- Menu przy kręgu (`tdArc` w `27`) mieści się w widocznym wycinku, nie w całej mapie.
+- Wybór mapy w poziomie: karty w dwóch kolumnach (`stLayout` w `02_karty.js`, pole `pos(i)`); nagłówek „Podniebne Królestwo”.
+- Mapa 1 „Podniebne wyspy” (`id: "niebo1"`, zastąpiła Rafę na miejscu 0; wygląd wciąż podwodny – paleta 0): wejście po lewej (26, 270) → schody w górę → górny poziom y = 130 w prawo → w dół → środkowy y = 270 w lewo → w dół → dolny y = 410 w prawo do bazy (870, 410), myszka (928, 410). 13 kręgów na wysepkach między poziomami (5 + 4 + 3 pod dolnym + 1 przy wejściu). Pas nad górnym poziomem (y < 100) zostawiony na ozdoby z kroku 4 (łuk z kryształem, balon). Trasa ok. 2250 px (Rafa ok. 1540) – balans fal do sprawdzenia symulacją przy kroku 5.
+
 3. Wygląd nieba: paleta, wyspy trawa/lawenda, chmury w tle, morze chmur u dołu.
 4. Ozdoby w kompozycjach (nie losowo): portale, łuk z kryształem, drzewa, kwiaty, wiatraczki, wodospady.
 5. Dopiero potem: własne wieże lokacji (5), zwrotnice, kampania.

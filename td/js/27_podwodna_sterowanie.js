@@ -35,19 +35,20 @@ function tdTowerStats(k, lv) {
 }
 // Pozycje n przycisków na łuku nad (albo pod, przy górnej krawędzi) kręgiem; cały łuk przesuwa się, żeby zmieścić się na ekranie
 function tdArc(x, y, n) {
-  const flip = y < 170 ? -1 : 1,
+  const V = tdView(), // widoczny wycinek mapy (kamera)
+    flip = y - V.y0 < (n > 4 ? 150 : 110) ? -1 : 1,
     rad = n > 4 ? 60 : n > 3 ? 50 : 46,
     angles = { 1: [-90], 2: [-125, -55], 3: [-150, -90, -30], 4: [-160, -113, -67, -20], 5: [-174, -132, -90, -48, -6] }[Math.min(n, 4)],
     // więcej niż 4 przyciski (menu budowy): wewnętrzny łuk 4 przycisków i zewnętrzny z resztą
     outer = n > 4 ? { 1: [-90], 2: [-120, -60], 3: [-140, -90, -40], 4: [-152, -114, -66, -28] }[n - 4] : [];
   const at = (deg, r) => {
     const a = (deg * Math.PI) / 180;
-    return [x + r * Math.cos(a), Math.max(34, Math.min(TD_H - 40, y - 10 + r * Math.sin(a) * flip))];
+    return [x + r * Math.cos(a), Math.max(V.y0 + 40, Math.min(V.y1 - 64, y - 10 + r * Math.sin(a) * flip))];
   };
   const pos = [...angles.map((d) => at(d, n > 4 ? 50 : rad)), ...outer.map((d) => at(d, 98))];
   const lo = Math.min(...pos.map((p) => p[0])),
     hi = Math.max(...pos.map((p) => p[0])),
-    shift = lo < 22 ? 22 - lo : hi > TD_W - 22 ? TD_W - 22 - hi : 0;
+    shift = lo < V.x0 + 22 ? V.x0 + 22 - lo : hi > V.x1 - 22 ? V.x1 - 22 - hi : 0;
   return pos.map(([px, py]) => [px + shift, py]);
 }
 // Otwiera menu: kind = pad / tower / alg / jam / ruins / mine. Menu z jedną akcją ma ukrytą opcję wybraną od razu.

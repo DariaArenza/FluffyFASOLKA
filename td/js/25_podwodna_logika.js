@@ -39,6 +39,9 @@ function tdPosAt(e) {
 // ---------- start, pomocnicze ----------
 function tdStart(levelIndex) {
   const L = TD_LEVELS[levelIndex];
+  TD_W = L.w || 360;
+  TD_H = L.h || 640;
+  TDST.k = ""; // nowa mapa – przerysuj warstwę stałą
   tdPal(levelIndex);
   TD = {
     mode: "build",
@@ -79,6 +82,7 @@ function tdStart(levelIndex) {
     seenTip = !!localStorage.getItem("lbd_td_tip");
     localStorage.setItem("lbd_td_tip", "1");
   } catch (err) {}
+  tdCamTo(L.gate[0], L.gate[1]); // widok zaczyna się przy wejściu wrogów
   tdVendPlan(); // borsuk-nurek w jednej z przerw (56)
   tdSfx("start");
   rapTd("start");
