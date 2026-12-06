@@ -394,3 +394,4 @@ Obrazek: `docs/td_mapa1_k1_szkic.png` (1 kratka = 1 pole). Trasa: wejście w lew
 - Budynki ogrodu schodkowo, nie w linii: szklarnia y=2, akwedukt y=4 (na wysunięciu lądu), kaplica y=3.
 - Tło (malowany obraz) – najpierw omyłkowo krycie 20%, poprawione niżej.
 - Tło ostatecznie: spód jednolity ciemny granat `#0A1838` (bez gradientu wody i welonu), malowany obraz na 20% krycia (`TLO_KRYCIE = 0.2`), bez jasnej mgły u góry głębi (`rysujGlebie`).
+- Tło ostre (bez rozmycia `tloRozmyte`) i bez skośnych promieni w `rysujGlebie` – rozmyte kolumny placu i promienie wyglądały jak szare słupy.

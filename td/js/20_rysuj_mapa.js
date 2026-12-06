@@ -256,7 +256,7 @@ function rysujGlebie(c, M) {
   gm.addColorStop(0, 'rgba(170,225,250,0)'); gm.addColorStop(0.45, 'rgba(150,210,240,0)');   // bez jasnej (szarej) mgły
   gm.addColorStop(0.65, 'rgba(8,20,60,0)'); gm.addColorStop(1, 'rgba(8,20,60,0.32)');
   c.fillStyle = gm; c.fillRect(0, 0, M.szer, M.wys);
-  for (let k = 0; k < 5; k++) {
+  for (let k = 0; k < 0; k++) {   // skośne promienie – wyłączone (6.12.2026: wyglądały jak szare kolumny)
     const x = 120 + k * 260 + Math.sin(czas * 0.2 + k) * 30, a = 0.05 + 0.03 * Math.sin(czas * 0.5 + k * 2);
     c.fillStyle = `rgba(190,240,255,${a})`;
     c.beginPath(); c.moveTo(x, -10); c.lineTo(x + 70, -10); c.lineTo(x + 230, M.wys); c.lineTo(x + 120, M.wys); c.fill();

@@ -34,7 +34,8 @@ function rysujTlo(c) {
   const s = Math.max(potrzW / tloObraz.naturalWidth, potrzH / tloObraz.naturalHeight);
   const iw = tloObraz.naturalWidth * s, ih = tloObraz.naturalHeight * s;
   c.globalAlpha = TLO_KRYCIE;
-  c.drawImage(tloRozmyte || tloObraz, -(iw - potrzW) / 2 - kam.x * TLO_PARALAKSA, -(ih - potrzH) / 2 - kam.y * TLO_PARALAKSA, iw, ih);
+  c.drawImage(tloObraz,   // ostry obraz (6.12.2026: rozmyty dawał szare kolumny zamiast placu)
+     -(iw - potrzW) / 2 - kam.x * TLO_PARALAKSA, -(ih - potrzH) / 2 - kam.y * TLO_PARALAKSA, iw, ih);
   c.globalAlpha = 1;
 }
 
