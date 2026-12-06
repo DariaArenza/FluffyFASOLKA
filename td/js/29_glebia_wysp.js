@@ -133,8 +133,8 @@ function rysujWidokTla(c, M) {
     for (let x = -40, n = ziarno; x < M.szer + 60; n++) {
       const r = losZ(n), y = M.wys * (0.42 + losZ(n * 2.1) * 0.3), w = (60 + losZ(n * 3.3) * 70) * s;
       if (r < 0.4) {          // wieża z kopułą
-        const h = (120 + losZ(n * 5) * 140) * s;
-        c.fillRect(x + w * 0.3, y - h, w * 0.4, h + M.wys);
+        const h = (70 + losZ(n * 5) * 70) * s;
+        c.fillRect(x + w * 0.22, y - h, w * 0.56, h + M.wys);
         c.beginPath(); c.ellipse(x + w * 0.5, y - h, w * 0.26, w * 0.3, 0, Math.PI, 0); c.fill();
         c.fillRect(x + w * 0.48, y - h - w * 0.5, 3, w * 0.25);
       } else if (r < 0.65) {  // łuk akweduktu
@@ -142,11 +142,10 @@ function rysujWidokTla(c, M) {
         c.beginPath(); c.rect(x, y - h, w * 1.6, M.wys);
         c.moveTo(x + w * 0.3, M.wys); c.lineTo(x + w * 0.3, y - h * 0.45); c.quadraticCurveTo(x + w * 0.8, y - h * 0.95, x + w * 1.3, y - h * 0.45); c.lineTo(x + w * 1.3, M.wys);
         c.fill('evenodd');
-      } else {                // olbrzymi wodorost
-        const h = (200 + losZ(n * 9) * 160) * s; c.lineWidth = 7 * s;
-        c.beginPath(); c.moveTo(x + w / 2, M.wys);
-        for (let t = 1; t <= 10; t++) c.lineTo(x + w / 2 + Math.sin(t * 0.8 + n) * 12, M.wys - t * h / 10 - (M.wys - y));
-        c.stroke();
+      } else {                // podwodne wzgórze z kopułkami (zamiast pionowych wodorostów)
+        const h = (50 + losZ(n * 9) * 40) * s;
+        c.beginPath(); c.ellipse(x + w * 0.8, y, w * 0.9, h, 0, Math.PI, 0); c.fill(); c.fillRect(x - w * 0.1, y, w * 1.8, M.wys);
+        c.beginPath(); c.ellipse(x + w * 0.5, y - h * 0.8, w * 0.2, w * 0.22, 0, Math.PI, 0); c.fill();
       }
       x += w * (r < 0.65 && r >= 0.4 ? 1.8 : 1.1) + 30 + losZ(n * 4.4) * 90;
     }
@@ -158,7 +157,7 @@ function rysujWidokTla(c, M) {
 function rysujZwisy(c, W) {
   const m = MAPA.dane;
   for (let x = W.x0 + 12, n = 0; x < W.x1 - 12; x += 14 + losZ(n + W.x0) * 22, n++) {
-    if (losZ(n * 2.7 + W.x0) < 0.88) continue;
+    if (losZ(n * 2.7 + W.x0) < 0.94) continue;
     let y = W.dol + 4; while (y > W.dol - 6 * T && !_pomW.isPointInPath(W.P, x, y)) y -= 2;
     if (y <= W.dol - 6 * T || przyMoscie(MAPA, x, y, 10) || przyWodospadzie(MAPA, x, y, 14)) continue;
     // sam brzeg: ma być kamień po bokach (żeby nie zwisało w powietrzu)

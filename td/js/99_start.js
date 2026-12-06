@@ -4,6 +4,14 @@ const MAPA = zbudujMape(MAPA1);
 let WARSTWA = null;
 const tloObraz = new Image();
 tloObraz.src = MAPA.dane.tlo;
+// tło rozmyte raz po wczytaniu: kolumny i promienie z obrazu nie robią pionowych pasów w wodzie, zostaje miękka mgła
+let tloRozmyte = null;
+tloObraz.onload = () => {
+  const s = 0.5, k = document.createElement('canvas');
+  k.width = Math.round(tloObraz.naturalWidth * s); k.height = Math.round(tloObraz.naturalHeight * s);
+  const c = k.getContext('2d'); c.filter = 'blur(7px)'; c.drawImage(tloObraz, 0, 0, k.width, k.height);
+  tloRozmyte = k;
+};
 
 function dopasujEkran() {
   const dpr = Math.min(window.devicePixelRatio || 1, 3);
@@ -28,7 +36,7 @@ function rysujTlo(c) {
   const s = Math.max(potrzW / tloObraz.naturalWidth, potrzH / tloObraz.naturalHeight);
   const iw = tloObraz.naturalWidth * s, ih = tloObraz.naturalHeight * s;
   c.globalAlpha = TLO_KRYCIE;
-  c.drawImage(tloObraz, -(iw - potrzW) / 2 - kam.x * TLO_PARALAKSA, -(ih - potrzH) / 2 - kam.y * TLO_PARALAKSA, iw, ih);
+  c.drawImage(tloRozmyte || tloObraz, -(iw - potrzW) / 2 - kam.x * TLO_PARALAKSA, -(ih - potrzH) / 2 - kam.y * TLO_PARALAKSA, iw, ih);
   c.globalAlpha = 1;
   // ciemny turkusowo-granatowy welon jak na wzorze mapy
   c.fillStyle = 'rgba(14,52,96,0.45)'; c.fillRect(0, 0, VW, VH);

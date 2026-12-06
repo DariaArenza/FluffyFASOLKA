@@ -51,6 +51,7 @@ function rysujWyspy(c, M) {
     rysujWyspe(c, W);
     rysujMech(c, W);
     rysujZwisy(c, W);
+    mglaWyspy(c, W, M);
     for (const wd of M.dane.wodospady) {   // wodospady tej wyspy – zaraz po niej, przed wyspami z przodu
       const x = wd[0] * T; let y = wd[1] * T;
       if (!_pomW.isPointInPath(W.P, x, y)) continue;
@@ -59,6 +60,15 @@ function rysujWyspy(c, M) {
       WODOSPADY.push(w); rysujWodospad(c, w); rysujOczkoWodospadu(c, w);
     }
   }
+}
+
+// Przestrzenność: wyspy dalej (wyżej na mapie) giną we mgle w kolorze wody, te z przodu zostają nasycone.
+// Mgła tylko na skale (wierzch + urwisko) – budynki i ulica rysowane później zostają wyraźne.
+function mglaWyspy(c, W, M) {
+  const t = clamp(1 - (W.dol - 4 * T) / (M.wys - 8 * T), 0, 1);
+  if (t < 0.02) return;
+  const bryla = new Path2D(); for (let dy = 0; dy <= W.w.h; dy += 3) bryla.addPath(przesun(W.P, dy));
+  c.fillStyle = `rgba(120,196,232,${(0.2 * t).toFixed(3)})`; c.fill(bryla);
 }
 
 function rysujWyspe(c, W) {
@@ -75,24 +85,23 @@ function rysujWyspe(c, W) {
     c.fillStyle = `rgb(${lerp(86, 32, t) | 0},${lerp(70, 26, t) | 0},${lerp(168, 84, t) | 0})`;
     c.fill(przesun(P, dy));
   }
-  // faktura jak na wzorze: duże, zaokrąglone bloki skalne (jaśniejsza lewa ściana, ciemna prawa, jasny daszek)
+  // faktura: poziome warstwy skały z szerokimi, zaokrąglonymi głazami (cegiełkowo przesunięte rzędy) –
+  // bez szczelin przez całą wysokość, żeby urwisko nie było „w pionowe paski”
   c.save();
   const sciana = new Path2D(); for (let dy = 2; dy <= h; dy += 3) sciana.addPath(P, { a: 1, b: 0, c: 0, d: 1, e: 0, f: dy });
   c.clip(sciana);
   const y0 = W.dol - Math.max(...W.w.k.map(k => k[3] * 2)) * T - 4, yk = W.dol + h + 6;
-  for (let x = W.x0, n = 0; x < W.x1; n++) {
-    const bw = 16 + losZ(n + W.x0) * 16;
-    for (let yy = y0 - losZ(n * 5.1) * 26, m = 0; yy < yk; m++) {
-      const bh = 26 + losZ(n * 7 + m + W.x0) * 30, r = losZ(n * 3.7 + m * 1.3 + W.x0);
-      c.fillStyle = r > 0.66 ? 'rgba(150,132,232,0.08)' : r < 0.28 ? 'rgba(16,10,56,0.12)' : 'rgba(70,56,150,0.06)';
-      rr(c, x + 1.5, yy + 1.5, bw - 3, bh - 3, 7); c.fill();
-      c.fillStyle = 'rgba(170,156,245,0.09)'; rr(c, x + 3, yy + 2, bw * 0.38, bh - 6, 5); c.fill();   // jasna lewa ściana
-      c.fillStyle = 'rgba(12,8,44,0.12)'; rr(c, x + bw * 0.7, yy + 3, bw * 0.28, bh - 6, 5); c.fill(); // cień z prawej
-      c.fillStyle = 'rgba(185,172,250,0.1)'; rr(c, x + 4, yy + 2, bw - 8, 2.2, 1); c.fill();      // daszek
-      yy += bh;
+  for (let yy = y0, m = 0; yy < yk; m++) {
+    const bh = 13 + losZ(m * 3.1 + W.x0) * 7;
+    for (let x = W.x0 - losZ(m * 1.7 + W.x0) * 40, n = 0; x < W.x1; n++) {
+      const bw = 34 + losZ(n * 2.3 + m * 5.7 + W.x0) * 40, r = losZ(n * 3.7 + m * 1.3 + W.x0);
+      c.fillStyle = r > 0.66 ? 'rgba(150,132,232,0.07)' : r < 0.3 ? 'rgba(16,10,56,0.1)' : 'rgba(70,56,150,0.05)';
+      rr(c, x + 2, yy + 1.5, bw - 4, bh - 3, 6); c.fill();
+      c.fillStyle = 'rgba(185,172,250,0.09)'; rr(c, x + 6, yy + 2, bw - 12, 2, 1); c.fill();      // jasny daszek głazu
+      c.fillStyle = 'rgba(12,8,44,0.1)'; rr(c, x + 4, yy + bh - 4.5, bw - 8, 2.5, 1); c.fill();  // cień pod głazem
+      x += bw;
     }
-    c.fillStyle = 'rgba(14,8,50,0.22)'; c.fillRect(x, y0 - 30, 1.2, yk - y0 + 30);   // szczelina między blokami
-    x += bw;
+    yy += bh;
   }
   // dół urwiska ciemniejszy (głębia przy wodzie)
   const gd = c.createLinearGradient(0, W.dol, 0, W.dol + h);
