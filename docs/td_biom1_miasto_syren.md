@@ -371,3 +371,10 @@ Uwagi użytkowniczki: „nie ma kompozycji ozdób – wszystko wygląda jakby by
 - K2 budynki w zakrętach, większe, każdy jako scena.
 - K3 ozdoby ułożone ręcznie, usunięcie losowania.
 - K4 refleksy świetlne z przodu i głębia z tyłu.
+
+### 13a. K1 – szkic trasy wężem (6.12.2026, czeka na akceptację)
+Obrazek: `docs/td_mapa1_k1_szkic.png` (1 kratka = 1 pole). Trasa: wejście w lewym dole → 3 przejścia przez całą szerokość (dół w prawo y=19, środek w lewo y=13, góra w prawo y=7) → pałac w prawym górnym rogu.
+- `wejscie: [0,19]→[35,19]→[35,13]→[4,13]→[4,7]→[18,7]`; zwrotnica [18,7] tuż przed placem: `krotka [18,7]→[29,7]` pod fontanną, `dluga [18,7]→[18,3]→[29,3]→[29,7]` wokół fontanny; `koniec [29,7]→[36,7]`. Długość 110 / 118 pól (było 48 / 58).
+- Ląd = pasy po 2 pola z każdej strony ulicy; woda tylko w szczelinach (rzędy 10 i 16, rząd 4 po lewej) – w szczelinach podesty z polami, 2 mosty na zakrętach (x=35 i x=4). Dół (rzędy 22–23) = pierwszy plan z refleksami.
+- 14 pól; budynki w zakrętach: brama (start), latarnia (prawy zakręt), świątynia (lewy zakręt, częściowo za krawędzią), obserwatorium, fontanna w pętli zwrotnicy, pałac w prawym górnym rogu; w środku pasów rotunda, stragan, ruiny; u góry szklarnia i akwedukt.
+- Do sprawdzenia przy wdrożeniu: trasa 2× dłuższa – balans fal (symulacja).
