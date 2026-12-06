@@ -23,6 +23,7 @@ const SKY = {
   rockL: "#9AA0DA",
   rockD: "#7378BA",
   rockDD: "#6468A8",
+  haze: "rgba(236,246,255,.32)", // mgiełka na obrazie tła
   // wysepki pod kręgi (G.small) – delikatnie ciemniejsze, żeby nie zlewały się ze skałą dużych wysp za nimi (6.12.2026)
   rockT: "#777CBE",
   rockLT: "#8A90D0",
@@ -100,6 +101,9 @@ function tdSkyBG(f) {
       w = iw * k,
       h = ih * k;
     ctx.drawImage(SKY_BGI, -(w - VW) * px, -(h - VH) * py, w, h);
+    // jasna mgiełka – tło cofa się, mapa z ozdobami wychodzi do przodu (6.12.2026)
+    ctx.fillStyle = SKY.haze;
+    ctx.fillRect(0, 0, VW, VH);
   }
   const drift = CALM ? 0 : 5 * T;
   for (const c of SKY_FAR.clouds) {

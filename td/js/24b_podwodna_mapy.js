@@ -85,7 +85,7 @@ const TD_LEVELS = [
         // wysepki ozdobne bez drogi (krok 3C): D – altana u góry, J – ruiny w lewym dolnym rogu, obok malutka z flagą
         { g: [["e", 602, 78, 48, 13], ["e", 572, 75, 16, 8]], face: 12, cone: 30, pal: 1 },
         { g: [["e", 92, 462, 66, 15], ["e", 140, 466, 20, 9]], face: 14, cone: 36 },
-        { g: [["e", 186, 502, 18, 7]], face: 9, cone: 20, pal: 1 },
+        { g: [["e", 186, 486, 18, 7]], face: 9, cone: 20, pal: 1 },
       ],
       // ozdoby (28e): t – rodzaj, x, y – punkt na ziemi, s – wariacja wielkości, v – wariant, m – lustro, L: 1 – przed drogą.
       // Sceny wg planu kompozycji (docs/td_podniebne_krolestwo.md, krok 3C). Kolejność = od tyłu do przodu.
@@ -121,12 +121,13 @@ const TD_LEVELS = [
         { t: "ruin0", x: 482, y: 131 },
         { t: "daisies", x: 452, y: 133, s: 0.7 },
         { t: "daisies", x: 512, y: 134, s: 0.75, v: 1 },
-        // F – wyspa z wiatrem: 2 wiatraczki i chorągiewki za drogą (między wysepkami kręgów), kępy trawy pod drogą
-        { t: "flag", x: 622, y: 271, s: 0.85, v: 1 },
-        { t: "pinwheel", x: 652, y: 272, s: 0.85, v: 1 },
-        { t: "flag", x: 688, y: 266, s: 0.9, v: 2 },
-        { t: "pinwheel", x: 776, y: 272, s: 0.9, v: 3 },
-        { t: "flag", x: 756, y: 270, s: 0.8, v: 3 },
+        // F – wyspa z wiatrem: 2 wiatraczki i chorągiewki za drogą (między wysepkami kręgów), kępy trawy pod drogą;
+        // wiatraczki kręcą się, chorągiewki powiewają (dyn: 1 – rysowane co klatkę, przy CALM stoją)
+        { t: "flag", x: 622, y: 271, s: 0.85, v: 1, dyn: 1 },
+        { t: "pinwheel", x: 652, y: 272, s: 0.72, v: 1, dyn: 1 },
+        { t: "flag", x: 688, y: 266, s: 0.9, v: 2, dyn: 1 },
+        { t: "pinwheel", x: 776, y: 272, s: 0.77, v: 3, dyn: 1 },
+        { t: "flag", x: 756, y: 270, s: 0.8, v: 3, dyn: 1 },
         { t: "grass", x: 590, y: 311, s: 1.5, L: 1 },
         { t: "grass", x: 648, y: 314, s: 1.5, v: 1, L: 1 },
         { t: "grass", x: 722, y: 312, s: 1.5, L: 1 },
@@ -150,7 +151,18 @@ const TD_LEVELS = [
         { t: "ruin0", x: 92, y: 458, s: 0.7 },
         { t: "bush", x: 128, y: 462, s: 0.55 },
         { t: "daisies", x: 80, y: 470, s: 0.6 },
-        { t: "flag", x: 186, y: 500, s: 0.65, v: 1 },
+        { t: "flag", x: 186, y: 484, s: 0.65, v: 1 },
+        { t: "bush", x: 38, y: 463, s: 0.5, v: 1 },
+        { t: "grass", x: 56, y: 474, s: 1.4 },
+        { t: "grass", x: 148, y: 472, s: 1.4, v: 1 },
+        { t: "daisies", x: 140, y: 466, s: 0.5, v: 1 },
+        // K – prawa górna wyspa (przy wodospadzie): łubiny i krzak za zakrętem drogi, z przodu krzak i stokrotki
+        { t: "lupin", x: 662, y: 134, s: 0.75, v: 2 },
+        { t: "bush", x: 680, y: 135, s: 0.55, v: 3, L: 1 },
+        { t: "bush", x: 856, y: 150, s: 0.6, v: 1 },
+        { t: "daisies", x: 734, y: 171, s: 0.7, L: 1 },
+        { t: "bush", x: 764, y: 175, s: 0.6, L: 1 },
+        { t: "daisies", x: 794, y: 174, s: 0.6, v: 1, L: 1 },
       ],
     },
     algae: [],

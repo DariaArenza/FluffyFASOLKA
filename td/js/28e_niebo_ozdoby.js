@@ -1105,6 +1105,8 @@ function skyDecoDyn() {
   for (const it of d)
     if (it.dyn) {
       const ph = it.x * 0.01;
-      skyDecoItem(Object.assign({}, it, { y: it.y + 2.5 * Math.sin(0.9 * t + ph), r: (it.r || 0) + 2.5 * Math.sin(0.6 * t + ph) }));
+      if (it.t === "pinwheel") skyDecoItem(Object.assign({}, it, { v: (it.v || 0) + 6 * t })); // kręci się z wiatrem
+      else if (it.t === "flag") skyDecoItem(Object.assign({}, it, { v: (it.v || 0) + 14 * t })); // powiewa
+      else skyDecoItem(Object.assign({}, it, { y: it.y + 2.5 * Math.sin(0.9 * t + ph), r: (it.r || 0) + 2.5 * Math.sin(0.6 * t + ph) })); // balon
     }
 }
