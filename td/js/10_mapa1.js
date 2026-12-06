@@ -2,6 +2,16 @@
 // Współrzędne w polach: [x, y], x = 0…39 (od lewej), y = 0…23 (od góry).
 // Trasa to odcinki prostych przez środki pól; rysowana i chodzona jako wygładzona krzywa (łagodne zakręty).
 
+// Wąska wyspa wzdłuż łamanej (w polach): owale co ~1,3 pola, promień r – skała pod ulicą bez zbędnego lądu.
+function wzdluz(pk, r) {
+  const k = [];
+  for (let i = 1; i < pk.length; i++) {
+    const a = pk[i - 1], b = pk[i], d = Math.hypot(b[0] - a[0], b[1] - a[1]), ile = Math.max(1, Math.round(d / 1.3));
+    for (let j = i === 1 ? 0 : 1; j <= ile; j++) k.push([lerp(a[0], b[0], j / ile) + 0.5, lerp(a[1], b[1], j / ile) + 0.5, r * 1.12, r]);
+  }
+  return k;
+}
+
 const MAPA1 = {
   nazwa: 'Rynek Muszli', numer: 1, W: 40, H: 24, fale: 8,
   tlo: 'img/tlo_syreny_1.webp',
@@ -23,24 +33,27 @@ const MAPA1 = {
   // Wyspy skalne (punkt 12 rozpiski): każda to suma owali [środek x, środek y, promień x, promień y] w polach,
   // h – wysokość urwiska w px. Rysowane od tyłu (wyżej na mapie) do przodu, więc wyglądają schodkowo.
   wyspy: [
-    // pod ulicą
-    { n: 'brama', h: 56, k: [[3, 18.4, 4.6, 3], [6.8, 16.5, 2.6, 3.5], [3, 20.6, 4.4, 1.8]] },
-    { n: 'srodekLewo', h: 48, k: [[9.5, 14, 4.2, 2.2], [13, 10.8, 2.3, 3.6], [12.3, 14.2, 1.9, 1.7]] },
-    { n: 'gornaUlica', h: 44, k: [[16, 7.6, 3.4, 1.9], [20.5, 7.2, 2.6, 2], [24, 6, 4, 1.8], [23.5, 8, 1.6, 1.2], [24.5, 4.6, 1.4, 0.9]] },
-    { n: 'srodekDol', h: 50, k: [[17.3, 16.5, 1.9, 3.2], [18.5, 19.2, 3, 1.9], [17, 14.2, 1.3, 1.3], [21, 16.8, 2.6, 1.6]] },
-    { n: 'prawa', h: 52, k: [[25.5, 19, 3.2, 2.3], [27.3, 14.5, 2, 4.5], [27, 9.5, 2.2, 2.5], [27.5, 7.2, 1.6, 1.2], [29.5, 13.3, 1.9, 3], [24.7, 15.2, 1.6, 1.4]] },
+    // pod ulicą: wąskie pasy skały wzdłuż trasy (wzdluz) i wypustki pod perłowe pola – między nimi otwarta woda
+    { n: 'brama', h: 56, k: [...wzdluz([[-0.6, 19], [6, 19], [6, 14], [11, 14]], 1.05),
+      [1.8, 19.1, 2.2, 1.4], [4.3, 16.3, 1.2, 0.95], [3.4, 21.3, 1.3, 1.0], [8.2, 17.3, 1.3, 1.0], [7, 12.7, 1.4, 0.9]] },
+    { n: 'srodekLewo', h: 48, k: [...wzdluz([[10.5, 14], [13, 14], [13, 8], [15.5, 8]], 1.05), [10.2, 12.5, 1.3, 1.0], [11.4, 9.3, 1.2, 0.95]] },
+    { n: 'gornaUlica', h: 44, k: [...wzdluz([[15.5, 8], [21, 8], [21, 6], [28, 6]], 1.05),
+      [15.2, 6.7, 1.9, 0.95], [18.4, 6.3, 1.2, 0.9], [23.2, 8.3, 1.2, 0.95], [24.3, 4.5, 1.2, 0.95]] },
+    { n: 'srodekDol', h: 50, k: [...wzdluz([[16.2, 14], [17, 14], [17, 19], [19.6, 19]], 1.05), [19.1, 16.3, 1.3, 1.0], [22, 17.6, 2.4, 1.0]] },
+    { n: 'prawa', h: 52, k: [...wzdluz([[23.3, 19], [27, 19], [27, 6.5]], 1.05), [24.6, 16.4, 1.5, 1.5], [28.9, 15.1, 1.3, 1.05]] },
     { n: 'palac', h: 48, k: [[35, 3.5, 5.5, 3.8], [31, 5.5, 3, 2], [31.2, 7.9, 1.8, 1.1], [29.8, 3.4, 2, 1.5]] },
-    // pod budynkami
+    // pod budynkami – przycięte do budynków
     { n: 'szklarnia', h: 60, k: [[6, 4, 4.2, 2.4], [2.5, 3.3, 2.5, 2], [1.8, 4.6, 1.6, 1.1]] },
     { n: 'latarnia', h: 54, k: [[3.3, 9.9, 3.4, 2.1]] },
     { n: 'koral', h: 40, k: [[9, 10.4, 1.4, 1]] },
     { n: 'akwedukt', h: 44, k: [[16.5, 3.8, 3.6, 1.9]] },
     { n: 'pawilonGora', h: 44, k: [[21.5, 2.6, 3, 1.9]] },
-    { n: 'fontanna', h: 46, k: [[20.5, 11.5, 3.6, 2.1], [24.3, 11.8, 1.9, 1.5], [16, 11.2, 1.4, 0.9], [22.6, 12.4, 1.6, 1.0]] },
-    { n: 'obserwatorium', h: 54, k: [[34.5, 10.9, 3.8, 2.5], [31.8, 11, 1.9, 2.3], [37, 11.6, 1.2, 0.8]] },
+    { n: 'fontanna', h: 46, k: [[19.6, 12.1, 2.4, 1.3], [22.6, 12.2, 2.2, 1.3], [24.8, 12.3, 1.8, 1.3]] },
+    { n: 'poleFontanna', h: 40, k: [[15.6, 11.4, 1.3, 1.0]] },
+    { n: 'obserwatorium', h: 54, k: [[34.4, 10.9, 3.4, 2.1], [31.4, 11.3, 2.2, 1.6], [30.9, 12.5, 3.1, 1.15], [37, 11.6, 1.1, 0.8]] },
     { n: 'pawilonDol', h: 50, k: [[12.6, 18.6, 3.2, 2.1], [14.3, 19.6, 1.0, 0.7]] },
     { n: 'rotunda', h: 50, k: [[32.5, 18.5, 3.4, 2.2], [30.5, 19.4, 1.2, 0.9], [35.6, 17.8, 1.0, 0.8]] },
-    { n: 'wodospad', h: 56, k: [[37.8, 16.2, 2.6, 2.8]] }
+    { n: 'wodospad', h: 56, k: [[37.8, 16.3, 2.3, 2.4]] }
   ],
   // wodospady: [x, y na wierzchu wyspy (szukamy krawędzi w dół), szerokość px] – spadają z wysp do wody
   wodospady: [[9.3, 5, 16], [37.6, 6, 18], [38.6, 17, 16], [4.6, 10.5, 12]],

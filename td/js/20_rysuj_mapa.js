@@ -121,12 +121,13 @@ function rysujUlice(c, M) {
     c.strokeStyle = kol; c.lineWidth = w;
     for (const o of linie) { c.beginPath(); o.px.forEach((p, i) => i ? c.lineTo(p[0], p[1] + (dy || 0)) : c.moveTo(p[0], p[1] + (dy || 0))); c.stroke(); }
   };
-  obrys(UL_SZER + 12, 'rgba(22,14,66,0.5)', 4);   // ciemna obwódka – oddziela ulicę od skały
-  obrys(UL_SZER + 6, 'rgba(25,15,70,0.4)', 9);    // cień na skale
-  obrys(UL_SZER, '#A8742A', 5);                     // bok płyt
-  obrys(UL_SZER, '#E2A63E');                        // ciemniejszy złoty brzeg
-  obrys(UL_SZER - 6, '#F5CD6C');                    // miodowa nawierzchnia
-  obrys(UL_SZER - 16, '#FADF96');                   // jaśniejszy środek
+  // ulica wpuszczona w skałę (jak na wzorze): ciemniejszy rowek w kolorze skały, cienki złoty brzeg,
+  // kremowa nawierzchnia z ciemniejszym pasem u góry (górna krawędź rzuca cień – droga leży niżej niż skała)
+  obrys(UL_SZER + 10, 'rgba(46,34,120,0.55)', 2);   // rowek w skale
+  obrys(UL_SZER + 2, '#C99A4E');                     // złoty brzeg
+  obrys(UL_SZER - 3, '#D9C39B');                     // cień górnej krawędzi
+  obrys(UL_SZER - 5, '#F4DFAE', 2);                  // kremowa nawierzchnia
+  obrys(UL_SZER - 18, 'rgba(255,246,218,0.65)', 2);  // jaśniejszy środek
   // drobne gwiazdki i kropki wzdłuż ulicy (jak na wzorze)
   for (const o of linie) {
     for (let s = 16, n = 0; s < o.dl - 8; s += 15, n++) {
@@ -135,10 +136,10 @@ function rysujUlice(c, M) {
       c.save(); c.translate(p[0], p[1]); c.rotate(a);
       const bok = (n % 2 ? 1 : -1) * 6.5, gx = (n % 3) * 3 - 3;
       if (n % 2 === 0) {
-        c.fillStyle = '#E3AA45'; c.beginPath();
+        c.fillStyle = 'rgba(214,170,92,0.55)'; c.beginPath();
         for (let k = 0; k < 8; k++) { const r = k % 2 ? 1.1 : 3.4, t = k / 8 * Math.PI * 2; c.lineTo(gx + Math.cos(t) * r, bok + Math.sin(t) * r); }
         c.fill();
-      } else kolo(c, gx, bok, 1.2, 'rgba(214,150,52,0.7)');
+      } else kolo(c, gx, bok, 1.1, 'rgba(200,160,90,0.45)');
       c.restore();
     }
   }

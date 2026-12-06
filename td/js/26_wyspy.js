@@ -100,9 +100,9 @@ function rysujWyspe(c, W) {
   c.fillStyle = gd; c.fillRect(W.x0, W.dol - 2 * T, W.x1 - W.x0, h + 2 * T + 6);
   c.restore();
   // wierzch: jasny brzeg (krawędź skały) i jednolity fiolet w środku, delikatnie jaśniejsze plamy
-  c.fillStyle = '#9A8BDD'; c.fill(P);
+  c.fillStyle = '#8A7BD2'; c.fill(P);
   c.save(); c.clip(P); c.clip(przesun(P, 3));
-  c.fillStyle = '#7060BD'; c.fill(przesun(P, -6));
+  c.fillStyle = '#6556B2'; c.fill(przesun(P, -6));
   c.restore();
   c.save(); c.clip(P);
   for (let n = 0; n < W.w.k.length * 3; n++) {
