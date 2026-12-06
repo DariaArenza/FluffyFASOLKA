@@ -1,0 +1,34 @@
+# Grafika postaci RPG – test Recrafta (6.12.2026)
+
+## Wnioski
+- Grafika robiona kodem (generator `biala_mysz_gen.py`) jest za prosta – użytkowniczka odrzuciła tę drogę.
+- `biala_mysz_v2.png` jest STARY (sprzed poprawek łapek) – aktualny wzór to `biala_mysz.html` z generatora.
+- Recraft V4.1 w trybie **Vector** daje jakość, z którą projekt ma sens.
+- Zwykły prompt (bez stylu) daje czarne kontury. Działa dopiero **własny styl** zrobiony z dobrego obrazka.
+
+## Styl w Recrafcie
+- Nazwa: **„No outline”**, id `2c40966d-43af-45f2-a739-dadd737808f7`, recraftv4_1_vector.
+- Zrobiony z 2 obrazków białej myszy (płaskie, bez konturu, cienie w kolorze). Obrazki użytkowniczka ma w projekcie Recrafta.
+- Styl jest publiczny – prywatnego nie da się zrobić na planie darmowym (próba przez API odrzucona).
+- Przed użyciem grafik w wydanej grze sprawdzić prawa do obrazków na planie darmowym (prawdopodobnie potrzebny płatny plan).
+
+## Koszty (plan Free: 30 kredytów dziennie)
+- 1 obrazek = ok. 2 kredyty (raster) / 4 kredyty (wektor, także ze stylem).
+- Eksport (pobranie) obrazka w aplikacji też zużywa kredyty.
+- Basic: 1000 kredytów/mies. za 12 USD.
+
+## Wyniki
+- Bruno Naparstek ze stylem „No outline” – styl spójny z białą myszą. Do poprawy:
+  pokrywka wyszła jak mała kulka (ma być duża tarcza trzymana z boku), naparstek wygląda jak kapelusz z rondem.
+- Oko w stylu wychodzi okrągłe z błyskiem (nie migdał z briefu) – do decyzji, czy zostaje.
+
+## Prompt (Bruno, do poprawionej wersji)
+Cute anthropomorphic brown mouse defender standing on two legs, full body, side 3/4 view facing right.
+Warm brown fur, pink ears, nose, paws and long tail, calm almond-shaped black eye, no whiskers.
+Wears a silver sewing thimble as a helmet (tall dome, no brim), green scarf, leather belt with gold buckle,
+holds a large round silver pot lid as a shield at his side, as big as his torso, knob facing out.
+Brave but sweet, cozy fantasy RPG game character, plain light background.
+
+## Następny krok
+1. Poprawiony Bruno (styl „No outline”).
+2. Jeśli dobry – kolejni bohaterowie z `rpg/js/00_bohaterowie.js` (Igiełka, Lukrecja, Pestka, Rumianka).
