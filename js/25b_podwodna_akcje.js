@@ -194,6 +194,9 @@ function tdFarm(w, dt) {
   TD.fpool = (TD.fpool || 0) + n;
   if (!n) return void tdText(w.x, w.y - 30, "max ◆", "#BDEFFF");
   tdText(w.x, w.y - 30, "+" + n + "◆", "#BDEFFF");
+  // otwarte menu wieży pokazuje cenę „Dokup ◆ i ulepsz” z chwili otwarcia – po nowym ◆ odśwież je (ten sam wybór)
+  const m = TD.menu;
+  if (m && m.kind === "tower") (tdOpen("tower", m.x, m.y, m.ref, 1), (TD.menu.pick = m.pick));
   tdFx(w.x, w.y - 14, TDC.crys, 8, true);
   tdSfx("crys");
 }
