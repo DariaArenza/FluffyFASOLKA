@@ -1028,6 +1028,12 @@ const SKY_DECO = {
   gazebo: (v) => skyDecGazebo(0, 0, 1, (v || 0) * 0.25),
   crystals: () => skyDecCrystals(0, 0, 1),
   balloon: () => skyDecBalloon(0, 0, 1),
+  // kępa trawy (krok 3C, scena F): dwie warstwy źdźbeł, v – lustrzane przesunięcie
+  grass: (v) => {
+    const d = v ? -1 : 1;
+    skyDecGrass(-3 * d, 0, 12, SKY4.leafD);
+    skyDecGrass(3 * d, 0.5, 9, SKY4.leaf);
+  },
 };
 // Skala bazowa ozdób na mapie (s = 1 w sky.deco) – zmierzona na referencji mapa_wzor.webp w stosunku do szerokości drogi
 // (droga w referencji ok. 48 px, u nas 30 px → ×0,6), żeby proporcje ozdób do drogi i kręgów były jak na wzorze.
