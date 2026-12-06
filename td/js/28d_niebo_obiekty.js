@@ -7,7 +7,11 @@ const SKY3 = {
   fall: "#7CC8F4", // woda
   fallL: "#C3EBFC", // jasne brzegi strumienia
   fallD: "#6BBDEE",
+  fallDD: "#5AAEE4", // głębsze smugi w strumieniu
+  fallM: "#9FD9F8", // jaśniejsze smugi
   foam: "#FFFFFF",
+  foamS: "#DDF2FD", // cień piany
+  mist: "rgba(255,255,255,.55)", // mgiełka rozprysku
   wind: "rgba(176,224,252,.42)", // pas wiatru na płytach
   windC: "#E6F7FF", // strzałki wiatru
   arch: "#F3EBDD", // kremowy kamień łuków
@@ -40,69 +44,148 @@ function skyBox(run) {
 }
 
 // ---------- wodospad ----------
-// Strumień 30 px: jasne brzegi, ciemniejszy pas przy lewym brzegu, falista piana pod krawędzią drogi
+// Strumień przelewa się przez krawędź (jasny garb wody u góry), rozszerza ku dołowi, w środku pionowe smugi
+// w kilku odcieniach; na dole kłęby piany i mgiełka. Ruch (tdSkyDyn): smugi i kropelki spływają, piana faluje.
+function skyFallGeo(run) {
+  const b = skyBox(run),
+    x = (b.x0 + b.x1) / 2,
+    y0 = b.y0 - 8, // garb wody nad krawędzią
+    yb = b.y1 + 4; // dół – na dolnej drodze
+  return { x, y0, yb, w0: 15, w1: 20 }; // pół-szerokość u góry i u dołu
+}
+// kształt strumienia (trapez z zaokrągloną górą), inset – zwężenie do środka
+function skyFallPath(G, inset) {
+  const { x, y0, yb } = G,
+    a = G.w0 - inset,
+    c = G.w1 - inset;
+  ctx.beginPath();
+  ctx.moveTo(x - a, y0 + 6);
+  ctx.quadraticCurveTo(x - a, y0 + inset * 0.5, x, y0 + inset * 0.5);
+  ctx.quadraticCurveTo(x + a, y0 + inset * 0.5, x + a, y0 + 6);
+  ctx.lineTo(x + c, yb);
+  ctx.lineTo(x - c, yb);
+  ctx.closePath();
+}
 function skyFallStatic() {
   for (const run of skyKind("b")) {
-    const b = skyBox(run),
-      x = (b.x0 + b.x1) / 2,
-      y0 = b.y0 - 8,
-      h = b.y1 - y0 + 10;
-    ctx.fillStyle = "rgba(90,80,170,.18)"; // cień na skale za wodą
-    rr(x - 15, y0 + 6, 36, h, 8);
+    const G = skyFallGeo(run),
+      { x, y0, yb } = G,
+      h = yb - y0,
+      wx = (k, y) => x + k * (G.w0 + ((G.w1 - G.w0) * (y - y0)) / h); // x na ułamku szerokości k (−1…1) na wysokości y
+    // cień wody na skale z prawej
+    ctx.fillStyle = "rgba(90,80,170,.18)";
+    ctx.save();
+    ctx.translate(5, 4);
+    skyFallPath(G, 0);
     ctx.fill();
+    ctx.restore();
+    // jasny brzeg i woda
     ctx.fillStyle = SKY3.fallL;
-    rr(x - 18, y0, 36, h, 8);
+    skyFallPath(G, 0);
     ctx.fill();
     ctx.fillStyle = SKY3.fall;
-    rr(x - 14, y0, 28, h, 5);
+    skyFallPath(G, 3.5);
     ctx.fill();
-    ctx.fillStyle = SKY3.fallD;
-    ctx.fillRect(x - 14, y0 + 18, 4, h - 22);
-    // falista piana tuż pod krawędzią
-    ctx.fillStyle = SKY3.foam;
+    // smugi: [położenie −1…1, początek, koniec (ułamki wysokości), grubość, kolor]
+    ctx.save();
+    skyFallPath(G, 3.5);
+    ctx.clip();
+    for (const [k, a, b, wd, c] of [
+      [-0.7, 0.12, 0.95, 3, SKY3.fallD],
+      [-0.42, 0.3, 0.8, 1.6, SKY3.fallM],
+      [-0.15, 0.08, 0.62, 2.2, SKY3.fallDD],
+      [0.12, 0.4, 1, 1.4, SKY3.fallM],
+      [0.36, 0.15, 0.75, 2.6, SKY3.fallD],
+      [0.62, 0.05, 0.5, 1.4, SKY3.fallM],
+      [0.66, 0.6, 1, 2.2, SKY3.fallDD],
+      [-0.5, 0.82, 1, 1.4, SKY3.fallM],
+    ]) {
+      const ya = y0 + h * a,
+        yb2 = y0 + h * b;
+      ctx.strokeStyle = c;
+      ctx.lineWidth = wd;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(wx(k, ya), ya);
+      ctx.lineTo(wx(k, yb2), yb2);
+      ctx.stroke();
+    }
+    ctx.restore();
+    // garb wody przelewającej się przez krawędź: jasny łuk i biała linia blasku
+    ctx.fillStyle = SKY3.fallL;
+    ell(x, y0 + 7, G.w0 - 1, 5);
+    ctx.fillStyle = SKY3.fallM;
+    ell(x, y0 + 8, G.w0 - 4, 3);
+    ctx.strokeStyle = "rgba(255,255,255,.95)";
+    ctx.lineWidth = 1.6;
+    ctx.lineCap = "round";
     ctx.beginPath();
-    ctx.moveTo(x - 17, y0 + 3);
-    ctx.lineTo(x + 17, y0 + 3);
-    ctx.lineTo(x + 17, y0 + 10);
-    for (let i = 0; i <= 6; i++) ctx.lineTo(x + 17 - (34 * i) / 6, y0 + 10 + (i % 2 ? 4 : 0));
-    ctx.closePath();
-    ctx.fill();
+    ctx.moveTo(x - G.w0 + 4, y0 + 6);
+    ctx.quadraticCurveTo(x, y0 + 2, x + G.w0 - 6, y0 + 5);
+    ctx.stroke();
+    // mgiełka i kłęby piany na dole (cień piany pod spodem)
+    ctx.fillStyle = SKY3.mist;
+    ell(x, yb - 2, 30, 9);
+    for (const [dx, dy, r, c] of [
+      [-19, 1, 6, SKY3.foamS],
+      [19, 1, 6, SKY3.foamS],
+      [-14, -3, 7, SKY3.foam],
+      [-4, -6, 8, SKY3.foam],
+      [8, -5, 7.5, SKY3.foam],
+      [17, -2, 6, SKY3.foam],
+      [-22, -1, 4.5, SKY3.foam],
+      [24, 0, 4, SKY3.foam],
+    ]) {
+      ctx.fillStyle = c;
+      circ(x + dx, yb + dy, r);
+    }
   }
 }
-// Ruchome bąbelki (kółka i kropki) spływające w dół + rozprysk u dołu
 function skyFallDyn() {
   const t = skyT();
   for (const run of skyKind("b")) {
-    const b = skyBox(run),
-      x = (b.x0 + b.x1) / 2,
-      y0 = b.y0 + 18,
-      h = b.y1 - y0 - 6;
+    const G = skyFallGeo(run),
+      { x, y0, yb } = G,
+      h = yb - y0 - 16;
     if (h < 10) continue;
-    for (let i = 0; i < 7; i++) {
-      const p = (t * 0.45 + i / 7 + (i * 0.37) % 0.1) % 1,
-        y = y0 + h * p,
-        bx = x + [-5, 4, -1, 6, -6, 2, -3][i],
-        r = [2.6, 1.6, 3.2, 1.3, 2, 2.8, 1.5][i],
+    // jasne smugi spływające w dół (krótkie kreski) i kropelki
+    ctx.save();
+    skyFallPath(G, 3.5);
+    ctx.clip();
+    ctx.lineCap = "round";
+    for (let i = 0; i < 9; i++) {
+      const p = (t * 0.9 + i / 9 + ((i * 0.37) % 0.1)) % 1,
+        y = y0 + 10 + h * p,
+        k = [-0.6, 0.2, -0.25, 0.55, -0.05, 0.4, -0.45, 0.7, 0.05][i],
+        bx = x + k * (G.w0 + ((G.w1 - G.w0) * (y - y0)) / (yb - y0)),
+        l = 8 + (i % 3) * 4,
         a = Math.sin(Math.PI * p);
-      if (i % 3 === 1) {
-        ctx.fillStyle = `rgba(255,255,255,${0.9 * a})`;
-        circ(bx, y, r * 0.8);
-      } else {
-        ctx.strokeStyle = `rgba(255,255,255,${0.9 * a})`;
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.arc(bx, y, r, 0, 6.283);
-        ctx.stroke();
-      }
+      ctx.strokeStyle = `rgba(255,255,255,${0.75 * a})`;
+      ctx.lineWidth = i % 2 ? 1.4 : 2;
+      ctx.beginPath();
+      ctx.moveTo(bx, y);
+      ctx.lineTo(bx, y + l);
+      ctx.stroke();
     }
-    // rozprysk na dolnej drodze
-    const yb = b.y1 + 2,
-      w = CALM ? 0 : Math.sin(5 * t);
-    ctx.fillStyle = "rgba(255,255,255,.85)";
-    circ(x - 15, yb - 2 + w, 3.2);
-    circ(x + 16, yb - 1 - w, 2.6);
-    circ(x - 9, yb - 7 - w, 2);
-    circ(x + 10, yb - 8 + w, 1.8);
+    for (let i = 0; i < 3; i++) {
+      const p = (t * 0.45 + i / 3) % 1,
+        a = Math.sin(Math.PI * p);
+      ctx.strokeStyle = `rgba(255,255,255,${0.85 * a})`;
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.arc(x + [-6, 5, -1][i], y0 + 14 + h * p, [2.4, 1.8, 2.8][i], 0, 6.283);
+      ctx.stroke();
+    }
+    ctx.restore();
+    // piana na dole faluje
+    const w = CALM ? 0 : Math.sin(4 * t),
+      w2 = CALM ? 0 : Math.sin(4 * t + 2);
+    ctx.fillStyle = "rgba(255,255,255,.9)";
+    circ(x - 10, yb - 8 + w, 4 + 0.8 * w2);
+    circ(x + 12, yb - 9 - w, 3.5 - 0.8 * w2);
+    circ(x + 1, yb - 12 + w2, 3);
+    circ(x - 26, yb - 4 - w, 2.2);
+    circ(x + 27, yb - 5 + w2, 2);
   }
 }
 
