@@ -248,6 +248,7 @@ function rysujLune(c, M) {
 
 // Refleksy (falujące jasne pierścienie) na wodzie między wyspami – tylko w widoku kamery.
 function rysujRefleksy(c, M, kx, ky, w, h) {
+  return;   // 12f: wyłączone – na wodzie wyglądały jak trójkąty/strzałki
   if (!LAD) return;
   c.strokeStyle = 'rgba(170,245,255,0.16)'; c.lineWidth = 1; c.lineJoin = 'round';
   const x0 = Math.floor(kx / 26) * 26, y0 = Math.floor(ky / 20) * 20;
