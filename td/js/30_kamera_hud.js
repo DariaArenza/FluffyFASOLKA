@@ -7,10 +7,10 @@ let wybranePole = null;
 let podpowiedz = 'Przesuń palcem, żeby obejrzeć mapę. Stuknij wir, żeby przestawić prąd.';
 let podpowiedzCzas = 6;
 
-const MINI_SZER = 180;
+const MINI_SZER = 84;
 function miniProst() { // prostokąt minimapy na ekranie (px logiczne)
   const w = MINI_SZER, h = w * MAPA.wys / MAPA.szer;
-  return { x: (VW - w) / 2, y: VH - h - 6, w, h, s: w / MAPA.szer };
+  return { x: VW - w - 8, y: VH - h - 8, w, h, s: w / MAPA.szer };
 }
 
 function ograniczKamere() {
@@ -95,10 +95,10 @@ function przygotujMinimape(M) {
   c2.width = MINI_SZER * 2; c2.height = Math.round(M.wys * s);
   const c = c2.getContext('2d'); c.scale(s, s);
   c.fillStyle = 'rgba(14,40,70,0.85)'; c.fillRect(0, 0, M.szer, M.wys);
-  c.fillStyle = 'rgba(201,192,240,0.55)'; c.fillRect(55 * T, 0, 5 * T, M.wys);
-  c.strokeStyle = KOL.ulica; c.lineWidth = 22; c.lineJoin = 'round'; c.lineCap = 'round';
+  c.fillStyle = 'rgba(201,192,240,0.6)'; c.fill(LAD);
+  c.strokeStyle = KOL.ulica; c.lineWidth = 34; c.lineJoin = 'round'; c.lineCap = 'round';
   for (const o of Object.values(M.odc)) { c.beginPath(); o.px.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.stroke(); }
-  for (const p of M.dane.pola) kolo(c, (p[0] + 0.5) * T, (p[1] + 0.5) * T, 13, '#D9CCFF');
+  for (const p of M.dane.pola) kolo(c, (p[0] + 0.5) * T, (p[1] + 0.5) * T, 22, KOL.zloto);
   miniWarstwa = c2;
 }
 
@@ -106,8 +106,8 @@ function rysujMinimape(c) {
   const m = miniProst();
   c.fillStyle = 'rgba(8,20,40,0.55)'; rr(c, m.x - 3, m.y - 3, m.w + 6, m.h + 6, 5); c.fill();
   c.drawImage(miniWarstwa, m.x, m.y, m.w, m.h);
-  for (const z of MAPA.dane.zwrotnice) kolo(c, m.x + (z.x + 0.5) * T * m.s, m.y + (z.y + 0.5) * T * m.s, 2.5, '#4FB8EE');
-  c.strokeStyle = '#FFE39A'; c.lineWidth = 1.5;
+  for (const z of MAPA.dane.zwrotnice) kolo(c, m.x + (z.x + 0.5) * T * m.s, m.y + (z.y + 0.5) * T * m.s, 2, '#4FB8EE');
+  c.strokeStyle = '#FFFFFF'; c.lineWidth = 1.2;
   c.strokeRect(m.x + kam.x * m.s, m.y + kam.y * m.s, Math.min(VW, MAPA.szer) * m.s, Math.min(VH, MAPA.wys) * m.s);
 }
 
@@ -123,9 +123,9 @@ function rysujHud(c) {
   if (podpowiedzCzas > 0) {
     c.globalAlpha = clamp(podpowiedzCzas, 0, 1);
     c.font = '12px system-ui, sans-serif';
-    const w = c.measureText(podpowiedz).width + 24, m = miniProst();
-    c.fillStyle = 'rgba(10,25,55,0.7)'; rr(c, (VW - w) / 2, m.y - 34, w, 24, 12); c.fill();
-    c.fillStyle = KOL.tekst; c.textAlign = 'center'; c.fillText(podpowiedz, VW / 2, m.y - 22); c.textAlign = 'left';
+    const w = c.measureText(podpowiedz).width + 24;
+    c.fillStyle = 'rgba(10,25,55,0.7)'; rr(c, (VW - w) / 2, VH - 34, w, 24, 12); c.fill();
+    c.fillStyle = KOL.tekst; c.textAlign = 'center'; c.fillText(podpowiedz, VW / 2, VH - 22); c.textAlign = 'left';
     c.globalAlpha = 1;
   }
 }

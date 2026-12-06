@@ -21,7 +21,7 @@ Co wynika z referencji:
 - **Pola pod wieże:** okrągłe perłowe krążki na skalnych słupach. Postawiona wieża stoi na **złoto-lawendowym postumencie**.
 - **Zwrotnica:** niebieski wir na skrzyżowaniu ze strzałkami pokazującymi kierunek.
 - **Pałac:** po prawej, z ogromną muszlą i perłą nad wejściem – to **Koncha Pałacowa**. Obok posągi syren i schody.
-- **Fasolka:** biała myszka w bańce-hełmie z czerwoną peleryną, stoi przy pałacu.
+- **Fasolka:** ta sama biała myszka co w grze Fasolka – **wyglądu nie zmieniamy** (ustalone 6.12.2026), stoi przy pałacu.
 - Dekoracje: domki z kopułami, mostki nad przepaściami, wodospady, targ z perłami, latarnie z perłą, sztandary z trójzębem, łuki, beczki, kelp, ławice rybek w tle. Wszystko poza ulicą.
 - Flat-lay, ostro, widok 3/4, miękkie kształty bez grubych konturów.
 - **Technicznie – jak w Podwodnej twierdzy w Fasolce:** bez grafika. Użytkowniczka robi referencje, my się nimi inspirujemy i **rysujemy w kodzie** mapy, wieże, wrogów, wir i Konchę (płasko). Pod spód idzie malowane tło (wymiary: punkt 1a). Trasę i pola ustawiamy w kodzie.
@@ -29,15 +29,15 @@ Co wynika z referencji:
 ### 1a. Tła map – wymiary
 - Tło to **sama sceneria bez ulicy i perłowych pól** (budynki w tle, skały, korale, wodospady, światło z góry) – ulicę, pola i wieże rysuje kod na wierzchu. Środek wysokości, gdzie biegną ulice, spokojniejszy.
 - Tło leży pod spodem w ok. 35% krycia i przesuwa się **o połowę wolniej niż mapa** (paralaksa – daje głębię), w poziomie i w pionie, więc jest mniejsze niż mapa.
-- **Wszystkie mapy mają ten sam rozmiar: 60×16 pól = 1920×512 px** (ustalone 6.12.2026). Przesuwa się je palcem w obu kierunkach. Na telefonie każda mapa wygląda tak samo – ta sama wielkość pól i ten sam kawałek mapy na ekranie (wysokość widoku zawsze 360 px, szerokość zależy tylko od kształtu telefonu). Trudniejsze mapy różnią się układem ulic, a nie rozmiarem – 60×16 to i tak więcej pól niż dawne 80×11.
+- **Wszystkie mapy mają ten sam rozmiar: 40×24 pola = 1280×768 px** (zmiana 6.12.2026: bardziej „w kwadracie”, poziomo, ale idzie też do góry; wcześniej 60×16). Przesuwa się je palcem w obu kierunkach. Na telefonie każda mapa wygląda tak samo – ta sama wielkość pól i ten sam kawałek mapy na ekranie (wysokość widoku zawsze 360 px, szerokość zależy tylko od kształtu telefonu). Trudniejsze mapy różnią się układem ulic, a nie rozmiarem – 40×24 to i tak więcej pól niż dawne 80×11.
 - **Wszystkie tła mają jeden wymiar: 2720×920 px** (podwójna rozdzielczość, ostre na telefonach, z zapasem na wydłużone ekrany).
 - Obecne tła 2000×563 też zadziałają: gra je powiększy i przytnie boki, będą tylko trochę mniej ostre.
 - WebP, jakość 60–70, bez przezroczystości, bez ziarna i drobnego szumu (źle się kompresuje); cel ok. 100–200 KB na plik. Lewa i prawa krawędź nie muszą do siebie pasować (tło się nie zapętla).
 - Nazwy: `td/img/tlo_syreny_1.webp` … `tlo_syreny_5.webp`.
 
 ## 2. Plansza – założenia
-- Ekran 640×360 (poziomo). **Pole = 32×32 px** → ekran ma 20×11 pól, a mapa 16 rzędów (przesuwana też w pionie).
-- Mapa ma zawsze 60×16 pól (3 ekrany szerokości), przesuwana palcem w poziomie i w pionie. U dołu pasek-minimapa, na krawędziach znaczniki wrogów poza widokiem.
+- Ekran 640×360 (poziomo). **Pole = 32×32 px** → ekran ma 20×11 pól, a mapa 40×24 (ok. 2 ekrany w bok i 2 w górę).
+- Mapa ma zawsze 40×24 pola, przesuwana palcem w poziomie i w pionie. W prawym dolnym rogu mała minimapa, na krawędziach znaczniki wrogów poza widokiem.
 - Wrogowie wchodzą z lewej (morze), baza – **Perłowy Skarbiec** – jest po prawej. Gracz ma **20 serduszek**; każdy wróg, który dojdzie, zabiera 1 (duzi 2–5).
 - Waluta na mapie: **perły** (za wrogów + premia za falę). Wieżę stawia się stuknięciem w wolne perłowe pole.
 - **Zwrotnice = prądy morskie.** Na rozwidleniu wir-strzałka; stuknięcie przestawia odnogę. Zmiana działa na wrogów, którzy jeszcze nie minęli zwrotnicy. Krótka przerwa 1 s między przestawieniami (żeby nie „klikać w kółko”).
@@ -124,7 +124,7 @@ Wygląd wrogów – według `dekoracje_i_wrogowie.webp` i mapy z wieżami: krąg
 | Rozdymka, Ośmiorniczka | **brak referencji** – do narysowania |
 
 ## 6. Pięć map (szkice)
-Legenda szkiców (1 znak = 2 pola w poziomie, 1 pole w pionie). **Szkice mają jeszcze 11 rzędów – w kodzie rozciągamy je do 60×16 pól.**
+Legenda szkiców (1 znak = 2 pola w poziomie, 1 pole w pionie). **Szkice mają jeszcze 11 rzędów – w kodzie przerabiamy je na 40×24 pola (mapa 1 już przerobiona: wejście z lewego dołu, pałac w prawym górnym rogu).**
 `S` wejście wrogów · `P` Perłowy Skarbiec (baza) · `=` ulica (ścieżka) · `Z` zwrotnica-prąd · `o` perłowe pole pod wieżę · `u` płytka na ukwiał (przy ulicy) · `#` budynki i dekoracje · `~` otwarta woda
 
 ### Mapa 1 – Rynek Muszli (zwykła, nauka)
@@ -236,7 +236,7 @@ Przed mapą 5 gracz ma już wszystkie 5 wież biomu. Wolne miejsce na „ulubion
 5. **Koncha:** ładowanie / gotowa (świeci) + fala pieśni; ikonki 3 pieśni (Przypływ, Ukojenie, Rozbicie).
 6. **Pas prądu** na ulicy (smugi i strzałki), ostrzeżenie przed przypływem.
 7. **Ikony HUD:** perła, serduszko, fala, ×2, gwiazdka, worek z perłami.
-8. **Mapy 2–5** w tym stylu, według szkiców z punktu 6 (każda 60×16 pól); tła z referencji można dorobić później.
+8. **Mapy 2–5** w tym stylu, według szkiców z punktu 6 (każda 40×24 pola); tła z referencji można dorobić później.
 
 ## 10. Ustalenia z 6.12.2026
 - Paleta bez sztywnych ograniczeń, ważny podwodny klimat.
@@ -258,10 +258,10 @@ Osobna gra, zwykłe skrypty ładowane po kolei z `td/index.html` (jak w Fasolce)
 | Plik | Co zawiera |
 |---|---|
 | `js/00_podstawy.js` | płótno, `T=32`, `VH=360`, `TLO_KRYCIE` (0,35), `TLO_PARALAKSA` (0,5), kolory `KOL`, pomocnicze (`rr`, `perla`, `poswiata`, `losZ`) |
-| `js/10_mapa1.js` | `MAPA1` – Rynek Muszli 60×16: odcinki trasy, zwrotnica, mosty, perłowe pola, dekoracje; `zbudujMape`, `aktualnaTrasa`, `punktNaTrasie` |
-| `js/20_rysuj_mapa.js` | stała warstwa mapy (wyspy, ulica, mosty, pola) + co klatkę strzałki trasy i wir-zwrotnica |
-| `js/21_rysuj_dekoracje.js` | dekoracje `DEKO.*`, pałac z Konchą, posąg, Fasolka, poświaty |
-| `js/30_kamera_hud.js` | kamera (przesuwanie w obu kierunkach, bezwładność), stuknięcia (zwrotnica, pole), minimapa, HUD |
+| `js/10_mapa1.js` | `MAPA1` – Rynek Muszli 40×24: odcinki trasy, zwrotnica, mosty, perłowe pola, wyspy (dodatkowe płaskowyże), wodospady, dekoracje; `DEKO_ROZMIAR` (widoczny rozmiar – test pilnuje, żeby nie zasłaniały ulicy); `wygladz` (łagodne zakręty), `zbudujMape`, `aktualnaTrasa`, `punktNaTrasie` |
+| `js/20_rysuj_mapa.js` | stała warstwa: płaskowyże z urwiskami (`zbudujLad`, `URWISKO`), przepaście pod mostami, wodospady, drobiazgi na skałach, ulica z rombami, mosty z łukami, perłowe pola; co klatkę: głębia (promienie, ryby, meduzy, bąbelki), woda w wodospadach, strzałki trasy, wir-zwrotnica |
+| `js/21_rysuj_dekoracje.js` | dekoracje `DEKO.*` (altana z syreną, dom, targ, latarnia, korale, kelp, małż, rozgwiazda, sztandar, beczka, kosz, skrzynia, łuk, posąg), brama wejścia, pałac z Konchą, ciemny pierwszy plan, **Fasolka – ta sama myszka co w grze Fasolka (nie zmieniamy jej wyglądu)**, poświaty |
+| `js/30_kamera_hud.js` | kamera (przesuwanie w obu kierunkach, bezwładność), stuknięcia (zwrotnica, pole), mała minimapa w prawym dolnym rogu, HUD |
 | `js/99_start.js` | start, dopasowanie ekranu (wysokość widoku zawsze 360), tło z paralaksą, pętla |
 
 Tła (2000×676, od użytkowniczki 6.12.2026): 1 Rynek (plac z mozaiką), 2 Ogrody (wodospady i korale), 3 Kanały (mosty), 4 Amfiteatr, 5 Pałac.

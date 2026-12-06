@@ -1,72 +1,101 @@
-// Mapa 1 – Rynek Muszli (60×16 pól). Rozpiska: docs/td_biom1_miasto_syren.md, punkt 6.
-// Współrzędne w polach: [x, y], x = 0…59 (od lewej), y = 0…15 (od góry).
-// Trasa to odcinki (łamane przez środki pól). Zwrotnica wybiera, którą odnogą idą wrogowie.
+// Mapa 1 – Rynek Muszli (40×24 pola: 2 ekrany w bok, ok. 2 w górę). Rozpiska: docs/td_biom1_miasto_syren.md.
+// Współrzędne w polach: [x, y], x = 0…39 (od lewej), y = 0…23 (od góry).
+// Trasa to odcinki prostych przez środki pól; rysowana i chodzona jako wygładzona krzywa (łagodne zakręty).
 
 const MAPA1 = {
-  nazwa: 'Rynek Muszli', numer: 1, W: 60, H: 16, fale: 8,
+  nazwa: 'Rynek Muszli', numer: 1, W: 40, H: 24, fale: 8,
   tlo: 'img/tlo_syreny_1.webp',
   odcinki: {
-    wejscie: [[0, 6], [8, 6], [8, 10], [19, 10], [19, 4], [30, 4], [30, 11], [43, 11]],
-    krotka:  [[43, 11], [51, 11], [51, 8]],
-    dluga:   [[43, 11], [43, 4], [51, 4], [51, 8]],
-    koniec:  [[51, 8], [57, 8]]
+    wejscie: [[0, 20], [9, 20], [9, 15], [17, 15], [17, 20], [26, 20], [26, 11], [12, 11], [12, 6], [22, 6]],
+    krotka:  [[22, 6], [30, 6]],
+    dluga:   [[22, 6], [22, 2], [30, 2], [30, 6]],
+    koniec:  [[30, 6], [35, 6]]
   },
-  // kolejność odcinków: po 'wejscie' zwrotnica wybiera odnogę, potem 'koniec'
-  zwrotnice: [{ x: 43, y: 11, po: 'wejscie', odnogi: ['krotka', 'dluga'], stan: 0 }],
-  start: [0, 6],          // wejście wrogów (morze po lewej)
-  skarbiec: [57, 8],      // Perłowy Skarbiec – wejście do pałacu
-  mosty: [{ x1: 11, x2: 17, y: 10 }, { x1: 34, x2: 40, y: 11 }],
-  // perłowe pola pod wieże
-  pola: [[4, 4], [4, 8], [11, 8], [14, 12], [16, 7], [22, 7], [25, 2], [27, 7], [33, 8], [36, 13],
-         [38, 9], [40, 6], [47, 7], [47, 2], [47, 13], [53, 6]],
-  // dekoracje: [rodzaj, x, y] – y to rząd, na którym stoi podstawa
+  zwrotnice: [{ x: 22, y: 6, po: 'wejscie', odnogi: ['krotka', 'dluga'], stan: 0 }],
+  start: [0, 20],          // wejście wrogów (brama z lewej)
+  skarbiec: [35, 6],       // Perłowy Skarbiec – drzwi pałacu
+  mosty: [{ x1: 19, x2: 24, y: 20 }, { x1: 16, x2: 21, y: 11 }, { x1: 24, x2: 28, y: 2 }],
+  pola: [[5, 17], [5, 22], [13, 18], [14, 13], [21, 17], [23, 13], [28, 16], [15, 22], [9, 8], [17, 9],
+         [26, 9], [16, 3], [26, 4], [33, 9]],
+  // dodatkowe płaskowyże: [x, y, promień x, promień y] w polach
+  wyspy: [[35.5, 3, 5, 4.4], [3, 3, 2.8, 2.2], [35.5, 15.5, 3.8, 5], [4, 11, 2.4, 2]],
+  // wodospady: [x, y od którego szukamy krawędzi w dół, szerokość px]
+  wodospady: [[6.2, 12, 16], [14.5, 14, 14], [33.2, 19.5, 18], [20.5, 7.5, 14], [38.6, 7, 14]],
   dekoracje: [
-    ['dom', 2, 2], ['dom', 14, 3], ['dom', 36, 2], ['dom', 8, 15], ['dom', 24, 15], ['dom', 41, 15],
-    ['targ', 12, 14], ['targ', 36, 8],
-    ['latarnia', 7, 5], ['latarnia', 18, 9], ['latarnia', 31, 3], ['latarnia', 42, 10], ['latarnia', 50, 9],
-    ['koral', 1, 9], ['koral', 3, 11], ['koral', 6, 13], ['koral', 16, 14], ['koral', 21, 13], ['koral', 26, 11],
-    ['koral', 33, 14], ['koral', 45, 14], ['koral', 28, 1], ['koral', 40, 1], ['koral', 53, 1], ['koral', 10, 1],
-    ['koral', 12, 6], ['koral', 34, 5], ['koral', 16, 4], ['koral', 20, 1], ['koral', 49, 6],
-    ['kelp', 5, 15], ['kelp', 18, 2], ['kelp', 39, 3], ['kelp', 0, 3], ['kelp', 29, 14],
-    ['muszla', 2, 12], ['muszla', 23, 5], ['muszla', 49, 10],
-    ['sztandar', 10, 5], ['sztandar', 29, 9], ['sztandar', 52, 3],
-    ['beczka', 13, 9], ['beczka', 38, 13], ['beczka', 24, 9],
-    ['luk', 52, 15], ['skala', 0, 14], ['skala', 32, 15]
+    ['altana', 3, 4], ['dom', 8, 3], ['targ', 5, 7], ['koralDuzy', 1, 6], ['latarnia', 11, 9], ['sztandar', 10, 5],
+    ['kelp', 1, 12], ['malz', 3, 10], ['koral', 6, 11], ['rozgwiazda', 4, 13], ['posag', 7, 13],
+    ['koral', 1, 22], ['koralDuzy', 8, 23], ['skrzynia', 3, 21],
+    ['latarnia', 11, 18], ['koral', 15, 17],
+    ['beczka', 11, 13], ['koral', 19, 13], ['kosz', 17, 13],
+    ['targ', 23, 17], ['rozgwiazda', 19, 18],
+    ['dom', 12, 23], ['koral', 16, 23], ['kelp', 26, 23],
+    ['targ', 19, 9], ['latarnia', 14, 9], ['koral', 23, 9],
+    ['dom', 19, 3], ['koral', 14, 1], ['sztandar', 13, 4],
+    ['koral', 24, 4], ['rozgwiazda', 28, 4],
+    ['malz', 38, 9], ['latarnia', 31, 9],
+    ['altana', 36, 14], ['altana', 32, 18], ['targ', 37, 19], ['koralDuzy', 38, 12], ['koral', 30, 13], ['sztandar', 34, 12],
+    ['luk', 30, 22], ['kelp', 34, 23], ['koral', 38, 23], ['rozgwiazda', 36, 21], ['kosz', 28, 12],
+    ['latarnia', 27, 18], ['beczka', 33, 21]
   ],
-  fasolka: [54, 7]        // Fasolka-dowódczyni przy pałacu
+  fasolka: [33.2, 5.75]    // Fasolka przy schodach pałacu – miejsce stóp w polach (może być ułamek)
 };
 
-// rozmiary dekoracji w polach (do sprawdzania, czy nie zasłaniają trasy): [szerokość, wysokość]
-const DEKO_ROZMIAR = { dom: [3, 3], targ: [3, 2], latarnia: [1, 2], koral: [1, 1], kelp: [1, 2], muszla: [1, 1],
-  sztandar: [1, 2], beczka: [1, 1], luk: [3, 3], skala: [2, 1] };
+// widoczny rozmiar dekoracji w polach [szerokość, wysokość] – stoi na dolnym środkowym polu
+const DEKO_ROZMIAR = { altana: [3, 5], dom: [3, 4], targ: [3, 3], latarnia: [1, 3], koral: [1, 1], koralDuzy: [2, 2],
+  kelp: [1, 2], malz: [2, 1], rozgwiazda: [1, 1], sztandar: [1, 3], beczka: [1, 1], kosz: [1, 1], luk: [3, 4],
+  posag: [1, 3], skrzynia: [1, 1] };
 
-// Buduje z danych mapy: siatkę pól, łamane w pikselach i ich długości.
-// siatka: 0 woda, 1 ulica, 2 perłowe pole, 3 dekoracja, 4 pałac
+function polaDeko(d) { // lista pól zajętych przez dekorację
+  const r = DEKO_ROZMIAR[d[0]], x0 = d[1] - Math.floor((r[0] - 1) / 2), w = [];
+  for (let x = x0; x < x0 + r[0]; x++) for (let y = d[2] - r[1] + 1; y <= d[2]; y++) w.push([x, y]);
+  return w;
+}
+
+// Wygładzona łamana: zakręty zamienione na łuki (promień do R), próbki co ~4 px.
+function wygladz(pk, R) {
+  const p = pk.map(q => [(q[0] + 0.5) * T, (q[1] + 0.5) * T]), wy = [p[0]];
+  for (let i = 1; i < p.length; i++) {
+    const a = p[i - 1], b = p[i];
+    if (i < p.length - 1) {
+      const c = p[i + 1], l1 = Math.hypot(b[0] - a[0], b[1] - a[1]), l2 = Math.hypot(c[0] - b[0], c[1] - b[1]);
+      const r = Math.min(R, l1 / 2, l2 / 2);
+      const s = [b[0] - (b[0] - a[0]) / l1 * r, b[1] - (b[1] - a[1]) / l1 * r];
+      const e = [b[0] + (c[0] - b[0]) / l2 * r, b[1] + (c[1] - b[1]) / l2 * r];
+      wy.push(s);
+      for (let k = 1; k <= 10; k++) { const t = k / 10, u = 1 - t; wy.push([u * u * s[0] + 2 * u * t * b[0] + t * t * e[0], u * u * s[1] + 2 * u * t * b[1] + t * t * e[1]]); }
+    } else wy.push(b);
+  }
+  // równe próbki co 4 px
+  const r = [wy[0]];
+  let zap = 0;
+  for (let i = 1; i < wy.length; i++) {
+    let a = wy[i - 1]; const b = wy[i]; let d = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    while (zap + d >= 4) { const t = (4 - zap) / d; a = [lerp(a[0], b[0], t), lerp(a[1], b[1], t)]; r.push(a); d = Math.hypot(b[0] - a[0], b[1] - a[1]); zap = 0; }
+    zap += d;
+  }
+  r.push(wy[wy.length - 1]);
+  return r;
+}
+
+// Buduje z danych mapy: siatkę pól, krzywe trasy w pikselach i ich długości.
+// siatka: 0 woda/wolne, 1 ulica, 2 perłowe pole, 3 dekoracja
 function zbudujMape(m) {
   const S = [];
-  for (let y = 0; y < m.H; y++) { S.push(new Array(m.W).fill(0)); }
+  for (let y = 0; y < m.H; y++) S.push(new Array(m.W).fill(0));
   const odc = {};
   for (const k in m.odcinki) {
     const pk = m.odcinki[k];
-    const px = pk.map(p => [(p[0] + 0.5) * T, (p[1] + 0.5) * T]);
-    let dl = 0; const dlug = [0];
     for (let i = 1; i < pk.length; i++) {
-      const a = pk[i - 1], b = pk[i];
-      const dx = Math.sign(b[0] - a[0]), dy = Math.sign(b[1] - a[1]);
-      let x = a[0], y = a[1];
-      S[y][x] = 1;
+      const a = pk[i - 1], b = pk[i], dx = Math.sign(b[0] - a[0]), dy = Math.sign(b[1] - a[1]);
+      let x = a[0], y = a[1]; S[y][x] = 1;
       while (x !== b[0] || y !== b[1]) { x += dx; y += dy; S[y][x] = 1; }
-      dl += Math.hypot(px[i][0] - px[i - 1][0], px[i][1] - px[i - 1][1]); dlug.push(dl);
     }
-    odc[k] = { pola: pk, px, dlug, dl };
+    const px = wygladz(pk, 46), dlug = [0];
+    for (let i = 1; i < px.length; i++) dlug.push(dlug[i - 1] + Math.hypot(px[i][0] - px[i - 1][0], px[i][1] - px[i - 1][1]));
+    odc[k] = { pola: pk, px, dlug, dl: dlug[dlug.length - 1] };
   }
-  for (let x = 55; x < m.W; x++) for (let y = 0; y < m.H; y++) if (!S[y][x]) S[y][x] = 4;
   for (const p of m.pola) S[p[1]][p[0]] = 2;
-  for (const d of m.dekoracje) {
-    const r = DEKO_ROZMIAR[d[0]], x0 = d[1] - Math.floor(r[0] / 2);
-    for (let x = x0; x < x0 + r[0]; x++) for (let y = d[2] - r[1] + 1; y <= d[2]; y++)
-      if (x >= 0 && x < m.W && y >= 0 && y < m.H && !S[y][x]) S[y][x] = 3;
-  }
+  for (const d of m.dekoracje) for (const [x, y] of polaDeko(d)) if (x >= 0 && x < m.W && y >= 0 && y < m.H && !S[y][x]) S[y][x] = 3;
   return { dane: m, siatka: S, odc, szer: m.W * T, wys: m.H * T };
 }
 
@@ -78,14 +107,15 @@ function aktualnaTrasa(M) {
   return t;
 }
 
-// Punkt na trasie po przebyciu odległości s (px). Zwraca [x, y] albo null, gdy za końcem.
+// Punkt na trasie po przebyciu s px: [x, y, kierunek x, kierunek y] albo null za końcem.
 function punktNaTrasie(M, trasa, s) {
   for (const k of trasa) {
     const o = M.odc[k];
     if (s <= o.dl) {
-      let i = 1; while (i < o.dlug.length - 1 && o.dlug[i] < s) i++;
-      const t = (s - o.dlug[i - 1]) / (o.dlug[i] - o.dlug[i - 1] || 1);
-      return [lerp(o.px[i - 1][0], o.px[i][0], t), lerp(o.px[i - 1][1], o.px[i][1], t), o.px[i][0] - o.px[i - 1][0], o.px[i][1] - o.px[i - 1][1]];
+      let lo = 1, hi = o.dlug.length - 1;
+      while (lo < hi) { const mid = (lo + hi) >> 1; if (o.dlug[mid] < s) lo = mid + 1; else hi = mid; }
+      const i = lo, a = o.px[i - 1], b = o.px[i], t = (s - o.dlug[i - 1]) / (o.dlug[i] - o.dlug[i - 1] || 1);
+      return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), b[0] - a[0], b[1] - a[1]];
     }
     s -= o.dl;
   }

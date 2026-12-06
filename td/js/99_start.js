@@ -36,7 +36,9 @@ function rysuj() {
   ctx.setTransform(SKALA, 0, 0, SKALA, 0, 0);
   rysujTlo(ctx);
   ctx.save(); ctx.translate(-kam.x, -kam.y);
+  rysujGlebie(ctx, MAPA);
   ctx.drawImage(WARSTWA, 0, 0, MAPA.szer, MAPA.wys);
+  rysujWodospadyRuch(ctx);
   rysujStrzalkiTrasy(ctx, MAPA);
   for (const z of MAPA.dane.zwrotnice) rysujZwrotnice(ctx, MAPA, z);
   rysujWybranePole(ctx, wybranePole);
@@ -57,6 +59,6 @@ function petla(t) {
 WARSTWA = przygotujWarstwe(MAPA);
 przygotujMinimape(MAPA);
 dopasujEkran();
-kam.y = (MAPA.wys - VH) / 2; ograniczKamere();
+kam.x = 0; kam.y = MAPA.wys - VH; ograniczKamere(); // start: widok na wejście wrogów (lewy dół)
 window.addEventListener('resize', dopasujEkran);
 requestAnimationFrame(petla);
