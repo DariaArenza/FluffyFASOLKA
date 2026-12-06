@@ -67,19 +67,19 @@ const MAPA1 = {
     ['koral', 8, 10],
     // akwedukt i kaplica u góry
     ['luk', 16, 4], ['sztandar', 14, 4, 'trojzab'],
-    ['kaplica', 21, 3], ['latarniaKula', 19, 3],
+    ['kaplica', 21, 3],
     // plac z fontanną i stragan
     ['lukBluszcz', 18, 12], ['fontanna', 21, 12], ['targ', 24, 12],
     // ruiny i obserwatorium
     ['ruiny', 29, 11], ['obserwatorium', 34, 11], ['schodySkalne', 31, 11], ['latarniaKula', 37, 11],
     // dół: świątynia, kramik, rotunda, posąg
     ['swiatynia', 12, 19], ['latarnia', 10, 19], ['kamienKoral', 14, 19],
-    ['kramik', 21, 17], ['latarnia', 25, 15],
+    ['kramik', 21, 17],
     // ożywienie długiej prostej ulicy po prawej (x = 27)
-    ['latarnia', 28, 10], ['malzCokol', 28, 13],
-    ['rotunda', 32, 19], ['latarniaKula', 30, 19], ['malzCokol', 34, 19],
+    ['malzCokol', 28, 13],
+    ['rotunda', 32, 19], ['malzCokol', 34, 19],
     ['posagKamien', 37, 17, 'trojzab'], ['koralDuzy', 35, 17],
-    // pałac i brama
+    // pałac i brama (latarnie tylko 4: morska, przy świątyni, przy obserwatorium, przy pałacu – 12b, krok A)
     ['latarnia', 28, 3],
     ['krysztalD', 14, 6],
     // głazy z kryształami przy zakrętach ulicy (jak na wzorze)

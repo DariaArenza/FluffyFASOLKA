@@ -130,7 +130,8 @@ function rysujWyspe(c, W) {
   c.restore();
 }
 
-const PAL_KORALI = [['#F37DB5', '#FFB3D6'], ['#3FC6D6', '#A6F0F5'], ['#FF9D6E', '#FFCBA8'], ['#F2B84E', '#FFE29A'], ['#F05A6E', '#FF9DAA'], ['#B07CE8', '#D6B6FF']];
+// tylko dwa kolory korali na mapie (róż + turkus) – jedna rodzina barw zamiast „konfetti” (12b, krok A)
+const PAL_KORALI = [['#E27BAE', '#F6B5D3'], ['#3DB3C4', '#9CE2EA']];
 // Akcenty na brzegach wysp: korale, kryształy, muszle z perłą, rozgwiazdy, głazy – nie na ulicy, polach i budynkach.
 function odlUlicy(M, x, y) {
   let d = 1e9;

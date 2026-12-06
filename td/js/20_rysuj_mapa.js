@@ -121,25 +121,24 @@ function rysujUlice(c, M) {
     c.strokeStyle = kol; c.lineWidth = w;
     for (const o of linie) { c.beginPath(); o.px.forEach((p, i) => i ? c.lineTo(p[0], p[1] + (dy || 0)) : c.moveTo(p[0], p[1] + (dy || 0))); c.stroke(); }
   };
-  // ulica wpuszczona w skałę (jak na wzorze): ciemniejszy rowek w kolorze skały, cienki złoty brzeg,
-  // kremowa nawierzchnia z ciemniejszym pasem u góry (górna krawędź rzuca cień – droga leży niżej niż skała)
+  // ulica wpuszczona w skałę: ciemniejszy rowek w kolorze skały, cienki złoty brzeg, nawierzchnia z płyt
+  // perłowo-lawendowych (12b, krok B) – czytelna kształtem i złotym brzegiem, a nie jasnością; budynki zostają najjaśniejsze
   obrys(UL_SZER + 10, 'rgba(46,34,120,0.55)', 2);   // rowek w skale
   obrys(UL_SZER + 2, '#C99A4E');                     // złoty brzeg
-  obrys(UL_SZER - 3, '#D9C39B');                     // cień górnej krawędzi
-  obrys(UL_SZER - 5, '#F4DFAE', 2);                  // kremowa nawierzchnia
-  obrys(UL_SZER - 18, 'rgba(255,246,218,0.65)', 2);  // jaśniejszy środek
-  // drobne gwiazdki i kropki wzdłuż ulicy (jak na wzorze)
+  obrys(UL_SZER - 3, '#9C8FCB');                     // cień górnej krawędzi
+  obrys(UL_SZER - 5, '#C9BFE8', 2);                  // płyty perłowo-lawendowe
+  obrys(UL_SZER - 18, 'rgba(236,230,255,0.38)', 2);  // perłowy połysk środkiem
+  // fugi: dwa rzędy płyt przesunięte cegiełkowo, co kilka płyta z połyskiem (perłowa masa)
+  const pol = (UL_SZER - 7) / 2;
   for (const o of linie) {
-    for (let s = 16, n = 0; s < o.dl - 8; s += 15, n++) {
+    for (let s = 10, n = 0; s < o.dl - 4; s += 14, n++) {
       let i = 1; while (i < o.dlug.length - 1 && o.dlug[i] < s) i++;
       const p = o.px[i], q = o.px[i - 1], a = Math.atan2(p[1] - q[1], p[0] - q[0]);
-      c.save(); c.translate(p[0], p[1]); c.rotate(a);
-      const bok = (n % 2 ? 1 : -1) * 6.5, gx = (n % 3) * 3 - 3;
-      if (n % 2 === 0) {
-        c.fillStyle = 'rgba(214,170,92,0.55)'; c.beginPath();
-        for (let k = 0; k < 8; k++) { const r = k % 2 ? 1.1 : 3.4, t = k / 8 * Math.PI * 2; c.lineTo(gx + Math.cos(t) * r, bok + Math.sin(t) * r); }
-        c.fill();
-      } else kolo(c, gx, bok, 1.1, 'rgba(200,160,90,0.45)');
+      c.save(); c.translate(p[0], p[1] + 2); c.rotate(a);
+      c.fillStyle = 'rgba(110,94,176,0.32)';
+      c.fillRect(-0.6, n % 2 ? -pol : 0, 1.2, pol);                       // fuga poprzeczna (na zmianę w górnym i dolnym rzędzie)
+      if (n % 2 === 0) c.fillRect(-7, -0.5, 14, 1);                      // fuga środkiem ulicy
+      if (losZ(n * 4.1 + o.dl) < 0.18) { c.fillStyle = 'rgba(248,244,255,0.32)'; rr(c, 2, n % 3 ? 3 : -pol + 3, 9, pol - 6, 2); c.fill(); }
       c.restore();
     }
   }
@@ -317,4 +316,13 @@ function rysujWybranePole(c, p) {
   const x = (p[0] + 0.5) * T, y = (p[1] + 0.5) * T - 3.5;
   c.strokeStyle = 'rgba(255,240,170,' + (0.6 + 0.4 * Math.sin(czas * 6)) + ')'; c.lineWidth = 3;
   c.beginPath(); c.ellipse(x, y, 23, 13, 0, 0, Math.PI * 2); c.stroke();
+}
+
+// Winieta (12b, krok C): ciemniejsze rogi widoku, środek czysty – wzrok zostaje na ulicy i budynkach.
+function rysujWinieta(c, w, h) {
+  c.save(); c.translate(w / 2, h / 2); c.scale(w / h, 1);
+  const g = c.createRadialGradient(0, 0, h * 0.42, 0, 0, h * 0.78);
+  g.addColorStop(0, 'rgba(6,10,40,0)'); g.addColorStop(1, 'rgba(6,10,40,0.38)');
+  c.fillStyle = g; c.fillRect(-h, -h / 2, 2 * h, h);
+  c.restore();
 }

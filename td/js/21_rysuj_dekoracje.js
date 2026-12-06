@@ -3,6 +3,7 @@
 // (ta sama myszka co w grze Fasolka – bez zmian w wyglądzie). Płasko, bez grubych konturów.
 
 function rysujDekoracjeWarstwa(c, M) {
+  rysujCienieRzucane(c, M);
   rysujPalac(c, M);
   const lista = M.dane.dekoracje.map((d, i) => {
     const r = DEKO_ROZMIAR[d[0]];
@@ -12,7 +13,30 @@ function rysujDekoracjeWarstwa(c, M) {
   for (const d of lista) { const f = DEKO[d.r]; if (f) f(c, d.x, d.y, d.i, d.opt); }
 }
 
-function cien(c, x, y, rx) { elipsa(c, x, y + 1, rx, rx * 0.28, 'rgba(20,10,60,0.38)'); }
+function cien(c, x, y, rx) { elipsa(c, x + rx * 0.2, y + 1, rx * 1.05, rx * 0.28, 'rgba(20,10,60,0.38)'); }
+
+// Cienie rzucane (12b, krok C): jedno światło z lewej-góry, każdy budynek i wyższa ozdoba rzuca miękki cień
+// w prawo i lekko w dół – tylko na kamień (przycięte do lądu). Dłuższy cień przy wyższym obiekcie.
+function cienRzucony(c, x, y, w, hg) {
+  const L = Math.min(70, hg * 0.42), d = Math.min(11, 3 + hg * 0.05);
+  c.beginPath();
+  c.moveTo(x - w * 0.45, y - 3); c.lineTo(x + w * 0.4, y - 5);
+  c.quadraticCurveTo(x + w * 0.5 + L, y - 3, x + w * 0.5 + L, y + d * 0.4);
+  c.quadraticCurveTo(x + w * 0.3 + L * 0.7, y + d + 2, x - w * 0.2 + L * 0.4, y + d);
+  c.quadraticCurveTo(x - w * 0.5, y + d * 0.7, x - w * 0.45, y - 3);
+  c.fill();
+}
+function rysujCienieRzucane(c, M) {
+  c.save(); c.clip(LAD); c.filter = 'blur(3px)'; c.fillStyle = 'rgba(22,12,64,0.36)';
+  for (const d of M.dane.dekoracje) {
+    const r = DEKO_ROZMIAR[d[0]]; if (!r || r[1] < 2) continue;
+    cienRzucony(c, (d[1] + 0.5 + (r[0] % 2 ? 0 : 0.5)) * T, (d[2] + 1) * T - 4, r[0] * T * 0.8, r[1] * T);
+  }
+  // pałac: szeroka bryła, wysoka
+  const sx = (M.dane.skarbiec[0] + 0.5) * T, yd = (M.dane.skarbiec[1] + 0.5) * T - 18;
+  cienRzucony(c, sx, yd + 6, 230, 150);
+  c.restore();
+}
 
 function kopula(c, x, y, rx, ry) {
   const g = c.createLinearGradient(x - rx, 0, x + rx, 0);
@@ -116,7 +140,7 @@ const DEKO = {
 const czas0 = 0;
 
 function rysujKoral(c, x, y, n, s, palWlasna) {
-  const pal = palWlasna || [['#F37DB5', '#FFB3D6'], ['#B07CE8', '#D6B6FF'], ['#FF9D6E', '#FFCBA8'], ['#E85FA0', '#FF9CCB']][Math.floor(losZ(n) * 4)];
+  const pal = palWlasna || PAL_KORALI[Math.floor(losZ(n) * PAL_KORALI.length)];
   c.lineCap = 'round';
   const galaz = (x0, y0, a, d, gr, glb) => {
     const x1 = x0 + Math.cos(a) * d, y1 = y0 + Math.sin(a) * d;

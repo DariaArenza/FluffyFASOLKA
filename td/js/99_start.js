@@ -59,6 +59,7 @@ function rysuj() {
   rysujSwiatla(ctx, MAPA);
   rysujMenuBud(ctx);
   ctx.restore();
+  rysujWinieta(ctx, VW, VH);
   rysujMinimape(ctx);
   rysujHud(ctx);
 }

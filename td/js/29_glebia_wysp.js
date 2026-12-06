@@ -176,7 +176,7 @@ function rysujZwisy(c, W) {
 // Mech i glony na brzegach wysp: zielone kożuchy na krawędzi wierzchu, które spływają po urwisku –
 // najczęściej na rogach (boki i przód wyspy). Przycięte do wyspy z urwiskiem, więc nie wiszą w wodzie.
 const WYSPY_DROGI = ['brama', 'srodekLewo', 'gornaUlica', 'srodekDol', 'prawa'];   // wyspy pod ulicą (bez budynków)
-const MECH_KOL = ['#2C7466', '#3E9A7A', '#58B88E', '#86D9A8'];
+const MECH_KOL = ['#34596A', '#43707A', '#56868A', '#7FA9A4'];   // przygaszony szaro-turkusowy (12b, krok A)
 function rysujMech(c, W) {
   const h = W.w.h, obszar = new Path2D();
   for (let dy = 0; dy <= h; dy += 3) obszar.addPath(W.P, { a: 1, b: 0, c: 0, d: 1, e: 0, f: dy });
