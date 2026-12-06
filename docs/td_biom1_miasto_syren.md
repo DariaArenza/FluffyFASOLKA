@@ -16,6 +16,7 @@ Podwodne miasto z muszli, korali i pereł. Ciemna **Mętna Ławica** (kraby-rabu
 | `dekoracje_i_wrogowie.webp` | dekoracje (górny rząd) i wrogowie (dolny rząd) |
 | `dekoracje_2.webp` | syreny z włosami (3 warianty), sztandary z trójzębem i muszlą, latarnia wisząca, fontanna, cokoły, waza z koralami |
 | `dekoracje_3.webp` | brama-pergola z muszlą i perłami, łuki z bluszczem, kamienne posągi syren (z perłą, z trójzębem), latarnie (wysięgnik, girlanda, kula), małże na cokołach, donice, fontanna |
+| `dekoracje_4.webp` | (6.12.2026) zestaw budynków i drobiazgów: altany z syrenami, kopuła-szklarnia z koralami, latarnia-wieża, brama z muszlą i sztandarami, wodospad w ramie, stragan ze skrzynią pereł, ławka-muszla, kryształy, misy z koralem, kelp |
 | `architektura_2.webp` | pałac z Konchą, altany z kopułami, akwedukty, łuki, schody, kolumny |
 
 Co wynika z referencji:
@@ -261,14 +262,42 @@ Osobna gra, zwykłe skrypty ładowane po kolei z `td/index.html` (jak w Fasolce)
 | Plik | Co zawiera |
 |---|---|
 | `js/00_podstawy.js` | płótno, `T=32`, `VH=360`, `TLO_KRYCIE` (0,35), `TLO_PARALAKSA` (0,5), kolory `KOL`, pomocnicze (`rr`, `perla`, `poswiata`, `losZ`) |
-| `js/10_mapa1.js` | `MAPA1` – Rynek Muszli 40×24: odcinki trasy, zwrotnica, mosty, perłowe pola, wyspy (dodatkowe płaskowyże), wodospady, dekoracje; `DEKO_ROZMIAR` (widoczny rozmiar – test pilnuje, żeby nie zasłaniały ulicy); `wygladz` (łagodne zakręty), `zbudujMape`, `aktualnaTrasa`, `punktNaTrasie` |
-| `js/20_rysuj_mapa.js` | stała warstwa: płaskowyże z urwiskami (`zbudujLad`, `URWISKO`), przepaście pod mostami, wodospady, drobiazgi na skałach, ulica z rombami, mosty z łukami, perłowe pola; co klatkę: głębia (promienie, ryby, meduzy, bąbelki), woda w wodospadach, strzałki trasy, wir-zwrotnica |
+| `js/10_mapa1.js` | `MAPA1` – Rynek Muszli 40×24: odcinki trasy, zwrotnica, mosty nad kanałami, perłowe pola, `kanaly` (wcięcia od brzegu mapy), `pasWody` (zatoka u góry), `tarasy` (prostokąty z motywem i schodami), wodospady, dekoracje ułożone ręcznie po tarasach; `DEKO_ROZMIAR` (widoczny rozmiar – test pilnuje, żeby nie zasłaniały ulicy); `wygladz` (łagodne zakręty), `zbudujMape`, `aktualnaTrasa`, `punktNaTrasie` |
+| `js/20_rysuj_mapa.js` | stała warstwa: dno z urwiskami nad kanałami (`URWISKO` 30, ciemniejsze i spokojne), mało drobnicy (tylko na dnie), wodospady, drobiazgi na skałach, ulica z rombami, mosty z łukami, perłowe pola; co klatkę: głębia (promienie, ryby, meduzy, bąbelki), woda w wodospadach, strzałki trasy, wir-zwrotnica |
 | `js/21_rysuj_dekoracje.js` | dekoracje `DEKO.*` (targ, latarnia, korale – `rysujKoral` z opcjonalną paletą, kelp, małż, rozgwiazda, beczka, kosz, skrzynia), brama wejścia, ciemny pierwszy plan, **Fasolka – ta sama myszka co w grze Fasolka (nie zmieniamy jej wyglądu)**, poświaty |
 | `js/22_architektura.js` | wspólne elementy budynków (`oknoL`, `kolumna`, `gzyms`, `balustradka`, `iglica`, `kopulaC` – kopuła cebulasta nieb/roz/law, `daszek`, `wiezyczka`, `muszlaWachlarz`) i z nich: `DEKO.dom` (kamienica z balkonem, kopułą i wieżyczką), `DEKO.altana`, `DEKO.luk` (ruina akweduktu), `rysujPalac` (4 wieże, różowa Koncha-portal, perła w koronie, syreny w niszach, schody z latarniami) |
 | `js/23_syreny_ozdoby.js` | wg `dekoracje_2.webp`: `syrena(c, x, y, s, wariant, rekwizyt)` – syrena z włosami, warianty 0 korona/turkus, 1 ciemne włosy/koral/fiolet, 2 różowe/kwiat/mięta, 3 kamienny posąg (`SYRENY`); rekwizyt `perla`/`trojzab`; `sztandarWiszacy` (godło `trojzab`/`muszla`); `DEKO.posag` (syrena na cokole, 4. pole wpisu = wariant), `DEKO.sztandar` (4. pole = godło), `latarniaW` (wisząca), `fontanna`, `cokolMuszla`, `cokolPerla`, `waza` |
 | `js/24_ozdoby_perlowe.js` | wg `dekoracje_3.webp`: `DEKO.bramaPerel` (skala 0,75), `lukBluszcz`, `posagKamien` (4. pole: `perla`/`trojzab`), `latarniaWys`, `girlanda`, `latarniaKula`, `malzCokol`, `donica`, `kamienKoral`, `slupekPerla`; pomocnicze `bluszcz`, `slup`, `malzPerla`, `latarenka`; `SWIATLA_DEKO` – gdzie świecą latarnie (czyta `rysujSwiatla`) |
+| `js/25_wieze.js` | wg `wieze.webp`: `WIEZE_DANE` (nazwa, koszt, zasięg, opis), `KOSZT_ULEPSZ`, `ZWROT_SPRZEDAZ`, `postument` (złoto-lawendowy, poz. 2–3 więcej złota), `rysujWieze(c, typ, x, y, poz, kat, skala)`, `WIEZA_RYS.harpun/armatka/harfa/ukwial/ferma` |
+| `js/26_tarasy.js` | zwarte dno: `zbudujLad` (jeden wielokąt z wcięciami kanałów i zatoką), tarasy: `MUR`, `MOTYWY` (kolor wierzchu/wzoru/brzegu), `zbudujTarasy`, `rysujTarasy` (mur z bloków, nawierzchnia w motywie przygaszona, `rozeta` z mozaiki, `brzegTarasu` – gęsto ozdobiony tylny brzeg, `balustradaTarasu`, `schodyTarasu`); co klatkę jak w Podwodnej twierdzy Fasolki: `rysujLune` (łuna spod tafli + miękkie pasma światła), `rysujRefleksy` (refleksy wody na tarasach, tylko w widoku); `naTarasie(x, y)` |
+| `js/27_budynki_wysp.js` | wg `dekoracje_4.webp` + własne: `swiatynia`, `swiatyniaSyren`, `galeria`, `kaplica`, `domek`, `kamienica`, `szklarnia`, `latarniaMorska`, `rotunda`, `kaskada`, `bramaMuszli`, `szyld`, `lawka`, `misa`, `sadzawka`, `pomost`, `lodka` (łódka-muszla); światła dopisane do `SWIATLA_DEKO` |
 | `js/30_kamera_hud.js` | kamera (przesuwanie w obu kierunkach, bezwładność), stuknięcia (zwrotnica, pole), mała minimapa w prawym dolnym rogu, HUD |
+| `js/31_budowanie.js` | `perly` (start 120), lista `wieze`, menu nad polem (`otworzMenu`, `stuknijMenu`, `rysujMenuBud`): budowa z wież mapy (`MAPA1.wieze`), ulepsz, sprzedaj (70%), zasięg wybranej wieży; `rysujWieze_wszystkie` (skala 1,25) |
 | `js/99_start.js` | start, dopasowanie ekranu (wysokość widoku zawsze 360), tło z paralaksą, pętla |
 
 Tła (2000×1085, od użytkowniczki 6.12.2026, druga wersja): 1 Rynek (plac z mozaiką muszli i straganami), 2 Ogrody (baseny, wodospady, korale), 3 Kanały (most z muszlą), 4 Amfiteatr (ruiny, posąg syreny z trójzębem), 5 Pałac (Koncha, syreny w niszach).
-Na razie bez wież i wrogów – następny krok.
+Wieże: stawianie, ulepszanie i sprzedaż działają (bez strzelania – wrogów jeszcze nie ma).
+
+**Zmiany 6.12.2026 (czat o wieżach):** perłowe pola jaśniejsze (kremowy krążek, złoty brzeg, poświata, pulsujący pierścień i iskierka na wolnych polach) – po ulicy najjaśniejsze na mapie; ulica szersza (`UL_SZER` 42); strefy kolorów skał (`przebarwStrefy`: turkus, róż, błękit, brzoskwinia, część lawendowa); płaskie plamy na ziemi (mozaika, piasek, trawa morska) i nowe drobiazgi (`muszlaZPerla`, `krysztal`, `misaKoral`, `lawkaMuszla`); targ z równymi rzędami pereł; wodospady kończą się na niższej skale i nie spadają na dekoracje.
+
+**Zmiany 6.12.2026 (czat o wyspach) – zwarte miasto zamiast pływających wysp:** jedno dno pod całą mapą, woda tylko w 3 kanałach (pod mostami ulicy y=11 i y=20, między tarasami po lewej i po prawej) i w zatoce u góry (przystań, łódka). Na dnie 11 tarasów z murem, każdy z motywem: Plac Fontanny (rozeta z mozaiki), Ogród Koralowy, Kaplica Muszli, Podwórze przy Bramie, Uliczka Targowa, Skwer z Sadzawką, Szklarnia, Przystań z Latarnią, Świątynia Syren, Ogród Posągów, Taras Pałacu. Budynki z `dekoracje_4` i własne, bez powtórek obok siebie; tylne brzegi tarasów gęsto ozdobione, przednie z balustradą i schodami do ulicy. Usunięty most y=2 (pod nim nie było wody). Po uwadze „oczopląs”: dno ciemniejsze, strefy kolorów i drobnica słabsze, wzory tarasów przygaszone, ulica z ciemną obwódką – najjaśniejsza na mapie. Perłowe pola bez zmian (te same miejsca).
+Sprawdzanie układu: każda dekoracja poza ulicą, polami i miejscem wieży nad polem, bez nakładania się; wysokie ozdoby nie stoją tuż pod ulicą (czubek wchodziłby na ulicę).
+
+## 12. NOWY WZÓR MAPY – „dokładnie to chcę widzieć jako gracz” (6.12.2026, wieczór)
+Tarasy z punktu 11 (prostokątne podesty z murem, zwarte dno) **odrzucone**: „nie podobają mi się te podesty, mapa nie wygląda jak mapa”. Wzór to obrazek wklejony przez użytkowniczkę do czatu – **do wrzucenia jako `docs/ref_miasto_syren/mapa_wzor_wyspy.webp`** – i trzeba go oddać jak najwierniej, w tych proporcjach.
+
+Co widać na wzorze:
+- **Głębia:** ciemna, turkusowo-granatowa woda wokół; przy dole świecąca turkusowa woda z falkami; jasnoturkusowe wodospady spadające z wysp do wody; promienie światła z góry; meduzy i rybki w tle; ciemne sylwetki korali i wodorostów w rogach (ramka).
+- **Ląd = organiczne skalne wyspy** (zaokrąglone, nieregularne, jak klocki skały), fioletowe. Wierzch **jednolity fiolet** (bez wzorów, bez kolorowych stref), tylko delikatnie jaśniejsze plamy. **Wysokie urwiska** (ok. 1,5–2 pola), ciemniejszy fiolet, faktura pionowych bloków/słupów skalnych. Wyspy na **różnych wysokościach** (schodkowo), między nimi szczeliny z wodą. Kamienne schody między poziomami.
+- **Ulica złoto-żółta** (miodowa, jaśniejszy środek, ciemniejszy złoty brzeg, drobne gwiazdki/kropki), szeroka ok. 1,2 pola, płynne łuki (wąż), biegnie po wyspach; nad szczelinami **mosty z balustradą i łukami**.
+- **Budynki: mało (ok. 12) i duże** (3–5 pól szerokości), każdy na własnym kawałku skały, wokół dużo pustego fioletu – mapa jest czytelna. Na wzorze (od lewej, od góry): szklarnia pod różowym drzewem koralowym; latarnia-wieża ze sztandarem; brama wejścia z wielką muszlą i dwoma sztandarami (lewy dół, start); akwedukt z bluszczem; pawilon z kopułą; środek: fontanna z muszlą i perłą między dwoma łukami z bluszczem; stragan z perłami; ruiny kolumn; kramik z żaglem-markizą; rotunda ze świecącą perłą; wieżyczka z globusem (obserwatorium); **pałac z Konchą, syrenami i schodami** (prawy górny róg – koniec trasy).
+- **Akcenty:** korale (róż, turkus, pomarańcz, złoto) na brzegach wysp, kryształy (turkus, róż), złote świecące latarnie, sztandary z trójzębem, głazy, rozgwiazdy. Żadnej drobnicy na środku wierzchu.
+- Perłowych pól na wzorze nie ma – zostają nasze kręgi przy ulicy, na skale.
+
+Plan techniczny (nowy czat):
+1. `zbudujLad` (`td/js/26_tarasy.js`): zamiast zwartego dna – wyspy z sumy kół/owali (pas wzdłuż ulicy podzielony na kilka wysp + wyspy pod budynki), szczeliny z wodą tam, gdzie ulica idzie mostem. Wyspy mają poziom (wysokość urwiska) – niższe rysowane wcześniej.
+2. Wyrzucić tarasy (`rysujTarasy`, `MOTYWY`, balustrady, schody tarasów); zostawić łunę (`rysujLune`), refleksy przenieść na wodę.
+3. Urwiska wyższe i ciemniejsze, wierzch jednolity fiolet; strefy kolorów (`przebarwStrefy`) wyłączyć; tło ciemniej-turkusowe + świecąca woda przy dole.
+4. Ulica złoto-żółta (`rysujUlice`), mosty z łukami nad szczelinami.
+5. Dekoracje: ok. 12 dużych budynków wg listy wyżej (większość jest w `22`–`24`, `27`; dopisać: drzewo koralowe, ruiny kolumn, kramik z żaglem, wieżyczka z globusem, schody skalne), korale/kryształy/latarnie na brzegach wysp.
+6. Sprawdzić skrypt układu (dekoracje poza ulicą i polami) i jeden zrzut całej mapy do porównania ze wzorem.

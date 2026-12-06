@@ -26,26 +26,28 @@ function kopula(c, x, y, rx, ry) {
 }
 
 const DEKO = {
-  targ(c, x, y) {     // stragan z perłami, markiza w różowo-białe pasy
+  targ(c, x, y) {     // stragan wg dekoracje_4: drewniana skrzynia z równą górką pereł, markiza w różowo-białe pasy
     cien(c, x, y, 42);
-    c.fillStyle = '#7A4E35'; c.fillRect(x - 38, y - 56, 5, 56); c.fillRect(x + 33, y - 56, 5, 56);
-    c.fillStyle = '#A9744D'; rr(c, x - 40, y - 26, 80, 26, 4); c.fill();
-    c.fillStyle = '#C48C5E'; c.fillRect(x - 40, y - 26, 80, 6);
-    c.fillStyle = '#8A5A3C'; for (let k = -30; k <= 30; k += 15) c.fillRect(x + k, y - 18, 1.5, 16);
-    // kosze i perły
-    c.fillStyle = '#5B7FC9'; rr(c, x - 32, y - 36, 20, 10, 4); c.fill();
-    for (let i = 0; i < 5; i++) perla(c, x - 29 + i * 4, y - 38 - (i % 2) * 2, 3.8);
-    for (let i = 0; i < 4; i++) perla(c, x - 4 + i * 7, y - 31, 4.5);
-    perla(c, x - 1, y - 38, 4.2); perla(c, x + 13, y - 38, 4.2); perla(c, x + 6, y - 44, 4);
-    perla(c, x + 28, y - 32, 5.5);
-    // sznur pereł
-    for (let k = 0; k < 9; k++) perla(c, x - 34 + k * 8, y - 50 + Math.sin(k / 8 * Math.PI) * 5, 2);
+    c.fillStyle = '#7A4E35'; c.fillRect(x - 38, y - 60, 5, 60); c.fillRect(x + 33, y - 60, 5, 60);
+    // skrzynia: deski i jasna górna listwa
+    c.fillStyle = '#A9744D'; rr(c, x - 40, y - 24, 80, 24, 3); c.fill();
+    c.fillStyle = '#8A5A3C'; for (let k = -26; k <= 26; k += 13) c.fillRect(x + k, y - 18, 1.5, 16);
+    c.fillStyle = '#E2B36E'; rr(c, x - 42, y - 28, 84, 7, 2); c.fill();
+    // pojemnik i perły ułożone w rzędy (od tyłu, coraz niżej i bliżej)
+    c.fillStyle = '#5B7FC9'; rr(c, x - 34, y - 36, 68, 10, 3); c.fill();
+    c.fillStyle = '#7C9BDB'; c.fillRect(x - 34, y - 36, 68, 2.5);
+    for (let i = 0; i < 6; i++) perla(c, x - 20 + i * 8, y - 42, 4.2);
+    for (let i = 0; i < 7; i++) perla(c, x - 24 + i * 8, y - 36, 4.5);
+    for (let i = 0; i < 8; i++) perla(c, x - 28 + i * 8, y - 31, 4.6);
+    // markiza
     for (let i = 0; i < 8; i++) {
       c.fillStyle = i % 2 ? '#FFF4F8' : '#EF8FB8';
-      c.beginPath(); c.moveTo(x - 44 + i * 11, y - 66); c.lineTo(x - 33 + i * 11, y - 66); c.lineTo(x - 33 + i * 11, y - 54);
-      c.arc(x - 38.5 + i * 11, y - 54, 5.5, 0, Math.PI); c.closePath(); c.fill();
+      c.beginPath(); c.moveTo(x - 44 + i * 11, y - 68); c.lineTo(x - 33 + i * 11, y - 68); c.lineTo(x - 33 + i * 11, y - 58);
+      c.arc(x - 38.5 + i * 11, y - 58, 5.5, 0, Math.PI); c.closePath(); c.fill();
     }
-    c.fillStyle = '#D9679A'; rr(c, x - 46, y - 71, 92, 7, 3.5); c.fill();
+    c.fillStyle = '#D9679A'; rr(c, x - 46, y - 73, 92, 7, 3.5); c.fill();
+    // szyld z perłą pod markizą
+    c.fillStyle = '#E2B36E'; rr(c, x - 9, y - 52, 18, 8, 3); c.fill(); perla(c, x, y - 48, 2.6);
   },
   latarnia(c, x, y) {
     cien(c, x, y, 9);
@@ -142,7 +144,7 @@ function rysujBrame(c, M) {
   rysujKoral(c, 34, y - 84, 4, 0.9);
 }
 
-// Ciemne sylwetki wodorostów i korali na samym dole i w rogach mapy (jak ramka na referencji).
+// Ciemne sylwetki wodorostów i korali na samym dole mapy (jak ramka na referencji).
 function rysujPierwszyPlan(c, M) {
   c.fillStyle = 'rgba(22,16,70,0.88)';
   const dol = M.wys;
@@ -154,12 +156,6 @@ function rysujPierwszyPlan(c, M) {
       const bx = x + 8, by = dol - h + 6;
       c.beginPath(); c.moveTo(bx, dol); c.lineTo(bx, by - 18); c.moveTo(bx, by - 6); c.lineTo(bx - 10, by - 18); c.moveTo(bx, by - 10); c.lineTo(bx + 9, by - 22); c.stroke();
     }
-  }
-  // wodorosty w lewym górnym rogu
-  for (let k = 0; k < 3; k++) {
-    c.beginPath(); c.moveTo(-4, 40 + k * 26);
-    for (let t = 0; t <= 1.001; t += 0.1) c.lineTo(t * (36 - k * 8), 40 + k * 26 - Math.sin(t * 3) * 14 - t * 10);
-    c.lineTo(-4, 52 + k * 26); c.fill();
   }
 }
 
