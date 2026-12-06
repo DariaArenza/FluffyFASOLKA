@@ -19,10 +19,10 @@ const SKY = {
   grassD2: "#8BC157",
   grassD: "#83C15A",
   grassDD: "#6DAA4B",
-  rock: "#ABA3DE", // skała – lawendowa, lekko przygaszona (bardziej kamień niż fiolet)
-  rockL: "#C4BEEC",
-  rockD: "#8F87CC",
-  rockDD: "#7870B6",
+  rock: "#A2A6DE", // skała – chłodna szaroniebieska lawenda, jak skały na obrazie tła
+  rockL: "#BEC2EE",
+  rockD: "#868BCB",
+  rockDD: "#6E71B5",
   vine: "#78BC54",
   vineL: "#98D06C",
   road: "#F5EDDF",
