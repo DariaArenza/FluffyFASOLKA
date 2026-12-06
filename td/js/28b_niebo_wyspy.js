@@ -162,9 +162,9 @@ function skyRockPts(G) {
     const L = P[i - 1],
       c = P[i],
       mx = (L.x + c.x) / 2;
-    if (i > 1) pts.push([mx, fb(mx) + 0.5 * Math.min(L.d, c.d)]); // wcięcie między czubkami
+    if (i > 1) pts.push([mx, fb(mx) + 0.4 * Math.min(L.d, c.d)]); // wcięcie między czubkami
     // czubek: krótki płaski spód zamiast igły
-    pts.push([c.x - 3, fb(c.x) + c.d], [c.x + 3, fb(c.x) + c.d - 2]);
+    pts.push([c.x - 7, fb(c.x) + c.d * 0.85], [c.x + 5, fb(c.x) + c.d * 0.8]);
   }
   const e = P[P.length - 1];
   pts.push([e.x, fb(e.x)]);
@@ -188,7 +188,7 @@ function skyRockMass(G) {
   if (!P || P.length < 3) return;
   const pts = skyRockPts(G);
   ctx.lineJoin = "round";
-  ctx.lineWidth = 2;
+  ctx.lineWidth = 5; // stępione rogi
   // jednolita bryła: ciemny brzeg od dołu i z prawej, reszta w jednym kolorze (bez pasków)
   ctx.fillStyle = ctx.strokeStyle = SKY.rockD;
   skyRockPath(G, pts, 0, 0);
@@ -201,6 +201,20 @@ function skyRockMass(G) {
   skyRockPath(G, pts, -5, -8);
   ctx.fill();
   ctx.stroke();
+  // wtopione płaskie kamienie: poziome zaokrąglone płytki w rzędach (jak cegiełki, z przesunięciem),
+  // ciemniejsze i co któraś jaśniejsza – wzór ze skał od użytkowniczki
+  const ymax = Math.max(...pts.map((p) => p[1]));
+  for (let row = 0, y = skyBot(G, (G.x0 + G.x1) / 2) + 12; y < ymax - 4; y += 11, row++)
+    for (let x = G.x0 + 6 + (row % 2) * 13, k = 0; x < G.x1 - 8; x += 26, k++) {
+      const h = (row * 31 + k * 17 + Math.round(G.x0)) % 7;
+      if (h > 3) continue;
+      const w = 10 + ((h * 5) % 9),
+        top = skyBot(G, x + w / 2);
+      if (top === -Infinity || y < top + 8) continue;
+      ctx.fillStyle = h === 1 ? SKY.rockL : SKY.rockD;
+      rr(x, y + (k % 2), w, 4.6, 2.3);
+      ctx.fill();
+    }
   // kilka rys: od czubka ukośnie w górę (jedna na czubek, nie wszędzie)
   ctx.strokeStyle = SKY.rockD;
   ctx.lineWidth = 1.4;
