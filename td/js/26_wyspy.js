@@ -119,8 +119,8 @@ function rysujWyspy(c, M) {
 function rysujPlycizne(c, W) {
   const B = przesun(W.P, W.w.h);
   c.save(); c.lineJoin = 'round';
-  c.filter = 'blur(14px)'; c.fillStyle = c.strokeStyle = 'rgba(80,200,210,0.20)'; c.lineWidth = 50; c.stroke(B); c.fill(B);
-  c.filter = 'blur(6px)'; c.fillStyle = c.strokeStyle = 'rgba(150,235,228,0.22)'; c.lineWidth = 20; c.stroke(B); c.fill(B);
+  c.filter = 'blur(14px)'; c.fillStyle = c.strokeStyle = 'rgba(80,200,210,0.07)'; c.lineWidth = 36; c.stroke(B); c.fill(B);
+  c.filter = 'blur(6px)'; c.fillStyle = c.strokeStyle = 'rgba(150,235,228,0.07)'; c.lineWidth = 14; c.stroke(B); c.fill(B);
   c.restore();
   rysujPiasekPlycizny(c, W);   // piasek i kamyki na płyciźnie (29b)
 }
@@ -141,7 +141,7 @@ function rysujWyspe(c, W) {
   // urwisko: warstwy od dołu (turkus wody) przez fiolet do ciemniejszego fioletu tuż pod brzegiem
   for (let dy = h; dy >= 2; dy -= 2) {
     const t = dy / h, u = clamp((t - 0.5) / 0.5, 0, 1);     // u: 0 w górnej połowie, 1 na samym dole
-    const r = lerp(lerp(96, 74, t), 78, u), g = lerp(lerp(82, 66, t), 170, u), b = lerp(lerp(178, 150, t), 196, u);
+    const r = lerp(lerp(96, 74, t), 78, u), g = lerp(lerp(82, 66, t), 112, u), b = lerp(lerp(178, 150, t), 168, u);   // dół mniej jaskrawy (12e)
     c.fillStyle = `rgb(${r | 0},${g | 0},${b | 0})`;
     c.fill(przesun(P, dy));
   }
@@ -153,10 +153,10 @@ function rysujWyspe(c, W) {
     c.strokeStyle = kol; c.stroke(przesun(P, h * f));
   }
   // rozmycie u dołu: miękka turkusowa mgiełka na styku z wodą
-  c.filter = 'blur(4px)'; c.strokeStyle = 'rgba(150,235,232,0.32)'; c.lineWidth = 8; c.stroke(przesun(P, h));
+  c.filter = 'blur(4px)'; c.strokeStyle = 'rgba(150,235,232,0.08)'; c.lineWidth = 6; c.stroke(przesun(P, h));
   c.restore();
   // linia wody (piana) tuż pod urwiskiem, rozmyta
-  c.save(); c.filter = 'blur(2px)'; c.strokeStyle = 'rgba(200,255,250,0.28)'; c.lineWidth = 2; c.stroke(przesun(P, h + 3)); c.restore();
+  c.save(); c.filter = 'blur(2px)'; c.strokeStyle = 'rgba(200,255,250,0.12)'; c.lineWidth = 1.5; c.stroke(przesun(P, h + 3)); c.restore();
   // wierzch: jasny brzeg (krawędź skały) i jednolity fiolet w środku, delikatnie jaśniejsze plamy
   c.fillStyle = '#8A7BD2'; c.fill(P);
   c.save(); c.clip(P); c.clip(przesun(P, 3));

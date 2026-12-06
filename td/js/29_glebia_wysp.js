@@ -71,7 +71,7 @@ function sylwetkaRafy(c, s) {
 // Oczko świecącej wody i piana tam, gdzie wodospad wpada do wody (stała warstwa).
 function rysujOczkoWodospadu(c, w) {
   const y = w.y + w.woda;
-  poswiata(c, w.x, y + 4, w.w * 2.2, 'rgba(120,240,250,1)', 0.35);
+  poswiata(c, w.x, y + 4, w.w * 1.8, 'rgba(120,240,250,1)', 0.2);
   c.strokeStyle = 'rgba(190,250,255,0.4)'; c.lineWidth = 1.4;
   for (let k = 1; k <= 3; k++) { c.beginPath(); c.ellipse(w.x, y + 5, w.w * 0.5 + k * 9, 3 + k * 2.6, 0, 0, Math.PI * 2); c.stroke(); }
   elipsa(c, w.x, y + 3, w.w * 0.75, 5, 'rgba(235,252,255,0.7)');
@@ -105,8 +105,8 @@ function sylwetkaKoral(c, x, y, s, n) {   // rozłożysty koral-drzewko
 // [rodzaj, x px, y px (dół), rozmiar, nachylenie] – sprawdzone skryptem: nie zasłaniają ulicy, pól ani budynków
 const RAMKA1 = [
   ['kelp', 8, 470, 110, 0.6], ['kelp', 24, 486, 80, -0.4],
-  ['koral', 18, 768, 1.5, 0], ['kelp', 52, 768, 90, 0.4],
-  ['koral', 1262, 768, 1.7, 0], ['kelp', 1228, 768, 80, -0.5],
+  ['koral', 18, 768, 1.3, 0],
+  ['koral', 1262, 768, 1.4, 0],
   ['kelp', 1270, 420, 100, -0.6], ['kelp', 1262, 330, 70, 0.3]
 ];
 MAPA1.ramka = RAMKA1;   // ramka mapy 1 (dane mapy są w 10_mapa1.js, ale ta lista dopiero tutaj)
@@ -166,6 +166,7 @@ function rysujZwisy(c, W) {
   for (let x = W.x0 + 12, n = 0; x < W.x1 - 12; x += 14 + losZ(n + W.x0) * 22, n++) {
     if (losZ(n * 2.7 + W.x0) < 0.94) continue;
     let y = W.dol + 4; while (y > W.dol - 6 * T && !_pomW.isPointInPath(W.P, x, y)) y -= 2;
+    if (y > MAPA.wys - 130) continue;   // O (12e): przy dolnej krawędzi bez zwisów
     if (y <= W.dol - 6 * T || przyMoscie(MAPA, x, y, 10) || przyWodospadzie(MAPA, x, y, 14)) continue;
     // sam brzeg: ma być kamień po bokach (żeby nie zwisało w powietrzu)
     if (!_pomW.isPointInPath(W.P, x - 6, y - 2) || !_pomW.isPointInPath(W.P, x + 6, y - 2)) continue;

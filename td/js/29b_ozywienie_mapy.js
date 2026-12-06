@@ -33,7 +33,7 @@ function rysujFakture(c, W) {
   // drobne kamyki leżące płasko (ciemna kropka + jasny połysk), w małych grupkach
   W.w.k.forEach((k, i) => {
     for (let j = 0; j < 2; j++) {
-      const n = i * 13 + j * 5 + W.x0 * 0.02, a = losZ(n * 2.2) * 6.28, r = 0.3 + losZ(n * 4.4) * 0.5;
+      const n = i * 13 + j * 5 + W.x0 * 0.02, a = losZ(n * 2.2) * 6.28, r = 0.74 + losZ(n * 4.4) * 0.18;   // M (12e): tylko przy brzegu, środek wyspy pusty
       const x = (k[0] + Math.cos(a) * k[2] * r) * T, y = (k[1] + Math.sin(a) * k[3] * r) * T;
       for (let q = 0; q < 3; q++) {
         const px = x + (losZ(n + q) - 0.5) * 16, py = y + (losZ(n + q + 9) - 0.5) * 6, rr2 = 1.6 + losZ(n * q + 1) * 1.6;
@@ -46,7 +46,7 @@ function rysujFakture(c, W) {
   const [ak, akJ] = AKCENT_DZIELNICY[W.w.n] || AKCENT_DZIELNICY.gora;
   W.w.k.forEach((k, i) => {
     const n = i * 17 + W.x0 * 0.03; if (losZ(n) < 0.45) return;
-    const a = losZ(n * 2.9) * 6.28, x = (k[0] + Math.cos(a) * k[2] * 0.45) * T, y = (k[1] + Math.sin(a) * k[3] * 0.45) * T;
+    const a = losZ(n * 2.9) * 6.28, x = (k[0] + Math.cos(a) * k[2] * 0.72) * T, y = (k[1] + Math.sin(a) * k[3] * 0.72) * T;
     if (![[-18, 0], [18, 0], [0, 8], [0, -8]].every(([dx, dy]) => _pomW.isPointInPath(W.P, x + dx, y + dy))) return;
     if (odlUlicy(MAPA, x, y) < UL_SZER / 2 + 14) return;
     rabata(c, x, y, ak, akJ, n * 7);
@@ -74,7 +74,7 @@ function rysujGlebiny(c, M) {
       let nx = dy / d, ny = -dx / d; if (_pomW.isPointInPath(W.P, p[0] + nx * 6, p[1] + ny * 6)) { nx = -nx; ny = -ny; }
       if (ny < 0.2) continue;   // tylko przednie (dolne) brzegi – tam widać wodę pod urwiskiem
       const od = 26 + losZ(n * 3) * 18, x = p[0] + nx * od, y = p[1] + ny * od + W.w.h;
-      if (!wWodzieXY(x, y) || !wWodzieXY(x, y - 26) || przyMoscie(M, x, y, 20) || przyWodospadzie(M, x, y, 20) || odlUlicy(M, x, y) < 50) continue;
+      if (y > M.wys - 150 || !wWodzieXY(x, y) || !wWodzieXY(x, y - 26) || przyMoscie(M, x, y, 20) || przyWodospadzie(M, x, y, 20) || odlUlicy(M, x, y) < 50) continue;
       if (KELP_WODY.some(q2 => Math.hypot(q2.x - x, q2.y - y) < 130) || KELP_WODY.length >= 16) continue;
       KELP_WODY.push({ x, y, h: 22 + losZ(n * 5) * 18, n });
     }
@@ -94,7 +94,7 @@ function rysujPiasekPlycizny(c, W) {
       let nx = dy / d, ny = -dx / d; if (_pomW.isPointInPath(W.P, p[0] + nx * 6, p[1] + ny * 6)) { nx = -nx; ny = -ny; }
       if (ny < 0.1) continue;
       const od = 7 + losZ(n * 2) * 12, x = p[0] + nx * od, y = p[1] + ny * od + W.w.h;
-      if (!wWodzieXY(x, y) || przyMoscie(MAPA, x, y, 10)) continue;
+      if (y > MAPA.wys - 110 || !wWodzieXY(x, y) || przyMoscie(MAPA, x, y, 10)) continue;   // O (12e): dół bez kamyków
       for (let s = 0; s < 2 + (losZ(n * 7) * 2 | 0); s++) {
         const px = x + (losZ(n + s) - 0.5) * 12, py = y + (losZ(n + s + 4) - 0.5) * 4, r = 1.4 + losZ(n * s + 2) * 2;
         elipsa(c, px, py + 0.8, r * 1.3, r * 0.6, 'rgba(20,40,80,0.25)');
@@ -213,7 +213,7 @@ function rysujKregiSwiatla(c, M) {
   for (const [x, y, r] of pkt) {
     c.save(); c.translate(x, y); c.scale(1, 0.4);
     const g = c.createRadialGradient(0, 0, 0, 0, 0, r * 1.7);
-    g.addColorStop(0, 'rgba(255,206,130,0.30)'); g.addColorStop(1, 'rgba(255,206,130,0)');
+    g.addColorStop(0, 'rgba(255,206,130,0.18)'); g.addColorStop(1, 'rgba(255,206,130,0)');
     c.fillStyle = g; c.beginPath(); c.arc(0, 0, r * 1.7, 0, Math.PI * 2); c.fill();
     c.restore();
   }

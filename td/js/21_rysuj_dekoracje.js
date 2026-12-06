@@ -203,16 +203,12 @@ function rysujBrame(c, M) {
 
 // Ciemne sylwetki wodorostów i korali na samym dole mapy (jak ramka na referencji).
 function rysujPierwszyPlan(c, M) {
-  c.fillStyle = 'rgba(22,16,70,0.88)';
+  // O (12e): spokojny dół – kilka niskich, szerokich wzgórków w jednym ciemnym kolorze, bez gałązek
+  c.fillStyle = 'rgba(22,16,70,0.7)';
   const dol = M.wys;
-  for (let x = -10, n = 0; x < M.szer + 20; x += 34 + losZ(n) * 30, n++) {
-    const h = 16 + losZ(n + 4) * 26, w = 26 + losZ(n + 8) * 30;
-    c.beginPath(); c.ellipse(x, dol + 4, w, h, 0, Math.PI, 0); c.fill();
-    if (losZ(n + 11) > 0.5) {   // gałązka korala
-      c.strokeStyle = c.fillStyle; c.lineWidth = 5; c.lineCap = 'round';
-      const bx = x + 8, by = dol - h + 6;
-      c.beginPath(); c.moveTo(bx, dol); c.lineTo(bx, by - 18); c.moveTo(bx, by - 6); c.lineTo(bx - 10, by - 18); c.moveTo(bx, by - 10); c.lineTo(bx + 9, by - 22); c.stroke();
-    }
+  for (let x = -20, n = 0; x < M.szer + 40; x += 90 + losZ(n) * 60, n++) {
+    const h = 9 + losZ(n + 4) * 10, w = 60 + losZ(n + 8) * 40;
+    c.beginPath(); c.ellipse(x, dol + 3, w, h, 0, Math.PI, 0); c.fill();
   }
 }
 
@@ -247,15 +243,15 @@ function rysujSwiatla(c, M) {
   const m = M.dane;
   c.globalCompositeOperation = 'lighter';
   for (const d of m.dekoracje) if (d[0] === 'latarnia')
-    poswiata(c, (d[1] + 0.5) * T, (d[2] + 1) * T - 56, 30 + migot(d[1]) * 4, 'rgba(255,200,110,1)', 0.3 + 0.08 * migot(d[1]));
+    poswiata(c, (d[1] + 0.5) * T, (d[2] + 1) * T - 56, 30 + migot(d[1]) * 4, 'rgba(255,200,110,1)', 0.18 + 0.05 * migot(d[1]));
     else if (SWIATLA_DEKO[d[0]]) {
       const r = DEKO_ROZMIAR[d[0]], ax = (d[1] + 0.5 + (r[0] % 2 ? 0 : 0.5)) * T, ay = (d[2] + 1) * T - 4;
-      for (const [dx, dy, pr] of SWIATLA_DEKO[d[0]]) poswiata(c, ax + dx, ay + dy, pr, 'rgba(255,205,120,1)', 0.28 + 0.05 * Math.sin(czas * 3 + d[1] + dx));
+      for (const [dx, dy, pr] of SWIATLA_DEKO[d[0]]) poswiata(c, ax + dx, ay + dy, pr, 'rgba(255,205,120,1)', 0.16 + 0.03 * Math.sin(czas * 3 + d[1] + dx));
     }
   const sx = (m.skarbiec[0] + 0.5) * T, yd = (m.skarbiec[1] + 0.5) * T - 18;
-  poswiata(c, sx, yd - 28, 50, 'rgba(255,205,120,1)', 0.3);
-  poswiata(c, sx, yd - 82, 60 + 5 * Math.sin(czas * 2), 'rgba(230,180,255,1)', 0.3);
-  for (const k of [-38, 38]) poswiata(c, sx + k, yd - 8, 16, 'rgba(255,255,255,1)', 0.3);
+  poswiata(c, sx, yd - 28, 50, 'rgba(255,205,120,1)', 0.18);
+  poswiata(c, sx, yd - 82, 60 + 5 * Math.sin(czas * 2), 'rgba(230,180,255,1)', 0.16);
+  for (const k of [-38, 38]) poswiata(c, sx + k, yd - 8, 16, 'rgba(255,255,255,1)', 0.18);
   c.globalCompositeOperation = 'source-over';
   rysujFasolke(c, m.fasolka[0] * T, m.fasolka[1] * T, -1);
 }

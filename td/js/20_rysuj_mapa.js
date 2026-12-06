@@ -110,13 +110,31 @@ function lawkaMuszla(c, x, y) {
   perla(c, x - 12, y - 9, 2.2); perla(c, x + 12, y - 9, 2.2);
 }
 
+// R (12e): wodospad – zaokrąglona krawędź u góry, kurtyna lekko rozszerzająca się w dół, ciemniejsze boki
+// i jaśniejszy środek, kończy się na tafli (w.woda). Ruch wody, piana i mgiełka – rysujWodospadyRuch.
+function ksztaltWodospadu(c, w) {
+  const d = w.woda + 2, g = w.w / 2, gd = g * 1.25;
+  c.beginPath(); c.moveTo(w.x - g, w.y + 2);
+  c.bezierCurveTo(w.x - g - 2, w.y + d * 0.4, w.x - gd, w.y + d * 0.7, w.x - gd, w.y + d);
+  c.lineTo(w.x + gd, w.y + d);
+  c.bezierCurveTo(w.x + gd, w.y + d * 0.7, w.x + g + 2, w.y + d * 0.4, w.x + g, w.y + 2); c.closePath();
+}
 function rysujWodospad(c, w) {
-  const g = c.createLinearGradient(0, w.y, 0, w.y + w.h);
-  g.addColorStop(0, '#9FEAFF'); g.addColorStop(0.55, 'rgba(80,200,240,0.85)'); g.addColorStop(1, 'rgba(60,170,230,0)');
-  c.fillStyle = g; rr(c, w.x - w.w / 2, w.y, w.w, w.h, 4); c.fill();
-  c.fillStyle = 'rgba(255,255,255,0.45)';
-  for (let k = 0; k < 3; k++) c.fillRect(w.x - w.w / 2 + 3 + k * (w.w - 6) / 2.5, w.y + 4, 2, w.h * 0.6);
-  elipsa(c, w.x, w.y + 2, w.w / 2 + 3, 4, '#D8F7FF');
+  const d = w.woda + 2;
+  const g = c.createLinearGradient(0, w.y, 0, w.y + d);
+  g.addColorStop(0, '#A9ECFA'); g.addColorStop(0.5, 'rgba(92,200,232,0.92)'); g.addColorStop(1, 'rgba(70,176,222,0.8)');
+  c.fillStyle = g; ksztaltWodospadu(c, w); c.fill();
+  c.save(); ksztaltWodospadu(c, w); c.clip();
+  const gx = c.createLinearGradient(w.x - w.w * 0.65, 0, w.x + w.w * 0.65, 0);   // boki ciemniejsze, środek jaśniejszy
+  gx.addColorStop(0, 'rgba(30,110,170,0.45)'); gx.addColorStop(0.3, 'rgba(255,255,255,0)'); gx.addColorStop(0.45, 'rgba(230,252,255,0.25)');
+  gx.addColorStop(0.7, 'rgba(255,255,255,0)'); gx.addColorStop(1, 'rgba(30,110,170,0.5)');
+  c.fillStyle = gx; c.fillRect(w.x - w.w, w.y, w.w * 2, d);
+  c.strokeStyle = 'rgba(40,130,185,0.35)'; c.lineWidth = 1.2;   // stałe smugi nurtu
+  for (let k = 0; k < 3; k++) { const x = w.x - w.w * 0.3 + k * w.w * 0.3; c.beginPath(); c.moveTo(x, w.y + 5); c.quadraticCurveTo(x + (k - 1) * 2, w.y + d * 0.6, x + (k - 1) * 4, w.y + d); c.stroke(); }
+  c.restore();
+  // zaokrąglona krawędź, przez którą przelewa się woda
+  elipsa(c, w.x, w.y + 3, w.w / 2 + 2, 4, '#7FD6EE');
+  elipsa(c, w.x, w.y + 2, w.w / 2 + 1, 2.6, '#E4FBFF');
 }
 
 function rysujUlice(c, M) {
@@ -187,7 +205,7 @@ function rysujBalustrade(c, x0, x1, y, jasn) {
 // perłowe pole pod wieżę (jak na referencji): jasny kremowy krążek ze złotym brzegiem i perłą na skalnym słupie.
 // Po ulicy to najjaśniejsza rzecz na mapie, żeby od razu było widać, gdzie można stawiać wieże.
 function rysujPole(c, x, y) {
-  poswiata(c, x, y - 2, 34, 'rgba(255,226,150,1)', 0.35);
+  poswiata(c, x, y - 2, 30, 'rgba(255,226,150,1)', 0.22);
   elipsa(c, x + 2, y + 15, 23, 6, 'rgba(20,10,60,0.4)');
   c.fillStyle = '#4A4188'; rr(c, x - 19, y - 3, 38, 17, 8); c.fill();
   c.fillStyle = 'rgba(170,160,240,0.4)'; c.fillRect(x - 14, y + 2, 4, 10);
@@ -225,7 +243,7 @@ function rysujGlebie(c, M) {
   c.save();
   // świecąca turkusowa woda przy dole mapy (jak na wzorze)
   const gd = c.createLinearGradient(0, M.wys * 0.55, 0, M.wys);
-  gd.addColorStop(0, 'rgba(40,200,220,0)'); gd.addColorStop(1, 'rgba(40,200,220,0.16)');
+  gd.addColorStop(0, 'rgba(40,200,220,0)'); gd.addColorStop(1, 'rgba(40,200,220,0.07)');
   c.fillStyle = gd; c.fillRect(0, M.wys * 0.55, M.szer, M.wys * 0.45);
   // stopniowanie głębi: u góry jasna mgła (bliżej tafli), na dole ciemniejsza, głęboka woda
   const gm = c.createLinearGradient(0, 0, 0, M.wys);
@@ -264,15 +282,29 @@ function rysujGlebie(c, M) {
   c.restore();
 }
 
-// Płynąca woda na wodospadach
+// Płynąca woda na wodospadach (R, 12e): jasne pasma spływające w dół, piana na tafli i mgiełka kropel.
+// Przy CALM pasma i piana stoją.
 function rysujWodospadyRuch(c) {
-  c.fillStyle = 'rgba(255,255,255,0.5)';
+  const t = CALM ? 0 : czas;
   for (const w of WODOSPADY) {
-    for (let k = 0; k < 4; k++) {
-      const y = w.y + ((czas * 60 + k * 31 + w.x) % (w.h * 0.7));
-      c.fillRect(w.x - w.w / 2 + 2 + ((k * 5) % (w.w - 4)), y, 1.6, 10);
+    const d = w.woda + 2;
+    c.save(); ksztaltWodospadu(c, w); c.clip();
+    c.fillStyle = 'rgba(240,253,255,0.55)';
+    for (let k = 0; k < 5; k++) {
+      const x = w.x - w.w * 0.38 + (k * 0.19 + losZ(k + w.x) * 0.05) * w.w, y = w.y - 14 + ((t * 70 + k * 23 + w.x) % (d + 14));
+      rr(c, x, y, 1.6, 8 + losZ(k * 3 + w.x) * 8, 0.8); c.fill();
     }
-    if (w.h > URWISKO + 40) for (let k = 0; k < 3; k++) kolo(c, w.x - w.w / 2 + k * w.w / 2, w.y + URWISKO + 8 + Math.sin(czas * 4 + k) * 2, 4, 'rgba(230,250,255,0.35)');
+    c.restore();
+    const yw = w.y + d;
+    for (let k = 0; k < 4; k++) {   // kłęby piany
+      const x = w.x - w.w * 0.55 + k * w.w * 0.37, r = 3.4 + 1.2 * Math.sin(t * 5 + k * 1.7 + w.x);
+      kolo(c, x, yw - 1, r, 'rgba(240,253,255,0.8)');
+    }
+    for (let k = 0; k < 5; k++) {   // krople mgiełki
+      const f = (t * 0.9 + k / 5 + losZ(w.x + k)) % 1, x = w.x + (losZ(k * 7 + w.x) - 0.5) * w.w * 1.8;
+      c.globalAlpha = (1 - f) * 0.6; kolo(c, x, yw - 3 - f * 12, 1.4, '#EFFCFF');
+    }
+    c.globalAlpha = 1;
   }
 }
 
