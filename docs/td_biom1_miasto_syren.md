@@ -386,3 +386,10 @@ Obrazek: `docs/td_mapa1_k1_szkic.png` (1 kratka = 1 pole). Trasa: wejście w lew
 - **K3:** bez losowania – `MAPA1.kepy` (20 kęp: korale / kryształy / muszle, rytm co 5–6 pól na przednich brzegach, pary przy mostach); `rysujAkcenty` rysuje tylko je. Usunięte: losowe akcenty, faktura (plamy, kamyki, kwiaty), rabaty, zwisy, mech. Wodospady tylko 2 (pod ogrodem i z przodu).
 - **K4:** kaustyka z przodu (`29e_kaustyka.js`); tył bez zmian (głębiny, sylwetki, promienie). Ramka: zostały korale w dolnych rogach (wodorosty zasłaniały świątynię i obserwatorium).
 `node td/sprawdz_uklad.js` – OK.
+
+### 13c. Poprawki po K1–K4 (6.12.2026)
+- Małe wyspy (podesty pól i krótka wyspa na dole x=13–16) różnią się delikatnie odcieniem: pole `odc` (przesunięcie RGB) w danych wyspy, `ODC_ROZ` / `ODC_BLEKIT` w `10_mapa1.js` – podesty w szachownicę róż/błękit, mała wyspa lekko turkusowa. Rysuje `rysujWyspe` (`26_wyspy.js`).
+- Trzy mosty dłuższe: dół x=29–32, środek x=6–9 (po 4 pola, dwa łuki i filar pośrodku – `rysujMostSpod`), góra x=10–12 (3 pola). Pozostałe 4 krótkie.
+- Więcej kęp, ułożonych parami przy mostach (symetrycznie, ten sam rodzaj); gdzie z przodu stoi budynek – para na tylnym brzegu albo latarnie.
+- Budynki ogrodu schodkowo, nie w linii: szklarnia y=2, akwedukt y=4 (na wysunięciu lądu), kaplica y=3.
+- Tło (malowany obraz) – krycie 20% (`TLO_KRYCIE`), było 35%.

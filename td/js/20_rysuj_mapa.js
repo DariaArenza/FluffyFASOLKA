@@ -177,12 +177,18 @@ function rysujMostSpod(c, b) {
   // ściana mostu z dużym łukiem
   c.fillStyle = '#7F74C9'; rr(c, x0, yd, w, 30, 4); c.fill();
   c.fillStyle = '#B4AAEA'; rr(c, x0, yd - 2, w, 10, 3); c.fill();
-  c.fillStyle = '#5A4FA8';
-  c.beginPath(); c.moveTo(x0 + 14, yd + 32); c.quadraticCurveTo(x0 + w / 2, yd - 2, x1 - 14, yd + 32); c.closePath(); c.fill();
-  c.fillStyle = 'rgba(20,30,80,0.55)';
-  c.beginPath(); c.moveTo(x0 + 18, yd + 32); c.quadraticCurveTo(x0 + w / 2, yd + 6, x1 - 18, yd + 32); c.closePath(); c.fill();
+  // łuki: długi most (ponad 3 pola) ma dwa łuki i filar pośrodku
+  const nl = w > 110 ? 2 : 1, lw = w / nl, filary = [x0, x1 - 12];
+  for (let i = 0; i < nl; i++) {
+    const a0 = x0 + i * lw, a1 = a0 + lw, am = (a0 + a1) / 2;
+    c.fillStyle = '#5A4FA8';
+    c.beginPath(); c.moveTo(a0 + 14, yd + 32); c.quadraticCurveTo(am, yd - 2, a1 - 14, yd + 32); c.closePath(); c.fill();
+    c.fillStyle = 'rgba(20,30,80,0.55)';
+    c.beginPath(); c.moveTo(a0 + 18, yd + 32); c.quadraticCurveTo(am, yd + 6, a1 - 18, yd + 32); c.closePath(); c.fill();
+    if (i) filary.push(a0 - 6);
+  }
   // filary
-  for (const x of [x0, x1 - 12]) { c.fillStyle = '#6C61B8'; c.fillRect(x, yd, 12, 46); c.fillStyle = '#9A90DE'; c.fillRect(x, yd, 4, 46); }
+  for (const x of filary) { c.fillStyle = '#6C61B8'; c.fillRect(x, yd, 12, 46); c.fillStyle = '#9A90DE'; c.fillRect(x, yd, 4, 46); }
   // muszelka na zworniku
   c.fillStyle = KOL.zloto; c.beginPath(); c.moveTo(x0 + w / 2 - 6, yd + 6); c.quadraticCurveTo(x0 + w / 2, yd - 4, x0 + w / 2 + 6, yd + 6); c.closePath(); c.fill();
   // tylna balustrada (za ulicą)

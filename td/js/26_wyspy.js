@@ -136,12 +136,13 @@ function mglaWyspy(c, W, M) {
 // Niskie urwisko (ok. połowa dawnego): u góry fiolet skały, ku dołowi przechodzi w kolor płycizny –
 // skała „tonie” w wodzie zamiast kończyć się twardą krawędzią. Faktura: kilka cienkich warstw skały.
 function rysujWyspe(c, W) {
-  const P = W.P, h = W.w.h;
+  const P = W.P, h = W.w.h, o = W.w.odc || [0, 0, 0];   // odc: delikatne przesunięcie odcienia małych wysp
+  const kol = (r, g, b, a) => `rgba(${clamp(r + o[0], 0, 255) | 0},${clamp(g + o[1], 0, 255) | 0},${clamp(b + o[2], 0, 255) | 0},${a ?? 1})`;
   // urwisko: warstwy od dołu (turkus wody) przez fiolet do ciemniejszego fioletu tuż pod brzegiem
   for (let dy = h; dy >= 2; dy -= 2) {
     const t = dy / h, u = clamp((t - 0.5) / 0.5, 0, 1);     // u: 0 w górnej połowie, 1 na samym dole
     const r = lerp(lerp(96, 74, t), 62, u), g = lerp(lerp(82, 66, t), 76, u), b = lerp(lerp(178, 150, t), 140, u);   // dół mniej jaskrawy (12e)
-    c.fillStyle = `rgb(${r | 0},${g | 0},${b | 0})`;
+    c.fillStyle = kol(r, g, b);
     c.fill(przesun(P, dy));
   }
   const sciana = new Path2D(); for (let dy = 2; dy <= h; dy += 3) sciana.addPath(przesun(P, dy));
@@ -157,14 +158,14 @@ function rysujWyspe(c, W) {
   // linia wody (piana) tuż pod urwiskiem, rozmyta
   c.save(); c.filter = 'blur(2px)'; c.strokeStyle = 'rgba(200,255,250,0.07)'; c.lineWidth = 1.5; c.stroke(przesun(P, h + 3)); c.restore();
   // wierzch: jasny brzeg (krawędź skały) i jednolity fiolet w środku, delikatnie jaśniejsze plamy
-  c.fillStyle = '#8A7BD2'; c.fill(P);
+  c.fillStyle = kol(138, 123, 210); c.fill(P);
   c.save(); c.clip(P); c.clip(przesun(P, 3));
-  c.fillStyle = '#6556B2'; c.fill(przesun(P, -6));
+  c.fillStyle = kol(101, 86, 178); c.fill(przesun(P, -6));
   c.restore();
   // światło z góry: jasny brzeg od strony tafli i delikatny połysk – wyspa bardziej bryłowata
   c.save(); c.clip(P);
   const brzeg = new Path2D(); brzeg.addPath(P); brzeg.addPath(przesun(P, 5));
-  c.fillStyle = 'rgba(196,184,250,0.6)'; c.fill(brzeg, 'evenodd');
+  c.fillStyle = kol(196, 184, 250, 0.6); c.fill(brzeg, 'evenodd');
   const gw = c.createLinearGradient(0, W.gora, 0, W.dol);
   gw.addColorStop(0, 'rgba(200,190,255,0.16)'); gw.addColorStop(1, 'rgba(40,24,110,0.1)');
   c.fillStyle = gw; c.fill(P);
