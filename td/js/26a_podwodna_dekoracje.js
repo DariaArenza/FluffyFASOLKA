@@ -336,6 +336,7 @@ function tdDeco(d) {
 }
 // Nieruchoma część mapy – rysowana raz do pamięci podręcznej
 function tdDrawStatic(f) {
+  if (TD.L.look === "sky") return tdSkyStatic(f); // Podniebne Królestwo (28c)
   const L = TD.L,
     E = tdEdges(),
     sc = tdScene(),

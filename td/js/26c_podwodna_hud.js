@@ -282,7 +282,34 @@ function tdVine(v) {
 function tdDynamic(f) {
   const L = TD.L,
     st = TD.st,
-    sc = tdScene();
+    sky = L.look === "sky",
+    sc = sky ? null : tdScene(); // mapa nieba nie ma podwodnej sceny (28)
+  if (!sky) tdDynSea();
+  if (L.ruins) tdDrawRuinsDoor();
+  if (L.jam && !st.jam) tdDrawJam();
+  L.algae.forEach((a, i) => {
+    if (!st.alg[i]) return;
+    tdAlgae(a.x, a.y, 1, 0.92);
+    tdAlgae(a.pad[0], a.pad[1] - 2, 0.8, 0.95);
+  });
+  tdGate(L.gate[0], L.gate[1]);
+  tdBase(L.base[0], L.base[1]);
+  L.mines.forEach(([x, y], i) => tdDrawMine(x, y, st.mines[i]));
+  (L.chests || []).forEach(([x, y], i) => (tdDrawChest(x, y, st.chests[i]), st.chests[i] || tdPzGlint(x, y))); // skrzynie Prozura (26g) i błysk (26h)
+  tdDrawRange();
+  // wieże, stworzenia i myszka – od tyłu do przodu
+  const all = [...TD.towers.map((w) => ({ y: w.y, draw: () => tdTower(w) })), ...TD.enemies.map((e) => ({ y: e.y + 0.5, draw: () => tdEnemy(e) })), { y: L.mouse[1] + 0.2, draw: tdGuard }];
+  if (TD.vd) all.push({ y: TD.vd.y + 16.3, draw: tdVendDiver }); // borsuk-nurek (56)
+  all.sort((a, b) => a.y - b.y);
+  for (const o of all) o.draw();
+  tdDrawInks();
+  tdDrawShots();
+  for (const w of TD.towers) tdKillBadge(w);
+  if (!sky) tdForeground(f);
+}
+// Podwodne mapy: wodorosty, refleksy i prądy na trasie (z tdDynamic)
+function tdDynSea() {
+  const sc = tdScene();
   for (const v of sc.vines) tdVine(v);
   // refleksy światła (kaustyka) na wierzchu podestów, bez trasy – na każdej mapie w jej kolorze (tdPzCaustics w 26h, TDC.caus)
   tdPzCaustics(sc);
@@ -315,27 +342,6 @@ function tdDynamic(f) {
       }
     }
   }
-  if (L.ruins) tdDrawRuinsDoor();
-  if (L.jam && !st.jam) tdDrawJam();
-  L.algae.forEach((a, i) => {
-    if (!st.alg[i]) return;
-    tdAlgae(a.x, a.y, 1, 0.92);
-    tdAlgae(a.pad[0], a.pad[1] - 2, 0.8, 0.95);
-  });
-  tdGate(L.gate[0], L.gate[1]);
-  tdBase(L.base[0], L.base[1]);
-  L.mines.forEach(([x, y], i) => tdDrawMine(x, y, st.mines[i]));
-  (L.chests || []).forEach(([x, y], i) => (tdDrawChest(x, y, st.chests[i]), st.chests[i] || tdPzGlint(x, y))); // skrzynie Prozura (26g) i błysk (26h)
-  tdDrawRange();
-  // wieże, stworzenia i myszka – od tyłu do przodu
-  const all = [...TD.towers.map((w) => ({ y: w.y, draw: () => tdTower(w) })), ...TD.enemies.map((e) => ({ y: e.y + 0.5, draw: () => tdEnemy(e) })), { y: L.mouse[1] + 0.2, draw: tdGuard }];
-  if (TD.vd) all.push({ y: TD.vd.y + 16.3, draw: tdVendDiver }); // borsuk-nurek (56)
-  all.sort((a, b) => a.y - b.y);
-  for (const o of all) o.draw();
-  tdDrawInks();
-  tdDrawShots();
-  for (const w of TD.towers) tdKillBadge(w);
-  tdForeground(f);
 }
 // Mała plakietka pod wieżą: czaszka i liczba pokonanych stworów
 function tdKillBadge(w) {
@@ -881,12 +887,14 @@ function drawTD() {
   ctx.save();
   ctx.translate(f.mx, f.my);
   ctx.scale(f.sc, f.sc);
-  tdAmbDraw();
+  if (!tdSkyOn()) tdAmbDraw(); // podwodne zwierzęta w tle – nie na niebie
   ctx.restore();
   if (!TD.L) return void tdDrawSelect();
   tdStatic(f);
-  tdRays(); // promienie z góry nad mapą – na wszystkich mapach, także w Prozurze
-  tdSideShade(f);
+  if (!tdSkyOn()) {
+    tdRays(); // promienie z góry nad mapą – na podwodnych mapach, także w Prozurze
+    tdSideShade(f);
+  }
   ctx.save();
   ctx.translate(f.mx, f.my);
   ctx.scale(f.sc, f.sc);

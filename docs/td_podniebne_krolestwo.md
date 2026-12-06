@@ -54,6 +54,19 @@ Nie skopiowane: `js/45` (okienko stworów), `js/56` (borsuk-nurek), dźwięki `j
 - Wybór mapy w poziomie: karty w dwóch kolumnach (`stLayout` w `02_karty.js`, pole `pos(i)`); nagłówek „Podniebne Królestwo”.
 - Mapa 1 „Podniebne wyspy” (`id: "niebo1"`, zastąpiła Rafę na miejscu 0; wygląd wciąż podwodny – paleta 0): wejście po lewej (26, 270) → schody w górę → górny poziom y = 130 w prawo → w dół → środkowy y = 270 w lewo → w dół → dolny y = 410 w prawo do bazy (870, 410), myszka (928, 410). 13 kręgów na wysepkach między poziomami (5 + 4 + 3 pod dolnym + 1 przy wejściu). Pas nad górnym poziomem (y < 100) zostawiony na ozdoby z kroku 4 (łuk z kryształem, balon). Trasa ok. 2250 px (Rafa ok. 1540) – balans fal do sprawdzenia symulacją przy kroku 5.
 
-3. Wygląd nieba: paleta, wyspy trawa/lawenda, chmury w tle, morze chmur u dołu.
+3. Wygląd nieba i ciekawsza droga – w trzech częściach (ustalone 6.12.2026: 2 zawijasy, w każdym krąg pod wieżę, mostek tam, gdzie droga przecina się sama ze sobą):
+   - **A.** ✅ (6.12.2026) niebo, chmury, morze chmur, wyspy (trawa + lawendowa skała + sople), droga z kremowych płyt z zaokrąglonymi rogami i dwoma zawijasami, mostki, kręgi. Bez ozdób.
+   - **B.** wodospad (odcinek „b”, wrogowie zjeżdżają szybko), wiatr „>>>” na drodze („+”, szybciej), gęsta chmura („-”, wolniej), portal wejścia, łuk z kryształem (baza).
+   - **C.** ozdoby w kompozycjach – najpierw osobny plan do akceptacji.
+
+### Pliki mapy nieba (krok 3A)
+| Plik | Co zawiera |
+|---|---|
+| `td/js/24a_niebo_trasa.js` | `skyPath(ops)` – trasa z danych: proste odcinki z zaokrąglonymi rogami (SKY_R = 30, przy wodospadzie 12) i zawijasy `["loop", b, a, side, k]` (pętla – krzywa trochoidy, przecina się u podstawy); `skyLoopHole` – środek dziury w zawijasie (krąg pod wieżę). Wynik to zwykła lista `[x, y, rodzaj]` dla `tdBuildRoute` |
+| `td/js/28_niebo_tlo.js` | paleta `SKY`, `tdSkyOn`, chmura `skyPuff`, tło `tdSkyBG` (gradient nieba, dalekie wysepki i chmury z paralaksą – chmury płyną, przy CALM stoją; także ekran wyboru map), morze chmur `tdSkySea(back)` |
+| `td/js/28b_niebo_wyspy.js` | wyspy z pola `sky.isles` mapy: kształty `["r", x, y, w, h]` / `["e", x, y, rx, ry]`, `face` (ściana), `cone` (sople); `skyIsles` (wysepki pod kręgi poza wyspami dokłada sama, kolejność od tyłu), `tdSkyIsle`, pnącza `skyVine` |
+| `td/js/28c_niebo_droga.js` | `tdSkyStatic` (woła ją `tdDrawStatic` w `26a` dla `look: "sky"`): kolumny pod schodami, droga `skyRoad` (próbki co 3 px, mostek `br` – późniejsza część trasy nad wcześniejszą), płyty `skySlabs`, strzałki `skyChevrons`, kręgi `tdSkyPad`, wodospad na razie jako niebieski pas |
+Podpięcie w starych plikach: `tdBG` (26) → `tdSkyBG`; `drawTD` (26c) pomija podwodne zwierzęta, promienie i boki; `tdDynamic` (26c) – podwodne prądy i wodorosty przeniesione do `tdDynSea`, na niebie pomijane razem z `tdForeground`.
+Mapa 1 (`24b`): trasa ok. 2830 px (wcześniej 2250) – balans fal do sprawdzenia w kroku 5.
 4. Ozdoby w kompozycjach (nie losowo): portale, łuk z kryształem, drzewa, kwiaty, wiatraczki, wodospady.
 5. Dopiero potem: własne wieże lokacji (5), zwrotnice, kampania.

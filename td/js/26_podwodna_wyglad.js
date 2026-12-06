@@ -63,6 +63,7 @@ function tdView() {
 
 // ---------- tło ----------
 function tdBG() {
+  if (!TD.L || TD.L.look === "sky") return tdSkyBG(tdTf()); // Podniebne Królestwo i ekran wyboru map (28)
   if (TD.L && TD.L.look === "pz") return tdPzBG(); // Skarb Prozura – tło rysowane kodem (26h)
   const g = ctx.createLinearGradient(0, 0, 0, VH);
   g.addColorStop(0, TDC.sky1);

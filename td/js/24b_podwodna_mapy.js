@@ -4,16 +4,17 @@
 // Trasy: punkty [x, y, rodzaj odcinka od poprzedniego punktu]
 // "" zwykła droga, "s" schody między piętrami, "b" kolumna bąbelków (szybko), "+" prąd z biegiem (szybciej), "-" prąd pod prąd (wolniej)
 const TD_LEVELS = [
-  // Podniebne Królestwo – mapa 1 (krok 2 planu docs/td_podniebne_krolestwo.md, wzór docs/ref_podniebne/mapa_wzor.webp).
-  // Mapa 960×540 (1,5 ekranu w obie strony), przesuwana palcem. Droga wężem na 3 poziomach:
-  // wejście po lewej w połowie wysokości → schody w górę → górny poziom w prawo → w dół → środkowy w lewo → w dół → dolny w prawo do bazy (prawy dół).
-  // Wygląd na razie z Podwodnej twierdzy (paleta 0) – niebo i ozdoby w krokach 3–4.
+  // Podniebne Królestwo – mapa 1 (plan docs/td_podniebne_krolestwo.md, wzór docs/ref_podniebne/mapa_wzor.webp).
+  // Mapa 960×540 przesuwana palcem, własny wygląd nieba (look: "sky" – pliki 28_niebo_*). Trasa z zaokrąglonymi rogami
+  // i dwoma zawijasami (skyPath w 24a): wejście po lewej → schody w górę → górny poziom (zawijas 1) → wodospad w dół →
+  // środkowy poziom w lewo (wiatr „+”, chmura „-”) → schody w dół → dolny poziom (zawijas 2) → baza w prawym dolnym rogu.
   {
     id: "niebo1",
     name: "Podniebne wyspy",
-    sub: "Łatwa · jedna trasa, 20 fal",
+    sub: "Łatwa · zawijasy i wodospad, 20 fal",
     w: 960,
     h: 540,
+    look: "sky",
     diff: 1,
     waves: 20,
     hpMul: 2.0,
@@ -25,53 +26,58 @@ const TD_LEVELS = [
     mid: [],
     final: ["boss"],
     first: [2, 4, 6, 3, 5, 6, 9, 12, 14, 8],
-    A: [
-      [26, 270],
-      [130, 270, ""],
-      [130, 130, "s"],
-      [830, 130, ""],
-      [830, 270, "s"],
-      [330, 270, ""],
-      [330, 410, "s"],
-      [836, 410, ""],
-    ],
+    A: skyPath([
+      [30, 300],
+      [140, 300, ""],
+      [140, 150, "s"],
+      [260, 150, ""],
+      ["loop", 56, 12, 1, ""], // zawijas 1 (dziura: krąg 298,89)
+      [820, 150, ""],
+      [820, 300, "b"], // wodospad
+      [760, 300, ""],
+      [560, 300, "+"], // z wiatrem – szybciej
+      [480, 300, ""],
+      [380, 300, "-"], // gęsta chmura – wolniej
+      [300, 300, ""],
+      [300, 460, "s"],
+      [520, 460, ""],
+      ["loop", 56, 12, 1, ""], // zawijas 2 (dziura: krąg 558,399)
+      [860, 460, ""],
+    ]),
     B: null,
-    // poziomy (pasy wysp) od tylnego do przedniego: [od x, do x, y]
-    bands: [
-      [90, 870, 130],
-      [-40, 170, 270],
-      [290, 870, 270],
-      [290, 1000, 410],
-    ],
-    gate: [26, 270],
-    base: [870, 410],
-    mouse: [928, 410],
-    // kręgi pod wieże na wysepkach między poziomami drogi (jak wysepki „+” we wzorze)
+    gate: [30, 300],
+    base: [896, 460],
+    mouse: [940, 460],
     pads: [
-      // między górnym a środkowym poziomem
-      [240, 200],
-      [380, 200],
-      [520, 200],
-      [660, 200],
-      [760, 200],
-      // między środkowym a dolnym
-      [210, 350],
-      [450, 340],
-      [590, 340],
-      [730, 340],
-      // pod dolnym poziomem
-      [470, 480],
-      [630, 480],
-      [790, 480],
-      // przy wejściu, pod pierwszą wyspą
-      [70, 350],
+      skyLoopHole([260, 150], [1, 0], 56, 12, 1), // w zawijasie 1
+      skyLoopHole([520, 460], [1, 0], 56, 12, 1), // w zawijasie 2
+      // wysepki między górnym a środkowym poziomem
+      [240, 228],
+      [420, 228],
+      [580, 228],
+      [720, 228],
+      [905, 228],
+      // wysepki między środkowym a dolnym
+      [205, 398],
+      [400, 382],
+      [705, 382],
+      [830, 382],
     ],
+    // wyspy (28b): g – kształty wierzchu: ["r", x, y, szer, wys] zaokrąglony prostokąt, ["e", x, y, rx, ry] elipsa;
+    // face – wysokość ściany skały, cone – długość skalnych sopli pod spodem. Wysepki pod kręgi poza wyspami dokłada 28b.
+    sky: {
+      isles: [
+        { g: [["r", 100, 124, 770, 54], ["e", 298, 92, 84, 74]], face: 22, cone: 54 },
+        { g: [["r", -60, 268, 236, 62]], face: 22, cone: 44 },
+        { g: [["r", 268, 274, 600, 54]], face: 22, cone: 50 },
+        { g: [["r", 268, 434, 760, 56], ["e", 558, 402, 84, 74]], face: 22, cone: 50 },
+      ],
+    },
     algae: [],
     mines: [],
     crys: [],
     jam: null,
     ruins: null,
-    deco: { coral: 1.2, kelp: 0.9, ruin: 0.3, crys: 0.4, misc: 0.9, pebble: 1, cbush: 1.4, pstar: 1, props: { clam: 1, urchin: 0.8, brain: 0.9, conch: 0.8, horse: 0.6 }, gap: 0.5, scale: 1.15, hcap: 18 },
     seed: 11,
   },
   {
