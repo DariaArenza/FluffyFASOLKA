@@ -26,8 +26,8 @@ function przygotujWarstwe(M) {
   const m = M.dane;
   LAD = zbudujLad(M);
   // 0. Dalekie tło (sylwetki we mgle) i niskie skały w wodzie – 29_glebia_wysp.js
-  // 6.12.2026: sylwetki (rysujWidokTla) i ciemne głębiny wyłączone – nakładały się na malowane tło (szare kolumny)
-  rysujGlebiny(c, M, true);    // tylko miejsca na wodorosty (29b), bez ciemnej warstwy
+  rysujWidokTla(c, M);
+  rysujGlebiny(c, M);          // ciemne głębiny z dala od lądu (29b)
   rysujSkalyTla(c, M);
   // 1–3. Wyspy od tyłu do przodu (urwiska, wierzch, wodospady) i akcenty na brzegach – 26_wyspy.js
   rysujWyspy(c, M);
@@ -253,10 +253,10 @@ function rysujGlebie(c, M) {
   c.fillStyle = gd; c.fillRect(0, M.wys * 0.55, M.szer, M.wys * 0.45);
   // stopniowanie głębi: u góry jasna mgła (bliżej tafli), na dole ciemniejsza, głęboka woda
   const gm = c.createLinearGradient(0, 0, 0, M.wys);
-  gm.addColorStop(0, 'rgba(170,225,250,0)'); gm.addColorStop(0.45, 'rgba(150,210,240,0)');   // bez jasnej (szarej) mgły
+  gm.addColorStop(0, 'rgba(170,225,250,0.16)'); gm.addColorStop(0.45, 'rgba(150,210,240,0.04)');
   gm.addColorStop(0.65, 'rgba(8,20,60,0)'); gm.addColorStop(1, 'rgba(8,20,60,0.32)');
   c.fillStyle = gm; c.fillRect(0, 0, M.szer, M.wys);
-  for (let k = 0; k < 0; k++) {   // skośne promienie – wyłączone (6.12.2026: wyglądały jak szare kolumny)
+  for (let k = 0; k < 5; k++) {
     const x = 120 + k * 260 + Math.sin(czas * 0.2 + k) * 30, a = 0.05 + 0.03 * Math.sin(czas * 0.5 + k * 2);
     c.fillStyle = `rgba(206,202,243,${a})`;
     c.beginPath(); c.moveTo(x, -10); c.lineTo(x + 70, -10); c.lineTo(x + 230, M.wys); c.lineTo(x + 120, M.wys); c.fill();

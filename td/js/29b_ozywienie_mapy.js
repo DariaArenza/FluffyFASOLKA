@@ -57,8 +57,7 @@ function rysujFakture(c, W) {
 // ---------- H: woda z głębią ----------
 // Ciemniejsze głębiny tam, gdzie daleko do lądu (rozmyta maska lądu odjęta od ciemnej warstwy).
 let KELP_WODY = [];   // [{x, y, h, n}] – kołyszące się wodorosty w wodzie przy brzegach (rysowane co klatkę pod warstwą)
-function rysujGlebiny(c, M, bezWarstwy) {
-  if (!bezWarstwy) {
+function rysujGlebiny(c, M) {
   const k = document.createElement('canvas'); k.width = M.szer / 2; k.height = M.wys / 2;
   const kc = k.getContext('2d'); kc.scale(0.5, 0.5);
   kc.fillStyle = 'rgba(6,14,52,0.3)'; kc.fillRect(0, 0, M.szer, M.wys);
@@ -66,7 +65,6 @@ function rysujGlebiny(c, M, bezWarstwy) {
   kc.lineJoin = 'round'; kc.lineWidth = 30; kc.strokeStyle = kc.fillStyle = '#000';
   for (const W of WYSPY) { const B = przesun(W.P, W.w.h * 0.5); kc.stroke(B); kc.fill(B); }
   c.drawImage(k, 0, 0, M.szer, M.wys);
-  }
   // miejsca na wodorosty: w wodzie, 26–44 px od brzegu, z dala od ulicy, mostów i wodospadów
   KELP_WODY = [];
   WYSPY.forEach((W, wi) => (W.petle || []).forEach(L => {

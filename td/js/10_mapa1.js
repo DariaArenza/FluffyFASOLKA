@@ -14,7 +14,7 @@ const ODC_ROZ = [16, -6, -4], ODC_BLEKIT = [-12, 4, 12];   // odcienie małych w
 
 const MAPA1 = {
   nazwa: 'Rynek Muszli', numer: 1, W: 40, H: 24, fale: 8,
-  tlo: 'img/tlo_podwodne_ruiny.webp',   // 6.12.2026: nowe tło od użytkowniczki (ruiny pod wodą)
+  tlo: 'img/tlo_syreny_1.webp',
   // Punkt 13, K1 (szkic docs/td_mapa1_k1_szkic.png): trasa wężem przez całą mapę – dołem w prawo, środkiem w lewo,
   // górą w prawo do pałacu. Zwrotnica tuż przed placem z fontanną: krótka pod fontanną, długa pętlą wokół niej.
   odcinki: {

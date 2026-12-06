@@ -4,14 +4,14 @@ const MAPA = zbudujMape(MAPA1);
 let WARSTWA = null;
 const tloObraz = new Image();
 tloObraz.src = MAPA.dane.tlo;
-// tło przefarbowane raz po wczytaniu (TLO_FILTR – dopasowanie koloru obrazu do fioletowych wysp)
-let TLO_FILTR = 'hue-rotate(28deg) saturate(0.85)', tloGotowe = null;   // wariant A: niebieski w stronę fioletu wysp
-function przygotujTlo() {
-  const k = document.createElement('canvas'); k.width = tloObraz.naturalWidth; k.height = tloObraz.naturalHeight;
-  const c = k.getContext('2d'); c.filter = TLO_FILTR; c.drawImage(tloObraz, 0, 0);
-  tloGotowe = k;
-}
-tloObraz.onload = przygotujTlo;
+// tło rozmyte raz po wczytaniu: kolumny i promienie z obrazu nie robią pionowych pasów w wodzie, zostaje miękka mgła
+let tloRozmyte = null;
+tloObraz.onload = () => {
+  const s = 0.5, k = document.createElement('canvas');
+  k.width = Math.round(tloObraz.naturalWidth * s); k.height = Math.round(tloObraz.naturalHeight * s);
+  const c = k.getContext('2d'); c.filter = 'blur(7px)'; c.drawImage(tloObraz, 0, 0, k.width, k.height);
+  tloRozmyte = k;
+};
 
 function dopasujEkran() {
   const dpr = Math.min(window.devicePixelRatio || 1, 3);
@@ -27,16 +27,19 @@ function dopasujEkran() {
 // Malowane tło pod mapą: 35% krycia, paralaksa o połowę wolniejsza w obu kierunkach.
 // Obraz jest skalowany tak, żeby pokrył widok przy każdym położeniu kamery (nadmiar przycięty po równo).
 function rysujTlo(c) {
-  c.fillStyle = '#0A1838'; c.fillRect(0, 0, VW, VH);   // spód: ciemny granat (6.12.2026, bez szarej wody)
+  const g = c.createLinearGradient(0, 0, 0, VH);
+  g.addColorStop(0, KOL.wodaGora); g.addColorStop(1, KOL.wodaDol);
+  c.fillStyle = g; c.fillRect(0, 0, VW, VH);
   if (!tloObraz.complete || !tloObraz.naturalWidth) return;
   const potrzW = VW + Math.max(0, MAPA.szer - VW) * TLO_PARALAKSA;
   const potrzH = VH + Math.max(0, MAPA.wys - VH) * TLO_PARALAKSA;
   const s = Math.max(potrzW / tloObraz.naturalWidth, potrzH / tloObraz.naturalHeight);
   const iw = tloObraz.naturalWidth * s, ih = tloObraz.naturalHeight * s;
   c.globalAlpha = TLO_KRYCIE;
-  c.drawImage(tloGotowe || tloObraz,   // ostry obraz (6.12.2026: rozmyty dawał szare kolumny zamiast placu)
-     -(iw - potrzW) / 2 - kam.x * TLO_PARALAKSA, -(ih - potrzH) / 2 - kam.y * TLO_PARALAKSA, iw, ih);
+  c.drawImage(tloRozmyte || tloObraz, -(iw - potrzW) / 2 - kam.x * TLO_PARALAKSA, -(ih - potrzH) / 2 - kam.y * TLO_PARALAKSA, iw, ih);
   c.globalAlpha = 1;
+  // ciemny turkusowo-granatowy welon jak na wzorze mapy
+  c.fillStyle = 'rgba(14,52,96,0.45)'; c.fillRect(0, 0, VW, VH);
 }
 
 function rysuj() {
@@ -48,7 +51,7 @@ function rysuj() {
   ctx.drawImage(WARSTWA, 0, 0, MAPA.szer, MAPA.wys);
   rysujRefleksy(ctx, MAPA, kam.x, kam.y, VW, VH);
   rysujKaustyke(ctx, MAPA, kam.x, kam.y, VW, VH);   // K4: refleksy z tafli na wolnym kamieniu
-  // rysujLune wyłączone (6.12.2026): w tle tylko obraz, bez dodatkowej poświaty i pasm
+  rysujLune(ctx, MAPA);
   rysujOzywienie(ctx, MAPA, kam.x, kam.y, VW, VH);
   rysujRuchomeOzdoby(ctx, kam.x, kam.y, VW, VH);
   rysujMieszkancow(ctx, MAPA, kam.x, kam.y, VW, VH);
