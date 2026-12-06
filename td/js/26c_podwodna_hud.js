@@ -604,21 +604,22 @@ function tdWrap(text, maxW) {
   return lines;
 }
 // ---------- ekran wyboru mapy ----------
-// Znaczek mapy na karcie wyboru: niebo, chmurka i wysepka z trawą
+// Znaczek mapy na karcie wyboru: wycinek obrazu tła mapy (SKY_BGI z 28) w kółku.
+// Pole thumb mapy: [środek x, środek y, bok kwadratu] jako ułamki szerokości / wysokości obrazu.
 function tdLevelEmblem(i, x, y) {
   ctx.fillStyle = SKY.sky2;
   circ(x, y, 30);
+  const im = SKY_BGI;
+  if (!(im.complete && im.naturalWidth)) return;
   ctx.save();
   ctx.beginPath();
   ctx.arc(x, y, 30, 0, 6.283);
   ctx.clip();
-  ctx.fillStyle = "rgba(255,255,255,.3)";
-  circ(x - 10, y - 12, 9);
-  skyPuff(x + 12, y - 10, 0.35, 0.9);
-  ctx.fillStyle = SKY.rock;
-  ell(x - 2, y + 18, 24, 12);
-  ctx.fillStyle = SKY.grass;
-  ell(x - 2, y + 10, 26, 7);
+  const [cx, cy, sz] = (TD_LEVELS[i] && TD_LEVELS[i].thumb) || [0.5, 0.5, 1],
+    iw = im.naturalWidth,
+    ih = im.naturalHeight,
+    s = sz * ih;
+  ctx.drawImage(im, cx * iw - s / 2, cy * ih - s / 2, s, s, x - 30, y - 30, 60, 60);
   ctx.restore();
 }
 function tdDrawSelect() {

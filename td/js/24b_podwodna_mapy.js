@@ -15,6 +15,7 @@ const TD_LEVELS = [
     w: 960,
     h: 540,
     look: "sky",
+    thumb: [0.86, 0.2, 0.42], // wycinek obrazu tła na karcie wyboru (altana, sakura, wodospad) – tdLevelEmblem w 26c
     diff: 1,
     waves: 20,
     hpMul: 2.0,
