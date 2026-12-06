@@ -5,6 +5,7 @@ Ustalone 6.12.2026. Zastępuje porzucone Miasto Syren (podwodny styl nie wychodz
 ## Zasada pracy (najważniejsze)
 - **Silnik map kopiujemy z Podwodnej twierdzy Fasolki** (`js/24*`–`27*`, opis w `docs/mapa/podwodna.md`) – tam mapa to dane (droga, kręgi pod wieże, paleta, ozdoby, rekwizyty, widok w tle, obraz tła) na sprawdzonym rysowaniu. **Plików Fasolki nie zmieniamy** – kopiujemy potrzebne funkcje do nowego folderu `td/` i przerabiamy na nowy motyw.
 - Nowa gra: osobny folder `td/` (własne `index.html`, JS, CSS, zapis) – zasady z `docs/projekt_nowy_td.md`.
+- **Miniaturka mapy na karcie wyboru – zawsze ładny fragment obrazu tła tej mapy** (np. wyspa z altaną, drzewem, wodospadem; nie samo niebo) – pole `thumb` mapy (decyzja użytkowniczki 6.12.2026, dotyczy każdej nowej mapy).
 - Najpierw działająca mapa na skopiowanym silniku (droga, kręgi, wieże z Fasolki tymczasowo), dopiero potem nowy wygląd krok po kroku – każdy krok do oceny, bez dokładania niezamówionych rzeczy.
 
 ## Referencja (obraz od użytkowniczki, 6.12.2026)
