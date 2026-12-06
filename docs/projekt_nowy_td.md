@@ -1,6 +1,6 @@
 # Nowy tower defense – ustalenia (projekt)
 
-Stan na 6.12.2026. Nazwa gry: **do ustalenia**.
+Stan na 6.12.2026. Nazwa robocza: **Little Bean Defense** (do sprawdzenia, czy nie jest zajęta w sklepach).
 Plik txt użytkowniczki („Nowy świat TD – kampania i biomy”) to **inspiracja, nie lista do wykonania** – wybrane pomysły są w sekcji „Z pliku txt” niżej.
 
 ## Ustalone
@@ -28,18 +28,18 @@ Plik txt użytkowniczki („Nowy świat TD – kampania i biomy”) to **inspira
 1. **Zatoka Świetlików** – płytka rafa, świecący plankton, jasna woda. Reguła: prądy morskie = zwrotnice. Biom nauki.
 2. **Las Wodorostów** – gęste kelpy, bursztynowo-zielone światło. Reguła: wodorosty skracają zasięg wież; można je przycinać (zmienia trasę).
 3. **Kominy Hydrotermalne** – rozżarzone skały, stworzenia głębin. Reguła: gejzery co kilka sekund odpychają i parzą wrogów, ale zakłócają wieże.
-(Wcześniejszy pomysł „Miasto Syren” – do wyboru zamiast albo obok.)
+**Ustalone: pierwszy biom to Miasto Syren** (nowe, nie z listy wyżej). Pomysły z listy mogą wejść do kolejnych podwodnych biomów albo jako regiony map.
 
 Dalsze biomy (później): Wielka Spiżarnia, Stary Młyn, Kolej Podziemna, Zimowy Szlak, Dachy Miasteczka, Burzowa Szklarnia; zapasowe: Biblioteka, Warsztat Zegarmistrza.
 
+### Ustalone 6.12.2026
+- Szeroka mapa przesuwana palcem i zwrotnice – **tak**.
+- **Wieże między biomami – gracz sam wybiera.** Przed mapą gracz układa zestaw: 5 wież bieżącego biomu + 1 wolne miejsce na ulubioną wieżę z wcześniejszych biomów (później 2 miejsca, np. od 3. biomu). Nowe wieże zawsze są w centrum, a ulubione dają ciągłość.
+
 ## Otwarte pytania
-- Nazwa gry.
-- Pierwszy biom: Zatoka Świetlików czy Miasto Syren?
-- Czy zgoda na propozycje z sekcji „Z pliku txt” (zwłaszcza zwrotnice i szeroką mapę)?
 - Fabuła i poziomy trudności: po analizie rynku.
 - Czy damy radę graficznie zbudować mapę świata: do sprawdzenia.
 - Następny krok po ustaleniach: rozpisać pierwszy biom (5 wież, wrogowie, szkic 5 map).
-- Wieże przy zmianie lokacji: stare znikają całkiem, czy część przechodzi dalej (np. 1–2 ulubione)?
 - Stałe ulepszenia między mapami (drzewko)?
 
 ## Uwagi techniczne
