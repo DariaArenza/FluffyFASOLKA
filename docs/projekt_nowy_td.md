@@ -1,6 +1,7 @@
 # Nowy tower defense – ustalenia (projekt)
 
-Stan na 6.12.2026. Nazwa gry: **do ustalenia** (szczegóły w pliku txt od użytkowniczki).
+Stan na 6.12.2026. Nazwa gry: **do ustalenia**.
+Plik txt użytkowniczki („Nowy świat TD – kampania i biomy”) to **inspiracja, nie lista do wykonania** – wybrane pomysły są w sekcji „Z pliku txt” niżej.
 
 ## Ustalone
 - Obecna Podwodna twierdza (BI=2) zostaje bez zmian jako biom Fasolki.
@@ -13,11 +14,31 @@ Stan na 6.12.2026. Nazwa gry: **do ustalenia** (szczegóły w pliku txt od użyt
 - Kampania na mapie świata podzielonej na lokacje. **Każda lokacja ma własny zestaw wież** (np. w podwodnym mieście wieże podwodne, a po wielu mapach w nowej krainie nowe wieże). To ma budzić ciekawość, co będzie dalej.
 - Pierwsza lokacja: podwodna, ale nowa, np. Miasto Syren, a nie obecne 6 map.
 
+## Z pliku txt – co bierzemy (propozycja, do potwierdzenia)
+- **Szeroka mapa przesuwana palcem.** Ekran 640×360, a mapa ma 3–4 ekrany szerokości. Wieże stawia się stuknięciem w wolne pole. Na krawędziach ekranu znaczniki wrogów poza widokiem, u dołu pasek-minimapa (stuknięcie = skok). Widok 3/4 zostaje.
+- **Zwrotnice** (własna mechanika): na rozwidleniach gracz jednym stuknięciem przestawia, w którą odnogę idą wrogowie. W pierwszym biomie to „prądy morskie”.
+- **Sąsiedztwo** (opcjonalnie, później): wieże stojące obok siebie dają sobie małą premię.
+- **Kampania:** 5 map na biom (3 zwykłe, 1 trudniejsza, 1 z bossem), mapy coraz dłuższe i z większą liczbą rozwidleń, bez skoków trudności. Na start 3 podwodne biomy = 15 map, kolejne biomy jako aktualizacje.
+- **Wieże w biomie:** 5 nowych wież na biom, ale zawsze z tymi samymi rolami: 1 na pojedynczy cel, 1 obszarowa, 1 spowalniająca + 2 specjalne. Do tego 1 reguła terenu biomu. Mało wież, każda z jedną wyraźną zasadą (bez 15 poziomów i mutacji jak w Twierdzy).
+- **Długa gra:** gwiazdki za wyzwania (bez straty życia, bez jednej wieży…), 3 poziomy trudności na tych samych mapach, potem tryb nieskończony z rekordem fali. Przyspieszanie ×2.
+- **Zazębienie z Fasolką tylko przez odczyt:** skin i czapka myszki z zapisu Fasolki (np. czapka = mała zdolność myszki-dowódcy). Własna waluta i własny wędrowny kupiec. Pomysły z txt o wspólnym serze i wspólnym zapisie **odpadają** – kłócą się z zasadą „nic nie zapisujemy do Fasolki”.
+- **Bez słodyczy** w motywach.
+
+### Biomy podwodne – propozycje z txt (nazwy robocze)
+1. **Zatoka Świetlików** – płytka rafa, świecący plankton, jasna woda. Reguła: prądy morskie = zwrotnice. Biom nauki.
+2. **Las Wodorostów** – gęste kelpy, bursztynowo-zielone światło. Reguła: wodorosty skracają zasięg wież; można je przycinać (zmienia trasę).
+3. **Kominy Hydrotermalne** – rozżarzone skały, stworzenia głębin. Reguła: gejzery co kilka sekund odpychają i parzą wrogów, ale zakłócają wieże.
+(Wcześniejszy pomysł „Miasto Syren” – do wyboru zamiast albo obok.)
+
+Dalsze biomy (później): Wielka Spiżarnia, Stary Młyn, Kolej Podziemna, Zimowy Szlak, Dachy Miasteczka, Burzowa Szklarnia; zapasowe: Biblioteka, Warsztat Zegarmistrza.
+
 ## Otwarte pytania
-- Nazwa gry, szczegóły z pliku txt.
-- Liczba map w lokacji i liczba lokacji.
+- Nazwa gry.
+- Pierwszy biom: Zatoka Świetlików czy Miasto Syren?
+- Czy zgoda na propozycje z sekcji „Z pliku txt” (zwłaszcza zwrotnice i szeroką mapę)?
 - Fabuła i poziomy trudności: po analizie rynku.
 - Czy damy radę graficznie zbudować mapę świata: do sprawdzenia.
+- Następny krok po ustaleniach: rozpisać pierwszy biom (5 wież, wrogowie, szkic 5 map).
 - Wieże przy zmianie lokacji: stare znikają całkiem, czy część przechodzi dalej (np. 1–2 ulubione)?
 - Stałe ulepszenia między mapami (drzewko)?
 
