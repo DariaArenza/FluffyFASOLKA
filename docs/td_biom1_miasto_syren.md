@@ -356,3 +356,18 @@ Zrobione M, O, Q, R, T z listy pomysłów + „zmniejszyć glow – za mocno si�
 - **R** wodospady (`rysujWodospad`, `ksztaltWodospadu`, `rysujWodospadyRuch` w `20_rysuj_mapa.js`): zaokrąglona krawędź u góry, kurtyna lekko rozszerzająca się w dół, ciemniejsze boki i jaśniejszy środek, kończy się na tafli; spływające pasma, kłęby piany i krople mgiełki.
 - **T** start i meta (`rysujStartMete`): ciemny prąd wpływa na ulicę przy bramie, linia startu z płytek (granat-perła), złoto-kremowa linia mety przed schodami pałacu, różowe serduszko nad Fasolką.
 `node td/sprawdz_uklad.js` – OK.
+
+### 12f. Porządki (6.12.2026)
+Usunięte: sylwetki raf, ławice rybek w tle i refleksy na wodzie (wyglądały jak trójkąty/strzałki). Poświata przygaszona drugi raz.
+
+## 13. NOWA KOMPOZYCJA MAPY 1 – plan do akceptacji (6.12.2026)
+Uwagi użytkowniczki: „nie ma kompozycji ozdób – wszystko wygląda jakby było losowo rzucone, są gołe placki, brak przemyślenia, za dużo randomizacji”; „to miało być tak bogate jak Podwodna twierdza w Fasolce”. Zostaje obecny styl (wyspy, pozioma mapa 40×24), ale układ jak w Fasolce:
+- **3 plany:** (1) z przodu refleksy świetlne – miękkie plamy i pasma światła z tafli (jak kaustyka `tdPzCaustics` w Fasolce, nie trójkąty); (2) w środku ścieżka i ląd; (3) z tyłu głębia – ciemniejsze tło, dalekie sylwetki, promienie.
+- **Ścieżka wypełnia planszę:** trasa dłuższa, wężem przez całą mapę (kilka przejść na całą szerokość), ląd to pasy wzdłuż trasy + podesty pól; woda tylko w wąskich szczelinach między pasami – bez gołych placków lądu i bez pustych jezior.
+- **Zero losowania ozdób:** każda ozdoba ma swoje miejsce w danych mapy. Budynek = scena: rama (dwie rośliny/latarnie po bokach), przód (drobiazg, ścieżka), tło (wysoka roślina, sztandar). Drobne ozdoby w rytmie wzdłuż ścieżki (latarnie co kilka pól, donice parami przy mostach), kępy roślin w ustalonych miejscach brzegów. Wyrzucamy losowe `AKCENTY`, rabaty, kamyki, plamy (`rysujFakture`).
+- **Budynki większe (ok. 1,3–1,6×)** jako punkty orientacyjne w zakrętach trasy; można grać proporcjami i kadrem (np. pałac częściowo poza krawędzią mapy).
+**Kroki (każdy kończy się wycinkiem do oceny, nic ponad krok):**
+- K1 szkic nowej trasy i lądu (schemat na kratce) → akceptacja → wdrożenie (trasa, pola, wyspy).
+- K2 budynki w zakrętach, większe, każdy jako scena.
+- K3 ozdoby ułożone ręcznie, usunięcie losowania.
+- K4 refleksy świetlne z przodu i głębia z tyłu.
