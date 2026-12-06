@@ -26,8 +26,8 @@ function przygotujWarstwe(M) {
   const m = M.dane;
   LAD = zbudujLad(M);
   // 0. Dalekie tło (sylwetki we mgle) i niskie skały w wodzie – 29_glebia_wysp.js
-  rysujWidokTla(c, M);
-  rysujGlebiny(c, M);          // ciemne głębiny z dala od lądu (29b)
+  // 6.12.2026: sylwetki (rysujWidokTla) i ciemne głębiny wyłączone – nakładały się na malowane tło (szare kolumny)
+  rysujGlebiny(c, M, true);    // tylko miejsca na wodorosty (29b), bez ciemnej warstwy
   rysujSkalyTla(c, M);
   // 1–3. Wyspy od tyłu do przodu (urwiska, wierzch, wodospady) i akcenty na brzegach – 26_wyspy.js
   rysujWyspy(c, M);
