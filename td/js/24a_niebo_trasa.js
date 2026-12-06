@@ -5,9 +5,10 @@
 // ops – kolejne kroki trasy:
 //   [x, y]                    start
 //   [x, y, k]                 prosto do punktu; k – rodzaj odcinka ("" droga, "s" schody, "b" wodospad, "+" z wiatrem, "-" chmura)
-//   ["loop", b, a, side, k]   zawijas w miejscu, gdzie kończy się poprzedni prosty odcinek: pętla o promieniu ok. b,
-//                             przesunięta o 2πa w kierunku jazdy; side 1 = nad drogą (po lewej ręce idącego w prawo), -1 = pod;
-//                             droga przecina się sama ze sobą u podstawy (mostek – rysuje 28c)
+//   ["loop", R, k, side, kind] zawijas w miejscu, gdzie kończy się poprzedni prosty odcinek: droga skręca o 45° w ukos,
+//                             okrąża krąg o promieniu R i wraca drugim ukosem, krzyżując pierwszy pod kątem prostym („X” na wysokości k
+//                             nad drogą – tam mostek, rysuje 28c), potem wraca na kierunek jazdy 2k dalej.
+//                             side 1 = nad drogą (po lewej ręce idącego w prawo), -1 = pod
 // R – promień zaokrąglenia rogów (przy wodospadzie mniejszy)
 const SKY_R = 30,
   SKY_R_FALL = 12;
@@ -59,24 +60,26 @@ function skyPath(ops, R) {
   };
   for (const op of ops) {
     if (op[0] === "loop") {
-      const [, b, a, side, k] = op,
+      const [, R, k, side, kind] = op,
         n = chain.length,
         P = chain[n - 1],
         Q = chain[n - 2],
         L = Math.hypot(P[0] - Q[0], P[1] - Q[1]),
         h = [(P[0] - Q[0]) / L, (P[1] - Q[1]) / L],
-        nn = [h[1] * side, -h[0] * side]; // normalna: side 1 = w górę przy jeździe w prawo
+        nn = [h[1] * side, -h[0] * side], // normalna: side 1 = w górę przy jeździe w prawo
+        at = (u, v) => [P[0] + u * h[0] + v * nn[0], P[1] + u * h[1] + v * nn[1]],
+        q = R / Math.SQRT2,
+        cu = k,
+        cv = k + R * Math.SQRT2; // środek kręgu
+      chain.push([...at(k + q, k + q), kind || ""]); // pierwszy ukos aż do styku z kręgiem
       flush();
-      const N = Math.max(40, Math.round((2 * Math.PI * b) / 5));
-      let last = null;
+      const N = Math.max(30, Math.round((1.5 * Math.PI * R) / 5));
       for (let s = 1; s <= N; s++) {
-        const tt = -Math.PI + (2 * Math.PI * s) / N,
-          u = a * (tt + Math.PI) - b * Math.sin(tt),
-          v = b * (1 + Math.cos(tt));
-        last = [P[0] + u * h[0] + v * nn[0], P[1] + u * h[1] + v * nn[1], k || ""];
-        out.push(last);
+        const th = -Math.PI / 4 + (1.5 * Math.PI * s) / N;
+        out.push([...at(cu + R * Math.cos(th), cv + R * Math.sin(th)), kind || ""]);
       }
-      chain = [[last[0], last[1]]];
+      const T2 = at(k - q, k + q);
+      chain = [T2, [...at(2 * k, 0), kind || ""]]; // drugi ukos przez „X” z powrotem na drogę
       continue;
     }
     chain.push(op);
@@ -85,11 +88,11 @@ function skyPath(ops, R) {
   // zaokrąglenie do 0,1 px – krótsze dane, bez różnic w ruchu
   return out.map(([x, y, k], i) => (i ? [Math.round(10 * x) / 10, Math.round(10 * y) / 10, k] : [Math.round(10 * x) / 10, Math.round(10 * y) / 10]));
 }
-// Środek dziury w zawijasie (miejsce na krąg pod wieżę) – te same parametry co w ["loop", b, a, side]
+// Środek kręgu w zawijasie (miejsce na krąg pod wieżę) – te same parametry co w ["loop", R, k, side]
 // P – punkt startu pętli, h – kierunek jazdy [hx, hy]
-function skyLoopHole(P, h, b, a, side) {
+function skyLoopHole(P, h, R, k, side) {
   const nn = [h[1] * side, -h[0] * side],
-    u = a * Math.PI,
-    v = 1.08 * b;
+    u = k,
+    v = k + R * Math.SQRT2;
   return [Math.round(P[0] + u * h[0] + v * nn[0]), Math.round(P[1] + u * h[1] + v * nn[1])];
 }

@@ -27,36 +27,36 @@ const TD_LEVELS = [
     final: ["boss"],
     first: [2, 4, 6, 3, 5, 6, 9, 12, 14, 8],
     A: skyPath([
-      [30, 300],
-      [140, 300, ""],
+      [30, 290],
+      [140, 290, ""],
       [140, 150, "s"],
       [260, 150, ""],
-      ["loop", 56, 12, 1, ""], // zawijas 1 (dziura: krąg 298,89)
+      ["loop", 36, 40, 1, ""], // zawijas 1 (krąg pod wieżę w środku: 300,59)
       [820, 150, ""],
-      [820, 300, "b"], // wodospad
-      [760, 300, ""],
-      [560, 300, "+"], // z wiatrem – szybciej
-      [480, 300, ""],
-      [380, 300, "-"], // gęsta chmura – wolniej
-      [300, 300, ""],
+      [820, 290, "b"], // wodospad
+      [760, 290, ""],
+      [560, 290, "+"], // z wiatrem – szybciej
+      [480, 290, ""],
+      [380, 290, "-"], // gęsta chmura – wolniej
+      [300, 290, ""],
       [300, 460, "s"],
       [520, 460, ""],
-      ["loop", 56, 12, 1, ""], // zawijas 2 (dziura: krąg 558,399)
+      ["loop", 36, 40, 1, ""], // zawijas 2 (krąg w środku: 560,369)
       [860, 460, ""],
     ]),
     B: null,
-    gate: [30, 300],
+    gate: [30, 290],
     base: [896, 460],
     mouse: [940, 460],
     pads: [
-      skyLoopHole([260, 150], [1, 0], 56, 12, 1), // w zawijasie 1
-      skyLoopHole([520, 460], [1, 0], 56, 12, 1), // w zawijasie 2
+      skyLoopHole([260, 150], [1, 0], 36, 40, 1), // w zawijasie 1
+      skyLoopHole([520, 460], [1, 0], 36, 40, 1), // w zawijasie 2
       // wysepki między górnym a środkowym poziomem
-      [240, 228],
-      [420, 228],
-      [580, 228],
-      [720, 228],
-      [905, 228],
+      [240, 220],
+      [420, 220],
+      [580, 220],
+      [720, 220],
+      [905, 220],
       // wysepki między środkowym a dolnym
       [205, 398],
       [400, 382],
@@ -67,10 +67,10 @@ const TD_LEVELS = [
     // face – wysokość ściany skały, cone – długość skalnych sopli pod spodem. Wysepki pod kręgi poza wyspami dokłada 28b.
     sky: {
       isles: [
-        { g: [["r", 100, 124, 770, 54], ["e", 298, 92, 84, 74]], face: 22, cone: 54 },
-        { g: [["r", -60, 268, 236, 62]], face: 22, cone: 44 },
-        { g: [["r", 268, 274, 600, 54]], face: 22, cone: 50 },
-        { g: [["r", 268, 434, 760, 56], ["e", 558, 402, 84, 74]], face: 22, cone: 50 },
+        { g: [["r", 100, 124, 770, 54], ["e", 300, 72, 70, 68]], face: 22, cone: 54 },
+        { g: [["r", -60, 258, 236, 62]], face: 22, cone: 44 },
+        { g: [["r", 268, 264, 600, 54]], face: 22, cone: 50 },
+        { g: [["r", 268, 434, 760, 56], ["e", 560, 382, 70, 68]], face: 22, cone: 50 },
       ],
     },
     algae: [],

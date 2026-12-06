@@ -1,68 +1,126 @@
 // 28b_niebo_wyspy.js — Little Bean Defense, Podniebne Królestwo: pływające wyspy (widok 3/4, flat-lay jak we wzorze):
-// zielony wierzch z trawą zachodzącą falką na ścianę, lawendowa ściana skały, skalne sople pod spodem (jaśniejsza lewa ścianka),
-// zwisające pnącza. Kształty z danych mapy (L.sky.isles w 24b): ["r", x, y, szer, wys] zaokrąglony prostokąt, ["e", x, y, rx, ry] elipsa.
-// Wyspa złożona z kilku kształtów rysuje się jako jedna (najpierw skała wszystkich, potem trawa wszystkich).
-// Kręgi pod wieże, które nie leżą na żadnej wyspie, dostają własną małą wysepkę (jak wysepki „+” we wzorze).
+// zielony wierzch z fakturą (plamy jaśniejszej i ciemniejszej trawy, kępki źdźbeł, drobinki, nierówny tylny brzeg),
+// trawa zwisająca nierówną falką i źdźbłami na ścianę, lawendowa ściana skały z kamyczkami,
+// pod spodem zaokrąglone skalne bryły w trzech odcieniach – jasna lewa ścianka, środek, ciemna prawa; zwisające pnącza.
+// Kształty z danych mapy (L.sky.isles w 24b): ["r", x, y, szer, wys] zaokrąglony prostokąt, ["e", x, y, rx, ry] elipsa.
+// Wyspa złożona z kilku kształtów rysuje się jako jedna. Kręgi pod wieże poza wyspami dostają własną małą wysepkę.
 
-// Obrys kształtu przesunięty o dy w dół i zwężony o ins
-function skyShape(sh, dy, ins) {
-  ins = ins || 0;
+// Dokłada kształt do bieżącej ścieżki (bez beginPath), przesunięty o dy w dół
+function skyShapeAdd(sh, dy) {
   if (sh[0] === "e") {
-    ctx.beginPath();
-    ctx.ellipse(sh[1], sh[2] + dy, Math.max(1, sh[3] - ins), Math.max(1, sh[4] - ins), 0, 0, 6.283);
-  } else {
-    const h = sh[4] - 2 * ins;
-    rr(sh[1] + ins, sh[2] + ins + dy, sh[3] - 2 * ins, h, Math.min(h / 2, 26 - ins));
+    ctx.moveTo(sh[1] + sh[3], sh[2] + dy);
+    ctx.ellipse(sh[1], sh[2] + dy, sh[3], sh[4], 0, 0, 6.283);
+    return;
   }
+  const [, x, y0, w, h] = sh,
+    y = y0 + dy,
+    r = Math.min(h / 2, 26);
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
 }
-// Dolny brzeg wierzchu kształtu w danym x (albo -Infinity poza kształtem)
-function skyShapeBot(sh, x) {
+// Cała wyspa jako jedna ścieżka (suma kształtów)
+function skyGroupPath(G, dy) {
+  ctx.beginPath();
+  for (const sh of G.g) skyShapeAdd(sh, dy || 0);
+}
+// Dolny (albo górny – top) brzeg wierzchu kształtu w danym x; poza kształtem ±Infinity
+function skyShapeBot(sh, x, top) {
   if (sh[0] === "e") {
     const k = (x - sh[1]) / sh[3];
-    return Math.abs(k) >= 1 ? -Infinity : sh[2] + sh[4] * Math.sqrt(1 - k * k);
+    if (Math.abs(k) >= 1) return top ? Infinity : -Infinity;
+    return sh[2] + (top ? -1 : 1) * sh[4] * Math.sqrt(1 - k * k);
   }
   const [, x0, y0, w, h] = sh,
     r = Math.min(h / 2, 26);
-  if (x < x0 || x > x0 + w) return -Infinity;
-  const dx = x < x0 + r ? x0 + r - x : x > x0 + w - r ? x - (x0 + w - r) : 0;
-  return y0 + h - r + Math.sqrt(Math.max(0, r * r - dx * dx));
+  if (x < x0 || x > x0 + w) return top ? Infinity : -Infinity;
+  const dx = x < x0 + r ? x0 + r - x : x > x0 + w - r ? x - (x0 + w - r) : 0,
+    e = r - Math.sqrt(Math.max(0, r * r - dx * dx));
+  return top ? y0 + e : y0 + h - e;
 }
 function skyInShape(sh, x, y) {
   if (sh[0] === "e") return ((x - sh[1]) / sh[3]) ** 2 + ((y - sh[2]) / sh[4]) ** 2 < 1;
-  return x > sh[1] && x < sh[1] + sh[3] && y > sh[2] && y < sh[2] + sh[4];
+  return x > sh[1] + 4 && x < sh[1] + sh[3] - 4 && y > sh[2] + 3 && y < sh[2] + sh[4] - 3;
 }
 function skyBot(G, x) {
   let b = -Infinity;
   for (const sh of G.g) b = Math.max(b, skyShapeBot(sh, x));
   return b;
 }
-// Lista wysp mapy z wyliczonymi soplami i pnączami (raz na mapę, w TD.skyI)
+function skyTop(G, x) {
+  let b = Infinity;
+  for (const sh of G.g) b = Math.min(b, skyShapeBot(sh, x, 1));
+  return b;
+}
+// Losowy punkt na wierzchu wyspy
+function skyPointIn(G, r) {
+  for (let i = 0; i < 20; i++) {
+    const x = G.x0 + r() * (G.x1 - G.x0),
+      y = G.y0 + r() * (G.front - G.y0);
+    if (G.g.some((sh) => skyInShape(sh, x, y))) return [x, y];
+  }
+  return null;
+}
+// Lista wysp mapy z wyliczonymi bryłami, fakturą i pnączami (raz na mapę, w TD.skyI)
 function skyIsles() {
   if (TD.skyI) return TD.skyI;
   const L = TD.L,
     r = tdRng(L.seed + 3),
     list = L.sky.isles.map((G) => Object.assign({}, G)),
-    // pionowe odcinki trasy (schody, wodospad) – bez pnączy pod nimi
-    vert = [];
+    vert = []; // pionowe odcinki trasy (schody, wodospad) – bez pnączy pod nimi
   for (let i = 1; i < L.A.length; i++) if (L.A[i][2] === "s" || L.A[i][2] === "b") vert.push(L.A[i][0]);
   for (const [x, y] of L.pads)
     if (!list.some((G) => G.g.some((sh) => skyInShape(sh, x, y)))) list.push({ g: [["e", x, y + 1, 27, 14]], face: 11, cone: 30, small: 1 });
   for (const G of list) {
     G.x0 = Math.min(...G.g.map((sh) => (sh[0] === "e" ? sh[1] - sh[3] : sh[1])));
     G.x1 = Math.max(...G.g.map((sh) => (sh[0] === "e" ? sh[1] + sh[3] : sh[1] + sh[3])));
-    G.front = Math.max(...G.g.map((sh) => (sh[0] === "e" ? sh[2] + sh[4] : sh[2] + sh[4])));
-    // sople: zachodzące na siebie trójkąty, najdłuższe pod środkiem wyspy
-    G.cones = [];
-    const span = G.x1 - G.x0;
-    for (let x = G.x0 + (G.small ? 6 : 10); x < G.x1 - (G.small ? 10 : 18); ) {
-      const w = G.small ? 16 + 8 * r() : 42 + 36 * r(),
-        xa = x,
-        xb = Math.min(G.x1 - 4, x + w),
-        mid = (xa + xb) / 2,
-        f = Math.pow(Math.sin((Math.PI * (mid - G.x0)) / span), 0.8);
-      if (skyBot(G, xa) > -Infinity && skyBot(G, xb) > -Infinity) G.cones.push({ xa, xb, xm: xa + (xb - xa) * (0.38 + 0.24 * r()), d: G.cone * (0.35 + 0.65 * f) * (0.55 + 0.45 * r()) });
-      x += w * (0.72 + 0.12 * r());
+    G.y0 = Math.min(...G.g.map((sh) => (sh[0] === "e" ? sh[2] - sh[4] : sh[2])));
+    G.front = Math.max(...G.g.map((sh) => sh[2] + sh[4]));
+    const span = G.x1 - G.x0,
+      area = span * (G.front - G.y0);
+    // skalne bryły pod spodem: najgłębsze pod środkiem wyspy
+    G.lobes = [];
+    if (G.small) G.lobes.push({ xa: G.x0 + 4, xb: G.x1 - 4, xm: (G.x0 + G.x1) / 2 + 4 * (r() - 0.5), d: G.cone * (0.85 + 0.15 * r()) });
+    else
+      for (let x = G.x0 + 8; x < G.x1 - 30; ) {
+        let xb = Math.min(G.x1 - 8, x + 48 + 64 * r());
+        if (G.x1 - 8 - xb < 36) xb = G.x1 - 8;
+        const mid = (x + xb) / 2,
+          f = Math.pow(Math.sin((Math.PI * (mid - G.x0)) / span), 0.7);
+        if (skyBot(G, x + 1) > -Infinity && skyBot(G, xb - 1) > -Infinity)
+          G.lobes.push({ xa: x + 1, xb: xb - 1, xm: x + (xb - x) * (0.4 + 0.2 * r()), d: G.cone * (0.4 + 0.6 * f) * (0.7 + 0.3 * r()), chip: r() < 0.5 });
+        x = xb;
+      }
+    // faktura trawy
+    G.patch = [];
+    for (let i = 0; i < area / (G.small ? 300 : 1500); i++) {
+      const p = skyPointIn(G, r);
+      if (p) G.patch.push({ x: p[0], y: p[1], rx: (G.small ? 5 : 10) + (G.small ? 5 : 20) * r(), ry: 3 + 5 * r(), c: r() < 0.55 ? 0 : 1 });
     }
+    G.tuft = [];
+    for (let i = 0; i < area / (G.small ? 260 : 650); i++) {
+      const p = skyPointIn(G, r);
+      if (p) G.tuft.push({ x: p[0], y: p[1], s: 0.7 + 0.5 * r(), c: r() < 0.5 ? 0 : 1 });
+    }
+    G.dot = [];
+    for (let i = 0; i < area / 420; i++) {
+      const p = skyPointIn(G, r);
+      if (p) G.dot.push({ x: p[0], y: p[1] });
+    }
+    // nierówny brzeg trawy: z przodu zwisające fale i źdźbła, z tyłu sterczące źdźbła
+    G.lip = [];
+    for (let x = G.x0 + 4; x < G.x1 - 3; x += 5 + 5 * r()) G.lip.push({ x, r: 2.6 + 2.6 * r(), blade: r() < 0.18 ? 4 + 6 * r() : 0 });
+    G.back = [];
+    for (let x = G.x0 + 8; x < G.x1 - 8; x += 4 + 7 * r()) if (r() < 0.6) G.back.push({ x, h: 2 + 3 * r(), w: 1.6 + 1.4 * r() });
+    // kamyczki w ścianie skały
+    G.peb = [];
+    if (!G.small)
+      for (let x = G.x0 + 14; x < G.x1 - 14; x += 18 + 40 * r()) {
+        if (r() < 0.6) G.peb.push({ x, dy: 9 + (G.face - 12) * r(), rx: 2.2 + 2.6 * r(), ry: 1.6 + 1.4 * r() });
+      }
     // pnącza zwisające ze ściany
     G.vines = [];
     if (!G.small)
@@ -75,23 +133,70 @@ function skyIsles() {
   list.sort((a, b) => a.front - b.front); // od tyłu do przodu
   return (TD.skyI = list);
 }
+// Dolny brzeg ściany skały w x (spód wyspy, z którego wiszą bryły)
+function skyFaceBot(G, x) {
+  return skyBot(G, x) + G.face - 1;
+}
+// Obrys bryły: zaokrąglone boki i tępy czubek; part "L" – jasna lewa ścianka, "R" – ciemna prawa
+function skyLobePath(G, l, part) {
+  const ya = skyFaceBot(G, l.xa),
+    yb = skyFaceBot(G, l.xb),
+    tip = Math.max(ya, yb) + l.d,
+    w = l.xb - l.xa,
+    tw = Math.min(5, w * 0.12);
+  ctx.beginPath();
+  if (part === "R") {
+    const xs = l.xm + 0.5 * (l.xb - l.xm);
+    ctx.moveTo(l.xb, yb);
+    ctx.quadraticCurveTo(l.xb - 0.12 * (l.xb - l.xm), yb + 0.82 * l.d, l.xm + tw, tip - 4);
+    ctx.lineTo(xs, skyFaceBot(G, xs));
+  } else {
+    ctx.moveTo(l.xa, ya);
+    ctx.quadraticCurveTo(l.xa + 0.12 * (l.xm - l.xa), ya + 0.82 * l.d, l.xm - tw, tip - 4);
+    if (part === "L") {
+      const xs = l.xm - 0.12 * (l.xm - l.xa);
+      ctx.lineTo(l.xm - 1, tip - 6);
+      ctx.lineTo(xs, skyFaceBot(G, xs));
+    } else {
+      ctx.quadraticCurveTo(l.xm, tip + 1.5, l.xm + tw, tip - 4);
+      ctx.quadraticCurveTo(l.xb - 0.12 * (l.xb - l.xm), yb + 0.82 * l.d, l.xb, yb);
+    }
+  }
+  ctx.closePath();
+}
 function tdSkyIsle(G) {
   const face = G.face;
-  // ściana skały: kształt „wyciągnięty” w dół
-  ctx.fillStyle = SKY.rock;
-  for (const sh of G.g)
-    for (let dy = 2; dy <= face; dy += 2) {
-      skyShape(sh, dy);
-      ctx.fill();
+  // bryły pod spodem
+  for (const l of G.lobes) {
+    ctx.fillStyle = SKY.rockD;
+    skyLobePath(G, l);
+    ctx.fill();
+    ctx.fillStyle = SKY.rock;
+    skyLobePath(G, l, "L");
+    ctx.fill();
+    ctx.fillStyle = SKY.rockDD;
+    skyLobePath(G, l, "R");
+    ctx.fill();
+    if (l.chip) {
+      // mały kamyk wtopiony w bryłę
+      const tip = Math.max(skyFaceBot(G, l.xa), skyFaceBot(G, l.xb)) + l.d;
+      ctx.fillStyle = SKY.rockL;
+      ell(l.xm - 0.2 * (l.xm - l.xa), tip - 0.55 * l.d, 2.8, 2);
     }
-  // ciemniejszy pas u dołu ściany
+  }
+  // ściana skały: wyspa „wyciągnięta” w dół, ciemniejszy pas u dołu
+  ctx.fillStyle = SKY.rock;
+  for (let dy = 2; dy <= face; dy += 2) {
+    skyGroupPath(G, dy);
+    ctx.fill();
+  }
   ctx.fillStyle = SKY.rockD;
   ctx.beginPath();
   let first = true;
   for (let x = G.x0; x <= G.x1; x += 3) {
     const b = skyBot(G, x);
     if (b === -Infinity) continue;
-    first ? ctx.moveTo(x, b + face * 0.62) : ctx.lineTo(x, b + face * 0.62);
+    first ? ctx.moveTo(x, b + face * 0.66) : ctx.lineTo(x, b + face * 0.66);
     first = false;
   }
   for (let x = G.x1; x >= G.x0; x -= 3) {
@@ -100,47 +205,73 @@ function tdSkyIsle(G) {
   }
   ctx.closePath();
   ctx.fill();
-  // sople: ciemniejsza prawa ścianka, jaśniejsza lewa
-  for (const c of G.cones) {
-    const ya = skyBot(G, c.xa) + face - 1,
-      yb = skyBot(G, c.xb) + face - 1,
-      ym = Math.max(ya, yb),
-      tipY = ym + c.d;
-    ctx.fillStyle = SKY.rockDD;
-    ctx.beginPath();
-    ctx.moveTo(c.xa, ya);
-    ctx.lineTo(c.xb, yb);
-    ctx.lineTo(c.xm, tipY);
-    ctx.closePath();
-    ctx.fill();
+  // kamyczki
+  for (const p of G.peb) {
+    const b = skyBot(G, p.x);
+    if (b === -Infinity) continue;
     ctx.fillStyle = SKY.rockD;
+    ell(p.x, b + p.dy + 0.8, p.rx, p.ry);
+    ctx.fillStyle = SKY.rockL;
+    ell(p.x - 0.4, b + p.dy, p.rx, p.ry);
+  }
+  for (const v of G.vines) skyVine(v.x, skyBot(G, v.x) + face - 4, v.l, v.ph);
+  // trawa zwisająca na ścianę: nierówne fale i pojedyncze źdźbła
+  ctx.fillStyle = SKY.grassD;
+  skyGroupPath(G, 4);
+  ctx.fill();
+  for (const p of G.lip) {
+    const b = skyBot(G, p.x);
+    if (b === -Infinity) continue;
+    circ(p.x, b + 3, p.r);
+    if (p.blade) {
+      ctx.beginPath();
+      ctx.moveTo(p.x - 1.8, b + 3);
+      ctx.lineTo(p.x + 0.6, b + 3 + p.r + p.blade);
+      ctx.lineTo(p.x + 2, b + 3);
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
+  // sterczące źdźbła na tylnym brzegu
+  ctx.fillStyle = SKY.grass;
+  for (const p of G.back) {
+    const t = skyTop(G, p.x);
+    if (t === Infinity) continue;
     ctx.beginPath();
-    ctx.moveTo(c.xa, ya);
-    ctx.lineTo(c.xm + 0.25 * (c.xb - c.xm), Math.min(ya, yb));
-    ctx.lineTo(c.xm, tipY);
+    ctx.moveTo(p.x - p.w, t + 2);
+    ctx.lineTo(p.x + 0.3 * p.w, t - p.h);
+    ctx.lineTo(p.x + p.w, t + 2);
     ctx.closePath();
     ctx.fill();
   }
-  // pnącza
-  for (const v of G.vines) skyVine(v.x, skyBot(G, v.x) + face - 4, v.l, v.ph);
-  // trawa: ciemniejszy brzeg zachodzący falką na ścianę, potem wierzch i jaśniejszy środek
-  ctx.fillStyle = SKY.grassD;
-  for (const sh of G.g) {
-    skyShape(sh, 5);
-    ctx.fill();
+  // wierzch z fakturą (przycięty do kształtu wyspy)
+  skyGroupPath(G, 0);
+  ctx.fill();
+  ctx.save();
+  skyGroupPath(G, 0);
+  ctx.clip();
+  for (const p of G.patch) {
+    ctx.fillStyle = p.c ? SKY.grassL : SKY.grassM;
+    ell(p.x, p.y, p.rx, p.ry);
   }
-  for (let x = G.x0 + 5, i = 0; x < G.x1 - 4; x += 8, i++) {
-    const b = skyBot(G, x);
-    if (b !== -Infinity) circ(x, b + 4, 3.6 + (i % 3 === 0 ? 1.4 : 0));
-  }
-  ctx.fillStyle = SKY.grass;
-  for (const sh of G.g) {
-    skyShape(sh, 0);
-    ctx.fill();
-  }
-  ctx.fillStyle = SKY.grassL;
-  for (const sh of G.g) {
-    skyShape(sh, -1, G.small ? 6 : 9);
+  for (const t of G.tuft) skyTuft(t.x, t.y, t.s, t.c ? SKY.grassD : SKY.grassM);
+  ctx.fillStyle = SKY.grassS;
+  for (const d of G.dot) circ(d.x, d.y, 0.9);
+  ctx.restore();
+}
+// Kępka trawy: trzy źdźbła
+function skyTuft(x, y, s, col) {
+  ctx.fillStyle = col;
+  for (const [dx, h, lean] of [
+    [-2.4, 4, -1.2],
+    [0, 5.6, 0.3],
+    [2.4, 3.8, 1.4],
+  ]) {
+    ctx.beginPath();
+    ctx.moveTo(x + (dx - 1) * s, y);
+    ctx.lineTo(x + (dx + lean) * s, y - h * s);
+    ctx.lineTo(x + (dx + 1) * s, y);
+    ctx.closePath();
     ctx.fill();
   }
 }

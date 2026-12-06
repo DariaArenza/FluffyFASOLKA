@@ -1,5 +1,5 @@
 // 28_niebo_tlo.js — Little Bean Defense, Podniebne Królestwo (mapy z look: "sky"): paleta SKY, niebo z chmurami w tle
-// (tdSkyBG – wołane z tdBG w 26 zamiast podwodnego tła, także na ekranie wyboru mapy), dalekie wysepki i morze chmur u dołu mapy.
+// (tdSkyBG – obraz tła z paralaksą, wołane z tdBG w 26 zamiast podwodnego tła, także na ekranie wyboru mapy) i morze chmur u dołu mapy.
 // Płasko (flat-lay), bez konturów, pastelowo jak we wzorze docs/ref_podniebne/mapa_wzor.webp.
 const SKY = {
   sky1: "#79B9EF", // niebo u góry
@@ -8,10 +8,10 @@ const SKY = {
   cloud: "#FFFFFF",
   cloudS: "#E3EFFB", // cień chmury
   cloudS2: "#CBE0F5", // dalsza warstwa morza chmur
-  farRock: "rgba(150,140,222,.42)",
-  farGrass: "rgba(160,214,140,.5)",
   grass: "#A3D96C",
-  grassL: "#B8E486",
+  grassL: "#B8E486", // jaśniejsze plamy trawy
+  grassM: "#93CE5F", // ciemniejsze plamy i kępki
+  grassS: "#D2EFA6", // drobinki
   grassD: "#83C15A",
   grassDD: "#6DAA4B",
   rock: "#A99CE3",
@@ -23,6 +23,10 @@ const SKY = {
   road: "#F5EDDF",
   roadE: "#DDD0BC", // brzeg płyt
   roadL: "#FFFAF0",
+  roadT: ["#F1E8D7", "#F8F2E6", "#F2EADB"], // odcienie płyt
+  chip: "#E2D5C0", // ukruszenia płyt
+  stone: "#D3C6B0", // kamienny brzeg mostka
+  stoneD: "#BCAE97",
   seam: "#E5D9C6",
   roadSh: "rgba(104,88,170,.32)",
   pad: "#9D90D8",
@@ -48,14 +52,16 @@ function skyPuff(x, y, s, a) {
   ell(x + 1, y - 2 * s, 30 * s, 7 * s);
   ctx.globalAlpha = 1;
 }
-// Chmury i wysepki tła: stałe miejsca (ziarno), przesuwane z kamerą wolniej niż mapa (paralaksa)
+// Obraz tła od użytkowniczki (td/img/tlo_niebo.webp, 1774×887 – wyspy z altanami po bokach, pusty środek), ładowany raz.
+// Rysowany na cały ekran z zapasem i przesuwany z kamerą wolniej niż mapa (paralaksa); przed wczytaniem – sam gradient.
+const SKY_BGI = new Image();
+SKY_BGI.src = "img/tlo_niebo.webp";
+// Kilka chmurek płynących przed obrazem (żeby niebo żyło); przy CALM stoją
 const SKY_FAR = (() => {
   const r = tdRng(77),
-    clouds = [],
-    isles = [];
-  for (let i = 0; i < 14; i++) clouds.push({ x: i * 118 + 50 * r(), y: 20 + 300 * r(), s: 0.7 + 0.7 * r(), a: 0.55 + 0.4 * r() });
-  for (let i = 0; i < 6; i++) isles.push({ x: 60 + i * 190 + 60 * r(), y: 60 + 220 * r(), w: 22 + 26 * r(), d: 20 + 20 * r() });
-  return { clouds, isles, span: 14 * 118 };
+    clouds = [];
+  for (let i = 0; i < 6; i++) clouds.push({ x: i * 260 + 90 * r(), y: 30 + 260 * r(), s: 0.6 + 0.5 * r(), a: 0.45 + 0.3 * r() });
+  return { clouds, span: 6 * 260 };
 })();
 function tdSkyBG(f) {
   const g = ctx.createLinearGradient(0, 0, 0, VH);
@@ -64,29 +70,23 @@ function tdSkyBG(f) {
   g.addColorStop(1, SKY.sky3);
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, VW, VH);
-  const cx = TD.L ? TDcam.x : 0,
-    cy = TD.L ? TDcam.y : 0,
-    drift = CALM ? 0 : 4 * T;
-  // dalekie małe wysepki (lawendowe sople, zielony wierzch)
-  for (const s of SKY_FAR.isles) {
-    const x = s.x - 0.5 * cx,
-      y = s.y - 0.5 * cy;
-    if (x < -60 || x > VW + 60) continue;
-    ctx.fillStyle = SKY.farRock;
-    ctx.beginPath();
-    ctx.moveTo(x - s.w, y);
-    ctx.lineTo(x + s.w, y);
-    ctx.lineTo(x + 0.3 * s.w, y + 0.6 * s.d);
-    ctx.lineTo(x, y + s.d);
-    ctx.lineTo(x - 0.4 * s.w, y + 0.5 * s.d);
-    ctx.closePath();
-    ctx.fill();
-    ctx.fillStyle = SKY.farGrass;
-    ell(x, y, s.w, 4);
+  const on = !!TD.L,
+    cx = on ? TDcam.x : 0,
+    cy = on ? TDcam.y : 0,
+    // położenie kamery 0…1 w poziomie i pionie
+    px = on && TD_W > VW ? Math.max(0, Math.min(1, cx / (TD_W - VW))) : 0.5,
+    py = on ? Math.max(0, Math.min(1, (cy + TD_CAM_T) / Math.max(1, TD_H + TD_CAM_T + TD_CAM_B - VH))) : 0.5;
+  if (SKY_BGI.complete && SKY_BGI.naturalWidth) {
+    const iw = SKY_BGI.naturalWidth,
+      ih = SKY_BGI.naturalHeight,
+      k = Math.max((VW * 1.18) / iw, (VH * 1.12) / ih), // zapas na paralaksę
+      w = iw * k,
+      h = ih * k;
+    ctx.drawImage(SKY_BGI, -(w - VW) * px, -(h - VH) * py, w, h);
   }
-  // chmury płyną powoli w prawo i wracają z lewej
+  const drift = CALM ? 0 : 5 * T;
   for (const c of SKY_FAR.clouds) {
-    const x = ((((c.x + drift - 0.3 * cx) % SKY_FAR.span) + SKY_FAR.span) % SKY_FAR.span) - 120,
+    const x = ((((c.x + drift - 0.3 * cx) % SKY_FAR.span) + SKY_FAR.span) % SKY_FAR.span) - 140,
       y = c.y - 0.3 * cy;
     if (x < -90 || x > VW + 90) continue;
     skyPuff(x, y, c.s, c.a);

@@ -25,7 +25,7 @@ function skyRoad() {
       }
   // poszerzenie mostka o 10 px w obie strony
   const br = S.filter((s) => s.br).map((s) => s.d);
-  for (const s of S) if (!s.br && br.some((d0) => Math.abs(d0 - s.d) < 10)) s.br = 2;
+  for (const s of S) if (!s.br && br.some((d0) => Math.abs(d0 - s.d) < 6)) s.br = 2;
   return (TD.skyR = S);
 }
 // Kawałki trasy: kolejne próbki spełniające warunek
@@ -38,27 +38,58 @@ function skyRuns(S, ok) {
   }
   return runs;
 }
-function skyStroke(run, w, col, dy) {
+function skyStroke(run, w, col, dy, cap) {
   ctx.strokeStyle = col;
   ctx.lineWidth = w;
-  ctx.lineCap = "round";
+  ctx.lineCap = cap || "round";
   ctx.lineJoin = "round";
   ctx.beginPath();
   run.forEach((s, i) => (i ? ctx.lineTo(s.x, s.y + (dy || 0)) : ctx.moveTo(s.x, s.y + (dy || 0))));
   ctx.stroke();
 }
-// Płyty drogi na kawałku: brzeg, wierzch, jasny pasek, spoiny (na schodach stopnie)
-function skySlabs(run) {
-  skyStroke(run, 29, SKY.roadE, 1.5);
-  skyStroke(run, 24, SKY.road, 0);
+// Płyty drogi na kawałku: brzeg, wierzch, płyty w kilku odcieniach z ukruszonymi rogami, spoiny (na schodach stopnie)
+function skySlabs(run, cap) {
+  skyStroke(run, 29, SKY.roadE, 1.5, cap);
+  skyStroke(run, 24, SKY.road, 0, cap);
+  // odcienie płyt: co trzecia–czwarta płyta (18 px) jaśniejsza albo ciemniejsza
+  let tile = null;
+  for (const s of run) {
+    const t = Math.floor(s.d / 18),
+      h = (t * 2654435761) % 997 / 997;
+    if (s.k === "s" || h > 0.3) {
+      if (tile && tile.length > 1) skyStroke(tile, 21, tile.col, 0, "butt");
+      tile = null;
+      continue;
+    }
+    if (!tile || tile.t !== t) {
+      if (tile && tile.length > 1) skyStroke(tile, 21, tile.col, 0, "butt");
+      tile = [];
+      tile.t = t;
+      tile.col = SKY.roadT[Math.floor(h * 7) % 3];
+    }
+    tile.push(s);
+  }
+  if (tile && tile.length > 1) skyStroke(tile, 21, tile.col, 0, "butt");
   for (let i = 0; i < run.length; i += 5) {
-    const s = run[i];
-    if (Math.round(s.d) % 18 > 2 && s.k !== "s") continue;
-    if (s.k === "s" && i % 3) continue;
-    const c = Math.cos(s.ang + Math.PI / 2),
+    const s = run[i],
+      c = Math.cos(s.ang + Math.PI / 2),
       n = Math.sin(s.ang + Math.PI / 2);
-    ctx.strokeStyle = s.k === "s" ? SKY.roadE : SKY.seam;
-    ctx.lineWidth = s.k === "s" ? 2.2 : 1.4;
+    if (s.k === "s") {
+      if (i % 3) continue;
+      ctx.strokeStyle = SKY.roadE;
+      ctx.lineWidth = 2.2;
+    } else {
+      if (Math.round(s.d) % 18 > 2) continue;
+      ctx.strokeStyle = SKY.seam;
+      ctx.lineWidth = 1.4;
+      // ukruszony róg płyty (co którąś spoinę, przy brzegu)
+      const h = (Math.round(s.d / 18) * 40503) % 101;
+      if (h < 30) {
+        const side = h < 15 ? 1 : -1;
+        ctx.fillStyle = SKY.chip;
+        ell(s.x + 8.5 * c * side + 2 * Math.cos(s.ang), s.y + 8.5 * n * side + 2 * Math.sin(s.ang), 2.2, 1.5);
+      }
+    }
     ctx.beginPath();
     ctx.moveTo(s.x - 10.5 * c, s.y - 10.5 * n);
     ctx.lineTo(s.x + 10.5 * c, s.y + 10.5 * n);
@@ -142,12 +173,12 @@ function tdSkyStatic(f) {
     skyChevrons(s);
     next = s.d + 230;
   }
-  // mostki: cień pod spodem, kamienne barierki, płyty jeszcze raz na wierzchu
+  // mostki: krótki odcinek nad wcześniejszą drogą – cień na dolnej drodze, kamienne brzegi, płyty na wierzchu (ucięte końce, bez zaokrągleń)
   for (const run of skyRuns(S, (s) => s.br)) {
-    skyStroke(run, 36, "rgba(80,64,150,.35)", 7);
-    skyStroke(run, 34, SKY.rockD, 2);
-    skyStroke(run, 33, SKY.rockL, 0);
-    skySlabs(run);
+    skyStroke(run, 30, "rgba(70,58,130,.3)", 8, "butt");
+    skyStroke(run, 34, SKY.stoneD, 3, "butt");
+    skyStroke(run, 34, SKY.stone, 0, "butt");
+    skySlabs(run, "butt");
   }
   for (const p of tdPads()) tdSkyPad(p.x, p.y);
   tdSkySea(false);
