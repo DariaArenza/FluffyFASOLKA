@@ -28,19 +28,21 @@ Co wynika z referencji:
 
 ### 1a. Tła map – wymiary
 - Tło to **sama sceneria bez ulicy i perłowych pól** (budynki w tle, skały, korale, wodospady, światło z góry) – ulicę, pola i wieże rysuje kod na wierzchu. Środek wysokości, gdzie biegną ulice, spokojniejszy.
-- Tło leży pod spodem w ok. 35% krycia i przesuwa się **o połowę wolniej niż mapa** (paralaksa – daje głębię), więc jest węższe niż mapa:
+- Tło leży pod spodem w ok. 35% krycia i przesuwa się **o połowę wolniej niż mapa** (paralaksa – daje głębię), w poziomie i w pionie, więc jest mniejsze niż mapa.
+- **Mapa ma 16 rzędów (512 px)** i przesuwa się palcem w obu kierunkach (zmiana z 6.12.2026 – 11 rzędów było za ciasno przy HUD i wydłużonych telefonach). Wymiary tła są w podwójnej rozdzielczości (ostre na telefonach) i z zapasem na szerokie ekrany:
 
-| Mapa | Szerokość mapy | Wymiary tła |
+| Mapa | Wymiary mapy | Wymiary tła |
 |---|---|---|
-| 3 ekrany (mapy 1, 2) | 1920 px | **2560×720** |
-| 3,5 ekranu (mapa 3) | 2240 px | **2880×720** |
-| 4 ekrany (mapy 4, 5) | 2560 px | **3200×720** |
+| 3 ekrany (mapy 1, 2) | 1920×512 | **2720×920** |
+| 3,5 ekranu (mapa 3) | 2240×512 | **3040×920** |
+| 4 ekrany (mapy 4, 5) | 2560×512 | **3360×920** |
 
+- Obecne tła 2000×563 też zadziałają: gra je powiększy i przytnie boki, będą tylko trochę mniej ostre.
 - WebP, jakość 60–70, bez przezroczystości, bez ziarna i drobnego szumu (źle się kompresuje); cel ok. 100–200 KB na plik. Lewa i prawa krawędź nie muszą do siebie pasować (tło się nie zapętla).
 - Nazwy: `td/img/tlo_syreny_1.webp` … `tlo_syreny_5.webp`.
 
 ## 2. Plansza – założenia
-- Ekran 640×360 (poziomo). **Pole = 32×32 px** → ekran ma 20×11 pól.
+- Ekran 640×360 (poziomo). **Pole = 32×32 px** → ekran ma 20×11 pól, a mapa 16 rzędów (przesuwana też w pionie).
 - Mapa ma 3–4 ekrany szerokości (60–80 pól), przesuwana palcem. U dołu pasek-minimapa, na krawędziach znaczniki wrogów poza widokiem.
 - Wrogowie wchodzą z lewej (morze), baza – **Perłowy Skarbiec** – jest po prawej. Gracz ma **20 serduszek**; każdy wróg, który dojdzie, zabiera 1 (duzi 2–5).
 - Waluta na mapie: **perły** (za wrogów + premia za falę). Wieżę stawia się stuknięciem w wolne perłowe pole.
