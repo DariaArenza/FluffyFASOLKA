@@ -191,6 +191,7 @@ function tdSkyFront() {
 function tdSkyDyn() {
   skyFallDyn();
   skyWindDyn();
+  skyDecoDyn(); // ruchome ozdoby (balon – scena E), 28e
 }
 
 // ---------- kremowy łuk z bloków (portal i baza) ----------

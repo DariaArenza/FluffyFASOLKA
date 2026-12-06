@@ -1095,5 +1095,16 @@ function skyDecoItem(it) {
 }
 function skyDecoLayer(L) {
   const d = TD.L.sky && TD.L.sky.deco;
-  if (d) for (const it of d) if ((it.L || 0) === L) skyDecoItem(it);
+  if (d) for (const it of d) if (!it.dyn && (it.L || 0) === L) skyDecoItem(it);
+}
+// ozdoby z polem dyn: 1 – rysowane co klatkę (tdSkyDyn w 28d): wolne kołysanie i unoszenie się, przy CALM stoją
+function skyDecoDyn() {
+  const d = TD.L.sky && TD.L.sky.deco;
+  if (!d) return;
+  const t = CALM ? 0 : T;
+  for (const it of d)
+    if (it.dyn) {
+      const ph = it.x * 0.01;
+      skyDecoItem(Object.assign({}, it, { y: it.y + 2.5 * Math.sin(0.9 * t + ph), r: (it.r || 0) + 2.5 * Math.sin(0.6 * t + ph) }));
+    }
 }

@@ -82,6 +82,10 @@ const TD_LEVELS = [
         { g: [["r", 268, 436, 186, 52], ["e", 330, 484, 46, 10]], face: 22, cone: 42, pal: 1 },
         { g: [["r", 496, 438, 250, 48], ["e", 560, 382, 70, 68]], face: 24, cone: 54 },
         { g: [["r", 792, 428, 240, 64], ["e", 905, 430, 60, 18]], face: 27, cone: 46, pal: 1 },
+        // wysepki ozdobne bez drogi (krok 3C): D – altana u góry, J – ruiny w lewym dolnym rogu, obok malutka z flagą
+        { g: [["e", 602, 78, 48, 13], ["e", 572, 75, 16, 8]], face: 12, cone: 30, pal: 1 },
+        { g: [["e", 92, 462, 66, 15], ["e", 140, 466, 20, 9]], face: 14, cone: 36 },
+        { g: [["e", 186, 502, 18, 7]], face: 9, cone: 20, pal: 1 },
       ],
       // ozdoby (28e): t – rodzaj, x, y – punkt na ziemi, s – wariacja wielkości, v – wariant, m – lustro, L: 1 – przed drogą.
       // Sceny wg planu kompozycji (docs/td_podniebne_krolestwo.md, krok 3C). Kolejność = od tyłu do przodu.
@@ -134,6 +138,19 @@ const TD_LEVELS = [
         { t: "sakura", x: 506, y: 443, s: 0.75, v: 1, L: 1 },
         { t: "daisies", x: 604, y: 481, s: 0.8, L: 1 },
         { t: "daisies", x: 702, y: 480, s: 0.7, v: 1, L: 1 },
+        // D – wysepka ozdobna u góry (bez drogi): altana z kopułą i żółta flaga
+        { t: "bush", x: 572, y: 70, s: 0.6, v: 1 },
+        { t: "gazebo", x: 600, y: 74, s: 0.62 },
+        { t: "flag", x: 632, y: 78, s: 0.7, v: 2 },
+        { t: "daisies", x: 582, y: 86, s: 0.6, v: 1 },
+        // E – lewy górny róg nieba: balon (kołysze się – dyn)
+        { t: "balloon", x: 46, y: 66, s: 0.75, dyn: 1 },
+        // J – lewy dolny róg: wysepka z ruinami łuków i krzakiem, obok malutka wysepka z żółtą flagą
+        { t: "bush", x: 58, y: 452, s: 0.65, v: 3 },
+        { t: "ruin0", x: 92, y: 458, s: 0.7 },
+        { t: "bush", x: 128, y: 462, s: 0.55 },
+        { t: "daisies", x: 80, y: 470, s: 0.6 },
+        { t: "flag", x: 186, y: 500, s: 0.65, v: 1 },
       ],
     },
     algae: [],
