@@ -39,7 +39,7 @@ Dalsze biomy (później): Wielka Spiżarnia, Stary Młyn, Kolej Podziemna, Zimow
 ## Otwarte pytania
 - Fabuła i poziomy trudności: po analizie rynku.
 - Czy damy radę graficznie zbudować mapę świata: do sprawdzenia.
-- Następny krok po ustaleniach: rozpisać pierwszy biom (5 wież, wrogowie, szkic 5 map).
+- Pierwszy biom rozpisany (propozycja do uwag): `docs/td_biom1_miasto_syren.md` (+ PDF). Czeka na referencję graficzną i sugestie użytkowniczki.
 - Stałe ulepszenia między mapami (drzewko)?
 
 ## Uwagi techniczne
