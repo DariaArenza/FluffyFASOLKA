@@ -51,7 +51,8 @@ function tdArc(x, y, n) {
   return pos.map(([px, py]) => [px + shift, py]);
 }
 // Otwiera menu: kind = pad / tower / alg / jam / ruins / mine. Menu z jedną akcją ma ukrytą opcję wybraną od razu.
-function tdOpen(kind, x, y, ref) {
+// quiet – bez dźwięku (odświeżenie otwartego menu, np. gdy perłopław doda ◆ – tdFarm w 25b)
+function tdOpen(kind, x, y, ref, quiet) {
   const m = { kind, x, y, ref, opts: [], pick: -1, info: ["", ""] };
   if (kind === "pad") {
     const pos = tdArc(x, y, TD_TORD.length);
@@ -176,7 +177,7 @@ function tdOpen(kind, x, y, ref) {
     m.pick = 0;
   }
   TD.menu = m;
-  tdSfx("tap");
+  if (!quiet) tdSfx("tap");
 }
 function tdPick(i) {
   const m = TD.menu;
