@@ -12,7 +12,7 @@ Plik txt użytkowniczki („Nowy świat TD – kampania i biomy”) to **inspira
 - Osobny zapis postępu: stara Twierdza nie wpływa na nowy tryb. Monety i waluty osobne, nowa gra nic nie zapisuje do danych Fasolki.
 - Wszystkie wieże są nowe.
 - Kampania na mapie świata podzielonej na lokacje. **Każda lokacja ma własny zestaw wież** (np. w podwodnym mieście wieże podwodne, a po wielu mapach w nowej krainie nowe wieże). To ma budzić ciekawość, co będzie dalej.
-- Pierwsza lokacja: podwodna, ale nowa, np. Miasto Syren, a nie obecne 6 map.
+- ~~Pierwsza lokacja: podwodna (Miasto Syren)~~ – **porzucone 6.12.2026** (styl podwodny nie wychodził; kod `td/` i rozpiska usunięte, są w historii gita). **Pierwsza lokacja: Podniebne Królestwo** – plan w `docs/td_podniebne_krolestwo.md`.
 
 ## Z pliku txt – co bierzemy (propozycja, do potwierdzenia)
 - **Szeroka mapa przesuwana palcem.** Ekran 640×360, a mapa ma zawsze 60×16 pól (3 ekrany szerokości), przesuwana w poziomie i w pionie; tła zawsze 2720×920. Wieże stawia się stuknięciem w wolne pole. Na krawędziach ekranu znaczniki wrogów poza widokiem, u dołu pasek-minimapa (stuknięcie = skok). Widok 3/4 zostaje.
@@ -28,7 +28,7 @@ Plik txt użytkowniczki („Nowy świat TD – kampania i biomy”) to **inspira
 1. **Zatoka Świetlików** – płytka rafa, świecący plankton, jasna woda. Reguła: prądy morskie = zwrotnice. Biom nauki.
 2. **Las Wodorostów** – gęste kelpy, bursztynowo-zielone światło. Reguła: wodorosty skracają zasięg wież; można je przycinać (zmienia trasę).
 3. **Kominy Hydrotermalne** – rozżarzone skały, stworzenia głębin. Reguła: gejzery co kilka sekund odpychają i parzą wrogów, ale zakłócają wieże.
-**Ustalone: pierwszy biom to Miasto Syren** (nowe, nie z listy wyżej). Pomysły z listy mogą wejść do kolejnych podwodnych biomów albo jako regiony map.
+~~Pierwszy biom Miasto Syren~~ – porzucony, zob. Podniebne Królestwo. Pomysły z listy mogą wejść do kolejnych podwodnych biomów albo jako regiony map.
 
 Dalsze biomy (później): Wielka Spiżarnia, Stary Młyn, Kolej Podziemna, Zimowy Szlak, Dachy Miasteczka, Burzowa Szklarnia; zapasowe: Biblioteka, Warsztat Zegarmistrza.
 
@@ -41,7 +41,7 @@ Dalsze biomy (później): Wielka Spiżarnia, Stary Młyn, Kolej Podziemna, Zimow
 ## Otwarte pytania
 - Fabuła i poziomy trudności: po analizie rynku.
 - Czy damy radę graficznie zbudować mapę świata: do sprawdzenia.
-- Pierwszy biom rozpisany: `docs/td_biom1_miasto_syren.md`, referencje graficzne w `docs/ref_miasto_syren/`. Wersja 2 zawiera sugestie: kombinacje wież, 3 pieśni syren, pasy prądu, drobne zdarzenia, nagrody tylko kosmetyczne. Zasada: każdy biom zmienia sposób grania (np. pustynia – zasypywanie tras, powietrze – ruchome wyspy), ale bez nadmiaru mechanik. Grafikę robimy sami w kodzie według referencji (jak w Podwodnej twierdzy), bez grafika i bez PDF-ów.
+- Pierwszy biom: Podniebne Królestwo – `docs/td_podniebne_krolestwo.md` (Miasto Syren porzucone). Wersja 2 zawiera sugestie: kombinacje wież, 3 pieśni syren, pasy prądu, drobne zdarzenia, nagrody tylko kosmetyczne. Zasada: każdy biom zmienia sposób grania (np. pustynia – zasypywanie tras, powietrze – ruchome wyspy), ale bez nadmiaru mechanik. Grafikę robimy sami w kodzie według referencji (jak w Podwodnej twierdzy), bez grafika i bez PDF-ów.
 
 ## Uwagi techniczne
 - Gracze używają Androida, iPhone'a i komputera. **Wybrane rozwiązanie:** przycisk w Beta otwiera pełnoekranowe okno nowej gry, które zawsze rysuje obraz poziomo:

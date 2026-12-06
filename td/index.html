@@ -1,28 +1,42 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#1B3F94">
-<title>Little Bean Defense</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<canvas id="cv"></canvas>
-<script src="js/00_podstawy.js"></script>
-<script src="js/10_mapa1.js"></script>
-<script src="js/20_rysuj_mapa.js"></script>
-<script src="js/21_rysuj_dekoracje.js"></script>
-<script src="js/22_architektura.js"></script>
-<script src="js/23_syreny_ozdoby.js"></script>
-<script src="js/24_ozdoby_perlowe.js"></script>
-<script src="js/25_wieze.js"></script>
-<script src="js/26_wyspy.js"></script>
-<script src="js/27_budynki_wysp.js"></script>
-<script src="js/28_wzor_wysp.js"></script>
-<script src="js/29_glebia_wysp.js"></script>
-<script src="js/30_kamera_hud.js"></script>
-<script src="js/31_budowanie.js"></script>
-<script src="js/99_start.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+    <title>Little Bean Defense – Podniebne Królestwo</title>
+    <style>
+      html,body{margin:0;height:100%;overflow:hidden;background:#2E2A55;touch-action:none;-webkit-user-select:none;user-select:none}
+      canvas{display:block}
+      #tip{position:fixed;left:50%;top:12px;transform:translateX(-50%);max-width:90%;padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.92);color:#3B3550;font:600 14px system-ui,sans-serif;opacity:0;transition:opacity .3s;pointer-events:none;text-align:center}
+    </style>
+  </head>
+  <body>
+    <canvas id="c"></canvas>
+    <div id="tip"></div>
+    <!-- Kolejność ma znaczenie: zwykłe skrypty, wszystko globalne (jak w Fasolce). 24–27 to kopia silnika Podwodnej twierdzy. -->
+    <script src="js/00_baza.js"></script>
+    <script src="js/01_pomocnicze.js"></script>
+    <script src="js/02_karty.js"></script>
+    <script src="js/24_podwodna_dane.js"></script>
+    <script src="js/24a_niebo_trasa.js"></script>
+    <script src="js/24b_podwodna_mapy.js"></script>
+    <script src="js/25_podwodna_logika.js"></script>
+    <script src="js/25b_podwodna_akcje.js"></script>
+    <script src="js/26_podwodna_wyglad.js"></script>
+    <script src="js/26a_podwodna_dekoracje.js"></script>
+    <script src="js/26b_podwodna_wieze_hud.js"></script>
+    <script src="js/26c_podwodna_hud.js"></script>
+    <script src="js/26d_podwodna_panel.js"></script>
+    <script src="js/26e_podwodna_nowe_stwory.js"></script>
+    <script src="js/26f_podwodna_nowe_wieze.js"></script>
+    <script src="js/26i_podwodna_gwiazdy.js"></script>
+    <script src="js/27_podwodna_sterowanie.js"></script>
+    <script src="js/28_niebo_tlo.js"></script>
+    <script src="js/28b_niebo_wyspy.js"></script>
+    <script src="js/28c_niebo_droga.js"></script>
+    <script src="js/28d_niebo_obiekty.js"></script>
+    <script src="js/28e_niebo_ozdoby.js"></script>
+    <script src="js/28f_niebo_ozdoby_b.js"></script>
+    <script src="js/99_start.js"></script>
+  </body>
 </html>

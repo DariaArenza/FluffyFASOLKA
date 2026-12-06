@@ -1,0 +1,137 @@
+// 28_niebo_tlo.js — Little Bean Defense, Podniebne Królestwo (mapy z look: "sky"): paleta SKY, niebo z chmurami w tle
+// (tdSkyBG – obraz tła z paralaksą, wołane z tdBG w 26 zamiast podwodnego tła, także na ekranie wyboru mapy) i morze chmur u dołu mapy.
+// Płasko (flat-lay), bez konturów, pastelowo jak we wzorze docs/ref_podniebne/mapa_wzor.webp.
+const SKY = {
+  sky1: "#79B9EF", // niebo u góry
+  sky2: "#A3D2F6",
+  sky3: "#D3EBFB", // przy morzu chmur
+  cloud: "#FFFFFF",
+  cloudS: "#E3EFFB", // cień chmury
+  cloudS2: "#CBE0F5", // dalsza warstwa morza chmur
+  grass: "#B6D277",
+  grassL: "#C8E283", // jaśniejsze plamy trawy
+  grassM: "#A8C76B", // ciemniejsze plamy i kępki
+  grassS: "#DDEDB0", // drobinki
+  // cieplejsza trawa (wyspy z pal: 1 i co druga wysepka) – te same nazwy z końcówką 2
+  grass2: "#BCD27A",
+  grassL2: "#CCE186",
+  grassM2: "#ADC76C",
+  grassD2: "#9BB862",
+  grassD: "#9BBC63",
+  grassDD: "#86A852",
+  rock: "#868CCC", // skała i trawa – kolory z referencji mapa_wzor.webp (6.12.2026)
+  rockL: "#9AA0DA",
+  rockD: "#7378BA",
+  rockDD: "#6468A8",
+  haze: "rgba(236,246,255,.32)", // mgiełka na obrazie tła
+  // wysepki pod kręgi (G.small) – delikatnie ciemniejsze, żeby nie zlewały się ze skałą dużych wysp za nimi (6.12.2026)
+  rockT: "#777CBE",
+  rockLT: "#8A90D0",
+  rockDT: "#6569AC",
+  grassT: "#ABC96C",
+  grassLT: "#BDD979",
+  grassMT: "#9DBD60",
+  grassDT: "#8FAF58",
+  grass2T: "#B1C96F",
+  grassL2T: "#C1D87B",
+  grassM2T: "#A2BD62",
+  grassD2T: "#90AC57",
+  vine: "#8FBE5E",
+  mossD: "#8AAE5A", // mech na skałach (28b) – ciemny spód
+  root: "#8E7A86", // korzenie spod trawy
+  rootL: "#A8949F",
+  drip: "#8FD3F6", // strużki wody
+  wet: "rgba(80,70,160,.22)", // mokry ślad na skale
+  vineL: "#ACD27A",
+  road: "#F5EDDF",
+  roadE: "#DDD0BC", // brzeg płyt
+  roadL: "#FFFAF0",
+  roadT: ["#F1E8D7", "#F8F2E6", "#F2EADB"], // odcienie płyt
+  chip: "#E2D5C0", // ukruszenia płyt
+  moss: "#A9C873", // mech w spoinach drogi
+  mossL: "#C6DE8E",
+  stone: "#D3C6B0", // kamienny brzeg mostka
+  stoneD: "#BCAE97",
+  seam: "#E5D9C6",
+  roadSh: "rgba(104,88,170,.32)",
+  pad: "#9D90D8",
+  padD: "#7C6EC2",
+  padIn: "#B5AAE8",
+  water: "#8FD3F6",
+};
+// Puszysta chmura: kilka kół na płaskim spodzie, jaśniejszy wierzch i cień od spodu (dwa odcienie, bez konturu)
+function skyPuff(x, y, s, a) {
+  ctx.globalAlpha = a == null ? 1 : a;
+  ctx.fillStyle = SKY.cloudS;
+  ell(x, y + 2 * s, 34 * s, 9 * s);
+  circ(x - 18 * s, y - 2 * s, 13 * s);
+  circ(x + 2 * s, y - 9 * s, 19 * s);
+  circ(x + 21 * s, y - 1 * s, 12 * s);
+  ctx.fillStyle = SKY.cloud;
+  circ(x - 18 * s, y - 5 * s, 12 * s);
+  circ(x + 1 * s, y - 12 * s, 17.5 * s);
+  circ(x + 20 * s, y - 4 * s, 11 * s);
+  ell(x + 1, y - 2 * s, 30 * s, 7 * s);
+  ctx.globalAlpha = 1;
+}
+// Obraz tła od użytkowniczki (td/img/tlo_niebo.webp, 1774×887 – wyspy z altanami po bokach, pusty środek), ładowany raz.
+// Rysowany na cały ekran z zapasem i przesuwany z kamerą wolniej niż mapa (paralaksa); przed wczytaniem – sam gradient.
+const SKY_BGI = new Image();
+SKY_BGI.src = "img/tlo_niebo.webp";
+// Kilka chmurek płynących przed obrazem (żeby niebo żyło); przy CALM stoją
+const SKY_FAR = (() => {
+  const r = tdRng(77),
+    clouds = [];
+  for (let i = 0; i < 6; i++) clouds.push({ x: i * 260 + 90 * r(), y: 30 + 260 * r(), s: 0.6 + 0.5 * r(), a: 0.45 + 0.3 * r() });
+  return { clouds, span: 6 * 260 };
+})();
+function tdSkyBG(f) {
+  const g = ctx.createLinearGradient(0, 0, 0, VH);
+  g.addColorStop(0, SKY.sky1);
+  g.addColorStop(0.55, SKY.sky2);
+  g.addColorStop(1, SKY.sky3);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, VW, VH);
+  const on = !!TD.L,
+    cx = on ? TDcam.x : 0,
+    cy = on ? TDcam.y : 0,
+    // położenie kamery 0…1 w poziomie i pionie
+    px = on && TD_W > VW ? Math.max(0, Math.min(1, cx / (TD_W - VW))) : 0.5,
+    py = on ? Math.max(0, Math.min(1, (cy + TD_CAM_T) / Math.max(1, TD_H + TD_CAM_T + TD_CAM_B - VH))) : 0.5;
+  if (SKY_BGI.complete && SKY_BGI.naturalWidth) {
+    const iw = SKY_BGI.naturalWidth,
+      ih = SKY_BGI.naturalHeight,
+      k = Math.max((VW * 1.18) / iw, (VH * 1.12) / ih), // zapas na paralaksę
+      w = iw * k,
+      h = ih * k;
+    ctx.drawImage(SKY_BGI, -(w - VW) * px, -(h - VH) * py, w, h);
+    // jasna mgiełka – tło cofa się, mapa z ozdobami wychodzi do przodu (6.12.2026)
+    ctx.fillStyle = SKY.haze;
+    ctx.fillRect(0, 0, VW, VH);
+  }
+  const drift = CALM ? 0 : 5 * T;
+  for (const c of SKY_FAR.clouds) {
+    const x = ((((c.x + drift - 0.3 * cx) % SKY_FAR.span) + SKY_FAR.span) % SKY_FAR.span) - 140,
+      y = c.y - 0.3 * cy;
+    if (x < -90 || x > VW + 90) continue;
+    skyPuff(x, y, c.s, c.a);
+  }
+}
+// Morze chmur u dołu mapy (warstwa stała, współrzędne mapy). back – warstwa za wyspami, inaczej przednia (zakrywa końce sopli).
+function tdSkySea(back) {
+  const r = tdRng(TD.L.seed + (back ? 31 : 37)),
+    y0 = TD_H - (back ? 52 : 18),
+    bottom = VH; // w pamięci warstwy stałej VH = wysokość pamięci (tdStatic w 26a)
+  for (const layer of back ? [0, 1] : [2]) {
+    const yy = y0 + layer * 16,
+      col = layer === 0 ? SKY.cloudS2 : layer === 1 ? SKY.cloudS : SKY.cloud;
+    ctx.fillStyle = col;
+    for (let x = -140 + 30 * r(); x < TD_W + 140; x += 40 + 26 * r()) circ(x, yy + 10 * r(), 30 + 22 * r());
+    ctx.fillRect(-200, yy + 12, TD_W + 400, bottom - yy);
+    if (layer === 2) {
+      // jasne grzbiety przedniej warstwy
+      ctx.fillStyle = SKY.cloudS;
+      for (let x = -120 + 40 * r(); x < TD_W + 120; x += 70 + 40 * r()) ell(x, yy + 30 + 8 * r(), 24 + 14 * r(), 5);
+    }
+  }
+}
