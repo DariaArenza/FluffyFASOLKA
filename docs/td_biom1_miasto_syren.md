@@ -24,7 +24,7 @@ Co wynika z referencji:
 - **Fasolka:** biała myszka w bańce-hełmie z czerwoną peleryną, stoi przy pałacu.
 - Dekoracje: domki z kopułami, mostki nad przepaściami, wodospady, targ z perłami, latarnie z perłą, sztandary z trójzębem, łuki, beczki, kelp, ławice rybek w tle. Wszystko poza ulicą.
 - Flat-lay, ostro, widok 3/4, miękkie kształty bez grubych konturów.
-- **Technicznie:** każda mapa to jedna szeroka malowana plansza w tym stylu (3–4 ekrany szerokości, np. 2560×360 px, a dla ostrości na telefonie ×2). Wieże, wrogowie, wir i Koncha to osobne obrazki na przezroczystym tle. Trasę i pola zaznaczę w kodzie na podstawie planszy.
+- **Technicznie – jak w Podwodnej twierdzy w Fasolce:** grafikę robimy sami. Mapy, wieże, wrogów, wir i Konchę **rysujemy w kodzie** (płasko, według referencji). Pod spodem może leżeć malowane tło z referencji w ok. 35% krycia (plik webp, jak `img/tlo_podwodna.webp`). Trasę i pola ustawiamy w kodzie.
 
 ## 2. Plansza – założenia
 - Ekran 640×360 (poziomo). **Pole = 32×32 px** → ekran ma 20×11 pól.
@@ -217,10 +217,10 @@ Przed mapą 5 gracz ma już wszystkie 5 wież biomu. Wolne miejsce na „ulubion
 - **Bez stałych ulepszeń mocy** (bez drzewka), żeby wcześniejsze mapy nie robiły się za łatwe. To zamyka otwarte pytanie o drzewko – do potwierdzenia.
 - Warianty wież (np. inny wygląd i drobna zmiana działania) – później, po pierwszych 3 biomach.
 
-## 9. Grafiki – co jest, czego brakuje
+## 9. Grafika – co jest, co rysujemy w kodzie
 **Jest (referencje):** styl mapy, ulica, perłowe pola, wir-zwrotnica, pałac z Konchą, Fasolka-dowódczyni, 5 wież (poziom 1), dekoracje, 7 wrogów + boss.
 
-**Brakuje:**
+**Do narysowania w kodzie (bez referencji, wymyślamy w tym stylu):**
 1. **Wieże poziom 2 i 3** (np. więcej złota, większa perła, dodatkowe struny harfy).
 2. **Rozdymka** (zwykła i nadęta) i **Ośmiorniczka Sanitariuszka** (z apteczką albo plasterkiem).
 3. Stany wrogów: Pustelnik bez muszli, 2 małe meduzki, chmura atramentu; ikonki stanów nad głową: nutka (zauroczony), różowa iskra (oparzony).
@@ -228,7 +228,7 @@ Przed mapą 5 gracz ma już wszystkie 5 wież biomu. Wolne miejsce na „ulubion
 5. **Koncha:** ładowanie / gotowa (świeci) + fala pieśni; ikonki 3 pieśni (Przypływ, Ukojenie, Rozbicie).
 6. **Pas prądu** na ulicy (smugi i strzałki), ostrzeżenie przed przypływem.
 7. **Ikony HUD:** perła, serduszko, fala, ×2, gwiazdka, worek z perłami.
-8. **Plansze map 2–5** w tym stylu, według szkiców z punktu 6 (szerokie, 3–4 ekrany).
+8. **Mapy 2–5** w tym stylu, według szkiców z punktu 6 (szerokie, 3–4 ekrany); tła z referencji można dorobić później.
 
 ## 10. Pytania do użytkowniczki
 1. Paleta: główna granatowo-fioletowa, a turkusowa tylko jako wariant jednej mapy – dobrze?

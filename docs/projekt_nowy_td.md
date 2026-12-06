@@ -39,7 +39,7 @@ Dalsze biomy (później): Wielka Spiżarnia, Stary Młyn, Kolej Podziemna, Zimow
 ## Otwarte pytania
 - Fabuła i poziomy trudności: po analizie rynku.
 - Czy damy radę graficznie zbudować mapę świata: do sprawdzenia.
-- Pierwszy biom rozpisany: `docs/td_biom1_miasto_syren.md` (+ PDF), referencje graficzne w `docs/ref_miasto_syren/`. Wersja 2 zawiera sugestie: kombinacje wież, 3 pieśni syren, pasy prądu, drobne zdarzenia, nagrody tylko kosmetyczne. Zasada: każdy biom zmienia sposób grania (np. pustynia – zasypywanie tras, powietrze – ruchome wyspy), ale bez nadmiaru mechanik.
+- Pierwszy biom rozpisany: `docs/td_biom1_miasto_syren.md`, referencje graficzne w `docs/ref_miasto_syren/`. Wersja 2 zawiera sugestie: kombinacje wież, 3 pieśni syren, pasy prądu, drobne zdarzenia, nagrody tylko kosmetyczne. Zasada: każdy biom zmienia sposób grania (np. pustynia – zasypywanie tras, powietrze – ruchome wyspy), ale bez nadmiaru mechanik. Grafikę robimy sami w kodzie według referencji (jak w Podwodnej twierdzy), bez grafika i bez PDF-ów.
 - Stałe ulepszenia między mapami (drzewko)?
 
 ## Uwagi techniczne
