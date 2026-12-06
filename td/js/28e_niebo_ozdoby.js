@@ -1025,6 +1025,21 @@ const SKY_DECO = {
   crystals: () => skyDecCrystals(0, 0, 1),
   balloon: () => skyDecBalloon(0, 0, 1),
 };
+// Skala bazowa ozdób na mapie (s = 1 w sky.deco) – zmierzona na referencji mapa_wzor.webp w stosunku do szerokości drogi
+// (droga w referencji ok. 48 px, u nas 30 px → ×0,6), żeby proporcje ozdób do drogi i kręgów były jak na wzorze.
+const SKY_DECO_K = {
+  bush: 1,
+  sakura: 1.35,
+  lupin: 1.45,
+  daisies: 1.1,
+  pinwheel: 1.5,
+  flag: 1.3,
+  ruin0: 1.2,
+  ruin1: 1.4,
+  gazebo: 1.25,
+  crystals: 1.25,
+  balloon: 1.8,
+};
 // ścieżka kształtu w układzie lokalnym (bez wypełniania)
 function skyShapePath(it) {
   ctx.beginPath();
@@ -1049,7 +1064,7 @@ function skyDecoItem(it) {
   ctx.save();
   ctx.translate(it.x, it.y);
   if (it.r) ctx.rotate((it.r * Math.PI) / 180);
-  const s = it.s || 1;
+  const s = (it.s || 1) * (SKY_DECO_K[it.t] || 1);
   ctx.scale(it.m ? -s : s, s);
   const f = SKY_DECO[it.t];
   if (f) f(it.v || 0);

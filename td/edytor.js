@@ -157,7 +157,7 @@
   function localTf(it) {
     ctx.translate(it.x, it.y);
     if (it.r) ctx.rotate((it.r * Math.PI) / 180);
-    const s = it.s || 1;
+    const s = (it.s || 1) * (SKY_DECO_K[it.t] || 1);
     ctx.scale(it.m ? -s : s, s);
   }
   function draw() {
@@ -185,7 +185,7 @@
         ctx.save();
         localTf(it);
         const b = bounds(it),
-          s = it.s || 1;
+          s = (it.s || 1) * (SKY_DECO_K[it.t] || 1);
         ctx.setLineDash([4 / z / s, 3 / z / s]);
         ctx.strokeStyle = it.L ? "#FF5FA2" : "#3B6BFF";
         ctx.lineWidth = 1.6 / z / s;
