@@ -165,7 +165,7 @@ Object.assign(DEKO, {
   },
   // fioletowe kamienie z koralem
   kamienKoral(c, x, y, n) {
-    rysujKoral(c, x + 2, y - 10, n, 0.9, losZ(n) > 0.5 ? ['#F37DB5', '#FFB3D6'] : ['#B07CE8', '#D6B6FF']);
+    rysujKoral(c, x + 2, y - 10, n, 0.9, PAL_KORALI[losZ(n) > 0.5 ? 0 : 1]);
     elipsa(c, x - 6, y - 6, 10, 7, '#6E5BC4'); elipsa(c, x + 7, y - 4, 8, 5, '#5A49AE');
     elipsa(c, x - 8, y - 9, 5, 3, '#8C79DA');
   },

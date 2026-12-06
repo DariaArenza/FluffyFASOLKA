@@ -10,9 +10,9 @@ const TLO_KRYCIE = 0.35; // krycie malowanego tła pod mapą (docs/td_biom1_mias
 const TLO_PARALAKSA = 0.5; // tło przesuwa się o połowę wolniej niż mapa
 
 const KOL = {
-  woda: '#1B3F94', wodaGora: '#2B5BC0', wodaDol: '#16307A',
+  woda: '#123E6E', wodaGora: '#0F3460', wodaDol: '#0E5A7C',
   kamien: '#8279C4', kamienBok: '#4A4390', kamienJasny: '#A39BDB',
-  ulica: '#FFF4DE', ulicaBrzeg: '#E9BE63', ulicaFuga: 'rgba(205,176,128,0.38)',
+  ulica: '#D8CFF2', ulicaBrzeg: '#E9BE63', ulicaFuga: 'rgba(205,176,128,0.38)',
   perla: '#F6F0FF', perlaCien: '#C9BDF0', zloto: '#F2C14E', zlotoCiemne: '#B8862C',
   lawenda: '#C9C0F0', lawendaCiemna: '#8F85CF', kopula: '#5FB6E0', kopulaCiemna: '#2E7FB3',
   okno: '#FFE39A', koralRoz: '#F07FB4', koralFiol: '#B07CE8', koralPom: '#FFA36B',
