@@ -170,47 +170,52 @@ function skyRockPts(G) {
   pts.push([e.x, fb(e.x)]);
   return pts;
 }
+// Obrys całej bryły (górą po ścianie, dołem po kanciastych czubkach), przesunięty o ox, oy
+function skyRockPath(G, pts, ox, oy) {
+  ctx.beginPath();
+  let first = true;
+  for (let x = pts[0][0]; x <= pts[pts.length - 1][0]; x += 3) {
+    const y = skyBot(G, x);
+    if (y === -Infinity) continue;
+    first ? ctx.moveTo(x + ox, y + 3 + oy) : ctx.lineTo(x + ox, y + 3 + oy);
+    first = false;
+  }
+  for (let i = pts.length - 1; i >= 0; i--) ctx.lineTo(pts[i][0] + ox, pts[i][1] + oy);
+  ctx.closePath();
+}
 function skyRockMass(G) {
   const P = G.prof;
   if (!P || P.length < 3) return;
-  const pts = skyRockPts(G),
-    top = (x) => skyBot(G, x) + 3;
+  const pts = skyRockPts(G);
   ctx.lineJoin = "round";
-  ctx.lineWidth = 1.6;
-  for (let i = 0; i < pts.length - 1; i++) {
-    const [ax, ay] = pts[i],
-      [bx, by] = pts[i + 1],
-      ta = top(ax),
-      tb = top(bx);
-    if (!isFinite(ta) || !isFinite(tb)) continue;
-    const sl = (by - ay) / Math.max(1, bx - ax),
-      col = sl > 0.15 ? SKY.rock : sl < -0.15 ? SKY.rockDD : SKY.rockD;
-    ctx.fillStyle = ctx.strokeStyle = col;
+  ctx.lineWidth = 2;
+  // jednolita bryła: ciemny brzeg od dołu i z prawej, reszta w jednym kolorze (bez pasków)
+  ctx.fillStyle = ctx.strokeStyle = SKY.rockD;
+  skyRockPath(G, pts, 0, 0);
+  ctx.fill();
+  ctx.stroke();
+  ctx.save();
+  skyRockPath(G, pts, 0, 0);
+  ctx.clip();
+  ctx.fillStyle = ctx.strokeStyle = SKY.rock;
+  skyRockPath(G, pts, -5, -8);
+  ctx.fill();
+  ctx.stroke();
+  // kilka rys: od czubka ukośnie w górę (jedna na czubek, nie wszędzie)
+  ctx.strokeStyle = SKY.rockD;
+  ctx.lineWidth = 1.4;
+  ctx.lineCap = "round";
+  for (let i = 1; i < P.length - 1; i++) {
+    if (i % 2 === 0 || P[i].d < 20) continue;
+    const x = P[i].x,
+      fb = skyFaceBot(G, x);
     ctx.beginPath();
-    ctx.moveTo(ax, ta);
-    ctx.lineTo(bx, tb);
-    ctx.lineTo(bx, by);
-    ctx.lineTo(ax, ay);
-    ctx.closePath();
-    ctx.fill();
+    ctx.moveTo(x - 4, fb + P[i].d * 0.72);
+    ctx.lineTo(x - 7, fb + P[i].d * 0.45);
+    ctx.lineTo(x - 4, fb + P[i].d * 0.25);
     ctx.stroke();
-    // słupy w ściance: jasny (na jasnej) albo ciemniejszy (na środkowej) pionowy pas
-    const w = bx - ax;
-    if (w > 14 && sl > 0.15) {
-      const x0 = ax + 0.22 * w,
-        x1 = ax + (sl > 0.15 ? 0.42 : 0.36) * w,
-        y0 = ay + (by - ay) * 0.22,
-        y1 = ay + (by - ay) * (sl > 0.15 ? 0.42 : 0.36);
-      ctx.fillStyle = sl > 0.15 ? SKY.rockL : sl < -0.15 ? SKY.rockD : SKY.rockDD;
-      ctx.beginPath();
-      ctx.moveTo(x0, top(x0));
-      ctx.lineTo(x1, top(x1));
-      ctx.lineTo(x1, y1 - 3);
-      ctx.lineTo(x0, y0 - 2);
-      ctx.closePath();
-      ctx.fill();
-    }
   }
+  ctx.restore();
 }
 function tdSkyIsle(G) {
   const face = G.face,
