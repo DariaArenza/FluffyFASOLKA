@@ -28,18 +28,18 @@ const MAPA1 = {
     { n: 'srodekLewo', h: 48, k: [[9.5, 14, 4.2, 2.2], [13, 10.8, 2.3, 3.6], [12.3, 14.2, 1.9, 1.7]] },
     { n: 'gornaUlica', h: 44, k: [[16, 7.6, 3.4, 1.9], [20.5, 7.2, 2.6, 2], [24, 6, 4, 1.8], [23.5, 8, 1.6, 1.2], [24.5, 4.6, 1.4, 0.9]] },
     { n: 'srodekDol', h: 50, k: [[17.3, 16.5, 1.9, 3.2], [18.5, 19.2, 3, 1.9], [17, 14.2, 1.3, 1.3], [21, 16.8, 2.6, 1.6]] },
-    { n: 'prawa', h: 52, k: [[25.5, 19, 3.2, 2.3], [27.3, 14.5, 2, 4.5], [27, 9.5, 2.2, 2.5], [27.5, 7.2, 1.6, 1.2], [29.5, 13.3, 1.9, 3], [24.5, 15, 1.6, 1.3]] },
+    { n: 'prawa', h: 52, k: [[25.5, 19, 3.2, 2.3], [27.3, 14.5, 2, 4.5], [27, 9.5, 2.2, 2.5], [27.5, 7.2, 1.6, 1.2], [29.5, 13.3, 1.9, 3], [24.7, 15.2, 1.6, 1.4]] },
     { n: 'palac', h: 48, k: [[35, 3.5, 5.5, 3.8], [31, 5.5, 3, 2], [31.2, 7.9, 1.8, 1.1], [29.8, 3.4, 2, 1.5]] },
     // pod budynkami
-    { n: 'szklarnia', h: 60, k: [[6, 4, 4.2, 2.4], [2.5, 3.3, 2.5, 2]] },
+    { n: 'szklarnia', h: 60, k: [[6, 4, 4.2, 2.4], [2.5, 3.3, 2.5, 2], [1.8, 4.6, 1.6, 1.1]] },
     { n: 'latarnia', h: 54, k: [[3.3, 9.9, 3.4, 2.1]] },
     { n: 'koral', h: 40, k: [[9, 10.4, 1.4, 1]] },
     { n: 'akwedukt', h: 44, k: [[16.5, 3.8, 3.6, 1.9]] },
     { n: 'pawilonGora', h: 44, k: [[21.5, 2.6, 3, 1.9]] },
-    { n: 'fontanna', h: 46, k: [[20.5, 11.5, 3.6, 2.1], [24.3, 11.8, 1.9, 1.5], [16, 11.2, 1.4, 0.9]] },
-    { n: 'obserwatorium', h: 54, k: [[34.5, 10.9, 3.8, 2.5], [31.8, 11, 1.9, 2.1]] },
-    { n: 'pawilonDol', h: 50, k: [[12.6, 18.6, 3.2, 2.1]] },
-    { n: 'rotunda', h: 50, k: [[32.5, 18.5, 3.4, 2.2]] },
+    { n: 'fontanna', h: 46, k: [[20.5, 11.5, 3.6, 2.1], [24.3, 11.8, 1.9, 1.5], [16, 11.2, 1.4, 0.9], [22.6, 12.4, 1.6, 1.0]] },
+    { n: 'obserwatorium', h: 54, k: [[34.5, 10.9, 3.8, 2.5], [31.8, 11, 1.9, 2.3], [37, 11.6, 1.2, 0.8]] },
+    { n: 'pawilonDol', h: 50, k: [[12.6, 18.6, 3.2, 2.1], [14.3, 19.6, 1.0, 0.7]] },
+    { n: 'rotunda', h: 50, k: [[32.5, 18.5, 3.4, 2.2], [30.5, 19.4, 1.2, 0.9], [35.6, 17.8, 1.0, 0.8]] },
     { n: 'wodospad', h: 56, k: [[37.8, 16.2, 2.6, 2.8]] }
   ],
   // wodospady: [x, y na wierzchu wyspy (szukamy krawędzi w dół), szerokość px] – spadają z wysp do wody
@@ -65,7 +65,9 @@ const MAPA1 = {
     ['posagKamien', 37, 17, 'trojzab'], ['koralDuzy', 35, 17],
     // pałac i brama
     ['latarnia', 28, 3],
-    ['krysztalD', 14, 6]
+    ['krysztalD', 14, 6],
+    // głazy z kryształami przy zakrętach ulicy (jak na wzorze)
+    ['skalaKrysztaly', 15, 6], ['skalaKrysztaly', 6, 12]
   ],
   wieze: ['harpun', 'armatka', 'harfa'],   // wieże dostępne na tej mapie (rozpiska, punkt 7)
   fasolka: [33.2, 5.75]    // Fasolka przy schodach pałacu – miejsce stóp w polach (może być ułamek)
@@ -82,7 +84,9 @@ const DEKO_ROZMIAR = { altana: [3, 5], dom: [3, 4], targ: [3, 3], latarnia: [1, 
   latarniaMorska: [2, 5], rotunda: [3, 3], kaskada: [3, 3], bramaMuszli: [4, 3], szyld: [1, 3], lawka: [2, 1], misa: [1, 2],
   pomost: [3, 1], lodka: [2, 1],
   // wzór wysp (28_wzor_wysp.js)
-  drzewoKoral: [4, 4], ruiny: [2, 2], kramik: [4, 3], obserwatorium: [3, 4], schodySkalne: [2, 2], glaz: [1, 1], krysztalD: [1, 1] };
+  drzewoKoral: [4, 4], ruiny: [2, 2], kramik: [4, 3], obserwatorium: [3, 4], schodySkalne: [2, 2], glaz: [1, 1], krysztalD: [1, 1],
+  // głębia (29_glebia_wysp.js)
+  skalaKrysztaly: [2, 1] };
 
 function polaDeko(d) { // lista pól zajętych przez dekorację
   const r = DEKO_ROZMIAR[d[0]], x0 = d[1] - Math.floor((r[0] - 1) / 2), w = [];

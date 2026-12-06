@@ -25,6 +25,9 @@ function przygotujWarstwe(M) {
   c.scale(WARSTWA_SKALA, WARSTWA_SKALA);
   const m = M.dane;
   LAD = zbudujLad(M);
+  // 0. Dalekie tło (sylwetki we mgle) i niskie skały w wodzie – 29_glebia_wysp.js
+  rysujWidokTla(c, M);
+  rysujSkalyTla(c, M);
   // 1–3. Wyspy od tyłu do przodu (urwiska, wierzch, wodospady) i akcenty na brzegach – 26_wyspy.js
   rysujWyspy(c, M);
   rysujAkcenty(c, M);
@@ -47,6 +50,7 @@ function przygotujWarstwe(M) {
   // 9. Pałac, dekoracje, pierwszy plan (21_rysuj_dekoracje.js)
   rysujDekoracjeWarstwa(c, M);
   rysujPierwszyPlan(c, M);
+  rysujRamke(c, M);
   return c2;
 }
 

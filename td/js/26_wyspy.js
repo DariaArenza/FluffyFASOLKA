@@ -49,56 +49,71 @@ function rysujWyspy(c, M) {
   const lista = WYSPY.slice().sort((a, b) => a.dol - b.dol);
   for (const W of lista) {
     rysujWyspe(c, W);
+    rysujMech(c, W);
+    rysujZwisy(c, W);
     for (const wd of M.dane.wodospady) {   // wodospady tej wyspy – zaraz po niej, przed wyspami z przodu
       const x = wd[0] * T; let y = wd[1] * T;
       if (!_pomW.isPointInPath(W.P, x, y)) continue;
       while (_pomW.isPointInPath(W.P, x, y)) y += 2;
-      const w = { x, y: y - 6, w: wd[2], h: W.w.h + 34 };
-      WODOSPADY.push(w); rysujWodospad(c, w);
+      const w = { x, y: y - 6, w: wd[2], h: W.w.h + 34, woda: W.w.h + 6 };
+      WODOSPADY.push(w); rysujWodospad(c, w); rysujOczkoWodospadu(c, w);
     }
   }
 }
 
 function rysujWyspe(c, W) {
   const P = W.P, h = W.w.h;
-  // turkusowa łuna i cień na wodzie u stóp urwiska
-  c.save(); c.filter = 'blur(6px)';
-  c.fillStyle = 'rgba(80,225,235,0.28)'; c.fill(przesun(P, h + 4));
+  // turkusowa łuna, cień i jasna linia wody u stóp urwiska
+  c.save(); c.filter = 'blur(9px)';
+  c.fillStyle = 'rgba(70,225,235,0.34)'; c.fill(przesun(P, h + 6));
   c.restore();
   c.fillStyle = 'rgba(8,18,50,0.35)'; c.fill(przesun(P, h + 2));
+  c.strokeStyle = 'rgba(150,245,250,0.32)'; c.lineWidth = 1.5; c.stroke(przesun(P, h + 5));
   // urwisko: warstwy coraz jaśniejsze ku górze
   for (let dy = h; dy >= 2; dy -= 2) {
     const t = dy / h;
-    c.fillStyle = `rgb(${lerp(92, 38, t) | 0},${lerp(78, 30, t) | 0},${lerp(176, 98, t) | 0})`;
+    c.fillStyle = `rgb(${lerp(86, 32, t) | 0},${lerp(70, 26, t) | 0},${lerp(168, 84, t) | 0})`;
     c.fill(przesun(P, dy));
   }
-  // faktura: pionowe bloki skalne i poziome spoiny
+  // faktura jak na wzorze: duże, zaokrąglone bloki skalne (jaśniejsza lewa ściana, ciemna prawa, jasny daszek)
   c.save();
   const sciana = new Path2D(); for (let dy = 2; dy <= h; dy += 3) sciana.addPath(P, { a: 1, b: 0, c: 0, d: 1, e: 0, f: dy });
   c.clip(sciana);
-  const y0 = W.dol - Math.max(...W.w.k.map(k => k[3] * 2)) * T - 4;
+  const y0 = W.dol - Math.max(...W.w.k.map(k => k[3] * 2)) * T - 4, yk = W.dol + h + 6;
   for (let x = W.x0, n = 0; x < W.x1; n++) {
-    const bw = 9 + losZ(n + W.x0) * 9, r = losZ(n * 3.7 + W.x0);
-    c.fillStyle = r > 0.62 ? 'rgba(140,124,225,0.22)' : r < 0.3 ? 'rgba(18,12,60,0.3)' : 'rgba(60,48,140,0.12)';
-    c.fillRect(x + 1, y0, bw - 2, W.dol - y0 + h + 6);
-    c.fillStyle = 'rgba(16,10,56,0.45)'; c.fillRect(x, y0, 1.4, W.dol - y0 + h + 6);
-    for (let yy = y0 + losZ(n * 5.1) * 30; yy < W.dol + h; yy += 22 + losZ(n + yy) * 26) c.fillRect(x, yy, bw, 1.2);
+    const bw = 16 + losZ(n + W.x0) * 16;
+    for (let yy = y0 - losZ(n * 5.1) * 26, m = 0; yy < yk; m++) {
+      const bh = 26 + losZ(n * 7 + m + W.x0) * 30, r = losZ(n * 3.7 + m * 1.3 + W.x0);
+      c.fillStyle = r > 0.66 ? 'rgba(150,132,232,0.08)' : r < 0.28 ? 'rgba(16,10,56,0.12)' : 'rgba(70,56,150,0.06)';
+      rr(c, x + 1.5, yy + 1.5, bw - 3, bh - 3, 7); c.fill();
+      c.fillStyle = 'rgba(170,156,245,0.09)'; rr(c, x + 3, yy + 2, bw * 0.38, bh - 6, 5); c.fill();   // jasna lewa ściana
+      c.fillStyle = 'rgba(12,8,44,0.12)'; rr(c, x + bw * 0.7, yy + 3, bw * 0.28, bh - 6, 5); c.fill(); // cień z prawej
+      c.fillStyle = 'rgba(185,172,250,0.1)'; rr(c, x + 4, yy + 2, bw - 8, 2.2, 1); c.fill();      // daszek
+      yy += bh;
+    }
+    c.fillStyle = 'rgba(14,8,50,0.22)'; c.fillRect(x, y0 - 30, 1.2, yk - y0 + 30);   // szczelina między blokami
     x += bw;
   }
+  // dół urwiska ciemniejszy (głębia przy wodzie)
+  const gd = c.createLinearGradient(0, W.dol, 0, W.dol + h);
+  gd.addColorStop(0, 'rgba(10,8,40,0)'); gd.addColorStop(1, 'rgba(10,8,40,0.35)');
+  c.fillStyle = gd; c.fillRect(W.x0, W.dol - 2 * T, W.x1 - W.x0, h + 2 * T + 6);
   c.restore();
   // wierzch: jasny brzeg (krawędź skały) i jednolity fiolet w środku, delikatnie jaśniejsze plamy
-  c.fillStyle = '#A497E6'; c.fill(P);
+  c.fillStyle = '#9A8BDD'; c.fill(P);
   c.save(); c.clip(P); c.clip(przesun(P, 3));
-  c.fillStyle = '#7768C6'; c.fill(przesun(P, -5));
+  c.fillStyle = '#7060BD'; c.fill(przesun(P, -6));
   c.restore();
   c.save(); c.clip(P);
   for (let n = 0; n < W.w.k.length * 3; n++) {
     const k = W.w.k[n % W.w.k.length], a = losZ(n * 2.3 + W.x0) * 6.28, r = losZ(n * 4.1 + W.x0) * 0.55;
-    elipsa(c, (k[0] + Math.cos(a) * k[2] * r) * T, (k[1] + Math.sin(a) * k[3] * r) * T, 26 + losZ(n) * 22, 9 + losZ(n + 1) * 7, 'rgba(160,148,236,0.16)');
+    elipsa(c, (k[0] + Math.cos(a) * k[2] * r) * T, (k[1] + Math.sin(a) * k[3] * r) * T, 26 + losZ(n) * 22, 9 + losZ(n + 1) * 7,
+      n % 3 ? 'rgba(160,148,236,0.14)' : 'rgba(60,40,140,0.12)');
   }
   c.restore();
 }
 
+const PAL_KORALI = [['#F37DB5', '#FFB3D6'], ['#3FC6D6', '#A6F0F5'], ['#FF9D6E', '#FFCBA8'], ['#F2B84E', '#FFE29A'], ['#F05A6E', '#FF9DAA'], ['#B07CE8', '#D6B6FF']];
 // Akcenty na brzegach wysp: korale, kryształy, muszle z perłą, rozgwiazdy, głazy – nie na ulicy, polach i budynkach.
 function odlUlicy(M, x, y) {
   let d = 1e9;
@@ -123,7 +138,7 @@ function rysujAkcenty(c, M) {
   lista.sort((a, b) => a[1] - b[1]);
   for (const [x, y, n] of lista) {
     const r = losZ(n + 0.7);
-    if (r < 0.42) rysujKoral(c, x, y, n, 0.65 + losZ(n) * 0.45);
+    if (r < 0.42) rysujKoral(c, x, y, n, 0.8 + losZ(n) * 0.5, PAL_KORALI[Math.floor(losZ(n * 3.3) * PAL_KORALI.length)]);
     else if (r < 0.56) krysztal(c, x, y, n);
     else if (r < 0.66) muszlaZPerla(c, x, y);
     else if (r < 0.76) DEKO.glaz(c, x, y, n);
