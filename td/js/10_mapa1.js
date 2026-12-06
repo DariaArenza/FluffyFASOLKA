@@ -24,39 +24,48 @@ const MAPA1 = {
   // h – wysokość urwiska w px. Rysowane od tyłu (wyżej na mapie) do przodu, więc wyglądają schodkowo.
   wyspy: [
     // pod ulicą
-    { n: 'brama', h: 56, k: [[3, 18.4, 4.6, 3], [6.8, 16.5, 2.6, 3.5], [2, 20.6, 3.6, 1.8]] },
+    { n: 'brama', h: 56, k: [[3, 18.4, 4.6, 3], [6.8, 16.5, 2.6, 3.5], [3, 20.6, 4.4, 1.8]] },
     { n: 'srodekLewo', h: 48, k: [[9.5, 14, 4.2, 2.2], [13, 10.8, 2.3, 3.6], [12.3, 14.2, 1.9, 1.7]] },
     { n: 'gornaUlica', h: 44, k: [[16, 7.6, 3.4, 1.9], [20.5, 7.2, 2.6, 2], [24, 6, 4, 1.8], [23.5, 8, 1.6, 1.2], [24.5, 4.6, 1.4, 0.9]] },
-    { n: 'srodekDol', h: 50, k: [[17.3, 16.5, 1.9, 3.2], [18.5, 19.2, 3, 1.9], [17, 14.2, 1.3, 1.3], [21, 16.5, 2.5, 1.5]] },
-    { n: 'prawa', h: 52, k: [[25.5, 19, 3.2, 2.3], [27.3, 14.5, 2, 4.5], [27, 9.5, 2.2, 2.5], [27.5, 7.2, 1.6, 1.2], [29.3, 13.3, 1.5, 3]] },
+    { n: 'srodekDol', h: 50, k: [[17.3, 16.5, 1.9, 3.2], [18.5, 19.2, 3, 1.9], [17, 14.2, 1.3, 1.3], [21, 16.8, 2.6, 1.6]] },
+    { n: 'prawa', h: 52, k: [[25.5, 19, 3.2, 2.3], [27.3, 14.5, 2, 4.5], [27, 9.5, 2.2, 2.5], [27.5, 7.2, 1.6, 1.2], [29.5, 13.3, 1.9, 3], [24.5, 15, 1.6, 1.3]] },
     { n: 'palac', h: 48, k: [[35, 3.5, 5.5, 3.8], [31, 5.5, 3, 2], [31.2, 7.9, 1.8, 1.1], [29.8, 3.4, 2, 1.5]] },
     // pod budynkami
     { n: 'szklarnia', h: 60, k: [[6, 4, 4.2, 2.4], [2.5, 3.3, 2.5, 2]] },
-    { n: 'latarnia', h: 54, k: [[3.5, 9.8, 3, 1.9]] },
-    { n: 'koral', h: 40, k: [[9, 10.3, 1.2, 0.8]] },
-    { n: 'akwedukt', h: 44, k: [[16.5, 3.6, 3.2, 1.6]] },
-    { n: 'pawilonGora', h: 44, k: [[21.5, 2.3, 2.5, 1.6]] },
-    { n: 'fontanna', h: 46, k: [[20, 11.4, 3.3, 1.9], [24, 11.6, 1.8, 1.3], [16, 11.2, 1.4, 0.9]] },
-    { n: 'obserwatorium', h: 54, k: [[34.5, 10.8, 3.4, 2.4], [31.5, 10, 1.5, 1.2]] },
-    { n: 'pawilonDol', h: 50, k: [[12.5, 18.5, 2.8, 2]] },
-    { n: 'rotunda', h: 50, k: [[32.5, 18.2, 3, 2]] },
-    { n: 'wodospad', h: 56, k: [[38, 16, 2.4, 2.6]] }
+    { n: 'latarnia', h: 54, k: [[3.3, 9.9, 3.4, 2.1]] },
+    { n: 'koral', h: 40, k: [[9, 10.4, 1.4, 1]] },
+    { n: 'akwedukt', h: 44, k: [[16.5, 3.8, 3.6, 1.9]] },
+    { n: 'pawilonGora', h: 44, k: [[21.5, 2.6, 3, 1.9]] },
+    { n: 'fontanna', h: 46, k: [[20.5, 11.5, 3.6, 2.1], [24.3, 11.8, 1.9, 1.5], [16, 11.2, 1.4, 0.9]] },
+    { n: 'obserwatorium', h: 54, k: [[34.5, 10.9, 3.8, 2.5], [31.8, 11, 1.9, 2.1]] },
+    { n: 'pawilonDol', h: 50, k: [[12.6, 18.6, 3.2, 2.1]] },
+    { n: 'rotunda', h: 50, k: [[32.5, 18.5, 3.4, 2.2]] },
+    { n: 'wodospad', h: 56, k: [[37.8, 16.2, 2.6, 2.8]] }
   ],
   // wodospady: [x, y na wierzchu wyspy (szukamy krawędzi w dół), szerokość px] – spadają z wysp do wody
   wodospady: [[9.3, 5, 16], [37.6, 6, 18], [38.6, 17, 16], [4.6, 10.5, 12]],
   // duże budynki jak na wzorze, każdy na swojej wyspie; drobne akcenty na brzegach wysp dokłada rysujAkcenty
   dekoracje: [
-    ['drzewoKoral', 2, 4], ['szklarnia', 6, 5], ['koral', 9, 4],
-    ['latarniaMorska', 3, 10], ['sztandar', 5, 10, 'trojzab'], ['koral', 1, 10],
+    // wyspa ze szklarnią
+    ['drzewoKoral', 2, 4], ['szklarnia', 6, 5], ['koralDuzy', 8, 3],
+    // wyspa z latarnią morską
+    ['latarniaMorska', 3, 10], ['sztandar', 5, 10, 'trojzab'], ['koral', 1, 10], ['beczka', 2, 10], ['kosz', 1, 9],
     ['koral', 8, 10],
+    // akwedukt i kaplica u góry
     ['luk', 16, 4], ['sztandar', 14, 4, 'trojzab'],
     ['kaplica', 21, 3], ['latarniaKula', 19, 3],
-    ['lukBluszcz', 17, 12], ['fontanna', 20, 12], ['targ', 24, 12],
-    ['ruiny', 29, 12], ['obserwatorium', 35, 12], ['schodySkalne', 32, 12],
-    ['swiatynia', 12, 19], ['latarnia', 10, 18],
+    // plac z fontanną i stragan
+    ['lukBluszcz', 18, 12], ['fontanna', 21, 12], ['targ', 24, 12],
+    // ruiny i obserwatorium
+    ['ruiny', 29, 12], ['obserwatorium', 34, 11], ['schodySkalne', 31, 12], ['latarniaKula', 37, 11],
+    // dół: świątynia, kramik, rotunda, posąg
+    ['swiatynia', 12, 19], ['latarnia', 10, 18], ['kamienKoral', 14, 19],
     ['kramik', 21, 17], ['latarnia', 25, 15],
-    ['rotunda', 32, 19], ['posagKamien', 38, 17, 'trojzab'], ['koralDuzy', 36, 16],
-    ['krysztalD', 14, 6], ['glaz', 26, 4], ['latarnia', 28, 3]
+    ['rotunda', 32, 19], ['latarniaKula', 30, 19], ['malzCokol', 34, 19],
+    ['posagKamien', 37, 17, 'trojzab'], ['koralDuzy', 35, 17],
+    // pałac i brama
+    ['latarnia', 28, 3],
+    ['krysztalD', 14, 6]
   ],
   wieze: ['harpun', 'armatka', 'harfa'],   // wieże dostępne na tej mapie (rozpiska, punkt 7)
   fasolka: [33.2, 5.75]    // Fasolka przy schodach pałacu – miejsce stóp w polach (może być ułamek)

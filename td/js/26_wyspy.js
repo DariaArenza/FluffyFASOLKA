@@ -108,15 +108,15 @@ function odlUlicy(M, x, y) {
 function rysujAkcenty(c, M) {
   const S = M.siatka, lista = [];
   WYSPY.forEach((W, wi) => W.w.k.forEach((k, ki) => {
-    for (let i = 0; i < 9; i++) {
-      const n = wi * 50 + ki * 9 + i, a = (i / 9 + losZ(n) * 0.08) * Math.PI * 2;
+    for (let i = 0; i < 12; i++) {
+      const n = wi * 50 + ki * 12 + i, a = (i / 12 + losZ(n) * 0.08) * Math.PI * 2;
       const x = (k[0] + Math.cos(a) * k[2] * 0.82) * T, y = (k[1] + Math.sin(a) * k[3] * 0.72) * T;
       const tx = Math.floor(x / T), ty = Math.floor(y / T);
       if (!_pomW.isPointInPath(W.P, x, y + 8) || !_pomW.isPointInPath(W.P, x - 10, y) || !_pomW.isPointInPath(W.P, x + 10, y)) continue;
       if (!S[ty] || S[ty][tx] !== 0 || (S[ty + 1] && S[ty + 1][tx] === 3)) continue;
       if (odlUlicy(M, x, y) < 40 || M.dane.pola.some(p => Math.hypot((p[0] + 0.5) * T - x, (p[1] + 0.5) * T - y) < 36)) continue;
-      if (lista.some(q => Math.abs(q[0] - x) < 30 && Math.abs(q[1] - y) < 20)) continue;
-      if (losZ(n * 1.9) < 0.35) continue;
+      if (lista.some(q => Math.abs(q[0] - x) < 26 && Math.abs(q[1] - y) < 18)) continue;
+      if (losZ(n * 1.9) < 0.12) continue;
       lista.push([x, y, n]);
     }
   }));
