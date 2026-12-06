@@ -205,7 +205,7 @@ function rysujBalustrade(c, x0, x1, y, jasn) {
 // perłowe pole pod wieżę (jak na referencji): jasny kremowy krążek ze złotym brzegiem i perłą na skalnym słupie.
 // Po ulicy to najjaśniejsza rzecz na mapie, żeby od razu było widać, gdzie można stawiać wieże.
 function rysujPole(c, x, y) {
-  poswiata(c, x, y - 2, 30, 'rgba(255,226,150,1)', 0.22);
+  poswiata(c, x, y - 2, 30, 'rgba(255,226,150,1)', 0.13);
   elipsa(c, x + 2, y + 15, 23, 6, 'rgba(20,10,60,0.4)');
   c.fillStyle = '#4A4188'; rr(c, x - 19, y - 3, 38, 17, 8); c.fill();
   c.fillStyle = 'rgba(170,160,240,0.4)'; c.fillRect(x - 14, y + 2, 4, 10);
@@ -243,7 +243,7 @@ function rysujGlebie(c, M) {
   c.save();
   // świecąca turkusowa woda przy dole mapy (jak na wzorze)
   const gd = c.createLinearGradient(0, M.wys * 0.55, 0, M.wys);
-  gd.addColorStop(0, 'rgba(40,200,220,0)'); gd.addColorStop(1, 'rgba(40,200,220,0.07)');
+  gd.addColorStop(0, 'rgba(40,200,220,0)'); gd.addColorStop(1, 'rgba(40,200,220,0.03)');
   c.fillStyle = gd; c.fillRect(0, M.wys * 0.55, M.szer, M.wys * 0.45);
   // stopniowanie głębi: u góry jasna mgła (bliżej tafli), na dole ciemniejsza, głęboka woda
   const gm = c.createLinearGradient(0, 0, 0, M.wys);

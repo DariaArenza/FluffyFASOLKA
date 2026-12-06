@@ -71,7 +71,7 @@ function sylwetkaRafy(c, s) {
 // Oczko świecącej wody i piana tam, gdzie wodospad wpada do wody (stała warstwa).
 function rysujOczkoWodospadu(c, w) {
   const y = w.y + w.woda;
-  poswiata(c, w.x, y + 4, w.w * 1.8, 'rgba(120,240,250,1)', 0.2);
+  poswiata(c, w.x, y + 4, w.w * 1.8, 'rgba(120,240,250,1)', 0.11);
   c.strokeStyle = 'rgba(190,250,255,0.4)'; c.lineWidth = 1.4;
   for (let k = 1; k <= 3; k++) { c.beginPath(); c.ellipse(w.x, y + 5, w.w * 0.5 + k * 9, 3 + k * 2.6, 0, 0, Math.PI * 2); c.stroke(); }
   elipsa(c, w.x, y + 3, w.w * 0.75, 5, 'rgba(235,252,255,0.7)');

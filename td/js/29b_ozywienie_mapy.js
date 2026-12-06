@@ -60,9 +60,9 @@ let KELP_WODY = [];   // [{x, y, h, n}] – kołyszące się wodorosty w wodzie 
 function rysujGlebiny(c, M) {
   const k = document.createElement('canvas'); k.width = M.szer / 2; k.height = M.wys / 2;
   const kc = k.getContext('2d'); kc.scale(0.5, 0.5);
-  kc.fillStyle = 'rgba(6,14,52,0.5)'; kc.fillRect(0, 0, M.szer, M.wys);
+  kc.fillStyle = 'rgba(6,14,52,0.3)'; kc.fillRect(0, 0, M.szer, M.wys);
   kc.globalCompositeOperation = 'destination-out'; kc.filter = 'blur(26px)';
-  kc.lineJoin = 'round'; kc.lineWidth = 60; kc.strokeStyle = kc.fillStyle = '#000';
+  kc.lineJoin = 'round'; kc.lineWidth = 30; kc.strokeStyle = kc.fillStyle = '#000';
   for (const W of WYSPY) { const B = przesun(W.P, W.w.h * 0.5); kc.stroke(B); kc.fill(B); }
   c.drawImage(k, 0, 0, M.szer, M.wys);
   // miejsca na wodorosty: w wodzie, 26–44 px od brzegu, z dala od ulicy, mostów i wodospadów
@@ -213,7 +213,7 @@ function rysujKregiSwiatla(c, M) {
   for (const [x, y, r] of pkt) {
     c.save(); c.translate(x, y); c.scale(1, 0.4);
     const g = c.createRadialGradient(0, 0, 0, 0, 0, r * 1.7);
-    g.addColorStop(0, 'rgba(255,206,130,0.18)'); g.addColorStop(1, 'rgba(255,206,130,0)');
+    g.addColorStop(0, 'rgba(255,206,130,0.11)'); g.addColorStop(1, 'rgba(255,206,130,0)');
     c.fillStyle = g; c.beginPath(); c.arc(0, 0, r * 1.7, 0, Math.PI * 2); c.fill();
     c.restore();
   }
@@ -246,7 +246,7 @@ function rysujOzywienie(c, M, kx, ky, w, h) {
       const t = CALM ? 0 : czas;
       const x = (i * 173 + 80 + t * (6 + i % 3 * 3)) % (M.szer + 240) - 120, y = (i * 97 % M.wys) + Math.sin(t * 0.3 + i) * 30;
       if (x < kx - 160 || x > kx + w + 160 || y < ky - 80 || y > ky + h + 80) continue;
-      const a = 0.05 + 0.025 * Math.sin(t * 0.5 + i * 1.7);
+      const a = 0.03 + 0.015 * Math.sin(t * 0.5 + i * 1.7);
       c.save(); c.translate(x, y); c.scale(1, 0.42);
       const g = c.createRadialGradient(0, 0, 0, 0, 0, 130);
       g.addColorStop(0, `rgba(200,240,255,${a.toFixed(3)})`); g.addColorStop(1, 'rgba(200,240,255,0)');

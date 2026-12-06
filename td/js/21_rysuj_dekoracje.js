@@ -243,15 +243,15 @@ function rysujSwiatla(c, M) {
   const m = M.dane;
   c.globalCompositeOperation = 'lighter';
   for (const d of m.dekoracje) if (d[0] === 'latarnia')
-    poswiata(c, (d[1] + 0.5) * T, (d[2] + 1) * T - 56, 30 + migot(d[1]) * 4, 'rgba(255,200,110,1)', 0.18 + 0.05 * migot(d[1]));
+    poswiata(c, (d[1] + 0.5) * T, (d[2] + 1) * T - 56, 30 + migot(d[1]) * 4, 'rgba(255,200,110,1)', 0.11 + 0.03 * migot(d[1]));
     else if (SWIATLA_DEKO[d[0]]) {
       const r = DEKO_ROZMIAR[d[0]], ax = (d[1] + 0.5 + (r[0] % 2 ? 0 : 0.5)) * T, ay = (d[2] + 1) * T - 4;
-      for (const [dx, dy, pr] of SWIATLA_DEKO[d[0]]) poswiata(c, ax + dx, ay + dy, pr, 'rgba(255,205,120,1)', 0.16 + 0.03 * Math.sin(czas * 3 + d[1] + dx));
+      for (const [dx, dy, pr] of SWIATLA_DEKO[d[0]]) poswiata(c, ax + dx, ay + dy, pr, 'rgba(255,205,120,1)', 0.1 + 0.02 * Math.sin(czas * 3 + d[1] + dx));
     }
   const sx = (m.skarbiec[0] + 0.5) * T, yd = (m.skarbiec[1] + 0.5) * T - 18;
-  poswiata(c, sx, yd - 28, 50, 'rgba(255,205,120,1)', 0.18);
-  poswiata(c, sx, yd - 82, 60 + 5 * Math.sin(czas * 2), 'rgba(230,180,255,1)', 0.16);
-  for (const k of [-38, 38]) poswiata(c, sx + k, yd - 8, 16, 'rgba(255,255,255,1)', 0.18);
+  poswiata(c, sx, yd - 28, 50, 'rgba(255,205,120,1)', 0.1);
+  poswiata(c, sx, yd - 82, 60 + 5 * Math.sin(czas * 2), 'rgba(230,180,255,1)', 0.09);
+  for (const k of [-38, 38]) poswiata(c, sx + k, yd - 8, 16, 'rgba(255,255,255,1)', 0.1);
   c.globalCompositeOperation = 'source-over';
   rysujFasolke(c, m.fasolka[0] * T, m.fasolka[1] * T, -1);
 }

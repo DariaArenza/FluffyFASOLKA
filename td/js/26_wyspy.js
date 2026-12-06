@@ -119,8 +119,8 @@ function rysujWyspy(c, M) {
 function rysujPlycizne(c, W) {
   const B = przesun(W.P, W.w.h);
   c.save(); c.lineJoin = 'round';
-  c.filter = 'blur(14px)'; c.fillStyle = c.strokeStyle = 'rgba(80,200,210,0.07)'; c.lineWidth = 36; c.stroke(B); c.fill(B);
-  c.filter = 'blur(6px)'; c.fillStyle = c.strokeStyle = 'rgba(150,235,228,0.07)'; c.lineWidth = 14; c.stroke(B); c.fill(B);
+  c.filter = 'blur(14px)'; c.fillStyle = c.strokeStyle = 'rgba(80,200,210,0.035)'; c.lineWidth = 28; c.stroke(B); c.fill(B);
+  c.filter = 'blur(6px)'; c.fillStyle = c.strokeStyle = 'rgba(150,235,228,0.03)'; c.lineWidth = 10; c.stroke(B); c.fill(B);
   c.restore();
   rysujPiasekPlycizny(c, W);   // piasek i kamyki na płyciźnie (29b)
 }
@@ -141,7 +141,7 @@ function rysujWyspe(c, W) {
   // urwisko: warstwy od dołu (turkus wody) przez fiolet do ciemniejszego fioletu tuż pod brzegiem
   for (let dy = h; dy >= 2; dy -= 2) {
     const t = dy / h, u = clamp((t - 0.5) / 0.5, 0, 1);     // u: 0 w górnej połowie, 1 na samym dole
-    const r = lerp(lerp(96, 74, t), 78, u), g = lerp(lerp(82, 66, t), 112, u), b = lerp(lerp(178, 150, t), 168, u);   // dół mniej jaskrawy (12e)
+    const r = lerp(lerp(96, 74, t), 62, u), g = lerp(lerp(82, 66, t), 76, u), b = lerp(lerp(178, 150, t), 140, u);   // dół mniej jaskrawy (12e)
     c.fillStyle = `rgb(${r | 0},${g | 0},${b | 0})`;
     c.fill(przesun(P, dy));
   }
@@ -153,10 +153,10 @@ function rysujWyspe(c, W) {
     c.strokeStyle = kol; c.stroke(przesun(P, h * f));
   }
   // rozmycie u dołu: miękka turkusowa mgiełka na styku z wodą
-  c.filter = 'blur(4px)'; c.strokeStyle = 'rgba(150,235,232,0.08)'; c.lineWidth = 6; c.stroke(przesun(P, h));
+  c.filter = 'blur(4px)'; c.strokeStyle = 'rgba(150,235,232,0.04)'; c.lineWidth = 6; c.stroke(przesun(P, h));
   c.restore();
   // linia wody (piana) tuż pod urwiskiem, rozmyta
-  c.save(); c.filter = 'blur(2px)'; c.strokeStyle = 'rgba(200,255,250,0.12)'; c.lineWidth = 1.5; c.stroke(przesun(P, h + 3)); c.restore();
+  c.save(); c.filter = 'blur(2px)'; c.strokeStyle = 'rgba(200,255,250,0.07)'; c.lineWidth = 1.5; c.stroke(przesun(P, h + 3)); c.restore();
   // wierzch: jasny brzeg (krawędź skały) i jednolity fiolet w środku, delikatnie jaśniejsze plamy
   c.fillStyle = '#8A7BD2'; c.fill(P);
   c.save(); c.clip(P); c.clip(przesun(P, 3));
@@ -230,15 +230,15 @@ function rysujLune(c, M) {
   c.save();
   c.scale(1, 0.6);
   const R = 620 * br, g = c.createRadialGradient(cx, -40, 0, cx, -40, R);
-  g.addColorStop(0, 'rgba(225,248,255,0.36)'); g.addColorStop(0.2, 'rgba(170,225,255,0.2)');
-  g.addColorStop(0.55, 'rgba(150,200,255,0.07)'); g.addColorStop(1, 'rgba(150,200,255,0)');
+  g.addColorStop(0, 'rgba(225,248,255,0.2)'); g.addColorStop(0.2, 'rgba(170,225,255,0.1)');
+  g.addColorStop(0.55, 'rgba(150,200,255,0.035)'); g.addColorStop(1, 'rgba(150,200,255,0)');
   c.fillStyle = g; c.fillRect(cx - R, -40, 2 * R, R + 40);
   c.restore();
   // pasma światła z jednego źródła nad mapą
   const sx = cx, sy = -260, H = M.wys;
   for (let i = 0; i < 8; i++) {
     const ang = -0.62 + 0.17 * i + 0.04 * Math.sin(czas * 0.17 + 1.7 * i), wd = 0.035 + 0.02 * ((i * 7) % 3) + 0.008 * Math.sin(czas * 0.4 + i);
-    const a = 0.06 + 0.03 * ((i * 5) % 3) + 0.035 * Math.sin(czas * 0.45 + 2.3 * i), L = (H - sy) / Math.cos(ang);
+    const a = 0.035 + 0.02 * ((i * 5) % 3) + 0.02 * Math.sin(czas * 0.45 + 2.3 * i), L = (H - sy) / Math.cos(ang);
     const gr = c.createLinearGradient(0, sy, 0, H);
     gr.addColorStop(0, `rgba(210,245,255,${a})`); gr.addColorStop(0.55, `rgba(210,245,255,${a * 0.35})`); gr.addColorStop(1, 'rgba(210,245,255,0)');
     c.fillStyle = gr; c.beginPath();
