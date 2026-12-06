@@ -143,7 +143,7 @@ function tdSkyPad(x, y) {
 function tdSkyStatic(f) {
   tdSkySea(true);
   for (const G of skyIsles()) tdSkyIsle(G);
-  skyDecoLayer(0); // ozdoby za drogą (28f, z edytora)
+  skyDecoLayer(0); // ozdoby za drogą (28f)
   const S = skyRoad();
   // skalne kolumny pod schodami
   for (const run of skyRuns(S, (s) => s.k === "s")) {
