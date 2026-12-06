@@ -25,7 +25,6 @@ Każdy plik ma tabelę „plik → co zawiera” i szybkie odnośniki (nazwy fun
 | Grzybna nieskończoność (BI=3) | `js/30`–`40`, `57` | `docs/mapa/grzyby.md` |
 | Kraina kawy (BI=4) | `js/47`–`50`, `53`, `54` | `docs/mapa/kawa.md` |
 | Serowy Księżyc (BI=5) | `js/59`–`66` | `docs/mapa/kosmos.md` |
-| RPG „Mysia Wyprawa” (beta) | `rpg/`, projekt: `docs/rpg_mysz_projekt.txt` | `docs/mapa/rpg.md` |
 
 ## Najważniejsze wspólne zasady
 - Tryby BI=2…5 są osobne: `update()`/`draw()` oddają sterowanie do `updateTD/GL/KW/KM` i `drawTD/GL/KW/KM`; nazwy funkcji z przedrostkiem (`td…`, `gl…`, `kw…`, `km…`) są globalne – nie powtarzaj istniejących.
@@ -36,6 +35,6 @@ Każdy plik ma tabelę „plik → co zawiera” i szybkie odnośniki (nazwy fun
 - Balans sprawdzaj symulacją w kodzie, bez zrzutów ekranu.
 - Raport gry: gdy użytkowniczka wklei kod `FASOLKA-RAPORT:…`, zdekoduj base64 → JSON i na tej podstawie proponuj zmiany balansu (szczegóły w `docs/mapa/wspolne.md`).
 
-## RPG „Mysia Wyprawa”
-- Zakładka „🧪 Beta testy” (`.mpan.mT`, `data-t="T"`, w `.mcolR` pod Trybami; style `.mode.beta`/`.btn.beta` na końcu `style_b.css`) – nowe gry w budowie. Pierwsza: RPG „Mysia Wyprawa” (kolekcja mysich bohaterów, drużyna 5 postaci, walka turowa mieszana, mapa świata). Projekt w `docs/rpg_mysz_projekt.txt`; kolejność: świat i fabuła → bohaterowie → silnik walki. Przycisk karty „Poligon walki” otwiera `rpg/index.html` (start w Mysiej Osadzie: mapa, Sala Bohaterów, Kuźnia, Poligon – sekcja 34; symulacje: `node rpg/test/symulacja.js`, `node rpg/test/wyprawa.js`).
-- RPG = folder `rpg/` (własna strona `rpg/index.html`, ten sam adres i zapis). Zasady bezpieczeństwa (sekcja 28 w `docs/rpg_mysz_projekt.txt`): Fasolka nie wczytuje plików z `rpg/`; RPG zapisuje tylko klucze `fasolka_rpg_…`; pliki RPG **nie** idą do `FILES` w `sw.js` w czasie bety; RPG nie zmienia plików Fasolki na swoje potrzeby; przed wysłaniem sprawdź, że Fasolka startuje bez błędów.
+## Zakładka „🧪 Beta testy” i RPG w archiwum
+- Zakładka Beta (`.mpan.mT`, `data-t="T"`, style `.mode.beta`/`.btn.beta` na końcu `style_b.css`) – miejsce na nowe gry w budowie; teraz karta „Wkrótce”.
+- RPG „Mysia Wyprawa” zostało spakowane do `Mysia_Wyprawa_RPG.zip` (6.12.2026) i usunięte z repo. Gdy użytkowniczka wrzuci ZIP – rozpakuj, przeczytaj `CZYTAJ.txt` i przywróć kartę w Beta oraz fragment CLAUDE.md z `CLAUDE_rpg_fragment.md`.
