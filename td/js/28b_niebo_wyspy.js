@@ -160,8 +160,9 @@ function skyRockMass(G) {
   const B = G.bot;
   if (!B || B.length < 3) return;
   const fb = (x) => skyFaceBot(G, x),
-    top = (x) => skyBot(G, x);
-  ctx.fillStyle = SKY.rock;
+    top = (x) => skyBot(G, x),
+    q = G.small ? "T" : ""; // wysepka pod krąg – ciemniejsza paleta
+  ctx.fillStyle = SKY["rock" + q];
   ctx.beginPath();
   let first = true;
   for (let x = B[0].x; x <= B[B.length - 1].x; x += 2) {
@@ -176,7 +177,7 @@ function skyRockMass(G) {
   // jasna lewa ścianka
   const e = Math.max(1, Math.floor(0.3 * B.length)),
     xe = B[e].x;
-  ctx.fillStyle = SKY.rockL;
+  ctx.fillStyle = SKY["rockL" + q];
   ctx.beginPath();
   first = true;
   for (let x = B[0].x + 2; x <= xe; x += 2) {
@@ -190,7 +191,7 @@ function skyRockMass(G) {
   ctx.closePath();
   ctx.fill();
   // szczeliny
-  ctx.fillStyle = SKY.rockD;
+  ctx.fillStyle = SKY["rockD" + q];
   for (const c of G.cracks) {
     const y = top(c.x + c.w / 2);
     if (y === -Infinity) continue;
@@ -200,13 +201,13 @@ function skyRockMass(G) {
 }
 function tdSkyIsle(G) {
   const face = G.face,
-    v = G.pal ? "2" : "", // odcień trawy
+    v = (G.pal ? "2" : "") + (G.small ? "T" : ""), // odcień trawy (T – ciemniejsza wysepka pod krąg)
     gr = SKY["grass" + v],
     grL = SKY["grassL" + v],
     grM = SKY["grassM" + v],
     grD = SKY["grassD" + v];
   // ściana skały: wyspa „wyciągnięta” w dół, ciemniejszy pas u dołu
-  ctx.fillStyle = SKY.rock;
+  ctx.fillStyle = SKY[G.small ? "rockT" : "rock"];
   for (let dy = 2; dy <= face; dy += 2) {
     skyGroupPath(G, dy);
     ctx.fill();
