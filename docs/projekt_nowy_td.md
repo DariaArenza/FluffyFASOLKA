@@ -33,6 +33,8 @@ Plik txt użytkowniczki („Nowy świat TD – kampania i biomy”) to **inspira
 Dalsze biomy (później): Wielka Spiżarnia, Stary Młyn, Kolej Podziemna, Zimowy Szlak, Dachy Miasteczka, Burzowa Szklarnia; zapasowe: Biblioteka, Warsztat Zegarmistrza.
 
 ### Ustalone 6.12.2026
+- **Bez drzewka stałych ulepszeń** – nagrody za gwiazdki i wyzwania tylko kosmetyczne.
+- Grafika jak przy Twierdzy w Fasolce: użytkowniczka robi referencje, my rysujemy w kodzie, malowane tło pod spód (wymiary w rozpisce biomu).
 - Szeroka mapa przesuwana palcem i zwrotnice – **tak**.
 - **Wieże między biomami – gracz sam wybiera.** Przed mapą gracz układa zestaw: 5 wież bieżącego biomu + 1 wolne miejsce na ulubioną wieżę z wcześniejszych biomów (później 2 miejsca, np. od 3. biomu). Nowe wieże zawsze są w centrum, a ulubione dają ciągłość.
 
@@ -40,7 +42,6 @@ Dalsze biomy (później): Wielka Spiżarnia, Stary Młyn, Kolej Podziemna, Zimow
 - Fabuła i poziomy trudności: po analizie rynku.
 - Czy damy radę graficznie zbudować mapę świata: do sprawdzenia.
 - Pierwszy biom rozpisany: `docs/td_biom1_miasto_syren.md`, referencje graficzne w `docs/ref_miasto_syren/`. Wersja 2 zawiera sugestie: kombinacje wież, 3 pieśni syren, pasy prądu, drobne zdarzenia, nagrody tylko kosmetyczne. Zasada: każdy biom zmienia sposób grania (np. pustynia – zasypywanie tras, powietrze – ruchome wyspy), ale bez nadmiaru mechanik. Grafikę robimy sami w kodzie według referencji (jak w Podwodnej twierdzy), bez grafika i bez PDF-ów.
-- Stałe ulepszenia między mapami (drzewko)?
 
 ## Uwagi techniczne
 - Gracze używają Androida, iPhone'a i komputera. **Wybrane rozwiązanie:** przycisk w Beta otwiera pełnoekranowe okno nowej gry, które zawsze rysuje obraz poziomo:

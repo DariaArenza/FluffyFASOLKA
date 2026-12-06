@@ -16,7 +16,7 @@ Podwodne miasto z muszli, korali i pereł. Ciemna **Mętna Ławica** (kraby-rabu
 | `dekoracje_i_wrogowie.webp` | dekoracje (górny rząd) i wrogowie (dolny rząd) |
 
 Co wynika z referencji:
-- **Paleta główna: granat i fiolet** (woda, skały), lawenda i masa perłowa (budynki), róż i fiolet (korale), złoto (zdobienia, latarnie). Turkusowa wersja – jako wariant dla jaśniejszej mapy (propozycja: Ogrody Koralowe).
+- **Paleta: bez sztywnych ograniczeń, byle był podwodny klimat** – woda, światło z góry, głębia. Na start według referencji: granat i fiolet albo turkus (woda, skały), lawenda i masa perłowa (budynki), róż i fiolet (korale), złoto (zdobienia, latarnie). Każda mapa może mieć trochę inny nastrój.
 - **Ulica kremowa** z obwódką (złotą albo niebieską), zawsze najjaśniejsza rzecz na mapie. Wrogowie idą po niej, więc są dobrze widoczni.
 - **Pola pod wieże:** okrągłe perłowe krążki na skalnych słupach. Postawiona wieża stoi na **złoto-lawendowym postumencie**.
 - **Zwrotnica:** niebieski wir na skrzyżowaniu ze strzałkami pokazującymi kierunek.
@@ -24,7 +24,20 @@ Co wynika z referencji:
 - **Fasolka:** biała myszka w bańce-hełmie z czerwoną peleryną, stoi przy pałacu.
 - Dekoracje: domki z kopułami, mostki nad przepaściami, wodospady, targ z perłami, latarnie z perłą, sztandary z trójzębem, łuki, beczki, kelp, ławice rybek w tle. Wszystko poza ulicą.
 - Flat-lay, ostro, widok 3/4, miękkie kształty bez grubych konturów.
-- **Technicznie – jak w Podwodnej twierdzy w Fasolce:** grafikę robimy sami. Mapy, wieże, wrogów, wir i Konchę **rysujemy w kodzie** (płasko, według referencji). Pod spodem może leżeć malowane tło z referencji w ok. 35% krycia (plik webp, jak `img/tlo_podwodna.webp`). Trasę i pola ustawiamy w kodzie.
+- **Technicznie – jak w Podwodnej twierdzy w Fasolce:** bez grafika. Użytkowniczka robi referencje, my się nimi inspirujemy i **rysujemy w kodzie** mapy, wieże, wrogów, wir i Konchę (płasko). Pod spód idzie malowane tło (wymiary: punkt 1a). Trasę i pola ustawiamy w kodzie.
+
+### 1a. Tła map – wymiary
+- Tło to **sama sceneria bez ulicy i perłowych pól** (budynki w tle, skały, korale, wodospady, światło z góry) – ulicę, pola i wieże rysuje kod na wierzchu. Środek wysokości, gdzie biegną ulice, spokojniejszy.
+- Tło leży pod spodem w ok. 35% krycia i przesuwa się **o połowę wolniej niż mapa** (paralaksa – daje głębię), więc jest węższe niż mapa:
+
+| Mapa | Szerokość mapy | Wymiary tła |
+|---|---|---|
+| 3 ekrany (mapy 1, 2) | 1920 px | **2560×720** |
+| 3,5 ekranu (mapa 3) | 2240 px | **2880×720** |
+| 4 ekrany (mapy 4, 5) | 2560 px | **3200×720** |
+
+- WebP, jakość 60–70, bez przezroczystości, bez ziarna i drobnego szumu (źle się kompresuje); cel ok. 100–200 KB na plik. Lewa i prawa krawędź nie muszą do siebie pasować (tło się nie zapętla).
+- Nazwy: `td/img/tlo_syreny_1.webp` … `tlo_syreny_5.webp`.
 
 ## 2. Plansza – założenia
 - Ekran 640×360 (poziomo). **Pole = 32×32 px** → ekran ma 20×11 pól.
@@ -73,7 +86,7 @@ Tożsamość biomu: **gracz nie tylko stawia wieże, ale kieruje trasą wrogów 
 
 ### 4b. Koncha Pałacowa i trzy pieśni
 - Wielka muszla nad wejściem do pałacu **ładuje się 25 s**, potem świeci. Stuknięcie = pieśń.
-- **Przed mapą gracz wybiera jedną pieśń** (razem z zestawem wież), więc w czasie gry jest tylko jeden przycisk.
+- **Wybór w trakcie gry:** gdy Koncha świeci, stuknięcie rozkłada wachlarz z odblokowanymi pieśniami (1–3 muszelki), drugie stuknięcie wybiera pieśń. Po pieśni Koncha ładuje się od nowa.
 
 | Pieśń | Działanie | Odblokowanie |
 |---|---|---|
@@ -112,7 +125,6 @@ Wygląd wrogów – według `dekoracje_i_wrogowie.webp` i mapy z wieżami: krąg
 | Mątwa Atramentowa | fioletowa kałamarnica (do dorysowania: chmura atramentu) |
 | Krab Pustelnik | pomarańczowy krab w opasce w muszli (do dorysowania: bez muszli) |
 | Kapitan Homar | fioletowy homar w koronie z rozgwiazdy |
-| fioletowy krab | **bez przypisania** – propozycja: wzmocniony Krabik z późniejszych fal (2× życie) |
 | Rozdymka, Ośmiorniczka | **brak referencji** – do narysowania |
 
 ## 6. Pięć map (szkice)
@@ -214,7 +226,7 @@ Przed mapą 5 gracz ma już wszystkie 5 wież biomu. Wolne miejsce na „ulubion
 - **3 gwiazdki na mapę:** 1 za wygraną, 1 za wygraną bez utraty serduszek, 1 za wyzwanie mapy (np. „bez Konchy”, „najwyżej 4 rodzaje wież”, „zbierz wszystkie worki z perłami”).
 - **Sekretne zadanie** na każdej mapie (np. stuknij 3 ukryte rozgwiazdy w dekoracjach) – nagroda kosmetyczna.
 - **Nagrody tylko kosmetyczne:** peleryny i bańki-hełmy dla Fasolki-dowódczyni, wygląd postumentów wież, dekoracje. Zapisane w zapisie nowej gry (Fasolki nie ruszamy).
-- **Bez stałych ulepszeń mocy** (bez drzewka), żeby wcześniejsze mapy nie robiły się za łatwe. To zamyka otwarte pytanie o drzewko – do potwierdzenia.
+- **Bez stałych ulepszeń mocy** (bez drzewka), żeby wcześniejsze mapy nie robiły się za łatwe. Ustalone 6.12.2026.
 - Warianty wież (np. inny wygląd i drobna zmiana działania) – później, po pierwszych 3 biomach.
 
 ## 9. Grafika – co jest, co rysujemy w kodzie
@@ -230,11 +242,12 @@ Przed mapą 5 gracz ma już wszystkie 5 wież biomu. Wolne miejsce na „ulubion
 7. **Ikony HUD:** perła, serduszko, fala, ×2, gwiazdka, worek z perłami.
 8. **Mapy 2–5** w tym stylu, według szkiców z punktu 6 (szerokie, 3–4 ekrany); tła z referencji można dorobić później.
 
-## 10. Pytania do użytkowniczki
-1. Paleta: główna granatowo-fioletowa, a turkusowa tylko jako wariant jednej mapy – dobrze?
-2. Fioletowy krab z referencji – wzmocniony Krabik, czy masz dla niego inny pomysł?
-3. Pieśń wybierana **przed mapą** (jeden przycisk w grze) – czy wolisz wybór w trakcie (3 przyciski)?
-4. Nagrody tylko kosmetyczne, bez drzewka ulepszeń – zgoda?
+## 10. Ustalenia z 6.12.2026
+- Paleta bez sztywnych ograniczeń, ważny podwodny klimat.
+- Fioletowy krab z referencji nie wchodzi (to była tylko propozycja).
+- Pieśń wybierana w trakcie gry (wachlarz przy Konchy).
+- Nagrody tylko kosmetyczne, bez drzewka ulepszeń mocy.
+- Grafika: referencje użytkowniczki → rysujemy w kodzie, tło pod spodem (punkt 1a). Bez grafika i bez PDF-ów.
 
 ## Podgląd referencji
 ![Mapa z wieżami – główny wzór](ref_miasto_syren/mapa_z_wiezami_granat.webp)
