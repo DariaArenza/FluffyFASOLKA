@@ -6,7 +6,7 @@ const ctx = cv.getContext('2d');
 
 const T = 32;            // pole = 32×32 px (współrzędne logiczne)
 const VH = 360;          // wysokość widoku zawsze 360 px logicznych
-const TLO_KRYCIE = 0.2;  // krycie malowanego tła pod mapą (20% na ciemnym granacie, 6.12.2026) (docs/td_biom1_miasto_syren.md, 1a)
+const TLO_KRYCIE = 0.8;  // krycie malowanego tła pod mapą (20% przezroczystości – tylko obraz, 6.12.2026) (docs/td_biom1_miasto_syren.md, 1a)
 const TLO_PARALAKSA = 0.5; // tło przesuwa się o połowę wolniej niż mapa
 
 const KOL = {

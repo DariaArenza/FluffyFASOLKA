@@ -48,7 +48,7 @@ function rysuj() {
   ctx.drawImage(WARSTWA, 0, 0, MAPA.szer, MAPA.wys);
   rysujRefleksy(ctx, MAPA, kam.x, kam.y, VW, VH);
   rysujKaustyke(ctx, MAPA, kam.x, kam.y, VW, VH);   // K4: refleksy z tafli na wolnym kamieniu
-  rysujLune(ctx, MAPA);
+  // rysujLune wyłączone (6.12.2026): w tle tylko obraz, bez dodatkowej poświaty i pasm
   rysujOzywienie(ctx, MAPA, kam.x, kam.y, VW, VH);
   rysujRuchomeOzdoby(ctx, kam.x, kam.y, VW, VH);
   rysujMieszkancow(ctx, MAPA, kam.x, kam.y, VW, VH);

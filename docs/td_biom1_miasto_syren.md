@@ -396,3 +396,4 @@ Obrazek: `docs/td_mapa1_k1_szkic.png` (1 kratka = 1 pole). Trasa: wejście w lew
 - Tło ostatecznie: spód jednolity ciemny granat `#0A1838` (bez gradientu wody i welonu), malowany obraz na 20% krycia (`TLO_KRYCIE = 0.2`), bez jasnej mgły u góry głębi (`rysujGlebie`).
 - Tło ostre (bez rozmycia `tloRozmyte`) i bez skośnych promieni w `rysujGlebie` – rozmyte kolumny placu i promienie wyglądały jak szare słupy.
 - Wyłączone warstwy nad tłem: sylwetki wież i akweduktów (`rysujWidokTla`) i ciemne głębiny (`rysujGlebiny(c, M, true)` liczy już tylko miejsca na wodorosty) – nakładały się na malowany plac i dawały szare kolumny.
+- Nowe tło od użytkowniczki: `td/img/tlo_podwodne_ruiny.webp` (ruiny pod wodą), krycie 80% = 20% przezroczystości, pod spodem granat. W tle tylko ten obraz – wyłączona też łuna i pasma światła (`rysujLune`).
