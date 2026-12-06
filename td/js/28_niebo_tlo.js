@@ -8,23 +8,23 @@ const SKY = {
   cloud: "#FFFFFF",
   cloudS: "#E3EFFB", // cień chmury
   cloudS2: "#CBE0F5", // dalsza warstwa morza chmur
-  grass: "#A3D96C",
-  grassL: "#B8E486", // jaśniejsze plamy trawy
-  grassM: "#93CE5F", // ciemniejsze plamy i kępki
-  grassS: "#D2EFA6", // drobinki
+  grass: "#B6D277",
+  grassL: "#C8E283", // jaśniejsze plamy trawy
+  grassM: "#A8C76B", // ciemniejsze plamy i kępki
+  grassS: "#DDEDB0", // drobinki
   // cieplejsza trawa (wyspy z pal: 1 i co druga wysepka) – te same nazwy z końcówką 2
-  grass2: "#AEDB69",
-  grassL2: "#C4E686",
-  grassM2: "#9DD25F",
-  grassD2: "#8BC157",
-  grassD: "#83C15A",
-  grassDD: "#6DAA4B",
-  rock: "#55519A", // skała – kolory Lawendowej wieży Fasolki (C.rock, C.rockL, C.rockD w js/00)
-  rockL: "#6662AE",
-  rockD: "#48448A",
-  rockDD: "#3E3A7A",
-  vine: "#78BC54",
-  vineL: "#98D06C",
+  grass2: "#BCD27A",
+  grassL2: "#CCE186",
+  grassM2: "#ADC76C",
+  grassD2: "#9BB862",
+  grassD: "#9BBC63",
+  grassDD: "#86A852",
+  rock: "#868CCC", // skała i trawa – kolory z referencji mapa_wzor.webp (6.12.2026)
+  rockL: "#9AA0DA",
+  rockD: "#7378BA",
+  rockDD: "#6468A8",
+  vine: "#8FBE5E",
+  vineL: "#ACD27A",
   road: "#F5EDDF",
   roadE: "#DDD0BC", // brzeg płyt
   roadL: "#FFFAF0",

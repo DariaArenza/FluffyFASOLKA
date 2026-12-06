@@ -1,6 +1,6 @@
 // 00_baza.js — Little Bean Defense: płótno, skalowanie i zastępniki rzeczy, których silnik TD (skopiowany z Fasolki) używał z innych plików Fasolki.
 // Krok 2 planu (docs/td_podniebne_krolestwo.md): ekran poziomy 640×360, mapa przesuwana palcem (kamera TDcam w 26). Zapis w kluczach "lbd_…" – nigdy "fasolka_…".
-const GAME_VERSION = "lbd-0.2.7";
+const GAME_VERSION = "lbd-0.2.8";
 const $ = (id) => document.getElementById(id);
 var BI = 2,
   T = 0,
