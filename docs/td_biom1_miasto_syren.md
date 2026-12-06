@@ -397,3 +397,4 @@ Obrazek: `docs/td_mapa1_k1_szkic.png` (1 kratka = 1 pole). Trasa: wejście w lew
 - Tło ostre (bez rozmycia `tloRozmyte`) i bez skośnych promieni w `rysujGlebie` – rozmyte kolumny placu i promienie wyglądały jak szare słupy.
 - Wyłączone warstwy nad tłem: sylwetki wież i akweduktów (`rysujWidokTla`) i ciemne głębiny (`rysujGlebiny(c, M, true)` liczy już tylko miejsca na wodorosty) – nakładały się na malowany plac i dawały szare kolumny.
 - Nowe tło od użytkowniczki: `td/img/tlo_podwodne_ruiny.webp` (ruiny pod wodą), krycie 80% = 20% przezroczystości, pod spodem granat. W tle tylko ten obraz – wyłączona też łuna i pasma światła (`rysujLune`).
+- Dopasowanie tła do wysp: `TLO_FILTR` w `99_start.js` (obraz przefarbowany raz po wczytaniu, `przygotujTlo`) – wariant A `hue-rotate(28deg) saturate(0.85)`. Poświata wokół wysp (płycizny) i mgła na dalszych wyspach wyłączone: `BEZ_GLOW` w `26_wyspy.js`.

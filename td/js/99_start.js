@@ -4,14 +4,14 @@ const MAPA = zbudujMape(MAPA1);
 let WARSTWA = null;
 const tloObraz = new Image();
 tloObraz.src = MAPA.dane.tlo;
-// tło rozmyte raz po wczytaniu: kolumny i promienie z obrazu nie robią pionowych pasów w wodzie, zostaje miękka mgła
-let tloRozmyte = null;
-tloObraz.onload = () => {
-  const s = 0.5, k = document.createElement('canvas');
-  k.width = Math.round(tloObraz.naturalWidth * s); k.height = Math.round(tloObraz.naturalHeight * s);
-  const c = k.getContext('2d'); c.filter = 'blur(7px)'; c.drawImage(tloObraz, 0, 0, k.width, k.height);
-  tloRozmyte = k;
-};
+// tło przefarbowane raz po wczytaniu (TLO_FILTR – dopasowanie koloru obrazu do fioletowych wysp)
+let TLO_FILTR = 'hue-rotate(28deg) saturate(0.85)', tloGotowe = null;   // wariant A: niebieski w stronę fioletu wysp
+function przygotujTlo() {
+  const k = document.createElement('canvas'); k.width = tloObraz.naturalWidth; k.height = tloObraz.naturalHeight;
+  const c = k.getContext('2d'); c.filter = TLO_FILTR; c.drawImage(tloObraz, 0, 0);
+  tloGotowe = k;
+}
+tloObraz.onload = przygotujTlo;
 
 function dopasujEkran() {
   const dpr = Math.min(window.devicePixelRatio || 1, 3);
@@ -34,7 +34,7 @@ function rysujTlo(c) {
   const s = Math.max(potrzW / tloObraz.naturalWidth, potrzH / tloObraz.naturalHeight);
   const iw = tloObraz.naturalWidth * s, ih = tloObraz.naturalHeight * s;
   c.globalAlpha = TLO_KRYCIE;
-  c.drawImage(tloObraz,   // ostry obraz (6.12.2026: rozmyty dawał szare kolumny zamiast placu)
+  c.drawImage(tloGotowe || tloObraz,   // ostry obraz (6.12.2026: rozmyty dawał szare kolumny zamiast placu)
      -(iw - potrzW) / 2 - kam.x * TLO_PARALAKSA, -(ih - potrzH) / 2 - kam.y * TLO_PARALAKSA, iw, ih);
   c.globalAlpha = 1;
 }

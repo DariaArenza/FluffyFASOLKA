@@ -4,7 +4,8 @@
 // (korale, kryształy, muszle, głazy) – środek wierzchu zostaje pusty. Co klatkę: łuna spod tafli, pasma światła
 // i refleksy na wodzie.
 
-let WYSPY = [];            // [{ w: dane wyspy, P: Path2D, x0, x1, dol }]
+let WYSPY = [];
+const BEZ_GLOW = true;   // 6.12.2026: bez poświaty wokół wysp i mgły na dalszych wyspach – psuła nowe tło            // [{ w: dane wyspy, P: Path2D, x0, x1, dol }]
 
 // obrys jednego owalu z lekko nierównym, „skalnym” brzegiem
 function owalSkalny(P, k, n) {
@@ -117,6 +118,7 @@ function rysujWyspy(c, M) {
 // Jasna turkusowa płycizna wokół brzegu (na poziomie wody, czyli pod dołem urwiska): szeroka mgiełka + węższy jasny pas.
 function rysujPlycizne(c, W) {
   const B = przesun(W.P, W.w.h);
+  if (BEZ_GLOW) { rysujPiasekPlycizny(c, W); return; }   // 6.12.2026: poświata wokół wysp wyłączona
   c.save(); c.lineJoin = 'round';
   c.filter = 'blur(14px)'; c.fillStyle = c.strokeStyle = 'rgba(80,200,210,0.035)'; c.lineWidth = 28; c.stroke(B); c.fill(B);
   c.filter = 'blur(6px)'; c.fillStyle = c.strokeStyle = 'rgba(150,235,228,0.03)'; c.lineWidth = 10; c.stroke(B); c.fill(B);
@@ -127,6 +129,7 @@ function rysujPlycizne(c, W) {
 // Przestrzenność: wyspy dalej (wyżej na mapie) giną we mgle w kolorze wody, te z przodu zostają nasycone.
 // Mgła tylko na skale (wierzch + urwisko) – budynki i ulica rysowane później zostają wyraźne.
 function mglaWyspy(c, W, M) {
+  if (BEZ_GLOW) return;
   const t = clamp(1 - (W.dol - 4 * T) / (M.wys - 8 * T), 0, 1);
   if (t < 0.02) return;
   const bryla = new Path2D(); for (let dy = 0; dy <= W.w.h; dy += 3) bryla.addPath(przesun(W.P, dy));
