@@ -509,6 +509,8 @@ const SKY_DECO = {
   gazebo: (v) => skyDecGazebo(0, 0, 1, (v || 0) * 0.25),
   crystals: () => skyDecCrystals(0, 0, 1),
   balloon: () => skyDecBalloon(0, 0, 1),
+  // obłok (np. za bazą – zasłania budowle z obrazu tła); v – krycie w dziesiątych (0 = pełne)
+  cloud: (v) => skyPuff(0, 0, 1, v ? v / 10 : 1),
   // kępa trawy (krok 3C, scena F): dwie warstwy źdźbeł, v – lustrzane przesunięcie
   grass: (v) => {
     const d = v ? -1 : 1;

@@ -248,7 +248,7 @@ function tdSkyStatic(f) {
     const e = S[i + 12];
     if (e.k || e.br || Math.abs(e.ang - s.ang) > 0.05) continue;
     skyChevrons(s);
-    next = s.d + 230;
+    next = s.d + 150;
   }
   // mostki: krótki odcinek nad wcześniejszą drogą – cień na dolnej drodze, kamienne brzegi, płyty na wierzchu (ucięte końce, bez zaokrągleń)
   for (const run of skyRuns(S, (s) => s.br)) {

@@ -141,10 +141,10 @@ function skyIsles() {
     // pnącza zwisające ze ściany
     G.vines = [];
     if (!G.small)
-      for (let i = 0; i < span / 110; i++) {
+      for (let i = 0; i < span / 65; i++) {
         const x = G.x0 + 30 + r() * (span - 60);
         if (x < 6 || x > TD_W - 6 || vert.some((vx) => Math.abs(vx - x) < 30) || skyBot(G, x) === -Infinity) continue;
-        G.vines.push({ x, l: 16 + 26 * r(), ph: 6 * r() });
+        G.vines.push({ x, l: 18 + 34 * r(), ph: 6 * r() });
       }
   }
   list.sort((a, b) => a.front - b.front); // od tyłu do przodu

@@ -112,6 +112,13 @@ const TD_LEVELS = [
         { t: "pinwheel", x: 110, y: 132, s: 0.9 },
         { t: "lupin", x: 116, y: 170, s: 0.8 },
         { t: "daisies", x: 190, y: 178, s: 0.8, L: 1 },
+        // I – baza: obłoki za łukiem zasłaniają kopułę z obrazu tła (wyglądała jak dach bazy)
+        { t: "cloud", x: 900, y: 366, s: 0.75 },
+        { t: "cloud", x: 884, y: 384, s: 1.25 },
+        { t: "cloud", x: 930, y: 380, s: 1.2, m: 1 },
+        { t: "cloud", x: 866, y: 404, s: 0.95 },
+        { t: "cloud", x: 922, y: 400, s: 1.05, m: 1 },
+        { t: "cloud", x: 898, y: 410, s: 0.8 },
         // I – baza: krzaki za łukiem, kryształki po bokach, łubiny z prawej, stokrotki z przodu
         { t: "bush", x: 858, y: 421, s: 0.75, v: 3 },
         { t: "bush", x: 938, y: 420, s: 0.8, v: 1 },

@@ -72,6 +72,34 @@ function skyFallStatic() {
       { x, y0, yb } = G,
       h = yb - y0,
       wx = (k, y) => x + k * (G.w0 + ((G.w1 - G.w0) * (y - y0)) / h); // x na ułamku szerokości k (−1…1) na wysokości y
+    // źródło: kamienna niecka z wodą tuż za krawędzią, z której woda się przelewa (kamienie z boków)
+    const sy = y0 - 2;
+    ctx.fillStyle = SKY3.archDD;
+    ell(x, sy + 2, G.w0 + 10, 9);
+    ctx.fillStyle = SKY3.arch;
+    ell(x, sy, G.w0 + 9, 8);
+    ctx.fillStyle = SKY3.fallD;
+    ell(x, sy, G.w0 + 3, 5.5);
+    ctx.fillStyle = SKY3.fall;
+    ell(x - 1, sy - 0.5, G.w0, 4.2);
+    ctx.strokeStyle = "rgba(255,255,255,.85)";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.ellipse(x - 4, sy - 1, 6, 1.8, 0, Math.PI * 1.1, Math.PI * 1.9);
+    ctx.stroke();
+    for (const [dx, dy, rx, ry] of [
+      [-G.w0 - 9, 1, 6, 4.5],
+      [-G.w0 - 3, -5, 4.5, 3.2],
+      [G.w0 + 8, 0, 5.5, 4.2],
+      [G.w0 + 2, -6, 4, 3],
+    ]) {
+      ctx.fillStyle = SKY4.stoneD; // kamienie przy źródle – szarolawendowe jak kamyki pod kryształami (28e)
+      ell(x + dx + 0.8, sy + dy + 1.2, rx, ry);
+      ctx.fillStyle = SKY4.stone;
+      ell(x + dx, sy + dy, rx, ry);
+      ctx.fillStyle = SKY4.stoneL;
+      ell(x + dx - rx * 0.3, sy + dy - ry * 0.35, rx * 0.45, ry * 0.4);
+    }
     // cień wody na skale z prawej
     ctx.fillStyle = "rgba(90,80,170,.18)";
     ctx.save();
@@ -239,16 +267,22 @@ function skyWindDyn() {
 
 // ---------- gęsta chmura ----------
 // Kłęby z tyłu (nad drogą, częściowo przykryte płytami) i z przodu (pod drogą, na płytach) – warstwa stała
+// kłęby w kępach różnej wielkości z prześwitami (stała losowość z ziarna mapy), za drogą i na przednim brzegu
 function skyCloudBack(front) {
   for (const run of skyKind("-")) {
     const b = skyBox(run),
-      n = Math.max(2, Math.round((b.x1 - b.x0) / 26));
-    for (let i = 0; i <= n; i++) {
-      const x = b.x0 + ((b.x1 - b.x0) * i) / n,
-        y = (b.y0 + b.y1) / 2,
-        s = 0.48 + 0.1 * (i % 2);
-      if (front) skyPuff(x + 6, y + 20, s * 0.9);
-      else skyPuff(x - 4, y - 8, s);
+      y = (b.y0 + b.y1) / 2,
+      r = tdRng(TD.L.seed + (front ? 71 : 53));
+    let x = b.x0 - 12 + 10 * r();
+    while (x < b.x1 + 10) {
+      const n = 1 + Math.floor(3 * r()); // kępa 1–3 kłębów
+      for (let i = 0; i < n; i++) {
+        const s = (front ? 0.34 : 0.4) + (front ? 0.26 : 0.32) * r(),
+          dx = i * (14 + 8 * r()),
+          dy = (front ? 19 : -9) + (r() - 0.5) * (front ? 6 : 10);
+        skyPuff(x + dx, y + dy, s);
+      }
+      x += n * 16 + 18 + 26 * r(); // prześwit między kępami
     }
   }
 }
@@ -351,6 +385,15 @@ function skyArchHole(x, y, r, h) {
 // ---------- portal wejścia ----------
 // Kremowy łuk z granatowo-niebieską taflą i białymi falami „≈”, które płyną w bok
 function tdSkyGate(x, y) {
+  // brama o 20% większa niż pierwotny rysunek (skala wokół podstawy), żeby było ją widać obok ozdób
+  ctx.save();
+  ctx.translate(x, y + 12);
+  ctx.scale(1.2, 1.2);
+  ctx.translate(-x, -(y + 12));
+  skyGateDraw(x, y);
+  ctx.restore();
+}
+function skyGateDraw(x, y) {
   const yb = y + 12,
     r = 13,
     h = 34,
