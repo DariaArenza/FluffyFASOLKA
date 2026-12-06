@@ -22,7 +22,8 @@ Stan na 6.12.2026. Nazwa gry: **do ustalenia** (szczegóły w pliku txt od użyt
 - Stałe ulepszenia między mapami (drzewko)?
 
 ## Uwagi techniczne
-- `manifest.webmanifest` ma `"orientation": "portrait"`, więc zainstalowana gra na telefonie się nie obraca. Do wyboru:
-  1. zmienić na `"any"`; wtedy reszta Fasolki musi w poziomie pokazywać prośbę „obróć telefon”;
-  2. w nowym trybie przejść na pełny ekran i wywołać `screen.orientation.lock("landscape")`. Działa na Androidzie, ale nie na iPhonie.
+- Gracze używają Androida, iPhone'a i komputera. **Wybrane rozwiązanie:** przycisk w Beta otwiera pełnoekranowe okno nowej gry, które zawsze rysuje obraz poziomo:
+  - szeroki ekran (komputer, telefon obrócony przy włączonym autoobracaniu): rysujemy normalnie;
+  - wąski ekran (telefon w pionie, zainstalowana gra jest zablokowana w pionie): obraz i dotyk są obrócone o 90°, z krótką podpowiedzią „obróć telefon 📱↻”. Gracz po prostu kładzie telefon bokiem.
+  - `manifest.webmanifest` zostaje `"portrait"`, a reszta Fasolki się nie zmienia. Na Androidzie można dodatkowo spróbować `screen.orientation.lock("landscape")`, ale bez tego też działa.
 - Obecna Twierdza ma plansze 360×640 (pion). Nowy tryb potrzebuje własnej przestrzeni, np. 640×360.
