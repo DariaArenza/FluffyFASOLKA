@@ -5,71 +5,58 @@
 const MAPA1 = {
   nazwa: 'Rynek Muszli', numer: 1, W: 40, H: 24, fale: 8,
   tlo: 'img/tlo_syreny_1.webp',
+  // trasa jak na wzorze (docs/ref_miasto_syren/mapa_wzor_wyspy.webp): brama w lewym dole, złota ulica wężem w górę
+  // do pałacu w prawym górnym rogu; rozwidlenie w środku: krótka górą, długa dołem przez dwa mosty
   odcinki: {
-    wejscie: [[0, 20], [9, 20], [9, 15], [17, 15], [17, 20], [26, 20], [26, 11], [12, 11], [12, 6], [22, 6]],
-    krotka:  [[22, 6], [30, 6]],
-    dluga:   [[22, 6], [22, 2], [30, 2], [30, 6]],
-    koniec:  [[30, 6], [35, 6]]
+    wejscie: [[0, 19], [6, 19], [6, 14], [13, 14]],
+    krotka:  [[13, 14], [13, 8], [21, 8], [21, 6], [27, 6]],
+    dluga:   [[13, 14], [17, 14], [17, 19], [27, 19], [27, 6]],
+    koniec:  [[27, 6], [35, 6]]
   },
-  zwrotnice: [{ x: 22, y: 6, po: 'wejscie', odnogi: ['krotka', 'dluga'], stan: 0 }],
-  start: [0, 20],          // wejście wrogów (brama z lewej)
+  zwrotnice: [{ x: 13, y: 14, po: 'wejscie', odnogi: ['krotka', 'dluga'], stan: 0 }],
+  start: [0, 19],          // wejście wrogów (brama z muszlą w lewym dole)
   skarbiec: [35, 6],       // Perłowy Skarbiec – drzwi pałacu
-  // mosty nad kanałami (środek mostu = środek kanału)
-  mosty: [{ x1: 18, x2: 21, y: 20 }, { x1: 18, x2: 21, y: 11 }],
-  pola: [[5, 17], [5, 22], [13, 18], [14, 13], [21, 17], [23, 13], [28, 16], [15, 22], [9, 8], [17, 9],
-         [26, 9], [16, 3], [26, 4], [33, 9]],
-  // Dno miasta jest zwarte; woda tylko w kanałach wciętych od brzegu mapy i w pasie wody u góry (pokazują głębię).
-  // kanał: brzeg mapy, środek kanału wzdłuż brzegu (pola), koniec (środek zaokrąglonego końca, pola), szerokość (pola)
-  kanaly: [{ brzeg: 'dol', os: 20, koniec: 8.3, sz: 1.6 },
-           { brzeg: 'lewo', os: 10.3, koniec: 10.4, sz: 1.8 }, { brzeg: 'prawo', os: 16.4, koniec: 30, sz: 1.8 }],
-  pasWody: { x0: 9, x1: 31.5, y: 1.2 },   // zatoka u góry mapy: przystań, łódka, tło widać przez wodę
-  // tarasy – wyższe poziomy miasta z murem: [x0, y0, x1, y1] w polach, motyw (wzór nawierzchni, kolor), schody w dół do ulicy (x)
-  tarasy: [
-    { r: [-1, -1, 8.6, 9.2], motyw: 'plac', nazwa: 'Plac Fontanny' },
-    { r: [-1, 11.3, 8, 19], motyw: 'ogrod', nazwa: 'Ogród Koralowy', schody: [3.5] },
-    { r: [10.25, 16.4, 16.8, 25], motyw: 'kaplica', nazwa: 'Kaplica Muszli' },
-    { r: [-1, 21.4, 8.8, 25], motyw: 'brama', nazwa: 'Podwórze przy Bramie' },
-    { r: [21.05, 12.35, 25.7, 19.6], motyw: 'targ', nazwa: 'Uliczka Targowa', schody: [22.6] },
-    { r: [13.25, 12.35, 18.9, 14.75], motyw: 'skwer', nazwa: 'Skwer z Sadzawką', schody: [15.6] },
-    { r: [21.05, 7.35, 25.65, 10.7], motyw: 'szklarnia', nazwa: 'Szklarnia', schody: [21.9] },
-    { r: [13.4, 1.4, 21.7, 5.75], motyw: 'przystan', nazwa: 'Przystań z Latarnią', schody: [18.3] },
-    { r: [27.4, 7.35, 41, 15.3], motyw: 'swiatynia', nazwa: 'Świątynia Syren' },
-    { r: [27.4, 17.6, 41, 25], motyw: 'ogrodRzezb', nazwa: 'Ogród Posągów' },
-    { r: [31.3, -1, 41, 5.75], motyw: 'palac', nazwa: 'Taras Pałacu' }
+  // mosty nad szczelinami między wyspami (środek mostu = środek szczeliny)
+  mosty: [{ x1: 14, x2: 15, y: 14 }, { x1: 21, x2: 22, y: 19 }],
+  pola: [[4, 16], [8, 17], [3, 21], [9, 12], [11, 9], [15, 11], [18, 6], [24, 4], [23, 8], [19, 16],
+         [24, 17], [29, 15], [31, 8], [29, 4]],
+  // Wyspy skalne (punkt 12 rozpiski): każda to suma owali [środek x, środek y, promień x, promień y] w polach,
+  // h – wysokość urwiska w px. Rysowane od tyłu (wyżej na mapie) do przodu, więc wyglądają schodkowo.
+  wyspy: [
+    // pod ulicą
+    { n: 'brama', h: 56, k: [[3, 18.4, 4.6, 3], [6.8, 16.5, 2.6, 3.5], [2, 20.6, 3.6, 1.8]] },
+    { n: 'srodekLewo', h: 48, k: [[9.5, 14, 4.2, 2.2], [13, 10.8, 2.3, 3.6], [12.3, 14.2, 1.9, 1.7]] },
+    { n: 'gornaUlica', h: 44, k: [[16, 7.6, 3.4, 1.9], [20.5, 7.2, 2.6, 2], [24, 6, 4, 1.8], [23.5, 8, 1.6, 1.2], [24.5, 4.6, 1.4, 0.9]] },
+    { n: 'srodekDol', h: 50, k: [[17.3, 16.5, 1.9, 3.2], [18.5, 19.2, 3, 1.9], [17, 14.2, 1.3, 1.3], [21, 16.5, 2.5, 1.5]] },
+    { n: 'prawa', h: 52, k: [[25.5, 19, 3.2, 2.3], [27.3, 14.5, 2, 4.5], [27, 9.5, 2.2, 2.5], [27.5, 7.2, 1.6, 1.2], [29.3, 13.3, 1.5, 3]] },
+    { n: 'palac', h: 48, k: [[35, 3.5, 5.5, 3.8], [31, 5.5, 3, 2], [31.2, 7.9, 1.8, 1.1], [29.8, 3.4, 2, 1.5]] },
+    // pod budynkami
+    { n: 'szklarnia', h: 60, k: [[6, 4, 4.2, 2.4], [2.5, 3.3, 2.5, 2]] },
+    { n: 'latarnia', h: 54, k: [[3.5, 9.8, 3, 1.9]] },
+    { n: 'koral', h: 40, k: [[9, 10.3, 1.2, 0.8]] },
+    { n: 'akwedukt', h: 44, k: [[16.5, 3.6, 3.2, 1.6]] },
+    { n: 'pawilonGora', h: 44, k: [[21.5, 2.3, 2.5, 1.6]] },
+    { n: 'fontanna', h: 46, k: [[20, 11.4, 3.3, 1.9], [24, 11.6, 1.8, 1.3], [16, 11.2, 1.4, 0.9]] },
+    { n: 'obserwatorium', h: 54, k: [[34.5, 10.8, 3.4, 2.4], [31.5, 10, 1.5, 1.2]] },
+    { n: 'pawilonDol', h: 50, k: [[12.5, 18.5, 2.8, 2]] },
+    { n: 'rotunda', h: 50, k: [[32.5, 18.2, 3, 2]] },
+    { n: 'wodospad', h: 56, k: [[38, 16, 2.4, 2.6]] }
   ],
-  // wodospady: [x, y od którego szukamy krawędzi w dół, szerokość px] – spadają z tarasów do kanałów
-  wodospady: [[6.6, 9, 16], [34.6, 15, 18], [20, 7.2, 18]],
-  // dekoracje układane ręcznie, po motywie tarasu; drobnica losowa tylko na dnie i w małej ilości
+  // wodospady: [x, y na wierzchu wyspy (szukamy krawędzi w dół), szerokość px] – spadają z wysp do wody
+  wodospady: [[9.3, 5, 16], [37.6, 6, 18], [38.6, 17, 16], [4.6, 10.5, 12]],
+  // duże budynki jak na wzorze, każdy na swojej wyspie; drobne akcenty na brzegach wysp dokłada rysujAkcenty
   dekoracje: [
-    // Plac Fontanny
-    ['swiatynia', 1, 3], ['domek', 4, 2], ['kamienica', 7, 3], ['fontanna', 4, 6], ['latarniaKula', 0, 7],
-    ['latarniaKula', 7, 7], ['lawka', 1, 8], ['lawka', 5, 8],
-    // Ogród Koralowy
-    ['posag', 1, 14, 2], ['kaskada', 5, 14], ['koralDuzy', 7, 13], ['lukBluszcz', 1, 18], ['kamienKoral', 4, 17],
-    ['koral', 7, 16], ['kelp', 7, 18], ['misa', 3, 18], ['rozgwiazda', 0, 16],
-    // Kaplica Muszli
-    ['kaplica', 15, 20], ['domek', 11, 23], ['latarniaKula', 11, 19], ['malzCokol', 13, 23], ['koral', 16, 23],
-    // Podwórze przy Bramie
-    ['donica', 0, 23], ['beczka', 3, 23], ['skrzynia', 4, 23], ['malzCokol', 6, 23], ['lawka', 7, 23],
-    // Uliczka Targowa
-    ['targ', 24, 16], ['kamienica', 24, 19], ['szyld', 22, 19], ['beczka', 21, 19], ['kosz', 25, 13],
-    ['sztandar', 21, 15, 'muszla'], ['skrzynia', 22, 14],
-    // Skwer z Sadzawką
-    ['sadzawka', 16, 14], ['cokolPerla', 18, 14], ['misa', 15, 14], ['kamienKoral', 13, 14],
-    // Szklarnia
-    ['szklarnia', 24, 10], ['donica', 21, 10], ['koral', 22, 8],
-    // Przystań z Latarnią
-    ['latarniaMorska', 14, 5], ['pomost', 19, 1], ['lodka', 16, 0], ['skrzynia', 19, 5], ['beczka', 20, 5], ['kosz', 21, 4],
-    ['latarnia', 18, 4],
-    // Świątynia Syren
-    ['galeria', 30, 11], ['swiatyniaSyren', 37, 11], ['sztandar', 35, 10, 'trojzab'], ['latarniaKula', 31, 14],
-    ['bramaMuszli', 34, 14], ['kaskada', 38, 14], ['lawka', 28, 13],
-    // Ogród Posągów
-    ['rotunda', 30, 20], ['altana', 33, 22], ['luk', 36, 21], ['posagKamien', 38, 23, 'trojzab'], ['koralDuzy', 29, 23],
-    ['latarnia', 31, 23], ['kelp', 39, 19],
-    // dno: ulice i zaułki
-    ['latarnia', 11, 4], ['koralDuzy', 22, 23], ['kamienKoral', 25, 22], ['kelp', 18, 23], ['latarniaW', 10, 9],
-    ['sadzawka', 24, 5], ['koral', 28, 5]
+    ['drzewoKoral', 2, 4], ['szklarnia', 6, 5], ['koral', 9, 4],
+    ['latarniaMorska', 3, 10], ['sztandar', 5, 10, 'trojzab'], ['koral', 1, 10],
+    ['koral', 8, 10],
+    ['luk', 16, 4], ['sztandar', 14, 4, 'trojzab'],
+    ['kaplica', 21, 3], ['latarniaKula', 19, 3],
+    ['lukBluszcz', 17, 12], ['fontanna', 20, 12], ['targ', 24, 12],
+    ['ruiny', 29, 12], ['obserwatorium', 35, 12], ['schodySkalne', 32, 12],
+    ['swiatynia', 12, 19], ['latarnia', 10, 18],
+    ['kramik', 21, 17], ['latarnia', 25, 15],
+    ['rotunda', 32, 19], ['posagKamien', 38, 17, 'trojzab'], ['koralDuzy', 36, 16],
+    ['krysztalD', 14, 6], ['glaz', 26, 4], ['latarnia', 28, 3]
   ],
   wieze: ['harpun', 'armatka', 'harfa'],   // wieże dostępne na tej mapie (rozpiska, punkt 7)
   fasolka: [33.2, 5.75]    // Fasolka przy schodach pałacu – miejsce stóp w polach (może być ułamek)
@@ -84,7 +71,9 @@ const DEKO_ROZMIAR = { altana: [3, 5], dom: [3, 4], targ: [3, 3], latarnia: [1, 
   // budynki i ozdoby wysp (27_budynki_wysp.js)
   swiatynia: [3, 4], swiatyniaSyren: [3, 4], galeria: [4, 4], kaplica: [3, 4], domek: [2, 3], kamienica: [3, 3], szklarnia: [3, 3], sadzawka: [2, 1],
   latarniaMorska: [2, 5], rotunda: [3, 3], kaskada: [3, 3], bramaMuszli: [4, 3], szyld: [1, 3], lawka: [2, 1], misa: [1, 2],
-  pomost: [3, 1], lodka: [2, 1] };
+  pomost: [3, 1], lodka: [2, 1],
+  // wzór wysp (28_wzor_wysp.js)
+  drzewoKoral: [4, 4], ruiny: [2, 2], kramik: [4, 3], obserwatorium: [3, 4], schodySkalne: [2, 2], glaz: [1, 1], krysztalD: [1, 1] };
 
 function polaDeko(d) { // lista pól zajętych przez dekorację
   const r = DEKO_ROZMIAR[d[0]], x0 = d[1] - Math.floor((r[0] - 1) / 2), w = [];

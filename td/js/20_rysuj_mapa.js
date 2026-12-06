@@ -4,16 +4,16 @@
 // strugi wodospadów, strzałki trasy i wir-zwrotnica.
 
 const WARSTWA_SKALA = 2;  // warstwa stała w podwójnej rozdzielczości (ostra na telefonach)
-const URWISKO = 30;       // wysokość urwiska dna nad kanałem (px)
+const URWISKO = 50;       // typowa wysokość urwiska wyspy (px) – wysokości poszczególnych wysp w MAPA1.wyspy
 const UL_SZER = 42;       // szerokość ulicy (px) – szersza niż pole, żeby trasa zajmowała więcej ekranu
-let LAD = null;           // Path2D – kształt dna miasta (wszystko poza kanałami i zatoką)
+let LAD = null;           // Path2D – suma wszystkich wysp (26_wyspy.js)
 let WODOSPADY = [];       // [{x, y, w, h}] – policzone przy budowie warstwy
 
 function naMoscieXY(m, x, y) {
   return m.mosty.some(b => Math.abs(y - (b.y + 0.5) * T) < T * 0.6 && x > b.x1 * T - 6 && x < (b.x2 + 1) * T + 6);
 }
 
-// Kształt lądu (zbudujLad) i tarasy – 26_tarasy.js
+// Kształt lądu (zbudujLad, wyspy) – 26_wyspy.js
 
 function przesun(P, dy) { const Q = new Path2D(); Q.addPath(P, { a: 1, b: 0, c: 0, d: 1, e: 0, f: dy }); return Q; }
 
@@ -25,65 +25,9 @@ function przygotujWarstwe(M) {
   c.scale(WARSTWA_SKALA, WARSTWA_SKALA);
   const m = M.dane;
   LAD = zbudujLad(M);
-  TARASY = zbudujTarasy(M);
-  const zc = c;                                   // główne płótno warstwy
-  const l2 = document.createElement('canvas');    // ląd osobno, żeby wyciąć przepaście pod mostami
-  l2.width = c2.width; l2.height = c2.height;
-  c = l2.getContext('2d'); c.scale(WARSTWA_SKALA, WARSTWA_SKALA);
-
-  // 1. Urwiska: warstwy coraz jaśniejsze ku górze (widok 3/4)
-  for (let dy = URWISKO; dy >= 2; dy -= 2) {
-    const t = dy / URWISKO;
-    c.fillStyle = `rgb(${lerp(86, 38, t) | 0},${lerp(74, 34, t) | 0},${lerp(170, 104, t) | 0})`;
-    c.fill(przesun(LAD, dy));
-  }
-  // pionowe żłobienia i jaśniejsze żyłki skały na ścianach urwisk
-  c.save();
-  const sciana = new Path2D(); for (let dy = 0; dy <= URWISKO; dy += 6) sciana.addPath(LAD, { a: 1, b: 0, c: 0, d: 1, e: 0, f: dy });
-  c.clip(sciana);
-  for (let x = 0, n = 0; x < M.szer; x += 5 + losZ(n) * 7, n++) {
-    for (let y = 0; y < M.wys + URWISKO; y += 40 + losZ(n * 3) * 30) {
-      const h = 10 + losZ(n + y) * 26;
-      c.fillStyle = losZ(n * 7 + y) > 0.55 ? 'rgba(130,118,215,0.32)' : 'rgba(24,18,70,0.32)';
-      rr(c, x, y + losZ(n + 5) * 20, 2.5 + losZ(n) * 2, h, 1.5); c.fill();
-    }
-  }
-  c.restore();
-
-  // 2. Wodospady: spadają z krawędzi płaskowyżu w przepaść (góra przykryje ich początek)
-  const pom = document.createElement('canvas').getContext('2d');
-  WODOSPADY = [];
-  for (const w of m.wodospady) {
-    const x = w[0] * T; let y = w[1] * T;
-    while (y < M.wys && pom.isPointInPath(LAD, x, y)) y += 2;
-    // spada do następnej skały poniżej (nie na dekoracje niższego płaskowyżu)
-    let d = 8; while (d < URWISKO + 70 && !pom.isPointInPath(LAD, x, y + d)) d += 2;
-    for (const dd of m.dekoracje) { // ani na dekoracje stojące pod spodem
-      const r = DEKO_ROZMIAR[dd[0]], cx = (dd[1] + 0.5 + (r[0] % 2 ? 0 : 0.5)) * T, gora = (dd[2] + 0.4 - r[1]) * T;
-      if (Math.abs(cx - x) < r[0] * T / 2 + w[2] / 2 && gora > y) d = Math.min(d, gora - y);
-    }
-    if (d >= 36) WODOSPADY.push({ x, y: y - 6, w: w[2], h: d + 6 });
-  }
-  for (const w of WODOSPADY) rysujWodospad(c, w);
-
-  // 3. Góra płaskowyżów: jasny brzeg, płaszczyzna, faktura kamienia
-  c.fillStyle = '#6F66B8'; c.fill(LAD);   // dno ciemniejsze i spokojne – ulica ma się od niego odcinać
-  c.fillStyle = '#4E4598'; c.fill(przesun(LAD, 3));
-  c.save(); c.clip(LAD);
-  for (let n = 0; n < 260; n++) {   // płyty skalne i rysy (delikatne)
-    const x = losZ(n * 1.7) * M.szer, y = losZ(n * 2.3 + 1) * M.wys, r = 3 + losZ(n * 5.1) * 6;
-    elipsa(c, x, y, r * 1.5, r * 0.6, losZ(n) > 0.5 ? 'rgba(80,70,170,0.3)' : 'rgba(150,140,230,0.12)');
-  }
-  for (let n = 0; n < 40; n++) {   // kolorowe kamyczki (rzadko)
-    const x = losZ(n * 9.1) * M.szer, y = losZ(n * 4.7 + 2) * M.wys;
-    kolo(c, x, y, 1.6 + losZ(n) * 1.6, ['#F3A8D2', '#9BE3F0', '#FFE3A1', '#C9B8FF'][n % 4]);
-  }
-  c.restore();
-  przebarwStrefy(c, l2, M);
-  zc.save(); zc.setTransform(1, 0, 0, 1, 0, 0); zc.drawImage(l2, 0, 0); zc.restore();
-  c = zc;
-  rysujDrobiazgi(c, M);
-  rysujTarasy(c, M);
+  // 1–3. Wyspy od tyłu do przodu (urwiska, wierzch, wodospady) i akcenty na brzegach – 26_wyspy.js
+  rysujWyspy(c, M);
+  rysujAkcenty(c, M);
 
   // 4. Brama przy wejściu wrogów
   rysujBrame(c, M);
@@ -104,69 +48,6 @@ function przygotujWarstwe(M) {
   rysujDekoracjeWarstwa(c, M);
   rysujPierwszyPlan(c, M);
   return c2;
-}
-
-// Strefy kolorów: okolice mapy mają różny kamień (turkus, róż, mięta, błękit, brzoskwinia, część zostaje lawendowa).
-// Przebarwia urwiska i wierzch trybem „color” – cieniowanie zostaje, zmienia się tylko barwa.
-const STREFY_KOL = ['#5FD8E6', '#F7A3CF', null, '#7FE0C8', '#6E9CFF', null, '#FFB894', '#5FD8E6', null, '#F7A3CF', '#6E9CFF', null];
-function przebarwStrefy(c, l2, M) {
-  const t = document.createElement('canvas'); t.width = l2.width; t.height = l2.height;
-  const k = t.getContext('2d'); k.scale(WARSTWA_SKALA, WARSTWA_SKALA);
-  for (let n = 0; n < 12; n++) {
-    const kol = STREFY_KOL[n]; if (!kol) continue;
-    const x = (n % 4 + 0.15 + losZ(n * 1.3) * 0.7) / 4 * M.szer, y = (Math.floor(n / 4) + 0.15 + losZ(n * 2.9) * 0.7) / 3 * M.wys;
-    const R = 190 + losZ(n * 4.1) * 80, g = k.createRadialGradient(x, y, 0, x, y, R);
-    g.addColorStop(0, kol); g.addColorStop(0.55, kol + 'CC'); g.addColorStop(1, kol + '00');
-    k.fillStyle = g; k.fillRect(x - R, y - R, R * 2, R * 2);
-  }
-  k.setTransform(1, 0, 0, 1, 0, 0);
-  k.globalCompositeOperation = 'destination-in'; k.drawImage(l2, 0, 0);
-  c.save(); c.setTransform(1, 0, 0, 1, 0, 0);
-  c.globalCompositeOperation = 'hue'; c.globalAlpha = 0.3; c.drawImage(t, 0, 0);
-  c.globalCompositeOperation = 'soft-light'; c.globalAlpha = 0.25; c.drawImage(t, 0, 0);
-  c.restore();
-}
-
-// Drobne ozdoby rozsiane po skałach z dala od ulicy: korale, muszelki, rozgwiazdy, kępki kelpu.
-function rysujDrobiazgi(c, M) {
-  const S = M.siatka, pom = document.createElement('canvas').getContext('2d');
-  const naLadzie = (x, y) => pom.isPointInPath(LAD, x, y) && !naTarasie(x, y) && !naTarasie(x, y + 14);
-  const wolne = (tx, ty, r) => { for (let y = ty - r; y <= ty + r; y++) for (let x = tx - r; x <= tx + r; x++) if (S[y] && S[y][x] && S[y][x] !== 3) return false; return S[ty] && S[ty][tx] === 0; };
-  // 1. Płaskie plamy na ziemi (najniżej w hierarchii): mozaika z muszelek, jaśniejszy piasek, kępki trawy morskiej
-  const plamy = [];
-  for (let n = 0; n < 1400 && plamy.length < 8; n++) {
-    const x = losZ(n * 5.7 + 0.3) * M.szer, y = losZ(n * 3.1 + 0.9) * M.wys, tx = Math.floor(x / T), ty = Math.floor(y / T);
-    if (!naLadzie(x - 22, y) || !naLadzie(x + 22, y) || !naLadzie(x, y + 12) || !wolne(tx, ty, 1)) continue;
-    if (plamy.some(q => Math.hypot(q[0] - x, (q[1] - y) * 1.6) < 70)) continue;
-    plamy.push([x, y, n]);
-  }
-  for (const [x, y, n] of plamy) {
-    const r = losZ(n + 0.3);
-    if (r < 0.4) mozaika(c, x, y, 18 + losZ(n) * 8, n);
-    else if (r < 0.7) { elipsa(c, x, y, 24 + losZ(n) * 10, 9, 'rgba(190,180,250,0.22)'); for (let k = 0; k < 7; k++) kolo(c, x - 18 + losZ(n + k) * 36, y - 5 + losZ(n * 2 + k) * 10, 1.4, 'rgba(240,232,255,0.55)'); }
-    else trawaMorska(c, x, y, n);
-  }
-  // 2. Drobiazgi: korale, rozgwiazdy, muszle z perłą, kryształy, misy z koralem, ławki-muszle, kamyczki
-  const lista = [];
-  for (let n = 0; n < 1600 && lista.length < 14; n++) {
-    const x = losZ(n * 3.3 + 0.5) * M.szer, y = losZ(n * 7.9 + 0.2) * M.wys;
-    if (!naLadzie(x, y) || !naLadzie(x, y + 10) || !wolne(Math.floor(x / T), Math.floor(y / T), 1)) continue;
-    if (lista.some(q => Math.abs(q[0] - x) < 26 && Math.abs(q[1] - y) < 18)) continue;
-    lista.push([x, y, n]);
-  }
-  lista.sort((a, b) => a[1] - b[1]);
-  for (const [x, y, n] of lista) {
-    const r = losZ(n + 0.7);
-    if (r < 0.3) rysujKoral(c, x, y, n, 0.7 + losZ(n) * 0.4);
-    else if (r < 0.4) DEKO.rozgwiazda(c, x, y + 4, n);
-    else if (r < 0.52) muszlaZPerla(c, x, y);
-    else if (r < 0.62) krysztal(c, x, y, n);
-    else if (r < 0.72) trawaMorska(c, x, y, n);
-    else if (r < 0.8) misaKoral(c, x, y, n);
-    else if (r < 0.86) lawkaMuszla(c, x, y);
-    else if (r < 0.93) { kolo(c, x, y - 3, 6, '#4F4596'); kolo(c, x + 7, y - 2, 4.5, '#5E53A8'); DEKO.rozgwiazda(c, x - 1, y - 4, n); }
-    else { kolo(c, x, y - 3, 4, '#5A4FA8'); kolo(c, x + 5, y - 2, 3, '#6C61B8'); perla(c, x + 1, y - 7, 2.6); }
-  }
 }
 
 // mozaika z płytek ułożonych w koła (plac), lekko przezroczysta – tło dla dekoracji, nie konkuruje z ulicą
@@ -236,21 +117,24 @@ function rysujUlice(c, M) {
     c.strokeStyle = kol; c.lineWidth = w;
     for (const o of linie) { c.beginPath(); o.px.forEach((p, i) => i ? c.lineTo(p[0], p[1] + (dy || 0)) : c.moveTo(p[0], p[1] + (dy || 0))); c.stroke(); }
   };
-  obrys(UL_SZER + 14, 'rgba(22,14,66,0.55)', 4);  // ciemna obwódka – oddziela ulicę od tła
-  obrys(UL_SZER + 6, 'rgba(25,15,70,0.45)', 9);   // cień na skale
-  obrys(UL_SZER, '#B98D50', 5);                     // bok płyt
-  obrys(UL_SZER, '#F1C463');                        // złoty brzeg
-  obrys(UL_SZER - 7, '#FCE9CC');                    // kremowa nawierzchnia
-  obrys(UL_SZER - 17, 'rgba(255,250,240,0.55)');    // jaśniejszy środek
-  // romby i kropki wzdłuż ulicy
+  obrys(UL_SZER + 12, 'rgba(22,14,66,0.5)', 4);   // ciemna obwódka – oddziela ulicę od skały
+  obrys(UL_SZER + 6, 'rgba(25,15,70,0.4)', 9);    // cień na skale
+  obrys(UL_SZER, '#A8742A', 5);                     // bok płyt
+  obrys(UL_SZER, '#E2A63E');                        // ciemniejszy złoty brzeg
+  obrys(UL_SZER - 6, '#F5CD6C');                    // miodowa nawierzchnia
+  obrys(UL_SZER - 16, '#FADF96');                   // jaśniejszy środek
+  // drobne gwiazdki i kropki wzdłuż ulicy (jak na wzorze)
   for (const o of linie) {
-    for (let s = 14, n = 0; s < o.dl - 8; s += 13, n++) {
+    for (let s = 16, n = 0; s < o.dl - 8; s += 15, n++) {
       let i = 1; while (i < o.dlug.length - 1 && o.dlug[i] < s) i++;
       const p = o.px[i], q = o.px[i - 1], a = Math.atan2(p[1] - q[1], p[0] - q[0]);
-      if (naMoscieXY(M.dane, p[0], p[1]) && n % 2) continue;
       c.save(); c.translate(p[0], p[1]); c.rotate(a);
-      if (n % 2 === 0) { c.fillStyle = '#EEC488'; c.beginPath(); c.moveTo(-5, 0); c.lineTo(0, -3.6); c.lineTo(5, 0); c.lineTo(0, 3.6); c.closePath(); c.fill(); }
-      else { c.fillStyle = 'rgba(214,170,110,0.45)'; c.fillRect(-0.6, -UL_SZER / 2 + 4, 1.2, UL_SZER - 8); }
+      const bok = (n % 2 ? 1 : -1) * 6.5, gx = (n % 3) * 3 - 3;
+      if (n % 2 === 0) {
+        c.fillStyle = '#E3AA45'; c.beginPath();
+        for (let k = 0; k < 8; k++) { const r = k % 2 ? 1.1 : 3.4, t = k / 8 * Math.PI * 2; c.lineTo(gx + Math.cos(t) * r, bok + Math.sin(t) * r); }
+        c.fill();
+      } else kolo(c, gx, bok, 1.2, 'rgba(214,150,52,0.7)');
       c.restore();
     }
   }
@@ -326,6 +210,10 @@ function rysujPolaRuch(c, M, zajete) {
 // Głębia pod mapą: promienie światła, ławice rybek, meduzy, bąbelki (widać je tylko w przepaściach).
 function rysujGlebie(c, M) {
   c.save();
+  // świecąca turkusowa woda przy dole mapy (jak na wzorze)
+  const gd = c.createLinearGradient(0, M.wys * 0.55, 0, M.wys);
+  gd.addColorStop(0, 'rgba(40,200,220,0)'); gd.addColorStop(1, 'rgba(40,200,220,0.32)');
+  c.fillStyle = gd; c.fillRect(0, M.wys * 0.55, M.szer, M.wys * 0.45);
   for (let k = 0; k < 5; k++) {
     const x = 120 + k * 260 + Math.sin(czas * 0.2 + k) * 30, a = 0.05 + 0.03 * Math.sin(czas * 0.5 + k * 2);
     c.fillStyle = `rgba(190,240,255,${a})`;

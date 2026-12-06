@@ -129,19 +129,26 @@ function rysujKoral(c, x, y, n, s, palWlasna) {
   galaz(x, y, -Math.PI / 2 + 0.4, 9 * s, 4.4 * s, 1);
 }
 
-// Brama wejścia wrogów (z lewej): kamienny łuk z ciemnym tunelem, ulica z niego wychodzi.
+// Brama wejścia wrogów (lewy dół, jak na wzorze): dwa filary ze złotymi kulami i sztandarami z trójzębem,
+// ciemny tunel, nad łukiem wielka różowa muszla. Ulica wychodzi z tunelu (rysowana po bramie).
 function rysujBrame(c, M) {
-  const y = (M.dane.start[1] + 0.5) * T;
-  c.fillStyle = '#6E63BC'; rr(c, -20, y - 76, 60, 104, 8); c.fill();
-  c.fillStyle = '#B9AFEC'; rr(c, -20, y - 80, 58, 100, 8); c.fill();
-  c.fillStyle = '#E3DCFA'; rr(c, -20, y - 86, 64, 12, 5); c.fill();
-  c.fillStyle = '#1C1848'; c.beginPath(); c.moveTo(-20, y + 20); c.lineTo(-20, y - 28); c.arc(4, y - 28, 24, Math.PI, 0); c.lineTo(28, y + 20); c.fill();
-  c.strokeStyle = '#D8D0F7'; c.lineWidth = 4; c.beginPath(); c.arc(4, y - 28, 27, Math.PI, 0); c.stroke();
-  // złota gwiazda na zworniku
-  c.fillStyle = KOL.zloto; c.beginPath();
-  for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2 - Math.PI / 2, r = k % 2 ? 3.5 : 8; c.lineTo(4 + Math.cos(a) * r, y - 62 + Math.sin(a) * r); }
-  c.fill();
-  rysujKoral(c, 34, y - 84, 4, 0.9);
+  const x = (M.dane.start[0] + 2) * T, y = (M.dane.start[1] + 0.5) * T + 14;
+  cien(c, x, y, 62);
+  c.fillStyle = '#1C1848'; c.beginPath(); c.moveTo(x - 30, y); c.lineTo(x - 30, y - 50); c.arc(x, y - 50, 30, Math.PI, 0); c.lineTo(x + 30, y); c.fill();
+  c.strokeStyle = ARCH.sciana; c.lineWidth = 12; c.beginPath(); c.arc(x, y - 50, 36, Math.PI, 0); c.stroke();
+  c.strokeStyle = ARCH.scianaCien; c.lineWidth = 3; c.beginPath(); c.arc(x, y - 50, 31, Math.PI, 0); c.stroke();
+  for (const k of [-44, 44]) {
+    c.fillStyle = KAM.cien; rr(c, x + k - 14, y - 9, 28, 9, 2); c.fill();
+    bryla(c, x + k - 11, y - 76, x + k + 11, y - 9, 5);
+    gzyms(c, x + k - 14, x + k + 14, y - 76, false);
+    c.fillStyle = ARCH.sciana; rr(c, x + k - 8, y - 88, 16, 10, 2); c.fill();
+    kolo(c, x + k, y - 94, 6, KOL.zloto); kolo(c, x + k - 2, y - 96, 2, '#FFF3C4');
+    sztandarWiszacy(c, x + k, y - 70, 17, 40, 'trojzab');
+  }
+  c.fillStyle = ARCH.sciana; c.fillRect(x - 34, y - 92, 68, 8);
+  muszlaWachlarz(c, x, y - 86, 34);
+  perla(c, x, y - 92, 5);
+  kolo(c, x, y - 52, 4, KOL.zloto);
 }
 
 // Ciemne sylwetki wodorostów i korali na samym dole mapy (jak ramka na referencji).
