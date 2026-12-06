@@ -159,7 +159,6 @@ function tdSkyStatic(f) {
     rr(x - 18, y0, 6, y1 - y0 + 14, 3);
     ctx.fill();
   }
-  skyFallStatic(); // wodospad (28d)
   skyCloudBack(false); // kłęby gęstej chmury za drogą (28d)
   // mostki nad przerwami między wyspami: kremowy kamienny łuk pod drogą (28c – skyBridge)
   const gaps = skyRuns(S, (s) => s.gap);
@@ -186,6 +185,7 @@ function tdSkyStatic(f) {
     skySlabs(run, "butt");
   }
   for (const run of gaps) skyBridgePosts(run);
+  skyFallStatic(); // wodospad na wierzchu drogi – przykrywa końce płyt (28d)
   skyCloudBack(true); // kłęby chmury na przednim brzegu drogi (28d)
   for (const p of tdPads()) tdSkyPad(p.x, p.y);
   tdSkySea(false);

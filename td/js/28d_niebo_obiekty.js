@@ -45,8 +45,8 @@ function skyFallStatic() {
   for (const run of skyKind("b")) {
     const b = skyBox(run),
       x = (b.x0 + b.x1) / 2,
-      y0 = b.y0 + 4,
-      h = b.y1 - y0 + 6;
+      y0 = b.y0 - 8,
+      h = b.y1 - y0 + 10;
     ctx.fillStyle = "rgba(90,80,170,.18)"; // cień na skale za wodą
     rr(x - 15, y0 + 6, 36, h, 8);
     ctx.fill();
@@ -61,10 +61,10 @@ function skyFallStatic() {
     // falista piana tuż pod krawędzią
     ctx.fillStyle = SKY3.foam;
     ctx.beginPath();
-    ctx.moveTo(x - 17, y0 + 8);
-    ctx.lineTo(x + 17, y0 + 8);
-    ctx.lineTo(x + 17, y0 + 15);
-    for (let i = 0; i <= 6; i++) ctx.lineTo(x + 17 - (34 * i) / 6, y0 + 15 + (i % 2 ? 4 : 0));
+    ctx.moveTo(x - 17, y0 + 3);
+    ctx.lineTo(x + 17, y0 + 3);
+    ctx.lineTo(x + 17, y0 + 10);
+    for (let i = 0; i <= 6; i++) ctx.lineTo(x + 17 - (34 * i) / 6, y0 + 10 + (i % 2 ? 4 : 0));
     ctx.closePath();
     ctx.fill();
   }

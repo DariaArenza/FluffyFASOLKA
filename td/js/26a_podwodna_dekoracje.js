@@ -669,9 +669,11 @@ function tdGuard() {
   }
   ctx.save();
   ctx.translate(x + (scared ? 1.5 * Math.sin(40 * T) : 0), y + 2);
+  P.scared = scared;
   try {
     drawMouse();
   } catch (err) {}
+  P.scared = false;
   ctx.restore();
   Object.assign(P, saved);
   won = savedWon;

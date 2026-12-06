@@ -1,6 +1,6 @@
 // 00_baza.js — Little Bean Defense: płótno, skalowanie i zastępniki rzeczy, których silnik TD (skopiowany z Fasolki) używał z innych plików Fasolki.
 // Krok 2 planu (docs/td_podniebne_krolestwo.md): ekran poziomy 640×360, mapa przesuwana palcem (kamera TDcam w 26). Zapis w kluczach "lbd_…" – nigdy "fasolka_…".
-const GAME_VERSION = "lbd-0.2.1";
+const GAME_VERSION = "lbd-0.2.2";
 const $ = (id) => document.getElementById(id);
 var BI = 2,
   T = 0,
@@ -101,27 +101,96 @@ function drawCheese(x, y, s) {
   circ(4, 1, 1.2);
   ctx.restore();
 }
-// myszka-fasolka – tymczasowy prosty rysunek (biała fasolka bez konturu); P.x,P.y = lewy górny róg 24×22
+// Myszka-fasolka – pierwotny wygląd z Fasolki (drawMouse w js/13, BODY z js/06, oko i rumieniec z drawFace w js/28),
+// na razie w klasycznej białej skórce (MSKIN – kolory „biala” z js/21). Skórki będą wspólne z Fasolką, więc kształtu nie zmieniamy.
+// P.x, P.y = lewy górny róg 24×22.
+const BODY = new Path2D("M62 112 C62 84 86 76 104 86 C116 92 126 84 138 92 C156 102 152 134 120 134 L84 134 C70 134 62 126 62 112 Z"),
+  MSKIN = { body: "#F4F0E8", ear: "#E9E4DA", inner: "#F2B3C0", tail: "#E89AA9", feet: "#F2B3C0" };
+function mouseBlink() {
+  const t = Math.floor(T / 3.1),
+    l = T - 3.1 * t,
+    e = Math.abs((43758.5453 * Math.sin(12.9898 * t + 1)) % 1),
+    c = 0.3 + 2.4 * e;
+  return (l > c && l < c + 0.11) || (e > 0.68 && l > c + 0.22 && l < c + 0.32);
+}
 function drawMouse() {
-  const x = P.x + 12,
-    y = P.y + 13 - 3 * (P.joy || 0),
-    f = P.face || 1;
+  const t = MSKIN,
+    l = P.x + P.w / 2,
+    e = P.y + P.h,
+    i = won ? Math.abs(Math.sin(7 * T)) : 0,
+    a = won ? 0.8 : P.joy > 0 ? Math.sin((P.joy / 0.45) * Math.PI) : 0,
+    n = 4 * Math.sin(6 * T);
   ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(f, 1 - (P.sq || 0) * 0.3);
-  ctx.fillStyle = "rgba(90,80,140,.18)";
-  ell(0, 9, 11, 3);
-  ctx.fillStyle = "#F4EEF8";
-  ell(-5, -9, 5, 5.5);
-  ctx.fillStyle = "#FFFFFF";
-  ell(0, 0, 12, 10, -0.15);
-  ell(5, -9, 5.5, 6);
-  ctx.fillStyle = "#F7B9CC";
-  ell(5, -9, 3, 3.5);
-  ell(11.5, 0.5, 1.8, 1.5);
-  ctx.fillStyle = "#3B3550";
-  circ(6.5, -2, 1.6);
+  ctx.translate(l, e - 7 * i);
+  ctx.rotate(0.18 * a * P.face);
+  ctx.scale(0.34 * P.face * (1 + 0.18 * P.sq), 0.34 * (1 - 0.18 * P.sq));
+  ctx.translate(-106, -134);
+  // ogonek i łapki
+  ctx.strokeStyle = t.tail;
+  ctx.lineWidth = 7;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(66, 118);
+  ctx.quadraticCurveTo(34, 130 + n, 30, 108 + 0.5 * n);
+  ctx.quadraticCurveTo(28, 94, 42, 90 + n);
+  ctx.stroke();
+  ctx.fillStyle = t.feet;
+  ell(88, 135, 11, 6);
+  ell(124, 135, 11, 6);
+  const s = -9 * a;
+  // uszy i ciałko
+  ctx.fillStyle = t.ear;
+  circ(126, 70 + s, 19);
+  ctx.fillStyle = t.inner;
+  circ(126, 70 + s, 12);
+  ctx.fillStyle = t.body;
+  circ(98, 64 + s, 24);
+  ctx.fillStyle = t.inner;
+  circ(98, 64 + s, 15);
+  ctx.fillStyle = t.body;
+  ctx.fill(BODY);
+  // oko: radość – łuk, strach – duże oko, mrugnięcie – kreska, zwykle – kropka z błyskiem
+  const happy = a > 0.3;
+  ctx.fillStyle = ctx.strokeStyle = C.ink;
+  ctx.lineCap = "round";
+  if (happy) {
+    ctx.lineWidth = 3.2;
+    ctx.beginPath();
+    ctx.arc(134, 107, 5.5, Math.PI + 0.35, -0.35);
+    ctx.stroke();
+  } else if (P.scared) {
+    ctx.fillStyle = "#fff";
+    circ(134, 103, 7);
+    ctx.fillStyle = C.ink;
+    circ(135, 103, 3.6);
+    ctx.fillStyle = "#fff";
+    circ(136.2, 101.6, 1.2);
+    ctx.fillStyle = "#4A2E3E";
+    ell(146, 124, 2.6, 3.2);
+  } else if (mouseBlink()) {
+    rr(129, 103, 11, 3, 1.5);
+    ctx.fill();
+  } else {
+    circ(134, 104, 5.5);
+    ctx.fillStyle = "#fff";
+    circ(135.8, 102.2, 1.8);
+  }
+  ctx.fillStyle = happy ? "#F4A3B8" : "#F7C6CF";
+  circ(128, 117, happy ? 5.5 : 4.5);
+  ctx.fillStyle = "#E8798F"; // nosek
+  circ(151, 113, 5);
   ctx.restore();
+  if (P.shield) {
+    ctx.strokeStyle = `rgba(159,227,247,${0.45 + 0.2 * Math.sin(4 * T)})`;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.ellipse(l, e - 13, 19, 17, 0, 0, 6.283);
+    ctx.stroke();
+  }
+  if (P.inv > 0 && Math.sin(30 * T) > 0) {
+    ctx.fillStyle = "rgba(159,227,247,.35)";
+    circ(l, e - 12, 18);
+  }
 }
 // wiewiórka-nurek w menu budowy (w Fasolce sqNew z js/16) – tu myszka
 function sqNew(x, y) {
