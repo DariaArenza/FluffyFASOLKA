@@ -72,8 +72,15 @@ function skyIsles() {
     list = L.sky.isles.map((G) => Object.assign({}, G)),
     vert = []; // pionowe odcinki trasy (schody, wodospad) – bez pnączy pod nimi
   for (let i = 1; i < L.A.length; i++) if (L.A[i][2] === "s" || L.A[i][2] === "b") vert.push(L.A[i][0]);
+  // wysepki pod kręgi: różna wielkość, niektóre z garbem z boku, co druga cieplejsza
   for (const [x, y] of L.pads)
-    if (!list.some((G) => G.g.some((sh) => skyInShape(sh, x, y)))) list.push({ g: [["e", x, y + 1, 27, 14]], face: 11, cone: 30, small: 1 });
+    if (!list.some((G) => G.g.some((sh) => skyInShape(sh, x, y)))) {
+      const rx = 24 + 8 * r(),
+        g = [["e", x, y + 1, rx, 12.5 + 3 * r()]],
+        side = r() < 0.5 ? -1 : 1;
+      if (r() < 0.5) g.push(["e", x + side * (rx - 4), y + 3 + 3 * r(), 9 + 5 * r(), 7 + 2 * r()]);
+      list.push({ g, face: 9 + 5 * r(), cone: 24 + 14 * r(), small: 1, pal: r() < 0.5 ? 1 : 0 });
+    }
   for (const G of list) {
     G.x0 = Math.min(...G.g.map((sh) => (sh[0] === "e" ? sh[1] - sh[3] : sh[1])));
     G.x1 = Math.max(...G.g.map((sh) => (sh[0] === "e" ? sh[1] + sh[3] : sh[1] + sh[3])));
@@ -165,7 +172,12 @@ function skyLobePath(G, l, part) {
   ctx.closePath();
 }
 function tdSkyIsle(G) {
-  const face = G.face;
+  const face = G.face,
+    v = G.pal ? "2" : "", // odcień trawy
+    gr = SKY["grass" + v],
+    grL = SKY["grassL" + v],
+    grM = SKY["grassM" + v],
+    grD = SKY["grassD" + v];
   // bryły pod spodem
   for (const l of G.lobes) {
     ctx.fillStyle = SKY.rockD;
@@ -216,7 +228,7 @@ function tdSkyIsle(G) {
   }
   for (const v of G.vines) skyVine(v.x, skyBot(G, v.x) + face - 4, v.l, v.ph);
   // trawa zwisająca na ścianę: nierówne fale i pojedyncze źdźbła
-  ctx.fillStyle = SKY.grassD;
+  ctx.fillStyle = grD;
   skyGroupPath(G, 4);
   ctx.fill();
   for (const p of G.lip) {
@@ -233,7 +245,7 @@ function tdSkyIsle(G) {
     }
   }
   // sterczące źdźbła na tylnym brzegu
-  ctx.fillStyle = SKY.grass;
+  ctx.fillStyle = gr;
   for (const p of G.back) {
     const t = skyTop(G, p.x);
     if (t === Infinity) continue;
@@ -251,10 +263,10 @@ function tdSkyIsle(G) {
   skyGroupPath(G, 0);
   ctx.clip();
   for (const p of G.patch) {
-    ctx.fillStyle = p.c ? SKY.grassL : SKY.grassM;
+    ctx.fillStyle = p.c ? grL : grM;
     ell(p.x, p.y, p.rx, p.ry);
   }
-  for (const t of G.tuft) skyTuft(t.x, t.y, t.s, t.c ? SKY.grassD : SKY.grassM);
+  for (const t of G.tuft) skyTuft(t.x, t.y, t.s, t.c ? grD : grM);
   ctx.fillStyle = SKY.grassS;
   for (const d of G.dot) circ(d.x, d.y, 0.9);
   ctx.restore();

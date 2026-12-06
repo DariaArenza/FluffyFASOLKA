@@ -66,11 +66,18 @@ const TD_LEVELS = [
     // wyspy (28b): g – kształty wierzchu: ["r", x, y, szer, wys] zaokrąglony prostokąt, ["e", x, y, rx, ry] elipsa;
     // face – wysokość ściany skały, cone – długość skalnych sopli pod spodem. Wysepki pod kręgi poza wyspami dokłada 28b.
     sky: {
+      // kilka osobnych wysp różnej wielkości i kształtu (droga przechodzi nad przerwami po kamiennych przęsłach – 28c);
+      // pal: 1 – trochę cieplejsza trawa
       isles: [
-        { g: [["r", 100, 124, 770, 54], ["e", 300, 72, 70, 68]], face: 22, cone: 54 },
-        { g: [["r", -60, 258, 236, 62]], face: 22, cone: 44 },
-        { g: [["r", 268, 264, 600, 54]], face: 22, cone: 50 },
-        { g: [["r", 268, 434, 760, 56], ["e", 560, 382, 70, 68]], face: 22, cone: 50 },
+        { g: [["r", 100, 122, 250, 58], ["e", 300, 72, 70, 68], ["e", 190, 176, 46, 12]], face: 24, cone: 58 },
+        { g: [["r", 404, 128, 196, 48], ["e", 480, 130, 52, 16], ["e", 560, 170, 40, 12]], face: 20, cone: 42, pal: 1 },
+        { g: [["r", 652, 118, 220, 62], ["e", 712, 176, 44, 12], ["e", 830, 122, 48, 18]], face: 27, cone: 64 },
+        { g: [["r", -60, 258, 236, 62], ["e", 60, 316, 60, 12]], face: 22, cone: 46, pal: 1 },
+        { g: [["r", 268, 262, 220, 56], ["e", 330, 314, 50, 12]], face: 22, cone: 48 },
+        { g: [["r", 552, 266, 316, 50], ["e", 700, 268, 70, 16], ["e", 800, 312, 52, 12]], face: 19, cone: 52, pal: 1 },
+        { g: [["r", 268, 436, 186, 52], ["e", 330, 484, 46, 10]], face: 22, cone: 42, pal: 1 },
+        { g: [["r", 496, 438, 250, 48], ["e", 560, 382, 70, 68]], face: 24, cone: 54 },
+        { g: [["r", 792, 428, 240, 64], ["e", 905, 430, 60, 18]], face: 27, cone: 46, pal: 1 },
       ],
     },
     algae: [],

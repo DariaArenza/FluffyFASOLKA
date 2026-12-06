@@ -26,7 +26,15 @@ function skyRoad() {
   // poszerzenie mostka o 10 px w obie strony
   const br = S.filter((s) => s.br).map((s) => s.d);
   for (const s of S) if (!s.br && br.some((d0) => Math.abs(d0 - s.d) < 6)) s.br = 2;
+  // przerwa między wyspami: pod drogą nie ma wyspy (schodów i wodospadu nie liczymy) – tam kamienne przęsło
+  const isl = skyIsles();
+  for (const s of S) s.gap = s.k !== "s" && s.k !== "b" && !isl.some((G) => G.g.some((sh) => skyOnShape(sh, s.x, s.y + 6)));
   return (TD.skyR = S);
+}
+// Czy punkt leży na wierzchu kształtu wyspy (bez marginesu)
+function skyOnShape(sh, x, y) {
+  if (sh[0] === "e") return ((x - sh[1]) / sh[3]) ** 2 + ((y - sh[2]) / sh[4]) ** 2 < 1;
+  return x >= sh[1] && x <= sh[1] + sh[3] && y >= sh[2] && y <= sh[2] + sh[4];
 }
 // Kawałki trasy: kolejne próbki spełniające warunek
 function skyRuns(S, ok) {
@@ -158,6 +166,21 @@ function tdSkyStatic(f) {
       y0 = Math.min(...run.map((s) => s.y)),
       y1 = Math.max(...run.map((s) => s.y));
     rr(x - 13, y0 - 4, 26, y1 - y0 + 8, 10);
+    ctx.fill();
+  }
+  // kamienne przęsła nad przerwami między wyspami: belka pod drogą i mały skalny klin pod środkiem
+  for (const run of skyRuns(S, (s) => s.gap)) {
+    skyStroke(run, 30, SKY.rockDD, 11, "butt");
+    skyStroke(run, 30, SKY.rockD, 7, "butt");
+    skyStroke(run, 30, SKY.rock, 4, "butt");
+    const c = run[run.length >> 1],
+      w = Math.min(14, 3 + run.length);
+    ctx.fillStyle = SKY.rockDD;
+    ctx.beginPath();
+    ctx.moveTo(c.x - w, c.y + 22);
+    ctx.quadraticCurveTo(c.x - w * 0.3, c.y + 30, c.x, c.y + 34);
+    ctx.quadraticCurveTo(c.x + w * 0.3, c.y + 30, c.x + w, c.y + 22);
+    ctx.closePath();
     ctx.fill();
   }
   // droga: cień, płyty, strzałki

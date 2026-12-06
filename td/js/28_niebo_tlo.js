@@ -12,6 +12,11 @@ const SKY = {
   grassL: "#B8E486", // jaśniejsze plamy trawy
   grassM: "#93CE5F", // ciemniejsze plamy i kępki
   grassS: "#D2EFA6", // drobinki
+  // cieplejsza trawa (wyspy z pal: 1 i co druga wysepka) – te same nazwy z końcówką 2
+  grass2: "#AEDB69",
+  grassL2: "#C4E686",
+  grassM2: "#9DD25F",
+  grassD2: "#8BC157",
   grassD: "#83C15A",
   grassDD: "#6DAA4B",
   rock: "#A99CE3",
