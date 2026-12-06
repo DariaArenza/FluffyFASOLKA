@@ -19,10 +19,10 @@ const SKY = {
   grassD2: "#8BC157",
   grassD: "#83C15A",
   grassDD: "#6DAA4B",
-  rock: "#A2A6DE", // skała – chłodna szaroniebieska lawenda, jak skały na obrazie tła
-  rockL: "#BEC2EE",
-  rockD: "#868BCB",
-  rockDD: "#6E71B5",
+  rock: "#55519A", // skała – kolory Lawendowej wieży Fasolki (C.rock, C.rockL, C.rockD w js/00)
+  rockL: "#6662AE",
+  rockD: "#48448A",
+  rockDD: "#3E3A7A",
   vine: "#78BC54",
   vineL: "#98D06C",
   road: "#F5EDDF",

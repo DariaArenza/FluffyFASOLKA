@@ -90,23 +90,26 @@ function skyIsles() {
       area = span * (G.front - G.y0);
     // skalne bryły pod spodem: najgłębsze pod środkiem wyspy
     if (!G.small && !G.thick) (G.face = Math.round(G.face * 1.45)), (G.thick = 1); // grubsza kamienna ściana, płytsze bryły
-    // jedna wspólna skalna bryła pod całą wyspą: spód z kilku „sopli”, najgłębszy blisko środka
+    // skała jak w Lawendowej wieży Fasolki (prepPlat w js/05): spód zębaty – wierzchołki co ~13 px, na przemian głębokie
+    // i płytkie, najgłębiej pod środkiem; szczeliny-płytki (cracks) w górnej części
     const def = [];
-    for (let x = G.x0 + 3; x <= G.x1 - 3; x += 3) if (skyBot(G, x) > -Infinity) def.push(x);
-    G.prof = [];
+    for (let x = G.x0 + 2; x <= G.x1 - 2; x += 2) if (skyBot(G, x) > -Infinity) def.push(x);
+    G.bot = [];
+    G.cracks = [];
     if (def.length > 2) {
       const xs = def[0],
         xe = def[def.length - 1],
-        n = Math.max(2, Math.round((xe - xs) / 62)),
-        deep = 1 + Math.floor(r() * (n - 1));
-      G.prof.push({ x: xs, d: 0 });
-      for (let i = 1; i < n; i++) {
-        let x = xs + ((xe - xs) * (i + 0.3 * (r() - 0.5))) / n;
-        x = def.reduce((a, b) => (Math.abs(b - x) < Math.abs(a - x) ? b : a));
-        const f = Math.sin((Math.PI * i) / n);
-        G.prof.push({ x, d: G.cone * (i === deep ? 1 : 0.35 + 0.45 * f * (0.7 + 0.3 * r())) });
+        w = xe - xs,
+        c = Math.max(4, Math.round(w / 13)),
+        o = Math.min(18 + 0.22 * w, G.cone * 1.15);
+      G.depth = o;
+      for (let i = 0; i <= c; i++) {
+        const f = i / c,
+          a = Math.pow(Math.sin(Math.PI * f), 0.75) * o,
+          x = def.reduce((p, q) => (Math.abs(q - xs - w * f) < Math.abs(p - xs - w * f) ? q : p));
+        G.bot.push({ x, d: a * (i % 2 ? 0.72 + 0.28 * r() : 0.42 + 0.2 * r()) });
       }
-      G.prof.push({ x: xe, d: 0 });
+      for (let i = 0; i < w / 30; i++) G.cracks.push({ x: xs + 10 + r() * (w - 30), dy: 8 + r() * o * 0.35, w: 8 + 10 * r() });
     }
     // faktura trawy
     G.patch = [];
@@ -151,85 +154,49 @@ function skyIsles() {
 function skyFaceBot(G, x) {
   return skyBot(G, x) + G.face - 1;
 }
-// Skalna bryła pod wyspą – przerysowana ze skał na obrazie tła (td/img/tlo_niebo.webp): jedna bryła od trawy w dół,
-// pionowe słupy-ścianki (jak bazalt), dół zwęża się kanciasto do czubków (wierzchołki G.prof). Ścianka, której spód opada
-// w prawo – jasna (lewa strona czubka), wznosi się – ciemna; w jasnych wąski jaśniejszy słup. Rogi lekko stępione.
-function skyRockPts(G) {
-  const P = G.prof,
-    fb = (x) => skyFaceBot(G, x),
-    pts = [[P[0].x, fb(P[0].x)]];
-  for (let i = 1; i < P.length - 1; i++) {
-    const L = P[i - 1],
-      c = P[i],
-      mx = (L.x + c.x) / 2;
-    if (i > 1) pts.push([mx, fb(mx) + 0.4 * Math.min(L.d, c.d)]); // wcięcie między czubkami
-    // czubek: krótki płaski spód zamiast igły
-    pts.push([c.x - 7, fb(c.x) + c.d * 0.85], [c.x + 5, fb(c.x) + c.d * 0.8]);
-  }
-  const e = P[P.length - 1];
-  pts.push([e.x, fb(e.x)]);
-  return pts;
-}
-// Obrys całej bryły (górą po ścianie, dołem po kanciastych czubkach), przesunięty o ox, oy
-function skyRockPath(G, pts, ox, oy) {
+// Skalna bryła pod wyspą – styl skopiowany z Lawendowej wieży Fasolki (drawIsle w js/12): jedna bryła od trawy do zębatego
+// spodu (G.bot), jasna ścianka po lewej (ok. 30% szerokości), ciemne szczeliny-płytki. Kolory jak C.rock/rockL/rockD Fasolki.
+function skyRockMass(G) {
+  const B = G.bot;
+  if (!B || B.length < 3) return;
+  const fb = (x) => skyFaceBot(G, x),
+    top = (x) => skyBot(G, x);
+  ctx.fillStyle = SKY.rock;
   ctx.beginPath();
   let first = true;
-  for (let x = pts[0][0]; x <= pts[pts.length - 1][0]; x += 3) {
-    const y = skyBot(G, x);
+  for (let x = B[0].x; x <= B[B.length - 1].x; x += 2) {
+    const y = top(x);
     if (y === -Infinity) continue;
-    first ? ctx.moveTo(x + ox, y + 3 + oy) : ctx.lineTo(x + ox, y + 3 + oy);
+    first ? ctx.moveTo(x, y + 2) : ctx.lineTo(x, y + 2);
     first = false;
   }
-  for (let i = pts.length - 1; i >= 0; i--) ctx.lineTo(pts[i][0] + ox, pts[i][1] + oy);
+  for (let i = B.length - 1; i >= 0; i--) ctx.lineTo(B[i].x, fb(B[i].x) + B[i].d);
   ctx.closePath();
-}
-function skyRockMass(G) {
-  const P = G.prof;
-  if (!P || P.length < 3) return;
-  const pts = skyRockPts(G);
-  ctx.lineJoin = "round";
-  ctx.lineWidth = 5; // stępione rogi
-  // jednolita bryła: ciemny brzeg od dołu i z prawej, reszta w jednym kolorze (bez pasków)
-  ctx.fillStyle = ctx.strokeStyle = SKY.rockD;
-  skyRockPath(G, pts, 0, 0);
   ctx.fill();
-  ctx.stroke();
-  ctx.save();
-  skyRockPath(G, pts, 0, 0);
-  ctx.clip();
-  ctx.fillStyle = ctx.strokeStyle = SKY.rock;
-  skyRockPath(G, pts, -5, -8);
-  ctx.fill();
-  ctx.stroke();
-  // wtopione płaskie kamienie: poziome zaokrąglone płytki w rzędach (jak cegiełki, z przesunięciem),
-  // ciemniejsze i co któraś jaśniejsza – wzór ze skał od użytkowniczki
-  const ymax = Math.max(...pts.map((p) => p[1]));
-  for (let row = 0, y = skyBot(G, (G.x0 + G.x1) / 2) + 12; y < ymax - 4; y += 11, row++)
-    for (let x = G.x0 + 6 + (row % 2) * 13, k = 0; x < G.x1 - 8; x += 26, k++) {
-      const h = (row * 31 + k * 17 + Math.round(G.x0)) % 7;
-      if (h > 3) continue;
-      const w = 10 + ((h * 5) % 9),
-        top = skyBot(G, x + w / 2);
-      if (top === -Infinity || y < top + 8) continue;
-      ctx.fillStyle = h === 1 ? SKY.rockL : SKY.rockD;
-      rr(x, y + (k % 2), w, 4.6, 2.3);
-      ctx.fill();
-    }
-  // kilka rys: od czubka ukośnie w górę (jedna na czubek, nie wszędzie)
-  ctx.strokeStyle = SKY.rockD;
-  ctx.lineWidth = 1.4;
-  ctx.lineCap = "round";
-  for (let i = 1; i < P.length - 1; i++) {
-    if (i % 2 === 0 || P[i].d < 20) continue;
-    const x = P[i].x,
-      fb = skyFaceBot(G, x);
-    ctx.beginPath();
-    ctx.moveTo(x - 4, fb + P[i].d * 0.72);
-    ctx.lineTo(x - 7, fb + P[i].d * 0.45);
-    ctx.lineTo(x - 4, fb + P[i].d * 0.25);
-    ctx.stroke();
+  // jasna lewa ścianka
+  const e = Math.max(1, Math.floor(0.3 * B.length)),
+    xe = B[e].x;
+  ctx.fillStyle = SKY.rockL;
+  ctx.beginPath();
+  first = true;
+  for (let x = B[0].x + 2; x <= xe; x += 2) {
+    const y = top(x);
+    if (y === -Infinity) continue;
+    first ? ctx.moveTo(x, y + 6) : ctx.lineTo(x, y + 6);
+    first = false;
   }
-  ctx.restore();
+  ctx.lineTo(xe - 4, fb(xe) + B[e].d - 6);
+  for (let i = e - 1; i >= 0; i--) ctx.lineTo(B[i].x + (i ? 0 : 2), fb(B[i].x) + B[i].d - (i ? 3 : 0));
+  ctx.closePath();
+  ctx.fill();
+  // szczeliny
+  ctx.fillStyle = SKY.rockD;
+  for (const c of G.cracks) {
+    const y = top(c.x + c.w / 2);
+    if (y === -Infinity) continue;
+    rr(c.x, y + G.face * 0.5 + c.dy, c.w, 5, 2.5);
+    ctx.fill();
+  }
 }
 function tdSkyIsle(G) {
   const face = G.face,
