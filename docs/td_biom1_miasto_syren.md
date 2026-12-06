@@ -1,0 +1,257 @@
+# Little Bean Defense – Biom 1: Miasto Syren (rozpiska)
+
+Stan na 6.12.2026 (wersja 2: po referencjach graficznych i sugestiach). **Propozycja do uwag** – liczby są startowe, sprawdzimy je symulacją. Ogólne ustalenia gry: `docs/projekt_nowy_td.md`.
+
+## 1. Klimat i fabuła w jednym zdaniu
+Podwodne miasto z muszli, korali i pereł. Ciemna **Mętna Ławica** (kraby-rabusie, mątwy, homary) chce dostać się do **Perłowego Skarbca** pod pałacem syren. Fasolka, mysia dowódczyni w bańce-hełmie, pomaga syrenom bronić miasta.
+
+**Wygląd – według referencji użytkowniczki (6.12.2026), robimy jak najbliżej nich.** Pliki: `docs/ref_miasto_syren/`.
+
+| Plik | Co pokazuje |
+|---|---|
+| `mapa_szkic_granat.webp` | układ mapy: ulica, zwrotnica-wir, mostki, perłowe pola, pałac |
+| `mapa_z_wiezami_granat.webp` | **główny wzór**: mapa z wieżami, wrogami i Fasolką |
+| `mapa_z_wiezami_turkus.webp` | ten sam układ w jaśniejszej, turkusowej palecie |
+| `wieze.webp` | 5 wież na postumentach (poziom 1) |
+| `dekoracje_i_wrogowie.webp` | dekoracje (górny rząd) i wrogowie (dolny rząd) |
+
+Co wynika z referencji:
+- **Paleta: bez sztywnych ograniczeń, byle był podwodny klimat** – woda, światło z góry, głębia. Na start według referencji: granat i fiolet albo turkus (woda, skały), lawenda i masa perłowa (budynki), róż i fiolet (korale), złoto (zdobienia, latarnie). Każda mapa może mieć trochę inny nastrój.
+- **Ulica kremowa** z obwódką (złotą albo niebieską), zawsze najjaśniejsza rzecz na mapie. Wrogowie idą po niej, więc są dobrze widoczni.
+- **Pola pod wieże:** okrągłe perłowe krążki na skalnych słupach. Postawiona wieża stoi na **złoto-lawendowym postumencie**.
+- **Zwrotnica:** niebieski wir na skrzyżowaniu ze strzałkami pokazującymi kierunek.
+- **Pałac:** po prawej, z ogromną muszlą i perłą nad wejściem – to **Koncha Pałacowa**. Obok posągi syren i schody.
+- **Fasolka:** biała myszka w bańce-hełmie z czerwoną peleryną, stoi przy pałacu.
+- Dekoracje: domki z kopułami, mostki nad przepaściami, wodospady, targ z perłami, latarnie z perłą, sztandary z trójzębem, łuki, beczki, kelp, ławice rybek w tle. Wszystko poza ulicą.
+- Flat-lay, ostro, widok 3/4, miękkie kształty bez grubych konturów.
+- **Technicznie – jak w Podwodnej twierdzy w Fasolce:** bez grafika. Użytkowniczka robi referencje, my się nimi inspirujemy i **rysujemy w kodzie** mapy, wieże, wrogów, wir i Konchę (płasko). Pod spód idzie malowane tło (wymiary: punkt 1a). Trasę i pola ustawiamy w kodzie.
+
+### 1a. Tła map – wymiary
+- Tło to **sama sceneria bez ulicy i perłowych pól** (budynki w tle, skały, korale, wodospady, światło z góry) – ulicę, pola i wieże rysuje kod na wierzchu. Środek wysokości, gdzie biegną ulice, spokojniejszy.
+- Tło leży pod spodem w ok. 35% krycia i przesuwa się **o połowę wolniej niż mapa** (paralaksa – daje głębię), więc jest węższe niż mapa:
+
+| Mapa | Szerokość mapy | Wymiary tła |
+|---|---|---|
+| 3 ekrany (mapy 1, 2) | 1920 px | **2560×720** |
+| 3,5 ekranu (mapa 3) | 2240 px | **2880×720** |
+| 4 ekrany (mapy 4, 5) | 2560 px | **3200×720** |
+
+- WebP, jakość 60–70, bez przezroczystości, bez ziarna i drobnego szumu (źle się kompresuje); cel ok. 100–200 KB na plik. Lewa i prawa krawędź nie muszą do siebie pasować (tło się nie zapętla).
+- Nazwy: `td/img/tlo_syreny_1.webp` … `tlo_syreny_5.webp`.
+
+## 2. Plansza – założenia
+- Ekran 640×360 (poziomo). **Pole = 32×32 px** → ekran ma 20×11 pól.
+- Mapa ma 3–4 ekrany szerokości (60–80 pól), przesuwana palcem. U dołu pasek-minimapa, na krawędziach znaczniki wrogów poza widokiem.
+- Wrogowie wchodzą z lewej (morze), baza – **Perłowy Skarbiec** – jest po prawej. Gracz ma **20 serduszek**; każdy wróg, który dojdzie, zabiera 1 (duzi 2–5).
+- Waluta na mapie: **perły** (za wrogów + premia za falę). Wieżę stawia się stuknięciem w wolne perłowe pole.
+- **Zwrotnice = prądy morskie.** Na rozwidleniu wir-strzałka; stuknięcie przestawia odnogę. Zmiana działa na wrogów, którzy jeszcze nie minęli zwrotnicy. Krótka przerwa 1 s między przestawieniami (żeby nie „klikać w kółko”).
+
+## 3. Wieże (5)
+Każda ma **3 poziomy** (lepsze liczby + zmiana wyglądu) i **jedną wyraźną zasadę**. Zasięg w polach.
+
+| # | Wieża | Rola | Zasada | Koszt | Zasięg | Obrażenia / działanie |
+|---|---|---|---|---|---|---|
+| 1 | **Harpunnica Nautilusa** – muszla nautilusa z kuszą | pojedynczy cel | Celuje w wroga **najdalej na trasie**. Strzał przebija pancerz w połowie. | 50 | 3,5 | 14 co 1,0 s |
+| 2 | **Perłowa Armatka** – ostryga, która strzela perłą | obszarowa | Perła pęka i rani wszystko w kręgu 1 pola. Wolna, nie trafi szybkich szprotek, jeśli są pojedynczo. | 80 | 3 | 18 obszarowo co 2,2 s |
+| 3 | **Harfa Syren** – mała harfa z koralowym łukiem | spowalniająca | Ciągła melodia: wrogowie w kręgu idą **o 35% wolniej**. Sama nie zadaje obrażeń. | 60 | 2 | spowolnienie 35% (poz. 3: 50%) |
+| 4 | **Ukwiał Parzący** – kolorowy ukwiał | specjalna: pułapka | Jedyna wieża stawiana **na ścieżce** (na specjalnych płytkach przy ulicy). Parzy każdego, kto przez nią przejdzie. Nie blokuje drogi. | 40 | 0 (na polu) | 6 co 0,5 s każdemu na polu |
+| 5 | **Małżowa Ferma** – kosz z małżami i perłami | specjalna: ekonomia | Nie atakuje. Po każdej fali daje perły. Im wcześniej postawiona, tym więcej zarobi. | 70 | – | +15 pereł / falę (poz. 3: +35) |
+
+Ulepszenie: poziom 2 = 70% ceny wieży, poziom 3 = 120%. Sprzedaż zwraca 70%.
+
+Ukwiał na referencji stoi na postumencie tuż przy ulicy – tak zostaje: **płytka ukwiału dotyka ulicy**, a ukwiał parzy wrogów na sąsiednim odcinku ulicy.
+
+### Kombinacje wież (z sugestii użytkowniczki)
+Kombinacje działają **przez stan wroga**, a nie przez stawianie wież obok siebie – dzięki temu łatwo je zrozumieć: wróg ma ikonkę stanu, a inna wieża zadaje mu więcej.
+
+| Kombinacja | Działanie |
+|---|---|
+| Harfa → Armatka | wróg **zauroczony** melodią (nutka nad głową) dostaje +30% od wybuchów perły |
+| Ukwiał → Harpunnica | wróg **oparzony** (różowa iskra, 2 s) dostaje +30% od harpuna |
+| Harfa + Harfa | melodie się nakładają: spowolnienie do 55% (zwykle liczy się tylko najsilniejsza) |
+| Ferma + dowolna wieża | wróg pokonany w zasięgu Fermy daje +1 perłę |
+
+Kombinacje pokazujemy w opisie wieży i w krótkiej podpowiedzi, gdy pierwszy raz zadziałają.
+
+**Rezerwa (gdyby któraś nie działała):** *Bańkownica* – zamyka wroga w bańce na 2 s, potem bańka cofa go o 1 pole (nie działa na dużych).
+
+## 4. Mechaniki terenu: prądy i pieśni syren
+Tożsamość biomu: **gracz nie tylko stawia wieże, ale kieruje trasą wrogów (prądy) i wybiera moment pieśni (Koncha).** Więcej mechanik w tym biomie nie dodajemy.
+
+### 4a. Prądy morskie
+- **Zwrotnice** (wir ze strzałkami) – jak w punkcie 2.
+- **Pasy prądu** (od mapy 3): odcinki ulicy z widocznymi smugami wody i strzałkami. Prąd „z drogą” przyspiesza wrogów o 40%, prąd „pod drogę” na zakręcie spowalnia o 30%. Zwrotnicą wybierasz, czy wrogowie pójdą szybką krótką drogą, czy wolną.
+- Duzi wrogowie mogą zablokować zwrotnicę (Kapitan Homar).
+- Wróg płynący pod prąd – zostawiamy na następne podwodne biomy.
+
+### 4b. Koncha Pałacowa i trzy pieśni
+- Wielka muszla nad wejściem do pałacu **ładuje się 25 s**, potem świeci. Stuknięcie = pieśń.
+- **Wybór w trakcie gry:** gdy Koncha świeci, stuknięcie rozkłada wachlarz z odblokowanymi pieśniami (1–3 muszelki), drugie stuknięcie wybiera pieśń. Po pieśni Koncha ładuje się od nowa.
+
+| Pieśń | Działanie | Odblokowanie |
+|---|---|---|
+| **Pieśń Przypływu** | fala płynie od pałacu ulicami: każdy wróg stoi 1,5 s zauroczony i cofa się o 1 pole; duzi tylko zwalniają | mapa 2 |
+| **Pieśń Ukojenia** | wszyscy wrogowie na ekranie idą o połowę wolniej przez 5 s (i są „zauroczeni” – kombinacja z Armatką) | mapa 3 |
+| **Pieśń Rozbicia** | gracz stuka w miejsce na ulicy: perłowy wybuch zadaje duże obrażenia na odcinku 3 pól | po pokonaniu Homara (do gry na nowo i na trudniejszych poziomach) |
+
+### 4c. Drobne zdarzenia podczas fal (z sugestii)
+- **Zagubiona perła** (od mapy 1): niektóre Krabiki niosą worek (jak na referencji). Pokonany przed połową trasy upuszcza 10 pereł; jeśli dojdzie dalej, worek przepada.
+- **Niespodziewany przypływ** (od mapy 4): na kilka sekund jeden odcinek ulicy staje się pasem prądu – mapa ostrzega 3 s wcześniej.
+- **Kwitnący koral** – odkładamy na później (wymaga, żeby wrogowie coś niszczyli, a tego w biomie nie ma).
+
+## 5. Wrogowie – Mętna Ławica
+Każdy ma jedną zasadę. Życie i szybkość względem Krabika (= 1).
+
+| # | Wróg | Życie | Szybkość | Zasada | Od mapy |
+|---|---|---|---|---|---|
+| 1 | **Krabik Zbieracz** | 1 (40) | 1 | Zwykły, idzie bokiem. | 1 |
+| 2 | **Szprotki** (ławica 5 rybek) | 0,3 każda | 1,8 | Szybkie, zawsze w grupie. | 1 |
+| 3 | **Jeżowiec Toczący** | 3 | 0,6 | Kolce: **odporny na spowolnienie** w połowie. | 1 |
+| 4 | **Meduza Dryfka** | 1,5 | 0,8 | Po śmierci dzieli się na **2 małe meduzki**. | 2 |
+| 5 | **Mątwa Atramentowa** | 1,5 | 1,1 | Trafiona pierwszy raz puszcza chmurę atramentu: wieże w kręgu 1,5 pola **nie strzelają 2 s**. | 3 |
+| 6 | **Krab Pustelnik** | 2,5 | 0,7 → 1,5 | Ma muszlę: dopóki jej nie rozbijesz (pierwsze 40% życia), dostaje połowę obrażeń. Bez muszli biegnie szybko. | 3 |
+| 7 | **Rozdymka** | 4 | 0,7 | Po mocnym trafieniu nadyma się na 3 s: obrażenia o połowę mniejsze, ale idzie jeszcze wolniej. | 4 |
+| 8 | **Ośmiorniczka Sanitariuszka** | 1,5 | 0,9 | Co 3 s leczy wrogów obok siebie. Dobrze ją zdjąć pierwszą. | 4 |
+| B | **Kapitan Homar** (boss) | 60 | 0,5 | Co 12 s **zaciska szczypce na najbliższej zwrotnicy** – nie da się jej przestawić przez 8 s. Na 50% życia wzywa ławicę szprotek. Zabiera 5 serduszek. | 5 |
+
+Wygląd wrogów – według `dekoracje_i_wrogowie.webp` i mapy z wieżami: krągłe sylwetki, głównie fioletowe, z groźnymi żółtymi oczami; rabusie mają czarną opaskę na oczach.
+
+| Wróg | Referencja |
+|---|---|
+| Krabik Zbieracz | pomarańczowy krab w opasce z workiem (mapa z wieżami) |
+| Szprotki | niebieskie rybki – pojedyncza i ławica |
+| Jeżowiec Toczący | fioletowy jeżowiec |
+| Meduza Dryfka | różowa meduza (do dorysowania: 2 małe meduzki) |
+| Mątwa Atramentowa | fioletowa kałamarnica (do dorysowania: chmura atramentu) |
+| Krab Pustelnik | pomarańczowy krab w opasce w muszli (do dorysowania: bez muszli) |
+| Kapitan Homar | fioletowy homar w koronie z rozgwiazdy |
+| Rozdymka, Ośmiorniczka | **brak referencji** – do narysowania |
+
+## 6. Pięć map (szkice)
+Legenda szkiców (1 znak = 2 pola w poziomie, 1 pole w pionie, 11 wierszy = wysokość ekranu):
+`S` wejście wrogów · `P` Perłowy Skarbiec (baza) · `=` ulica (ścieżka) · `Z` zwrotnica-prąd · `o` perłowe pole pod wieżę · `u` płytka na ukwiał (przy ulicy) · `#` budynki i dekoracje · `~` otwarta woda
+
+### Mapa 1 – Rynek Muszli (zwykła, nauka)
+3 ekrany (60 pól). Jedna ulica z jednym rozwidleniem tuż przed placem – gracz uczy się zwrotnicy. 8 fal. Wieże: Harpunnica, Armatka, Harfa. Wrogowie: Krabik, Szprotki, Jeżowiec.
+```
+~~~~~~####~~~~~~~~####~~~~~~~~~~
+~~oo~~####~~oo~~~~####~~oo~~~###
+S=====o~~~~=====~~~~~~=====~~###
+~~~~=====~~=~~=====~~~=~~~=~~###
+~~oo~~~~=~~=~~~oo~=~~~=~~~=====P
+~~~~~~~~=====~~~~~=====Z~~~~~~#P
+~~oo~~~~~~~~~~oo~~~~~~=~~~~~~~#P
+~~~~~~####~~~~~~~~####=========P
+~~~~~~####~~oo~~~~####~~~~oo~###
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~###
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+```
+
+### Mapa 2 – Ogrody Koralowe (zwykła)
+3 ekrany. Ulica robi pętlę wokół koralowego ogrodu, dwie zwrotnice: krótka droga obok ogrodu albo długa wokół niego (dłuższa = więcej czasu dla wież). 10 fal. **Nowe:** Ukwiał, Koncha Pałacowa, Meduza.
+```
+~~~~####~~~~~~~~~~~~~~~~~~~~~###
+~oo~####~~~oo~~~~~~~oo~~~~~~~###
+S==========Z==========Z~~~~~~###
+~~~~~u~~~~~=~~~####~~~=~~~~~~~#P
+~~oo~~~~~~~=~~~####~~~=======~#P
+~~~~~~~~~~~=~~~####~~~~~~~~~====P
+~~~~~~oo~~~=~~~~oo~~~~~~~~~~=~#P
+~~~~~~~~~~~=============u====~#P
+~~~~####~~~~~~oo~~~~~~~~~oo~~###
+~~~~####~~~~~~~~~~~~~~~~~~~~~###
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+```
+
+### Mapa 3 – Kanały Pereł (zwykła)
+3,5 ekranu (70 pól). **Dwa wejścia** (góra i dół), drogi łączą się na mostku, dalej znów rozwidlenie. 12 fal. **Nowe:** Małżowa Ferma, Mątwa, Krab Pustelnik.
+```
+S=======Z========~~~~~~####~~~~~~~
+~~oo~~~~=~~~~~~=~~~oo~~####~~~~###
+~~~~~~~~=~~oo~~=~~~~~~~~~~~~oo~###
+~~####~~=~~~~~~=====~~~~~~~~~~~#P
+~~####~~=~~~~~~~~~~=~~~~Z========P
+~~~~~~~~==========u=====Z~~~~~~#P
+~~oo~~~~~~~~~~~~~~~=~~~~=========P
+~~~~~~~~~~~~oo~~~~~=~~~~~~~~oo~#P
+~~####~~~~~~~~~~~~~=~~####~~~~~###
+S===================~~####~~~~~###
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+```
+
+### Mapa 4 – Zatopiony Amfiteatr (trudniejsza)
+4 ekrany (80 pól). Dwa wejścia, trzy zwrotnice, w środku amfiteatr: krótka droga przez scenę (mało miejsca na wieże) albo długa po schodach widowni. 14 fal. **Nowe:** Rozdymka, Ośmiorniczka Sanitariuszka. Gwiazdka-wyzwanie np. „bez Konchy”.
+```
+S====Z===========~~~~~~~~~~~~~~~~~~~~~~~
+~~oo~=~~~~~oo~~=~~~~oo~~~~~~~####~~~~###
+~~~~~=~~~~~~~~~==========Z~~~~####~~~###
+~~##~=~~~~####~~~~~~~~~~~=~~~~~~~~~~~~#P
+~~##~=====####==u=======~=~~oo~~~~Z====P
+~~~~~~~~~=~~~~~~~~~~~~~=~=~~~~~~~~=~~~#P
+~~oo~~~~~=~~~oo~~~~oo~~=====~~~~~~=====P
+~~~~~~~~~=~~~~~~~~~~~~~~~~=======~=~~~#P
+~~##~~~~~=~~~~####~~~~~~~~~~~~~~=====###
+S=========~~~~####~~~~~~~oo~~~~~~~~~~###
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+```
+
+### Mapa 5 – Pałac Syren (boss)
+4 ekrany. **Trzy wejścia** schodzą ulicami do placu przed pałacem, trzy zwrotnice. 15 fal, w ostatniej **Kapitan Homar**, który blokuje zwrotnice – trzeba z góry zaplanować obronę każdej odnogi.
+```
+S=======Z==============~~~~~~~~####~~~~~
+~~oo~~~~=~~~~oo~~~~~~=~~~~oo~~~####~~###
+~~~~~~~~=~~~~~~~~~~~~=~~~~~~~~~~~~~~~~#P
+S=========u=======Z==============~~~~~#P
+~~~~~####~~~~~~~~~=~~~~~~~~~~~~~=~~~~~#P
+~~oo~####~~~oo~~~~=~~~~oo~~~~~~~Z=======P
+~~~~~~~~~~~~~~~~~~=~~~~~~~~~~~~~=~~~~~#P
+S==========Z=======~~~~~####~~~~=~~~~~#P
+~~~~oo~~~~~=~~~~~~~~~~~~####~~~~=~~~~###
+~~~~~~~~~~~===========================###
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+```
+
+## 7. Kolejność nowości (bez skoków trudności)
+| Mapa | Ekrany | Wejścia | Zwrotnice | Fale | Nowe wieże i pieśni | Nowi wrogowie i zdarzenia |
+|---|---|---|---|---|---|---|
+| 1 Rynek Muszli | 3 | 1 | 1 | 8 | Harpunnica, Armatka, Harfa | Krabik (worek z perłą), Szprotki, Jeżowiec |
+| 2 Ogrody Koralowe | 3 | 1 | 2 | 10 | Ukwiał, Koncha + Pieśń Przypływu | Meduza |
+| 3 Kanały Pereł | 3,5 | 2 | 2 | 12 | Małżowa Ferma, Pieśń Ukojenia, pasy prądu | Mątwa, Pustelnik |
+| 4 Zatopiony Amfiteatr | 4 | 2 | 3 | 14 | – | Rozdymka, Ośmiorniczka, Niespodziewany przypływ |
+| 5 Pałac Syren | 4 | 3 | 3 | 15 | – (po wygranej: Pieśń Rozbicia) | Kapitan Homar (boss) |
+
+Przed mapą 5 gracz ma już wszystkie 5 wież biomu. Wolne miejsce na „ulubioną wieżę” z innych biomów zaczyna działać dopiero w biomie 2.
+
+## 8. Postęp gracza (z sugestii – propozycja)
+- **3 gwiazdki na mapę:** 1 za wygraną, 1 za wygraną bez utraty serduszek, 1 za wyzwanie mapy (np. „bez Konchy”, „najwyżej 4 rodzaje wież”, „zbierz wszystkie worki z perłami”).
+- **Sekretne zadanie** na każdej mapie (np. stuknij 3 ukryte rozgwiazdy w dekoracjach) – nagroda kosmetyczna.
+- **Nagrody tylko kosmetyczne:** peleryny i bańki-hełmy dla Fasolki-dowódczyni, wygląd postumentów wież, dekoracje. Zapisane w zapisie nowej gry (Fasolki nie ruszamy).
+- **Bez stałych ulepszeń mocy** (bez drzewka), żeby wcześniejsze mapy nie robiły się za łatwe. Ustalone 6.12.2026.
+- Warianty wież (np. inny wygląd i drobna zmiana działania) – później, po pierwszych 3 biomach.
+
+## 9. Grafika – co jest, co rysujemy w kodzie
+**Jest (referencje):** styl mapy, ulica, perłowe pola, wir-zwrotnica, pałac z Konchą, Fasolka-dowódczyni, 5 wież (poziom 1), dekoracje, 7 wrogów + boss.
+
+**Do narysowania w kodzie (bez referencji, wymyślamy w tym stylu):**
+1. **Wieże poziom 2 i 3** (np. więcej złota, większa perła, dodatkowe struny harfy).
+2. **Rozdymka** (zwykła i nadęta) i **Ośmiorniczka Sanitariuszka** (z apteczką albo plasterkiem).
+3. Stany wrogów: Pustelnik bez muszli, 2 małe meduzki, chmura atramentu; ikonki stanów nad głową: nutka (zauroczony), różowa iskra (oparzony).
+4. **Wir-zwrotnica** w dwóch kierunkach i wersja zaciśnięta szczypcami Homara.
+5. **Koncha:** ładowanie / gotowa (świeci) + fala pieśni; ikonki 3 pieśni (Przypływ, Ukojenie, Rozbicie).
+6. **Pas prądu** na ulicy (smugi i strzałki), ostrzeżenie przed przypływem.
+7. **Ikony HUD:** perła, serduszko, fala, ×2, gwiazdka, worek z perłami.
+8. **Mapy 2–5** w tym stylu, według szkiców z punktu 6 (szerokie, 3–4 ekrany); tła z referencji można dorobić później.
+
+## 10. Ustalenia z 6.12.2026
+- Paleta bez sztywnych ograniczeń, ważny podwodny klimat.
+- Fioletowy krab z referencji nie wchodzi (to była tylko propozycja).
+- Pieśń wybierana w trakcie gry (wachlarz przy Konsze).
+- Nagrody tylko kosmetyczne, bez drzewka ulepszeń mocy.
+- Grafika: referencje użytkowniczki → rysujemy w kodzie, tło pod spodem (punkt 1a). Bez grafika i bez PDF-ów.
+
+## Podgląd referencji
+![Mapa z wieżami – główny wzór](ref_miasto_syren/mapa_z_wiezami_granat.webp)
+![Wieże](ref_miasto_syren/wieze.webp)
+![Dekoracje i wrogowie](ref_miasto_syren/dekoracje_i_wrogowie.webp)
+![Szkic mapy](ref_miasto_syren/mapa_szkic_granat.webp)
+![Wariant turkusowy](ref_miasto_syren/mapa_z_wiezami_turkus.webp)
