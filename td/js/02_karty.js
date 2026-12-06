@@ -1,0 +1,287 @@
+// 02_karty.js — kopia js/52_karty_etapow.js z Fasolki (ekran wyboru mapy: stHeader, stCard, stLayout, ST_TD)
+// skraca napis z „…”, żeby zmieścił się w szerokości
+function stEllip(s, w) {
+  if (ctx.measureText(s).width <= w) return s;
+  while (s.length > 1 && ctx.measureText(s + "…").width > w) s = s.slice(0, -1);
+  return s.trimEnd() + "…";
+}
+function stStar(x, y, r) {
+  ctx.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const a = -1.57 + (i * Math.PI) / 5,
+      d = i % 2 ? 0.45 * r : r;
+    ctx.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d);
+  }
+  ctx.closePath();
+  ctx.fill();
+}
+// tabliczka tytułu; th – kolory (card, sh, title, sub, acc), F – czcionka (waga, rozmiar)
+// zwraca dolną krawędź tabliczki
+function stHeader(title, sub, th, F) {
+  const maxW = VW - 108; // po prawej są okrągłe przyciski menu/pauzy
+  ctx.font = F(900, 22);
+  const t1 = ctx.measureText(title).width;
+  ctx.font = F(700, 11.5);
+  const t2 = ctx.measureText(sub).width,
+    w = Math.min(maxW, Math.max(t1, t2) + 44),
+    x = (VW - w) / 2,
+    y = 30;
+  ctx.fillStyle = th.sh;
+  rr(x, y + 3, w, 58, 20);
+  ctx.fill();
+  ctx.fillStyle = th.card;
+  rr(x, y, w, 58, 20);
+  ctx.fill();
+  ctx.textAlign = "center";
+  ctx.fillStyle = th.title;
+  ctx.font = F(900, 22);
+  ctx.fillText(title, VW / 2, y + 28, w - 24);
+  ctx.fillStyle = th.sub;
+  ctx.font = F(700, 11.5);
+  ctx.fillText(sub, VW / 2, y + 46, w - 24);
+  return y + 58;
+}
+// mała pigułka z ikonką; zwraca jej szerokość
+function stChip(x, cy, txt, th, F, ico, icoW, maxW, faded) {
+  ctx.font = F(800, 10);
+  const tw = txt ? Math.min(ctx.measureText(txt).width, maxW - icoW - 14) : 0,
+    w = Math.max(20, icoW + tw + (txt ? 14 : 8));
+  ctx.fillStyle = faded ? th.chipL : th.chip;
+  rr(x, cy - 9, w, 18, 9);
+  ctx.fill();
+  ico && (ctx.save(), ctx.translate(x + 4 + icoW / 2, cy), ico(), ctx.restore());
+  if (txt) {
+    ctx.fillStyle = th.text;
+    ctx.textAlign = "left";
+    ctx.fillText(stEllip(txt, tw + 1), x + 6 + icoW, cy + 3.5);
+  }
+  return w;
+}
+// o: x, y, w, h, i (numer), name, sub, diff (1–5), best, total, lock, won, perf, next (zaproszenie „Graj”),
+// cheese (nagroda), hats [{id, got, perf}], lockTxt, emblem(cx, cy, r), th – kolory, F – czcionka
+function stCard(o) {
+  const { x, y, w, h, th, F } = o,
+    lock = o.lock,
+    r = Math.min(34, h / 2 - 10),
+    ex = x + 14 + r,
+    ey = y + h / 2,
+    tx = ex + r + 14,
+    tw = x + w - 12 - tx,
+    compact = h < 92;
+  // karta
+  ctx.fillStyle = th.sh;
+  rr(x, y + 3, w, h, 18);
+  ctx.fill();
+  ctx.fillStyle = lock ? th.cardL : th.card;
+  rr(x, y, w, h, 18);
+  ctx.fill();
+  if (o.next) {
+    const p = CALM ? 0.6 : 0.5 + 0.5 * Math.sin(T * 3);
+    ctx.strokeStyle = th.acc;
+    ctx.globalAlpha = 0.55 + 0.45 * p;
+    ctx.lineWidth = 2.5;
+    rr(x + 1.25, y + 1.25, w - 2.5, h - 2.5, 17);
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
+  // emblemat
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(ex, ey, r, 0, 6.283);
+  ctx.clip();
+  o.emblem(ex, ey, r);
+  if (lock) {
+    ctx.fillStyle = th.lockVeil;
+    ctx.fillRect(ex - r, ey - r, 2 * r, 2 * r);
+  }
+  ctx.restore();
+  ctx.strokeStyle = lock ? th.cardL : th.card;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.arc(ex, ey, r, 0, 6.283);
+  ctx.stroke();
+  if (lock) {
+    // kłódka na środku emblematu
+    ctx.fillStyle = th.card;
+    circ(ex, ey, 13);
+    ctx.strokeStyle = th.sub;
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.arc(ex, ey - 2, 4.2, Math.PI, 0);
+    ctx.stroke();
+    ctx.fillStyle = th.sub;
+    rr(ex - 6, ey - 2, 12, 9, 2.5);
+    ctx.fill();
+    ctx.fillStyle = th.card;
+    circ(ex, ey + 2.2, 1.5);
+  }
+  // numer etapu
+  const nx = ex - r * 0.74,
+    ny = ey - r * 0.74;
+  ctx.fillStyle = lock ? th.sub : th.acc;
+  circ(nx, ny, 10);
+  ctx.strokeStyle = lock ? th.cardL : th.card;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(nx, ny, 10, 0, 6.283);
+  ctx.stroke();
+  ctx.fillStyle = "#fff";
+  ctx.font = F(900, 11);
+  ctx.textAlign = "center";
+  ctx.fillText(String(o.i + 1), nx, ny + 4);
+  // znaczek stanu w prawym górnym rogu
+  let badgeW = 0;
+  const by = y + 18;
+  if (o.won) {
+    const bx = x + w - 20;
+    ctx.fillStyle = o.perf ? th.gold : th.ok;
+    circ(bx, by, 10);
+    ctx.fillStyle = "#fff";
+    if (o.perf) stStar(bx, by + 0.5, 6.5);
+    else {
+      ctx.strokeStyle = "#fff";
+      ctx.lineWidth = 2.4;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(bx - 4.5, by);
+      ctx.lineTo(bx - 1.2, by + 3.5);
+      ctx.lineTo(bx + 4.5, by - 3.5);
+      ctx.stroke();
+    }
+    badgeW = 28;
+  } else if (o.next) {
+    ctx.font = F(900, 10.5);
+    const pw = ctx.measureText("Graj ▶").width + 16;
+    ctx.fillStyle = th.acc;
+    rr(x + w - 10 - pw, by - 10, pw, 20, 10);
+    ctx.fill();
+    ctx.fillStyle = "#fff";
+    ctx.textAlign = "center";
+    ctx.fillText("Graj ▶", x + w - 10 - pw / 2, by + 4);
+    badgeW = pw + 6;
+  }
+  // nazwa i opis
+  ctx.textAlign = "left";
+  ctx.fillStyle = lock ? th.sub : th.title;
+  ctx.font = F(900, 15);
+  ctx.fillText(stEllip(o.name, tw - badgeW), tx, y + 24);
+  let ry = y + 24;
+  if (!compact) {
+    ctx.fillStyle = th.sub;
+    ctx.font = F(600, 10.5);
+    ctx.fillText(stEllip(o.sub, tw), tx, y + 40);
+    ry = y + 40;
+  }
+  // trudność + pasek rekordu albo informacja o blokadzie
+  const r3 = ry + 16;
+  for (let s = 0; s < 5; s++) {
+    ctx.fillStyle = s < o.diff ? (lock ? th.goldL : th.gold) : th.track;
+    stStar(tx + 5 + 11 * s, r3 - 1, 5.2);
+  }
+  const px = tx + 62;
+  if (lock) {
+    ctx.fillStyle = th.sub;
+    ctx.font = F(700, 10.5);
+    ctx.fillText(stEllip(o.lockTxt, x + w - 12 - px), px, r3 + 3);
+  } else {
+    ctx.font = F(800, 10);
+    const lab = `${o.best}/${o.total} fal`,
+      lw = ctx.measureText(lab).width,
+      bw = Math.max(30, x + w - 14 - px - lw - 8),
+      f = Math.max(0, Math.min(1, o.best / o.total));
+    ctx.fillStyle = th.track;
+    rr(px, r3 - 4, bw, 7, 3.5);
+    ctx.fill();
+    if (f > 0) {
+      ctx.fillStyle = o.won ? th.ok : th.acc;
+      rr(px, r3 - 4, Math.max(7, bw * f), 7, 3.5);
+      ctx.fill();
+    }
+    ctx.fillStyle = th.text;
+    ctx.fillText(lab, px + bw + 7, r3 + 3);
+  }
+  // nagrody: ser i czapki
+  const cy = Math.min(y + h - 15, r3 + 22);
+  let cx = tx;
+  const right = x + w - 12;
+  cx +=
+    stChip(cx, cy, o.cheese ? (o.won ? "+" : "do ") + o.cheese : "", th, F, () => (ctx.scale(0.62, 0.62), drawCheese(0, 0, 1)), 13, 70, lock) + 5;
+  const hats = o.hats || [];
+  hats.forEach((hd, k) => {
+    const left = right - cx - (hats.length - 1 - k) * 33;
+    if (left < 22) return;
+    const nm = HD[hd.id] ? HD[hd.id].n : hd.id,
+      ico = () => {
+        ctx.save();
+        ctx.translate(0, 4);
+        ctx.scale(0.3, 0.3);
+        hatShape(hd.id);
+        ctx.restore();
+        // czapka za wygraną bez strat: złota gwiazdka
+        if (hd.perf) {
+          ctx.fillStyle = th.gold;
+          stStar(-7, -5, 4.2);
+        }
+        if (hd.got) {
+          ctx.fillStyle = th.ok;
+          circ(6, -5, 4);
+          ctx.strokeStyle = "#fff";
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(4.2, -5);
+          ctx.lineTo(5.6, -3.6);
+          ctx.lineTo(8, -6.4);
+          ctx.stroke();
+        }
+      };
+    // przy kilku czapkach nazwę ma tylko ostatnia, jeśli starczy miejsca
+    const showName = k === hats.length - 1 && left > 60;
+    cx += stChip(cx, cy, showName ? nm : "", th, F, ico, 20, left, lock) + 5;
+  });
+}
+// kolory kart dla obu trybów
+const ST_KW = {
+  card: "#FFF8F0",
+  cardL: "#EFE2DA",
+  sh: "rgba(92,52,52,.25)",
+  title: "#6B3F3A",
+  text: "#6B3F3A",
+  sub: "#9C7468",
+  acc: "#D98A4E",
+  gold: "#F2AE3D",
+  goldL: "#E3BE8C",
+  ok: "#6DA85A",
+  track: "#EBDCD2",
+  chip: "#F6E8DC",
+  chipL: "#E6D5CB",
+  lockVeil: "rgba(120,90,90,.5)",
+};
+// Kraina kawy w trybie Podwójne espresso: ciemniejszy, kawowy akcent
+const ST_KWH = Object.assign({}, ST_KW, { acc: "#8C4A32", title: "#5A2E22", card: "#FFF3EA" });
+const ST_TD = {
+  card: "#FFFDF8",
+  cardL: "#E6E2F2",
+  sh: "rgba(50,46,110,.28)",
+  title: "#4B3F78",
+  text: "#5B4A8E",
+  sub: "#8A7FB0",
+  acc: "#2EA9BB",
+  gold: "#F2AE3D",
+  goldL: "#D9C49C",
+  ok: "#4FAF7E",
+  track: "#E2DCF2",
+  chip: "#EEEAF8",
+  chipL: "#D9D3EA",
+  lockVeil: "rgba(70,66,120,.5)",
+};
+// układ kart w kolumnie pod tabliczką (od y=136 – wyżej po prawej są okrągłe przyciski menu/pauzy); zwraca { x, w, h, gap, top }
+function stLayout(n) {
+  const w = Math.min(VW - 24, 340),
+    gap = n > 5 ? 6 : 9,
+    t0 = 136,
+    avail = VH - t0 - 14,
+    // przy 6 i więcej kartach (Podwodna twierdza) karty mogą być niższe, żeby zmieściły się na małym telefonie
+    h = Math.max(n > 5 ? 74 : 84, Math.min(112, (avail - (n - 1) * gap) / n)),
+    total = n * h + (n - 1) * gap;
+  return { x: (VW - w) / 2, w, h, gap, top: t0 + Math.max(0, (avail - total) / 2) };
+}

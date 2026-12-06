@@ -8,7 +8,7 @@ Ustalone 6.12.2026. Zastępuje porzucone Miasto Syren (podwodny styl nie wychodz
 - Najpierw działająca mapa na skopiowanym silniku (droga, kręgi, wieże z Fasolki tymczasowo), dopiero potem nowy wygląd krok po kroku – każdy krok do oceny, bez dokładania niezamówionych rzeczy.
 
 ## Referencja (obraz od użytkowniczki, 6.12.2026)
-Plansza poziomu (mapa + mechanika + wieże + wrogowie + assety): `docs/ref_podniebne/plansza_poziomu.webp`. Sama mapa bez opisów (pierwszy obraz) nie zapisała się – jeśli potrzebna, wrzucić jako `docs/ref_podniebne/mapa_wzor.webp`.
+Plansza poziomu (mapa + mechanika + wieże + wrogowie + assety): `docs/ref_podniebne/plansza_poziomu.webp`. Sama mapa bez opisów: `docs/ref_podniebne/mapa_wzor.webp`. Przykładowe opisy przeszkód, wrogów i wież (tekst użytkowniczki): `docs/ref_podniebne/mechaniki_przyklady.txt` – **inspiracja, nie trzeba wykorzystać w 100%; teraz skupiamy się na grafice**.
 Opis referencji:
 - Pływające wyspy na niebie: zielona trawa na wierzchu, spód z fioletowo-lawendowej skały (stożki w dół), zwisające pnącza.
 - Tło: jasnoniebieskie niebo, białe puchate chmury, u dołu morze chmur; daleko małe wysepki.
@@ -30,7 +30,18 @@ Opis referencji:
 - **Assety:** wyspa z trawą, mała wysepka, krąg pod wieżę z rombem, łuk ruin, kolumna, altana z kopułą, portal z kryształem, fioletowe chorągwie, żółty wiatraczek, różowe drzewo, krzak ze stokrotkami, kwiaty, chmura, balon, kryształy na wysepce.
 
 ## Kroki
-1. Skopiować do `td/` minimum silnika TD z Fasolki (mapa, trasa, kręgi, wieże, fale, rysowanie wysp/podestów/ścieżki) – gra startuje i da się zagrać falę.
+1. ✅ (6.12.2026) Skopiować do `td/` silnik TD z Fasolki – gra startuje i da się zagrać falę. Na razie wszystko jak w Podwodnej twierdzy: pion 360×640, 6 map, podwodny wygląd i tła (`td/img/` – kopie, do wymiany w kroku 3).
+
+### Pliki `td/` (stan po kroku 1)
+| Plik | Co zawiera |
+|---|---|
+| `td/index.html` | płótno, okienko podpowiedzi `#tip`, skrypty po kolei |
+| `td/js/00_baza.js` | płótno i skalowanie (resize jak w Fasolce), CALM (`lbd_calm`), zastępniki rzeczy z Fasolki: menu, nagrody, czapki (`hatShape`), ser (`drawCheese`), paleta `C` (5 kolorów), tymczasowa myszka-fasolka `drawMouse`/`sqNew`, wyłączony borsuk (`tdVend*`) i okienko stworów (`tdInfoPaused`); dźwięk wyłączony (`AC = null`) |
+| `td/js/01_pomocnicze.js` | funkcje skopiowane z Fasolki bez zmian: rng, rr, circ, ell, rope, stoneL, shard, shipHull, shipLantern, barrelShape, mouseSkull, pirateFlag, glMixAny, glHex |
+| `td/js/02_karty.js` | kopia `js/52_karty_etapow.js` – karty ekranu wyboru mapy |
+| `td/js/24…27*.js` | kopia silnika Podwodnej twierdzy (opis plików: `docs/mapa/podwodna.md`). Zmiany względem Fasolki: zapis w `lbd_td`, `lbd_td_tip`, `lbd_td_pow` (nigdy `fasolka_…`), karty map bez czapek |
+| `td/js/99_start.js` | pętla, dotyk → `tdTap`, klawisze → `tdKey` |
+Nie skopiowane: `js/45` (okienko stworów), `js/56` (borsuk-nurek), dźwięki `js/07`.
 2. Pierwsza mapa: nowa droga wg referencji (wejście lewy środek, wyjście prawy dół, droga wężem na 2–3 poziomach), kręgi przy drodze + 4–5 wysepek „+”.
 3. Wygląd nieba: paleta, wyspy trawa/lawenda, chmury w tle, morze chmur u dołu.
 4. Ozdoby w kompozycjach (nie losowo): portale, łuk z kryształem, drzewa, kwiaty, wiatraczki, wodospady.

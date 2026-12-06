@@ -1,0 +1,478 @@
+PODNIEBNE KRÓLESTWO
+Opis działania przeszkód, przeciwników i wieżyczek
+Dokument koncepcyjny – wersja 1.0
+
+============================================================
+1. ZAŁOŻENIA POZIOMU
+============================================================
+
+Podniebne Królestwo to poziom tower defense zbudowany z unoszących się wysp,
+jasnych kamiennych ścieżek, ruin, chmur i kryształowych konstrukcji.
+
+Cel gracza:
+- Obronić kryształową bazę przed kolejnymi falami przeciwników.
+- Ustawiać wieżyczki na wyznaczonych platformach obronnych.
+- Wykorzystywać prądy powietrzne, ruchome platformy i punkty kontrolne,
+  aby zyskać przewagę nad wrogami.
+
+Podstawowe zasady:
+- Wrogowie poruszają się wyznaczoną ścieżką od portalu wejściowego do bazy.
+- Wieżyczki można stawiać wyłącznie na oznaczonych platformach.
+- Przeszkody środowiskowe wpływają na ruch, zasięg lub wytrzymałość wrogów.
+- Efekty powinny być czytelne i krótkie: gracz ma od razu rozumieć,
+  dlaczego przeciwnik przyspieszył, zwolnił albo otrzymał obrażenia.
+
+Wartości liczbowe w dokumencie są propozycjami do testów, a nie ostatecznym
+balansem gry.
+
+============================================================
+2. PRZESZKODY I INTERAKCJE ŚRODOWISKOWE
+============================================================
+
+2.1. Gęste chmury
+Rola: przeszkoda ograniczająca widoczność i skuteczność obrony.
+
+Działanie:
+- Chmura okresowo rozlewa się nad fragmentem ścieżki lub pobliskimi polami.
+- Wrogowie przechodzą przez nią bez zatrzymywania się.
+- Wieżyczki skierowane przez chmurę mają krótszy zasięg albo obniżoną
+  celność.
+- Chmura może znikać na kilka sekund, po czym powracać.
+
+Proponowany efekt:
+- Zasięg wieżyczek strzelających przez chmurę zmniejszony o 20–30%.
+- Czas trwania jednej fazy: 5–7 sekund.
+- Przerwa między fazami: 8–12 sekund.
+
+Czytelność:
+- Chmura powinna być półprzezroczysta i nie zasłaniać całkowicie wrogów.
+- Przed aktywacją może lekko gęstnieć, dając graczowi sygnał ostrzegawczy.
+
+2.2. Prąd wiatru
+Rola: przyspieszanie ruchu wrogów.
+
+Działanie:
+- Na oznaczonym odcinku ścieżki wieje silny wiatr w kierunku ruchu wrogów.
+- Przeciwnicy znajdujący się w strefie poruszają się szybciej.
+- Efekt dotyczy wszystkich zwykłych wrogów, ale nie musi działać na ciężkich
+  jednostkach lub bossach.
+
+Proponowany efekt:
+- Przyspieszenie ruchu o 25%.
+- Długość strefy: około 1–2 długości przeciwnika.
+- Wiatr może działać stale albo pulsacyjnie.
+
+Możliwa odmiana:
+- Przeciwny wiatr spowalnia wrogów o 20%.
+- Oba rodzaje prądów powinny mieć różne kierunki animacji.
+
+2.3. Wznoszący prąd
+Rola: pionowe przenoszenie przeciwników pomiędzy poziomami.
+
+Działanie:
+- Kolumna powietrza podnosi wroga na wyższą platformę lub przenosi go
+  na niższy fragment trasy.
+- Wrogowie znikają na moment w kolumnie, po czym pojawiają się przy wyjściu.
+- Przeniesienie nie zadaje obrażeń samo w sobie.
+- Trasa po przeniesieniu musi być jednoznaczna i widoczna dla gracza.
+
+Proponowany efekt:
+- Krótka animacja wznoszenia: około 1 sekundy.
+- Po wyjściu przeciwnik kontynuuje ruch bez zmiany kierunku.
+- Ciężkie jednostki mogą być odporne na przenoszenie.
+
+Ważne:
+- Kolumna powinna zawsze prowadzić do konkretnego, oznaczonego punktu trasy.
+- Nie może powodować utknięcia przeciwnika ani omijać bazy w nieczytelny sposób.
+
+2.4. Ruchoma platforma
+Rola: okresowa zmiana dostępności fragmentu ścieżki.
+
+Działanie:
+- Platforma przesuwa się pomiędzy dwoma ustalonymi pozycjami.
+- W określonej pozycji łączy dwa fragmenty ścieżki.
+- Gdy platforma się przesuwa, przejście może być chwilowo niedostępne.
+- Przeciwnicy znajdujący się na platformie poruszają się razem z nią.
+
+Proponowany cykl:
+- 4 sekundy w pozycji pierwszej.
+- 1 sekunda ruchu.
+- 4 sekundy w pozycji drugiej.
+- 1 sekunda powrotu.
+
+Zasady bezpieczeństwa:
+- Platforma nie może zrzucać przeciwników w przepaść bez wyraźnej mechaniki.
+- Jeżeli przejście jest zamknięte, wrogowie czekają w widocznym miejscu.
+- Gracz powinien móc przewidzieć moment zmiany położenia.
+
+2.5. Burza chmur
+Rola: okresowe utrudnienie obrony.
+
+Działanie:
+- Nad częścią mapy pojawia się ciemniejsza, naładowana chmura.
+- Burza przez krótki czas ogranicza widoczność i osłabia wybrane wieżyczki.
+- Może wywoływać pojedyncze wyładowania na oznaczonych polach.
+- Wyładowanie może zadać niewielkie obrażenia wrogom, ale nie powinno
+  automatycznie rozstrzygać walki.
+
+Proponowany efekt:
+- Ostrzeżenie przed burzą: 2 sekundy.
+- Czas trwania: 5 sekund.
+- Wieżyczki w strefie burzy mają o 20% krótszy zasięg.
+- Wyładowanie pojawia się tylko na wyraźnie oznaczonym polu.
+
+2.6. Kryształowy węzeł
+Rola: interaktywny element wspierający obronę.
+
+Działanie:
+- Na wybranej wyspie znajduje się kryształowy węzeł.
+- Aktywacja kosztuje energię albo wymaga krótkiego czasu odnowienia.
+- Po aktywacji wzmacnia wieżyczki w pobliżu.
+- Alternatywnie może na krótko spowolnić wszystkich wrogów na ścieżce.
+
+Proponowany efekt:
+- Wzmocnienie obrażeń wieżyczek o 20% przez 6 sekund.
+- Czas odnowienia: 25 sekund.
+- Efekt powinien być widoczny jako świetlista obwódka wokół węzła.
+
+2.7. Punkt kontrolny
+Rola: element strategiczny, niekoniecznie przeszkoda.
+
+Działanie:
+- Flaga lub mały obelisk oznacza miejsce, w którym gracz może aktywować
+  jednorazowy efekt.
+- Przykładowe efekty: niewielka porcja energii, chwilowe spowolnienie fali
+  albo ujawnienie kolejnego typu przeciwnika.
+- Punkt nie powinien dawać zbyt dużej przewagi i nie musi być dostępny
+  na każdym poziomie.
+
+============================================================
+3. PRZECIWNICY – POTWORY PODNIEBNEGO KRÓLESTWA
+============================================================
+
+3.1. Latawiec
+Rola: szybki, słaby przeciwnik.
+
+Wygląd:
+- Małe stworzenie przypominające połączenie ptaka i latawca.
+- Lekka sylwetka, długi ogon i skrzydła przypominające kolorowe płótno.
+
+Zachowanie:
+- Porusza się szybko i płynnie nad ścieżką.
+- Ma mało punktów życia.
+- Łatwo dociera do bazy, jeśli gracz nie zbuduje odpowiedniej liczby
+  wieżyczek.
+- Występuje często w większych grupach.
+
+Słabości:
+- Niewielka wytrzymałość.
+- Szczególnie podatny na wieżyczki obszarowe i szybkie pociski.
+
+Proponowane statystyki:
+- Życie: 35.
+- Szybkość: 1,5x standardowej.
+- Obrażenia bazy po dotarciu: 1.
+
+3.2. Chmurek
+Rola: wytrzymały przeciwnik pierwszej linii.
+
+Wygląd:
+- Mała, puszysta chmura z oczami i krótkimi wyładowaniami.
+- Porusza się powoli, lekko podskakując.
+
+Zachowanie:
+- Ma więcej punktów życia niż Latawiec.
+- Nie jest szybki, ale potrafi przyjąć wiele trafień.
+- Dobrze sprawdza się jako osłona dla szybszych przeciwników.
+
+Słabości:
+- Powolny ruch.
+- Podatny na obrażenia obszarowe.
+
+Proponowane statystyki:
+- Życie: 150.
+- Szybkość: 0,7x standardowej.
+- Obrażenia bazy: 2.
+
+3.3. Kryształowy ptak
+Rola: odporny przeciwnik latający.
+
+Wygląd:
+- Niewielki ptak z kryształowymi skrzydłami i jasnym, błękitnym korpusem.
+- Jego skrzydła zostawiają za nim krótką smugę światła.
+
+Zachowanie:
+- Przelatuje nad częścią przeszkód terenowych.
+- Może ignorować wybrane odcinki ścieżki naziemnej, ale nadal porusza się
+  po ustalonej trasie lotu.
+- Ma średnią szybkość i podwyższoną wytrzymałość.
+- Niektóre wieżyczki naziemne mogą mieć trudność z jego namierzeniem.
+
+Słabości:
+- Szczególnie podatny na wieżyczkę wiatru lub wieżyczki przeciwlotnicze.
+- Nie powinien być całkowicie odporny na zwykłe wieżyczki.
+
+Proponowane statystyki:
+- Życie: 110.
+- Szybkość: 1,1x standardowej.
+- Obrażenia bazy: 2.
+
+3.4. Duch chmur
+Rola: elitarny przeciwnik o wysokiej wytrzymałości.
+
+Wygląd:
+- Większa, unosząca się postać z półprzezroczystym ciałem.
+- Ma świecące oczy i delikatną aurę.
+
+Zachowanie:
+- Porusza się powoli.
+- Co pewien czas tworzy małą osłonę z mgły, która na kilka sekund
+  zmniejsza otrzymywane obrażenia.
+- Osłona nie powinna działać bez przerwy.
+- Może osłaniać siebie, ale nie całą grupę przeciwników.
+
+Słabości:
+- Niska szybkość.
+- Dłuższy czas pomiędzy aktywacjami osłony.
+- Podatny na mocne pojedyncze trafienia, gdy osłona opadnie.
+
+Proponowane statystyki:
+- Życie: 300.
+- Szybkość: 0,65x standardowej.
+- Osłona: redukcja obrażeń o 40% przez 3 sekundy.
+- Czas odnowienia osłony: 10 sekund.
+- Obrażenia bazy: 4.
+
+3.5. Pomysł na dodatkowego przeciwnika: Porywacz
+Rola: przeciwnik wspierający.
+
+Wygląd:
+- Mały stworek z wirującym ogonem i szerokimi skrzydłami.
+- Wokół niego widać drobne spirale powietrza.
+
+Zachowanie:
+- Nie musi mieć dużej liczby punktów życia.
+- Co kilka sekund tworzy podmuch, który na krótko przyspiesza
+  pobliskich przeciwników.
+- Nie wzmacnia samego siebie.
+- Po pokonaniu nie pozostawia trwałego efektu.
+
+Proponowane statystyki:
+- Życie: 80.
+- Szybkość: 1,0x standardowej.
+- Wzmocnienie sojuszników: +15% szybkości na 3 sekundy.
+- Czas odnowienia umiejętności: 8 sekund.
+- Obrażenia bazy: 2.
+
+============================================================
+4. WIEŻYCZKI OBRONNE
+============================================================
+
+4.1. Wieża kryształowa
+Rola: podstawowa wieżyczka zadająca obrażenia pojedynczemu celowi.
+
+Wygląd:
+- Niebieski kryształ osadzony na małej, zielonej platformie.
+- Prosta, czytelna sylwetka.
+
+Działanie:
+- Co określony czas wystrzeliwuje pocisk energii w najbliższego wroga
+  znajdującego się w zasięgu.
+- Zadaje stabilne obrażenia jednemu celowi.
+- Jest uniwersalna i skuteczna przeciwko większości podstawowych wrogów.
+
+Proponowane statystyki:
+- Obrażenia: 25.
+- Szybkostrzelność: 1 strzał na sekundę.
+- Zasięg: średni.
+- Koszt: 50 monet.
+
+Ulepszenia:
+- Poziom 2: większe obrażenia.
+- Poziom 3: szybsze pociski i większy zasięg.
+
+4.2. Wieża wiatru
+Rola: kontrola ruchu przeciwników.
+
+Wygląd:
+- Mały złoty wiatrak na zielonej platformie.
+
+Działanie:
+- Wytwarza podmuch obejmujący niewielki obszar ścieżki.
+- Wrogowie w zasięgu są spowalniani.
+- Zadaje niewielkie albo zerowe obrażenia.
+- Jest szczególnie przydatna przed zakrętami i przy skupiskach innych
+  wieżyczek.
+
+Proponowane statystyki:
+- Spowolnienie: 25%.
+- Czas efektu: 2 sekundy.
+- Szybkostrzelność efektu: co 3 sekundy.
+- Zasięg: średni.
+- Koszt: 65 monet.
+
+Ulepszenia:
+- Poziom 2: silniejsze spowolnienie.
+- Poziom 3: podmuch obejmuje większy obszar.
+
+4.3. Wieża gromu
+Rola: obrażenia obszarowe.
+
+Wygląd:
+- Fioletowa kula energii zawieszona nad małą platformą.
+
+Działanie:
+- Wyzwala błyskawicę, która trafia wybranego wroga i przeskakuje
+  na pobliskich przeciwników.
+- Każde kolejne przeskoczenie zadaje nieco mniejsze obrażenia.
+- Najlepiej działa przeciwko grupom słabszych wrogów.
+
+Proponowane statystyki:
+- Pierwsze trafienie: 30 obrażeń.
+- Maksymalna liczba celów: 3.
+- Kolejne trafienia: 70% poprzednich obrażeń.
+- Zasięg: średni.
+- Koszt: 85 monet.
+
+Ulepszenia:
+- Poziom 2: dodatkowy przeskok.
+- Poziom 3: większe obrażenia pierwszego trafienia.
+
+4.4. Wieża wsparcia
+Rola: wzmacnianie innych wieżyczek.
+
+Wygląd:
+- Mała wieża z jasną kopułą i złotym szczytem.
+
+Działanie:
+- Nie atakuje przeciwników.
+- Wzmacnia wieżyczki znajdujące się w jej zasięgu.
+- Może zwiększać ich szybkostrzelność albo zasięg.
+- Efekty kilku takich wież nie powinny kumulować się bez ograniczeń.
+
+Proponowane statystyki:
+- Szybkostrzelność pobliskich wież: +15%.
+- Zasięg aury: średni.
+- Koszt: 90 monet.
+
+Ulepszenia:
+- Poziom 2: większy zasięg aury.
+- Poziom 3: dodatkowy niewielki bonus do obrażeń.
+
+4.5. Pomysł na dodatkową wieżę: Wieża podmuchu
+Rola: odrzucanie i rozbijanie szyku przeciwników.
+
+Wygląd:
+- Mały wir powietrzny zamknięty w kryształowej obręczy.
+
+Działanie:
+- Co kilka sekund wysyła falę powietrza wzdłuż krótkiego odcinka ścieżki.
+- Zwykli przeciwnicy zostają lekko odrzuceni lub spowolnieni.
+- Ciężcy przeciwnicy są odporni na odrzucenie, ale nadal mogą zostać
+  spowolnieni.
+- Wieża zadaje bardzo małe obrażenia albo nie zadaje ich wcale.
+
+Proponowane statystyki:
+- Spowolnienie: 20%.
+- Czas efektu: 1,5 sekundy.
+- Zasięg: krótki.
+- Koszt: 75 monet.
+
+============================================================
+5. PRZYKŁADOWE ZALEŻNOŚCI STRATEGICZNE
+============================================================
+
+- Latawce: najlepiej zatrzymywać szybkimi wieżyczkami kryształowymi
+  lub wieżą gromu, gdy nadchodzą w grupie.
+- Chmurki: dobrze radzą sobie z nimi wieże gromu i wieżyczki z wysokimi
+  obrażeniami.
+- Kryształowe ptaki: warto ustawiać wieżyczki wiatru lub obronę zdolną
+  atakować jednostki latające.
+- Duchy chmur: najlepiej atakować je mocnymi wieżyczkami, gdy ich osłona
+  jest nieaktywna.
+- Porywacze: powinny być priorytetowym celem, ponieważ wzmacniają
+  pozostałych przeciwników.
+
+Przykładowe kombinacje:
+- Wieża wiatru + wieża kryształowa: spowolnienie przeciwnika i regularne
+  zadawanie obrażeń.
+- Wieża gromu + wieża wsparcia: mocniejsze ataki obszarowe.
+- Kryształowy węzeł + kilka wieżyczek: krótkie okno zwiększonej siły obrony.
+- Gęsta chmura + wieża gromu: gracz musi uwzględnić ograniczony zasięg
+  i odpowiednio ustawić obronę.
+
+============================================================
+6. PRZYKŁADOWY PRZEBIEG FAL
+============================================================
+
+Fale 1–2:
+- Głównie Latawce.
+- Cel: nauczyć gracza podstawowego ustawiania wieżyczek.
+
+Fale 3–4:
+- Latawki i pierwsze Chmurki.
+- Cel: pokazać różnicę między szybkim a wytrzymałym przeciwnikiem.
+
+Fale 5–6:
+- Pojawiają się Kryształowe ptaki.
+- Cel: zmusić gracza do różnicowania obrony.
+
+Fale 7–8:
+- Chmurki, Latawki i Porywacze.
+- Cel: nauczyć gracza eliminowania przeciwników wspierających.
+
+Fale 9–10:
+- Pojawiają się Duchy chmur.
+- Cel: sprawdzić, czy gracz potrafi utrzymać obronę przeciwko wytrzymałym
+  jednostkom i grupom szybkich wrogów.
+
+Fala finałowa:
+- Silniejszy Duch chmur jako przeciwnik prowadzący falę.
+- Towarzyszą mu mniejsze jednostki.
+- Nie powinien być odporny na wszystkie rodzaje obrony.
+
+============================================================
+7. CZYTELNOŚĆ I ZASADY BALANSU
+============================================================
+
+- Każdy przeciwnik powinien mieć odmienną sylwetkę, kolor i animację.
+- Efekty przeszkód nie mogą zasłaniać ścieżki ani ikon wieżyczek.
+- Przed silnym efektem środowiskowym należy pokazać krótkie ostrzeżenie.
+- Przeciwnik nie powinien być jednocześnie bardzo szybki, bardzo wytrzymały
+  i odporny na większość wieżyczek.
+- Każda wieżyczka powinna mieć konkretną zaletę i czytelną słabość.
+- Efekty spowolnienia i przyspieszenia powinny mieć ograniczenia,
+  aby nie tworzyć nieskończonych kombinacji.
+- Wartości obrażeń, szybkości, kosztów i czasu odnowienia należy testować
+  na rzeczywistych długościach ścieżek i czasie trwania fal.
+- Gracz powinien móc zrozumieć działanie jednostki po krótkiej obserwacji,
+  bez konieczności czytania długiego opisu.
+
+============================================================
+8. PODSUMOWANIE ZESTAWU
+============================================================
+
+PRZESZKODY I INTERAKCJE:
+1. Gęste chmury – ograniczają zasięg i widoczność.
+2. Prąd wiatru – przyspiesza wrogów.
+3. Wznoszący prąd – przenosi wrogów pomiędzy poziomami.
+4. Ruchoma platforma – okresowo zmienia dostępność przejścia.
+5. Burza chmur – czasowo osłabia obronę i ogranicza widoczność.
+6. Kryształowy węzeł – aktywne wzmocnienie obrony.
+7. Punkt kontrolny – opcjonalny jednorazowy efekt.
+
+PRZECIWNICY:
+1. Latawiec – szybki i słaby.
+2. Chmurek – wolny i wytrzymały.
+3. Kryształowy ptak – latający i odporniejszy.
+4. Duch chmur – elitarny, okresowo osłania się mgłą.
+5. Porywacz – wspiera i przyspiesza pobliskich wrogów.
+
+WIEŻYCZKI:
+1. Wieża kryształowa – podstawowe obrażenia pojedynczego celu.
+2. Wieża wiatru – spowalnianie.
+3. Wieża gromu – obrażenia obszarowe i łańcuchowe.
+4. Wieża wsparcia – wzmacnianie innych wież.
+5. Wieża podmuchu – kontrola i odrzucanie przeciwników.
+
+KONIEC DOKUMENTU
