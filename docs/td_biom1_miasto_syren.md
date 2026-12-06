@@ -245,7 +245,7 @@ Przed mapą 5 gracz ma już wszystkie 5 wież biomu. Wolne miejsce na „ulubion
 ## 10. Ustalenia z 6.12.2026
 - Paleta bez sztywnych ograniczeń, ważny podwodny klimat.
 - Fioletowy krab z referencji nie wchodzi (to była tylko propozycja).
-- Pieśń wybierana w trakcie gry (wachlarz przy Konchy).
+- Pieśń wybierana w trakcie gry (wachlarz przy Konsze).
 - Nagrody tylko kosmetyczne, bez drzewka ulepszeń mocy.
 - Grafika: referencje użytkowniczki → rysujemy w kodzie, tło pod spodem (punkt 1a). Bez grafika i bez PDF-ów.
 
