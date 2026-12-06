@@ -392,4 +392,5 @@ Obrazek: `docs/td_mapa1_k1_szkic.png` (1 kratka = 1 pole). Trasa: wejście w lew
 - Trzy mosty dłuższe: dół x=29–32, środek x=6–9 (po 4 pola, dwa łuki i filar pośrodku – `rysujMostSpod`), góra x=10–12 (3 pola). Pozostałe 4 krótkie.
 - Więcej kęp, ułożonych parami przy mostach (symetrycznie, ten sam rodzaj); gdzie z przodu stoi budynek – para na tylnym brzegu albo latarnie.
 - Budynki ogrodu schodkowo, nie w linii: szklarnia y=2, akwedukt y=4 (na wysunięciu lądu), kaplica y=3.
-- Tło (malowany obraz) – krycie 20% (`TLO_KRYCIE`), było 35%.
+- Tło (malowany obraz) – najpierw omyłkowo krycie 20%, poprawione niżej.
+- Poprawka tła: „20% przezroczystości” = krycie 80% (`TLO_KRYCIE = 0.8`); granatowy welon na tle 0,45 → 0,12, jasna mgła u góry głębi 0,16 → 0,05 – widać obraz zamiast szarej wody.

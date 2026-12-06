@@ -39,7 +39,7 @@ function rysujTlo(c) {
   c.drawImage(tloRozmyte || tloObraz, -(iw - potrzW) / 2 - kam.x * TLO_PARALAKSA, -(ih - potrzH) / 2 - kam.y * TLO_PARALAKSA, iw, ih);
   c.globalAlpha = 1;
   // ciemny turkusowo-granatowy welon jak na wzorze mapy
-  c.fillStyle = 'rgba(14,52,96,0.45)'; c.fillRect(0, 0, VW, VH);
+  c.fillStyle = 'rgba(14,52,96,0.12)'; c.fillRect(0, 0, VW, VH);   // welon słabszy – tło ma być widoczne (6.12.2026)
 }
 
 function rysuj() {
