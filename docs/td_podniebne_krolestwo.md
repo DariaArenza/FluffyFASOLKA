@@ -75,7 +75,8 @@ Nie skopiowane: `js/45` (okienko stworów), `js/56` (borsuk-nurek), dźwięki `j
      - H – wyspa z zawijasem 2: mała sakura z lewej strony pętli, stokrotki pod drogą.
      - I – baza: krzaki za łukiem, po bokach małe kryształki, z prawej łubiny, z przodu stokrotki.
      - J – lewy dolny róg (pusty): wysepka ozdobna z ruinami łuków i krzakiem (jak w referencji), obok malutka wysepka z żółtą flagą.
-     Kolejność kodu: (1) zestaw rysunków ozdób – jeden wycinek do oceny (zrobione 6.12.2026, czeka na ocenę); (2) rozstawienie scen A, B, I (wejście, start, baza) – ocena; (3) reszta (C, F, G, H); (4) nowe wysepki D, E, J.
+     **Edytor (6.12.2026, prośba użytkowniczki):** sceny może układać sama w `td/edytor.html` (ozdoby + proste kształty) i wkleić kod z przycisku „Kod” – wtedy wklejam go w `sky.deco` mapy 1. Ruch wiatraczków, flag i balonu – jeszcze nie (ozdoby stoją w warstwie stałej).
+     Kolejność kodu: (1) zestaw rysunków ozdób – jeden wycinek do oceny (zrobione 6.12.2026); (2) rozstawienie scen A, B, I (wejście, start, baza) – ocena; (3) reszta (C, F, G, H); (4) nowe wysepki D, E, J.
 
 ### Pliki mapy nieba (krok 3A)
 | Plik | Co zawiera |
@@ -86,6 +87,8 @@ Nie skopiowane: `js/45` (okienko stworów), `js/56` (borsuk-nurek), dźwięki `j
 | `td/js/28c_niebo_droga.js` | `tdSkyStatic` (woła ją `tdDrawStatic` w `26a` dla `look: "sky"`): kolumny pod schodami, droga `skyRoad` (próbki co 3 px, mostek `br` – późniejsza część trasy nad wcześniejszą), płyty `skySlabs`, strzałki `skyChevrons`, kręgi `tdSkyPad`, wodospad na razie jako niebieski pas |
 | `td/js/28d_niebo_obiekty.js` | krok 3B: wodospad (`skyFallStatic`, `skyFallDyn`), wiatr (`skyWindStatic`, `skyWindDyn`), chmura (`skyCloudBack`, `tdSkyFront`), łuk z bloków `skyArch`, portal `tdSkyGate` (z `tdGate` w 26a), baza `tdSkyBase` z chorągwiami `skyBanner` i kryształami `skyCrystal` (z `tdBase` w 26a); `tdSkyDyn` woła `tdDynamic` (26c) |
 | `td/js/28e_niebo_ozdoby.js` | krok 3C: rysunki ozdób (paleta `SKY4`), wszystkie `(x, y – punkt na ziemi, s – skala, v – wariacja)`: krzak `skyDecBush`, sakura `skyDecSakura`, łubiny `skyDecLupin`, stokrotki `skyDecDaisies`, wiatraczek `skyDecPinwheel` (kąt), chorągiewka `skyDecFlag` (falowanie), ruiny `skyDecRuin` (0 – dwa łuki, 1 – jeden ułamany), altana `skyDecGazebo`, kryształy `skyDecCrystals`, balon `skyDecBalloon`. Na mapie jeszcze nie stoją |
+| `td/js/28e_niebo_ozdoby.js` (koniec) | elementy z edytora: `SKY_DECO` (rodzaj → rysunek), `skyShapePath`, `skyDecoItem(it)`, `skyDecoLayer(L)` – woła ją `tdSkyStatic` (28c): warstwa 0 po wyspach (za drogą), 1 po kręgach (przed drogą). Dane: pole `sky.deco` mapy w `24b` |
+| `td/edytor.html`, `td/edytor.js` | **edytor ozdób** dla użytkowniczki (osobna strona, gra go nie ładuje; ładuje te same skrypty co `index.html` bez `99_start`): tło = mapa 1 bez ozdób (+ brama i baza), narzędzia: wybierz/przesuń, ozdoby z 28e, koło, prostokąt, wielokąt, linia (odręczna), przesuwanie widoku (dwa palce, kółko myszy, 🖐), warstwa za/przed drogą, rozmiar, obrót, krycie, zaokrąglenie, grubość, lustro, wariant, wyżej/niżej, kopia, usuń, cofnij; kolory z palet gry. Zapis roboczy w `localStorage` `lbd_edytor_niebo1`. Przycisk „Kod” daje blok `deco: [...]` do wklejenia w `24b` (i umie wczytać wklejony). Przy nowym pliku JS gry dopisz go też w `edytor.html` |
 Podpięcie w starych plikach: `tdBG` (26) → `tdSkyBG`; `drawTD` (26c) pomija podwodne zwierzęta, promienie i boki; `tdDynamic` (26c) – podwodne prądy i wodorosty przeniesione do `tdDynSea`, na niebie pomijane razem z `tdForeground`.
 Mapa 1 (`24b`): trasa ok. 2830 px (wcześniej 2250) – balans fal do sprawdzenia w kroku 5.
 4. Ozdoby w kompozycjach (nie losowo): portale, łuk z kryształem, drzewa, kwiaty, wiatraczki, wodospady.

@@ -83,6 +83,7 @@ const TD_LEVELS = [
         { g: [["r", 496, 438, 250, 48], ["e", 560, 382, 70, 68]], face: 24, cone: 54 },
         { g: [["r", 792, 428, 240, 64], ["e", 905, 430, 60, 18]], face: 27, cone: 46, pal: 1 },
       ],
+      deco: [], // ozdoby i kształty – wklej tu kod z edytora (td/edytor.html)
     },
     algae: [],
     mines: [],

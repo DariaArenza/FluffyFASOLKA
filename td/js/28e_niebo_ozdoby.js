@@ -454,3 +454,68 @@ function skyDecBalloon(x, y, s) {
   rr(x - 9.5 * s, y - 2 * s, 19 * s, 3 * s, 1.5 * s);
   ctx.fill();
 }
+
+// ---------- ozdoby i kształty z edytora (td/edytor.html) – pole sky.deco mapy ----------
+// Każdy element: t – rodzaj, x, y – punkt na mapie, s – skala, r – obrót (stopnie), m – lustro, L – warstwa (0 za drogą, 1 przed drogą).
+// Ozdoby: t = bush, sakura, lupin, daisies, pinwheel, flag, ruin0, ruin1, gazebo, crystals, balloon; v – wariant.
+// Kształty: ell (rx, ry), rect (w, h, rad), poly (p – punkty względem x, y), line (p, w – grubość); c – kolor, a – krycie.
+const SKY_DECO = {
+  bush: (v) => skyDecBush(0, 0, 1, v),
+  sakura: (v) => skyDecSakura(0, 0, 1, v),
+  lupin: (v) => skyDecLupin(0, 0, 1, v),
+  daisies: (v) => skyDecDaisies(0, 0, 1, v),
+  pinwheel: (v) => skyDecPinwheel(0, 0, 1, (v || 0) * 0.4),
+  flag: (v) => skyDecFlag(0, 0, 1, (v || 0) * 0.25),
+  ruin0: () => skyDecRuin(0, 0, 1, 0),
+  ruin1: () => skyDecRuin(0, 0, 1, 1),
+  gazebo: (v) => skyDecGazebo(0, 0, 1, (v || 0) * 0.25),
+  crystals: () => skyDecCrystals(0, 0, 1),
+  balloon: () => skyDecBalloon(0, 0, 1),
+};
+// ścieżka kształtu w układzie lokalnym (bez wypełniania)
+function skyShapePath(it) {
+  ctx.beginPath();
+  if (it.t === "ell") ctx.ellipse(0, 0, Math.max(0.5, it.rx), Math.max(0.5, it.ry), 0, 0, Math.PI * 2);
+  else if (it.t === "rect") {
+    const w = it.w,
+      h = it.h,
+      o = Math.max(0, Math.min(it.rad || 0, w / 2, h / 2));
+    ctx.moveTo(-w / 2 + o, -h / 2);
+    ctx.arcTo(w / 2, -h / 2, w / 2, h / 2, o);
+    ctx.arcTo(w / 2, h / 2, -w / 2, h / 2, o);
+    ctx.arcTo(-w / 2, h / 2, -w / 2, -h / 2, o);
+    ctx.arcTo(-w / 2, -h / 2, w / 2, -h / 2, o);
+    ctx.closePath();
+  } else if (it.p && it.p.length) {
+    ctx.moveTo(it.p[0][0], it.p[0][1]);
+    for (let i = 1; i < it.p.length; i++) ctx.lineTo(it.p[i][0], it.p[i][1]);
+    if (it.t === "poly") ctx.closePath();
+  }
+}
+function skyDecoItem(it) {
+  ctx.save();
+  ctx.translate(it.x, it.y);
+  if (it.r) ctx.rotate((it.r * Math.PI) / 180);
+  const s = it.s || 1;
+  ctx.scale(it.m ? -s : s, s);
+  const f = SKY_DECO[it.t];
+  if (f) f(it.v || 0);
+  else {
+    ctx.globalAlpha *= it.a == null ? 1 : it.a;
+    skyShapePath(it);
+    if (it.t === "line") {
+      ctx.strokeStyle = it.c;
+      ctx.lineWidth = it.w || 3;
+      ctx.lineCap = ctx.lineJoin = "round";
+      ctx.stroke();
+    } else {
+      ctx.fillStyle = it.c;
+      ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+function skyDecoLayer(L) {
+  const d = TD.L.sky && TD.L.sky.deco;
+  if (d) for (const it of d) if ((it.L || 0) === L) skyDecoItem(it);
+}
