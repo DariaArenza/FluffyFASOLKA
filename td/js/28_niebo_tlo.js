@@ -37,6 +37,11 @@ const SKY = {
   grassM2T: "#A2BD62",
   grassD2T: "#90AC57",
   vine: "#8FBE5E",
+  mossD: "#8AAE5A", // mech na skałach (28b) – ciemny spód
+  root: "#8E7A86", // korzenie spod trawy
+  rootL: "#A8949F",
+  drip: "#8FD3F6", // strużki wody
+  wet: "rgba(80,70,160,.22)", // mokry ślad na skale
   vineL: "#ACD27A",
   road: "#F5EDDF",
   roadE: "#DDD0BC", // brzeg płyt

@@ -308,6 +308,7 @@ function tdSkyFront() {
 function tdSkyDyn() {
   skyFallDyn();
   skyWindDyn();
+  skyIsleDripsDyn(); // kropelki ze strużek pod wyspami (28b)
   skyDecoDyn(); // ruchome ozdoby (balon, wiatraczki, flagi), 28f
 }
 

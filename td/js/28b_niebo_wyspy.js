@@ -148,6 +148,7 @@ function skyIsles() {
       }
   }
   list.sort((a, b) => a.front - b.front); // od tyłu do przodu
+  skyIsleExtras(list, vert);
   return (TD.skyI = list);
 }
 // Dolny brzeg ściany skały w x (spód wyspy, z którego wiszą bryły)
@@ -213,6 +214,11 @@ function tdSkyIsle(G) {
     ctx.fill();
   }
   skyRockMass(G); // słupy skały od trawy w dół
+  if (G.moss) {
+    skyIsleDripsStatic(G); // strużki wody z czubków
+    skyIsleMoss(G); // mech na kamieniach
+    skyIsleRoots(G); // korzenie spod trawy (brzeg trawy je przykrywa u góry)
+  }
   for (const v of G.vines) skyVine(v.x, skyBot(G, v.x) + face - 4, v.l, v.ph);
   // trawa zwisająca na ścianę: nierówne fale i pojedyncze źdźbła
   ctx.fillStyle = grD;
@@ -275,6 +281,128 @@ function skyTuft(x, y, s, col) {
   }
 }
 // Pnącze: łodyżka z listkami na przemian
+// Mech, korzenie i strużki wody na skale dużych wysp (osobne ziarno – reszta wyglądu wysp się nie zmienia)
+function skyIsleExtras(list, vert) {
+  const r = tdRng(TD.L.seed + 91),
+    pads = TD.L.pads;
+  for (const G of list) {
+    G.moss = [];
+    G.roots = [];
+    G.drips = [];
+    if (G.small || !G.bot || G.bot.length < 3) continue;
+    const span = G.x1 - G.x0,
+      okX = (x) => x > 8 && x < TD_W - 8 && !vert.some((vx) => Math.abs(vx - x) < 26) && skyBot(G, x) > -Infinity;
+    // mech: czapy na wystających płytkach skały i plamy tuż pod trawą
+    for (const c of G.cracks) if (r() < 0.55) G.moss.push({ x: c.x + c.w / 2, dy: G.face * 0.5 + c.dy - 1.5, rx: c.w / 2 + 2, k: 0 });
+    for (let i = 0; i < span / 90; i++) {
+      const x = G.x0 + 20 + r() * (span - 40);
+      if (okX(x)) G.moss.push({ x, dy: 5 + 5 * r(), rx: 5 + 5 * r(), k: 1 });
+    }
+    // korzenie spod trawy
+    for (let i = 0; i < span / 120; i++) {
+      const x = G.x0 + 24 + r() * (span - 48);
+      if (okX(x)) G.roots.push({ x, l: 14 + 14 * r(), b: (r() - 0.5) * 12, br: r() < 0.7 });
+    }
+    // strużki wody z głębokich czubków (nie nad kręgami poniżej)
+    const tips = G.bot.filter((b, i) => i % 2 && b.d > 12 && okX(b.x) && !pads.some(([px, py]) => Math.abs(px - b.x) < 34 && py > skyBot(G, b.x)));
+    for (let n = span > 300 ? 2 : 1; n > 0 && tips.length; n--) {
+      const b = tips.splice(Math.floor(r() * tips.length), 1)[0];
+      G.drips.push({ x: b.x, y: skyFaceBot(G, b.x) + b.d, l: 10 + 8 * r(), ph: r() });
+    }
+  }
+}
+function skyIsleMoss(G) {
+  for (const m of G.moss) {
+    const y = skyBot(G, m.x) + m.dy,
+      n = Math.max(3, Math.round(m.rx / 2.2));
+    // poduszka z kilku kępek: ciemny spód, kępki, jasne czubki; pod trawą zwisające nitki mchu
+    ctx.fillStyle = SKY.mossD;
+    for (let i = 0; i < n; i++) circ(m.x - m.rx + (2 * m.rx * (i + 0.5)) / n + 0.5, y + 1.2, 2.2 + (i % 2) * 0.7);
+    ctx.fillStyle = SKY.moss;
+    for (let i = 0; i < n; i++) circ(m.x - m.rx + (2 * m.rx * (i + 0.5)) / n, y - (i % 2) * 0.8, 2 + (i % 2) * 0.7);
+    ctx.fillStyle = SKY.mossL;
+    for (let i = 0; i < n; i += 2) circ(m.x - m.rx + (2 * m.rx * (i + 0.5)) / n - 0.6, y - 1 - (i % 2) * 0.8, 0.9);
+    if (m.k) {
+      ctx.strokeStyle = SKY.mossD;
+      ctx.lineWidth = 1.2;
+      ctx.lineCap = "round";
+      for (let i = 0; i < n; i += 2) {
+        const x = m.x - m.rx + (2 * m.rx * (i + 0.5)) / n;
+        ctx.beginPath();
+        ctx.moveTo(x, y + 2);
+        ctx.lineTo(x + 0.6, y + 5 + (i % 3) * 2);
+        ctx.stroke();
+      }
+    }
+  }
+}
+function skyIsleRoots(G) {
+  ctx.lineCap = "round";
+  for (const o of G.roots) {
+    const y = skyBot(G, o.x) + 2;
+    ctx.strokeStyle = SKY.root;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(o.x, y);
+    ctx.quadraticCurveTo(o.x + o.b, y + o.l * 0.5, o.x + o.b * 0.4, y + o.l);
+    ctx.stroke();
+    if (o.br) {
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(o.x + o.b * 0.45, y + o.l * 0.45);
+      ctx.quadraticCurveTo(o.x + o.b * 0.9 + 4, y + o.l * 0.6, o.x + o.b + 5, y + o.l * 0.85);
+      ctx.stroke();
+    }
+    ctx.strokeStyle = SKY.rootL;
+    ctx.lineWidth = 0.9;
+    ctx.beginPath();
+    ctx.moveTo(o.x - 0.6, y + 1);
+    ctx.quadraticCurveTo(o.x + o.b - 0.6, y + o.l * 0.5, o.x + o.b * 0.4 - 0.6, y + o.l - 2);
+    ctx.stroke();
+  }
+}
+// strużka: mokry ślad na skale nad czubkiem i cienka woda spływająca z czubka (stała część)
+function skyIsleDripsStatic(G) {
+  for (const d of G.drips) {
+    ctx.fillStyle = SKY.wet;
+    ell(d.x, d.y - 9, 3.2, 10);
+    ctx.strokeStyle = SKY.drip;
+    ctx.lineWidth = 2.6;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(d.x, d.y - 3);
+    ctx.lineTo(d.x, d.y + d.l);
+    ctx.stroke();
+    ctx.strokeStyle = "rgba(255,255,255,.8)";
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    ctx.moveTo(d.x - 0.5, d.y - 1);
+    ctx.lineTo(d.x - 0.5, d.y + d.l * 0.6);
+    ctx.stroke();
+  }
+}
+// kropelki spadające ze strużek (warstwa ruchoma – tdSkyDyn w 28d); przy CALM jedna kropla wisi na końcu strużki
+function skyIsleDripsDyn() {
+  const t = skyT();
+  for (const G of skyIsles())
+    for (const d of G.drips) {
+      const y0 = d.y + d.l;
+      if (CALM) {
+        ctx.fillStyle = SKY.drip;
+        ell(d.x, y0 + 1.5, 1.6, 2.2);
+        continue;
+      }
+      for (let k = 0; k < 2; k++) {
+        const p = (t * 0.6 + d.ph + k * 0.5) % 1,
+          y = y0 + 46 * p * p,
+          a = p < 0.8 ? 1 : (1 - p) / 0.2;
+        ctx.fillStyle = `rgba(143,211,246,${0.95 * a})`;
+        ell(d.x, y, 1.5, 2.1 + 1.2 * p);
+        ctx.fillStyle = `rgba(255,255,255,${0.8 * a})`;
+        circ(d.x - 0.5, y - 0.6, 0.6);
+      }
+    }
+}
 function skyVine(x, y, l, ph) {
   ctx.strokeStyle = SKY.vine;
   ctx.lineWidth = 2;
