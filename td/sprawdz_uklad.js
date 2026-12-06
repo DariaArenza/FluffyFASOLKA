@@ -22,6 +22,17 @@ const path = require('path');
         if (ty === d[2] && naPolu(cx, cy, 24)) B.push(`${d[0]} (${d[1]},${d[2]}) na perłowym polu (pole ${tx},${ty})`);
       }
     }
+    // 1b. dekoracje nie nachodzą na siebie (prawdziwe piksele rysunku, nie pola) – dopuszczalne 12 px styku
+    const ob = obrysyDeko(MAPA), wsp = (a, b) => {
+      const x0 = Math.max(a.x0, b.x0), x1 = Math.min(a.x1, b.x1), y0 = Math.max(a.y0, b.y0), y1 = Math.min(a.y1, b.y1); let n = 0;
+      for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (a.m[(y - a.y0) * a.w + x - a.x0] && b.m[(y - b.y0) * b.w + x - b.x0]) n++;
+      return n;
+    };
+    for (let i = 0; i < ob.length; i++) for (let j = i + 1; j < ob.length; j++) {
+      const n = wsp(ob[i], ob[j]); if (n > 12) B.push(`${ob[i].n} (${m.dekoracje[ob[i].i].slice(1, 3)}) nachodzi na ${ob[j].n} (${m.dekoracje[ob[j].i].slice(1, 3)}): ${n} px`);
+    }
+    // 1c. drobne ozdoby na brzegach nie wchodzą na dekoracje
+    for (const [x, y] of AKCENTY) for (const o of ob) if (x + 13 > o.x0 && x - 13 < o.x1 && y + 4 > o.y0 && y - 28 < o.y1) B.push(`ozdoba brzegu (${x | 0},${y | 0}) na ${o.n}`);
     // 2. pola: na kamieniu, nie na ulicy
     for (const q of m.pola) {
       const x = (q[0] + 0.5) * T, y = (q[1] + 0.5) * T;

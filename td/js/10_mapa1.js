@@ -61,7 +61,7 @@ const MAPA1 = {
   // duże budynki jak na wzorze, każdy na swojej wyspie; drobne akcenty na brzegach wysp dokłada rysujAkcenty
   dekoracje: [
     // wyspa ze szklarnią
-    ['drzewoKoral', 2, 5], ['szklarnia', 6, 5], ['koralDuzy', 8, 5],
+    ['drzewoKoral', 2, 5], ['szklarnia', 6, 5], ['koral', 9, 5],
     // wyspa z latarnią morską
     ['latarniaMorska', 3, 10], ['sztandar', 5, 10, 'trojzab'], ['koral', 1, 10], ['beczka', 2, 10], ['kosz', 6, 10],
     ['koral', 8, 10],

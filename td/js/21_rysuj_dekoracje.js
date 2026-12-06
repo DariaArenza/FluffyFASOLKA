@@ -13,6 +13,31 @@ function rysujDekoracjeWarstwa(c, M) {
   for (const d of lista) { const f = DEKO[d.r]; if (f) f(c, d.x, d.y, d.i, d.opt); }
 }
 
+// Prawdziwe obrysy narysowanych dekoracji (i pałacu): każdą rysujemy osobno na pomocniczym płótnie i bierzemy
+// prostokąt kryjących pikseli (alfa > 150 – bez półprzezroczystych cieni). Używa tego rysujAkcenty (drobne ozdoby
+// nie mogą wchodzić na budynki) i sprawdz_uklad.js (dekoracje nie nachodzą na siebie). Wynik: {x0, y0, x1, y1, m, w}.
+function maskaRysunku(rys) {
+  const k = document.createElement('canvas'); k.width = 360; k.height = 360;
+  const c = k.getContext('2d'); c.translate(180, 300); rys(c);
+  const d = c.getImageData(0, 0, 360, 360).data;
+  let x0 = 360, y0 = 360, x1 = -1, y1 = -1;
+  for (let y = 0; y < 360; y++) for (let x = 0; x < 360; x++) if (d[(y * 360 + x) * 4 + 3] > 150) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  if (x1 < 0) return null;
+  const w = x1 - x0 + 1, m = new Uint8Array(w * (y1 - y0 + 1));
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) m[(y - y0) * w + x - x0] = d[(y * 360 + x) * 4 + 3] > 150 ? 1 : 0;
+  return { x0: x0 - 180, y0: y0 - 300, x1: x1 - 180, y1: y1 - 300, m, w };
+}
+function obrysyDeko(M) {
+  if (M.obrysy) return M.obrysy;
+  M.obrysy = M.dane.dekoracje.map((d, i) => {
+    const r = DEKO_ROZMIAR[d[0]], f = DEKO[d[0]]; if (!r || !f) return null;
+    const x = (d[1] + 0.5 + (r[0] % 2 ? 0 : 0.5)) * T, y = (d[2] + 1) * T - 4;
+    const o = maskaRysunku(c => f(c, 0, 0, i, d[3])); if (!o) return null;
+    return { n: d[0], i, x0: x + o.x0, y0: y + o.y0, x1: x + o.x1, y1: y + o.y1, m: o.m, w: o.w };
+  }).filter(Boolean);
+  return M.obrysy;
+}
+
 function cien(c, x, y, rx) { elipsa(c, x + rx * 0.2, y + 1, rx * 1.05, rx * 0.28, 'rgba(20,10,60,0.38)'); }
 
 // Cienie rzucane (12b, krok C): jedno światło z lewej-góry, każdy budynek i wyższa ozdoba rzuca miękki cień
