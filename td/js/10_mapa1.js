@@ -25,24 +25,32 @@ const MAPA1 = {
   start: [0, 19],          // wejście wrogów (brama z muszlą w lewym dole)
   skarbiec: [36, 7],       // Perłowy Skarbiec – drzwi pałacu
   // mosty nad kanałami, które dzielą pasy lądu (środek mostu = środek kanału)
-  mosty: [{ x1: 10, x2: 11, y: 19 }, { x1: 21, x2: 22, y: 13 }],
+  mosty: [{ x1: 10, x2: 11, y: 19 }, { x1: 17, x2: 18, y: 19 }, { x1: 30, x2: 31, y: 19 },
+          { x1: 7, x2: 8, y: 13 }, { x1: 21, x2: 22, y: 13 }, { x1: 31, x2: 32, y: 13 }, { x1: 11, x2: 12, y: 7 }],
   // pola: w szczelinach między przejściami (strzelają w obie strony), przy zakrętach i przy placu
   pola: [[7, 16], [14, 16], [20, 16], [31, 16], [8, 10], [18, 10], [24, 10], [33, 10],
-         [6, 21], [38, 20], [12, 5], [20, 5], [27, 5], [23, 1]],
+         [6, 21], [38, 20], [14, 5], [20, 5], [27, 5], [23, 1]],
   // Ląd = pasy wzdłuż trasy + podesty pól (K1). k = krople [x, y, rx, ry] w polach (środek pola = x + 0,5).
   wyspy: [
     // Ogród: szklarnia, drzewo koralowe, akwedukt i kaplica (górny lewy róg, nad szczeliną)
     { n: 'ogrod', h: 24, k: [...pasKropli(-0.5, 16, 2.5, 1.6)] },
-    // Zachód: wejście z bramą – dolny pas do kanału pod mostem
+    // Pasy lądu podzielone kanałami (mosty) na wyspy różnej długości – ląd „czasem się kończy” (uwaga z 6.12.2026).
+    // Dół (y=19): kanały na x = 11, 18, 31.
     { n: 'zachod', h: 26, k: [...pasKropli(-1, 8.8, 19.5, 1.5), [6.5, 21.2, 1.2, 1.0]] },
-    // Wschód: dolny pas za mostem, prawy zakręt (latarnia), środkowy pas do mostu (obserwatorium, rotunda, ruiny)
-    { n: 'wschod', h: 26, k: [...pasKropli(13.2, 36, 19.5, 1.5), ...pasKropli(19.5, 13.5, 35.5, 1.5, 1),
-      ...pasKropli(24.2, 37, 13.5, 1.5), [38.6, 17.3, 1.9, 1.3], [38.6, 20.2, 1.4, 1.2], [38.4, 11.8, 2.3, 1.2],
-      [25.3, 17.4, 3.6, 1.0], [29.6, 11.4, 2.8, 1.0]] },
-    // Góra: środkowy pas od mostu w lewo, lewy zakręt (świątynia), górny pas, pętla wokół fontanny i pałac
-    { n: 'gora', h: 24, k: [...pasKropli(1.6, 19.8, 13.5, 1.5), ...pasKropli(13.5, 7.5, 4.5, 1.5, 1), [1.2, 11.2, 1.8, 1.2],
-      [12.5, 11.4, 3.0, 1.0], ...pasKropli(2.5, 30, 7.5, 1.5), ...pasKropli(7.5, 3.5, 18.5, 1.5, 1), ...pasKropli(7.5, 3.5, 29.5, 1.5, 1),
-      ...pasKropli(18.5, 29.5, 3.5, 1.5), [24, 5.6, 4.2, 1.6], [23.5, 1.8, 1.2, 1.0], [12.5, 5.8, 1.2, 1.0],
+    { n: 'zachod', h: 24, k: [...pasKropli(13.2, 15.8, 19.5, 1.5)] },
+    { n: 'wschod', h: 26, k: [...pasKropli(20.2, 28.8, 19.5, 1.5), [25.3, 17.4, 3.6, 1.0]] },
+    // Wschód: koniec dołu, prawy zakręt (latarnia), koniec środkowego pasu (obserwatorium)
+    { n: 'wschod', h: 26, k: [...pasKropli(33.2, 36, 19.5, 1.5), ...pasKropli(19.5, 13.5, 35.5, 1.5, 1), ...pasKropli(34.2, 37, 13.5, 1.5),
+      [38.6, 17.3, 1.9, 1.3], [38.6, 20.2, 1.4, 1.2], [38.4, 11.8, 2.3, 1.2]] },
+    // Środek (y=13): kanały na x = 8, 22, 32.
+    { n: 'wschod', h: 24, k: [...pasKropli(24.2, 29.8, 13.5, 1.5), [29.4, 11.4, 2.0, 1.0]] },
+    { n: 'srodek', h: 24, k: [...pasKropli(10.2, 19.8, 13.5, 1.5), [12.5, 11.4, 3.0, 1.0]] },
+    // Lewy zakręt: koniec środkowego pasu, świątynia, początek górnego pasu (kanał na x = 12)
+    { n: 'gora', h: 24, k: [...pasKropli(1.6, 5.8, 13.5, 1.5), ...pasKropli(13.5, 7.5, 4.5, 1.5, 1), [1.2, 11.2, 1.8, 1.2],
+      ...pasKropli(2.5, 9.8, 7.5, 1.5)] },
+    // Góra: górny pas, pętla wokół fontanny i pałac
+    { n: 'gora', h: 24, k: [...pasKropli(14.2, 30, 7.5, 1.5), ...pasKropli(7.5, 3.5, 18.5, 1.5, 1), ...pasKropli(7.5, 3.5, 29.5, 1.5, 1),
+      ...pasKropli(18.5, 29.5, 3.5, 1.5), [24, 5.6, 4.2, 1.6], [23.5, 1.8, 1.2, 1.0], [14.5, 5.8, 1.2, 1.0],
       [35, 4.5, 5.5, 3.2], [33.5, 7.5, 3.5, 1.5]] },
     // podesty pól w szczelinach (osobne kamienie między pasami)
     ...[[7, 16], [14, 16], [20, 16], [31, 16], [8, 10], [18, 10], [24, 10], [33, 10]]
@@ -74,10 +82,10 @@ const MAPA1 = {
   // Rytm co ok. 5–6 pól wzdłuż przedniego brzegu pasów, pary przy mostach i zakrętach; środek lądu pusty.
   kepy: [
     // dolny pas (przód mapy)
-    [4.2, 20.9, 'muszle'], [9.3, 20.6, 'korale'], [12.7, 20.6, 'korale'], [18, 20.8, 'krysztaly'],
-    [23, 20.8, 'korale'], [28.6, 20.8, 'muszle'], [33, 20.8, 'korale'], [36.8, 19.9, 'krysztaly'],
+    [4.2, 20.9, 'muszle'], [9.3, 20.6, 'korale'], [12.7, 20.6, 'korale'],
+    [23, 20.8, 'korale'], [27.6, 20.8, 'muszle'], [33.4, 20.8, 'korale'], [36.8, 19.9, 'krysztaly'],
     // środkowy pas (nad szczeliną z polami)
-    [3, 14.6, 'korale'], [10.5, 14.7, 'krysztaly'], [28.5, 14.7, 'korale'], [34, 14.7, 'muszle'],
+    [3, 14.6, 'korale'], [10.5, 14.7, 'krysztaly'], [28.5, 14.7, 'korale'],
     // górny pas
     [6, 8.7, 'muszle'], [16, 8.7, 'korale'], [21.5, 8.7, 'krysztaly'], [27, 8.7, 'muszle'], [31.6, 8.8, 'korale'],
     // za pętlą, symetrycznie wokół pola; przy pałacu
