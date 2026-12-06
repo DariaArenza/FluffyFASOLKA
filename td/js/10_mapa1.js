@@ -35,7 +35,11 @@ const MAPA1 = {
     ['malz', 38, 9], ['latarnia', 31, 9],
     ['altana', 36, 14], ['altana', 32, 18], ['targ', 37, 19], ['koralDuzy', 38, 12], ['koral', 30, 13], ['sztandar', 34, 12, 'muszla'], ['cokolPerla', 29, 12],
     ['luk', 30, 22], ['kelp', 34, 23], ['koral', 38, 23], ['rozgwiazda', 36, 21], ['kosz', 28, 12],
-    ['latarnia', 27, 18], ['beczka', 33, 21], ['latarniaW', 37, 22], ['waza', 0, 9]
+    ['latarnia', 27, 18], ['beczka', 33, 21], ['latarniaW', 37, 22], ['waza', 0, 9],
+    ['bramaPerel', 18, 23], ['lukBluszcz', 27, 15], ['posagKamien', 0, 17, 'perla'], ['posagKamien', 38, 16, 'trojzab'],
+    ['latarniaWys', 14, 21], ['girlanda', 28, 9], ['latarniaKula', 3, 9], ['latarniaKula', 32, 23],
+    ['malzCokol', 10, 17], ['malzCokol', 24, 13], ['donica', 19, 16], ['donica', 6, 22],
+    ['kamienKoral', 3, 19], ['kamienKoral', 30, 23], ['kamienKoral', 22, 8], ['slupekPerla', 10, 19], ['slupekPerla', 16, 19]
   ],
   fasolka: [33.2, 5.75]    // Fasolka przy schodach pałacu – miejsce stóp w polach (może być ułamek)
 };
@@ -43,7 +47,9 @@ const MAPA1 = {
 // widoczny rozmiar dekoracji w polach [szerokość, wysokość] – stoi na dolnym środkowym polu
 const DEKO_ROZMIAR = { altana: [3, 5], dom: [3, 4], targ: [3, 3], latarnia: [1, 3], koral: [1, 1], koralDuzy: [2, 2],
   kelp: [1, 2], malz: [2, 1], rozgwiazda: [1, 1], sztandar: [1, 3], beczka: [1, 1], kosz: [1, 1], luk: [3, 4],
-  posag: [2, 3], skrzynia: [1, 1], latarniaW: [1, 3], fontanna: [3, 3], cokolMuszla: [1, 2], cokolPerla: [1, 2], waza: [1, 2] };
+  posag: [2, 3], skrzynia: [1, 1], latarniaW: [1, 3], fontanna: [3, 3], cokolMuszla: [1, 2], cokolPerla: [1, 2], waza: [1, 2],
+  bramaPerel: [3, 3], lukBluszcz: [2, 3], posagKamien: [2, 3], latarniaWys: [2, 3], girlanda: [3, 3], latarniaKula: [1, 3],
+  malzCokol: [1, 2], donica: [2, 1], kamienKoral: [1, 1], slupekPerla: [1, 1] };
 
 function polaDeko(d) { // lista pól zajętych przez dekorację
   const r = DEKO_ROZMIAR[d[0]], x0 = d[1] - Math.floor((r[0] - 1) / 2), w = [];

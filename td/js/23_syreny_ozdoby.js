@@ -7,7 +7,10 @@
 const SYRENY = [
   { wl: '#C9CCF2', wlC: '#9EA4E0', og: '#4FC3CF', ogJ: '#8FE0E2', pl: '#7AD6DC', gora: '#ECEBFC', ozd: 'korona' },
   { wl: '#2F7189', wlC: '#1C4A63', og: '#8F6BD6', ogJ: '#BFA2F2', pl: '#B28EEE', gora: '#A77FE0', ozd: 'koral' },
-  { wl: '#EC8DB4', wlC: '#C9628F', og: '#7FD5C6', ogJ: '#BDEFE6', pl: '#A6E6DA', gora: '#DCDDF6', ozd: 'kwiat' }
+  { wl: '#EC8DB4', wlC: '#C9628F', og: '#7FD5C6', ogJ: '#BDEFE6', pl: '#A6E6DA', gora: '#DCDDF6', ozd: 'kwiat' },
+  // 3 – kamienny posąg (dekoracje_3.webp): cały w bieli i lawendzie
+  { wl: '#E6E2F8', wlC: '#BDB5E8', og: '#D6D0F3', ogJ: '#F1EEFD', pl: '#CBC4EF', gora: '#E6E2F8', ozd: 'brak',
+    skora: '#ECE8FB', skoraC: '#C9C2EE', pas: '#D6D0F3' }
 ];
 const SKORA = '#F8DCCB', SKORA_C = '#EBC1AB';
 
@@ -28,8 +31,8 @@ function pasekB(c, p, w0, w1, kolor) {
 }
 
 // Syrena (ok. 60 px wysokości przy s=1), punkt (x, y) – dół płetwy, patrzy w prawo.
-function syrena(c, x, y, s, wariant) {
-  const V = SYRENY[(wariant || 0) % 3];
+function syrena(c, x, y, s, wariant, rekwizyt) {
+  const V = SYRENY[wariant === 3 ? 3 : (wariant || 0) % 3], SK = V.skora || SKORA, SKC = V.skoraC || SKORA_C;
   c.save(); c.translate(x, y); c.scale(s, s);
   // tylne włosy – długie fale za plecami
   c.fillStyle = V.wlC; c.beginPath();
@@ -49,24 +52,31 @@ function syrena(c, x, y, s, wariant) {
   c.fillStyle = V.ogJ; c.beginPath(); c.moveTo(-6, -5); c.quadraticCurveTo(-12, -6, -16, -3.5); c.quadraticCurveTo(-11, -4, -6, -3); c.fill();
   c.beginPath(); c.moveTo(-5, -4); c.quadraticCurveTo(-2, -1, 1, 0.5); c.quadraticCurveTo(-3, -1, -5, -4); c.fill();
   // ramię z tyłu
-  c.strokeStyle = SKORA_C; c.lineWidth = 2.4; c.lineCap = 'round';
+  c.strokeStyle = SKC; c.lineWidth = 2.4; c.lineCap = 'round';
   c.beginPath(); c.moveTo(-1.5, -43); c.quadraticCurveTo(-5, -37, -2.5, -31); c.stroke();
   // tułów
-  c.fillStyle = SKORA; c.beginPath();
+  c.fillStyle = SK; c.beginPath();
   c.moveTo(-3, -44.5); c.lineTo(5, -44.5); c.quadraticCurveTo(8.5, -41, 7, -36); c.quadraticCurveTo(4.5, -33, 5.5, -27);
   c.lineTo(-4, -27); c.quadraticCurveTo(-2.5, -32, -4.5, -38); c.quadraticCurveTo(-5, -42, -3, -44.5); c.fill();
   c.fillRect(1.8, -48, 3.4, 4.5);
   // stanik z muszelek i złoty pas
   elipsa(c, 4.6, -38.6, 3.1, 2.3, V.gora); elipsa(c, -1.2, -38.9, 2.6, 2.2, V.gora);
   c.fillStyle = 'rgba(255,255,255,0.45)'; c.beginPath(); c.ellipse(4, -39.4, 1.4, 0.8, 0, 0, Math.PI * 2); c.fill();
-  c.fillStyle = KOL.zloto; c.beginPath();
+  c.fillStyle = V.pas || KOL.zloto; c.beginPath();
   c.moveTo(-4.6, -28.5); c.lineTo(6.6, -28.5); c.lineTo(5.2, -25.6); c.lineTo(1.2, -22.5); c.lineTo(-3.2, -25.6); c.fill();
   if (V.ozd === 'korona') for (let k = 0; k < 5; k++) perla(c, -4 + k * 2.3, -24.6 + Math.abs(k - 2) * -0.4, 1.15);
   // ręka z przodu
-  c.strokeStyle = SKORA; c.lineWidth = 2.2;
-  c.beginPath(); c.moveTo(5.5, -42.5); c.quadraticCurveTo(10, -38, 11.5, -33); c.stroke();
+  c.strokeStyle = SK; c.lineWidth = 2.2;
+  if (rekwizyt === 'trojzab') {   // ręka uniesiona, trzyma trójząb
+    c.strokeStyle = V.wlC; c.lineWidth = 1.4; c.beginPath(); c.moveTo(12, -12); c.lineTo(12, -64); c.stroke();
+    c.beginPath(); c.moveTo(8.5, -66); c.lineTo(8.5, -61); c.quadraticCurveTo(12, -57, 15.5, -61); c.lineTo(15.5, -66); c.moveTo(12, -61); c.lineTo(12, -68); c.stroke();
+    c.strokeStyle = SK; c.lineWidth = 2.2; c.beginPath(); c.moveTo(5.5, -42.5); c.quadraticCurveTo(9, -46, 11.5, -50); c.stroke();
+  } else if (rekwizyt === 'perla') {   // obie dłonie unoszą perłę
+    c.beginPath(); c.moveTo(5.5, -42.5); c.quadraticCurveTo(9, -45, 11, -48); c.stroke();
+    perla(c, 12, -51.5, 4.2);
+  } else { c.beginPath(); c.moveTo(5.5, -42.5); c.quadraticCurveTo(10, -38, 11.5, -33); c.stroke(); }
   // głowa (bez rysów twarzy), włosy na czubku, grzywka, spiczaste ucho
-  c.fillStyle = SKORA; c.beginPath(); c.ellipse(4.2, -52.5, 4.7, 5.6, 0.15, 0, Math.PI * 2); c.fill();
+  c.fillStyle = SK; c.beginPath(); c.ellipse(4.2, -52.5, 4.7, 5.6, 0.15, 0, Math.PI * 2); c.fill();
   c.fillStyle = V.wl; c.beginPath(); c.ellipse(1.4, -55, 5.4, 4.6, -0.25, 0, Math.PI * 2); c.fill();
   c.beginPath(); c.moveTo(3, -58.5); c.quadraticCurveTo(9, -58.5, 8.8, -53.5); c.quadraticCurveTo(6.5, -57, 2, -55.5); c.fill();
   // pasmo włosów na ramieniu
@@ -74,7 +84,7 @@ function syrena(c, x, y, s, wariant) {
   if (V.ozd === 'kwiat') {   // różowa płetwa-ucho
     c.fillStyle = '#F7A8C8'; c.beginPath(); c.moveTo(2.5, -51.5); c.lineTo(-3.5, -57); c.lineTo(-2, -53); c.lineTo(-4.5, -51); c.closePath(); c.fill();
   } else {
-    c.fillStyle = SKORA; c.beginPath(); c.moveTo(3, -50.5); c.lineTo(-1.5, -54.5); c.lineTo(3.8, -53); c.fill();
+    c.fillStyle = SK; c.beginPath(); c.moveTo(3, -50.5); c.lineTo(-1.5, -54.5); c.lineTo(3.8, -53); c.fill();
   }
   if (V.ozd === 'korona') {
     c.fillStyle = KOL.zloto; c.beginPath();
@@ -84,7 +94,7 @@ function syrena(c, x, y, s, wariant) {
     c.strokeStyle = '#F58CA8'; c.lineWidth = 1.6;
     c.beginPath(); c.moveTo(-2, -57); c.lineTo(-4, -62); c.moveTo(-3, -59.5); c.lineTo(-7, -61); c.moveTo(-2.5, -58); c.lineTo(0.5, -62.5);
     c.moveTo(-4, -62); c.lineTo(-5.5, -64); c.moveTo(-4, -62); c.lineTo(-2.5, -64.5); c.stroke();
-  } else {
+  } else if (V.ozd === 'kwiat') {
     for (let k = 0; k < 5; k++) { const a = k / 5 * Math.PI * 2; elipsa(c, -0.5 + Math.cos(a) * 1.9, -58.5 + Math.sin(a) * 1.9, 1.6, 1.6, '#FFFFFF'); }
     kolo(c, -0.5, -58.5, 1.1, '#FFD45E');
   }

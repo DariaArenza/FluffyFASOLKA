@@ -192,8 +192,10 @@ function rysujSwiatla(c, M) {
   c.globalCompositeOperation = 'lighter';
   for (const d of m.dekoracje) if (d[0] === 'latarnia')
     poswiata(c, (d[1] + 0.5) * T, (d[2] + 1) * T - 56, 30, 'rgba(255,200,110,1)', 0.26 + 0.05 * Math.sin(czas * 3 + d[1]));
-    else if (d[0] === 'latarniaW')
-    poswiata(c, (d[1] + 0.5) * T + 8, (d[2] + 1) * T - 61, 30, 'rgba(255,205,120,1)', 0.28 + 0.05 * Math.sin(czas * 3 + d[1]));
+    else if (SWIATLA_DEKO[d[0]]) {
+      const r = DEKO_ROZMIAR[d[0]], ax = (d[1] + 0.5 + (r[0] % 2 ? 0 : 0.5)) * T, ay = (d[2] + 1) * T - 4;
+      for (const [dx, dy, pr] of SWIATLA_DEKO[d[0]]) poswiata(c, ax + dx, ay + dy, pr, 'rgba(255,205,120,1)', 0.28 + 0.05 * Math.sin(czas * 3 + d[1] + dx));
+    }
   const sx = (m.skarbiec[0] + 0.5) * T, yd = (m.skarbiec[1] + 0.5) * T - 18;
   poswiata(c, sx, yd - 28, 50, 'rgba(255,205,120,1)', 0.3);
   poswiata(c, sx, yd - 82, 60 + 5 * Math.sin(czas * 2), 'rgba(230,180,255,1)', 0.3);

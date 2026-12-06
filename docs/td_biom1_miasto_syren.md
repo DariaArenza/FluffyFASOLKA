@@ -15,6 +15,7 @@ Podwodne miasto z muszli, korali i pereł. Ciemna **Mętna Ławica** (kraby-rabu
 | `wieze.webp` | 5 wież na postumentach (poziom 1) |
 | `dekoracje_i_wrogowie.webp` | dekoracje (górny rząd) i wrogowie (dolny rząd) |
 | `dekoracje_2.webp` | syreny z włosami (3 warianty), sztandary z trójzębem i muszlą, latarnia wisząca, fontanna, cokoły, waza z koralami |
+| `dekoracje_3.webp` | brama-pergola z muszlą i perłami, łuki z bluszczem, kamienne posągi syren (z perłą, z trójzębem), latarnie (wysięgnik, girlanda, kula), małże na cokołach, donice, fontanna |
 | `architektura_2.webp` | pałac z Konchą, altany z kopułami, akwedukty, łuki, schody, kolumny |
 
 Co wynika z referencji:
@@ -264,7 +265,8 @@ Osobna gra, zwykłe skrypty ładowane po kolei z `td/index.html` (jak w Fasolce)
 | `js/20_rysuj_mapa.js` | stała warstwa: płaskowyże z urwiskami (`zbudujLad`, `URWISKO`), przepaście pod mostami, wodospady, drobiazgi na skałach, ulica z rombami, mosty z łukami, perłowe pola; co klatkę: głębia (promienie, ryby, meduzy, bąbelki), woda w wodospadach, strzałki trasy, wir-zwrotnica |
 | `js/21_rysuj_dekoracje.js` | dekoracje `DEKO.*` (targ, latarnia, korale – `rysujKoral` z opcjonalną paletą, kelp, małż, rozgwiazda, beczka, kosz, skrzynia), brama wejścia, ciemny pierwszy plan, **Fasolka – ta sama myszka co w grze Fasolka (nie zmieniamy jej wyglądu)**, poświaty |
 | `js/22_architektura.js` | wspólne elementy budynków (`oknoL`, `kolumna`, `gzyms`, `balustradka`, `iglica`, `kopulaC` – kopuła cebulasta nieb/roz/law, `daszek`, `wiezyczka`, `muszlaWachlarz`) i z nich: `DEKO.dom` (kamienica z balkonem, kopułą i wieżyczką), `DEKO.altana`, `DEKO.luk` (ruina akweduktu), `rysujPalac` (4 wieże, różowa Koncha-portal, perła w koronie, syreny w niszach, schody z latarniami) |
-| `js/23_syreny_ozdoby.js` | wg `dekoracje_2.webp`: `syrena(c, x, y, s, wariant)` – syrena z włosami, warianty 0 korona/turkus, 1 ciemne włosy/koral/fiolet, 2 różowe/kwiat/mięta (`SYRENY`); `sztandarWiszacy` (godło `trojzab`/`muszla`); `DEKO.posag` (syrena na cokole, 4. pole wpisu = wariant), `DEKO.sztandar` (4. pole = godło), `latarniaW` (wisząca), `fontanna`, `cokolMuszla`, `cokolPerla`, `waza` |
+| `js/23_syreny_ozdoby.js` | wg `dekoracje_2.webp`: `syrena(c, x, y, s, wariant, rekwizyt)` – syrena z włosami, warianty 0 korona/turkus, 1 ciemne włosy/koral/fiolet, 2 różowe/kwiat/mięta, 3 kamienny posąg (`SYRENY`); rekwizyt `perla`/`trojzab`; `sztandarWiszacy` (godło `trojzab`/`muszla`); `DEKO.posag` (syrena na cokole, 4. pole wpisu = wariant), `DEKO.sztandar` (4. pole = godło), `latarniaW` (wisząca), `fontanna`, `cokolMuszla`, `cokolPerla`, `waza` |
+| `js/24_ozdoby_perlowe.js` | wg `dekoracje_3.webp`: `DEKO.bramaPerel` (skala 0,75), `lukBluszcz`, `posagKamien` (4. pole: `perla`/`trojzab`), `latarniaWys`, `girlanda`, `latarniaKula`, `malzCokol`, `donica`, `kamienKoral`, `slupekPerla`; pomocnicze `bluszcz`, `slup`, `malzPerla`, `latarenka`; `SWIATLA_DEKO` – gdzie świecą latarnie (czyta `rysujSwiatla`) |
 | `js/30_kamera_hud.js` | kamera (przesuwanie w obu kierunkach, bezwładność), stuknięcia (zwrotnica, pole), mała minimapa w prawym dolnym rogu, HUD |
 | `js/99_start.js` | start, dopasowanie ekranu (wysokość widoku zawsze 360), tło z paralaksą, pętla |
 
