@@ -217,8 +217,13 @@ function rysujGlebie(c, M) {
   c.save();
   // świecąca turkusowa woda przy dole mapy (jak na wzorze)
   const gd = c.createLinearGradient(0, M.wys * 0.55, 0, M.wys);
-  gd.addColorStop(0, 'rgba(40,200,220,0)'); gd.addColorStop(1, 'rgba(40,200,220,0.32)');
+  gd.addColorStop(0, 'rgba(40,200,220,0)'); gd.addColorStop(1, 'rgba(40,200,220,0.16)');
   c.fillStyle = gd; c.fillRect(0, M.wys * 0.55, M.szer, M.wys * 0.45);
+  // stopniowanie głębi: u góry jasna mgła (bliżej tafli), na dole ciemniejsza, głęboka woda
+  const gm = c.createLinearGradient(0, 0, 0, M.wys);
+  gm.addColorStop(0, 'rgba(170,225,250,0.16)'); gm.addColorStop(0.45, 'rgba(150,210,240,0.04)');
+  gm.addColorStop(0.65, 'rgba(8,20,60,0)'); gm.addColorStop(1, 'rgba(8,20,60,0.32)');
+  c.fillStyle = gm; c.fillRect(0, 0, M.szer, M.wys);
   for (let k = 0; k < 5; k++) {
     const x = 120 + k * 260 + Math.sin(czas * 0.2 + k) * 30, a = 0.05 + 0.03 * Math.sin(czas * 0.5 + k * 2);
     c.fillStyle = `rgba(190,240,255,${a})`;

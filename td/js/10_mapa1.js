@@ -40,7 +40,7 @@ const MAPA1 = {
     { n: 'gornaUlica', h: 44, k: [...wzdluz([[15.5, 8], [21, 8], [21, 6], [28, 6]], 1.05),
       [15.2, 6.7, 1.9, 0.95], [18.4, 6.3, 1.2, 0.9], [23.2, 8.3, 1.2, 0.95], [24.3, 4.5, 1.2, 0.95]] },
     { n: 'srodekDol', h: 50, k: [...wzdluz([[16.2, 14], [17, 14], [17, 19], [19.6, 19]], 1.05), [19.1, 16.3, 1.3, 1.0], [22, 17.6, 2.4, 1.0]] },
-    { n: 'prawa', h: 52, k: [...wzdluz([[23.3, 19], [27, 19], [27, 6.5]], 1.05), [24.6, 16.4, 1.5, 1.5], [28.9, 15.1, 1.3, 1.05]] },
+    { n: 'prawa', h: 52, k: [...wzdluz([[23.3, 19], [27, 19], [27, 6.5]], 1.05), [24.6, 16.4, 1.5, 1.5], [28.9, 15.1, 1.3, 1.05], [28.7, 10.7, 1.2, 0.9], [28.8, 13.35, 1.2, 0.85]] },
     { n: 'palac', h: 48, k: [[35, 3.5, 5.5, 3.8], [31, 5.5, 3, 2], [31.2, 7.9, 1.8, 1.1], [29.8, 3.4, 2, 1.5]] },
     // pod budynkami – budynek na środku swojej wyspy, wyspa niewiele większa niż on (wąski pas z przodu i z tyłu);
     // dekoracje jednej wyspy stoją w jednym rzędzie, więc wyspa jest niska (środek owalu tuż nad podstawą budynków)
@@ -75,6 +75,8 @@ const MAPA1 = {
     // dół: świątynia, kramik, rotunda, posąg
     ['swiatynia', 12, 19], ['latarnia', 10, 19], ['kamienKoral', 14, 19],
     ['kramik', 21, 17], ['latarnia', 25, 15],
+    // ożywienie długiej prostej ulicy po prawej (x = 27)
+    ['latarnia', 28, 10], ['malzCokol', 28, 13],
     ['rotunda', 32, 19], ['latarniaKula', 30, 19], ['malzCokol', 34, 19],
     ['posagKamien', 37, 17, 'trojzab'], ['koralDuzy', 35, 17],
     // pałac i brama

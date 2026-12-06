@@ -27,11 +27,11 @@ function rysujSkalyTla(c, M) {
   for (let gy = 40, j = 0; gy < M.wys - 30; gy += 30, j++) for (let gx = 20 + (j % 2) * 22, i = 0; gx < M.szer; gx += 44, i++) {
     const n = j * 61 + i, x = gx + (losZ(n) - 0.5) * 20, y = gy + (losZ(n + 5) - 0.5) * 12;
     if (losZ(n * 1.7) < 0.3) continue;
-    const rx = 16 + losZ(n * 2.9) * 18, ry = rx * (0.4 + losZ(n * 4.3) * 0.12), h = 10 + losZ(n * 3.1) * 14;
+    const rx = 14 + losZ(n * 2.9) * 14, ry = rx * (0.4 + losZ(n * 4.3) * 0.12), h = 6 + losZ(n * 3.1) * 8;
     const pkt = [[x, y], [x - rx * 0.8, y], [x + rx * 0.8, y], [x, y - ry], [x, y + ry + h], [x - rx * 0.6, y + ry + h], [x + rx * 0.6, y + ry + h]];
     if (!pkt.every(p => p[0] > -6 && p[0] < M.szer + 6 && wWodzieXY(p[0], p[1]))) continue;
     if (przyMoscie(M, x, y, rx + 20) || przyWodospadzie(M, x, y, rx + 10)) continue;
-    if (SKALY_TLA.some(q => Math.abs(q.x - x) < q.rx + rx + 6 && Math.abs(q.y - y) < q.ry + ry + 14)) continue;
+    if (SKALY_TLA.some(q => Math.hypot(q.x - x, q.y - y) < 175)) continue;   // rzadko – ok. 10 skał, nie drugi rząd wysp
     SKALY_TLA.push({ x, y, rx, ry, h, n });
   }
   SKALY_TLA.sort((a, b) => a.y - b.y);
@@ -52,6 +52,12 @@ function rysujSkalyTla(c, M) {
     const r = losZ(s.n * 6.1);
     if (r < 0.3) rysujKoral(c, s.x, s.y + 1, s.n, 0.55, [['#3E8FA8', '#78C6D6'], ['#9A5C9E', '#C88AC8'], ['#B07A5A', '#D9A483']][s.n % 3]);
     else if (r < 0.45) krysztal(c, s.x, s.y + 1, s.n);
+  }
+  // mgła: skały toną w wodzie (dalszy plan), więc nie konkurują z wyspami
+  for (const s of SKALY_TLA) {
+    const P = new Path2D(); owalSkalny(P, [s.x / T, s.y / T, s.rx / T, s.ry / T], s.n);
+    const Q = new Path2D(); for (let dy = 0; dy <= s.h; dy += 2) Q.addPath(P, { a: 1, b: 0, c: 0, d: 1, e: 0, f: dy });
+    c.fillStyle = 'rgba(22,78,118,0.5)'; c.fill(Q);
   }
 }
 
@@ -152,7 +158,7 @@ function rysujWidokTla(c, M) {
 function rysujZwisy(c, W) {
   const m = MAPA.dane;
   for (let x = W.x0 + 12, n = 0; x < W.x1 - 12; x += 14 + losZ(n + W.x0) * 22, n++) {
-    if (losZ(n * 2.7 + W.x0) < 0.75) continue;
+    if (losZ(n * 2.7 + W.x0) < 0.88) continue;
     let y = W.dol + 4; while (y > W.dol - 6 * T && !_pomW.isPointInPath(W.P, x, y)) y -= 2;
     if (y <= W.dol - 6 * T || przyMoscie(MAPA, x, y, 10) || przyWodospadzie(MAPA, x, y, 14)) continue;
     // sam brzeg: ma być kamień po bokach (żeby nie zwisało w powietrzu)
@@ -170,15 +176,18 @@ function rysujZwisy(c, W) {
 
 // Mech i glony na brzegach wysp: zielone kożuchy na krawędzi wierzchu, które spływają po urwisku –
 // najczęściej na rogach (boki i przód wyspy). Przycięte do wyspy z urwiskiem, więc nie wiszą w wodzie.
+const WYSPY_DROGI = ['brama', 'srodekLewo', 'gornaUlica', 'srodekDol', 'prawa'];   // wyspy pod ulicą (bez budynków)
 const MECH_KOL = ['#2C7466', '#3E9A7A', '#58B88E', '#86D9A8'];
 function rysujMech(c, W) {
   const h = W.w.h, obszar = new Path2D();
   for (let dy = 0; dy <= h; dy += 3) obszar.addPath(W.P, { a: 1, b: 0, c: 0, d: 1, e: 0, f: dy });
   c.save(); c.clip(obszar);
+  const drogowa = WYSPY_DROGI.includes(W.w.n);
   W.w.k.forEach((k, ki) => {
+    if (drogowa && losZ(ki * 5.3 + W.x0) < 0.75) return;   // pod ulicą mech tylko miejscami
     for (let i = 0; i < 9; i++) {
       const n = ki * 17 + i + W.x0, a = (i / 9 + losZ(n) * 0.1) * Math.PI * 2;
-      if (Math.sin(a) < -0.25 || losZ(n * 3.9) < 0.5) continue;          // tylko boki i przód, mniej więcej co druga
+      if (Math.sin(a) < -0.25 || Math.abs(Math.cos(a)) < 0.5 || losZ(n * 3.9) < 0.55) continue;   // tylko rogi, rzadko
       const x = (k[0] + Math.cos(a) * k[2]) * T, y0 = (k[1] + Math.sin(a) * k[3]) * T;
       // brzeg: idź w dół od środka owalu, aż skończy się wierzch
       let y = y0 - 12; while (_pomW.isPointInPath(W.P, x, y + 2) && y < y0 + 40) y += 2;

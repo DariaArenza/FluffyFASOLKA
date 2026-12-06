@@ -104,6 +104,14 @@ function rysujWyspe(c, W) {
   c.save(); c.clip(P); c.clip(przesun(P, 3));
   c.fillStyle = '#6556B2'; c.fill(przesun(P, -6));
   c.restore();
+  // światło z góry: jasny brzeg od strony tafli i delikatny połysk – wyspa bardziej bryłowata
+  c.save(); c.clip(P);
+  const brzeg = new Path2D(); brzeg.addPath(P); brzeg.addPath(przesun(P, 5));
+  c.fillStyle = 'rgba(196,184,250,0.6)'; c.fill(brzeg, 'evenodd');
+  const gw = c.createLinearGradient(0, W.dol - Math.max(...W.w.k.map(k => k[3] * 2)) * T, 0, W.dol);
+  gw.addColorStop(0, 'rgba(200,190,255,0.16)'); gw.addColorStop(1, 'rgba(40,24,110,0.1)');
+  c.fillStyle = gw; c.fill(P);
+  c.restore();
   c.save(); c.clip(P);
   for (let n = 0; n < W.w.k.length * 3; n++) {
     const k = W.w.k[n % W.w.k.length], a = losZ(n * 2.3 + W.x0) * 6.28, r = losZ(n * 4.1 + W.x0) * 0.55;
@@ -121,7 +129,7 @@ function odlUlicy(M, x, y) {
   return d;
 }
 function rysujAkcenty(c, M) {
-  const S = M.siatka, lista = [];
+  const S = M.siatka, lista = [], kotwice = [];
   WYSPY.forEach((W, wi) => W.w.k.forEach((k, ki) => {
     for (let i = 0; i < 12; i++) {
       const n = wi * 50 + ki * 12 + i, a = (i / 12 + losZ(n) * 0.08) * Math.PI * 2;
@@ -130,8 +138,12 @@ function rysujAkcenty(c, M) {
       if (!_pomW.isPointInPath(W.P, x, y + 8) || !_pomW.isPointInPath(W.P, x - 10, y) || !_pomW.isPointInPath(W.P, x + 10, y)) continue;
       if (!S[ty] || S[ty][tx] !== 0 || (S[ty + 1] && S[ty + 1][tx] === 3)) continue;
       if (odlUlicy(M, x, y) < 40 || M.dane.pola.some(p => Math.hypot((p[0] + 0.5) * T - x, (p[1] + 0.5) * T - y) < 36)) continue;
-      if (lista.some(q => Math.abs(q[0] - x) < 26 && Math.abs(q[1] - y) < 18)) continue;
-      if (losZ(n * 1.9) < 0.12) continue;
+      if (lista.some(q => Math.abs(q[0] - x) < 18 && Math.abs(q[1] - y) < 12)) continue;
+      // kępy zamiast „konfetti”: najwyżej 3 kępy na wyspę, każda do 4 ozdób blisko siebie
+      const kl = kotwice[wi] || (kotwice[wi] = []);
+      let kp = kl.find(q => Math.hypot(q.x - x, q.y - y) < 46);
+      if (!kp) { if (kl.length >= 3 || kl.some(q => Math.hypot(q.x - x, q.y - y) < 120)) continue; kp = { x, y, ile: 0 }; kl.push(kp); }
+      if (kp.ile >= 4) continue; kp.ile++;
       lista.push([x, y, n]);
     }
   }));
