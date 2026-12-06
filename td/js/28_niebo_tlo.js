@@ -52,9 +52,6 @@ const SKY = {
   padIn: "#B5AAE8",
   water: "#8FD3F6",
 };
-function tdSkyOn() {
-  return !!(TD.L && TD.L.look === "sky");
-}
 // Puszysta chmura: kilka kół na płaskim spodzie, jaśniejszy wierzch i cień od spodu (dwa odcienie, bez konturu)
 function skyPuff(x, y, s, a) {
   ctx.globalAlpha = a == null ? 1 : a;

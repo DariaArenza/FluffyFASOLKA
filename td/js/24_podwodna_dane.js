@@ -16,7 +16,7 @@ const TDC = {
   crust: "#D99BCB",
   crustL: "#EFC8E2",
   crustD: "#B97FB0",
-  caus: "rgba(255,240,250,.22)", // refleksy światła na podestach (kaustyka – tdPzCaustics w 26h)
+  caus: "rgba(255,240,250,.22)",
   path: "#DCD6F4",
   pathL: "#EDE9FC",
   pathE: "#B6ACE0",
@@ -85,7 +85,6 @@ const TD_PALS = [
 ];
 function tdPal(i) {
   Object.assign(TDC, TDC0, TD_PALS[i] || {});
-  if (typeof tdLookPal === "function") tdLookPal(i); // kolory bogatego wyglądu (26h)
 }
 // Wieże: cost – cena w monetach, up – ulepszenia [monety, energia], wartości dla poziomów 1–8 (9–15 dopisuje tdExtend niżej).
 // multi – ile celów naraz, kslow – spowolnienie od kolców, bspl – zasięg pękającej bańki, weak – premia do obrażeń na stwory w bańce,
@@ -706,8 +705,4 @@ function tdHpMul(L, t, n) {
   const late = Math.max(0, n - 8);
   return L.hpMul * (1 + 0.17 * n + (L.hpq || TD_HPQ) * late * late);
 }
-// Miny: dmg rośnie z mapą i falą, trafione stwory są oszołomione (spowolnione) przez stun s
-const TD_MINE = { cost: 30, dmg: 150, r: 50, stun: 2 },
-  TD_ALG = { cost: 25, slow: 0.55, r: 26 },
-  TD_JAM = 3,
-  TD_RUIN = 3;
+

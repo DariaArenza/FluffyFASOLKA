@@ -1,8 +1,7 @@
-// 25_podwodna_logika.js — Podwodna twierdza, logika cz. 1: stan gry (TD), trasy, ruch wrogów, wieże i pociski, miny, fale (tdSim). Dalej – 25b_podwodna_akcje.js
+// 25_podwodna_logika.js — Podwodna twierdza, logika cz. 1: stan gry (TD), trasy, ruch wrogów, wieże i pociski, fale (tdSim). Dalej – 25b_podwodna_akcje.js
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 // TD.mode: "select" wybór mapy, "build" przerwa między falami, "wave" trwa fala, "win" / "lose" koniec.
 let TD = { mode: "select" };
-const TDamb = { bubbles: [], fish: [], motes: [], big: null, bigT: 12, ready: false };
 
 // ---------- trasy ----------
 // Zamienia listę punktów [x, y, rodzaj] na trasę z policzoną drogą d od początku.
@@ -17,7 +16,7 @@ function tdBuildRoute(points) {
   return { pts, len: dist };
 }
 function tdCurRoute() {
-  return TD.st.ruins && TD.routeB ? TD.routeB : TD.routeA;
+  return TD.routeA;
 }
 // Stworzenia płyną tuż nad płytami trasy: środek uniesiony o tyle (meduzy unoszą się same).
 function tdLift(type) {
@@ -70,8 +69,7 @@ function tdStart(levelIndex) {
     fear: 0,
     back: 0,
     routeA: tdBuildRoute(L.A),
-    routeB: tdBuildRoute(L.B),
-    st: { ruins: 0, jam: 0, alg: L.algae.map(() => 1), mines: L.mines.map(() => 0), chests: (L.chests || []).map(() => 0) },
+    st: {},
     merge: null, // wieża wybrana do łączenia (czeka na dotknięcie sąsiedniej)
     res: null,
     power: 1, // moc myszki: bańka dla wszystkich wrogów, raz na falę
@@ -95,13 +93,9 @@ function tdToSelect() {
 function tdMsg(text, time) {
   TD.msg = { s: text, t: time || 2.5, max: time || 2.5 };
 }
-// Wszystkie aktywne kręgi pod wieże (także odsłonięte spod alg i zatoru).
+// Wszystkie kręgi pod wieże.
 function tdPads() {
-  const L = TD.L,
-    out = L.pads.map(([x, y]) => ({ x, y }));
-  L.algae.forEach((a, i) => TD.st.alg[i] || out.push({ x: a.pad[0], y: a.pad[1] }));
-  if (L.jam && TD.st.jam) out.push({ x: L.jam.x, y: L.jam.y });
-  return out;
+  return TD.L.pads.map(([x, y]) => ({ x, y }));
 }
 function tdTowerAt(x, y) {
   return TD.towers.find((w) => w.x === x && w.y === y);
@@ -263,14 +257,6 @@ function tdEnemySpeed(e) {
   if (e.slow > 0) sp *= e.slowF;
   if (e.infl > 0) sp *= 0.7;
   sp *= { "+": 1.6, "-": 0.6, b: 2, s: 0.85 }[e.k] || 1;
-  if (!TD_EN[e.t].fly) {
-    const L = TD.L;
-    for (let i = 0; i < L.algae.length; i++)
-      if (TD.st.alg[i] && Math.hypot(e.x - L.algae[i].x, e.y - L.algae[i].y) < TD_ALG.r) {
-        sp *= TD_ALG.slow;
-        break;
-      }
-  }
   return sp;
 }
 // Spowolnienie z uwzględnieniem odporności (węgorze spowalniają się o połowę słabiej)
@@ -690,26 +676,6 @@ function tdUpdShots(dt) {
   }
   TD.shots = TD.shots.filter((s) => !s.done);
 }
-function tdUpdMines() {
-  const L = TD.L;
-  L.mines.forEach(([x, y], i) => {
-    if (!TD.st.mines[i]) return;
-    const near = (e) => e.hp > 0 && !TD_EN[e.t].fly;
-    if (!TD.enemies.some((e) => near(e) && Math.hypot(e.x - x, e.y - y) < 20)) return;
-    TD.st.mines[i] = 0;
-    // silna mina: obrażenia rosną z mapą i falą, przebija pancerz, a ocalałe stwory są oszołomione
-    const dmg = TD_MINE.dmg * (1 + 0.3 * TD.lv) * (1 + 0.08 * TD.wave);
-    for (const e of TD.enemies)
-      if (near(e) && Math.hypot(e.x - x, e.y - y) < TD_MINE.r) {
-        tdHit(e, dmg, true);
-        if (e.hp > 0) tdSlow(e, 0.35, TD_MINE.stun);
-      }
-    TD.rings.push({ k: "spl", x, y, r: TD_MINE.r, t: 0, max: 0.45, c: "#C59BF2" });
-    tdFx(x, y, "#C59BF2", 14);
-    tdSfx("boom");
-    buzz(30);
-  });
-}
 
 // ---------- przebieg gry ----------
 function tdSim(dt) {
@@ -722,7 +688,6 @@ function tdSim(dt) {
     TD.queueT = TD.queue.length ? TD.queue[0][1] : 0;
   }
   tdUpdEnemies(dt);
-  tdUpdMines();
   if (TD.mode !== "wave") return;
   for (const w of TD.towers) {
     if (w.stun > 0) {

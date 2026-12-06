@@ -246,57 +246,11 @@ function tdDrawShots() {
   }
   ctx.globalAlpha = 1;
 }
-// Lekkie przygaszenie ozdób przy bokach ekranu, żeby stworzenia na trasie bardziej się wyróżniały
-// (kryształy energii i wszystko, co ruchome, rysuje się później – zostają jasne)
-function tdSideShade(f) {
-  const w = (f.mx + 46 * f.sc) | 0;
-  if (w <= 0) return;
-  for (const left of [true, false]) {
-    const x0 = left ? 0 : VW,
-      g = ctx.createLinearGradient(x0, 0, left ? w : VW - w, 0);
-    g.addColorStop(0, "rgba(29,44,120,.24)");
-    g.addColorStop(1, "rgba(29,44,120,0)");
-    ctx.fillStyle = g;
-    ctx.fillRect(left ? 0 : VW - w, 0, w, VH);
-  }
-}
-// Liście przy krawędziach ekranu (pierwszy plan, jak w lawendowej wieży)
-function tdForeground(f) {
-  const sc = tdScene();
-  for (const p of sc.fg) {
-    const left = p.side === "L",
-      x = left ? -f.mx / f.sc - 8 : TD_W + f.mx / f.sc + 8,
-      dir = left ? 1 : -1;
-    // duże liście kelpu wychodzące zza krawędzi ekranu
-    for (let i = 0; i < 4; i++) tdFrond(x, p.y + 4 * i, (30 + 8 * (i % 2)) * p.s, (left ? -0.35 : Math.PI + 0.35) + (i - 1.5) * 0.32 * dir, 5 * p.s, i % 2 ? "#2E6E74" : "#2A5F6A", p.y + i);
-    if (p.wis) tdVine({ x: x + 10 * dir, y: p.y + 8, l: 34 * p.s, ph: p.y });
-  }
-}
-// Zwisający wodorost z pęcherzykami powietrza
-function tdVine(v) {
-  tdFrond(v.x, v.y, v.l, Math.PI / 2, 2.8, TDC.kelpD, v.ph);
-  const sw = 2.5 * Math.sin(1.4 * T + v.ph);
-  ctx.fillStyle = TDC.kelp;
-  for (let d = 9; d < v.l - 2; d += 9) circ(v.x + (sw * d) / v.l + (d % 18 ? 2.2 : -2.2), v.y + d, 1.8);
-}
 function tdDynamic(f) {
-  const L = TD.L,
-    st = TD.st,
-    sky = L.look === "sky",
-    sc = sky ? null : tdScene(); // mapa nieba nie ma podwodnej sceny (28)
-  if (!sky) tdDynSea();
-  if (L.ruins) tdDrawRuinsDoor();
-  if (L.jam && !st.jam) tdDrawJam();
-  L.algae.forEach((a, i) => {
-    if (!st.alg[i]) return;
-    tdAlgae(a.x, a.y, 1, 0.92);
-    tdAlgae(a.pad[0], a.pad[1] - 2, 0.8, 0.95);
-  });
-  if (sky) tdSkyDyn(); // wodospad i wiatr (28d)
+  const L = TD.L;
+  tdSkyDyn(); // wodospad, wiatr, ruchome ozdoby (28d)
   tdGate(L.gate[0], L.gate[1]);
   tdBase(L.base[0], L.base[1]);
-  L.mines.forEach(([x, y], i) => tdDrawMine(x, y, st.mines[i]));
-  (L.chests || []).forEach(([x, y], i) => (tdDrawChest(x, y, st.chests[i]), st.chests[i] || tdPzGlint(x, y))); // skrzynie Prozura (26g) i błysk (26h)
   tdDrawRange();
   // wieże, stworzenia i myszka – od tyłu do przodu
   const all = [...TD.towers.map((w) => ({ y: w.y, draw: () => tdTower(w) })), ...TD.enemies.map((e) => ({ y: e.y + 0.5, draw: () => tdEnemy(e) })), { y: L.mouse[1] + 0.2, draw: tdGuard }];
@@ -306,44 +260,7 @@ function tdDynamic(f) {
   tdDrawInks();
   tdDrawShots();
   for (const w of TD.towers) tdKillBadge(w);
-  if (!sky) tdForeground(f);
-  else tdSkyFront(); // welon gęstej chmury nad stworami (28d)
-}
-// Podwodne mapy: wodorosty, refleksy i prądy na trasie (z tdDynamic)
-function tdDynSea() {
-  const sc = tdScene();
-  for (const v of sc.vines) tdVine(v);
-  // refleksy światła (kaustyka) na wierzchu podestów, bez trasy – na każdej mapie w jej kolorze (tdPzCaustics w 26h, TDC.caus)
-  tdPzCaustics(sc);
-  // prądy i bąbelki na aktywnej trasie
-  const pz = TD.L.look === "pz";
-  for (const e of tdEdges()) {
-    if (!tdEdgeOn(e)) continue;
-    if (e.k === "b") {
-      const y0 = Math.min(e.a[1], e.b[1]),
-        y1 = Math.max(e.a[1], e.b[1]);
-      for (let i = 0; i < 9; i++) {
-        const p = (0.7 * T + i / 9) % 1;
-        ctx.fillStyle = `rgba(240,252,255,${0.75 * Math.sin(Math.PI * p)})`;
-        circ(e.a[0] + 5 * Math.sin(3 * p * 6.28 + i), y1 - 6 - (y1 - y0 - 12) * p, 1.6 + (i % 3));
-      }
-    } else if (e.k === "+" || e.k === "-") {
-      const dx = e.b[0] - e.a[0],
-        dy = e.b[1] - e.a[1],
-        len = Math.hypot(dx, dy),
-        fast = e.k === "+",
-        ang = Math.atan2(dy, dx) + (fast ? 0 : Math.PI),
-        shift = ((T * (fast ? 46 : 22)) % 30) * (fast ? 1 : -1);
-      for (let s = 10; s < len - 6; s += 30) {
-        const p = (s + shift + len) % len;
-        if (p < 8 || p > len - 8) continue;
-        const x = e.a[0] + (dx * p) / len,
-          y = e.a[1] + (dy * p) / len - 1;
-        if (pz) tdPzFlow(x, y, ang, fast); // Prozur: inne znaki niż strzałki zwykłej drogi (26h)
-        else tdChevron(x, y, ang, 1.2, fast ? "rgba(235,252,255,.85)" : "rgba(214,205,255,.8)");
-      }
-    }
-  }
+  tdSkyFront(); // welon gęstej chmury nad stworami (28d)
 }
 // Mała plakietka pod wieżą: czaszka i liczba pokonanych stworów
 function tdKillBadge(w) {
@@ -687,48 +604,21 @@ function tdWrap(text, maxW) {
   return lines;
 }
 // ---------- ekran wyboru mapy ----------
+// Znaczek mapy na karcie wyboru: niebo, chmurka i wysepka z trawą
 function tdLevelEmblem(i, x, y) {
-  ctx.fillStyle = ["#7FD6E8", "#A99CE0", "#5A6FD0", "#5FB89A", "#3B3D8F", "#3E8FA8"][i] || "#5A6FD0";
+  ctx.fillStyle = SKY.sky2;
   circ(x, y, 30);
   ctx.save();
   ctx.beginPath();
   ctx.arc(x, y, 30, 0, 6.283);
   ctx.clip();
-  ctx.fillStyle = "rgba(255,255,255,.22)";
+  ctx.fillStyle = "rgba(255,255,255,.3)";
   circ(x - 10, y - 12, 9);
-  ctx.fillStyle = TDC.rock;
-  ell(x, y + 32, 40, 12);
-  ctx.fillStyle = TDC.crust;
-  ell(x, y + 21, 40, 3);
-  if (i === 0) {
-    tdCoral(x - 10, y + 22, 1.5, TDC.coral1, 0.3);
-    tdFan(x + 6, y + 22, 1, TDC.coral2, 0.6);
-    tdAnemone(x + 18, y + 22, 0.8, TDC.coral4);
-  } else if (i === 1) {
-    tdArch(x + 2, y + 22, 24, 22, 0);
-    tdColumn(x - 20, y + 22, 1, 0.3);
-    ctx.fillStyle = "rgba(196,242,255,.4)";
-    rr(x + 17, y - 30, 10, 52, 5);
-    ctx.fill();
-  } else if (i === 3) {
-    // Las wodorostów: gęste wstęgi i żółw
-    for (let k = 0; k < 6; k++) tdFrond(x - 25 + 10 * k, y + 24, 34 + 8 * (k % 2), -Math.PI / 2 + 0.1 * (k - 2.5), 4, k % 2 ? TDC.kelp : TDC.kelpD, k * 1.3);
-    tdEnemy({ t: "turtle", x: x + 2, y: y + 4, off: 0, dir: 1, ph: 0, k: "b", hp: 1, max: 1, slow: 0, hit: 0 });
-  } else if (i === 5) {
-    tdWreckEmblem(x, y); // wrak statku Prozura (26g)
-  } else if (i === 4) {
-    ctx.fillStyle = "rgba(20,30,90,.35)";
-    ctx.fillRect(x - 30, y - 30, 60, 60);
-    ctx.save();
-    ctx.translate(x, y + 2);
-    ctx.scale(0.75, 0.75);
-    tdEnemy({ t: "kraken", x: 0, y: 0, off: 0, dir: 1, ph: 0, k: "b", hp: 1, max: 1, slow: 0, hit: 0 });
-    ctx.restore();
-  } else {
-    ctx.fillStyle = "rgba(20,30,90,.35)";
-    ctx.fillRect(x - 30, y - 30, 60, 60);
-    tdEnemy({ t: "boss", x, y: y + 2, off: 0, dir: 1, ph: 0, k: "", hp: 1, max: 1, slow: 0, hit: 0 });
-  }
+  skyPuff(x + 12, y - 10, 0.35, 0.9);
+  ctx.fillStyle = SKY.rock;
+  ell(x - 2, y + 18, 24, 12);
+  ctx.fillStyle = SKY.grass;
+  ell(x - 2, y + 10, 26, 7);
   ctx.restore();
 }
 function tdDrawSelect() {
@@ -840,70 +730,18 @@ function tdDrawEnd() {
   // powrót do menu gry
   tdBtn(x + 12, by + 46, w - 24, 36, "☰ Menu", () => (tdToSelect(), openMenu("start")), { fs: 13 });
 }
-// promienie światła przez wodę: wachlarz smug spod powierzchni, który powoli się kołysze,
-// a każda smuga „oddycha” (jasność i szerokość falują jak światło przez fale). Przy CALM – nieruchome.
-function tdRays() {
-  const H = VH * 0.95,
-    m = CALM ? 0 : 1,
-    sx = VW * 0.4 + m * VW * 0.1 * Math.sin(0.07 * T),
-    sy = -VH * 0.3,
-    tilt = m * 0.06 * Math.sin(0.11 * T);
-  ctx.save();
-  // poświata tuż pod powierzchnią
-  const gl = ctx.createRadialGradient(sx, 0, 0, sx, 0, VW * 0.9),
-    ga = 0.3 + m * 0.08 * Math.sin(0.4 * T);
-  gl.addColorStop(0, `rgba(230,250,255,${ga})`);
-  gl.addColorStop(1, "rgba(230,250,255,0)");
-  ctx.fillStyle = gl;
-  ctx.fillRect(0, 0, VW, VH * 0.5);
-  for (let k = 0; k < 8; k++) {
-    const base = -0.55 + 0.16 * k + 0.03 * Math.sin(k * 5.3),
-      ang = base + tilt + m * 0.035 * Math.sin(0.23 * T + 1.3 * k),
-      wide = 0.036 + 0.024 * ((k * 5) % 3) / 2 + m * 0.012 * Math.sin(0.37 * T + 2.1 * k),
-      fl = m ? (0.5 + 0.5 * Math.sin(0.55 * T + 1.9 * k)) * (0.65 + 0.35 * Math.sin(1.7 * T + 3.1 * k)) : 0.5,
-      a = 0.16 + 0.26 * fl,
-      L = (H - sy) / Math.cos(ang),
-      x1 = sx + Math.sin(ang - wide) * L,
-      x2 = sx + Math.sin(ang + wide) * L,
-      yTop = 0,
-      t0 = (yTop - sy) / (H - sy),
-      g = ctx.createLinearGradient(0, yTop, 0, H);
-    g.addColorStop(0, `rgba(235,252,255,${a})`);
-    g.addColorStop(0.45, `rgba(235,252,255,${a * 0.55})`);
-    g.addColorStop(1, "rgba(235,252,255,0)");
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.moveTo(sx + (x1 - sx) * t0, yTop);
-    ctx.lineTo(sx + (x2 - sx) * t0, yTop);
-    ctx.lineTo(x2, H);
-    ctx.lineTo(x1, H);
-    ctx.closePath();
-    ctx.fill();
-  }
-  ctx.restore();
-}
 function drawTD() {
   TDui = [];
   const f = tdTf();
   tdBG();
-  ctx.save();
-  ctx.translate(f.mx, f.my);
-  ctx.scale(f.sc, f.sc);
-  if (!tdSkyOn()) tdAmbDraw(); // podwodne zwierzęta w tle – nie na niebie
-  ctx.restore();
   if (!TD.L) return void tdDrawSelect();
   tdStatic(f);
-  if (!tdSkyOn()) {
-    tdRays(); // promienie z góry nad mapą – na podwodnych mapach, także w Prozurze
-    tdSideShade(f);
-  }
   ctx.save();
   ctx.translate(f.mx, f.my);
   ctx.scale(f.sc, f.sc);
   tdDynamic(f);
   ctx.restore();
   tdHUD();
-  tdPzCoinFly(f); // monety lecące ze skrzyni do licznika (26h)
   tdVendUI(); // dymek i przycisk „Dobij targu” (56)
   tdMenuDraw(f);
   if (TD.mode === "win" || TD.mode === "lose") tdDrawEnd();

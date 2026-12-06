@@ -51,7 +51,7 @@ function tdArc(x, y, n) {
     shift = lo < V.x0 + 22 ? V.x0 + 22 - lo : hi > V.x1 - 22 ? V.x1 - 22 - hi : 0;
   return pos.map(([px, py]) => [px + shift, py]);
 }
-// Otwiera menu: kind = pad / tower / alg / jam / ruins / mine. Menu z jedną akcją ma ukrytą opcję wybraną od razu.
+// Otwiera menu: kind = pad / tower / swap. Menu z jedną akcją ma ukrytą opcję wybraną od razu.
 // quiet – bez dźwięku (odświeżenie otwartego menu, np. gdy perłopław doda ◆ – tdFarm w 25b)
 function tdOpen(kind, x, y, ref, quiet) {
   const m = { kind, x, y, ref, opts: [], pick: -1, info: ["", ""] };
@@ -136,41 +136,12 @@ function tdOpen(kind, x, y, ref, quiet) {
     });
   } else {
     const [title, text, btn, okf, fn] = {
-      alg: [
-        "Gęste algi",
-        `Spowalniają wrogów (oprócz meduz). Wycięcie kosztuje ${TD_ALG.cost} monet i odsłania nowy krąg pod wieżę.`,
-        "Wytnij · " + TD_ALG.cost,
-        () => TD.coins >= TD_ALG.cost,
-        () => tdCutAlgae(ref),
-      ],
-      jam: ["Skalny zator", `Rozbij go za ${TD_JAM} energii, a odsłonisz nowy krąg pod wieżę.`, `Rozbij · ${TD_JAM}◆`, () => TD.en >= TD_JAM, tdBreakJam],
-      ruins: [
-        "Zatopione ruiny",
-        `Uruchom mechanizm za ${TD_RUIN} energii: brama się otworzy, a wrogowie popłyną dłuższą drogą pod prąd.`,
-        `Otwórz · ${TD_RUIN}◆`,
-        () => TD.en >= TD_RUIN,
-        tdOpenRuins,
-      ],
-      chest: [
-        "Skrzynia kapitana Prozura",
-        `Zatopiona skrzynia z wraku. W środku ${TD_CHEST}◆ energii – otwórz ją, kiedy zechcesz (ponad ${TD_EN_MAX}◆ nie wejdzie, nadmiar przepada).`,
-        `Otwórz · +${TD_CHEST}◆`,
-        () => TD.en < TD_EN_MAX,
-        () => tdOpenChest(ref),
-      ],
       swap: [
         "Wymiana monet na energię",
         `Kup 1◆ za ${tdSwapCost()} monet. Każda kolejna wymiana w tej grze kosztuje o ${TD_SWAP_UP} więcej.` + (TD.en >= TD_EN_MAX ? ` Energia pełna (${TD_EN_MAX}◆).` : ""),
         `Kup 1◆ · ${tdSwapCost()}`,
         () => TD.coins >= tdSwapCost() && TD.en < TD_EN_MAX,
         tdSwapEn,
-      ],
-      mine: [
-        "Rafa-mina",
-        `Pułapka przy ścieżce za ${TD_MINE.cost} monet. Wybucha, gdy ktoś podpłynie (meduzy przelatują górą).`,
-        "Postaw · " + TD_MINE.cost,
-        () => TD.coins >= TD_MINE.cost,
-        () => tdBuyMine(ref),
       ],
     }[kind];
     m.info = { t: title, x: text };
@@ -209,7 +180,6 @@ function tdTap(x, y) {
     mx = (x - f.mx) / f.sc,
     my = (y - f.my) / f.sc,
     L = TD.L,
-    st = TD.st,
     near = (px, py, r) => Math.hypot(mx - px, my - py) < r;
   const towerHit = (w) => Math.abs(mx - w.x) < 22 && my > w.y - 52 && my < w.y + 10;
   // tryb łączenia: dotknięcie sąsiedniej wieży łączy, wszystko inne anuluje
@@ -225,15 +195,6 @@ function tdTap(x, y) {
   // wieża: cały prostokąt od kręgu do czubka; krąg: także znak „+” nad nim
   for (const w of TD.towers) if (towerHit(w)) return void tdOpen("tower", w.x, w.y, w);
   for (const p of tdPads()) if (!tdTowerAt(p.x, p.y) && Math.abs(mx - p.x) < 24 && my > p.y - 28 && my < p.y + 12) return void tdOpen("pad", p.x, p.y, p);
-  for (let i = 0; i < L.algae.length; i++) {
-    const a = L.algae[i];
-    if (st.alg[i] && (near(a.x, a.y - 6, 22) || near(a.pad[0], a.pad[1] - 6, 22))) return void tdOpen("alg", a.pad[0], a.pad[1], i);
-  }
-  if (L.jam && !st.jam && near(L.jam.x, L.jam.y - 6, 22)) return void tdOpen("jam", L.jam.x, L.jam.y, null);
-  if (L.ruins && !st.ruins && (near(L.ruins.door, L.ruins.y - 4, 20) || near(L.ruins.x, L.ruins.y - 24, 24))) return void tdOpen("ruins", L.ruins.x, L.ruins.y, null);
-  for (let i = 0; i < L.mines.length; i++) if (!st.mines[i] && near(L.mines[i][0], L.mines[i][1], 16)) return void tdOpen("mine", L.mines[i][0], L.mines[i][1], i);
-  const ch = L.chests || [];
-  for (let i = 0; i < ch.length; i++) if (!st.chests[i] && near(ch[i][0], ch[i][1] - 10, 22)) return void tdOpen("chest", ch[i][0], ch[i][1], i);
   TD.menu = null;
 }
 function tdKey(e) {
@@ -261,24 +222,6 @@ function tdKey(e) {
   }
   if (k === "KeyM") tdMousePower();
   if (k === "KeyF") (TD.speed = TD.speed === 1 ? 2 : TD.speed === 2 ? 4 : 1), tdSfx("fast");
-}
-// Prawy panel menu gry (Przygoda) w tym biomie
-function tdMenuInfo() {
-  for (const id of ["chalWrap", "rstWrap", "bMist", "modesIntro"]) if ($(id)) $(id).style.display = "none";
-  if ($("modesTD")) $("modesTD").style.display = "";
-  const won = TDS.won.filter(Boolean).length;
-  $("minfo").innerHTML = `<span class="tag">🔱 ${won}/${TD_LEVELS.length} map</span><span class="tag">${ICO.hat}${discCount()}/${HATN}</span>`;
-  menuSecSet(
-    "Mapy",
-    TD_LEVELS.map((L, i) => {
-      const ok = TDS.won[i];
-      return `<div class="srow${ok ? " ok" : ""}"><span>${["🪸", "🏛️", "🌊", "🌿", "🐙", "⚓"][i] || "🌊"}</span>${L.name}<b>${ok ? (TDS.perf[i] ? "★" : "✓") : (TDS.best[i] || 0) + "/" + L.waves}</b></div>`;
-    }).join(""),
-  );
-  menuHats(TD_HATS.map((h) => h.id));
-  $("mkeys").innerHTML = isTouch
-    ? "Dotknij kręgu – zbuduj wieżę · dotknij wieży – ulepsz lub połącz<br>Dotknij myszki w czasie fali – bańka ochronna"
-    : "Klik w krąg – wieża · klik w wieżę – ulepsz lub połącz<br>Spacja – start fali · M – bańka · F – szybciej · Esc lub P – menu";
 }
 // ---------- dźwięk ----------
 const TDsfxT = {};

@@ -80,48 +80,6 @@ function tdSell(w) {
   tdFx(w.x, w.y - 6, TDC.stoneL, 8);
   tdSfx("coin");
 }
-function tdCutAlgae(i) {
-  if (!tdPay(TD_ALG.cost, 0)) return;
-  TD.st.alg[i] = 0;
-  const a = TD.L.algae[i];
-  tdFx(a.x, a.y, TDC.kelp, 12);
-  tdFx(a.pad[0], a.pad[1], TDC.kelp, 10);
-  tdMsg("Algi wycięte – nowy krąg!", 2);
-  tdSfx("cut");
-}
-function tdBreakJam() {
-  if (!tdPay(0, TD_JAM)) return;
-  TD.st.jam = 1;
-  tdFx(TD.L.jam.x, TD.L.jam.y, C.rockL, 18);
-  tdMsg("Zator rozbity – nowy krąg!", 2);
-  tdSfx("boom");
-  buzz(30);
-}
-function tdOpenRuins() {
-  if (TD.st.ruins || !tdPay(0, TD_RUIN)) return;
-  TD.st.ruins = 1;
-  tdFx(TD.L.ruins.x, TD.L.ruins.y - 20, TDC.crys, 16, true);
-  tdMsg("Ruiny otwarte – wrogowie płyną dłuższą drogą!", 2.6);
-  tdSfx("upg");
-}
-// Skrzynia kapitana Prozura (mapa wraku): otwierana za darmo, w środku TD_CHEST◆ energii (nadmiar ponad TD_EN_MAX przepada)
-function tdOpenChest(i) {
-  if (TD.st.chests[i]) return;
-  if (TD.en >= TD_EN_MAX) return void (tdSfx("nope"), tdMsg(`Energia pełna (${TD_EN_MAX}◆) – najpierw ją wydaj`, 1.8));
-  const [x, y] = TD.L.chests[i],
-    got = tdAddEn(TD_CHEST);
-  TD.st.chests[i] = 1;
-  TD.menu = null;
-  tdText(x, y - 30, "+" + got + "◆", TDC.crys);
-  tdFx(x, y - 14, "#FFD45E", 16);
-  tdFx(x, y - 10, TDC.crys, 10, true);
-  tdMsg("Skarb Prozura! +" + got + "◆ energii", 2.2);
-  // kryształki lecą łukiem do licznika energii (rysuje tdPzCoinFly w 26h); przy „Mniej ruchu” bez animacji
-  if (!CALM) for (let k = 0; k < 2 * got; k++) (TD.cfly = TD.cfly || []).push({ x: x + 8 * Math.sin(k * 2.3), y: y - 16, t0: T, d: 0.08 * k, k: 40 * Math.sin(k * 1.7) });
-  TD.joy = 1.5;
-  tdSfx("crys");
-  tdSfx("upg");
-}
 // Wymiana monet na 1◆ (okienko z licznika energii w HUD); każda kolejna droższa
 function tdSwapEn() {
   if (TD.en >= TD_EN_MAX) return void (tdSfx("nope"), tdMsg(`Energia pełna (${TD_EN_MAX}◆)`, 1.6));
@@ -156,11 +114,6 @@ function tdBuyEnFor(need, keep) {
   tdMsg(`+${k}◆ za ${all} monet`, 1.8);
   tdSfx("crys");
   return true;
-}
-function tdBuyMine(i) {
-  if (TD.st.mines[i] || !tdPay(TD_MINE.cost, 0)) return;
-  TD.st.mines[i] = 1;
-  tdSfx("build");
 }
 // Moc myszki-strażniczki: wszyscy wrogowie na 3 s zamknięci w bańkach
 function tdMousePower() {
@@ -302,42 +255,10 @@ function tdBankPay() {
   if (sum) tdSfx("coin");
   return sum;
 }
-// ---------- pętla ----------
-// Tło: bąbelki, rybki i świecący plankton (niezależne od mapy).
-function tdAmbUpd(dt) {
-  const A = TDamb;
-  if (!A.ready) {
-    A.ready = true;
-    for (let i = 0; i < 26; i++) A.bubbles.push({ x: Math.random() * TD_W, y: Math.random() * TD_H, r: 1 + 2.6 * Math.random(), v: 12 + 20 * Math.random(), ph: 6 * Math.random() });
-    for (let i = 0; i < 7; i++) A.fish.push({ x: Math.random() * TD_W, y: 60 + 420 * Math.random(), v: (8 + 10 * Math.random()) * (Math.random() < 0.5 ? -1 : 1), s: 0.6 + 0.6 * Math.random() });
-    for (let i = 0; i < 14; i++) A.motes.push({ x: Math.random() * TD_W, y: Math.random() * TD_H, ph: 6 * Math.random(), v: 3 + 5 * Math.random() });
-  }
-  for (const b of A.bubbles) if ((b.y -= b.v * dt) < -10) Object.assign(b, { y: TD_H + 10, x: Math.random() * TD_W });
-  for (const f of A.fish) {
-    f.x += f.v * dt;
-    if (f.x > TD_W + 30) f.x = -30;
-    else if (f.x < -30) f.x = TD_W + 30;
-  }
-  for (const m of A.motes) if ((m.y -= m.v * dt) < -10) m.y = TD_H + 10;
-  // Rzadki gość w tle: żółw albo płaszczka-olbrzym powoli przepływa przez wodę
-  if (!A.big && (A.bigT -= dt) <= 0) {
-    const dir = Math.random() < 0.5 ? 1 : -1;
-    tdSfx("whale");
-    A.big = { x: dir > 0 ? -70 : TD_W + 70, y: 80 + 440 * Math.random(), v: dir * (9 + 5 * Math.random()), k: Math.random() < 0.6 ? "turtle" : "manta", s: 0.9 + 0.4 * Math.random() };
-  }
-  if (A.big) {
-    A.big.x += A.big.v * dt;
-    if (A.big.x < -90 || A.big.x > TD_W + 90) {
-      A.big = null;
-      A.bigT = 35 + 35 * Math.random();
-    }
-  }
-}
 function updateTD(dt) {
   if (menuOpen || popupOpen) return;
   // otwarte okienko opisu stworów (#bestP, `45`) zatrzymuje falę
   if (tdInfoPaused()) return;
-  tdAmbUpd(dt);
   if (!TD.L) return;
   tdVendUpd(dt); // borsuk-nurek (56)
   // przyspieszenie ×2/×4: kilka zwykłych kroków na klatkę (pociski nie przeskakują celów)
