@@ -29,21 +29,15 @@ Co wynika z referencji:
 ### 1a. Tła map – wymiary
 - Tło to **sama sceneria bez ulicy i perłowych pól** (budynki w tle, skały, korale, wodospady, światło z góry) – ulicę, pola i wieże rysuje kod na wierzchu. Środek wysokości, gdzie biegną ulice, spokojniejszy.
 - Tło leży pod spodem w ok. 35% krycia i przesuwa się **o połowę wolniej niż mapa** (paralaksa – daje głębię), w poziomie i w pionie, więc jest mniejsze niż mapa.
-- **Mapa ma 16 rzędów (512 px)** i przesuwa się palcem w obu kierunkach (zmiana z 6.12.2026 – 11 rzędów było za ciasno przy HUD i wydłużonych telefonach). Wymiary tła są w podwójnej rozdzielczości (ostre na telefonach) i z zapasem na szerokie ekrany:
-
-| Mapa | Wymiary mapy | Wymiary tła |
-|---|---|---|
-| 3 ekrany (mapy 1, 2) | 1920×512 | **2720×920** |
-| 3,5 ekranu (mapa 3) | 2240×512 | **3040×920** |
-| 4 ekrany (mapy 4, 5) | 2560×512 | **3360×920** |
-
+- **Wszystkie mapy mają ten sam rozmiar: 60×16 pól = 1920×512 px** (ustalone 6.12.2026). Przesuwa się je palcem w obu kierunkach. Na telefonie każda mapa wygląda tak samo – ta sama wielkość pól i ten sam kawałek mapy na ekranie (wysokość widoku zawsze 360 px, szerokość zależy tylko od kształtu telefonu). Trudniejsze mapy różnią się układem ulic, a nie rozmiarem – 60×16 to i tak więcej pól niż dawne 80×11.
+- **Wszystkie tła mają jeden wymiar: 2720×920 px** (podwójna rozdzielczość, ostre na telefonach, z zapasem na wydłużone ekrany).
 - Obecne tła 2000×563 też zadziałają: gra je powiększy i przytnie boki, będą tylko trochę mniej ostre.
 - WebP, jakość 60–70, bez przezroczystości, bez ziarna i drobnego szumu (źle się kompresuje); cel ok. 100–200 KB na plik. Lewa i prawa krawędź nie muszą do siebie pasować (tło się nie zapętla).
 - Nazwy: `td/img/tlo_syreny_1.webp` … `tlo_syreny_5.webp`.
 
 ## 2. Plansza – założenia
 - Ekran 640×360 (poziomo). **Pole = 32×32 px** → ekran ma 20×11 pól, a mapa 16 rzędów (przesuwana też w pionie).
-- Mapa ma 3–4 ekrany szerokości (60–80 pól), przesuwana palcem. U dołu pasek-minimapa, na krawędziach znaczniki wrogów poza widokiem.
+- Mapa ma zawsze 60×16 pól (3 ekrany szerokości), przesuwana palcem w poziomie i w pionie. U dołu pasek-minimapa, na krawędziach znaczniki wrogów poza widokiem.
 - Wrogowie wchodzą z lewej (morze), baza – **Perłowy Skarbiec** – jest po prawej. Gracz ma **20 serduszek**; każdy wróg, który dojdzie, zabiera 1 (duzi 2–5).
 - Waluta na mapie: **perły** (za wrogów + premia za falę). Wieżę stawia się stuknięciem w wolne perłowe pole.
 - **Zwrotnice = prądy morskie.** Na rozwidleniu wir-strzałka; stuknięcie przestawia odnogę. Zmiana działa na wrogów, którzy jeszcze nie minęli zwrotnicy. Krótka przerwa 1 s między przestawieniami (żeby nie „klikać w kółko”).
@@ -130,11 +124,11 @@ Wygląd wrogów – według `dekoracje_i_wrogowie.webp` i mapy z wieżami: krąg
 | Rozdymka, Ośmiorniczka | **brak referencji** – do narysowania |
 
 ## 6. Pięć map (szkice)
-Legenda szkiców (1 znak = 2 pola w poziomie, 1 pole w pionie, 11 wierszy = wysokość ekranu):
+Legenda szkiców (1 znak = 2 pola w poziomie, 1 pole w pionie). **Szkice mają jeszcze 11 rzędów – w kodzie rozciągamy je do 60×16 pól.**
 `S` wejście wrogów · `P` Perłowy Skarbiec (baza) · `=` ulica (ścieżka) · `Z` zwrotnica-prąd · `o` perłowe pole pod wieżę · `u` płytka na ukwiał (przy ulicy) · `#` budynki i dekoracje · `~` otwarta woda
 
 ### Mapa 1 – Rynek Muszli (zwykła, nauka)
-3 ekrany (60 pól). Jedna ulica z jednym rozwidleniem tuż przed placem – gracz uczy się zwrotnicy. 8 fal. Wieże: Harpunnica, Armatka, Harfa. Wrogowie: Krabik, Szprotki, Jeżowiec.
+Jedna ulica z jednym rozwidleniem tuż przed placem – gracz uczy się zwrotnicy. 8 fal. Wieże: Harpunnica, Armatka, Harfa. Wrogowie: Krabik, Szprotki, Jeżowiec.
 ```
 ~~~~~~####~~~~~~~~####~~~~~~~~~~
 ~~oo~~####~~oo~~~~####~~oo~~~###
@@ -150,7 +144,7 @@ S=====o~~~~=====~~~~~~=====~~###
 ```
 
 ### Mapa 2 – Ogrody Koralowe (zwykła)
-3 ekrany. Ulica robi pętlę wokół koralowego ogrodu, dwie zwrotnice: krótka droga obok ogrodu albo długa wokół niego (dłuższa = więcej czasu dla wież). 10 fal. **Nowe:** Ukwiał, Koncha Pałacowa, Meduza.
+Ulica robi pętlę wokół koralowego ogrodu, dwie zwrotnice: krótka droga obok ogrodu albo długa wokół niego (dłuższa = więcej czasu dla wież). 10 fal. **Nowe:** Ukwiał, Koncha Pałacowa, Meduza.
 ```
 ~~~~####~~~~~~~~~~~~~~~~~~~~~###
 ~oo~####~~~oo~~~~~~~oo~~~~~~~###
@@ -166,7 +160,7 @@ S==========Z==========Z~~~~~~###
 ```
 
 ### Mapa 3 – Kanały Pereł (zwykła)
-3,5 ekranu (70 pól). **Dwa wejścia** (góra i dół), drogi łączą się na mostku, dalej znów rozwidlenie. 12 fal. **Nowe:** Małżowa Ferma, Mątwa, Krab Pustelnik.
+**Dwa wejścia** (góra i dół), drogi łączą się na mostku, dalej znów rozwidlenie. 12 fal. **Nowe:** Małżowa Ferma, Mątwa, Krab Pustelnik.
 ```
 S=======Z========~~~~~~####~~~~~~~
 ~~oo~~~~=~~~~~~=~~~oo~~####~~~~###
@@ -182,7 +176,7 @@ S===================~~####~~~~~###
 ```
 
 ### Mapa 4 – Zatopiony Amfiteatr (trudniejsza)
-4 ekrany (80 pól). Dwa wejścia, trzy zwrotnice, w środku amfiteatr: krótka droga przez scenę (mało miejsca na wieże) albo długa po schodach widowni. 14 fal. **Nowe:** Rozdymka, Ośmiorniczka Sanitariuszka. Gwiazdka-wyzwanie np. „bez Konchy”.
+Dwa wejścia, trzy zwrotnice, w środku amfiteatr: krótka droga przez scenę (mało miejsca na wieże) albo długa po schodach widowni. 14 fal. **Nowe:** Rozdymka, Ośmiorniczka Sanitariuszka. Gwiazdka-wyzwanie np. „bez Konchy”.
 ```
 S====Z===========~~~~~~~~~~~~~~~~~~~~~~~
 ~~oo~=~~~~~oo~~=~~~~oo~~~~~~~####~~~~###
@@ -198,7 +192,7 @@ S=========~~~~####~~~~~~~oo~~~~~~~~~~###
 ```
 
 ### Mapa 5 – Pałac Syren (boss)
-4 ekrany. **Trzy wejścia** schodzą ulicami do placu przed pałacem, trzy zwrotnice. 15 fal, w ostatniej **Kapitan Homar**, który blokuje zwrotnice – trzeba z góry zaplanować obronę każdej odnogi.
+**Trzy wejścia** schodzą ulicami do placu przed pałacem, trzy zwrotnice. 15 fal, w ostatniej **Kapitan Homar**, który blokuje zwrotnice – trzeba z góry zaplanować obronę każdej odnogi.
 ```
 S=======Z==============~~~~~~~~####~~~~~
 ~~oo~~~~=~~~~oo~~~~~~=~~~~oo~~~####~~###
@@ -214,13 +208,13 @@ S==========Z=======~~~~~####~~~~=~~~~~#P
 ```
 
 ## 7. Kolejność nowości (bez skoków trudności)
-| Mapa | Ekrany | Wejścia | Zwrotnice | Fale | Nowe wieże i pieśni | Nowi wrogowie i zdarzenia |
-|---|---|---|---|---|---|---|
-| 1 Rynek Muszli | 3 | 1 | 1 | 8 | Harpunnica, Armatka, Harfa | Krabik (worek z perłą), Szprotki, Jeżowiec |
-| 2 Ogrody Koralowe | 3 | 1 | 2 | 10 | Ukwiał, Koncha + Pieśń Przypływu | Meduza |
-| 3 Kanały Pereł | 3,5 | 2 | 2 | 12 | Małżowa Ferma, Pieśń Ukojenia, pasy prądu | Mątwa, Pustelnik |
-| 4 Zatopiony Amfiteatr | 4 | 2 | 3 | 14 | – | Rozdymka, Ośmiorniczka, Niespodziewany przypływ |
-| 5 Pałac Syren | 4 | 3 | 3 | 15 | – (po wygranej: Pieśń Rozbicia) | Kapitan Homar (boss) |
+| Mapa | Wejścia | Zwrotnice | Fale | Nowe wieże i pieśni | Nowi wrogowie i zdarzenia |
+|---|---|---|---|---|---|
+| 1 Rynek Muszli | 1 | 1 | 8 | Harpunnica, Armatka, Harfa | Krabik (worek z perłą), Szprotki, Jeżowiec |
+| 2 Ogrody Koralowe | 1 | 2 | 10 | Ukwiał, Koncha + Pieśń Przypływu | Meduza |
+| 3 Kanały Pereł | 2 | 2 | 12 | Małżowa Ferma, Pieśń Ukojenia, pasy prądu | Mątwa, Pustelnik |
+| 4 Zatopiony Amfiteatr | 2 | 3 | 14 | – | Rozdymka, Ośmiorniczka, Niespodziewany przypływ |
+| 5 Pałac Syren | 3 | 3 | 15 | – (po wygranej: Pieśń Rozbicia) | Kapitan Homar (boss) |
 
 Przed mapą 5 gracz ma już wszystkie 5 wież biomu. Wolne miejsce na „ulubioną wieżę” z innych biomów zaczyna działać dopiero w biomie 2.
 
@@ -242,7 +236,7 @@ Przed mapą 5 gracz ma już wszystkie 5 wież biomu. Wolne miejsce na „ulubion
 5. **Koncha:** ładowanie / gotowa (świeci) + fala pieśni; ikonki 3 pieśni (Przypływ, Ukojenie, Rozbicie).
 6. **Pas prądu** na ulicy (smugi i strzałki), ostrzeżenie przed przypływem.
 7. **Ikony HUD:** perła, serduszko, fala, ×2, gwiazdka, worek z perłami.
-8. **Mapy 2–5** w tym stylu, według szkiców z punktu 6 (szerokie, 3–4 ekrany); tła z referencji można dorobić później.
+8. **Mapy 2–5** w tym stylu, według szkiców z punktu 6 (każda 60×16 pól); tła z referencji można dorobić później.
 
 ## 10. Ustalenia z 6.12.2026
 - Paleta bez sztywnych ograniczeń, ważny podwodny klimat.

@@ -15,7 +15,7 @@ Plik txt użytkowniczki („Nowy świat TD – kampania i biomy”) to **inspira
 - Pierwsza lokacja: podwodna, ale nowa, np. Miasto Syren, a nie obecne 6 map.
 
 ## Z pliku txt – co bierzemy (propozycja, do potwierdzenia)
-- **Szeroka mapa przesuwana palcem.** Ekran 640×360, a mapa ma 3–4 ekrany szerokości. Wieże stawia się stuknięciem w wolne pole. Na krawędziach ekranu znaczniki wrogów poza widokiem, u dołu pasek-minimapa (stuknięcie = skok). Widok 3/4 zostaje.
+- **Szeroka mapa przesuwana palcem.** Ekran 640×360, a mapa ma zawsze 60×16 pól (3 ekrany szerokości), przesuwana w poziomie i w pionie; tła zawsze 2720×920. Wieże stawia się stuknięciem w wolne pole. Na krawędziach ekranu znaczniki wrogów poza widokiem, u dołu pasek-minimapa (stuknięcie = skok). Widok 3/4 zostaje.
 - **Zwrotnice** (własna mechanika): na rozwidleniach gracz jednym stuknięciem przestawia, w którą odnogę idą wrogowie. W pierwszym biomie to „prądy morskie”.
 - **Sąsiedztwo** (opcjonalnie, później): wieże stojące obok siebie dają sobie małą premię.
 - **Kampania:** 5 map na biom (3 zwykłe, 1 trudniejsza, 1 z bossem), mapy coraz dłuższe i z większą liczbą rozwidleń, bez skoków trudności. Na start 3 podwodne biomy = 15 map, kolejne biomy jako aktualizacje.
