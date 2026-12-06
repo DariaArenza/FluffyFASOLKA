@@ -62,6 +62,7 @@ window.addEventListener('keydown', e => {
 
 // Stuknięcie w mapę (współrzędne mapy w px).
 function stukniecie(mx, my) {
+  if (stuknijMenu(mx, my)) return;
   const tx = Math.floor(mx / T), ty = Math.floor(my / T);
   for (const z of MAPA.dane.zwrotnice) {
     if (Math.hypot(mx - (z.x + 0.5) * T, my - (z.y + 0.5) * T) < T * 0.9) {
@@ -74,7 +75,8 @@ function stukniecie(mx, my) {
   }
   const p = MAPA.dane.pola.find(p => p[0] === tx && p[1] === ty);
   wybranePole = p && p !== wybranePole ? p : null;
-  if (wybranePole) { podpowiedz = 'Perłowe pole – tu stanie wieża (wieże dodamy w następnym kroku).'; podpowiedzCzas = 3; }
+  menuBud = null;
+  if (wybranePole) otworzMenu(wybranePole);
 }
 
 function aktualizujKamere(dt) {
@@ -117,7 +119,7 @@ function rysujHud(c) {
   c.font = 'bold 12px system-ui, sans-serif'; c.textBaseline = 'middle'; c.fillStyle = KOL.tekst;
   c.fillText('1 · ' + MAPA.dane.nazwa, 16, 19.5);
   c.fillText('♥ 20', 128, 19.5);
-  perla(c, 176, 19, 5); c.fillText('120', 185, 19.5);
+  perla(c, 176, 19, 5); c.fillText(String(perly), 185, 19.5);
   c.fillText('Fala 0/' + MAPA.dane.fale, 214, 19.5);
   // podpowiedź
   if (podpowiedzCzas > 0) {

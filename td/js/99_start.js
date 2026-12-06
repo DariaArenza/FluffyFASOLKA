@@ -43,8 +43,11 @@ function rysuj() {
   rysujWodospadyRuch(ctx);
   rysujStrzalkiTrasy(ctx, MAPA);
   for (const z of MAPA.dane.zwrotnice) rysujZwrotnice(ctx, MAPA, z);
+  rysujPolaRuch(ctx, MAPA, zajetePole);
   rysujWybranePole(ctx, wybranePole);
+  rysujWieze_wszystkie(ctx);
   rysujSwiatla(ctx, MAPA);
+  rysujMenuBud(ctx);
   ctx.restore();
   rysujMinimape(ctx);
   rysujHud(ctx);

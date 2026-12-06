@@ -16,6 +16,7 @@ Podwodne miasto z muszli, korali i pereł. Ciemna **Mętna Ławica** (kraby-rabu
 | `dekoracje_i_wrogowie.webp` | dekoracje (górny rząd) i wrogowie (dolny rząd) |
 | `dekoracje_2.webp` | syreny z włosami (3 warianty), sztandary z trójzębem i muszlą, latarnia wisząca, fontanna, cokoły, waza z koralami |
 | `dekoracje_3.webp` | brama-pergola z muszlą i perłami, łuki z bluszczem, kamienne posągi syren (z perłą, z trójzębem), latarnie (wysięgnik, girlanda, kula), małże na cokołach, donice, fontanna |
+| `dekoracje_4.webp` | (6.12.2026) zestaw budynków i drobiazgów: altany z syrenami, kopuła-szklarnia z koralami, latarnia-wieża, brama z muszlą i sztandarami, wodospad w ramie, stragan ze skrzynią pereł, ławka-muszla, kryształy, misy z koralem, kelp |
 | `architektura_2.webp` | pałac z Konchą, altany z kopułami, akwedukty, łuki, schody, kolumny |
 
 Co wynika z referencji:
@@ -267,8 +268,14 @@ Osobna gra, zwykłe skrypty ładowane po kolei z `td/index.html` (jak w Fasolce)
 | `js/22_architektura.js` | wspólne elementy budynków (`oknoL`, `kolumna`, `gzyms`, `balustradka`, `iglica`, `kopulaC` – kopuła cebulasta nieb/roz/law, `daszek`, `wiezyczka`, `muszlaWachlarz`) i z nich: `DEKO.dom` (kamienica z balkonem, kopułą i wieżyczką), `DEKO.altana`, `DEKO.luk` (ruina akweduktu), `rysujPalac` (4 wieże, różowa Koncha-portal, perła w koronie, syreny w niszach, schody z latarniami) |
 | `js/23_syreny_ozdoby.js` | wg `dekoracje_2.webp`: `syrena(c, x, y, s, wariant, rekwizyt)` – syrena z włosami, warianty 0 korona/turkus, 1 ciemne włosy/koral/fiolet, 2 różowe/kwiat/mięta, 3 kamienny posąg (`SYRENY`); rekwizyt `perla`/`trojzab`; `sztandarWiszacy` (godło `trojzab`/`muszla`); `DEKO.posag` (syrena na cokole, 4. pole wpisu = wariant), `DEKO.sztandar` (4. pole = godło), `latarniaW` (wisząca), `fontanna`, `cokolMuszla`, `cokolPerla`, `waza` |
 | `js/24_ozdoby_perlowe.js` | wg `dekoracje_3.webp`: `DEKO.bramaPerel` (skala 0,75), `lukBluszcz`, `posagKamien` (4. pole: `perla`/`trojzab`), `latarniaWys`, `girlanda`, `latarniaKula`, `malzCokol`, `donica`, `kamienKoral`, `slupekPerla`; pomocnicze `bluszcz`, `slup`, `malzPerla`, `latarenka`; `SWIATLA_DEKO` – gdzie świecą latarnie (czyta `rysujSwiatla`) |
+| `js/25_wieze.js` | wg `wieze.webp`: `WIEZE_DANE` (nazwa, koszt, zasięg, opis), `KOSZT_ULEPSZ`, `ZWROT_SPRZEDAZ`, `postument` (złoto-lawendowy, poz. 2–3 więcej złota), `rysujWieze(c, typ, x, y, poz, kat, skala)`, `WIEZA_RYS.harpun/armatka/harfa/ukwial/ferma` |
 | `js/30_kamera_hud.js` | kamera (przesuwanie w obu kierunkach, bezwładność), stuknięcia (zwrotnica, pole), mała minimapa w prawym dolnym rogu, HUD |
+| `js/31_budowanie.js` | `perly` (start 120), lista `wieze`, menu nad polem (`otworzMenu`, `stuknijMenu`, `rysujMenuBud`): budowa z wież mapy (`MAPA1.wieze`), ulepsz, sprzedaj (70%), zasięg wybranej wieży; `rysujWieze_wszystkie` (skala 1,25) |
 | `js/99_start.js` | start, dopasowanie ekranu (wysokość widoku zawsze 360), tło z paralaksą, pętla |
 
 Tła (2000×1085, od użytkowniczki 6.12.2026, druga wersja): 1 Rynek (plac z mozaiką muszli i straganami), 2 Ogrody (baseny, wodospady, korale), 3 Kanały (most z muszlą), 4 Amfiteatr (ruiny, posąg syreny z trójzębem), 5 Pałac (Koncha, syreny w niszach).
-Na razie bez wież i wrogów – następny krok.
+Wieże: stawianie, ulepszanie i sprzedaż działają (bez strzelania – wrogów jeszcze nie ma).
+
+**Zmiany 6.12.2026 (czat o wieżach):** perłowe pola jaśniejsze (kremowy krążek, złoty brzeg, poświata, pulsujący pierścień i iskierka na wolnych polach) – po ulicy najjaśniejsze na mapie; ulica szersza (`UL_SZER` 42); strefy kolorów skał (`przebarwStrefy`: turkus, róż, błękit, brzoskwinia, część lawendowa); płaskie plamy na ziemi (mozaika, piasek, trawa morska) i nowe drobiazgi (`muszlaZPerla`, `krysztal`, `misaKoral`, `lawkaMuszla`); targ z równymi rzędami pereł; wodospady kończą się na niższej skale i nie spadają na dekoracje.
+
+**Następny krok – przeprojektowanie wysp (uwaga użytkowniczki: część platform pusta i powtarzalna):** każda większa wyspa dostaje własny motyw (plac z fontanną i mozaiką, ogród koralowy, uliczka targowa, przystań z latarnią-wieżą, szklarnia z koralami), budynki z `dekoracje_4.webp` dorysowane w kodzie, bez powtórek tego samego budynku obok siebie; małe słupy bez pola wieży łączyć w większe wyspy albo usuwać; losowej drobnicy mniej, kompozycje układane ręcznie.

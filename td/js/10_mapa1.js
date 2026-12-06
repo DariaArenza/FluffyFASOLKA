@@ -20,7 +20,7 @@ const MAPA1 = {
   // dodatkowe płaskowyże: [x, y, promień x, promień y] w polach
   wyspy: [[35.5, 3, 5, 4.4], [3, 3, 2.8, 2.2], [35.5, 15.5, 3.8, 5], [4, 11, 2.4, 2]],
   // wodospady: [x, y od którego szukamy krawędzi w dół, szerokość px]
-  wodospady: [[6.2, 12, 16], [14.5, 14, 14], [33.2, 19.5, 18], [20.5, 7.5, 14], [38.6, 7, 14]],
+  wodospady: [[5.2, 10, 16], [14.5, 14, 14], [35.7, 17.5, 18], [16, 7.5, 14], [38.6, 7, 14]],
   dekoracje: [
     ['altana', 3, 4], ['dom', 8, 3], ['targ', 5, 7], ['koralDuzy', 1, 6], ['latarnia', 11, 9], ['sztandar', 10, 5, 'muszla'],
     ['kelp', 1, 12], ['malz', 3, 10], ['koral', 6, 11], ['rozgwiazda', 4, 13], ['posag', 7, 13, 1], ['waza', 9, 13], ['fontanna', 5, 16], ['posag', 2, 18, 2],
@@ -41,6 +41,7 @@ const MAPA1 = {
     ['malzCokol', 10, 17], ['malzCokol', 24, 13], ['donica', 19, 16], ['donica', 6, 22],
     ['kamienKoral', 3, 19], ['kamienKoral', 30, 23], ['kamienKoral', 22, 8], ['slupekPerla', 10, 19], ['slupekPerla', 16, 19]
   ],
+  wieze: ['harpun', 'armatka', 'harfa'],   // wieże dostępne na tej mapie (rozpiska, punkt 7)
   fasolka: [33.2, 5.75]    // Fasolka przy schodach pałacu – miejsce stóp w polach (może być ułamek)
 };
 

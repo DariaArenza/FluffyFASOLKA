@@ -5,7 +5,7 @@
 
 const WARSTWA_SKALA = 2;  // warstwa stała w podwójnej rozdzielczości (ostra na telefonach)
 const URWISKO = 54;       // wysokość urwiska pod płaskowyżem (px)
-const UL_SZER = 32;       // szerokość ulicy (px)
+const UL_SZER = 42;       // szerokość ulicy (px) – szersza niż pole, żeby trasa zajmowała więcej ekranu
 let LAD = null;           // Path2D – kształt wszystkich płaskowyżów (góra)
 let WODOSPADY = [];       // [{x, y, w, h}] – policzone przy budowie warstwy
 
@@ -21,7 +21,7 @@ function zbudujLad(M) {
   let n = 0;
   for (const o of Object.values(M.odc)) for (let i = 0; i < o.px.length; i += 3) {
     const [x, y] = o.px[i]; if (naMoscieXY(m, x, y)) continue;
-    kolko(x + (losZ(++n) - 0.5) * 6, y + 5, 27 + losZ(n + 99) * 6);
+    kolko(x + (losZ(++n) - 0.5) * 6, y + 5, 32 + losZ(n + 99) * 6);
   }
   for (const p of m.pola) kolko((p[0] + 0.5) * T, (p[1] + 0.6) * T, 25);
   for (const d of m.dekoracje) {
@@ -77,13 +77,19 @@ function przygotujWarstwe(M) {
   for (const w of m.wodospady) {
     const x = w[0] * T; let y = w[1] * T;
     while (y < M.wys && pom.isPointInPath(LAD, x, y)) y += 2;
-    WODOSPADY.push({ x, y: y - 6, w: w[2], h: URWISKO + 70 });
+    // spada do następnej skały poniżej (nie na dekoracje niższego płaskowyżu)
+    let d = 8; while (d < URWISKO + 70 && !pom.isPointInPath(LAD, x, y + d)) d += 2;
+    for (const dd of m.dekoracje) { // ani na dekoracje stojące pod spodem
+      const r = DEKO_ROZMIAR[dd[0]], cx = (dd[1] + 0.5 + (r[0] % 2 ? 0 : 0.5)) * T, gora = (dd[2] + 0.4 - r[1]) * T;
+      if (Math.abs(cx - x) < r[0] * T / 2 + w[2] / 2 && gora > y) d = Math.min(d, gora - y);
+    }
+    if (d >= 36) WODOSPADY.push({ x, y: y - 6, w: w[2], h: d + 6 });
   }
   for (const w of WODOSPADY) rysujWodospad(c, w);
 
   // 3. Góra płaskowyżów: jasny brzeg, płaszczyzna, faktura kamienia
-  c.fillStyle = '#A99EEA'; c.fill(LAD);
-  c.fillStyle = '#7468C8'; c.fill(przesun(LAD, 3));
+  c.fillStyle = '#9C91E2'; c.fill(LAD);
+  c.fillStyle = '#6C60C0'; c.fill(przesun(LAD, 3));
   c.save(); c.clip(LAD);
   for (let n = 0; n < 420; n++) {   // płyty skalne i rysy
     const x = losZ(n * 1.7) * M.szer, y = losZ(n * 2.3 + 1) * M.wys, r = 3 + losZ(n * 5.1) * 6;
@@ -94,6 +100,7 @@ function przygotujWarstwe(M) {
     kolo(c, x, y, 1.6 + losZ(n) * 1.6, ['#F3A8D2', '#9BE3F0', '#FFE3A1', '#C9B8FF'][n % 4]);
   }
   c.restore();
+  przebarwStrefy(c, l2, M);
   // przepaście pod mostami
   c.globalCompositeOperation = 'destination-out';
   for (const b of m.mosty) {
@@ -126,26 +133,118 @@ function przygotujWarstwe(M) {
   return c2;
 }
 
+// Strefy kolorów: okolice mapy mają różny kamień (turkus, róż, mięta, błękit, brzoskwinia, część zostaje lawendowa).
+// Przebarwia urwiska i wierzch trybem „color” – cieniowanie zostaje, zmienia się tylko barwa.
+const STREFY_KOL = ['#5FD8E6', '#F7A3CF', null, '#7FE0C8', '#6E9CFF', null, '#FFB894', '#5FD8E6', null, '#F7A3CF', '#6E9CFF', null];
+function przebarwStrefy(c, l2, M) {
+  const t = document.createElement('canvas'); t.width = l2.width; t.height = l2.height;
+  const k = t.getContext('2d'); k.scale(WARSTWA_SKALA, WARSTWA_SKALA);
+  for (let n = 0; n < 12; n++) {
+    const kol = STREFY_KOL[n]; if (!kol) continue;
+    const x = (n % 4 + 0.15 + losZ(n * 1.3) * 0.7) / 4 * M.szer, y = (Math.floor(n / 4) + 0.15 + losZ(n * 2.9) * 0.7) / 3 * M.wys;
+    const R = 190 + losZ(n * 4.1) * 80, g = k.createRadialGradient(x, y, 0, x, y, R);
+    g.addColorStop(0, kol); g.addColorStop(0.55, kol + 'CC'); g.addColorStop(1, kol + '00');
+    k.fillStyle = g; k.fillRect(x - R, y - R, R * 2, R * 2);
+  }
+  k.setTransform(1, 0, 0, 1, 0, 0);
+  k.globalCompositeOperation = 'destination-in'; k.drawImage(l2, 0, 0);
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0);
+  c.globalCompositeOperation = 'hue'; c.globalAlpha = 0.55; c.drawImage(t, 0, 0);
+  c.globalCompositeOperation = 'soft-light'; c.globalAlpha = 0.7; c.drawImage(t, 0, 0);
+  c.restore();
+}
+
 // Drobne ozdoby rozsiane po skałach z dala od ulicy: korale, muszelki, rozgwiazdy, kępki kelpu.
 function rysujDrobiazgi(c, M) {
-  const S = M.siatka, m = M.dane, pom = document.createElement('canvas').getContext('2d');
-  const wolne = (tx, ty) => { for (let y = ty - 1; y <= ty + 1; y++) for (let x = tx - 1; x <= tx + 1; x++) if (S[y] && S[y][x] && S[y][x] !== 3) return false; return S[ty] && S[ty][tx] === 0; };
+  const S = M.siatka, pom = document.createElement('canvas').getContext('2d');
+  const naLadzie = (x, y) => pom.isPointInPath(LAD, x, y);
+  const wolne = (tx, ty, r) => { for (let y = ty - r; y <= ty + r; y++) for (let x = tx - r; x <= tx + r; x++) if (S[y] && S[y][x] && S[y][x] !== 3) return false; return S[ty] && S[ty][tx] === 0; };
+  // 1. Płaskie plamy na ziemi (najniżej w hierarchii): mozaika z muszelek, jaśniejszy piasek, kępki trawy morskiej
+  const plamy = [];
+  for (let n = 0; n < 1400 && plamy.length < 46; n++) {
+    const x = losZ(n * 5.7 + 0.3) * M.szer, y = losZ(n * 3.1 + 0.9) * M.wys, tx = Math.floor(x / T), ty = Math.floor(y / T);
+    if (!naLadzie(x - 22, y) || !naLadzie(x + 22, y) || !naLadzie(x, y + 12) || !wolne(tx, ty, 1)) continue;
+    if (plamy.some(q => Math.hypot(q[0] - x, (q[1] - y) * 1.6) < 70)) continue;
+    plamy.push([x, y, n]);
+  }
+  for (const [x, y, n] of plamy) {
+    const r = losZ(n + 0.3);
+    if (r < 0.4) mozaika(c, x, y, 18 + losZ(n) * 8, n);
+    else if (r < 0.7) { elipsa(c, x, y, 24 + losZ(n) * 10, 9, 'rgba(190,180,250,0.22)'); for (let k = 0; k < 7; k++) kolo(c, x - 18 + losZ(n + k) * 36, y - 5 + losZ(n * 2 + k) * 10, 1.4, 'rgba(240,232,255,0.55)'); }
+    else trawaMorska(c, x, y, n);
+  }
+  // 2. Drobiazgi: korale, rozgwiazdy, muszle z perłą, kryształy, misy z koralem, ławki-muszle, kamyczki
   const lista = [];
-  for (let n = 0; n < 900 && lista.length < 70; n++) {
+  for (let n = 0; n < 1600 && lista.length < 60; n++) {
     const x = losZ(n * 3.3 + 0.5) * M.szer, y = losZ(n * 7.9 + 0.2) * M.wys;
-    if (!pom.isPointInPath(LAD, x, y) || !pom.isPointInPath(LAD, x, y + 10) || !wolne(Math.floor(x / T), Math.floor(y / T))) continue;
+    if (!naLadzie(x, y) || !naLadzie(x, y + 10) || !wolne(Math.floor(x / T), Math.floor(y / T), 1)) continue;
     if (lista.some(q => Math.abs(q[0] - x) < 26 && Math.abs(q[1] - y) < 18)) continue;
     lista.push([x, y, n]);
   }
   lista.sort((a, b) => a[1] - b[1]);
   for (const [x, y, n] of lista) {
     const r = losZ(n + 0.7);
-    if (r < 0.45) rysujKoral(c, x, y, n, 0.7 + losZ(n) * 0.4);
-    else if (r < 0.6) DEKO.rozgwiazda(c, x, y + 4, n);
-    else if (r < 0.75) { c.fillStyle = '#F7C98A'; c.beginPath(); c.ellipse(x, y - 3, 6, 4, 0, Math.PI, 0); c.fill(); c.fillStyle = '#FBD9E8'; c.beginPath(); c.moveTo(x - 5, y - 3); c.quadraticCurveTo(x, y - 14, x + 5, y - 3); c.fill(); }
-    else if (r < 0.88) { for (let k = 0; k < 3; k++) { c.fillStyle = k % 2 ? '#2F8F78' : '#47B596'; c.beginPath(); c.ellipse(x - 4 + k * 4, y - 9, 2.2, 9 + k, (k - 1) * 0.25, 0, Math.PI * 2); c.fill(); } }
+    if (r < 0.3) rysujKoral(c, x, y, n, 0.7 + losZ(n) * 0.4);
+    else if (r < 0.4) DEKO.rozgwiazda(c, x, y + 4, n);
+    else if (r < 0.52) muszlaZPerla(c, x, y);
+    else if (r < 0.62) krysztal(c, x, y, n);
+    else if (r < 0.72) trawaMorska(c, x, y, n);
+    else if (r < 0.8) misaKoral(c, x, y, n);
+    else if (r < 0.86) lawkaMuszla(c, x, y);
+    else if (r < 0.93) { kolo(c, x, y - 3, 6, '#4F4596'); kolo(c, x + 7, y - 2, 4.5, '#5E53A8'); DEKO.rozgwiazda(c, x - 1, y - 4, n); }
     else { kolo(c, x, y - 3, 4, '#5A4FA8'); kolo(c, x + 5, y - 2, 3, '#6C61B8'); perla(c, x + 1, y - 7, 2.6); }
   }
+}
+
+// mozaika z płytek ułożonych w koła (plac), lekko przezroczysta – tło dla dekoracji, nie konkuruje z ulicą
+function mozaika(c, x, y, R, n) {
+  c.save(); c.globalAlpha = 0.5;
+  elipsa(c, x, y, R + 3, (R + 3) * 0.45, '#5C51A8');
+  const kol = ['#D9CCF7', '#F3B8D6', '#BFE3F2', '#FFE7B8'];
+  for (let ring = 0; ring < 3; ring++) {
+    const rr2 = R * (0.3 + ring * 0.33), ile = 6 + ring * 6;
+    for (let k = 0; k < ile; k++) { const a = k / ile * Math.PI * 2 + ring * 0.3; elipsa(c, x + Math.cos(a) * rr2, y + Math.sin(a) * rr2 * 0.45, 2.8, 1.5, kol[(k + ring + n) % 4]); }
+  }
+  kolo(c, x, y, 3, '#FFF4DE');
+  c.restore();
+}
+function trawaMorska(c, x, y, n) {
+  for (let k = 0; k < 4; k++) {
+    c.fillStyle = k % 2 ? '#2F8F9A' : '#4CB8B0';
+    const h = 9 + losZ(n + k) * 7;
+    c.beginPath(); c.moveTo(x - 6 + k * 4, y); c.quadraticCurveTo(x - 9 + k * 4 + losZ(n * k) * 6, y - h * 0.6, x - 5 + k * 4, y - h);
+    c.quadraticCurveTo(x - 4 + k * 4, y - h * 0.5, x - 3 + k * 4, y); c.fill();
+  }
+  elipsa(c, x, y, 8, 2.5, '#3E3684');
+}
+function muszlaZPerla(c, x, y) {
+  elipsa(c, x, y, 7, 2.5, 'rgba(20,10,60,0.35)');
+  c.fillStyle = '#E8B64E'; c.beginPath(); c.ellipse(x, y - 3, 6.5, 3.5, 0, 0, Math.PI); c.fill();
+  c.fillStyle = '#D7B8F2'; c.beginPath(); c.moveTo(x - 7, y - 4); c.quadraticCurveTo(x, y - 17, x + 7, y - 4); c.closePath(); c.fill();
+  c.strokeStyle = 'rgba(150,110,210,0.6)'; c.lineWidth = 0.8;
+  for (const k of [-3.5, 0, 3.5]) { c.beginPath(); c.moveTo(x, y - 4); c.lineTo(x + k, y - 12); c.stroke(); }
+  perla(c, x, y - 4.5, 3);
+}
+function krysztal(c, x, y, n) {
+  elipsa(c, x, y, 8, 2.5, '#4A4190');
+  const kr = (dx, h, w, k1, k2) => { c.fillStyle = k1; c.beginPath(); c.moveTo(x + dx - w, y - 1); c.lineTo(x + dx - w, y - h + 4); c.lineTo(x + dx, y - h); c.lineTo(x + dx + w, y - h + 4); c.lineTo(x + dx + w, y - 1); c.fill();
+    c.fillStyle = k2; c.beginPath(); c.moveTo(x + dx, y - h); c.lineTo(x + dx + w, y - h + 4); c.lineTo(x + dx + w, y - 1); c.lineTo(x + dx, y - 1); c.fill(); };
+  kr(-4, 10, 3, '#C6B2F5', '#9C84E6'); kr(4, 9, 3, '#C6B2F5', '#9C84E6'); kr(0, 15, 3.5, '#DCCDFA', '#AE97EE');
+}
+function misaKoral(c, x, y, n) {
+  elipsa(c, x, y, 7, 2.2, 'rgba(20,10,60,0.35)');
+  c.fillStyle = '#C9C0F0'; c.fillRect(x - 2, y - 5, 4, 5); c.fillRect(x - 4, y - 1.5, 8, 1.5);
+  rysujKoral(c, x, y - 9, n, 0.5);
+  c.fillStyle = '#E4DEFA'; c.beginPath(); c.ellipse(x, y - 8, 8, 3.5, 0, 0, Math.PI); c.fill();
+  c.fillStyle = KOL.zloto; c.fillRect(x - 8, y - 9, 16, 1.6);
+}
+function lawkaMuszla(c, x, y) {
+  elipsa(c, x, y, 13, 3, 'rgba(20,10,60,0.35)');
+  c.fillStyle = '#D9CCF7';
+  c.beginPath(); c.moveTo(x - 11, y - 7); for (let k = 0; k <= 5; k++) { const a = Math.PI + k / 5 * Math.PI; c.lineTo(x + Math.cos(a) * 11, y - 7 + Math.sin(a) * 9 - (k % 2) * 1.5); } c.closePath(); c.fill();
+  c.fillStyle = '#ECE6FB'; c.fillRect(x - 12, y - 8, 24, 4);
+  c.fillStyle = '#B7ADEB'; c.fillRect(x - 11, y - 4, 3, 4); c.fillRect(x + 8, y - 4, 3, 4);
+  perla(c, x - 12, y - 9, 2.2); perla(c, x + 12, y - 9, 2.2);
 }
 
 function rysujWodospad(c, w) {
@@ -214,18 +313,38 @@ function rysujBalustrade(c, x0, x1, y, jasn) {
   c.globalAlpha = 1;
 }
 
-// perłowe pole pod wieżę: kamienny słup, złoty pierścień, perła w środku
+// perłowe pole pod wieżę (jak na referencji): jasny kremowy krążek ze złotym brzegiem i perłą na skalnym słupie.
+// Po ulicy to najjaśniejsza rzecz na mapie, żeby od razu było widać, gdzie można stawiać wieże.
 function rysujPole(c, x, y) {
-  elipsa(c, x + 2, y + 14, 21, 6, 'rgba(20,10,60,0.38)');
-  c.fillStyle = '#51478F'; rr(c, x - 17, y - 3, 34, 15, 7); c.fill();
-  c.fillStyle = 'rgba(160,150,230,0.35)'; c.fillRect(x - 13, y + 1, 4, 9);
-  elipsa(c, x, y - 2, 19, 10.5, '#B98A33');
-  elipsa(c, x, y - 3.5, 19, 10, KOL.zloto);
-  const g = c.createRadialGradient(x - 4, y - 7, 2, x, y - 4, 16);
-  g.addColorStop(0, '#D9D6EA'); g.addColorStop(1, '#9893B8');
-  c.fillStyle = g; c.beginPath(); c.ellipse(x, y - 4, 15, 8, 0, 0, Math.PI * 2); c.fill();
-  elipsa(c, x, y - 2.5, 7, 3, 'rgba(60,50,110,0.3)');
-  perla(c, x, y - 5.5, 5.5);
+  poswiata(c, x, y - 2, 34, 'rgba(255,226,150,1)', 0.35);
+  elipsa(c, x + 2, y + 15, 23, 6, 'rgba(20,10,60,0.4)');
+  c.fillStyle = '#4A4188'; rr(c, x - 19, y - 3, 38, 17, 8); c.fill();
+  c.fillStyle = 'rgba(170,160,240,0.4)'; c.fillRect(x - 14, y + 2, 4, 10);
+  elipsa(c, x, y - 1.5, 21.5, 12, '#B98A33');
+  elipsa(c, x, y - 3.5, 21.5, 11.5, KOL.zloto);
+  elipsa(c, x, y - 4, 18.5, 9.5, '#FFF4DE');
+  const g = c.createRadialGradient(x - 4, y - 7, 1, x, y - 4, 13);
+  g.addColorStop(0, '#FFFFFF'); g.addColorStop(1, '#E6DDF7');
+  c.fillStyle = g; c.beginPath(); c.ellipse(x, y - 4, 13, 6.5, 0, 0, Math.PI * 2); c.fill();
+  for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2; kolo(c, x + Math.cos(a) * 16, y - 4 + Math.sin(a) * 8, 1.1, '#E9BE63'); }
+  elipsa(c, x, y - 3, 6.5, 2.6, 'rgba(80,60,140,0.25)');
+  perla(c, x, y - 6.5, 6);
+}
+
+// Wolne pola co klatkę: spokojnie pulsujący pierścień światła i iskierka nad perłą.
+function rysujPolaRuch(c, M, zajete) {
+  for (const p of M.dane.pola) {
+    if (zajete(p)) continue;
+    const x = (p[0] + 0.5) * T, y = (p[1] + 0.5) * T - 4, f = (czas * 0.6 + p[0] * 0.13 + p[1] * 0.07) % 1;
+    c.strokeStyle = 'rgba(255,236,170,' + (0.5 * (1 - f)).toFixed(3) + ')'; c.lineWidth = 2;
+    c.beginPath(); c.ellipse(x, y, 19 + f * 7, 9.5 + f * 3.5, 0, 0, Math.PI * 2); c.stroke();
+    const b = 0.5 + 0.5 * Math.sin(czas * 2.2 + p[0]);
+    c.globalAlpha = 0.35 + 0.5 * b; c.fillStyle = '#FFFFFF';
+    const sx = x + 3, sy = y - 9 - b * 2, r = 1.5 + b * 1.5;
+    c.beginPath(); c.moveTo(sx, sy - r * 2); c.lineTo(sx + r * 0.5, sy); c.lineTo(sx, sy + r * 2); c.lineTo(sx - r * 0.5, sy); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(sx - r * 2, sy); c.lineTo(sx, sy - r * 0.5); c.lineTo(sx + r * 2, sy); c.lineTo(sx, sy + r * 0.5); c.closePath(); c.fill();
+    c.globalAlpha = 1;
+  }
 }
 
 // ——— co klatkę ———
@@ -273,7 +392,7 @@ function rysujWodospadyRuch(c) {
       const y = w.y + ((czas * 60 + k * 31 + w.x) % (w.h * 0.7));
       c.fillRect(w.x - w.w / 2 + 2 + ((k * 5) % (w.w - 4)), y, 1.6, 10);
     }
-    for (let k = 0; k < 3; k++) kolo(c, w.x - w.w / 2 + k * w.w / 2, w.y + URWISKO + 8 + Math.sin(czas * 4 + k) * 2, 4, 'rgba(230,250,255,0.35)');
+    if (w.h > URWISKO + 40) for (let k = 0; k < 3; k++) kolo(c, w.x - w.w / 2 + k * w.w / 2, w.y + URWISKO + 8 + Math.sin(czas * 4 + k) * 2, 4, 'rgba(230,250,255,0.35)');
   }
 }
 
