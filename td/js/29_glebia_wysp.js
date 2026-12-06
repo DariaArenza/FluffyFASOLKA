@@ -35,7 +35,7 @@ function rysujSkalyTla(c, M) {
     SKALY_TLA.push({ x, y, rx, ry, h, n });
   }
   SKALY_TLA.sort((a, b) => a.y - b.y);
-  for (const s of SKALY_TLA) sylwetkaRafy(c, s);
+  // 12f: sylwetek raf nie rysujemy („nie pasują”) – miejsca zostają tylko jako odstęp dla innych rzeczy w wodzie
 }
 
 // Sylwetka rafy (12d, L): płaski, przygaszony kopczyk z wachlarzami i rozgałęzionymi koralami – dalszy plan,

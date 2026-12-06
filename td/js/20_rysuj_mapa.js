@@ -255,7 +255,7 @@ function rysujGlebie(c, M) {
     c.fillStyle = `rgba(190,240,255,${a})`;
     c.beginPath(); c.moveTo(x, -10); c.lineTo(x + 70, -10); c.lineTo(x + 230, M.wys); c.lineTo(x + 120, M.wys); c.fill();
   }
-  for (let s = 0; s < 6; s++) {     // ławice
+  for (let s = 0; s < 0; s++) {     // ławice – wyłączone (12f: wyglądały jak trójkąty/strzałki)
     const kier = s % 2 ? 1 : -1, y = (3 + s * 3.6) * T + Math.sin(czas * 0.7 + s) * 10;
     const x0 = ((czas * (18 + s * 4) * kier + s * 300) % (M.szer + 300) + M.szer + 300) % (M.szer + 300) - 150;
     c.fillStyle = s % 3 ? 'rgba(90,190,235,0.55)' : 'rgba(120,150,235,0.5)';
