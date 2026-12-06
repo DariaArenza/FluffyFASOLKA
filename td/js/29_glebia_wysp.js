@@ -106,8 +106,7 @@ function sylwetkaKoral(c, x, y, s, n) {   // rozłożysty koral-drzewko
 const RAMKA1 = [
   ['kelp', 8, 470, 110, 0.6], ['kelp', 24, 486, 80, -0.4],
   ['koral', 18, 768, 1.3, 0],
-  ['koral', 1262, 768, 1.4, 0],
-  ['kelp', 1270, 420, 100, -0.6], ['kelp', 1262, 330, 70, 0.3]
+  ['koral', 1262, 768, 1.4, 0]
 ];
 MAPA1.ramka = RAMKA1;   // ramka mapy 1 (dane mapy są w 10_mapa1.js, ale ta lista dopiero tutaj)
 function rysujRamke(c, M) {
