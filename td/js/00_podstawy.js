@@ -12,12 +12,15 @@ const TLO_PARALAKSA = 0.5; // tło przesuwa się o połowę wolniej niż mapa
 const KOL = {
   woda: '#123E6E', wodaGora: '#0F3460', wodaDol: '#0E5A7C',
   kamien: '#8279C4', kamienBok: '#4A4390', kamienJasny: '#A39BDB',
-  ulica: '#D8CFF2', ulicaBrzeg: '#E9BE63', ulicaFuga: 'rgba(205,176,128,0.38)',
+  ulica: '#D9C3B3', ulicaBrzeg: '#E9BE63', ulicaFuga: 'rgba(205,176,128,0.38)',
   perla: '#F6F0FF', perlaCien: '#C9BDF0', zloto: '#F2C14E', zlotoCiemne: '#B8862C',
   lawenda: '#C9C0F0', lawendaCiemna: '#8F85CF', kopula: '#5FB6E0', kopulaCiemna: '#2E7FB3',
   okno: '#FFE39A', koralRoz: '#F07FB4', koralFiol: '#B07CE8', koralPom: '#FFA36B',
   kelp: '#3FA389', kelpCiemny: '#2A7A68', fiolet: '#6E4BB8', tekst: '#FFF8EC'
 };
+
+// „Mniej ruchu” – ten sam przełącznik co w Fasolce (fasolka_calm): bez rybek, bąbelków i kołysania
+const CALM = +(localStorage.getItem('fasolka_calm') || 0);
 
 let VW = 640;            // szerokość widoku (zależy od kształtu ekranu)
 let SKALA = 1;           // piksele urządzenia na 1 px logiczny

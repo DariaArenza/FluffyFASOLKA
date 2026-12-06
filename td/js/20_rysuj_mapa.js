@@ -27,6 +27,7 @@ function przygotujWarstwe(M) {
   LAD = zbudujLad(M);
   // 0. Dalekie tło (sylwetki we mgle) i niskie skały w wodzie – 29_glebia_wysp.js
   rysujWidokTla(c, M);
+  rysujGlebiny(c, M);          // ciemne głębiny z dala od lądu (29b)
   rysujSkalyTla(c, M);
   // 1–3. Wyspy od tyłu do przodu (urwiska, wierzch, wodospady) i akcenty na brzegach – 26_wyspy.js
   rysujWyspy(c, M);
@@ -34,12 +35,14 @@ function przygotujWarstwe(M) {
 
   // 4. Brama przy wejściu wrogów
   rysujBrame(c, M);
+  rysujPlacyki(c, M);          // placyki pod budynkami, ścieżki, rabaty (29b)
 
   // 5. Mostki: korpus z łukiem i tylna balustrada
   for (const b of m.mosty) rysujMostSpod(c, b);
 
   // 6. Ulica
   rysujUlice(c, M);
+  rysujKregiSwiatla(c, M);     // ciepłe kręgi pod latarniami (29b)
 
   // 7. Mostki: przednia balustrada
   for (const b of m.mosty) rysujBalustrade(c, b.x1 * T - 6, (b.x2 + 1) * T + 6, (b.y + 0.5) * T + UL_SZER / 2 + 3, 1);
@@ -123,11 +126,15 @@ function rysujUlice(c, M) {
   };
   // ulica wpuszczona w skałę: ciemniejszy rowek w kolorze skały, cienki złoty brzeg, nawierzchnia z płyt
   // perłowo-lawendowych (12b, krok B) – czytelna kształtem i złotym brzegiem, a nie jasnością; budynki zostają najjaśniejsze
+  // 12c, punkt E: płyty ciepłe, piaskowo-perłowe – odróżniają się od fioletowej skały, ale nie krzyczą jak dawny krem
+  c.save(); c.clip(LAD); c.filter = 'blur(6px)';
+  obrys(UL_SZER + 30, 'rgba(226,200,170,0.16)', 3);  // piasek wysypany wzdłuż ulicy
+  c.restore();
   obrys(UL_SZER + 10, 'rgba(46,34,120,0.55)', 2);   // rowek w skale
   obrys(UL_SZER + 2, '#C99A4E');                     // złoty brzeg
-  obrys(UL_SZER - 3, '#9C8FCB');                     // cień górnej krawędzi
-  obrys(UL_SZER - 5, '#C9BFE8', 2);                  // płyty perłowo-lawendowe
-  obrys(UL_SZER - 18, 'rgba(236,230,255,0.38)', 2);  // perłowy połysk środkiem
+  obrys(UL_SZER - 3, '#A28A9E');                     // cień górnej krawędzi
+  obrys(UL_SZER - 5, '#D9C3B3', 2);                  // płyty piaskowo-perłowe
+  obrys(UL_SZER - 18, 'rgba(255,242,230,0.34)', 2);  // perłowy połysk środkiem
   // fugi: dwa rzędy płyt przesunięte cegiełkowo, co kilka płyta z połyskiem (perłowa masa)
   const pol = (UL_SZER - 7) / 2;
   for (const o of linie) {
@@ -135,10 +142,10 @@ function rysujUlice(c, M) {
       let i = 1; while (i < o.dlug.length - 1 && o.dlug[i] < s) i++;
       const p = o.px[i], q = o.px[i - 1], a = Math.atan2(p[1] - q[1], p[0] - q[0]);
       c.save(); c.translate(p[0], p[1] + 2); c.rotate(a);
-      c.fillStyle = 'rgba(110,94,176,0.32)';
+      c.fillStyle = 'rgba(150,108,100,0.32)';
       c.fillRect(-0.6, n % 2 ? -pol : 0, 1.2, pol);                       // fuga poprzeczna (na zmianę w górnym i dolnym rzędzie)
       if (n % 2 === 0) c.fillRect(-7, -0.5, 14, 1);                      // fuga środkiem ulicy
-      if (losZ(n * 4.1 + o.dl) < 0.18) { c.fillStyle = 'rgba(248,244,255,0.32)'; rr(c, 2, n % 3 ? 3 : -pol + 3, 9, pol - 6, 2); c.fill(); }
+      if (losZ(n * 4.1 + o.dl) < 0.18) { c.fillStyle = 'rgba(255,248,238,0.34)'; rr(c, 2, n % 3 ? 3 : -pol + 3, 9, pol - 6, 2); c.fill(); }
       c.restore();
     }
   }

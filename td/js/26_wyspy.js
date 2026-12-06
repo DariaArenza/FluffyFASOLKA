@@ -71,7 +71,7 @@ function obrysDzielnicy(w, i) {
     petle.push(G);
   }
   const wsz = petle.flat();
-  return { P, x0: Math.min(...wsz.map(p => p[0])) - 8, x1: Math.max(...wsz.map(p => p[0])) + 8,
+  return { P, petle, x0: Math.min(...wsz.map(p => p[0])) - 8, x1: Math.max(...wsz.map(p => p[0])) + 8,
     gora: Math.min(...wsz.map(p => p[1])), dol: Math.max(...wsz.map(p => p[1])) };
 }
 
@@ -101,6 +101,7 @@ function rysujWyspy(c, M) {
   for (const W of lista) rysujPlycizne(c, W);   // najpierw płycizny wszystkich dzielnic – leżą na wodzie, pod skałą
   for (const W of lista) {
     rysujWyspe(c, W);
+    rysujFakture(c, W);
     rysujMech(c, W);
     rysujZwisy(c, W);
     mglaWyspy(c, W, M);
@@ -121,6 +122,7 @@ function rysujPlycizne(c, W) {
   c.filter = 'blur(14px)'; c.fillStyle = c.strokeStyle = 'rgba(80,200,210,0.20)'; c.lineWidth = 50; c.stroke(B); c.fill(B);
   c.filter = 'blur(6px)'; c.fillStyle = c.strokeStyle = 'rgba(150,235,228,0.22)'; c.lineWidth = 20; c.stroke(B); c.fill(B);
   c.restore();
+  rysujPiasekPlycizny(c, W);   // piasek i kamyki na płyciźnie (29b)
 }
 
 // Przestrzenność: wyspy dalej (wyżej na mapie) giną we mgle w kolorze wody, te z przodu zostają nasycone.
