@@ -30,6 +30,8 @@ function rysujTlo(c) {
   c.globalAlpha = TLO_KRYCIE;
   c.drawImage(tloObraz, -(iw - potrzW) / 2 - kam.x * TLO_PARALAKSA, -(ih - potrzH) / 2 - kam.y * TLO_PARALAKSA, iw, ih);
   c.globalAlpha = 1;
+  // nasycony granatowy welon – tło nie szarzeje, kolory jak na referencji
+  c.fillStyle = 'rgba(34,74,190,0.28)'; c.fillRect(0, 0, VW, VH);
 }
 
 function rysuj() {

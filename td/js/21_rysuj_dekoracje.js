@@ -40,41 +40,6 @@ function syrena(c, x, y, s, kolOgon, kolCialo) {
 }
 
 const DEKO = {
-  altana(c, x, y) {   // altana z kopułą i posągiem syreny
-    cien(c, x, y, 46);
-    c.fillStyle = '#7E73C7'; rr(c, x - 44, y - 12, 88, 12, 4); c.fill();
-    c.fillStyle = '#E8E2FB'; rr(c, x - 46, y - 16, 92, 6, 3); c.fill();
-    c.fillStyle = 'rgba(80,200,230,0.35)'; rr(c, x - 34, y - 72, 68, 56, 6); c.fill();
-    syrena(c, x + 2, y - 18, 0.95, '#57D2E0', '#BDF1F7');
-    for (const k of [-38, -13, 13, 38]) {
-      c.fillStyle = '#F4F0FF'; c.fillRect(x + k - 4, y - 78, 8, 62);
-      c.fillStyle = '#CFC6F0'; c.fillRect(x + k + 1, y - 78, 3, 62);
-      c.fillStyle = KOL.zloto; c.fillRect(x + k - 5, y - 80, 10, 3);
-    }
-    c.strokeStyle = '#F4F0FF'; c.lineWidth = 5;
-    for (const k of [-25.5, 0, 25.5]) { c.beginPath(); c.arc(x + k, y - 66, 10.5, Math.PI, 0); c.stroke(); }
-    c.fillStyle = '#E8E2FB'; rr(c, x - 48, y - 88, 96, 10, 4); c.fill();
-    c.fillStyle = KOL.zloto; c.fillRect(x - 48, y - 80, 96, 2);
-    for (let k = -40; k <= 40; k += 10) kolo(c, x + k, y - 84, 2, '#FFF7E0');
-    kopula(c, x, y - 88, 38, 34);
-  },
-  dom(c, x, y, n) {   // dom z kopułą i świecącymi oknami
-    cien(c, x, y, 44);
-    c.fillStyle = '#9C92DC'; rr(c, x - 38, y - 56, 76, 56, 5); c.fill();
-    c.fillStyle = '#C9C0F0'; rr(c, x - 38, y - 58, 70, 54, 5); c.fill();
-    c.fillStyle = '#E8E2FB'; for (const k of [-34, 26]) c.fillRect(x + k, y - 58, 6, 54);
-    // drzwi i okna
-    c.fillStyle = '#6A55B0'; rr(c, x - 9, y - 30, 18, 30, 9); c.fill();
-    c.fillStyle = KOL.okno; rr(c, x - 6, y - 27, 12, 27, 6); c.fill();
-    c.fillStyle = 'rgba(190,120,30,0.5)'; c.fillRect(x - 0.6, y - 27, 1.2, 27);
-    for (const k of [-24, 14]) { c.fillStyle = '#6A55B0'; rr(c, x + k - 1, y - 48, 12, 16, 6); c.fill(); c.fillStyle = KOL.okno; rr(c, x + k + 1, y - 46, 8, 12, 4); c.fill(); }
-    c.fillStyle = '#F0EBFF'; rr(c, x - 42, y - 64, 84, 8, 3); c.fill();
-    c.fillStyle = KOL.zloto; c.fillRect(x - 42, y - 57, 84, 2);
-    kopula(c, x, y - 64, 30, 28);
-    if (losZ(n) > 0.4) { c.fillStyle = KOL.okno; for (const k of [-12, 0, 12]) { rr(c, x + k - 2.5, y - 78, 5, 8, 2.5); c.fill(); } }
-    // girlanda z perełek
-    for (let k = -30; k <= 30; k += 6) perla(c, x + k, y - 60 + Math.cos(k / 30 * Math.PI / 2) * 4, 1.8);
-  },
   targ(c, x, y) {     // stragan z perłami, markiza w różowo-białe pasy
     cien(c, x, y, 42);
     c.fillStyle = '#7A4E35'; c.fillRect(x - 38, y - 56, 5, 56); c.fillRect(x + 33, y - 56, 5, 56);
@@ -169,14 +134,6 @@ const DEKO = {
     c.fillStyle = KOL.zloto; c.fillRect(x - 13, y - 17, 26, 2.5); c.fillRect(x - 2, y - 20, 4, 9); c.fillRect(x - 10, y - 16, 2.5, 16); c.fillRect(x + 7.5, y - 16, 2.5, 16);
     perla(c, x + 9, y - 22, 3); kolo(c, x - 6, y - 21, 2.2, '#FFE07A');
   },
-  luk(c, x, y) {      // ruina łuku z kelpem
-    cien(c, x, y, 42);
-    for (const k of [-34, 22]) { c.fillStyle = '#8D82CF'; c.fillRect(x + k, y - 78, 14, 78); c.fillStyle = '#C3BAEE'; c.fillRect(x + k, y - 78, 5, 78); }
-    c.strokeStyle = '#B4AAE8'; c.lineWidth = 12; c.beginPath(); c.arc(x, y - 78, 28, Math.PI, 0); c.stroke();
-    c.strokeStyle = '#D9D2F7'; c.lineWidth = 3; c.beginPath(); c.arc(x, y - 78, 33, Math.PI, 0); c.stroke();
-    kolo(c, x, y - 108, 5, KOL.zloto);
-    c.fillStyle = '#47B596'; for (let k = 0; k < 4; k++) { c.beginPath(); c.ellipse(x - 26 + k * 4, y - 96 + k * 9, 3, 7, 0.4, 0, Math.PI * 2); c.fill(); }
-  },
   posag(c, x, y) {
     cien(c, x, y, 14);
     c.fillStyle = '#9C92DC'; rr(c, x - 12, y - 12, 24, 12, 3); c.fill();
@@ -213,76 +170,6 @@ function rysujBrame(c, M) {
   for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2 - Math.PI / 2, r = k % 2 ? 3.5 : 8; c.lineTo(4 + Math.cos(a) * r, y - 62 + Math.sin(a) * r); }
   c.fill();
   rysujKoral(c, 34, y - 84, 4, 0.9);
-}
-
-// Pałac syren (prawy górny róg): fasada, wieżyczki z kopułami, Koncha nad drzwiami, posągi syren, schody do ulicy.
-function rysujPalac(c, M) {
-  const sx = (M.dane.skarbiec[0] + 0.5) * T, yd = (M.dane.skarbiec[1] + 0.5) * T - 18; // dół drzwi
-  const L = sx - 112, R = sx + 112;
-  // wieżyczki boczne
-  for (const tx of [L + 18, R - 18]) {
-    c.fillStyle = '#A79DE0'; c.fillRect(tx - 18, 34, 36, yd - 34);
-    c.fillStyle = '#DCD5F8'; c.fillRect(tx - 18, 34, 30, yd - 34);
-    c.fillStyle = '#6A55B0'; rr(c, tx - 7, 70, 14, 26, 7); c.fill(); c.fillStyle = KOL.okno; rr(c, tx - 5, 72, 10, 22, 5); c.fill();
-    c.fillStyle = '#6A55B0'; rr(c, tx - 7, 112, 14, 26, 7); c.fill(); c.fillStyle = KOL.okno; rr(c, tx - 5, 114, 10, 22, 5); c.fill();
-    c.fillStyle = '#F0EBFF'; rr(c, tx - 22, 28, 44, 8, 3); c.fill();
-    kopula(c, tx, 28, 20, 22);
-    c.fillStyle = KOL.zloto; c.beginPath(); c.moveTo(tx - 4, 0); c.lineTo(tx, -14); c.lineTo(tx + 4, 0); c.fill();
-  }
-  // korpus
-  c.fillStyle = '#A79DE0'; c.fillRect(L + 34, 52, R - L - 68, yd - 52);
-  c.fillStyle = '#D6CEF6'; c.fillRect(L + 34, 52, R - L - 74, yd - 52);
-  c.fillStyle = '#F0EBFF'; rr(c, L + 30, 46, R - L - 60, 9, 3); c.fill();
-  c.fillStyle = KOL.zloto; c.fillRect(L + 30, 54, R - L - 60, 2);
-  // złote iglice
-  for (const k of [-56, -30, 30, 56]) {
-    c.fillStyle = '#F0EBFF'; c.fillRect(sx + k - 4, 26, 8, 22);
-    c.fillStyle = KOL.zloto; c.beginPath(); c.moveTo(sx + k - 5, 28); c.lineTo(sx + k, 6); c.lineTo(sx + k + 5, 28); c.fill(); kolo(c, sx + k, 6, 2.5, KOL.zloto);
-  }
-  // nisze z posągami syren
-  for (const k of [-58, 58]) {
-    c.fillStyle = '#8E7FD6'; rr(c, sx + k - 17, yd - 76, 34, 76, 17); c.fill();
-    c.fillStyle = 'rgba(80,210,235,0.25)'; rr(c, sx + k - 13, yd - 72, 26, 72, 13); c.fill();
-    c.save(); c.translate(sx + k, yd - 4); c.scale(k < 0 ? 1 : -1, 1); syrena(c, 2, 0, 0.95, '#66D9E6', '#E4E0FA'); c.restore();
-  }
-  // Koncha – wielka fioletowa muszla z perłą
-  rysujKoncha(c, sx, yd - 64);
-  // drzwi
-  c.fillStyle = '#F0EBFF'; rr(c, sx - 26, yd - 66, 52, 66, 26); c.fill();
-  c.fillStyle = KOL.zloto; rr(c, sx - 22, yd - 62, 44, 62, 22); c.fill();
-  const gd = c.createLinearGradient(0, yd - 58, 0, yd);
-  gd.addColorStop(0, '#FFF2C0'); gd.addColorStop(1, '#F6B947');
-  c.fillStyle = gd; rr(c, sx - 18, yd - 58, 36, 58, 18); c.fill();
-  c.strokeStyle = 'rgba(200,120,30,0.55)'; c.lineWidth = 1.4;
-  c.beginPath(); c.moveTo(sx, yd - 58); c.lineTo(sx, yd); c.moveTo(sx - 18, yd - 28); c.lineTo(sx + 18, yd - 28);
-  c.moveTo(sx, yd - 40); c.lineTo(sx - 12, yd - 52); c.moveTo(sx, yd - 40); c.lineTo(sx + 12, yd - 52); c.stroke();
-  // sztandary na wieżyczkach
-  for (const tx of [L + 18, R - 18]) {
-    c.fillStyle = '#6A4AB5'; c.beginPath(); c.moveTo(tx - 10, 150); c.lineTo(tx + 10, 150); c.lineTo(tx + 10, 182); c.lineTo(tx, 175); c.lineTo(tx - 10, 182); c.fill();
-    c.fillStyle = KOL.zloto; c.fillRect(tx - 11, 148, 22, 3);
-    c.strokeStyle = KOL.zloto; c.lineWidth = 1.5; c.beginPath(); c.moveTo(tx, 157); c.lineTo(tx, 172); c.moveTo(tx - 5, 158); c.lineTo(tx - 5, 162); c.quadraticCurveTo(tx, 167, tx + 5, 162); c.lineTo(tx + 5, 158); c.stroke();
-  }
-  // schody do ulicy
-  for (let i = 0; i < 5; i++) {
-    const w = 60 + i * 8, yy = yd + i * 6;
-    c.fillStyle = '#A99FE0'; c.fillRect(sx - w / 2, yy + 3, w, 4);
-    c.fillStyle = i % 2 ? '#F1ECFF' : '#E1DAF9'; c.fillRect(sx - w / 2, yy, w, 4);
-  }
-  for (const k of [-38, 38]) { c.fillStyle = '#E6E0FA'; rr(c, sx + k - 5, yd - 4, 10, 30, 3); c.fill(); perla(c, sx + k, yd - 8, 5); }
-}
-
-function rysujKoncha(c, x, y) {
-  c.fillStyle = '#8B5FCF';
-  c.beginPath(); c.moveTo(x - 50, y); c.quadraticCurveTo(x - 52, y - 70, x, y - 76); c.quadraticCurveTo(x + 52, y - 70, x + 50, y); c.closePath(); c.fill();
-  const g = c.createRadialGradient(x, y - 10, 8, x, y - 30, 70);
-  g.addColorStop(0, '#F4D9FF'); g.addColorStop(1, '#B98BEB');
-  c.fillStyle = g;
-  c.beginPath(); c.moveTo(x - 44, y - 2); c.quadraticCurveTo(x - 46, y - 64, x, y - 69); c.quadraticCurveTo(x + 46, y - 64, x + 44, y - 2); c.closePath(); c.fill();
-  c.strokeStyle = '#9A6AD8'; c.lineWidth = 2.2;
-  for (let k = -4; k <= 4; k++) { c.beginPath(); c.moveTo(x + k * 2, y - 4); c.quadraticCurveTo(x + k * 9, y - 40, x + k * 10.5, y - 64 + Math.abs(k) * k * 0); c.stroke(); }
-  c.fillStyle = KOL.zloto; c.beginPath(); c.ellipse(x, y - 6, 20, 8, 0, 0, Math.PI); c.fill();
-  c.fillStyle = '#FFD978'; rr(c, x - 20, y - 10, 40, 5, 2.5); c.fill();
-  perla(c, x, y - 18, 12);
 }
 
 // Ciemne sylwetki wodorostów i korali na samym dole i w rogach mapy (jak ramka na referencji).
