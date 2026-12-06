@@ -393,4 +393,4 @@ Obrazek: `docs/td_mapa1_k1_szkic.png` (1 kratka = 1 pole). Trasa: wejście w lew
 - Więcej kęp, ułożonych parami przy mostach (symetrycznie, ten sam rodzaj); gdzie z przodu stoi budynek – para na tylnym brzegu albo latarnie.
 - Budynki ogrodu schodkowo, nie w linii: szklarnia y=2, akwedukt y=4 (na wysunięciu lądu), kaplica y=3.
 - Tło (malowany obraz) – najpierw omyłkowo krycie 20%, poprawione niżej.
-- Poprawka tła: „20% przezroczystości” = krycie 80% (`TLO_KRYCIE = 0.8`); granatowy welon na tle 0,45 → 0,12, jasna mgła u góry głębi 0,16 → 0,05 – widać obraz zamiast szarej wody.
+- Tło ostatecznie: spód jednolity ciemny granat `#0A1838` (bez gradientu wody i welonu), malowany obraz na 20% krycia (`TLO_KRYCIE = 0.2`), bez jasnej mgły u góry głębi (`rysujGlebie`).

@@ -27,9 +27,7 @@ function dopasujEkran() {
 // Malowane tło pod mapą: 35% krycia, paralaksa o połowę wolniejsza w obu kierunkach.
 // Obraz jest skalowany tak, żeby pokrył widok przy każdym położeniu kamery (nadmiar przycięty po równo).
 function rysujTlo(c) {
-  const g = c.createLinearGradient(0, 0, 0, VH);
-  g.addColorStop(0, KOL.wodaGora); g.addColorStop(1, KOL.wodaDol);
-  c.fillStyle = g; c.fillRect(0, 0, VW, VH);
+  c.fillStyle = '#0A1838'; c.fillRect(0, 0, VW, VH);   // spód: ciemny granat (6.12.2026, bez szarej wody)
   if (!tloObraz.complete || !tloObraz.naturalWidth) return;
   const potrzW = VW + Math.max(0, MAPA.szer - VW) * TLO_PARALAKSA;
   const potrzH = VH + Math.max(0, MAPA.wys - VH) * TLO_PARALAKSA;
@@ -38,8 +36,6 @@ function rysujTlo(c) {
   c.globalAlpha = TLO_KRYCIE;
   c.drawImage(tloRozmyte || tloObraz, -(iw - potrzW) / 2 - kam.x * TLO_PARALAKSA, -(ih - potrzH) / 2 - kam.y * TLO_PARALAKSA, iw, ih);
   c.globalAlpha = 1;
-  // ciemny turkusowo-granatowy welon jak na wzorze mapy
-  c.fillStyle = 'rgba(14,52,96,0.12)'; c.fillRect(0, 0, VW, VH);   // welon słabszy – tło ma być widoczne (6.12.2026)
 }
 
 function rysuj() {

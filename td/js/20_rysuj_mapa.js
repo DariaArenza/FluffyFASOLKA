@@ -253,7 +253,7 @@ function rysujGlebie(c, M) {
   c.fillStyle = gd; c.fillRect(0, M.wys * 0.55, M.szer, M.wys * 0.45);
   // stopniowanie głębi: u góry jasna mgła (bliżej tafli), na dole ciemniejsza, głęboka woda
   const gm = c.createLinearGradient(0, 0, 0, M.wys);
-  gm.addColorStop(0, 'rgba(170,225,250,0.05)'); gm.addColorStop(0.45, 'rgba(150,210,240,0.04)');
+  gm.addColorStop(0, 'rgba(170,225,250,0)'); gm.addColorStop(0.45, 'rgba(150,210,240,0)');   // bez jasnej (szarej) mgły
   gm.addColorStop(0.65, 'rgba(8,20,60,0)'); gm.addColorStop(1, 'rgba(8,20,60,0.32)');
   c.fillStyle = gm; c.fillRect(0, 0, M.szer, M.wys);
   for (let k = 0; k < 5; k++) {
