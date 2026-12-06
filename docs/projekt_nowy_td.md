@@ -4,14 +4,14 @@ Stan na 6.12.2026. Nazwa gry: **do ustalenia** (szczegóły w pliku txt od użyt
 
 ## Ustalone
 - Obecna Podwodna twierdza (BI=2) zostaje bez zmian jako biom Fasolki.
-- Nowa gra jest osobnym trybem w tej samej grze (`index.html`), żeby zostały skiny, czapki, monety i sklep myszki. To ma być wyróżnik: TD, które ma też „wszystko inne”.
-- Wejście z zakładki „🧪 Beta”. Karta otwiera pełnoekranowe, własne menu gry (kampania, mapa świata).
+- **Osobna gra – kodu Fasolki nie ruszamy.** Nowa gra ma własną stronę w osobnym folderze (np. `td/index.html`), własne pliki JS i CSS oraz własny zapis. Nie wolno zmieniać plików Fasolki ani ładować jej skryptów.
+- Jedyny wyjątek, do potwierdzenia: karta-link w zakładce „🧪 Beta” Fasolki, która otwiera nową stronę.
+- Skiny myszki: nowa gra może tylko **odczytywać** zapis Fasolki (ten sam adres = wspólny localStorage w telefonie), żeby wiedzieć, jaki skin i czapkę ma gracz. Nigdy go nie zapisuje. Rysunki skinów są skopiowane do plików nowej gry.
 - Ekran poziomy (telefon trzymany poziomo). Widok 3/4 jak w obecnej Twierdzy.
 - Osobny zapis postępu: stara Twierdza nie wpływa na nowy tryb. Wspólne są tylko skiny, czapki i monety (do potwierdzenia).
 - Wszystkie wieże są nowe.
 - Kampania na mapie świata podzielonej na lokacje. **Każda lokacja ma własny zestaw wież** (np. w podwodnym mieście wieże podwodne, a po wielu mapach w nowej krainie nowe wieże). To ma budzić ciekawość, co będzie dalej.
 - Pierwsza lokacja: podwodna, ale nowa, np. Miasto Syren, a nie obecne 6 map.
-- Kod w nowych plikach z własnym przedrostkiem funkcji. Później można go wydzielić na osobną stronę pod tym samym adresem, bo zapis w telefonie jest wspólny.
 
 ## Otwarte pytania
 - Nazwa gry, szczegóły z pliku txt.
@@ -25,5 +25,5 @@ Stan na 6.12.2026. Nazwa gry: **do ustalenia** (szczegóły w pliku txt od użyt
 - Gracze używają Androida, iPhone'a i komputera. **Wybrane rozwiązanie:** przycisk w Beta otwiera pełnoekranowe okno nowej gry, które zawsze rysuje obraz poziomo:
   - szeroki ekran (komputer, telefon obrócony przy włączonym autoobracaniu): rysujemy normalnie;
   - wąski ekran (telefon w pionie, zainstalowana gra jest zablokowana w pionie): obraz i dotyk są obrócone o 90°, z krótką podpowiedzią „obróć telefon 📱↻”. Gracz po prostu kładzie telefon bokiem.
-  - `manifest.webmanifest` zostaje `"portrait"`, a reszta Fasolki się nie zmienia. Na Androidzie można dodatkowo spróbować `screen.orientation.lock("landscape")`, ale bez tego też działa.
+  - Manifest Fasolki zostaje bez zmian. Nowa gra może mieć własny manifest i ikonę. Na Androidzie można dodatkowo spróbować `screen.orientation.lock("landscape")`, ale bez tego też działa.
 - Obecna Twierdza ma plansze 360×640 (pion). Nowy tryb potrzebuje własnej przestrzeni, np. 640×360.
