@@ -5,9 +5,9 @@
 // Warianty syren: 0 – srebrno-lawendowe włosy, korona, turkusowy ogon, pas z pereł;
 // 1 – ciemnozielone włosy, różowy koral we włosach, fioletowy ogon; 2 – różowe włosy, kwiat, miętowy ogon.
 const SYRENY = [
-  { wl: '#C9CCF2', wlC: '#9EA4E0', og: '#4FC3CF', ogJ: '#8FE0E2', pl: '#7AD6DC', gora: '#ECEBFC', ozd: 'korona' },
+  { wl: '#C9CCF2', wlC: '#9EA4E0', og: '#5A4FCF', ogJ: '#968FE2', pl: '#827ADC', gora: '#ECEBFC', ozd: 'korona' },
   { wl: '#2F7189', wlC: '#1C4A63', og: '#8F6BD6', ogJ: '#BFA2F2', pl: '#B28EEE', gora: '#A77FE0', ozd: 'koral' },
-  { wl: '#EC8DB4', wlC: '#C9628F', og: '#7FD5C6', ogJ: '#BDEFE6', pl: '#A6E6DA', gora: '#DCDDF6', ozd: 'kwiat' },
+  { wl: '#EC8DB4', wlC: '#C9628F', og: '#867FD5', ogJ: '#C1BDEF', pl: '#ABA6E6', gora: '#DCDDF6', ozd: 'kwiat' },
   // 3 – kamienny posąg (dekoracje_3.webp): cały w bieli i lawendzie
   { wl: '#E6E2F8', wlC: '#BDB5E8', og: '#D6D0F3', ogJ: '#F1EEFD', pl: '#CBC4EF', gora: '#E6E2F8', ozd: 'brak',
     skora: '#ECE8FB', skoraC: '#C9C2EE', pas: '#D6D0F3' }
@@ -247,7 +247,7 @@ Object.assign(DEKO, {
     cien(c, x, y, 15);
     rysujKoral(c, x - 6, y - 26, n, 1.05, ['#F37DB5', '#FFB3D6']);
     rysujKoral(c, x + 7, y - 25, n + 1, 0.85, ['#9A72E0', '#C8A8FA']);
-    c.fillStyle = '#3FAE9A';
+    c.fillStyle = '#483FAE';
     for (const [dx, a, h] of [[1, -0.25, 15], [4, 0.3, 12], [-2, -0.6, 10]]) {
       c.save(); c.translate(x + dx, y - 26); c.rotate(a); c.beginPath(); c.ellipse(0, -h / 2, 2.6, h / 2, 0, 0, Math.PI * 2); c.fill(); c.restore();
     }

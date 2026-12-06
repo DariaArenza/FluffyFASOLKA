@@ -10,7 +10,7 @@
 const AKCENT_DZIELNICY = {
   ogrod: ['#F29AC0', '#FFD3E6'],   // różowy
   zachod: ['#F2C14E', '#FFE8A8'],  // złoty
-  srodek: ['#4FCFD0', '#B8F2EE'],  // turkusowy
+  srodek: ['#5A4FD0', '#BFBBEF'],  // turkusowy
   wschod: ['#FFAE85', '#FFDCC8'],  // brzoskwiniowy
   gora: ['#E9E2FF', '#FFFFFF']     // perłowy
 };
@@ -184,7 +184,7 @@ function rabata(c, x, y, ak, akJ, n) {
   elipsa(c, x, y, 10, 4, '#4E3E9A');
   for (let k = 0; k < 7; k++) {   // liście
     const lx = x - 8 + k * 2.7, ly = y - 1 + (losZ(n + k) - 0.5) * 2;
-    c.fillStyle = k % 2 ? '#3F9A8C' : '#56B3A0'; c.beginPath(); c.ellipse(lx, ly - 2, 2.2, 3.6, (k - 3) * 0.18, 0, Math.PI * 2); c.fill();
+    c.fillStyle = k % 2 ? '#473F9A' : '#5E56B3'; c.beginPath(); c.ellipse(lx, ly - 2, 2.2, 3.6, (k - 3) * 0.18, 0, Math.PI * 2); c.fill();
   }
   for (let k = 0; k < 5; k++) {   // kwiaty w kolorze dzielnicy
     const fx = x - 7 + k * 3.5 + (losZ(n * 3 + k) - 0.5) * 2, fy = y - 4 - losZ(n * 5 + k) * 3;
@@ -222,7 +222,7 @@ function rysujWodorostyWody(c) {
     for (let k = 0; k < 4; k++) {
       const bx = w.x - 6 + k * 4, h = w.h * (0.7 + losZ(w.n + k) * 0.4);
       const kol = CALM ? 0 : Math.sin(czas * 1.1 + w.n * 0.7 + k * 0.6) * 5;
-      c.fillStyle = k % 2 ? 'rgba(47,143,154,0.75)' : 'rgba(76,184,176,0.75)';
+      c.fillStyle = k % 2 ? 'rgba(56,47,154,0.75)' : 'rgba(85,76,184,0.75)';
       c.beginPath(); c.moveTo(bx - 1.8, w.y);
       c.quadraticCurveTo(bx - 4 + kol * 0.5, w.y - h * 0.55, bx + kol, w.y - h);
       c.quadraticCurveTo(bx + 3 + kol * 0.5, w.y - h * 0.5, bx + 1.8, w.y); c.fill();
@@ -231,7 +231,7 @@ function rysujWodorostyWody(c) {
 }
 
 // J + K nad warstwą mapy: wędrujące plamy światła z tafli na lądzie, kolorowe rybki, bąbelki z kryształów
-const RYBKI = [['#F29AC0', '#FFD3E6', 0.9, 7], ['#F2C14E', '#FFE8A8', 1.15, 12], ['#FFAE85', '#FFDCC8', 0.8, 17], ['#7FE0E0', '#D6FAF7', 1, 21]];
+const RYBKI = [['#F29AC0', '#FFD3E6', 0.9, 7], ['#F2C14E', '#FFE8A8', 1.15, 12], ['#FFAE85', '#FFDCC8', 0.8, 17], ['#877FE0', '#DCDAF6', 1, 21]];
 function rysujOzywienie(c, M, kx, ky, w, h) {
   // plamy światła (bardzo delikatne), tylko na lądzie
   if (LAD) {
@@ -266,7 +266,7 @@ function rysujOzywienie(c, M, kx, ky, w, h) {
     c.restore();
   });
   // bąbelki unoszące się z kryształów
-  c.strokeStyle = 'rgba(220,250,255,0.7)'; c.lineWidth = 0.9;
+  c.strokeStyle = 'rgba(228,227,248,0.7)'; c.lineWidth = 0.9;
   for (const d of M.dane.dekoracje) {
     if (d[0] !== 'skalaKrysztaly' && d[0] !== 'krysztalD') continue;
     const x = (d[1] + 0.5) * T, y = (d[2] + 1) * T - 22;

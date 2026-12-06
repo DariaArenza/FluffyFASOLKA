@@ -120,8 +120,8 @@ function rysujPlycizne(c, W) {
   const B = przesun(W.P, W.w.h);
   if (BEZ_GLOW) { rysujPiasekPlycizny(c, W); return; }   // 6.12.2026: poświata wokół wysp wyłączona
   c.save(); c.lineJoin = 'round';
-  c.filter = 'blur(14px)'; c.fillStyle = c.strokeStyle = 'rgba(80,200,210,0.035)'; c.lineWidth = 28; c.stroke(B); c.fill(B);
-  c.filter = 'blur(6px)'; c.fillStyle = c.strokeStyle = 'rgba(150,235,228,0.03)'; c.lineWidth = 10; c.stroke(B); c.fill(B);
+  c.filter = 'blur(14px)'; c.fillStyle = c.strokeStyle = 'rgba(91,80,210,0.035)'; c.lineWidth = 28; c.stroke(B); c.fill(B);
+  c.filter = 'blur(6px)'; c.fillStyle = c.strokeStyle = 'rgba(160,154,231,0.03)'; c.lineWidth = 10; c.stroke(B); c.fill(B);
   c.restore();
   rysujPiasekPlycizny(c, W);   // piasek i kamyki na płyciźnie (29b)
 }
@@ -156,10 +156,10 @@ function rysujWyspe(c, W) {
     c.strokeStyle = kol; c.stroke(przesun(P, h * f));
   }
   // rozmycie u dołu: miękka turkusowa mgiełka na styku z wodą
-  c.filter = 'blur(4px)'; c.strokeStyle = 'rgba(150,235,232,0.04)'; c.lineWidth = 6; c.stroke(przesun(P, h));
+  c.filter = 'blur(4px)'; c.strokeStyle = 'rgba(160,154,231,0.04)'; c.lineWidth = 6; c.stroke(przesun(P, h));
   c.restore();
   // linia wody (piana) tuż pod urwiskiem, rozmyta
-  c.save(); c.filter = 'blur(2px)'; c.strokeStyle = 'rgba(200,255,250,0.07)'; c.lineWidth = 1.5; c.stroke(przesun(P, h + 3)); c.restore();
+  c.save(); c.filter = 'blur(2px)'; c.strokeStyle = 'rgba(213,210,245,0.07)'; c.lineWidth = 1.5; c.stroke(przesun(P, h + 3)); c.restore();
   // wierzch: jasny brzeg (krawędź skały) i jednolity fiolet w środku, delikatnie jaśniejsze plamy
   c.fillStyle = kol(138, 123, 210); c.fill(P);
   c.save(); c.clip(P); c.clip(przesun(P, 3));
@@ -184,7 +184,7 @@ function rysujWyspe(c, W) {
 
 // tylko dwa kolory korali na mapie (róż + turkus) – jedna rodzina barw zamiast „konfetti” (12b, krok A)
 let AKCENTY = [];   // [x, y, n] drobnych ozdób na brzegach (dla sprawdz_uklad.js)
-const PAL_KORALI = [['#E27BAE', '#F6B5D3'], ['#3DB3C4', '#9CE2EA']];
+const PAL_KORALI = [['#E27BAE', '#F6B5D3'], ['#483DC4', '#A49EE8']];
 // Akcenty na brzegach wysp: korale, kryształy, muszle z perłą, rozgwiazdy, głazy – nie na ulicy, polach i budynkach.
 function odlUlicy(M, x, y) {
   let d = 1e9;
@@ -222,7 +222,7 @@ function rysujLune(c, M) {
   c.save();
   c.scale(1, 0.6);
   const R = 620 * br, g = c.createRadialGradient(cx, -40, 0, cx, -40, R);
-  g.addColorStop(0, 'rgba(225,248,255,0.2)'); g.addColorStop(0.2, 'rgba(170,225,255,0.1)');
+  g.addColorStop(0, 'rgba(232,231,249,0.2)'); g.addColorStop(0.2, 'rgba(170,225,255,0.1)');
   g.addColorStop(0.55, 'rgba(150,200,255,0.035)'); g.addColorStop(1, 'rgba(150,200,255,0)');
   c.fillStyle = g; c.fillRect(cx - R, -40, 2 * R, R + 40);
   c.restore();
@@ -232,7 +232,7 @@ function rysujLune(c, M) {
     const ang = -0.62 + 0.17 * i + 0.04 * Math.sin(czas * 0.17 + 1.7 * i), wd = 0.035 + 0.02 * ((i * 7) % 3) + 0.008 * Math.sin(czas * 0.4 + i);
     const a = 0.035 + 0.02 * ((i * 5) % 3) + 0.02 * Math.sin(czas * 0.45 + 2.3 * i), L = (H - sy) / Math.cos(ang);
     const gr = c.createLinearGradient(0, sy, 0, H);
-    gr.addColorStop(0, `rgba(210,245,255,${a})`); gr.addColorStop(0.55, `rgba(210,245,255,${a * 0.35})`); gr.addColorStop(1, 'rgba(210,245,255,0)');
+    gr.addColorStop(0, `rgba(221,219,246,${a})`); gr.addColorStop(0.55, `rgba(221,219,246,${a * 0.35})`); gr.addColorStop(1, 'rgba(221,219,246,0)');
     c.fillStyle = gr; c.beginPath();
     c.moveTo(sx + Math.sin(ang) * 20, sy); c.lineTo(sx + Math.sin(ang - wd) * L, H); c.lineTo(sx + Math.sin(ang + wd) * L, H); c.closePath(); c.fill();
   }
@@ -242,7 +242,7 @@ function rysujLune(c, M) {
 function rysujRefleksy(c, M, kx, ky, w, h) {
   return;   // 12f: wyłączone – na wodzie wyglądały jak trójkąty/strzałki
   if (!LAD) return;
-  c.strokeStyle = 'rgba(170,245,255,0.16)'; c.lineWidth = 1; c.lineJoin = 'round';
+  c.strokeStyle = 'rgba(191,186,239,0.16)'; c.lineWidth = 1; c.lineJoin = 'round';
   const x0 = Math.floor(kx / 26) * 26, y0 = Math.floor(ky / 20) * 20;
   for (let y = y0; y < ky + h + 20; y += 20) for (let x = x0; x < kx + w + 26; x += 26) {
     const i = x / 26 + y / 20 * 7, px = x + (((y / 20) % 2) ? 13 : 0) + 4 * Math.sin(0.5 * czas + i), py = y + 2 * Math.sin(0.7 * czas + 1.3 * i);

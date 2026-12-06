@@ -43,7 +43,7 @@ function rysujSkalyTla(c, M) {
 const RAFA_KOL = '#17466F', RAFA_BRZEG = '#245E86';
 function sylwetkaRafy(c, s) {
   const { x, y, rx, ry, n } = s, yb = y + ry * 0.6;
-  c.save(); c.filter = 'blur(5px)'; elipsa(c, x, yb + 3, rx * 1.15, ry * 0.9, 'rgba(70,215,230,0.12)'); c.restore();
+  c.save(); c.filter = 'blur(5px)'; elipsa(c, x, yb + 3, rx * 1.15, ry * 0.9, 'rgba(96,85,215,0.12)'); c.restore();
   const ksztalt = (kol, dx, dy) => {
     c.fillStyle = kol; c.strokeStyle = kol; c.lineCap = 'round';
     c.beginPath(); c.ellipse(x + dx, yb + dy, rx, ry * 0.75, 0, Math.PI, 0); c.lineTo(x + rx + dx, yb + dy + 2); c.lineTo(x - rx + dx, yb + dy + 2); c.fill();
@@ -71,11 +71,11 @@ function sylwetkaRafy(c, s) {
 // Oczko świecącej wody i piana tam, gdzie wodospad wpada do wody (stała warstwa).
 function rysujOczkoWodospadu(c, w) {
   const y = w.y + w.woda;
-  poswiata(c, w.x, y + 4, w.w * 1.8, 'rgba(120,240,250,1)', 0.11);
-  c.strokeStyle = 'rgba(190,250,255,0.4)'; c.lineWidth = 1.4;
+  poswiata(c, w.x, y + 4, w.w * 1.8, 'rgba(149,142,228,1)', 0.11);
+  c.strokeStyle = 'rgba(206,202,243,0.4)'; c.lineWidth = 1.4;
   for (let k = 1; k <= 3; k++) { c.beginPath(); c.ellipse(w.x, y + 5, w.w * 0.5 + k * 9, 3 + k * 2.6, 0, 0, Math.PI * 2); c.stroke(); }
-  elipsa(c, w.x, y + 3, w.w * 0.75, 5, 'rgba(235,252,255,0.7)');
-  for (let k = 0; k < 5; k++) kolo(c, w.x - w.w * 0.6 + k * w.w * 0.3, y + 1 - losZ(k + w.x) * 3, 2.5 + losZ(k * 3 + w.x) * 2, 'rgba(245,255,255,0.75)');
+  elipsa(c, w.x, y + 3, w.w * 0.75, 5, 'rgba(240,239,251,0.7)');
+  for (let k = 0; k < 5; k++) kolo(c, w.x - w.w * 0.6 + k * w.w * 0.3, y + 1 - losZ(k + w.x) * 3, 2.5 + losZ(k * 3 + w.x) * 2, 'rgba(247,247,253,0.75)');
 }
 
 // ---------- ramka z ciemnych sylwetek (pierwszy plan) ----------
@@ -122,7 +122,7 @@ Object.assign(DEKO, {
     c.fillStyle = '#6252B4'; c.beginPath(); c.moveTo(x - 20, y - 18); c.lineTo(x - 8, y - 28); c.lineTo(x - 8, y - 10); c.lineTo(x - 22, y - 5); c.fill();
     c.fillStyle = '#4C3F9C'; c.beginPath(); c.moveTo(x + 2, y); c.lineTo(x + 8, y - 14); c.lineTo(x + 20, y - 12); c.lineTo(x + 24, y); c.fill();
     c.fillStyle = '#8A7AD6'; c.fillRect(x - 15, y - 21, 4, 2);
-    for (const [dx, h, kol, kj, w] of [[-2, 30, '#53C7E0', '#B8F2FF', 5], [7, 40, '#6ED8EC', '#D2F8FF', 6], [15, 24, '#53C7E0', '#B8F2FF', 4], [-12, 16, '#F08CC4', '#FFD0EA', 4]]) {
+    for (const [dx, h, kol, kj, w] of [[-2, 30, '#655BD8', '#C9C5F2', 5], [7, 40, '#837AE0', '#DDDBF6', 6], [15, 24, '#655BD8', '#C9C5F2', 4], [-12, 16, '#F08CC4', '#FFD0EA', 4]]) {
       c.fillStyle = kol; c.beginPath(); c.moveTo(x + dx - w, y - 6); c.lineTo(x + dx - w, y - h + 7); c.lineTo(x + dx, y - h); c.lineTo(x + dx + w, y - h + 7); c.lineTo(x + dx + w, y - 6); c.fill();
       c.fillStyle = kj; c.beginPath(); c.moveTo(x + dx - w, y - 6); c.lineTo(x + dx - w, y - h + 7); c.lineTo(x + dx, y - h); c.lineTo(x + dx, y - 6); c.fill();
     }
@@ -164,7 +164,7 @@ function rysujZwisy() {}   // K3: zwisy usunięte (losowe miejsca)
 // Mech i glony na brzegach wysp: zielone kożuchy na krawędzi wierzchu, które spływają po urwisku –
 // najczęściej na rogach (boki i przód wyspy). Przycięte do wyspy z urwiskiem, więc nie wiszą w wodzie.
 const WYSPY_DROGI = [];   // dzielnice, na których mech rzadziej (12b D: wszystkie mają budynki – puste)
-const MECH_KOL = ['#34596A', '#43707A', '#56868A', '#7FA9A4'];   // przygaszony szaro-turkusowy (12b, krok A)
+const MECH_KOL = ['#34596A', '#48437A', '#5A568A', '#827FA9'];   // przygaszony szaro-turkusowy (12b, krok A)
 // K3: mech tylko pod kępami (MAPA1.kepy), które stoją przy przednim brzegu – spływa po urwisku pod roślinami.
 function rysujMech(c, W) {
   const h = W.w.h, obszar = new Path2D();

@@ -8,7 +8,7 @@ const KAM = { jasny: '#F1EEFD', sr: '#D9D3F5', cien: '#B9B0E6', ciemny: '#9C92DB
 function bluszcz(c, x, y, dl, n) {
   for (let k = 0; k < dl; k += 4) {
     const xx = x + Math.sin(k * 0.35 + n) * 2;
-    c.fillStyle = k % 8 ? '#3FAE9A' : '#2E8C83';
+    c.fillStyle = k % 8 ? '#483FAE' : '#362E8C';
     c.beginPath(); c.ellipse(xx - 2.2, y + k, 2.4, 3.2, 0.5, 0, Math.PI * 2); c.fill();
     c.beginPath(); c.ellipse(xx + 2.2, y + k + 2, 2.4, 3.2, -0.5, 0, Math.PI * 2); c.fill();
   }
@@ -155,7 +155,7 @@ Object.assign(DEKO, {
     cien(c, x, y, 32);
     rysujKoral(c, x - 16, y - 20, n, 0.95, ['#D58BEA', '#F0C2FA']);
     rysujKoral(c, x + 14, y - 20, n + 2, 0.8, ['#F37DB5', '#FFB3D6']);
-    c.fillStyle = '#47B596'; for (const k of [-4, 0, 4]) { c.beginPath(); c.ellipse(x + k + 2, y - 26 - Math.abs(k), 2.4, 8, k * 0.08, 0, Math.PI * 2); c.fill(); }
+    c.fillStyle = '#5047B5'; for (const k of [-4, 0, 4]) { c.beginPath(); c.ellipse(x + k + 2, y - 26 - Math.abs(k), 2.4, 8, k * 0.08, 0, Math.PI * 2); c.fill(); }
     muszlaWachlarz(c, x - 2, y - 20, 8, ['#D9A3E8', '#F4CFF0']); perla(c, x - 2, y - 21, 2.6);
     c.fillStyle = KAM.sr; c.fillRect(x - 30, y - 20, 60, 15); c.fillStyle = KAM.cien; c.fillRect(x + 20, y - 20, 10, 15);
     c.fillStyle = '#C3BBEE'; rr(c, x - 22, y - 16, 36, 8, 2); c.fill();

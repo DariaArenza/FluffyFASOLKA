@@ -73,7 +73,7 @@ function mozaika(c, x, y, R, n) {
 }
 function trawaMorska(c, x, y, n) {
   for (let k = 0; k < 4; k++) {
-    c.fillStyle = k % 2 ? '#2F8F9A' : '#4CB8B0';
+    c.fillStyle = k % 2 ? '#382F9A' : '#554CB8';
     const h = 9 + losZ(n + k) * 7;
     c.beginPath(); c.moveTo(x - 6 + k * 4, y); c.quadraticCurveTo(x - 9 + k * 4 + losZ(n * k) * 6, y - h * 0.6, x - 5 + k * 4, y - h);
     c.quadraticCurveTo(x - 4 + k * 4, y - h * 0.5, x - 3 + k * 4, y); c.fill();
@@ -122,19 +122,19 @@ function ksztaltWodospadu(c, w) {
 function rysujWodospad(c, w) {
   const d = w.woda + 2;
   const g = c.createLinearGradient(0, w.y, 0, w.y + d);
-  g.addColorStop(0, '#A9ECFA'); g.addColorStop(0.5, 'rgba(92,200,232,0.92)'); g.addColorStop(1, 'rgba(70,176,222,0.8)');
+  g.addColorStop(0, '#BAB5EE'); g.addColorStop(0.5, 'rgba(114,104,220,0.92)'); g.addColorStop(1, 'rgba(70,176,222,0.8)');
   c.fillStyle = g; ksztaltWodospadu(c, w); c.fill();
   c.save(); ksztaltWodospadu(c, w); c.clip();
   const gx = c.createLinearGradient(w.x - w.w * 0.65, 0, w.x + w.w * 0.65, 0);   // boki ciemniejsze, środek jaśniejszy
-  gx.addColorStop(0, 'rgba(30,110,170,0.45)'); gx.addColorStop(0.3, 'rgba(255,255,255,0)'); gx.addColorStop(0.45, 'rgba(230,252,255,0.25)');
+  gx.addColorStop(0, 'rgba(30,110,170,0.45)'); gx.addColorStop(0.3, 'rgba(255,255,255,0)'); gx.addColorStop(0.45, 'rgba(236,235,250,0.25)');
   gx.addColorStop(0.7, 'rgba(255,255,255,0)'); gx.addColorStop(1, 'rgba(30,110,170,0.5)');
   c.fillStyle = gx; c.fillRect(w.x - w.w, w.y, w.w * 2, d);
   c.strokeStyle = 'rgba(40,130,185,0.35)'; c.lineWidth = 1.2;   // stałe smugi nurtu
   for (let k = 0; k < 3; k++) { const x = w.x - w.w * 0.3 + k * w.w * 0.3; c.beginPath(); c.moveTo(x, w.y + 5); c.quadraticCurveTo(x + (k - 1) * 2, w.y + d * 0.6, x + (k - 1) * 4, w.y + d); c.stroke(); }
   c.restore();
   // zaokrąglona krawędź, przez którą przelewa się woda
-  elipsa(c, w.x, w.y + 3, w.w / 2 + 2, 4, '#7FD6EE');
-  elipsa(c, w.x, w.y + 2, w.w / 2 + 1, 2.6, '#E4FBFF');
+  elipsa(c, w.x, w.y + 3, w.w / 2 + 2, 4, '#918AE3');
+  elipsa(c, w.x, w.y + 2, w.w / 2 + 1, 2.6, '#EBE9FA');
 }
 
 function rysujUlice(c, M) {
@@ -249,7 +249,7 @@ function rysujGlebie(c, M) {
   c.save();
   // świecąca turkusowa woda przy dole mapy (jak na wzorze)
   const gd = c.createLinearGradient(0, M.wys * 0.55, 0, M.wys);
-  gd.addColorStop(0, 'rgba(40,200,220,0)'); gd.addColorStop(1, 'rgba(40,200,220,0.03)');
+  gd.addColorStop(0, 'rgba(65,52,208,0)'); gd.addColorStop(1, 'rgba(65,52,208,0.03)');
   c.fillStyle = gd; c.fillRect(0, M.wys * 0.55, M.szer, M.wys * 0.45);
   // stopniowanie głębi: u góry jasna mgła (bliżej tafli), na dole ciemniejsza, głęboka woda
   const gm = c.createLinearGradient(0, 0, 0, M.wys);
@@ -258,7 +258,7 @@ function rysujGlebie(c, M) {
   c.fillStyle = gm; c.fillRect(0, 0, M.szer, M.wys);
   for (let k = 0; k < 0; k++) {   // skośne promienie – wyłączone (6.12.2026: wyglądały jak szare kolumny)
     const x = 120 + k * 260 + Math.sin(czas * 0.2 + k) * 30, a = 0.05 + 0.03 * Math.sin(czas * 0.5 + k * 2);
-    c.fillStyle = `rgba(190,240,255,${a})`;
+    c.fillStyle = `rgba(206,202,243,${a})`;
     c.beginPath(); c.moveTo(x, -10); c.lineTo(x + 70, -10); c.lineTo(x + 230, M.wys); c.lineTo(x + 120, M.wys); c.fill();
   }
   for (let s = 0; s < 0; s++) {     // ławice – wyłączone (12f: wyglądały jak trójkąty/strzałki)
@@ -280,7 +280,7 @@ function rysujGlebie(c, M) {
     c.strokeStyle = 'rgba(205,190,255,0.45)'; c.lineWidth = 1.5;
     for (let k = -2; k <= 2; k++) { c.beginPath(); c.moveTo(x + k * 4, y); for (let t = 1; t <= 4; t++) c.lineTo(x + k * 4 + Math.sin(czas * 3 + t + k) * 2, y + t * 6); c.stroke(); }
   }
-  c.fillStyle = 'rgba(210,245,255,0.35)';
+  c.fillStyle = 'rgba(221,219,246,0.35)';
   for (let b = 0; b < 40; b++) {    // bąbelki
     const x = losZ(b) * M.szer + Math.sin(czas + b) * 4, y = M.wys - ((czas * (14 + losZ(b + 3) * 16) + losZ(b + 9) * M.wys) % (M.wys + 20));
     c.beginPath(); c.arc(x, y, 1.2 + losZ(b + 1) * 2, 0, Math.PI * 2); c.fill();
@@ -295,7 +295,7 @@ function rysujWodospadyRuch(c) {
   for (const w of WODOSPADY) {
     const d = w.woda + 2;
     c.save(); ksztaltWodospadu(c, w); c.clip();
-    c.fillStyle = 'rgba(240,253,255,0.55)';
+    c.fillStyle = 'rgba(244,243,252,0.55)';
     for (let k = 0; k < 5; k++) {
       const x = w.x - w.w * 0.38 + (k * 0.19 + losZ(k + w.x) * 0.05) * w.w, y = w.y - 14 + ((t * 70 + k * 23 + w.x) % (d + 14));
       rr(c, x, y, 1.6, 8 + losZ(k * 3 + w.x) * 8, 0.8); c.fill();
@@ -304,11 +304,11 @@ function rysujWodospadyRuch(c) {
     const yw = w.y + d;
     for (let k = 0; k < 4; k++) {   // kłęby piany
       const x = w.x - w.w * 0.55 + k * w.w * 0.37, r = 3.4 + 1.2 * Math.sin(t * 5 + k * 1.7 + w.x);
-      kolo(c, x, yw - 1, r, 'rgba(240,253,255,0.8)');
+      kolo(c, x, yw - 1, r, 'rgba(244,243,252,0.8)');
     }
     for (let k = 0; k < 5; k++) {   // krople mgiełki
       const f = (t * 0.9 + k / 5 + losZ(w.x + k)) % 1, x = w.x + (losZ(k * 7 + w.x) - 0.5) * w.w * 1.8;
-      c.globalAlpha = (1 - f) * 0.6; kolo(c, x, yw - 3 - f * 12, 1.4, '#EFFCFF');
+      c.globalAlpha = (1 - f) * 0.6; kolo(c, x, yw - 3 - f * 12, 1.4, '#F3F2FC');
     }
     c.globalAlpha = 1;
   }
@@ -347,7 +347,7 @@ function rysujZwrotnice(c, M, z) {
   elipsa(c, x, y + 6, 24, 9, 'rgba(15,20,70,0.35)');
   elipsa(c, x, y + 2, 22, 14, '#1D5FB0');
   const g = c.createRadialGradient(x, y, 2, x, y, 21);
-  g.addColorStop(0, '#E6FBFF'); g.addColorStop(0.45, '#62C8F2'); g.addColorStop(1, '#2C7FD0');
+  g.addColorStop(0, '#ECEBFA'); g.addColorStop(0.45, '#62C8F2'); g.addColorStop(1, '#2C7FD0');
   c.fillStyle = g; c.beginPath(); c.ellipse(x, y, 21, 13, 0, 0, Math.PI * 2); c.fill();
   c.save(); c.translate(x, y); c.scale(1, 0.62);
   c.strokeStyle = 'rgba(255,255,255,0.9)'; c.lineWidth = 2.4; c.lineCap = 'round';

@@ -22,7 +22,7 @@ Object.assign(DEKO, {
     for (const k of [-26, 26]) nisza(c, x + k, y - 12, 15, 52);
     // środkowa nisza z poświatą i syreną
     c.fillStyle = ARCH.obramowanie; lukSciezka(c, x, y - 12, 24, 60); c.fill();
-    const g = c.createLinearGradient(0, y - 70, 0, y - 12); g.addColorStop(0, 'rgba(130,230,245,0.9)'); g.addColorStop(1, '#4C7FCB');
+    const g = c.createLinearGradient(0, y - 70, 0, y - 12); g.addColorStop(0, 'rgba(153,146,229,0.9)'); g.addColorStop(1, '#4C7FCB');
     c.fillStyle = g; lukSciezka(c, x, y - 12, 19, 56); c.fill();
     syrena(c, x + 3, y - 16, 0.7, 0);
     for (const k of [-38, -13, 13, 38]) kolumna(c, x + k, y - 76, y - 12, 6);
@@ -129,7 +129,7 @@ Object.assign(DEKO, {
     // szklana kopuła
     c.save();
     c.beginPath(); c.moveTo(x - 38, y - 30); c.bezierCurveTo(x - 40, y - 72, x - 18, y - 84, x, y - 84); c.bezierCurveTo(x + 18, y - 84, x + 40, y - 72, x + 38, y - 30); c.closePath();
-    const g = c.createLinearGradient(0, y - 84, 0, y - 30); g.addColorStop(0, 'rgba(190,240,255,0.85)'); g.addColorStop(1, 'rgba(90,160,225,0.75)');
+    const g = c.createLinearGradient(0, y - 84, 0, y - 30); g.addColorStop(0, 'rgba(206,202,243,0.85)'); g.addColorStop(1, 'rgba(90,160,225,0.75)');
     c.fillStyle = g; c.fill(); c.clip();
     for (let k = -2; k <= 2; k++) rysujKoral(c, x + k * 14, y - 30, n + k, 0.5 + (k % 2 ? 0.1 : 0.25), k % 2 ? ['#F59AC6', '#E07CB1'] : ['#D78BE6', '#B26AD8']);
     c.fillStyle = 'rgba(255,255,255,0.3)'; c.beginPath(); c.ellipse(x - 18, y - 62, 6, 14, -0.4, 0, Math.PI * 2); c.fill();
@@ -165,7 +165,7 @@ Object.assign(DEKO, {
   rotunda(c, x, y, n) {
     cien(c, x, y, 42);
     for (let i = 0; i < 2; i++) { c.fillStyle = i ? '#E4DEFA' : ARCH.cokolCien; rr(c, x - 42 + i * 4, y - 6 - i * 5, 84 - i * 8, 6, 2.5); c.fill(); }
-    c.fillStyle = 'rgba(130,225,245,0.35)'; c.fillRect(x - 30, y - 62, 60, 50);
+    c.fillStyle = 'rgba(153,146,229,0.35)'; c.fillRect(x - 30, y - 62, 60, 50);
     c.fillStyle = ARCH.cokol; c.fillRect(x - 3, y - 26, 6, 14);
     c.fillStyle = '#E4DEFA'; c.beginPath(); c.ellipse(x, y - 27, 11, 4, 0, 0, Math.PI); c.fill();
     c.fillStyle = KOL.zloto; c.fillRect(x - 11, y - 28, 22, 1.6);
@@ -181,10 +181,10 @@ Object.assign(DEKO, {
     cien(c, x, y, 44);
     c.fillStyle = '#B9B0E6'; rr(c, x - 40, y - 12, 80, 12, 5); c.fill();
     c.fillStyle = '#7CC8EE'; c.beginPath(); c.ellipse(x, y - 9, 34, 5, 0, 0, Math.PI * 2); c.fill();
-    const g = c.createLinearGradient(0, y - 78, 0, y - 8); g.addColorStop(0, '#9FEAFF'); g.addColorStop(1, 'rgba(70,180,235,0.9)');
+    const g = c.createLinearGradient(0, y - 78, 0, y - 8); g.addColorStop(0, '#B6B1ED'); g.addColorStop(1, 'rgba(70,180,235,0.9)');
     c.fillStyle = g; c.fillRect(x - 20, y - 76, 40, 66);
     c.fillStyle = 'rgba(255,255,255,0.45)'; for (const k of [-12, -2, 9]) c.fillRect(x + k, y - 72, 2, 54);
-    elipsa(c, x, y - 10, 24, 4, 'rgba(235,252,255,0.8)');
+    elipsa(c, x, y - 10, 24, 4, 'rgba(240,239,251,0.8)');
     for (const k of [-28, 28]) { slup(c, x + k, y - 6, 14, 76); perla(c, x + k, y - 86, 5); }
     c.fillStyle = '#E4DEFA'; c.fillRect(x - 26, y - 80, 52, 6);
     c.fillStyle = KOL.zloto; c.fillRect(x - 26, y - 75, 52, 1.5);
@@ -232,7 +232,7 @@ Object.assign(DEKO, {
     elipsa(c, x, y - 10, 25, 7.5, '#5FB6E0');
     elipsa(c, x + 3, y - 9, 20, 5, '#4A98D6');
     elipsa(c, x - 10, y - 12, 5, 2, 'rgba(255,255,255,0.5)');
-    elipsa(c, x + 9, y - 10, 5, 2.2, '#4CB8B0'); elipsa(c, x - 6, y - 8, 4, 1.8, '#3FA389');
+    elipsa(c, x + 9, y - 10, 5, 2.2, '#554CB8'); elipsa(c, x - 6, y - 8, 4, 1.8, '#473FA3');
     perla(c, x + 2, y - 12, 2.6);
   },
 
@@ -255,7 +255,7 @@ Object.assign(DEKO, {
   // łódka-muszla (własna): różowy kadłub-muszla, maszt z żaglem-sztandarem, latarenka
   lodka(c, x, y, n) {
     y += 10;   // kołysze się niżej, w zatoce
-    elipsa(c, x, y + 1, 34, 5, 'rgba(230,250,255,0.35)');
+    elipsa(c, x, y + 1, 34, 5, 'rgba(236,235,250,0.35)');
     c.fillStyle = '#E07CB1'; c.beginPath(); c.ellipse(x, y - 8, 30, 12, 0, 0, Math.PI); c.fill();
     c.fillStyle = '#F6A9CF'; c.beginPath(); c.ellipse(x, y - 8, 30, 9, 0, 0, Math.PI); c.fill();
     c.strokeStyle = '#E07CB1'; c.lineWidth = 1.2;

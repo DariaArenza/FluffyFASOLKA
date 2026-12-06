@@ -117,7 +117,7 @@ const DEKO = {
   koralDuzy(c, x, y, n) { rysujKoral(c, x - 10, y, n, 1.6); rysujKoral(c, x + 14, y + 2, n + 3, 1.1); },
   kelp(c, x, y, n) {
     for (let k = 0; k < 4; k++) {
-      c.fillStyle = k % 2 ? '#2F8F78' : '#47B596';
+      c.fillStyle = k % 2 ? '#372F8F' : '#5047B5';
       const xx = x - 9 + k * 6, h = 40 + losZ(n + k) * 22;
       c.beginPath(); c.moveTo(xx - 2.5, y);
       for (let t = 0; t <= 1.001; t += 0.1) c.lineTo(xx - 2.5 * (1 - t) + Math.sin(t * 8 + k + czas0) * 5, y - t * h);

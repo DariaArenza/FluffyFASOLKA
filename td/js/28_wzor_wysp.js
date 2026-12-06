@@ -58,7 +58,7 @@ Object.assign(DEKO, {
     c.fillStyle = '#A8704A'; rr(c, x - 34, y - 26, 64, 7, 2); c.fill();
     c.fillStyle = '#C98E5E'; c.fillRect(x - 34, y - 26, 64, 2);
     // słoje i muszle na stoliku
-    for (const [dx, kol] of [[-24, '#F7A6CF'], [-12, '#9FE3F0'], [10, '#FFE39A']]) {
+    for (const [dx, kol] of [[-24, '#F7A6CF'], [-12, '#ABA5EA'], [10, '#FFE39A']]) {
       c.fillStyle = 'rgba(230,245,255,0.85)'; rr(c, x + dx - 5, y - 38, 10, 12, 3); c.fill();
       c.fillStyle = kol; rr(c, x + dx - 4, y - 33, 8, 6, 2); c.fill();
       c.fillStyle = '#B07A4A'; c.fillRect(x + dx - 4, y - 40, 8, 2.5);
@@ -120,7 +120,7 @@ Object.assign(DEKO, {
   krysztalD(c, x, y, n) {
     elipsa(c, x, y + 1, 16, 4, 'rgba(20,10,60,0.35)');
     c.fillStyle = '#4A3C93'; c.beginPath(); c.ellipse(x, y - 3, 14, 6, 0, 0, Math.PI * 2); c.fill();
-    for (const [dx, h, kol, kj] of [[-7, 22, '#53C7E0', '#B8F2FF'], [3, 32, '#6ED8EC', '#D2F8FF'], [10, 18, '#F08CC4', '#FFD0EA']]) {
+    for (const [dx, h, kol, kj] of [[-7, 22, '#655BD8', '#C9C5F2'], [3, 32, '#837AE0', '#DDDBF6'], [10, 18, '#F08CC4', '#FFD0EA']]) {
       c.fillStyle = kol; c.beginPath(); c.moveTo(x + dx - 4, y - 4); c.lineTo(x + dx - 4, y - h + 6); c.lineTo(x + dx, y - h); c.lineTo(x + dx + 4, y - h + 6); c.lineTo(x + dx + 4, y - 4); c.fill();
       c.fillStyle = kj; c.beginPath(); c.moveTo(x + dx - 4, y - 4); c.lineTo(x + dx - 4, y - h + 6); c.lineTo(x + dx, y - h); c.lineTo(x + dx, y - 4); c.fill();
     }

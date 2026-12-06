@@ -168,7 +168,7 @@ Object.assign(DEKO, {
     }
     // wnętrze – turkusowa poświata i posąg
     const gw = c.createLinearGradient(0, y - 86, 0, y - 16);
-    gw.addColorStop(0, 'rgba(120,225,245,0.55)'); gw.addColorStop(1, 'rgba(70,160,220,0.25)');
+    gw.addColorStop(0, 'rgba(145,138,227,0.55)'); gw.addColorStop(1, 'rgba(70,160,220,0.25)');
     c.fillStyle = gw; c.fillRect(x - 34, y - 84, 68, 68);
     c.fillStyle = ARCH.cokol; rr(c, x - 10, y - 24, 20, 8, 2); c.fill();
     c.fillStyle = ARCH.sciana; rr(c, x - 12, y - 27, 24, 4, 2); c.fill();
@@ -221,7 +221,7 @@ Object.assign(DEKO, {
     c.fillStyle = '#B7ACEA'; rr(c, x + 30, y - 10, 9, 6, 2); c.fill(); rr(c, x + 40, y - 7, 6, 4, 2); c.fill();
     kolo(c, x - 16, y - 104, 3, KOL.zloto);
     rysujKoral(c, x - 30, y - 112, n + 4, 0.7);
-    c.fillStyle = '#47B596';
+    c.fillStyle = '#5047B5';
     for (let k = 0; k < 5; k++) { c.beginPath(); c.ellipse(x - 40 + k * 3, y - 98 + k * 10, 3, 7, 0.4, 0, Math.PI * 2); c.fill(); }
   }
 });
@@ -277,7 +277,7 @@ function rysujPalac(c, M) {
     const px = sx + k * 58;
     c.fillStyle = '#5A3F9E'; lukSciezka(c, px, py - 18, 26, 70); c.fill();
     const gn = c.createLinearGradient(0, py - 86, 0, py - 18);
-    gn.addColorStop(0, '#7FE0F0'); gn.addColorStop(1, '#3F8FD6');
+    gn.addColorStop(0, '#938BE4'); gn.addColorStop(1, '#3F8FD6');
     c.fillStyle = gn; lukSciezka(c, px, py - 18, 21, 66); c.fill();
     c.fillStyle = ARCH.cokolCien; rr(c, px - 11, py - 18, 22, 18, 3); c.fill();
     c.fillStyle = ARCH.sciana; rr(c, px - 11, py - 18, 18, 16, 3); c.fill();
