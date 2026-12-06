@@ -143,7 +143,7 @@ function tdSkyPad(x, y) {
 function tdSkyStatic(f) {
   tdSkySea(true);
   for (const G of skyIsles()) tdSkyIsle(G);
-  skyDecoLayer(0); // ozdoby za drogą (28e, z edytora)
+  skyDecoLayer(0); // ozdoby za drogą (28f, z edytora)
   const S = skyRoad();
   // skalne kolumny pod schodami
   for (const run of skyRuns(S, (s) => s.k === "s")) {
@@ -189,7 +189,7 @@ function tdSkyStatic(f) {
   skyFallStatic(); // wodospad na wierzchu drogi – przykrywa końce płyt (28d)
   skyCloudBack(true); // kłęby chmury na przednim brzegu drogi (28d)
   for (const p of tdPads()) tdSkyPad(p.x, p.y);
-  skyDecoLayer(1); // ozdoby przed drogą (28e)
+  skyDecoLayer(1); // ozdoby przed drogą (28f)
   tdSkySea(false);
 }
 

@@ -87,7 +87,7 @@ const TD_LEVELS = [
         { g: [["e", 92, 462, 66, 15], ["e", 140, 466, 20, 9]], face: 14, cone: 36 },
         { g: [["e", 186, 486, 18, 7]], face: 9, cone: 20, pal: 1 },
       ],
-      // ozdoby (28e): t – rodzaj, x, y – punkt na ziemi, s – wariacja wielkości, v – wariant, m – lustro, L: 1 – przed drogą.
+      // ozdoby (28e, 28f): t – rodzaj, x, y – punkt na ziemi, s – wariacja wielkości, v – wariant, m – lustro, L: 1 – przed drogą.
       // Sceny wg planu kompozycji (docs/td_podniebne_krolestwo.md, krok 3C). Kolejność = od tyłu do przodu.
       deco: [
         // A – brama wejścia: krzaki za łukiem, łubiny z lewej, stokrotki z prawej przed bramą
