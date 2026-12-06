@@ -29,6 +29,11 @@ Wears a silver sewing thimble as a helmet (tall dome, no brim), green scarf, lea
 holds a large round silver pot lid as a shield at his side, as big as his torso, knob facing out.
 Brave but sweet, cozy fantasy RPG game character, plain light background.
 
+## Dopracowanie Bruna (6.12, 2 próby po 4 kredyty)
+- v2 (prompt z sekcji wyżej): tarcza dobra (duża pokrywka), ale na głowie czapka z daszkiem zamiast naparstka.
+- v3: prawdziwy naparstek z dołkami – działa dopisek: „a tall rounded metal cylinder covered with rows of small round dimples, straight bottom edge, no brim, no visor, ears stick out beside it”. Tarcza OK, szalik powiewa.
+- Najlepsza: v3. Do poprawy ewentualnie: naparstek mógłby być trochę mniejszy/niżej na głowie.
+
 ## Następny krok
 1. Poprawiony Bruno (styl „No outline”).
 2. Jeśli dobry – kolejni bohaterowie z `rpg/js/00_bohaterowie.js` (Igiełka, Lukrecja, Pestka, Rumianka).
