@@ -104,7 +104,6 @@ function sylwetkaKoral(c, x, y, s, n) {   // rozłożysty koral-drzewko
 }
 // [rodzaj, x px, y px (dół), rozmiar, nachylenie] – sprawdzone skryptem: nie zasłaniają ulicy, pól ani budynków
 const RAMKA1 = [
-  ['kelp', 8, 470, 110, 0.6], ['kelp', 24, 486, 80, -0.4],
   ['koral', 18, 768, 1.3, 0],
   ['koral', 1262, 768, 1.4, 0]
 ];
@@ -160,58 +159,29 @@ function rysujWidokTla(c, M) {
 
 // Zwisające wodorosty i mech na przedniej krawędzi wyspy (jak trawa na brzegach podestów w Podwodnej twierdzy).
 // Rysowane zaraz po wyspie, na jej urwisku – zawsze na kamieniu.
-function rysujZwisy(c, W) {
-  const m = MAPA.dane;
-  for (let x = W.x0 + 12, n = 0; x < W.x1 - 12; x += 14 + losZ(n + W.x0) * 22, n++) {
-    if (losZ(n * 2.7 + W.x0) < 0.94) continue;
-    let y = W.dol + 4; while (y > W.dol - 6 * T && !_pomW.isPointInPath(W.P, x, y)) y -= 2;
-    if (y > MAPA.wys - 130) continue;   // O (12e): przy dolnej krawędzi bez zwisów
-    if (y <= W.dol - 6 * T || przyMoscie(MAPA, x, y, 10) || przyWodospadzie(MAPA, x, y, 14)) continue;
-    // sam brzeg: ma być kamień po bokach (żeby nie zwisało w powietrzu)
-    if (!_pomW.isPointInPath(W.P, x - 6, y - 2) || !_pomW.isPointInPath(W.P, x + 6, y - 2)) continue;
-    const dl = Math.min(W.w.h - 8, 14 + losZ(n * 5.3 + W.x0) * 22), zielony = losZ(n * 1.3) < 0.6;
-    c.lineCap = 'round';
-    for (let k = -1; k <= 1; k++) {
-      const d = dl * (k ? 0.7 : 1);
-      c.strokeStyle = zielony ? (k ? '#2F8F7C' : '#3FA389') : (k ? '#8A5AB8' : '#A874D6'); c.lineWidth = 3;
-      c.beginPath(); c.moveTo(x + k * 4, y - 1); c.quadraticCurveTo(x + k * 4 + 4, y + d * 0.5, x + k * 4 - 1, y + d); c.stroke();
-    }
-    elipsa(c, x, y - 1, 9, 3, zielony ? '#4DB896' : '#B98AE6');
-  }
-}
+function rysujZwisy() {}   // K3: zwisy usunięte (losowe miejsca)
 
 // Mech i glony na brzegach wysp: zielone kożuchy na krawędzi wierzchu, które spływają po urwisku –
 // najczęściej na rogach (boki i przód wyspy). Przycięte do wyspy z urwiskiem, więc nie wiszą w wodzie.
 const WYSPY_DROGI = [];   // dzielnice, na których mech rzadziej (12b D: wszystkie mają budynki – puste)
 const MECH_KOL = ['#34596A', '#43707A', '#56868A', '#7FA9A4'];   // przygaszony szaro-turkusowy (12b, krok A)
+// K3: mech tylko pod kępami (MAPA1.kepy), które stoją przy przednim brzegu – spływa po urwisku pod roślinami.
 function rysujMech(c, W) {
   const h = W.w.h, obszar = new Path2D();
   for (let dy = 0; dy <= h; dy += 3) obszar.addPath(W.P, { a: 1, b: 0, c: 0, d: 1, e: 0, f: dy });
   c.save(); c.clip(obszar);
-  const drogowa = WYSPY_DROGI.includes(W.w.n);
-  W.w.k.forEach((k, ki) => {
-    if (drogowa && losZ(ki * 5.3 + W.x0) < 0.75) return;   // pod ulicą mech tylko miejscami
-    for (let i = 0; i < 9; i++) {
-      const n = ki * 17 + i + W.x0, a = (i / 9 + losZ(n) * 0.1) * Math.PI * 2;
-      if (Math.sin(a) < -0.25 || Math.abs(Math.cos(a)) < 0.5 || losZ(n * 3.9) < 0.8) continue;   // tylko rogi, rzadko (12b D: niskie urwiska – mniej mchu)
-      const x = (k[0] + Math.cos(a) * k[2]) * T, y0 = (k[1] + Math.sin(a) * k[3]) * T;
-      // brzeg: idź w dół od środka owalu, aż skończy się wierzch
-      let y = y0 - 12; while (_pomW.isPointInPath(W.P, x, y + 2) && y < y0 + 40) y += 2;
-      if (_pomW.isPointInPath(W.P, x, y + 2) || !_pomW.isPointInPath(W.P, x, y - 6) || przyWodospadzie(MAPA, x, y, 16) || przyMoscie(MAPA, x, y, 20)) continue;
-      const sz = 16 + losZ(n * 2.2) * 22, sp = Math.min(h - 4, 12 + losZ(n * 5.7) * 26);
-      // spływ po urwisku: zaokrąglone języki coraz krótsze ku bokom
-      for (let j = -3; j <= 3; j++) {
-        const jx = x + j * sz / 4, dl = sp * (1 - Math.abs(j) / 4.2) * (0.7 + losZ(n + j) * 0.5);
-        c.fillStyle = MECH_KOL[1]; rr(c, jx - sz / 9, y - 4, sz / 4.5, dl + 4, sz / 9); c.fill();
-        c.fillStyle = MECH_KOL[0]; rr(c, jx + sz / 30, y + dl * 0.3, sz / 12, dl * 0.7, 2); c.fill();
-      }
-      // kożuch na krawędzi wierzchu
-      for (let j = 0; j < 7; j++) {
-        const jx = x + (losZ(n * 7 + j) - 0.5) * sz * 1.3, jy = y - 3 - losZ(n * 9 + j) * 8;
-        elipsa(c, jx, jy, 5 + losZ(n + j * 3) * 6, 3 + losZ(n * 2 + j) * 3, MECH_KOL[j % 3 === 0 ? 1 : 2]);
-      }
-      for (let j = 0; j < 4; j++) kolo(c, x + (losZ(n * 11 + j) - 0.5) * sz, y - 6 - losZ(n * 13 + j) * 6, 1.8, MECH_KOL[3]);
+  (MAPA.dane.kepy || []).forEach(([kx, ky], n) => {
+    const x = kx * T; let y = ky * T;
+    if (!_pomW.isPointInPath(W.P, x, y)) return;
+    while (_pomW.isPointInPath(W.P, x, y + 2) && y < ky * T + 40) y += 2;
+    if (_pomW.isPointInPath(W.P, x, y + 2) || przyWodospadzie(MAPA, x, y, 16) || przyMoscie(MAPA, x, y, 20)) return;
+    const sz = 30, sp = Math.min(h - 4, 22);
+    for (let j = -3; j <= 3; j++) {
+      const jx = x + j * sz / 4, dl = sp * (1 - Math.abs(j) / 4.2) * (j % 2 ? 0.8 : 1);
+      c.fillStyle = MECH_KOL[1]; rr(c, jx - sz / 9, y - 4, sz / 4.5, dl + 4, sz / 9); c.fill();
+      c.fillStyle = MECH_KOL[0]; rr(c, jx + sz / 30, y + dl * 0.3, sz / 12, dl * 0.7, 2); c.fill();
     }
+    for (let j = 0; j < 5; j++) elipsa(c, x + (j - 2) * 8, y - 3 - (j % 2) * 3, 7, 3.5, MECH_KOL[j % 2 ? 1 : 2]);
   });
   c.restore();
 }

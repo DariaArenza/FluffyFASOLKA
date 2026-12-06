@@ -32,16 +32,16 @@ const MAPA1 = {
   // Ląd = pasy wzdłuż trasy + podesty pól (K1). k = krople [x, y, rx, ry] w polach (środek pola = x + 0,5).
   wyspy: [
     // Ogród: szklarnia, drzewo koralowe, akwedukt i kaplica (górny lewy róg, nad szczeliną)
-    { n: 'ogrod', h: 24, k: [...pasKropli(-0.5, 16, 1.9, 1.6)] },
+    { n: 'ogrod', h: 24, k: [...pasKropli(-0.5, 16, 2.5, 1.6)] },
     // Zachód: wejście z bramą – dolny pas do kanału pod mostem
-    { n: 'zachod', h: 26, k: [...pasKropli(-1, 8.6, 19.5, 1.5), [6.5, 21.2, 1.2, 1.0]] },
+    { n: 'zachod', h: 26, k: [...pasKropli(-1, 8.8, 19.5, 1.5), [6.5, 21.2, 1.2, 1.0]] },
     // Wschód: dolny pas za mostem, prawy zakręt (latarnia), środkowy pas do mostu (obserwatorium, rotunda, ruiny)
     { n: 'wschod', h: 26, k: [...pasKropli(13.2, 36, 19.5, 1.5), ...pasKropli(19.5, 13.5, 35.5, 1.5, 1),
-      ...pasKropli(24.2, 37, 13.5, 1.5), [38.6, 17.3, 1.9, 1.3], [38.6, 20.2, 1.4, 1.2], [38.4, 11.8, 1.8, 1.1],
-      [25.5, 17.0, 2.0, 1.0], [29.5, 11.4, 1.6, 1.0]] },
+      ...pasKropli(24.2, 37, 13.5, 1.5), [38.6, 17.3, 1.9, 1.3], [38.6, 20.2, 1.4, 1.2], [38.4, 11.8, 2.3, 1.2],
+      [25.3, 17.4, 3.6, 1.0], [29.6, 11.4, 2.8, 1.0]] },
     // Góra: środkowy pas od mostu w lewo, lewy zakręt (świątynia), górny pas, pętla wokół fontanny i pałac
     { n: 'gora', h: 24, k: [...pasKropli(1.6, 19.8, 13.5, 1.5), ...pasKropli(13.5, 7.5, 4.5, 1.5, 1), [1.2, 11.2, 1.8, 1.2],
-      [12.5, 11.4, 1.8, 1.0], ...pasKropli(2.5, 30, 7.5, 1.5), ...pasKropli(7.5, 3.5, 18.5, 1.5, 1), ...pasKropli(7.5, 3.5, 29.5, 1.5, 1),
+      [12.5, 11.4, 3.0, 1.0], ...pasKropli(2.5, 30, 7.5, 1.5), ...pasKropli(7.5, 3.5, 18.5, 1.5, 1), ...pasKropli(7.5, 3.5, 29.5, 1.5, 1),
       ...pasKropli(18.5, 29.5, 3.5, 1.5), [24, 5.6, 4.2, 1.6], [23.5, 1.8, 1.2, 1.0], [12.5, 5.8, 1.2, 1.0],
       [35, 4.5, 5.5, 3.2], [33.5, 7.5, 3.5, 1.5]] },
     // podesty pól w szczelinach (osobne kamienie między pasami)
@@ -49,19 +49,39 @@ const MAPA1 = {
       .map(([x, y]) => ({ n: 'podest', h: 20, k: [[x + 0.5, y + 0.55, 1.05, 0.95]] }))
   ],
   // wodospady: [x, y na wierzchu wyspy (szukamy krawędzi w dół), szerokość px] – spadają z wysp do wody
-  wodospady: [[8.5, 2, 14], [14.5, 8, 12], [17, 14, 12], [26, 20, 16]],
-  // Budynki na miejscach ze szkicu K1 (dalsze dopracowanie: K2 – większe sceny w zakrętach, K3 – ozdoby ręcznie)
+  wodospady: [[8.5, 3, 14], [26, 20, 16]],   // K3: tylko do otwartej wody (pod ogrodem i z przodu)
+  // K2: budynki (większe – SKALA_DEKO) jako sceny: budynek + rama po bokach. Każda ozdoba ma swoje miejsce – bez losowania.
   dekoracje: [
-    // ogród u góry
-    ['drzewoKoral', 2, 2], ['szklarnia', 6, 2], ['luk', 11, 2], ['kaplica', 14, 2],
+    // ogród u góry: drzewo koralowe częściowo za lewą krawędzią, szklarnia, akwedukt, kaplica
+    ['drzewoKoral', 0, 3], ['szklarnia', 6, 3], ['luk', 10, 3], ['kaplica', 14, 3],
     // lewy zakręt: świątynia częściowo za krawędzią
     ['swiatynia', 1, 11],
-    // środek mapy: stragan i ruiny przy szczelinie, rotunda nad dolnym pasem
-    ['targ', 12, 11], ['ruiny', 29, 11], ['rotunda', 25, 17],
-    // prawy zakręt: obserwatorium i latarnia morska
-    ['obserwatorium', 38, 11], ['latarniaMorska', 38, 17],
-    // plac w pętli zwrotnicy
-    ['fontanna', 23, 6]
+    // stragan nad szczeliną: beczka i kosz po bokach
+    ['targ', 12, 11], ['beczka', 10, 11], ['kosz', 15, 11],
+    // ruiny z kamieniem koralowym
+    ['ruiny', 29, 11], ['kamienKoral', 27, 11],
+    // rotunda nad dolnym pasem: małż na cokole i waza po bokach
+    ['rotunda', 25, 17], ['malzCokol', 22, 17], ['waza', 28, 17],
+    // prawy zakręt: obserwatorium, latarnia morska z kamieniem koralowym
+    ['obserwatorium', 38, 11],
+    ['latarniaMorska', 38, 17], ['kamienKoral', 36, 17],
+    // plac w pętli zwrotnicy (ramą są dwa perłowe pola)
+    ['fontanna', 23, 6],
+    // latarnie tylko parami przy mostach (rytm trasy)
+    ['latarnia', 9, 18], ['latarnia', 12, 18], ['latarnia', 20, 12], ['latarnia', 23, 12]
+  ],
+  // K3: kępy ozdób na brzegach – ustalone miejsca [x, y ziemi] w polach i rodzaj (26_wyspy.js, rysujKepy).
+  // Rytm co ok. 5–6 pól wzdłuż przedniego brzegu pasów, pary przy mostach i zakrętach; środek lądu pusty.
+  kepy: [
+    // dolny pas (przód mapy)
+    [4.2, 20.9, 'muszle'], [9.3, 20.6, 'korale'], [12.7, 20.6, 'korale'], [18, 20.8, 'krysztaly'],
+    [23, 20.8, 'korale'], [28.6, 20.8, 'muszle'], [33, 20.8, 'korale'], [36.8, 19.9, 'krysztaly'],
+    // środkowy pas (nad szczeliną z polami)
+    [3, 14.6, 'korale'], [10.5, 14.7, 'krysztaly'], [28.5, 14.7, 'korale'], [34, 14.7, 'muszle'],
+    // górny pas
+    [6, 8.7, 'muszle'], [16, 8.7, 'korale'], [21.5, 8.7, 'krysztaly'], [27, 8.7, 'muszle'], [31.6, 8.8, 'korale'],
+    // za pętlą, symetrycznie wokół pola; przy pałacu
+    [20.5, 2.2, 'korale'], [26.5, 2.2, 'korale'], [31.4, 6.2, 'krysztaly']
   ],
   wieze: ['harpun', 'armatka', 'harfa'],   // wieże dostępne na tej mapie (rozpiska, punkt 7)
   fasolka: [34.2, 6.75]    // Fasolka przy schodach pałacu – miejsce stóp w polach (może być ułamek)
@@ -82,8 +102,19 @@ const DEKO_ROZMIAR = { altana: [3, 5], dom: [3, 4], targ: [3, 3], latarnia: [1, 
   // głębia (29_glebia_wysp.js)
   skalaKrysztaly: [2, 1] };
 
+// K2: budynki większe (punkty orientacyjne) – skala rysunku; pola zajęte liczone z powiększonego rozmiaru
+const SKALA_DEKO = { drzewoKoral: 1.2, szklarnia: 1.3, luk: 1.25, kaplica: 1.25, swiatynia: 1.4, targ: 1.35, ruiny: 1.45,
+  rotunda: 1.4, obserwatorium: 1.25, latarniaMorska: 1.3, fontanna: 1.5 };
+function skalaDeko(d) { return SKALA_DEKO[d[0]] || 1; }
+function rozmiarDeko(d) {
+  const r = DEKO_ROZMIAR[d[0]], s = skalaDeko(d); if (!r) return r;
+  return s === 1 ? r : [Math.max(1, Math.round(r[0] * s)), Math.max(1, Math.round(r[1] * s))];
+}
+// punkt zaczepienia rysunku (środek podstawy) w px – liczony z rozmiaru bez skali, żeby budynek nie skakał
+function kotwicaDeko(d) { const r = DEKO_ROZMIAR[d[0]]; return [(d[1] + 0.5 + (r[0] % 2 ? 0 : 0.5)) * T, (d[2] + 1) * T - 4]; }
+
 function polaDeko(d) { // lista pól zajętych przez dekorację
-  const r = DEKO_ROZMIAR[d[0]], x0 = d[1] - Math.floor((r[0] - 1) / 2), w = [];
+  const r = rozmiarDeko(d), x0 = d[1] - Math.floor((r[0] - 1) / 2), w = [];
   for (let x = x0; x < x0 + r[0]; x++) for (let y = d[2] - r[1] + 1; y <= d[2]; y++) w.push([x, y]);
   return w;
 }

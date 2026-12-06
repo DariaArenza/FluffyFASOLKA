@@ -6,11 +6,15 @@ function rysujDekoracjeWarstwa(c, M) {
   rysujCienieRzucane(c, M);
   rysujPalac(c, M);
   const lista = M.dane.dekoracje.map((d, i) => {
-    const r = DEKO_ROZMIAR[d[0]];
-    return { r: d[0], x: (d[1] + 0.5 + (r[0] % 2 ? 0 : 0.5)) * T, y: (d[2] + 1) * T - 4, i, opt: d[3] };
+    const [x, y] = kotwicaDeko(d);
+    return { r: d[0], x, y, i, opt: d[3], s: skalaDeko(d) };
   });
   lista.sort((a, b) => a.y - b.y);
-  for (const d of lista) { const f = DEKO[d.r]; if (f) f(c, d.x, d.y, d.i, d.opt); }
+  for (const d of lista) {
+    const f = DEKO[d.r]; if (!f) continue;
+    if (d.s === 1) { f(c, d.x, d.y, d.i, d.opt); continue; }
+    c.save(); c.translate(d.x, d.y); c.scale(d.s, d.s); f(c, 0, 0, d.i, d.opt); c.restore();
+  }
   rysujMuszlePlacykow(c, M);   // mozaiki z muszlą przed budynkami (29b) – po budynkach, nad ich cieniem
 }
 
@@ -32,8 +36,8 @@ function obrysyDeko(M) {
   if (M.obrysy) return M.obrysy;
   M.obrysy = M.dane.dekoracje.map((d, i) => {
     const r = DEKO_ROZMIAR[d[0]], f = DEKO[d[0]]; if (!r || !f) return null;
-    const x = (d[1] + 0.5 + (r[0] % 2 ? 0 : 0.5)) * T, y = (d[2] + 1) * T - 4;
-    const o = maskaRysunku(c => f(c, 0, 0, i, d[3])); if (!o) return null;
+    const [x, y] = kotwicaDeko(d), s = skalaDeko(d);
+    const o = maskaRysunku(c => { c.scale(s, s); f(c, 0, 0, i, d[3]); }); if (!o) return null;
     return { n: d[0], i, x0: x + o.x0, y0: y + o.y0, x1: x + o.x1, y1: y + o.y1, m: o.m, w: o.w };
   }).filter(Boolean);
   return M.obrysy;
@@ -55,8 +59,8 @@ function cienRzucony(c, x, y, w, hg) {
 function rysujCienieRzucane(c, M) {
   c.save(); c.clip(LAD); c.filter = 'blur(3px)'; c.fillStyle = 'rgba(22,12,64,0.36)';
   for (const d of M.dane.dekoracje) {
-    const r = DEKO_ROZMIAR[d[0]]; if (!r || r[1] < 2) continue;
-    cienRzucony(c, (d[1] + 0.5 + (r[0] % 2 ? 0 : 0.5)) * T, (d[2] + 1) * T - 4, r[0] * T * 0.8, r[1] * T);
+    const r = rozmiarDeko(d); if (!r || r[1] < 2) continue;
+    const [x, y] = kotwicaDeko(d); cienRzucony(c, x, y, r[0] * T * 0.8, r[1] * T);
   }
   // pałac: szeroka bryła, wysoka
   const sx = (M.dane.skarbiec[0] + 0.5) * T, yd = (M.dane.skarbiec[1] + 0.5) * T - 18;
@@ -245,8 +249,8 @@ function rysujSwiatla(c, M) {
   for (const d of m.dekoracje) if (d[0] === 'latarnia')
     poswiata(c, (d[1] + 0.5) * T, (d[2] + 1) * T - 56, 30 + migot(d[1]) * 4, 'rgba(255,200,110,1)', 0.11 + 0.03 * migot(d[1]));
     else if (SWIATLA_DEKO[d[0]]) {
-      const r = DEKO_ROZMIAR[d[0]], ax = (d[1] + 0.5 + (r[0] % 2 ? 0 : 0.5)) * T, ay = (d[2] + 1) * T - 4;
-      for (const [dx, dy, pr] of SWIATLA_DEKO[d[0]]) poswiata(c, ax + dx, ay + dy, pr, 'rgba(255,205,120,1)', 0.1 + 0.02 * Math.sin(czas * 3 + d[1] + dx));
+      const [ax, ay] = kotwicaDeko(d), s = skalaDeko(d);
+      for (const [dx, dy, pr] of SWIATLA_DEKO[d[0]]) poswiata(c, ax + dx * s, ay + dy * s, pr * s, 'rgba(255,205,120,1)', 0.1 + 0.02 * Math.sin(czas * 3 + d[1] + dx));
     }
   const sx = (m.skarbiec[0] + 0.5) * T, yd = (m.skarbiec[1] + 0.5) * T - 18;
   poswiata(c, sx, yd - 28, 50, 'rgba(255,205,120,1)', 0.1);

@@ -50,6 +50,7 @@ function rysuj() {
   rysujWodorostyWody(ctx);
   ctx.drawImage(WARSTWA, 0, 0, MAPA.szer, MAPA.wys);
   rysujRefleksy(ctx, MAPA, kam.x, kam.y, VW, VH);
+  rysujKaustyke(ctx, MAPA, kam.x, kam.y, VW, VH);   // K4: refleksy z tafli na wolnym kamieniu
   rysujLune(ctx, MAPA);
   rysujOzywienie(ctx, MAPA, kam.x, kam.y, VW, VH);
   rysujRuchomeOzdoby(ctx, kam.x, kam.y, VW, VH);
@@ -78,6 +79,7 @@ function petla(t) {
 }
 
 WARSTWA = przygotujWarstwe(MAPA);
+przygotujKaustyke(MAPA);
 przygotujMinimape(MAPA);
 dopasujEkran();
 kam.x = 0; kam.y = MAPA.wys - VH; ograniczKamere(); // start: widok na wejście wrogów (lewy dół)

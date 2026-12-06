@@ -13,9 +13,9 @@ const path = require('path');
     const naPolu = (x, y, r) => m.pola.some(q => Math.hypot((q[0] + 0.5) * T - x, (q[1] + 0.5) * T - y) < r);
     // 1. dekoracje: cała szerokość podstawy i 8 px przed nią na kamieniu, żadne pole zajęte nie na ulicy/polu
     for (const d of m.dekoracje) {
-      const r = DEKO_ROZMIAR[d[0]]; if (!r) { B.push('brak rozmiaru: ' + d[0]); continue; }
+      const r = rozmiarDeko(d); if (!r) { B.push('brak rozmiaru: ' + d[0]); continue; }
       const x0 = (d[1] - Math.floor((r[0] - 1) / 2)) * T, x1 = x0 + r[0] * T, yb = (d[2] + 1) * T - 4;
-      for (let x = x0 + 2; x <= x1 - 2; x += 6) for (const y of [yb, yb + 8]) if (!naLadzieXY(x, y) && !_pomW.isPointInPath(LAD, x, y)) { B.push(`${d[0]} (${d[1]},${d[2]}) poza kamieniem przy x=${x | 0}, y=${y | 0}`); break; }
+      for (let x = Math.max(x0, 0) + 2; x <= Math.min(x1, MAPA.szer) - 2; x += 6)   // część za krawędzią mapy = kadr for (const y of [yb, yb + 8]) if (!naLadzieXY(x, y) && !_pomW.isPointInPath(LAD, x, y)) { B.push(`${d[0]} (${d[1]},${d[2]}) poza kamieniem przy x=${x | 0}, y=${y | 0}`); break; }
       for (const [tx, ty] of polaDeko(d)) {
         const cx = (tx + 0.5) * T, cy = (ty + 0.5) * T;
         if (ty === d[2] && naUlicy(cx, cy, 2)) B.push(`${d[0]} (${d[1]},${d[2]}) na ulicy (pole ${tx},${ty})`);

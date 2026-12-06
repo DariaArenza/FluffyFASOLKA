@@ -101,8 +101,7 @@ function rysujWyspy(c, M) {
   for (const W of lista) rysujPlycizne(c, W);   // najpierw płycizny wszystkich dzielnic – leżą na wodzie, pod skałą
   for (const W of lista) {
     rysujWyspe(c, W);
-    rysujFakture(c, W);
-    rysujMech(c, W);
+    // K3: mech wyłączony – pod kępami wyglądał jak bloki
     rysujZwisy(c, W);
     mglaWyspy(c, W, M);
     for (const wd of M.dane.wodospady) {   // wodospady tej wyspy – zaraz po niej, przed wyspami z przodu
@@ -188,38 +187,27 @@ function odlUlicy(M, x, y) {
   for (const o of Object.values(M.odc)) for (let i = 0; i < o.px.length; i += 2) d = Math.min(d, Math.hypot(o.px[i][0] - x, o.px[i][1] - y));
   return d;
 }
+// K3 (punkt 13): kępy ozdób w ustalonych miejscach z danych mapy (MAPA1.kepy) – bez losowania miejsc.
+// Kępa to mała scena: większy element z tyłu, mniejsze z przodu, w dwóch kolorach korali.
 function rysujAkcenty(c, M) {
-  const S = M.siatka, lista = [], kotwice = [], ob = obrysyDeko(M);
-  WYSPY.forEach((W, wi) => W.w.k.forEach((k, ki) => {
-    for (let i = 0; i < 12; i++) {
-      const n = wi * 50 + ki * 12 + i, a = (i / 12 + losZ(n) * 0.08) * Math.PI * 2;
-      const x = (k[0] + Math.cos(a) * k[2] * 0.82) * T, y = (k[1] + Math.sin(a) * k[3] * 0.72) * T;
-      const tx = Math.floor(x / T), ty = Math.floor(y / T);
-      if (!_pomW.isPointInPath(W.P, x, y + 8) || !_pomW.isPointInPath(W.P, x - 10, y) || !_pomW.isPointInPath(W.P, x + 10, y)) continue;
-      if (!S[ty] || S[ty][tx] !== 0 || (S[ty + 1] && S[ty + 1][tx] === 3)) continue;
-      if (odlUlicy(M, x, y) < 40 || M.dane.pola.some(p => Math.hypot((p[0] + 0.5) * T - x, (p[1] + 0.5) * T - y) < 36)) continue;
-      if (lista.some(q => Math.abs(q[0] - x) < 18 && Math.abs(q[1] - y) < 12)) continue;
-      // ozdoba (ok. 26×28 px nad punktem) nie może wejść na narysowaną dekorację – z zapasem 6 px
-      if (ob.some(o => x + 19 > o.x0 && x - 19 < o.x1 && y + 10 > o.y0 && y - 34 < o.y1)) continue;
-      // kępy zamiast „konfetti”: najwyżej 3 kępy na wyspę, każda do 4 ozdób blisko siebie
-      const kl = kotwice[wi] || (kotwice[wi] = []);
-      let kp = kl.find(q => Math.hypot(q.x - x, q.y - y) < 46);
-      if (!kp) { if (kl.length >= 3 || kl.some(q => Math.hypot(q.x - x, q.y - y) < 120)) continue; kp = { x, y, ile: 0 }; kl.push(kp); }
-      if (kp.ile >= 4) continue; kp.ile++;
-      lista.push([x, y, n]);
-    }
-  }));
-  lista.sort((a, b) => a[1] - b[1]);
+  const lista = (M.dane.kepy || []).map(([x, y, r], i) => [x * T, y * T, i, r]).sort((a, b) => a[1] - b[1]);
   AKCENTY = lista;
-  for (const [x, y, n] of lista) {
-    const r = losZ(n + 0.7);
-    if (r < 0.42) rysujKoral(c, x, y, n, 0.8 + losZ(n) * 0.5, PAL_KORALI[Math.floor(losZ(n * 3.3) * PAL_KORALI.length)]);
-    else if (r < 0.56) krysztal(c, x, y, n);
-    else if (r < 0.66) muszlaZPerla(c, x, y);
-    else if (r < 0.76) DEKO.glaz(c, x, y, n);
-    else if (r < 0.84) DEKO.rozgwiazda(c, x, y + 4, n);
-    else if (r < 0.92) misaKoral(c, x, y, n);
-    else trawaMorska(c, x, y, n);
+  for (const [x0, y0, i, r] of lista) {
+    c.save(); c.translate(x0, y0); c.scale(1.4, 1.4); const x = 0, y = 0;   // kępy większe – czytelne z daleka
+    if (r === 'korale') {
+      rysujKoral(c, x - 7, y - 1, i * 7, 1.15, PAL_KORALI[i % 2]);
+      rysujKoral(c, x + 9, y + 2, i * 7 + 3, 0.75, PAL_KORALI[(i + 1) % 2]);
+      DEKO.rozgwiazda(c, x - 15, y + 6, i);
+    } else if (r === 'krysztaly') {
+      DEKO.glaz(c, x - 9, y + 1, i);
+      krysztal(c, x + 5, y, i);
+      trawaMorska(c, x + 16, y + 3, i);
+    } else {
+      trawaMorska(c, x - 12, y, i);
+      muszlaZPerla(c, x + 2, y + 2);
+      trawaMorska(c, x + 14, y + 2, i + 1);
+    }
+    c.restore();
   }
 }
 

@@ -140,7 +140,7 @@ function rysujPlacyki(c, M) {
   c.save(); c.clip(LAD);
   m.dekoracje.forEach((d, i) => {
     const s = PLACYK[d[0]]; if (!s) return;
-    const r = DEKO_ROZMIAR[d[0]], x = (d[1] + 0.5 + (r[0] % 2 ? 0 : 0.5)) * T, y = (d[2] + 1) * T - 4;
+    const r = rozmiarDeko(d), [x, y] = kotwicaDeko(d);
     let rx = r[0] * T * 0.5 * s;
     for (let k = 0; k < 6 && m.pola.some(p => (((p[0] + 0.5) * T - x) / (rx + 18)) ** 2 + (((p[1] + 0.5) * T - y) / (rx * 0.4 + 14)) ** 2 < 1); k++) rx *= 0.88;
     const ry = Math.min(17, rx * 0.36), cy = y - 3, [ak, akJ] = akcentXY(x, y - 6);
@@ -172,15 +172,7 @@ function rysujPlacyki(c, M) {
     for (let k = 0; k < 16; k++) { const a = k / 16 * 6.283; kolo(c, x + Math.cos(a) * rx * 0.86, cy + Math.sin(a) * ry * 0.86, 1.1, akJ); }
     // mozaika z muszlą na przedzie placyku – rysowana później (rysujMuszlePlacykow), nad cieniami rzucanymi
     MUSZLE_PLACYKOW.push([x, cy + ry * 0.72, clamp(rx / 56, 0.5, 0.72), ak, i]);
-    // rabaty z kwiatami po bokach placyku (płaskie, nie zasłaniają ścieżki ani budynków)
-    for (const st of [-1, 1]) {
-      const bx = x + st * (rx + 17), by = cy + 2;
-      if (![[-15, 0], [15, 0], [0, 7], [0, -5]].every(([dx, dy]) => _pomW.isPointInPath(LAD, bx + dx, by + dy))) continue;
-      if (blisko(bx, by, 10) || AKCENTY.some(([ax, ay]) => Math.hypot(ax - bx, ay - by) < 26) || RABATY.some(([ax, ay]) => Math.hypot(ax - bx, ay - by) < 24)) continue;
-      if (ob.some(o => o.i !== i && bx + 15 > o.x0 && bx - 15 < o.x1 && by + 6 > o.y1 - 26 && by - 6 < o.y1 + 4)) continue;
-      rabata(c, bx, by, ak, akJ, i * 3 + st);
-      RABATY.push([bx, by]);
-    }
+    // K3: bez rabat (stały, ręczny układ ozdób)
   });
   c.restore();
 }
@@ -204,9 +196,9 @@ function rysujKregiSwiatla(c, M) {
   const m = M.dane, pkt = [];
   for (const d of m.dekoracje) {
     const r = DEKO_ROZMIAR[d[0]]; if (!r) continue;
-    const ax = (d[1] + 0.5 + (r[0] % 2 ? 0 : 0.5)) * T, ay = (d[2] + 1) * T - 4;
+    const [ax, ay] = kotwicaDeko(d), sk = skalaDeko(d);
     if (d[0] === 'latarnia') pkt.push([(d[1] + 0.5) * T, ay, 30]);
-    else if (SWIATLA_DEKO[d[0]]) for (const [dx, , pr] of SWIATLA_DEKO[d[0]]) pkt.push([ax + dx, ay, Math.max(20, pr)]);
+    else if (SWIATLA_DEKO[d[0]]) for (const [dx, , pr] of SWIATLA_DEKO[d[0]]) pkt.push([ax + dx * sk, ay, Math.max(20, pr * sk)]);
   }
   pkt.push([(m.skarbiec[0] + 0.5) * T, (m.skarbiec[1] + 0.5) * T + 10, 46]);   // przed drzwiami pałacu
   c.save(); c.clip(LAD);
