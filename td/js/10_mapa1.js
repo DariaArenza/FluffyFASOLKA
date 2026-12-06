@@ -22,20 +22,20 @@ const MAPA1 = {
   // wodospady: [x, y od którego szukamy krawędzi w dół, szerokość px]
   wodospady: [[6.2, 12, 16], [14.5, 14, 14], [33.2, 19.5, 18], [20.5, 7.5, 14], [38.6, 7, 14]],
   dekoracje: [
-    ['altana', 3, 4], ['dom', 8, 3], ['targ', 5, 7], ['koralDuzy', 1, 6], ['latarnia', 11, 9], ['sztandar', 10, 5],
-    ['kelp', 1, 12], ['malz', 3, 10], ['koral', 6, 11], ['rozgwiazda', 4, 13], ['posag', 7, 13],
+    ['altana', 3, 4], ['dom', 8, 3], ['targ', 5, 7], ['koralDuzy', 1, 6], ['latarnia', 11, 9], ['sztandar', 10, 5, 'muszla'],
+    ['kelp', 1, 12], ['malz', 3, 10], ['koral', 6, 11], ['rozgwiazda', 4, 13], ['posag', 7, 13, 1], ['waza', 9, 13], ['fontanna', 5, 16], ['posag', 2, 18, 2],
     ['koral', 1, 22], ['koralDuzy', 8, 23], ['skrzynia', 3, 21],
-    ['latarnia', 11, 18], ['koral', 15, 17],
-    ['beczka', 11, 13], ['koral', 19, 13], ['kosz', 17, 13],
+    ['latarnia', 11, 18], ['koral', 15, 17], ['latarniaW', 20, 19], ['cokolMuszla', 28, 19], ['cokolMuszla', 24, 22],
+    ['beczka', 11, 13], ['koral', 19, 13], ['kosz', 17, 13], ['cokolPerla', 16, 13], ['waza', 21, 13],
     ['targ', 23, 17], ['rozgwiazda', 19, 18],
     ['dom', 12, 23], ['koral', 16, 23], ['kelp', 26, 23],
-    ['targ', 19, 9], ['latarnia', 14, 9], ['koral', 23, 9],
-    ['dom', 19, 3], ['koral', 14, 1], ['sztandar', 13, 4],
+    ['targ', 19, 9], ['latarnia', 14, 9], ['koral', 23, 9], ['waza', 25, 9], ['latarniaW', 8, 8],
+    ['dom', 19, 3], ['koral', 14, 1], ['sztandar', 13, 4, 'trojzab'],
     ['koral', 24, 4], ['rozgwiazda', 28, 4],
     ['malz', 38, 9], ['latarnia', 31, 9],
-    ['altana', 36, 14], ['altana', 32, 18], ['targ', 37, 19], ['koralDuzy', 38, 12], ['koral', 30, 13], ['sztandar', 34, 12],
+    ['altana', 36, 14], ['altana', 32, 18], ['targ', 37, 19], ['koralDuzy', 38, 12], ['koral', 30, 13], ['sztandar', 34, 12, 'muszla'], ['cokolPerla', 29, 12],
     ['luk', 30, 22], ['kelp', 34, 23], ['koral', 38, 23], ['rozgwiazda', 36, 21], ['kosz', 28, 12],
-    ['latarnia', 27, 18], ['beczka', 33, 21]
+    ['latarnia', 27, 18], ['beczka', 33, 21], ['latarniaW', 37, 22], ['waza', 0, 9]
   ],
   fasolka: [33.2, 5.75]    // Fasolka przy schodach pałacu – miejsce stóp w polach (może być ułamek)
 };
@@ -43,7 +43,7 @@ const MAPA1 = {
 // widoczny rozmiar dekoracji w polach [szerokość, wysokość] – stoi na dolnym środkowym polu
 const DEKO_ROZMIAR = { altana: [3, 5], dom: [3, 4], targ: [3, 3], latarnia: [1, 3], koral: [1, 1], koralDuzy: [2, 2],
   kelp: [1, 2], malz: [2, 1], rozgwiazda: [1, 1], sztandar: [1, 3], beczka: [1, 1], kosz: [1, 1], luk: [3, 4],
-  posag: [1, 3], skrzynia: [1, 1] };
+  posag: [2, 3], skrzynia: [1, 1], latarniaW: [1, 3], fontanna: [3, 3], cokolMuszla: [1, 2], cokolPerla: [1, 2], waza: [1, 2] };
 
 function polaDeko(d) { // lista pól zajętych przez dekorację
   const r = DEKO_ROZMIAR[d[0]], x0 = d[1] - Math.floor((r[0] - 1) / 2), w = [];

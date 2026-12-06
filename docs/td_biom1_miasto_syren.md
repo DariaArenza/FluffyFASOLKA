@@ -14,6 +14,8 @@ Podwodne miasto z muszli, korali i pereł. Ciemna **Mętna Ławica** (kraby-rabu
 | `mapa_z_wiezami_turkus.webp` | ten sam układ w jaśniejszej, turkusowej palecie |
 | `wieze.webp` | 5 wież na postumentach (poziom 1) |
 | `dekoracje_i_wrogowie.webp` | dekoracje (górny rząd) i wrogowie (dolny rząd) |
+| `dekoracje_2.webp` | syreny z włosami (3 warianty), sztandary z trójzębem i muszlą, latarnia wisząca, fontanna, cokoły, waza z koralami |
+| `architektura_2.webp` | pałac z Konchą, altany z kopułami, akwedukty, łuki, schody, kolumny |
 
 Co wynika z referencji:
 - **Paleta: bez sztywnych ograniczeń, byle był podwodny klimat** – woda, światło z góry, głębia. Na start według referencji: granat i fiolet albo turkus (woda, skały), lawenda i masa perłowa (budynki), róż i fiolet (korale), złoto (zdobienia, latarnie). Każda mapa może mieć trochę inny nastrój.
@@ -260,8 +262,9 @@ Osobna gra, zwykłe skrypty ładowane po kolei z `td/index.html` (jak w Fasolce)
 | `js/00_podstawy.js` | płótno, `T=32`, `VH=360`, `TLO_KRYCIE` (0,35), `TLO_PARALAKSA` (0,5), kolory `KOL`, pomocnicze (`rr`, `perla`, `poswiata`, `losZ`) |
 | `js/10_mapa1.js` | `MAPA1` – Rynek Muszli 40×24: odcinki trasy, zwrotnica, mosty, perłowe pola, wyspy (dodatkowe płaskowyże), wodospady, dekoracje; `DEKO_ROZMIAR` (widoczny rozmiar – test pilnuje, żeby nie zasłaniały ulicy); `wygladz` (łagodne zakręty), `zbudujMape`, `aktualnaTrasa`, `punktNaTrasie` |
 | `js/20_rysuj_mapa.js` | stała warstwa: płaskowyże z urwiskami (`zbudujLad`, `URWISKO`), przepaście pod mostami, wodospady, drobiazgi na skałach, ulica z rombami, mosty z łukami, perłowe pola; co klatkę: głębia (promienie, ryby, meduzy, bąbelki), woda w wodospadach, strzałki trasy, wir-zwrotnica |
-| `js/21_rysuj_dekoracje.js` | dekoracje `DEKO.*` (targ, latarnia, korale, kelp, małż, rozgwiazda, sztandar, beczka, kosz, skrzynia, posąg), brama wejścia, ciemny pierwszy plan, **Fasolka – ta sama myszka co w grze Fasolka (nie zmieniamy jej wyglądu)**, poświaty |
+| `js/21_rysuj_dekoracje.js` | dekoracje `DEKO.*` (targ, latarnia, korale – `rysujKoral` z opcjonalną paletą, kelp, małż, rozgwiazda, beczka, kosz, skrzynia), brama wejścia, ciemny pierwszy plan, **Fasolka – ta sama myszka co w grze Fasolka (nie zmieniamy jej wyglądu)**, poświaty |
 | `js/22_architektura.js` | wspólne elementy budynków (`oknoL`, `kolumna`, `gzyms`, `balustradka`, `iglica`, `kopulaC` – kopuła cebulasta nieb/roz/law, `daszek`, `wiezyczka`, `muszlaWachlarz`) i z nich: `DEKO.dom` (kamienica z balkonem, kopułą i wieżyczką), `DEKO.altana`, `DEKO.luk` (ruina akweduktu), `rysujPalac` (4 wieże, różowa Koncha-portal, perła w koronie, syreny w niszach, schody z latarniami) |
+| `js/23_syreny_ozdoby.js` | wg `dekoracje_2.webp`: `syrena(c, x, y, s, wariant)` – syrena z włosami, warianty 0 korona/turkus, 1 ciemne włosy/koral/fiolet, 2 różowe/kwiat/mięta (`SYRENY`); `sztandarWiszacy` (godło `trojzab`/`muszla`); `DEKO.posag` (syrena na cokole, 4. pole wpisu = wariant), `DEKO.sztandar` (4. pole = godło), `latarniaW` (wisząca), `fontanna`, `cokolMuszla`, `cokolPerla`, `waza` |
 | `js/30_kamera_hud.js` | kamera (przesuwanie w obu kierunkach, bezwładność), stuknięcia (zwrotnica, pole), mała minimapa w prawym dolnym rogu, HUD |
 | `js/99_start.js` | start, dopasowanie ekranu (wysokość widoku zawsze 360), tło z paralaksą, pętla |
 

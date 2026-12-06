@@ -172,7 +172,7 @@ Object.assign(DEKO, {
     c.fillStyle = gw; c.fillRect(x - 34, y - 84, 68, 68);
     c.fillStyle = ARCH.cokol; rr(c, x - 10, y - 24, 20, 8, 2); c.fill();
     c.fillStyle = ARCH.sciana; rr(c, x - 12, y - 27, 24, 4, 2); c.fill();
-    syrena(c, x + 2, y - 26, 0.95, '#57D2E0', '#E9E5FC');
+    syrena(c, x + 5, y - 27, 0.95, n);
     // łuki między kolumnami z perłą w zworniku
     c.strokeStyle = ARCH.obramowanie; c.lineWidth = 5;
     for (const k of [-25.5, 0, 25.5]) {
@@ -240,14 +240,8 @@ function rysujPalac(c, M) {
   wiezyczka(c, sx + 66, 78, yd, 24, 'nieb');
   // balkony na wieżach zewnętrznych
   for (const k of [-104, 104]) balustradka(c, sx + k - 20, sx + k + 20, 128, 7);
-  // sztandary z trójzębem
-  for (const k of [-104, 104]) {
-    const tx = sx + k;
-    c.fillStyle = '#6A4AB5'; c.beginPath(); c.moveTo(tx - 10, 140); c.lineTo(tx + 10, 140); c.lineTo(tx + 10, 176); c.lineTo(tx, 168); c.lineTo(tx - 10, 176); c.fill();
-    c.fillStyle = '#8461CC'; c.fillRect(tx - 10, 140, 6, 30);
-    c.fillStyle = KOL.zloto; c.fillRect(tx - 12, 138, 24, 3); kolo(c, tx - 12, 139.5, 2, KOL.zloto); kolo(c, tx + 12, 139.5, 2, KOL.zloto);
-    c.strokeStyle = KOL.zloto; c.lineWidth = 1.5; c.beginPath(); c.moveTo(tx, 147); c.lineTo(tx, 164); c.moveTo(tx - 5, 149); c.lineTo(tx - 5, 153); c.quadraticCurveTo(tx, 158, tx + 5, 153); c.lineTo(tx + 5, 149); c.stroke();
-  }
+  // sztandary: trójząb i muszla
+  for (const k of [-104, 104]) sztandarWiszacy(c, sx + k, 138, 20, 40, k < 0 ? 'trojzab' : 'muszla');
   // fasada środkowa
   bryla(c, sx - 54, 70, sx + 54, yd, 8);
   for (const k of [-54, 50]) { c.fillStyle = ARCH.obramowanie; c.fillRect(sx + k, 70, 4, yd - 70); }
@@ -289,7 +283,7 @@ function rysujPalac(c, M) {
     c.fillStyle = ARCH.sciana; rr(c, px - 11, py - 18, 18, 16, 3); c.fill();
     c.fillStyle = ARCH.obramowanie; rr(c, px - 13, py - 21, 26, 5, 2); c.fill();
     c.fillStyle = KOL.zloto; c.fillRect(px - 11, py - 16, 22, 1.5);
-    c.save(); c.translate(px, py - 21); c.scale(-k, 1); syrena(c, 2, 0, 1.12, '#66D9E6', '#ECE8FD'); c.restore();
+    c.save(); c.translate(px, py - 21); c.scale(-k, 1); syrena(c, 5, 0, 1.08, k < 0 ? 0 : 2); c.restore();
   }
   // wachlarzowe schody z balustradą i latarniami z perłami
   for (let i = 0; i < 6; i++) {
