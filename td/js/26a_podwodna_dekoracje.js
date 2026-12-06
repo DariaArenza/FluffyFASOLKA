@@ -492,6 +492,7 @@ function tdStatic(f) {
 
 // ---------- elementy ruchome ----------
 function tdGate(x, y) {
+  if (tdSkyOn()) return tdSkyGate(x, y); // portal nieba (28d)
   const pulse = 0.5 + 0.5 * Math.sin(3 * T),
     g = ctx.createLinearGradient(0, y - 46, 0, y + 10);
   g.addColorStop(0, "#1A2468");
@@ -548,6 +549,7 @@ function tdGate(x, y) {
 }
 // Kryształ-serce twierdzy; pęka, gdy ubywa żyć
 function tdBase(x, y) {
+  if (tdSkyOn()) return tdSkyBase(x, y); // łuk z kryształem (28d)
   if (tdRich()) return tdPzBase(x, y); // kamienny łuk z latarniami i kryształem (26h; kolory mapy – tdLookPal)
   const hp = TD.lives / TD.L.lives,
     s = Math.sin(2 * T);

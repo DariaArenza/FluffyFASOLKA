@@ -292,6 +292,7 @@ function tdDynamic(f) {
     tdAlgae(a.x, a.y, 1, 0.92);
     tdAlgae(a.pad[0], a.pad[1] - 2, 0.8, 0.95);
   });
+  if (sky) tdSkyDyn(); // wodospad i wiatr (28d)
   tdGate(L.gate[0], L.gate[1]);
   tdBase(L.base[0], L.base[1]);
   L.mines.forEach(([x, y], i) => tdDrawMine(x, y, st.mines[i]));
@@ -306,6 +307,7 @@ function tdDynamic(f) {
   tdDrawShots();
   for (const w of TD.towers) tdKillBadge(w);
   if (!sky) tdForeground(f);
+  else tdSkyFront(); // welon gęstej chmury nad stworami (28d)
 }
 // Podwodne mapy: wodorosty, refleksy i prądy na trasie (z tdDynamic)
 function tdDynSea() {

@@ -1,7 +1,7 @@
 // 28c_niebo_droga.js — Little Bean Defense, Podniebne Królestwo: warstwa stała mapy nieba (tdSkyStatic – woła ją tdDrawStatic w 26a
 // zamiast podwodnej): morze chmur, wyspy (28b), skalne kolumny pod schodami, droga z kremowych płyt z zaokrąglonymi rogami,
 // mostki tam, gdzie zawijas przecina drogę (późniejsza część trasy idzie górą), białe strzałki „>>>”, kręgi pod wieże.
-// Wodospad, wiatr i chmura na drodze – na razie proste znaczniki (krok B planu).
+// Wodospad, wiatr, chmura, portal i baza – 28d.
 
 // Trasa zagęszczona co ~3 px: x, y, przebyta droga d, rodzaj k, kierunek ang, br – mostek
 function skyRoad() {
@@ -159,34 +159,16 @@ function tdSkyStatic(f) {
     rr(x - 18, y0, 6, y1 - y0 + 14, 3);
     ctx.fill();
   }
-  // wodospad – na razie jasna smuga (pełny wygląd w kroku B)
-  for (const run of skyRuns(S, (s) => s.k === "b")) {
-    ctx.fillStyle = SKY.water;
-    const x = run[0].x,
-      y0 = Math.min(...run.map((s) => s.y)),
-      y1 = Math.max(...run.map((s) => s.y));
-    rr(x - 13, y0 - 4, 26, y1 - y0 + 8, 10);
-    ctx.fill();
-  }
-  // kamienne przęsła nad przerwami między wyspami: belka pod drogą i mały skalny klin pod środkiem
-  for (const run of skyRuns(S, (s) => s.gap)) {
-    skyStroke(run, 30, SKY.rockDD, 11, "butt");
-    skyStroke(run, 30, SKY.rockD, 7, "butt");
-    skyStroke(run, 30, SKY.rock, 4, "butt");
-    const c = run[run.length >> 1],
-      w = Math.min(14, 3 + run.length);
-    ctx.fillStyle = SKY.rockDD;
-    ctx.beginPath();
-    ctx.moveTo(c.x - w, c.y + 22);
-    ctx.quadraticCurveTo(c.x - w * 0.3, c.y + 30, c.x, c.y + 34);
-    ctx.quadraticCurveTo(c.x + w * 0.3, c.y + 30, c.x + w, c.y + 22);
-    ctx.closePath();
-    ctx.fill();
-  }
+  skyFallStatic(); // wodospad (28d)
+  skyCloudBack(false); // kłęby gęstej chmury za drogą (28d)
+  // mostki nad przerwami między wyspami: kremowy kamienny łuk pod drogą (28c – skyBridge)
+  const gaps = skyRuns(S, (s) => s.gap);
+  for (const run of gaps) skyBridge(run);
   // droga: cień, płyty, strzałki
   const road = skyRuns(S, (s) => s.k !== "b");
   for (const run of road) skyStroke(run, 30, SKY.roadSh, 5);
   for (const run of road) skySlabs(run);
+  skyWindStatic(); // pas wiatru (28d)
   let next = 60;
   for (let i = 0; i < S.length - 12; i++) {
     const s = S[i];
@@ -203,6 +185,66 @@ function tdSkyStatic(f) {
     skyStroke(run, 34, SKY.stone, 0, "butt");
     skySlabs(run, "butt");
   }
+  for (const run of gaps) skyBridgePosts(run);
+  skyCloudBack(true); // kłęby chmury na przednim brzegu drogi (28d)
   for (const p of tdPads()) tdSkyPad(p.x, p.y);
   tdSkySea(false);
+}
+
+// Mostek nad przerwą: gruby kremowy pomost, pod nim łuk z otworem (widać niebo), na poziomych odcinkach
+function skyBridge(run) {
+  const n = run.length;
+  skyStroke(run, 30, "rgba(104,88,170,.25)", 14, "butt"); // cień
+  skyStroke(run, 30, "#C4B59C", 11, "butt");
+  skyStroke(run, 30, "#E6DBC8", 7, "butt");
+  const a = run[0],
+    b = run[n - 1];
+  if (Math.abs(a.y - b.y) > 4 || n < 6) return;
+  const x0 = Math.min(a.x, b.x) - 4,
+    x1 = Math.max(a.x, b.x) + 4,
+    y = a.y + 16,
+    w = x1 - x0,
+    h = Math.min(22, 8 + w * 0.25);
+  // łuk: belka z wyciętym półkolem
+  ctx.fillStyle = "#D9CCB6";
+  ctx.beginPath();
+  ctx.rect(x0, y, w, h);
+  ctx.moveTo(x1 - 6, y + h);
+  ctx.ellipse((x0 + x1) / 2, y + h, w / 2 - 6, h - 5, 0, Math.PI, 0);
+  ctx.fill("evenodd");
+  ctx.fillStyle = "#F3EBDD";
+  ctx.beginPath();
+  ctx.rect(x0, y, w - 4, 4);
+  ctx.fill();
+  // kliny łuku
+  ctx.strokeStyle = "#C4B59C";
+  ctx.lineWidth = 1.2;
+  for (const t of [0.22, 0.5, 0.78]) {
+    const an = Math.PI + Math.PI * t,
+      cx = (x0 + x1) / 2;
+    ctx.beginPath();
+    ctx.moveTo(cx + Math.cos(an) * (w / 2 - 6), y + h + Math.sin(an) * (h - 5));
+    ctx.lineTo(cx + Math.cos(an) * (w / 2 - 1), y + h + Math.sin(an) * (h - 1) - 2);
+    ctx.stroke();
+  }
+}
+// Słupki barierki na końcach mostka (przy przednim brzegu drogi) – rysowane po płytach
+function skyBridgePosts(run) {
+  const n = run.length;
+  if (n < 6) return;
+  for (const s of [run[0], run[n - 1]]) {
+    const c = Math.cos(s.ang + Math.PI / 2),
+      sn = Math.sin(s.ang + Math.PI / 2),
+      sd = sn >= 0 ? 1 : -1, // przedni (dolny) brzeg drogi
+      px = s.x + 13 * c * sd,
+      py = s.y + 13 * sn * sd;
+    ctx.fillStyle = "#C4B59C";
+    rr(px - 3, py - 7, 6, 9, 2);
+    ctx.fill();
+    ctx.fillStyle = "#F3EBDD";
+    rr(px - 3, py - 8, 6, 6, 2);
+    ctx.fill();
+    ctx.fillStyle = "#FFFAF1";
+    ell(px - 0.5, py - 7.5, 2.2, 1.2);
+  }
 }

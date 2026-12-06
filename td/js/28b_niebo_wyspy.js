@@ -144,32 +144,42 @@ function skyIsles() {
 function skyFaceBot(G, x) {
   return skyBot(G, x) + G.face - 1;
 }
-// Obrys bryły: zaokrąglone boki i tępy czubek; part "L" – jasna lewa ścianka, "R" – ciemna prawa
-function skyLobePath(G, l, part) {
+// Obrys bryły skalnej z płaskimi ściankami (jak ciosany kamień, bez ostrych kolców): pełny obrys albo ścianka –
+// part "L" jasna lewa, "R" ciemna prawa (środek zostaje w tonie podstawowym)
+function skyLobePts(G, l) {
   const ya = skyFaceBot(G, l.xa),
     yb = skyFaceBot(G, l.xb),
     tip = Math.max(ya, yb) + l.d,
     w = l.xb - l.xa,
-    tw = Math.min(5, w * 0.12);
+    d = tip - Math.min(ya, yb);
+  return {
+    ya, yb, tip, w, d,
+    P1: [l.xa + 0.1 * w, ya + 0.48 * (tip - ya)],
+    P2: [l.xm - 0.13 * w, tip - 0.06 * d],
+    P3: [l.xm + 0.07 * w, tip],
+    P4: [l.xb - 0.11 * w, yb + 0.42 * (tip - yb)],
+  };
+}
+function skyLobePath(G, l, part) {
+  const q = skyLobePts(G, l),
+    pts =
+      part === "L"
+        ? [[l.xa, q.ya], q.P1, q.P2, [l.xm - 0.04 * q.w, q.tip - 0.42 * q.d], [l.xa + 0.36 * (l.xm - l.xa), skyFaceBot(G, l.xa + 0.36 * (l.xm - l.xa))]]
+        : part === "R"
+          ? [[l.xb, q.yb], q.P4, q.P3, [l.xm + 0.12 * q.w, q.tip - 0.5 * q.d], [l.xb - 0.3 * (l.xb - l.xm), skyFaceBot(G, l.xb - 0.3 * (l.xb - l.xm))]]
+          : [[l.xa, q.ya], q.P1, q.P2, q.P3, q.P4, [l.xb, q.yb]];
   ctx.beginPath();
-  if (part === "R") {
-    const xs = l.xm + 0.5 * (l.xb - l.xm);
-    ctx.moveTo(l.xb, yb);
-    ctx.quadraticCurveTo(l.xb - 0.12 * (l.xb - l.xm), yb + 0.82 * l.d, l.xm + tw, tip - 4);
-    ctx.lineTo(xs, skyFaceBot(G, xs));
-  } else {
-    ctx.moveTo(l.xa, ya);
-    ctx.quadraticCurveTo(l.xa + 0.12 * (l.xm - l.xa), ya + 0.82 * l.d, l.xm - tw, tip - 4);
-    if (part === "L") {
-      const xs = l.xm - 0.12 * (l.xm - l.xa);
-      ctx.lineTo(l.xm - 1, tip - 6);
-      ctx.lineTo(xs, skyFaceBot(G, xs));
-    } else {
-      ctx.quadraticCurveTo(l.xm, tip + 1.5, l.xm + tw, tip - 4);
-      ctx.quadraticCurveTo(l.xb - 0.12 * (l.xb - l.xm), yb + 0.82 * l.d, l.xb, yb);
-    }
-  }
+  pts.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])));
   ctx.closePath();
+}
+// Wypełnienie z lekko stępionymi rogami (obrys 2 px w tym samym kolorze)
+function skyLobeFill(G, l, part, col) {
+  ctx.fillStyle = ctx.strokeStyle = col;
+  ctx.lineWidth = 2;
+  ctx.lineJoin = "round";
+  skyLobePath(G, l, part);
+  ctx.fill();
+  ctx.stroke();
 }
 function tdSkyIsle(G) {
   const face = G.face,
@@ -180,20 +190,33 @@ function tdSkyIsle(G) {
     grD = SKY["grassD" + v];
   // bryły pod spodem
   for (const l of G.lobes) {
-    ctx.fillStyle = SKY.rockD;
-    skyLobePath(G, l);
-    ctx.fill();
-    ctx.fillStyle = SKY.rock;
-    skyLobePath(G, l, "L");
-    ctx.fill();
-    ctx.fillStyle = SKY.rockDD;
-    skyLobePath(G, l, "R");
-    ctx.fill();
+    skyLobeFill(G, l, "", SKY.rockD);
+    skyLobeFill(G, l, "L", SKY.rock);
+    skyLobeFill(G, l, "R", SKY.rockDD);
+    const q = skyLobePts(G, l);
+    if (q.d > 16 && q.w > 40 && Math.abs(q.ya - q.yb) < 8) {
+      // pęknięcie w jasnej ściance
+      ctx.strokeStyle = SKY.rockD;
+      ctx.lineWidth = 1.3;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(l.xa + 0.2 * (l.xm - l.xa), q.ya + 0.25 * q.d);
+      ctx.lineTo(l.xa + 0.38 * (l.xm - l.xa), q.ya + 0.38 * q.d);
+      ctx.lineTo(l.xa + 0.34 * (l.xm - l.xa), q.ya + 0.5 * q.d);
+      ctx.stroke();
+    }
     if (l.chip) {
-      // mały kamyk wtopiony w bryłę
-      const tip = Math.max(skyFaceBot(G, l.xa), skyFaceBot(G, l.xb)) + l.d;
+      // mały odłamek kamienia w bryle
       ctx.fillStyle = SKY.rockL;
-      ell(l.xm - 0.2 * (l.xm - l.xa), tip - 0.55 * l.d, 2.8, 2);
+      ctx.beginPath();
+      const cx = l.xm - 0.22 * (l.xm - l.xa),
+        cy = q.tip - 0.55 * q.d;
+      ctx.moveTo(cx - 3, cy + 1);
+      ctx.lineTo(cx - 1, cy - 2);
+      ctx.lineTo(cx + 3, cy - 1);
+      ctx.lineTo(cx + 2, cy + 2);
+      ctx.closePath();
+      ctx.fill();
     }
   }
   // ściana skały: wyspa „wyciągnięta” w dół, ciemniejszy pas u dołu
@@ -226,6 +249,26 @@ function tdSkyIsle(G) {
     ctx.fillStyle = SKY.rockL;
     ell(p.x - 0.4, b + p.dy, p.rx, p.ry);
   }
+  // spękania ściany: krótkie pionowe szczeliny z jasnym brzegiem (stały układ, bez losowania przy rysowaniu)
+  if (!G.small)
+    for (let x = G.x0 + 22, i = 0; x < G.x1 - 16; x += 34 + ((i * 23) % 29), i++) {
+      const b = skyBot(G, x);
+      if (b === -Infinity) continue;
+      ctx.lineCap = "round";
+      ctx.lineWidth = 1.4;
+      ctx.strokeStyle = SKY.rockD;
+      ctx.beginPath();
+      ctx.moveTo(x, b + face * 0.25);
+      ctx.lineTo(x + 2, b + face * 0.5);
+      ctx.lineTo(x + 1, b + face * 0.85);
+      ctx.stroke();
+      ctx.strokeStyle = SKY.rockL;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x - 1.4, b + face * 0.3);
+      ctx.lineTo(x + 0.6, b + face * 0.52);
+      ctx.stroke();
+    }
   for (const v of G.vines) skyVine(v.x, skyBot(G, v.x) + face - 4, v.l, v.ph);
   // trawa zwisająca na ścianę: nierówne fale i pojedyncze źdźbła
   ctx.fillStyle = grD;
