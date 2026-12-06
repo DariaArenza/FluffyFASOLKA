@@ -4,6 +4,7 @@
 // Druga wersja (6.12.2026, „bardziej dopracowane”): więcej warstw cienia i światła, drobne szczegóły.
 const SKY4 = {
   shade: "rgba(70,110,45,.22)", // cień na trawie
+  shadeD: "rgba(55,90,40,.26)", // jądro cienia pod samą podstawą
   bush: "#7DB255",
   bushL: "#96C866",
   bushLL: "#B2DA80",
@@ -52,6 +53,9 @@ const SKY4 = {
 function skyDecShadow(x, y, w) {
   ctx.fillStyle = SKY4.shade;
   ell(x, y + 1, w, w * 0.2);
+  // ciemniejsze jądro cienia tuż pod podstawą – ozdoba „siedzi” na trawie, nie lewituje
+  ctx.fillStyle = SKY4.shadeD;
+  ell(x, y + 0.5, w * 0.55, Math.max(1.6, w * 0.12));
 }
 // rysuje w lokalnym układzie: (0,0) = punkt na ziemi, skala s
 function skyDecIn(x, y, s, fn) {

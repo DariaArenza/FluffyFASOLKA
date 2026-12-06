@@ -83,7 +83,34 @@ const TD_LEVELS = [
         { g: [["r", 496, 438, 250, 48], ["e", 560, 382, 70, 68]], face: 24, cone: 54 },
         { g: [["r", 792, 428, 240, 64], ["e", 905, 430, 60, 18]], face: 27, cone: 46, pal: 1 },
       ],
-      deco: [], // ozdoby i kształty – wklej tu kod z edytora (td/edytor.html)
+      // ozdoby (28e): t – rodzaj, x, y – punkt na ziemi, s – wariacja wielkości, v – wariant, m – lustro, L: 1 – przed drogą.
+      // Sceny wg planu kompozycji (docs/td_podniebne_krolestwo.md, krok 3C). Kolejność = od tyłu do przodu.
+      deco: [
+        // A – brama wejścia: krzaki za łukiem, łubiny z lewej, stokrotki z prawej przed bramą
+        { t: "bush", x: 16, y: 268, s: 0.8, v: 1 },
+        { t: "bush", x: 48, y: 266, s: 0.9 },
+        { t: "lupin", x: 6, y: 274, s: 0.9 },
+        { t: "bush", x: 96, y: 267, s: 0.6, v: 3 },
+        { t: "daisies", x: 72, y: 272, s: 0.8 },
+        { t: "daisies", x: 58, y: 316, s: 0.9, L: 1 },
+        { t: "daisies", x: 104, y: 313, s: 0.7, v: 1, L: 1 },
+        // B – wyspa z zawijasem 1: duża sakura po lewej od pętli, wiatraczek na lewym brzegu, łubiny przy krawędzi
+        { t: "bush", x: 172, y: 130, s: 0.7 },
+        { t: "bush", x: 244, y: 131, s: 0.75, v: 1 },
+        { t: "sakura", x: 208, y: 133, s: 1.25 },
+        { t: "lupin", x: 236, y: 134, s: 0.75, v: 2 },
+        { t: "pinwheel", x: 110, y: 132, s: 0.9 },
+        { t: "lupin", x: 116, y: 170, s: 0.8 },
+        { t: "daisies", x: 190, y: 178, s: 0.8, L: 1 },
+        // I – baza: krzaki za łukiem, kryształki po bokach, łubiny z prawej, stokrotki z przodu
+        { t: "bush", x: 858, y: 421, s: 0.75, v: 3 },
+        { t: "bush", x: 938, y: 420, s: 0.8, v: 1 },
+        { t: "lupin", x: 954, y: 426, s: 0.85, v: 2 },
+        { t: "crystals", x: 838, y: 484, s: 0.5, L: 1 },
+        { t: "daisies", x: 870, y: 478, s: 0.9, L: 1 },
+        { t: "daisies", x: 912, y: 482, s: 0.8, v: 1, L: 1 },
+        { t: "crystals", x: 946, y: 478, s: 0.55, m: 1, L: 1 },
+      ],
     },
     algae: [],
     mines: [],
