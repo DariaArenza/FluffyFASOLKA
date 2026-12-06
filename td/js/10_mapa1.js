@@ -2,16 +2,6 @@
 // Współrzędne w polach: [x, y], x = 0…39 (od lewej), y = 0…23 (od góry).
 // Trasa to odcinki prostych przez środki pól; rysowana i chodzona jako wygładzona krzywa (łagodne zakręty).
 
-// Wąska wyspa wzdłuż łamanej (w polach): owale co ~1,3 pola, promień r – skała pod ulicą bez zbędnego lądu.
-function wzdluz(pk, r) {
-  const k = [];
-  for (let i = 1; i < pk.length; i++) {
-    const a = pk[i - 1], b = pk[i], d = Math.hypot(b[0] - a[0], b[1] - a[1]), ile = Math.max(1, Math.round(d / 1.3));
-    for (let j = i === 1 ? 0 : 1; j <= ile; j++) k.push([lerp(a[0], b[0], j / ile) + 0.5, lerp(a[1], b[1], j / ile) + 0.5, r * 1.12, r]);
-  }
-  return k;
-}
-
 const MAPA1 = {
   nazwa: 'Rynek Muszli', numer: 1, W: 40, H: 24, fale: 8,
   tlo: 'img/tlo_syreny_1.webp',
@@ -30,31 +20,28 @@ const MAPA1 = {
   mosty: [{ x1: 14, x2: 15, y: 14 }, { x1: 21, x2: 22, y: 19 }],
   pola: [[4, 16], [8, 17], [3, 21], [9, 12], [11, 9], [15, 11], [18, 6], [24, 4], [23, 8], [19, 16],
          [24, 17], [29, 15], [31, 8], [29, 4]],
-  // Wyspy skalne (punkt 12 rozpiski): każda to suma owali [środek x, środek y, promień x, promień y] w polach,
-  // h – wysokość urwiska w px. Rysowane od tyłu (wyżej na mapie) do przodu, więc wyglądają schodkowo.
+  // Dzielnice (punkt 12b, krok D): 5 dużych lądów o miękkich brzegach z zatoczkami, między nimi spokojna woda.
+  // k = „krople” [środek x, środek y, promień x, promień y] w polach, zlewane w jedną plamę (26_wyspy.js, obrysDzielnicy);
+  // z = zatoczki (odejmowane). h – wysokość urwiska w px (niskie, rozmyte w wodzie). Mosty nad cieśninami między dzielnicami.
   wyspy: [
-    // pod ulicą: wąskie pasy skały wzdłuż trasy (wzdluz) i wypustki pod perłowe pola – między nimi otwarta woda
-    { n: 'brama', h: 56, k: [...wzdluz([[-0.6, 19], [6, 19], [6, 14], [11, 14]], 1.05),
-      [1.8, 19.1, 2.2, 1.4], [4.3, 16.3, 1.2, 0.95], [3.4, 21.3, 1.3, 1.0], [8.2, 17.3, 1.3, 1.0], [7, 12.7, 1.4, 0.9]] },
-    { n: 'srodekLewo', h: 48, k: [...wzdluz([[10.5, 14], [13, 14], [13, 8], [15.5, 8]], 1.05), [10.2, 12.5, 1.3, 1.0], [11.4, 9.3, 1.2, 0.95]] },
-    { n: 'gornaUlica', h: 44, k: [...wzdluz([[15.5, 8], [21, 8], [21, 6], [28, 6]], 1.05),
-      [15.2, 6.7, 1.9, 0.95], [18.4, 6.3, 1.2, 0.9], [23.2, 8.3, 1.2, 0.95], [24.3, 4.5, 1.2, 0.95]] },
-    { n: 'srodekDol', h: 50, k: [...wzdluz([[16.2, 14], [17, 14], [17, 19], [19.6, 19]], 1.05), [19.1, 16.3, 1.3, 1.0], [22, 17.6, 2.4, 1.0]] },
-    { n: 'prawa', h: 52, k: [...wzdluz([[23.3, 19], [27, 19], [27, 6.5]], 1.05), [24.6, 16.4, 1.5, 1.5], [28.9, 15.1, 1.3, 1.05], [28.7, 10.7, 1.2, 0.9], [28.8, 13.35, 1.2, 0.85]] },
-    { n: 'palac', h: 48, k: [[35.6, 4.3, 4.7, 3.0], [31.5, 6.2, 3, 1.3], [31.2, 7.9, 1.8, 1.1], [29.2, 4.3, 1.6, 1.05]] },
-    // pod budynkami – budynek na środku swojej wyspy, wyspa niewiele większa niż on (wąski pas z przodu i z tyłu);
-    // dekoracje jednej wyspy stoją w jednym rzędzie, więc wyspa jest niska (środek owalu tuż nad podstawą budynków)
-    { n: 'szklarnia', h: 52, k: [[3, 5.5, 2.8, 1.15], [7.3, 5.55, 3.1, 1.15]] },
-    { n: 'latarnia', h: 50, k: [[3.8, 10.55, 3.6, 1.15]] },
-    { n: 'koral', h: 40, k: [[8.5, 10.6, 1.1, 0.8]] },
-    { n: 'akwedukt', h: 44, k: [[15.9, 4.5, 2.9, 1.1]] },
-    { n: 'pawilonGora', h: 44, k: [[20.9, 3.55, 2.8, 1.15]] },
-    { n: 'fontanna', h: 46, k: [[19.6, 12.5, 2.5, 1.15], [23.8, 12.55, 3.0, 1.15]] },
-    { n: 'poleFontanna', h: 40, k: [[15.6, 11.4, 1.3, 1.0]] },
-    { n: 'obserwatorium', h: 50, k: [[30.6, 11.6, 2.6, 1.1], [35.3, 11.55, 3.2, 1.15]] },
-    { n: 'pawilonDol', h: 48, k: [[12.3, 19.5, 3.2, 1.15]] },
-    { n: 'rotunda', h: 48, k: [[32.5, 19.55, 3.2, 1.15]] },
-    { n: 'wodospad', h: 52, k: [[37, 17.5, 2.4, 1.15]] }
+    // Ogród ze szklarnią i koralowym drzewem (lewy górny róg, bez ulicy)
+    { n: 'ogrod', h: 24, k: [[3.0, 5.3, 2.9, 1.45], [7.2, 5.4, 2.6, 1.35], [9.7, 5.7, 1.2, 1.0], [5.5, 4.2, 3.0, 1.1]] },
+    // Zachód: latarnia morska, brama, świątynia – kształt litery C wokół zatoki od wschodu; zatoka od zachodu pod latarnią
+    { n: 'zachod', h: 26, k: [[3.6, 10.7, 3.6, 1.4], [7.8, 11.0, 1.7, 1.3], [9.9, 12.4, 1.7, 1.4], [11.7, 9.5, 1.4, 1.1],
+      [13.4, 8.9, 1.4, 1.4], [13.5, 11.6, 1.15, 2.6], [15.4, 11.5, 0.8, 0.95], [8.5, 13.0, 2.4, 1.3], [10.0, 14.6, 4.3, 1.1],
+      [6.5, 17.0, 1.3, 2.8], [3.2, 18.4, 3.4, 2.3], [3.0, 20.6, 3.0, 1.6], [0.2, 19.5, 1.6, 1.2], [8.6, 17.9, 1.5, 1.4],
+      [12.6, 19.6, 3.3, 1.3], [9.0, 19.8, 1.8, 1.2]] },
+    // Środek: plac z fontanną i pętla długiej ulicy między dwoma mostami
+    { n: 'srodek', h: 24, k: [[22.2, 12.3, 4.4, 1.4], [25.2, 12.8, 1.4, 1.0], [18.9, 13.0, 1.1, 1.1], [17.4, 14.6, 1.3, 1.2],
+      [17.6, 17.0, 1.25, 2.8], [19.7, 16.4, 1.3, 1.2], [19.2, 19.5, 2.1, 1.15], [22.0, 17.6, 2.4, 1.1], [21.0, 15.0, 2.3, 1.5]] },
+    // Wschód: długa prosta ulica, obserwatorium, rotunda i posąg – zatoka od wschodu między nimi
+    { n: 'wschod', h: 26, k: [[27.5, 8.0, 1.2, 1.6], [27.5, 11.0, 1.2, 1.8], [27.5, 14.0, 1.2, 1.8], [27.5, 17.0, 1.2, 1.8],
+      [29.4, 15.2, 1.3, 1.4], [26.3, 12.6, 1.0, 1.0], [25.4, 19.5, 2.7, 1.15], [24.7, 17.6, 1.1, 1.1], [33.6, 11.6, 5.0, 1.4], [32.8, 19.7, 3.2, 1.3],
+      [37.2, 17.6, 2.5, 1.2], [30.0, 18.5, 1.6, 1.4]] },
+    // Góra: akwedukt, kaplica, górna ulica i pałac
+    { n: 'gora', h: 24, k: [[17.5, 8.6, 4.2, 1.1], [24.4, 6.6, 3.6, 1.1], [16.2, 5.8, 2.9, 1.6], [14.6, 6.8, 1.1, 0.9],
+      [21.4, 4.6, 2.1, 1.5], [24.6, 4.6, 1.3, 1.2], [23.6, 8.5, 1.2, 1.0], [29.0, 4.4, 1.7, 1.3], [31.4, 6.6, 4.0, 1.1],
+      [35.6, 4.3, 4.7, 3.0], [31.4, 8.2, 1.4, 1.0], [18.8, 6.6, 1.2, 1.0], [21.6, 7.6, 1.2, 1.3]] }
   ],
   // wodospady: [x, y na wierzchu wyspy (szukamy krawędzi w dół), szerokość px] – spadają z wysp do wody
   wodospady: [[9.3, 5, 16], [37.6, 6, 18], [38.6, 17, 16], [4.6, 10.5, 12]],

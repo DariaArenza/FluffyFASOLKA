@@ -175,7 +175,7 @@ function rysujZwisy(c, W) {
 
 // Mech i glony na brzegach wysp: zielone kożuchy na krawędzi wierzchu, które spływają po urwisku –
 // najczęściej na rogach (boki i przód wyspy). Przycięte do wyspy z urwiskiem, więc nie wiszą w wodzie.
-const WYSPY_DROGI = ['brama', 'srodekLewo', 'gornaUlica', 'srodekDol', 'prawa'];   // wyspy pod ulicą (bez budynków)
+const WYSPY_DROGI = [];   // dzielnice, na których mech rzadziej (12b D: wszystkie mają budynki – puste)
 const MECH_KOL = ['#34596A', '#43707A', '#56868A', '#7FA9A4'];   // przygaszony szaro-turkusowy (12b, krok A)
 function rysujMech(c, W) {
   const h = W.w.h, obszar = new Path2D();
@@ -186,11 +186,11 @@ function rysujMech(c, W) {
     if (drogowa && losZ(ki * 5.3 + W.x0) < 0.75) return;   // pod ulicą mech tylko miejscami
     for (let i = 0; i < 9; i++) {
       const n = ki * 17 + i + W.x0, a = (i / 9 + losZ(n) * 0.1) * Math.PI * 2;
-      if (Math.sin(a) < -0.25 || Math.abs(Math.cos(a)) < 0.5 || losZ(n * 3.9) < 0.55) continue;   // tylko rogi, rzadko
+      if (Math.sin(a) < -0.25 || Math.abs(Math.cos(a)) < 0.5 || losZ(n * 3.9) < 0.8) continue;   // tylko rogi, rzadko (12b D: niskie urwiska – mniej mchu)
       const x = (k[0] + Math.cos(a) * k[2]) * T, y0 = (k[1] + Math.sin(a) * k[3]) * T;
       // brzeg: idź w dół od środka owalu, aż skończy się wierzch
       let y = y0 - 12; while (_pomW.isPointInPath(W.P, x, y + 2) && y < y0 + 40) y += 2;
-      if (!_pomW.isPointInPath(W.P, x, y - 6) || przyWodospadzie(MAPA, x, y, 16) || przyMoscie(MAPA, x, y, 20)) continue;
+      if (_pomW.isPointInPath(W.P, x, y + 2) || !_pomW.isPointInPath(W.P, x, y - 6) || przyWodospadzie(MAPA, x, y, 16) || przyMoscie(MAPA, x, y, 20)) continue;
       const sz = 16 + losZ(n * 2.2) * 22, sp = Math.min(h - 4, 12 + losZ(n * 5.7) * 26);
       // spływ po urwisku: zaokrąglone języki coraz krótsze ku bokom
       for (let j = -3; j <= 3; j++) {

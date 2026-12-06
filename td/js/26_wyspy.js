@@ -18,16 +18,67 @@ function owalSkalny(P, k, n) {
   P.closePath();
 }
 
+// Dzielnice (12b, krok D): każda to miękka plama z sumy „kropli” k = [środek x, środek y, promień x, promień y]
+// w polach (pole siły jak metakule), z = zatoczki (kropie odejmowane). Brzeg = poziomica 0,5 pola, wygładzona –
+// łagodne linie brzegu, zatoczki i przewężenia zamiast sumy owali. Kropla sama ma brzeg mniej więcej na swoim owalu.
+function poleDzielnicy(w, i, x, y) {
+  let f = 0;
+  for (const k of w.k) { const q = ((x - k[0]) / k[2]) ** 2 + ((y - k[1]) / k[3]) ** 2; if (q < 9) f += Math.exp(-0.693 * q * q); }
+  for (const k of w.z || []) { const q = ((x - k[0]) / k[2]) ** 2 + ((y - k[1]) / k[3]) ** 2; if (q < 9) f -= 1.2 * Math.exp(-0.693 * q * q); }
+  return f - 0.5 + 0.06 * Math.sin(x * 1.7 + i * 2.1) * Math.sin(y * 2.3 + i);   // lekka falistość brzegu
+}
+// poziomica pola (marching squares co 8 px) → zamknięte pętle → wygładzanie Chaikina → Path2D
+function obrysDzielnicy(w, i) {
+  const s = 0.25, x0 = -2, y0 = -2, NX = Math.ceil((MAPA.dane.W + 4) / s) + 1, NY = Math.ceil((MAPA.dane.H + 4) / s) + 1;
+  const v = new Float32Array(NX * NY);
+  for (let j = 0; j < NY; j++) for (let k = 0; k < NX; k++)
+    v[j * NX + k] = (k && j && k < NX - 1 && j < NY - 1) ? poleDzielnicy(w, i, x0 + k * s, y0 + j * s) : -1;
+  const pkt = {}, sas = {};
+  const kraw = (k, j, pion) => {   // punkt przecięcia poziomicy z krawędzią siatki (id krawędzi)
+    const id = (pion ? NX * NY : 0) + j * NX + k;
+    if (!pkt[id]) {
+      const a = v[j * NX + k], b = pion ? v[(j + 1) * NX + k] : v[j * NX + k + 1], t = a / (a - b);
+      pkt[id] = [(x0 + (k + (pion ? 0 : t)) * s) * T, (y0 + (j + (pion ? t : 0)) * s) * T];
+    }
+    return id;
+  };
+  const lacz = (a, b) => { (sas[a] = sas[a] || []).push(b); (sas[b] = sas[b] || []).push(a); };
+  for (let j = 0; j < NY - 1; j++) for (let k = 0; k < NX - 1; k++) {
+    const A = v[j * NX + k] > 0, B = v[j * NX + k + 1] > 0, C = v[(j + 1) * NX + k + 1] > 0, D = v[(j + 1) * NX + k] > 0;
+    const e = [];
+    if (A !== B) e.push(kraw(k, j, 0));          // góra
+    if (B !== C) e.push(kraw(k + 1, j, 1));      // prawo
+    if (C !== D) e.push(kraw(k, j + 1, 0));      // dół
+    if (D !== A) e.push(kraw(k, j, 1));          // lewo
+    if (e.length === 2) lacz(e[0], e[1]);
+    else if (e.length === 4) {                   // siodło: odcinamy narożniki inne niż środek komórki
+      const sr = (v[j * NX + k] + v[j * NX + k + 1] + v[(j + 1) * NX + k + 1] + v[(j + 1) * NX + k]) > 0;
+      if (B !== sr) { lacz(e[0], e[1]); lacz(e[2], e[3]); } else { lacz(e[3], e[0]); lacz(e[1], e[2]); }
+    }
+  }
+  const P = new Path2D(), byl = new Set(), petle = [];
+  for (const st in sas) {
+    if (byl.has(st)) continue;
+    const L = []; let a = st, pop = null;
+    while (a !== undefined && !byl.has(a)) { byl.add(a); L.push(pkt[a]); const n = sas[a].map(String).find(q => q !== pop && !byl.has(q)); pop = a; a = n; }
+    let pole = 0; for (let q = 0; q < L.length; q++) { const p1 = L[q], p2 = L[(q + 1) % L.length]; pole += p1[0] * p2[1] - p2[0] * p1[1]; }
+    if (Math.abs(pole) < 2 * 600) continue;     // okruchy pomijamy
+    if (pole < 0) L.reverse();                   // jeden kierunek – suma lądów (nonzero) bez dziur
+    let G = L;
+    for (let r = 0; r < 2; r++) { const N = []; for (let q = 0; q < G.length; q++) { const p1 = G[q], p2 = G[(q + 1) % G.length];
+      N.push([p1[0] * 0.75 + p2[0] * 0.25, p1[1] * 0.75 + p2[1] * 0.25], [p1[0] * 0.25 + p2[0] * 0.75, p1[1] * 0.25 + p2[1] * 0.75]); } G = N; }
+    G.forEach((p, q) => q ? P.lineTo(p[0], p[1]) : P.moveTo(p[0], p[1])); P.closePath();
+    petle.push(G);
+  }
+  const wsz = petle.flat();
+  return { P, x0: Math.min(...wsz.map(p => p[0])) - 8, x1: Math.max(...wsz.map(p => p[0])) + 8,
+    gora: Math.min(...wsz.map(p => p[1])), dol: Math.max(...wsz.map(p => p[1])) };
+}
+
 // Buduje wyspy (WYSPY) i zwraca LAD – sumę wszystkich wysp (do sprawdzania, czy punkt jest na lądzie).
 function zbudujLad(M) {
   const L = new Path2D();
-  WYSPY = M.dane.wyspy.map((w, i) => {
-    const P = new Path2D();
-    w.k.forEach((k, j) => owalSkalny(P, k, i * 7 + j));
-    L.addPath(P);
-    return { w, P, x0: Math.min(...w.k.map(k => k[0] - k[2])) * T - 8, x1: Math.max(...w.k.map(k => k[0] + k[2])) * T + 8,
-      dol: Math.max(...w.k.map(k => k[1] + k[3])) * T };
-  });
+  WYSPY = M.dane.wyspy.map((w, i) => { const o = obrysDzielnicy(w, i); L.addPath(o.P); return { w, ...o }; });
   return L;
 }
 
@@ -47,6 +98,7 @@ function naLadzieXY(x, y) {
 function rysujWyspy(c, M) {
   WODOSPADY = [];
   const lista = WYSPY.slice().sort((a, b) => a.dol - b.dol);
+  for (const W of lista) rysujPlycizne(c, W);   // najpierw płycizny wszystkich dzielnic – leżą na wodzie, pod skałą
   for (const W of lista) {
     rysujWyspe(c, W);
     rysujMech(c, W);
@@ -62,6 +114,15 @@ function rysujWyspy(c, M) {
   }
 }
 
+// Jasna turkusowa płycizna wokół brzegu (na poziomie wody, czyli pod dołem urwiska): szeroka mgiełka + węższy jasny pas.
+function rysujPlycizne(c, W) {
+  const B = przesun(W.P, W.w.h);
+  c.save(); c.lineJoin = 'round';
+  c.filter = 'blur(14px)'; c.fillStyle = c.strokeStyle = 'rgba(80,200,210,0.20)'; c.lineWidth = 50; c.stroke(B); c.fill(B);
+  c.filter = 'blur(6px)'; c.fillStyle = c.strokeStyle = 'rgba(150,235,228,0.22)'; c.lineWidth = 20; c.stroke(B); c.fill(B);
+  c.restore();
+}
+
 // Przestrzenność: wyspy dalej (wyżej na mapie) giną we mgle w kolorze wody, te z przodu zostają nasycone.
 // Mgła tylko na skale (wierzch + urwisko) – budynki i ulica rysowane później zostają wyraźne.
 function mglaWyspy(c, W, M) {
@@ -71,43 +132,29 @@ function mglaWyspy(c, W, M) {
   c.fillStyle = `rgba(120,196,232,${(0.2 * t).toFixed(3)})`; c.fill(bryla);
 }
 
+// Niskie urwisko (ok. połowa dawnego): u góry fiolet skały, ku dołowi przechodzi w kolor płycizny –
+// skała „tonie” w wodzie zamiast kończyć się twardą krawędzią. Faktura: kilka cienkich warstw skały.
 function rysujWyspe(c, W) {
   const P = W.P, h = W.w.h;
-  // turkusowa łuna, cień i jasna linia wody u stóp urwiska
-  c.save(); c.filter = 'blur(9px)';
-  c.fillStyle = 'rgba(70,225,235,0.34)'; c.fill(przesun(P, h + 6));
-  c.restore();
-  c.fillStyle = 'rgba(8,18,50,0.35)'; c.fill(przesun(P, h + 2));
-  c.strokeStyle = 'rgba(150,245,250,0.32)'; c.lineWidth = 1.5; c.stroke(przesun(P, h + 5));
-  // urwisko: warstwy coraz jaśniejsze ku górze
+  // urwisko: warstwy od dołu (turkus wody) przez fiolet do ciemniejszego fioletu tuż pod brzegiem
   for (let dy = h; dy >= 2; dy -= 2) {
-    const t = dy / h;
-    c.fillStyle = `rgb(${lerp(86, 32, t) | 0},${lerp(70, 26, t) | 0},${lerp(168, 84, t) | 0})`;
+    const t = dy / h, u = clamp((t - 0.5) / 0.5, 0, 1);     // u: 0 w górnej połowie, 1 na samym dole
+    const r = lerp(lerp(96, 74, t), 78, u), g = lerp(lerp(82, 66, t), 170, u), b = lerp(lerp(178, 150, t), 196, u);
+    c.fillStyle = `rgb(${r | 0},${g | 0},${b | 0})`;
     c.fill(przesun(P, dy));
   }
-  // faktura: poziome warstwy skały z szerokimi, zaokrąglonymi głazami (cegiełkowo przesunięte rzędy) –
-  // bez szczelin przez całą wysokość, żeby urwisko nie było „w pionowe paski”
-  c.save();
-  const sciana = new Path2D(); for (let dy = 2; dy <= h; dy += 3) sciana.addPath(P, { a: 1, b: 0, c: 0, d: 1, e: 0, f: dy });
-  c.clip(sciana);
-  const y0 = W.dol - Math.max(...W.w.k.map(k => k[3] * 2)) * T - 4, yk = W.dol + h + 6;
-  for (let yy = y0, m = 0; yy < yk; m++) {
-    const bh = 13 + losZ(m * 3.1 + W.x0) * 7;
-    for (let x = W.x0 - losZ(m * 1.7 + W.x0) * 40, n = 0; x < W.x1; n++) {
-      const bw = 34 + losZ(n * 2.3 + m * 5.7 + W.x0) * 40, r = losZ(n * 3.7 + m * 1.3 + W.x0);
-      c.fillStyle = r > 0.66 ? 'rgba(150,132,232,0.07)' : r < 0.3 ? 'rgba(16,10,56,0.1)' : 'rgba(70,56,150,0.05)';
-      rr(c, x + 2, yy + 1.5, bw - 4, bh - 3, 6); c.fill();
-      c.fillStyle = 'rgba(185,172,250,0.09)'; rr(c, x + 6, yy + 2, bw - 12, 2, 1); c.fill();      // jasny daszek głazu
-      c.fillStyle = 'rgba(12,8,44,0.1)'; rr(c, x + 4, yy + bh - 4.5, bw - 8, 2.5, 1); c.fill();  // cień pod głazem
-      x += bw;
-    }
-    yy += bh;
+  const sciana = new Path2D(); for (let dy = 2; dy <= h; dy += 3) sciana.addPath(przesun(P, dy));
+  c.save(); c.clip(sciana);
+  // delikatne warstwy skały – cienkie linie równoległe do brzegu (jaśniejsza nad ciemniejszą)
+  c.lineWidth = 1;
+  for (const [f, kol] of [[0.28, 'rgba(200,190,255,0.16)'], [0.3, 'rgba(30,20,90,0.12)'], [0.55, 'rgba(200,190,255,0.10)'], [0.57, 'rgba(30,20,90,0.08)']]) {
+    c.strokeStyle = kol; c.stroke(przesun(P, h * f));
   }
-  // dół urwiska ciemniejszy (głębia przy wodzie)
-  const gd = c.createLinearGradient(0, W.dol, 0, W.dol + h);
-  gd.addColorStop(0, 'rgba(10,8,40,0)'); gd.addColorStop(1, 'rgba(10,8,40,0.35)');
-  c.fillStyle = gd; c.fillRect(W.x0, W.dol - 2 * T, W.x1 - W.x0, h + 2 * T + 6);
+  // rozmycie u dołu: miękka turkusowa mgiełka na styku z wodą
+  c.filter = 'blur(4px)'; c.strokeStyle = 'rgba(150,235,232,0.32)'; c.lineWidth = 8; c.stroke(przesun(P, h));
   c.restore();
+  // linia wody (piana) tuż pod urwiskiem, rozmyta
+  c.save(); c.filter = 'blur(2px)'; c.strokeStyle = 'rgba(200,255,250,0.28)'; c.lineWidth = 2; c.stroke(przesun(P, h + 3)); c.restore();
   // wierzch: jasny brzeg (krawędź skały) i jednolity fiolet w środku, delikatnie jaśniejsze plamy
   c.fillStyle = '#8A7BD2'; c.fill(P);
   c.save(); c.clip(P); c.clip(przesun(P, 3));
@@ -117,7 +164,7 @@ function rysujWyspe(c, W) {
   c.save(); c.clip(P);
   const brzeg = new Path2D(); brzeg.addPath(P); brzeg.addPath(przesun(P, 5));
   c.fillStyle = 'rgba(196,184,250,0.6)'; c.fill(brzeg, 'evenodd');
-  const gw = c.createLinearGradient(0, W.dol - Math.max(...W.w.k.map(k => k[3] * 2)) * T, 0, W.dol);
+  const gw = c.createLinearGradient(0, W.gora, 0, W.dol);
   gw.addColorStop(0, 'rgba(200,190,255,0.16)'); gw.addColorStop(1, 'rgba(40,24,110,0.1)');
   c.fillStyle = gw; c.fill(P);
   c.restore();
