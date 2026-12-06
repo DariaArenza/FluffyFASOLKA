@@ -8,7 +8,7 @@ Stan na 6.12.2026. Nazwa gry: **do ustalenia** (szczegóły w pliku txt od użyt
 - Jedyny wyjątek, do potwierdzenia: karta-link w zakładce „🧪 Beta” Fasolki, która otwiera nową stronę.
 - Skiny myszki: nowa gra może tylko **odczytywać** zapis Fasolki (ten sam adres = wspólny localStorage w telefonie), żeby wiedzieć, jaki skin i czapkę ma gracz. Nigdy go nie zapisuje. Rysunki skinów są skopiowane do plików nowej gry.
 - Ekran poziomy (telefon trzymany poziomo). Widok 3/4 jak w obecnej Twierdzy.
-- Osobny zapis postępu: stara Twierdza nie wpływa na nowy tryb. Wspólne są tylko skiny, czapki i monety (do potwierdzenia).
+- Osobny zapis postępu: stara Twierdza nie wpływa na nowy tryb. Monety: osobne czy wspólne z Fasolką? Wspólne wymagałyby zapisu do danych Fasolki (do decyzji).
 - Wszystkie wieże są nowe.
 - Kampania na mapie świata podzielonej na lokacje. **Każda lokacja ma własny zestaw wież** (np. w podwodnym mieście wieże podwodne, a po wielu mapach w nowej krainie nowe wieże). To ma budzić ciekawość, co będzie dalej.
 - Pierwsza lokacja: podwodna, ale nowa, np. Miasto Syren, a nie obecne 6 map.
