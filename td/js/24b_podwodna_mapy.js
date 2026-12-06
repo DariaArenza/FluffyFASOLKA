@@ -94,11 +94,12 @@ const TD_LEVELS = [
         { t: "daisies", x: 72, y: 272, s: 0.8 },
         { t: "daisies", x: 58, y: 316, s: 0.9, L: 1 },
         { t: "daisies", x: 104, y: 313, s: 0.7, v: 1, L: 1 },
-        // B – wyspa z zawijasem 1: duża sakura po lewej od pętli, wiatraczek na lewym brzegu, łubiny przy krawędzi
+        // B – wyspa z zawijasem 1: duża sakura po lewej od pętli, wiatraczek na lewym brzegu, łubiny przy krawędzi.
+        // Sakura, krzak i łubiny przy pętli – L: 1 (przed drogą): stoją bliżej niż ukos pętli za nimi, więc korona zasłania drogę
         { t: "bush", x: 172, y: 130, s: 0.7 },
-        { t: "bush", x: 244, y: 131, s: 0.75, v: 1 },
-        { t: "sakura", x: 208, y: 133, s: 1.25 },
-        { t: "lupin", x: 236, y: 134, s: 0.75, v: 2 },
+        { t: "bush", x: 244, y: 131, s: 0.75, v: 1, L: 1 },
+        { t: "sakura", x: 208, y: 133, s: 1.25, L: 1 },
+        { t: "lupin", x: 236, y: 134, s: 0.75, v: 2, L: 1 },
         { t: "pinwheel", x: 110, y: 132, s: 0.9 },
         { t: "lupin", x: 116, y: 170, s: 0.8 },
         { t: "daisies", x: 190, y: 178, s: 0.8, L: 1 },
