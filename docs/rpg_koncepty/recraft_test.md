@@ -37,6 +37,18 @@ Brave but sweet, cozy fantasy RPG game character, plain light background.
 - Poprawka v3 (za darmo, w kodzie): szara obręcz naparstka wchodziła na ucho – zamaskowana kształtem ucha. Plik: `bruno_v3.svg`.
 - Pobieranie: środowisko ma dopuszczone img.recraft.ai i mcp.recraft.ai, więc SVG można ściągać bez eksportu w aplikacji (eksport kosztuje kredyty).
 
+- Ręczna łatka ucha w SVG wyszła źle (widoczne szwy) – NIE poprawiać gotowych obrazków ręcznie, tylko generować od nowa.
+- Uwagi użytkowniczki do v3: (1) ucho – naparstek na nie zachodzi, (2) ręka trzymająca tarczę zlewa się z ciałem (ten sam brąz).
+
+## Prompt na jutro (Bruno v4, 2–3 warianty)
+Cute anthropomorphic brown mouse defender standing on two legs, full body, side 3/4 view facing right.
+Warm brown fur, pink ears, nose, paws and long tail, calm black eye, no whiskers.
+Both big round ears fully visible and in front, nothing overlapping them. A small silver sewing thimble
+sits on top of the head between the ears as a helmet: rounded metal cylinder with rows of small dimples, no brim.
+Green scarf, leather belt with gold buckle. His arm holding a large round silver pot lid shield is clearly
+separated from the body: the arm is held away from the torso with a visible gap and a darker brown shade,
+so its silhouette reads clearly. Brave but sweet, cozy fantasy RPG game character, plain light background.
+
 ## Ustalenie: tylko plan darmowy
 Użytkowniczka (6.12): nic nie kupujemy w Recrafcie, działamy na free do odwołania.
 
