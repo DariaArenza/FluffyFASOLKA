@@ -116,9 +116,26 @@ function muszlaPlaska(c, x, y, kol) {   // malutka muszelka leżąca na dnie pł
 const PLACYK = { szklarnia: 1, latarniaMorska: 1.1, luk: 1, kaplica: 1, fontanna: 1.25, targ: 1, obserwatorium: 1,
   swiatynia: 1, kramik: 0.95, rotunda: 1.05, ruiny: 0.85, posagKamien: 0.8, drzewoKoral: 0.7 };
 let RABATY = [];   // [x, y] – dla sprawdz_uklad.js
+let MUSZLE_PLACYKOW = [];   // [x, y, skala, kolor dzielnicy, nr dekoracji] – mozaiki z muszlą przed budynkami (12d, N)
+// Rysowane po budynkach (koniec rysujDekoracjeWarstwa), żeby cień budynku ich nie przygasił – dlatego tuż poniżej
+// prawdziwego obrysu budynku i tylko tam, gdzie nie zachodzą na żaden inny rysunek, ulicę ani perłowe pole.
+function rysujMuszlePlacykow(c, M) {
+  const ob = obrysyDeko(M), m = M.dane;
+  for (const [x, y0, ms, ak, i] of MUSZLE_PLACYKOW) {
+    const wl = ob.find(o => o.i === i), my = Math.max(y0, wl ? wl.y1 + 10 * ms + 2 : y0);
+    const b = [x - 31 * ms, my - 10 * ms, x + 31 * ms, my + 12 * ms];
+    if (ob.some(o => o.i !== i && o.x1 > b[0] && o.x0 < b[2] && o.y1 > b[1] && o.y0 < b[3])) continue;
+    if (![[b[0], my], [b[2], my], [x, b[3]]].every(([px, py]) => _pomW.isPointInPath(LAD, px, py))) continue;
+    if (odlUlicy(M, x, my) < UL_SZER / 2 + 14 * ms || m.pola.some(p => Math.hypot((p[0] + 0.5) * T - x, (p[1] + 0.5) * T - my) < 30 + 20 * ms)) continue;
+    elipsa(c, x, my + 1.5, 31 * ms, 11.5 * ms, 'rgba(48,32,120,0.35)');
+    elipsa(c, x, my + 0.5, 30 * ms, 11 * ms, ak);
+    elipsa(c, x, my, 26 * ms, 9 * ms, '#F4F0FF');
+    c.save(); c.translate(x, my + 3.5 * ms); c.scale(1, 0.62); muszlaGodlo(c, 0, 0, ms * 2.4, '#FFFDF6', '#E0B868'); c.restore();
+  }
+}
 function rysujPlacyki(c, M) {
   const m = M.dane, ob = obrysyDeko(M);
-  RABATY = [];
+  RABATY = []; MUSZLE_PLACYKOW = [];
   const blisko = (x, y, zap) => odlUlicy(M, x, y) < UL_SZER / 2 + zap || m.pola.some(p => Math.hypot((p[0] + 0.5) * T - x, (p[1] + 0.5) * T - y) < 26 + zap);
   c.save(); c.clip(LAD);
   m.dekoracje.forEach((d, i) => {
@@ -145,14 +162,16 @@ function rysujPlacyki(c, M) {
     // placyk: cień brzegu, płyty, obwódka w kolorze dzielnicy, fugi w kręgach i promieniach
     elipsa(c, x, cy + 2.5, rx + 3, ry + 3, 'rgba(48,32,120,0.42)');
     elipsa(c, x, cy, rx + 1.5, ry + 1.5, ak);
-    elipsa(c, x, cy, rx - 1, ry - 1, '#B3A8E6');
+    elipsa(c, x, cy, rx - 1, ry - 1, '#CFC6F4');   // 12d (N): jaśniejsze płyty – placyk odcina się od wyspy
     const g = c.createRadialGradient(x - rx * 0.3, cy - ry * 0.4, 2, x, cy, rx);
-    g.addColorStop(0, 'rgba(236,230,255,0.45)'); g.addColorStop(1, 'rgba(236,230,255,0)');
+    g.addColorStop(0, 'rgba(250,246,255,0.6)'); g.addColorStop(1, 'rgba(250,246,255,0)');
     c.fillStyle = g; c.beginPath(); c.ellipse(x, cy, rx - 1, ry - 1, 0, 0, Math.PI * 2); c.fill();
-    c.strokeStyle = 'rgba(96,78,172,0.38)'; c.lineWidth = 1;
+    c.strokeStyle = 'rgba(110,92,186,0.3)'; c.lineWidth = 1;
     for (const f of [0.38, 0.7]) { c.beginPath(); c.ellipse(x, cy, rx * f, ry * f, 0, 0, Math.PI * 2); c.stroke(); }
     for (let k = 0; k < 12; k++) { const a = k / 12 * 6.283; c.beginPath(); c.moveTo(x + Math.cos(a) * rx * 0.38, cy + Math.sin(a) * ry * 0.38); c.lineTo(x + Math.cos(a) * (rx - 2), cy + Math.sin(a) * (ry - 2)); c.stroke(); }
     for (let k = 0; k < 16; k++) { const a = k / 16 * 6.283; kolo(c, x + Math.cos(a) * rx * 0.86, cy + Math.sin(a) * ry * 0.86, 1.1, akJ); }
+    // mozaika z muszlą na przedzie placyku – rysowana później (rysujMuszlePlacykow), nad cieniami rzucanymi
+    MUSZLE_PLACYKOW.push([x, cy + ry * 0.72, clamp(rx / 56, 0.5, 0.72), ak, i]);
     // rabaty z kwiatami po bokach placyku (płaskie, nie zasłaniają ścieżki ani budynków)
     for (const st of [-1, 1]) {
       const bx = x + st * (rx + 17), by = cy + 2;

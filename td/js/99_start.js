@@ -52,6 +52,7 @@ function rysuj() {
   rysujRefleksy(ctx, MAPA, kam.x, kam.y, VW, VH);
   rysujLune(ctx, MAPA);
   rysujOzywienie(ctx, MAPA, kam.x, kam.y, VW, VH);
+  rysujRuchomeOzdoby(ctx, kam.x, kam.y, VW, VH);
   rysujWodospadyRuch(ctx);
   rysujStrzalkiTrasy(ctx, MAPA);
   for (const z of MAPA.dane.zwrotnice) rysujZwrotnice(ctx, MAPA, z);

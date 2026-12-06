@@ -33,7 +33,8 @@ function przygotujWarstwe(M) {
   rysujWyspy(c, M);
   rysujAkcenty(c, M);
 
-  // 4. Brama przy wejściu wrogów
+  // 4. Brama przy wejściu wrogów (od tu sztandary i wiszące latarnie idą do warstwy ruchu – 29c)
+  zacznijZapisRuchu(c);
   rysujBrame(c, M);
   rysujPlacyki(c, M);          // placyki pod budynkami, ścieżki, rabaty (29b)
 
@@ -52,6 +53,7 @@ function przygotujWarstwe(M) {
 
   // 9. Pałac, dekoracje, pierwszy plan (21_rysuj_dekoracje.js)
   rysujDekoracjeWarstwa(c, M);
+  skonczZapisRuchu();
   rysujPierwszyPlan(c, M);
   rysujRamke(c, M);
   return c2;
@@ -274,17 +276,22 @@ function rysujWodospadyRuch(c) {
   }
 }
 
-// Złote strzałki płynące po aktualnej trasie – pokazują, dokąd pójdą wrogowie.
+// Strzałki płynące po aktualnej trasie – pokazują, dokąd pójdą wrogowie (12d, S: większe, kremowe ze złotym
+// brzegiem i cieniem, gęściej; przy początku i końcu trasy gasną). Ruch zostaje też przy CALM (to informacja).
 function rysujStrzalkiTrasy(c, M) {
-  const tr = aktualnaTrasa(M), dl = dlugoscTrasy(M, tr), krok = 70;
+  const tr = aktualnaTrasa(M), dl = dlugoscTrasy(M, tr), krok = 58;
   const off = (czas * 34) % krok;
-  c.fillStyle = 'rgba(215,145,45,0.6)';
+  const grot = () => { c.beginPath(); c.moveTo(8, 0); c.lineTo(-4.5, -8.5); c.lineTo(-1, 0); c.lineTo(-4.5, 8.5); c.closePath(); };
+  c.lineJoin = 'round';
   for (let s = off + 20; s < dl - 16; s += krok) {
     const p = punktNaTrasie(M, tr, s); if (!p) break;
-    c.save(); c.translate(p[0], p[1]); c.rotate(Math.atan2(p[3], p[2]));
-    c.beginPath(); c.moveTo(5, 0); c.lineTo(-3, -5.5); c.lineTo(-0.5, 0); c.lineTo(-3, 5.5); c.closePath(); c.fill();
+    c.save(); c.globalAlpha = clamp(Math.min(s - 20, dl - 16 - s) / 40, 0, 1) * 0.92;
+    c.translate(p[0], p[1]); c.rotate(Math.atan2(p[3], p[2]));
+    c.save(); c.translate(1.2, 2.2); c.fillStyle = 'rgba(40,24,90,0.45)'; grot(); c.fill(); c.restore();
+    c.fillStyle = '#FFF0C6'; c.strokeStyle = '#B8862C'; c.lineWidth = 1.6; grot(); c.fill(); c.stroke();
     c.restore();
   }
+  c.lineJoin = 'miter';
 }
 
 // Wir-zwrotnica: niebieski wir (widok 3/4) i strzałki: jasna do wybranej odnogi, szara do drugiej.

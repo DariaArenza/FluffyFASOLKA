@@ -1,5 +1,5 @@
 // Głębia mapy jak na wzorze (docs/ref_miasto_syren/mapa_wzor_wyspy.webp):
-// - niskie skały w wodzie między wyspami (dalszy plan, ciemniejsze i chłodniejsze),
+// - sylwetki raf w wodzie między wyspami (dalszy plan, płaskie, w chłodnym kolorze wody),
 // - świecące oczka wody i piana u stóp wodospadów,
 // - ramka z ciemnych sylwetek korali i wodorostów na brzegach mapy (pierwszy plan),
 // - głaz z kryształami przy ulicy (DEKO.skalaKrysztaly).
@@ -21,44 +21,51 @@ function przyWodospadzie(M, x, y, zap) {
   return M.dane.wodospady.some(w => Math.abs(x - w[0] * T) < zap + w[2] && y > w[1] * T - 20);
 }
 
-// Niskie skały w wodzie – rysowane przed wyspami, więc wyspy je zasłaniają (wyglądają na dalsze).
+// Rafy w wodzie (miejsca: SKALY_TLA) – rysowane przed wyspami, więc wyspy je zasłaniają (wyglądają na dalsze).
 function rysujSkalyTla(c, M) {
   SKALY_TLA = [];
   for (let gy = 40, j = 0; gy < M.wys - 30; gy += 30, j++) for (let gx = 20 + (j % 2) * 22, i = 0; gx < M.szer; gx += 44, i++) {
     const n = j * 61 + i, x = gx + (losZ(n) - 0.5) * 20, y = gy + (losZ(n + 5) - 0.5) * 12;
     if (losZ(n * 1.7) < 0.3) continue;
     const rx = 14 + losZ(n * 2.9) * 14, ry = rx * (0.4 + losZ(n * 4.3) * 0.12), h = 6 + losZ(n * 3.1) * 8;
-    const pkt = [[x, y], [x - rx * 0.8, y], [x + rx * 0.8, y], [x, y - ry], [x, y + ry + h], [x - rx * 0.6, y + ry + h], [x + rx * 0.6, y + ry + h]];
+    const pkt = [[x, y], [x - rx * 0.8, y], [x + rx * 0.8, y], [x, y - ry], [x, y + ry + h], [x - rx * 0.6, y + ry + h], [x + rx * 0.6, y + ry + h], [x, y - 30], [x - rx * 0.6, y - 24], [x + rx * 0.6, y - 24]];
     if (!pkt.every(p => p[0] > -6 && p[0] < M.szer + 6 && wWodzieXY(p[0], p[1]))) continue;
     if (przyMoscie(M, x, y, rx + 20) || przyWodospadzie(M, x, y, rx + 10)) continue;
     if (SKALY_TLA.some(q => Math.hypot(q.x - x, q.y - y) < 175)) continue;   // rzadko – ok. 10 skał, nie drugi rząd wysp
     SKALY_TLA.push({ x, y, rx, ry, h, n });
   }
   SKALY_TLA.sort((a, b) => a.y - b.y);
-  for (const s of SKALY_TLA) {
-    const P = new Path2D(); owalSkalny(P, [s.x / T, s.y / T, s.rx / T, s.ry / T], s.n);
-    c.save(); c.filter = 'blur(6px)'; c.fillStyle = 'rgba(70,215,230,0.22)'; c.fill(przesun(P, s.h + 4)); c.restore();
-    for (let dy = s.h; dy >= 2; dy -= 2) {
-      const t = dy / s.h;
-      c.fillStyle = `rgb(${lerp(50, 22, t) | 0},${lerp(58, 34, t) | 0},${lerp(124, 78, t) | 0})`;
-      c.fill(przesun(P, dy));
+  for (const s of SKALY_TLA) sylwetkaRafy(c, s);
+}
+
+// Sylwetka rafy (12d, L): płaski, przygaszony kopczyk z wachlarzami i rozgałęzionymi koralami – dalszy plan,
+// w jednym chłodnym kolorze wody (ciemniej niż woda, jaśniejszy brzeg od góry). Nie konkuruje z wyspami.
+const RAFA_KOL = '#17466F', RAFA_BRZEG = '#245E86';
+function sylwetkaRafy(c, s) {
+  const { x, y, rx, ry, n } = s, yb = y + ry * 0.6;
+  c.save(); c.filter = 'blur(5px)'; elipsa(c, x, yb + 3, rx * 1.15, ry * 0.9, 'rgba(70,215,230,0.12)'); c.restore();
+  const ksztalt = (kol, dx, dy) => {
+    c.fillStyle = kol; c.strokeStyle = kol; c.lineCap = 'round';
+    c.beginPath(); c.ellipse(x + dx, yb + dy, rx, ry * 0.75, 0, Math.PI, 0); c.lineTo(x + rx + dx, yb + dy + 2); c.lineTo(x - rx + dx, yb + dy + 2); c.fill();
+    const nb = 3 + (n % 3);
+    for (let k = 0; k < nb; k++) {
+      const u = k / (nb - 1) - 0.5, bx = x + u * rx * 1.3 + dx, by = yb - ry * 0.5 * (1 - Math.abs(u)) + dy;
+      const hh = (10 + losZ(n * 3.3 + k) * 14) * (1 - Math.abs(u) * 0.7);
+      if ((n + k) % 2) {   // wachlarz na krótkiej nóżce
+        c.lineWidth = 2.4; c.beginPath(); c.moveTo(bx, by); c.lineTo(bx, by - hh * 0.4); c.stroke();
+        c.beginPath(); c.ellipse(bx, by - hh * 0.62, hh * 0.42, hh * 0.38, 0, Math.PI * 0.95, Math.PI * 2.05); c.closePath(); c.fill();
+      } else {               // koral rozgałęziony
+        const ga = (sx, sy, a, d, w) => {
+          const ex = sx + Math.sin(a) * d, ey = sy - Math.cos(a) * d;
+          c.lineWidth = w; c.beginPath(); c.moveTo(sx, sy); c.lineTo(ex, ey); c.stroke();
+          if (w > 1.6) { ga(ex, ey, a - 0.5, d * 0.62, w * 0.7); ga(ex, ey, a + 0.45, d * 0.58, w * 0.7); }
+        };
+        ga(bx, by, (losZ(n + k * 7) - 0.5) * 0.4, hh * 0.5, 3.4);
+      }
     }
-    c.save(); c.clip(przesun(P, s.h));   // pionowe bloki
-    for (let x = s.x - s.rx, k = 0; x < s.x + s.rx; k++) { const bw = 10 + losZ(s.n + k) * 10; c.fillStyle = 'rgba(12,10,46,0.4)'; c.fillRect(x, s.y - s.ry, 1.3, s.ry * 2 + s.h + 4); x += bw; }
-    c.restore();
-    c.fillStyle = '#5F64AC'; c.fill(P);
-    c.save(); c.clip(P); c.clip(przesun(P, 2)); c.fillStyle = '#4A5096'; c.fill(przesun(P, -4)); c.restore();
-    // czasem przygaszony koral albo kępka wodorostów na wierzchu (stoi na skale)
-    const r = losZ(s.n * 6.1);
-    if (r < 0.3) rysujKoral(c, s.x, s.y + 1, s.n, 0.55, [['#3E8FA8', '#78C6D6'], ['#9A5C9E', '#C88AC8'], ['#B07A5A', '#D9A483']][s.n % 3]);
-    else if (r < 0.45) krysztal(c, s.x, s.y + 1, s.n);
-  }
-  // mgła: skały toną w wodzie (dalszy plan), więc nie konkurują z wyspami
-  for (const s of SKALY_TLA) {
-    const P = new Path2D(); owalSkalny(P, [s.x / T, s.y / T, s.rx / T, s.ry / T], s.n);
-    const Q = new Path2D(); for (let dy = 0; dy <= s.h; dy += 2) Q.addPath(P, { a: 1, b: 0, c: 0, d: 1, e: 0, f: dy });
-    c.fillStyle = 'rgba(22,78,118,0.5)'; c.fill(Q);
-  }
+  };
+  ksztalt(RAFA_BRZEG, -1, -1.2);   // jaśniejszy brzeg od strony światła (lewa-góra)
+  ksztalt(RAFA_KOL, 0, 0);
 }
 
 // Oczko świecącej wody i piana tam, gdzie wodospad wpada do wody (stała warstwa).

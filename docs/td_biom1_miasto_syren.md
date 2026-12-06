@@ -274,6 +274,7 @@ Osobna gra, zwykłe skrypty ładowane po kolei z `td/index.html` (jak w Fasolce)
 | `js/28_wzor_wysp.js` | ozdoby z wzoru wysp: `drzewoKoral`, `ruiny`, `kramik` (żagiel-markiza), `obserwatorium` (globus), `schodySkalne`, `glaz`, `krysztalD`; światła do `SWIATLA_DEKO` |
 | `js/29_glebia_wysp.js` | głębia mapy: dalekie sylwetki we mgle (`rysujWidokTla`), niskie skały w wodzie (`rysujSkalyTla`, `SKALY_TLA`), oczka i piana pod wodospadami (`rysujOczkoWodospadu`), mech i glony na brzegach wysp (`rysujMech`), zwisające wodorosty (`rysujZwisy`), ciemna ramka z sylwetek (`RAMKA1`, `rysujRamke`), `DEKO.skalaKrysztaly` |
 | `js/29b_ozywienie_mapy.js` | ożywienie mapy (12c): `rysujFakture` (plamy i kamyki na wierzchu wysp, kępki kwiatów), `rysujGlebiny` (ciemne głębiny z dala od lądu, miejsca `KELP_WODY`), `rysujPiasekPlycizny` (piasek, kamyki, muszelki na płyciźnie), `rysujPlacyki` (placyki pod budynkami z `PLACYK`, ścieżka z płyt do ulicy, rabaty `RABATY`), `AKCENT_DZIELNICY` (kolor akcentu dzielnicy), `rysujKregiSwiatla` (ciepłe kręgi pod latarniami); co klatkę `rysujWodorostyWody`, `rysujOzywienie` (plamy światła na lądzie, kolorowe rybki `RYBKI`, bąbelki z kryształów) – ruch wyłączony przy `CALM` |
+| `js/29c_ruch_ozdob.js` | sztandary i wiszące latarnie w ruchu (12d): przy pieczeniu warstwy (`zacznijZapisRuchu`/`skonczZapisRuchu` w `przygotujWarstwe`) `sztandarWiszacy` i `latarniaWisz` zapisują się jako obrazki do `RUCHOME` zamiast do warstwy; `rysujRuchomeOzdoby` co klatkę – sztandar faluje paskami, latarnia kołysze się na haku; przy `CALM` stoją |
 | `sprawdz_uklad.js` | skrypt sprawdzający układ: `node td/sprawdz_uklad.js` – dekoracje i pola na kamieniu, dekoracje nie nachodzą na siebie ani drobne ozdoby brzegu na nie (prawdziwe piksele rysunku: `obrysyDeko` w `21_rysuj_dekoracje.js`), nic na ulicy, ulica na lądzie/moście, pod mostami woda, skały tła w wodzie, ramka nic nie zasłania |
 | `js/30_kamera_hud.js` | kamera (przesuwanie w obu kierunkach, bezwładność), stuknięcia (zwrotnica, pole), mała minimapa w prawym dolnym rogu, HUD |
 | `js/31_budowanie.js` | `perly` (start 120), lista `wieze`, menu nad polem (`otworzMenu`, `stuknijMenu`, `rysujMenuBud`): budowa z wież mapy (`MAPA1.wieze`), ulepsz, sprzedaj (70%), zasięg wybranej wieży; `rysujWieze_wszystkie` (skala 1,25) |
@@ -335,4 +336,12 @@ Diagnoza: wszystko w jednym tonie (lawendowa ulica na lawendowej wyspie), gładk
 - **I** kolor akcentu dzielnicy: Ogród róż, Zachód złoto, Środek turkus, Wschód brzoskwinia, Góra perła – tylko w obwódkach placyków i kwiatach.
 - **J** ciepłe kręgi światła na ziemi pod latarniami, oknami i przed pałacem; delikatne wędrujące plamy światła z tafli na lądzie.
 - **K** kołyszące się wodorosty, 4 kolorowe rybki nad mapą, bąbelki z kryształów. `CALM` („Mniej ruchu”, `fasolka_calm`) wyłącza ruch.
+`node td/sprawdz_uklad.js` – OK.
+
+### 12d. Rafy, placyki z muszlą, strzałki, ruch (6.12.2026)
+Z listy pomysłów L–T wybrane L, N, S, P (reszta – M puste środki wysp, O mniej szumu na dole, Q mieszkańcy, R wodospady, T start i meta – czeka):
+- **L** skały w wodzie zamienione na płaskie sylwetki raf (`sylwetkaRafy` w `29_glebia_wysp.js`): kopczyk z wachlarzami i rozgałęzionymi koralami w jednym chłodnym kolorze wody, jaśniejszy brzeg od lewej-góry. Miejsca jak dotąd (`SKALY_TLA`), sprawdzane też 30 px w górę (korale).
+- **N** placyki jaśniejsze (#CFC6F4, mocniejszy połysk), a przed budynkiem mozaika z perłową muszlą na krążku w kolorze dzielnicy (`rysujMuszlePlacykow` w `29b` – rysowana po budynkach, tuż pod ich obrysem, żeby cień budynku jej nie gasił; pomijana, gdy zachodzi na inny rysunek, ulicę albo pole).
+- **S** strzałki trasy większe, kremowe ze złotym brzegiem i cieniem, co 58 px, gasną przy początku i końcu trasy (`rysujStrzalkiTrasy`).
+- **P** sztandary falują, wiszące latarnie kołyszą się (`29c_ruch_ozdob.js`); latarnie na mapie migoczą nieregularnie (`migot` w `21_rysuj_dekoracje.js`). Przy `CALM` bez ruchu.
 `node td/sprawdz_uklad.js` – OK.
