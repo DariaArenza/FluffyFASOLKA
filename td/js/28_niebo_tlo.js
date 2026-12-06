@@ -43,6 +43,8 @@ const SKY = {
   roadL: "#FFFAF0",
   roadT: ["#F1E8D7", "#F8F2E6", "#F2EADB"], // odcienie płyt
   chip: "#E2D5C0", // ukruszenia płyt
+  moss: "#A9C873", // mech w spoinach drogi
+  mossL: "#C6DE8E",
   stone: "#D3C6B0", // kamienny brzeg mostka
   stoneD: "#BCAE97",
   seam: "#E5D9C6",

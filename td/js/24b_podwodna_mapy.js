@@ -87,6 +87,11 @@ const TD_LEVELS = [
         { g: [["e", 92, 462, 66, 15], ["e", 140, 466, 20, 9]], face: 14, cone: 36 },
         { g: [["e", 186, 486, 18, 7]], face: 9, cone: 20, pal: 1 },
       ],
+      // kostka brukowa na drodze (28c – skySlabs): koła [x, y, promień] – oba zawijasy (droga kręci i krzyżuje się sama ze sobą)
+      cobble: [
+        [300, 76, 66],
+        [560, 386, 66],
+      ],
       // ozdoby (28e, 28f): t – rodzaj, x, y – punkt na ziemi, s – wariacja wielkości, v – wariant, m – lustro, L: 1 – przed drogą.
       // Sceny wg planu kompozycji (docs/td_podniebne_krolestwo.md, krok 3C). Kolejność = od tyłu do przodu.
       deco: [

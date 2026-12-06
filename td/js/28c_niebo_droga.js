@@ -55,53 +55,125 @@ function skyStroke(run, w, col, dy, cap) {
   run.forEach((s, i) => (i ? ctx.lineTo(s.x, s.y + (dy || 0)) : ctx.moveTo(s.x, s.y + (dy || 0))));
   ctx.stroke();
 }
-// Płyty drogi na kawałku: brzeg, wierzch, płyty w kilku odcieniach z ukruszonymi rogami, spoiny (na schodach stopnie)
+// Kawałek trasy przesunięty w bok o off (prostopadle do kierunku)
+function skyOffRun(run, off) {
+  return run.map((s) => ({ x: s.x - Math.sin(s.ang) * off, y: s.y + Math.cos(s.ang) * off, d: s.d, ang: s.ang }));
+}
+// Czy próbka trasy leży w strefie kostki brukowej (pole sky.cobble mapy: [x, y, promień])
+function skyCobOn(s) {
+  return (TD.L.sky.cobble || []).some(([x, y, r]) => Math.hypot(s.x - x, s.y - y) < r);
+}
+// Płyty drogi na kawałku: brzeg, wierzch, płyty na mijankę w dwóch pasach (odcienie, ukruszenia, mech w spoinach),
+// na schodach stopnie, w strefach sky.cobble kostka brukowa
 function skySlabs(run, cap) {
   skyStroke(run, 29, SKY.roadE, 1.5, cap);
   skyStroke(run, 24, SKY.road, 0, cap);
-  // odcienie płyt: co trzecia–czwarta płyta (18 px) jaśniejsza albo ciemniejsza
-  let tile = null;
+  const plain = skyRuns(run, (s) => s.k !== "s" && !skyCobOn(s)),
+    hash = (t, k) => ((t * 2654435761 + k * 40503) % 997) / 997;
+  // odcienie płyt: każdy pas osobno, płyty 18 px, prawy pas przesunięty o pół płyty
+  for (const part of plain)
+    for (const [lane, sh] of [[-1, 0], [1, 9]]) {
+      const half = skyOffRun(part, lane * 5.4);
+      let tile = null;
+      const flush = () => tile && tile.length > 1 && skyStroke(tile, 10, tile.col, 0, "butt");
+      for (const q of half) {
+        const t = Math.floor((q.d + sh) / 18),
+          h = hash(t, lane + 2);
+        if (h > 0.45) {
+          flush();
+          tile = null;
+          continue;
+        }
+        if (!tile || tile.t !== t) {
+          flush();
+          tile = [];
+          tile.t = t;
+          tile.col = SKY.roadT[Math.floor(h * 7) % 3];
+        }
+        tile.push(q);
+      }
+      flush();
+    }
+  // spoina wzdłuż środka drogi
+  for (const part of plain) if (part.length > 3) skyStroke(part, 1.1, SKY.seam, 0, "butt");
+  // spoiny poprzeczne – w każdym pasie co 18 px, na mijankę; ukruszenia rogów i mech w niektórych spoinach
   for (const s of run) {
-    const t = Math.floor(s.d / 18),
-      h = (t * 2654435761) % 997 / 997;
-    if (s.k === "s" || h > 0.3) {
-      if (tile && tile.length > 1) skyStroke(tile, 21, tile.col, 0, "butt");
-      tile = null;
-      continue;
-    }
-    if (!tile || tile.t !== t) {
-      if (tile && tile.length > 1) skyStroke(tile, 21, tile.col, 0, "butt");
-      tile = [];
-      tile.t = t;
-      tile.col = SKY.roadT[Math.floor(h * 7) % 3];
-    }
-    tile.push(s);
-  }
-  if (tile && tile.length > 1) skyStroke(tile, 21, tile.col, 0, "butt");
-  for (let i = 0; i < run.length; i += 5) {
-    const s = run[i],
-      c = Math.cos(s.ang + Math.PI / 2),
+    if (s.k === "s" || skyCobOn(s)) continue;
+    const c = Math.cos(s.ang + Math.PI / 2),
       n = Math.sin(s.ang + Math.PI / 2);
-    if (s.k === "s") {
-      if (i % 3) continue;
-      ctx.strokeStyle = SKY.roadE;
-      ctx.lineWidth = 2.2;
-    } else {
-      if (Math.round(s.d) % 18 > 2) continue;
+    for (const [lane, sh] of [[-1, 0], [1, 9]]) {
+      const dd = (Math.round(s.d) + sh) % 18;
+      if (dd > 2) continue;
+      const t = Math.round((s.d + sh) / 18),
+        a = lane < 0 ? -10.5 : 0.6,
+        b = lane < 0 ? -0.6 : 10.5;
       ctx.strokeStyle = SKY.seam;
-      ctx.lineWidth = 1.4;
-      // ukruszony róg płyty (co którąś spoinę, przy brzegu)
-      const h = (Math.round(s.d / 18) * 40503) % 101;
-      if (h < 30) {
-        const side = h < 15 ? 1 : -1;
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      ctx.moveTo(s.x + a * c, s.y + a * n);
+      ctx.lineTo(s.x + b * c, s.y + b * n);
+      ctx.stroke();
+      const h = hash(t, lane + 5);
+      if (h < 0.22) {
+        // ukruszony róg płyty przy brzegu
         ctx.fillStyle = SKY.chip;
-        ell(s.x + 8.5 * c * side + 2 * Math.cos(s.ang), s.y + 8.5 * n * side + 2 * Math.sin(s.ang), 2.2, 1.5);
+        ell(s.x + 8.8 * c * lane + 2 * Math.cos(s.ang), s.y + 8.8 * n * lane + 2 * Math.sin(s.ang), 2.2, 1.4);
+      } else if (h > 0.93) {
+        // kępka mchu w spoinie przy brzegu
+        const mx = s.x + 9.4 * c * lane,
+          my = s.y + 9.4 * n * lane;
+        ctx.fillStyle = SKY.moss;
+        ell(mx, my, 2.6, 1.6);
+        ell(mx + 1.8 * Math.cos(s.ang), my + 1.8 * Math.sin(s.ang) - 0.6, 1.7, 1.2);
+        ctx.fillStyle = SKY.mossL;
+        circ(mx - 0.6, my - 0.7, 0.9);
       }
     }
-    ctx.beginPath();
-    ctx.moveTo(s.x - 10.5 * c, s.y - 10.5 * n);
-    ctx.lineTo(s.x + 10.5 * c, s.y + 10.5 * n);
-    ctx.stroke();
+  }
+  // schody: stopnie co 8 px – cień pod krawędzią i jasna krawędź stopnia
+  for (const part of skyRuns(run, (s) => s.k === "s")) {
+    const c = Math.cos(part[0].ang + Math.PI / 2),
+      n = Math.sin(part[0].ang + Math.PI / 2);
+    for (const s of part) {
+      if (Math.round(s.d) % 8 > 2) continue;
+      for (const [dy, col, w] of [[1.6, SKY.roadE, 2.6], [-0.8, SKY.roadL, 1.4]]) {
+        ctx.strokeStyle = col;
+        ctx.lineWidth = w;
+        ctx.beginPath();
+        ctx.moveTo(s.x - 10.5 * c, s.y - 10.5 * n + dy);
+        ctx.lineTo(s.x + 10.5 * c, s.y + 10.5 * n + dy);
+        ctx.stroke();
+      }
+    }
+    // ciemniejsze boki schodów
+    for (const side of [-1, 1]) skyStroke(skyOffRun(part, side * 10.8), 1.8, SKY.roadE, 0, "butt");
+  }
+  // kostka brukowa: zaprawa (kolor spoin), rzędy kamyczków co 5,5 px, co drugi rząd przesunięty
+  for (const part of skyRuns(run, (s) => skyCobOn(s) && s.k !== "s")) {
+    skyStroke(part, 22, SKY.seam, 0, "butt");
+    let last = -99;
+    for (const s of part) {
+      if (s.d - last < 5.5) continue;
+      last = s.d;
+      const row = Math.round(s.d / 5.5),
+        off = row % 2 ? 2.6 : 0,
+        c = Math.cos(s.ang + Math.PI / 2),
+        n = Math.sin(s.ang + Math.PI / 2);
+      for (let k = -2; k <= 2; k++) {
+        const u = k * 5.2 + off;
+        if (Math.abs(u) > 9.6) continue;
+        const h = hash(row, k + 9);
+        ctx.fillStyle = h < 0.2 ? SKY.roadE : SKY.roadT[Math.floor(h * 11) % 3];
+        ctx.save();
+        ctx.translate(s.x + u * c, s.y + u * n);
+        ctx.rotate(s.ang);
+        rr(-2.3, -2.2, 4.6, 4.4, 1.5);
+        ctx.fill();
+        ctx.fillStyle = SKY.roadL;
+        ctx.fillRect(-1.6, -1.8, 2.2, 1);
+        ctx.restore();
+      }
+    }
   }
 }
 // Biała strzałka „>” na drodze (z cieniem w kolorze spoin)
