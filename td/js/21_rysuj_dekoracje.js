@@ -1,15 +1,15 @@
 // Dekoracje (jak na referencji: altany z posągami syren, domy z kopułami, targ, latarnie, korale, małże,
-// rozgwiazdy, sztandary z trójzębem), pałac z Konchą, brama wejścia, ciemny pierwszy plan i Fasolka
+// rozgwiazdy), pałac z Konchą, brama wejścia, ciemny pierwszy plan i Fasolka
 // (ta sama myszka co w grze Fasolka – bez zmian w wyglądzie). Płasko, bez grubych konturów.
 
 function rysujDekoracjeWarstwa(c, M) {
   rysujPalac(c, M);
   const lista = M.dane.dekoracje.map((d, i) => {
     const r = DEKO_ROZMIAR[d[0]];
-    return { r: d[0], x: (d[1] + 0.5 + (r[0] % 2 ? 0 : 0.5)) * T, y: (d[2] + 1) * T - 4, i };
+    return { r: d[0], x: (d[1] + 0.5 + (r[0] % 2 ? 0 : 0.5)) * T, y: (d[2] + 1) * T - 4, i, opt: d[3] };
   });
   lista.sort((a, b) => a.y - b.y);
-  for (const d of lista) { const f = DEKO[d.r]; if (f) f(c, d.x, d.y, d.i); }
+  for (const d of lista) { const f = DEKO[d.r]; if (f) f(c, d.x, d.y, d.i, d.opt); }
 }
 
 function cien(c, x, y, rx) { elipsa(c, x, y + 1, rx, rx * 0.28, 'rgba(20,10,60,0.38)'); }
@@ -23,20 +23,6 @@ function kopula(c, x, y, rx, ry) {
   c.fillStyle = 'rgba(255,255,255,0.3)'; c.beginPath(); c.ellipse(x - rx * 0.4, y - ry * 0.55, rx * 0.15, ry * 0.3, -0.5, 0, Math.PI * 2); c.fill();
   c.fillStyle = KOL.zloto; rr(c, x - rx - 2, y - 2, rx * 2 + 4, 4, 2); c.fill();
   c.fillRect(x - 1.5, y - ry - 9, 3, 10); kolo(c, x, y - ry - 10, 3.2, KOL.zloto);
-}
-
-// sylwetka syreny (posąg): lawendowy tułów, turkusowy ogon
-function syrena(c, x, y, s, kolOgon, kolCialo) {
-  c.save(); c.translate(x, y); c.scale(s, s);
-  c.fillStyle = kolOgon;
-  c.beginPath(); c.moveTo(-6, -22); c.quadraticCurveTo(-10, -6, 2, 0); c.quadraticCurveTo(10, 2, 14, -4);
-  c.lineTo(20, -10); c.lineTo(16, 0); c.lineTo(22, 4); c.lineTo(12, 4); c.quadraticCurveTo(-2, 8, -10, -4); c.quadraticCurveTo(-14, -14, -8, -22); c.fill();
-  c.fillStyle = kolCialo;
-  rr(c, -8, -40, 12, 20, 6); c.fill();
-  kolo(c, -2, -46, 6, kolCialo);
-  c.beginPath(); c.moveTo(-8, -50); c.quadraticCurveTo(-18, -40, -12, -26); c.lineTo(-6, -30); c.quadraticCurveTo(-10, -40, -2, -50); c.fill();
-  c.fillRect(2, -40, 3, 14); perla(c, 5, -26, 3.5);
-  c.restore();
 }
 
 const DEKO = {
@@ -104,16 +90,6 @@ const DEKO = {
     c.fillStyle = 'rgba(255,255,255,0.5)'; for (let k = 0; k < 5; k++) { const a = k / 5 * Math.PI * 2 - Math.PI / 2; kolo(c, Math.cos(a) * 5, Math.sin(a) * 5, 1, 'rgba(255,255,255,0.6)'); }
     c.restore();
   },
-  sztandar(c, x, y) {
-    cien(c, x, y, 7);
-    c.fillStyle = KOL.zlotoCiemne; c.fillRect(x - 2, y - 62, 4, 62); kolo(c, x, y - 64, 3.5, KOL.zloto);
-    c.fillStyle = KOL.zloto; c.fillRect(x - 2, y - 58, 26, 3);
-    c.fillStyle = '#6A4AB5'; c.beginPath(); c.moveTo(x + 2, y - 55); c.lineTo(x + 22, y - 55); c.lineTo(x + 22, y - 20); c.lineTo(x + 12, y - 27); c.lineTo(x + 2, y - 20); c.fill();
-    c.fillStyle = '#8667D0'; c.fillRect(x + 2, y - 55, 5, 32);
-    c.strokeStyle = KOL.zloto; c.lineWidth = 1.2; c.strokeRect(x + 4, y - 52, 16, 27);
-    c.lineWidth = 1.8; c.beginPath();
-    c.moveTo(x + 12, y - 30); c.lineTo(x + 12, y - 47); c.moveTo(x + 7, y - 46); c.lineTo(x + 7, y - 41); c.quadraticCurveTo(x + 12, y - 36, x + 17, y - 41); c.lineTo(x + 17, y - 46); c.stroke();
-  },
   beczka(c, x, y) {
     cien(c, x, y, 12);
     c.fillStyle = '#9B6640'; rr(c, x - 10, y - 24, 20, 24, 6); c.fill();
@@ -133,18 +109,12 @@ const DEKO = {
     c.fillStyle = '#A86C42'; c.beginPath(); c.ellipse(x, y - 16, 13, 7, 0, Math.PI, 0); c.fill();
     c.fillStyle = KOL.zloto; c.fillRect(x - 13, y - 17, 26, 2.5); c.fillRect(x - 2, y - 20, 4, 9); c.fillRect(x - 10, y - 16, 2.5, 16); c.fillRect(x + 7.5, y - 16, 2.5, 16);
     perla(c, x + 9, y - 22, 3); kolo(c, x - 6, y - 21, 2.2, '#FFE07A');
-  },
-  posag(c, x, y) {
-    cien(c, x, y, 14);
-    c.fillStyle = '#9C92DC'; rr(c, x - 12, y - 12, 24, 12, 3); c.fill();
-    c.fillStyle = '#D7D0F5'; rr(c, x - 13, y - 15, 26, 5, 2); c.fill();
-    syrena(c, x, y - 14, 0.85, '#A9A0DA', '#D7D0F5');
   }
 };
 const czas0 = 0;
 
-function rysujKoral(c, x, y, n, s) {
-  const pal = [['#F37DB5', '#FFB3D6'], ['#B07CE8', '#D6B6FF'], ['#FF9D6E', '#FFCBA8'], ['#E85FA0', '#FF9CCB']][Math.floor(losZ(n) * 4)];
+function rysujKoral(c, x, y, n, s, palWlasna) {
+  const pal = palWlasna || [['#F37DB5', '#FFB3D6'], ['#B07CE8', '#D6B6FF'], ['#FF9D6E', '#FFCBA8'], ['#E85FA0', '#FF9CCB']][Math.floor(losZ(n) * 4)];
   c.lineCap = 'round';
   const galaz = (x0, y0, a, d, gr, glb) => {
     const x1 = x0 + Math.cos(a) * d, y1 = y0 + Math.sin(a) * d;
@@ -222,6 +192,10 @@ function rysujSwiatla(c, M) {
   c.globalCompositeOperation = 'lighter';
   for (const d of m.dekoracje) if (d[0] === 'latarnia')
     poswiata(c, (d[1] + 0.5) * T, (d[2] + 1) * T - 56, 30, 'rgba(255,200,110,1)', 0.26 + 0.05 * Math.sin(czas * 3 + d[1]));
+    else if (SWIATLA_DEKO[d[0]]) {
+      const r = DEKO_ROZMIAR[d[0]], ax = (d[1] + 0.5 + (r[0] % 2 ? 0 : 0.5)) * T, ay = (d[2] + 1) * T - 4;
+      for (const [dx, dy, pr] of SWIATLA_DEKO[d[0]]) poswiata(c, ax + dx, ay + dy, pr, 'rgba(255,205,120,1)', 0.28 + 0.05 * Math.sin(czas * 3 + d[1] + dx));
+    }
   const sx = (m.skarbiec[0] + 0.5) * T, yd = (m.skarbiec[1] + 0.5) * T - 18;
   poswiata(c, sx, yd - 28, 50, 'rgba(255,205,120,1)', 0.3);
   poswiata(c, sx, yd - 82, 60 + 5 * Math.sin(czas * 2), 'rgba(230,180,255,1)', 0.3);
