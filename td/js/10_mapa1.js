@@ -42,27 +42,28 @@ const MAPA1 = {
     { n: 'srodekDol', h: 50, k: [...wzdluz([[16.2, 14], [17, 14], [17, 19], [19.6, 19]], 1.05), [19.1, 16.3, 1.3, 1.0], [22, 17.6, 2.4, 1.0]] },
     { n: 'prawa', h: 52, k: [...wzdluz([[23.3, 19], [27, 19], [27, 6.5]], 1.05), [24.6, 16.4, 1.5, 1.5], [28.9, 15.1, 1.3, 1.05]] },
     { n: 'palac', h: 48, k: [[35, 3.5, 5.5, 3.8], [31, 5.5, 3, 2], [31.2, 7.9, 1.8, 1.1], [29.8, 3.4, 2, 1.5]] },
-    // pod budynkami – przycięte do budynków
-    { n: 'szklarnia', h: 60, k: [[6, 4, 4.2, 2.4], [2.5, 3.3, 2.5, 2], [1.8, 4.6, 1.6, 1.1]] },
-    { n: 'latarnia', h: 54, k: [[3.3, 9.9, 3.4, 2.1]] },
-    { n: 'koral', h: 40, k: [[9, 10.4, 1.4, 1]] },
-    { n: 'akwedukt', h: 44, k: [[16.5, 3.8, 3.6, 1.9]] },
-    { n: 'pawilonGora', h: 44, k: [[21.5, 2.6, 3, 1.9]] },
-    { n: 'fontanna', h: 46, k: [[19.6, 12.1, 2.4, 1.3], [22.6, 12.2, 2.2, 1.3], [24.8, 12.3, 1.8, 1.3]] },
+    // pod budynkami – budynek na środku swojej wyspy, wyspa niewiele większa niż on (wąski pas z przodu i z tyłu);
+    // dekoracje jednej wyspy stoją w jednym rzędzie, więc wyspa jest niska (środek owalu tuż nad podstawą budynków)
+    { n: 'szklarnia', h: 52, k: [[3, 5.5, 2.8, 1.15], [7.3, 5.55, 3.1, 1.15]] },
+    { n: 'latarnia', h: 50, k: [[3.8, 10.55, 3.6, 1.15]] },
+    { n: 'koral', h: 40, k: [[8.5, 10.6, 1.1, 0.8]] },
+    { n: 'akwedukt', h: 44, k: [[15.9, 4.5, 2.9, 1.1]] },
+    { n: 'pawilonGora', h: 44, k: [[20.9, 3.55, 2.8, 1.15]] },
+    { n: 'fontanna', h: 46, k: [[19.6, 12.5, 2.5, 1.15], [23.8, 12.55, 3.0, 1.15]] },
     { n: 'poleFontanna', h: 40, k: [[15.6, 11.4, 1.3, 1.0]] },
-    { n: 'obserwatorium', h: 54, k: [[34.4, 10.9, 3.4, 2.1], [31.4, 11.3, 2.2, 1.6], [30.9, 12.5, 3.1, 1.15], [37, 11.6, 1.1, 0.8]] },
-    { n: 'pawilonDol', h: 50, k: [[12.6, 18.6, 3.2, 2.1], [14.3, 19.6, 1.0, 0.7]] },
-    { n: 'rotunda', h: 50, k: [[32.5, 18.5, 3.4, 2.2], [30.5, 19.4, 1.2, 0.9], [35.6, 17.8, 1.0, 0.8]] },
-    { n: 'wodospad', h: 56, k: [[37.8, 16.3, 2.3, 2.4]] }
+    { n: 'obserwatorium', h: 50, k: [[30.6, 11.6, 2.6, 1.1], [35.3, 11.55, 3.2, 1.15]] },
+    { n: 'pawilonDol', h: 48, k: [[12.3, 19.5, 3.2, 1.15]] },
+    { n: 'rotunda', h: 48, k: [[32.5, 19.55, 3.2, 1.15]] },
+    { n: 'wodospad', h: 52, k: [[37, 17.5, 2.4, 1.15]] }
   ],
   // wodospady: [x, y na wierzchu wyspy (szukamy krawędzi w dół), szerokość px] – spadają z wysp do wody
   wodospady: [[9.3, 5, 16], [37.6, 6, 18], [38.6, 17, 16], [4.6, 10.5, 12]],
   // duże budynki jak na wzorze, każdy na swojej wyspie; drobne akcenty na brzegach wysp dokłada rysujAkcenty
   dekoracje: [
     // wyspa ze szklarnią
-    ['drzewoKoral', 2, 4], ['szklarnia', 6, 5], ['koralDuzy', 8, 3],
+    ['drzewoKoral', 2, 5], ['szklarnia', 6, 5], ['koralDuzy', 8, 5],
     // wyspa z latarnią morską
-    ['latarniaMorska', 3, 10], ['sztandar', 5, 10, 'trojzab'], ['koral', 1, 10], ['beczka', 2, 10], ['kosz', 1, 9],
+    ['latarniaMorska', 3, 10], ['sztandar', 5, 10, 'trojzab'], ['koral', 1, 10], ['beczka', 2, 10], ['kosz', 6, 10],
     ['koral', 8, 10],
     // akwedukt i kaplica u góry
     ['luk', 16, 4], ['sztandar', 14, 4, 'trojzab'],
@@ -70,9 +71,9 @@ const MAPA1 = {
     // plac z fontanną i stragan
     ['lukBluszcz', 18, 12], ['fontanna', 21, 12], ['targ', 24, 12],
     // ruiny i obserwatorium
-    ['ruiny', 29, 12], ['obserwatorium', 34, 11], ['schodySkalne', 31, 12], ['latarniaKula', 37, 11],
+    ['ruiny', 29, 11], ['obserwatorium', 34, 11], ['schodySkalne', 31, 11], ['latarniaKula', 37, 11],
     // dół: świątynia, kramik, rotunda, posąg
-    ['swiatynia', 12, 19], ['latarnia', 10, 18], ['kamienKoral', 14, 19],
+    ['swiatynia', 12, 19], ['latarnia', 10, 19], ['kamienKoral', 14, 19],
     ['kramik', 21, 17], ['latarnia', 25, 15],
     ['rotunda', 32, 19], ['latarniaKula', 30, 19], ['malzCokol', 34, 19],
     ['posagKamien', 37, 17, 'trojzab'], ['koralDuzy', 35, 17],
