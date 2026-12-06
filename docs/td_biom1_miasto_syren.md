@@ -251,3 +251,18 @@ Przed mapą 5 gracz ma już wszystkie 5 wież biomu. Wolne miejsce na „ulubion
 ![Dekoracje i wrogowie](ref_miasto_syren/dekoracje_i_wrogowie.webp)
 ![Szkic mapy](ref_miasto_syren/mapa_szkic_granat.webp)
 ![Wariant turkusowy](ref_miasto_syren/mapa_z_wiezami_turkus.webp)
+
+## 11. Kod – folder `td/` (stan 6.12.2026)
+Osobna gra, zwykłe skrypty ładowane po kolei z `td/index.html` (jak w Fasolce).
+
+| Plik | Co zawiera |
+|---|---|
+| `js/00_podstawy.js` | płótno, `T=32`, `VH=360`, `TLO_KRYCIE` (0,35), `TLO_PARALAKSA` (0,5), kolory `KOL`, pomocnicze (`rr`, `perla`, `poswiata`, `losZ`) |
+| `js/10_mapa1.js` | `MAPA1` – Rynek Muszli 60×16: odcinki trasy, zwrotnica, mosty, perłowe pola, dekoracje; `zbudujMape`, `aktualnaTrasa`, `punktNaTrasie` |
+| `js/20_rysuj_mapa.js` | stała warstwa mapy (wyspy, ulica, mosty, pola) + co klatkę strzałki trasy i wir-zwrotnica |
+| `js/21_rysuj_dekoracje.js` | dekoracje `DEKO.*`, pałac z Konchą, posąg, Fasolka, poświaty |
+| `js/30_kamera_hud.js` | kamera (przesuwanie w obu kierunkach, bezwładność), stuknięcia (zwrotnica, pole), minimapa, HUD |
+| `js/99_start.js` | start, dopasowanie ekranu (wysokość widoku zawsze 360), tło z paralaksą, pętla |
+
+Tła (2000×676, od użytkowniczki 6.12.2026): 1 Rynek (plac z mozaiką), 2 Ogrody (wodospady i korale), 3 Kanały (mosty), 4 Amfiteatr, 5 Pałac.
+Na razie bez wież i wrogów – następny krok.
