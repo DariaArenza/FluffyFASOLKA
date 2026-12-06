@@ -56,7 +56,6 @@ Część mapy kodu z `CLAUDE.md`. Otwieraj ten plik tylko przy pracy nad tym obs
 | `img/kielich.png` | grafika kielicha-platformy w lawendowym biomie |
 | `img/mini_*.webp` | małe miniaturki teł (132×132) na kartach strony Biomy w menu |
 | `icons/fasolka-*.png` | ikony aplikacji. Przy zmianie ikony nadaj plikom **nowe nazwy** (i popraw je w `manifest.webmanifest`, `index.html`, `sw.js`) – telefony z zainstalowaną grą wtedy szybciej zauważają nową ikonę |
-| `docs/rpg_mysz_projekt.txt` | główny dokument projektu RPG „Mysia Wyprawa” (USTALONE / PROPOZYCJA / decyzje otwarte) – czytaj przed pracą nad RPG |
 | `sw.js` | działanie offline, numer wersji |
 | `render.yaml` | ustawienia Render (strona statyczna) |
 
