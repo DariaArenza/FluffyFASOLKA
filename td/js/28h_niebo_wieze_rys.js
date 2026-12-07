@@ -786,11 +786,12 @@ function skyTwAltIn(x, y, lv, seed) {
   }
 }
 // ---------- Podmuch ----------
-// Palety Podmuchu (3 warianty do wyboru): s* – filar i płyty, b* – opaski, d* – bęben na głowicy; tuba zawsze złota
+// Palety Podmuchu (4 warianty do wyboru): s* – filar i płyty, b* – opaski, d* – bęben na głowicy; tuba zawsze złota
 const SKY_POD_P = {
   mieta: { sL: "#B4EBD3", s: "#7FD3B2", sD: "#5BB896", sDD: "#46997C", b: "#F4C74F", bD: "#D9A531", dL: "#FFFFFF", d: "#FFF4E6", dD: "#EEDCC8" },
   szmaragd: { sL: "#7FD9A8", s: "#3FB37A", sD: "#2A945F", sDD: "#1F774B", b: "#FFFFFF", bD: "#E2EDE6", dL: "#FFE0D0", d: "#FFB89A", dD: "#F2967A" },
   kobalt: { sL: "#8DB8F5", s: "#4F8FE0", sD: "#3A74C4", sDD: "#2C5CA3", b: "#F4C74F", bD: "#D9A531", dL: "#FFFFFF", d: "#E2F6FF", dD: "#B9DDF2" },
+  fuksja: { sL: "#F59AD8", s: "#E45BBE", sD: "#C7409F", sDD: "#A33083", b: "#F4C74F", bD: "#D9A531", dL: "#FFFFFF", d: "#FFF4E6", dD: "#EEDCC8" },
 };
 let SKY_POD_PAL = "mieta";
 // Wymiary wg poziomu: wysokość filara, długość tuby, pół wysokości wylotu tuby
