@@ -116,6 +116,7 @@ function tdSkyBG(f) {
     if (x < -90 || x > VW + 90) continue;
     skyPuff(x, y, c.s, c.a);
   }
+  skyBirds(cx, cy); // ptaszki w tle (28g)
 }
 // Morze chmur u dołu mapy (warstwa stała, współrzędne mapy). back – warstwa za wyspami, inaczej przednia (zakrywa końce sopli).
 function tdSkySea(back) {

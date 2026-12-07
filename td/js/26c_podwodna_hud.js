@@ -270,6 +270,7 @@ function tdDynamic(f) {
   tdGate(L.gate[0], L.gate[1]);
   tdBase(L.base[0], L.base[1]);
   tdDrawRange();
+  tdRoutePreview(); // kropki trasy w przerwie (28g)
   // wieże, stworzenia i myszka – od tyłu do przodu
   const all = [...TD.towers.map((w) => ({ y: w.y, draw: () => tdTower(w) })), ...TD.enemies.map((e) => ({ y: e.y + 0.5, draw: () => tdEnemy(e) })), { y: L.mouse[1] + 0.2, draw: tdGuard }];
   if (TD.vd) all.push({ y: TD.vd.y + 16.3, draw: tdVendDiver }); // borsuk-nurek (56)
@@ -279,6 +280,7 @@ function tdDynamic(f) {
   tdDrawShots();
   for (const w of TD.towers) tdKillBadge(w);
   tdSkyFront(); // welon gęstej chmury nad stworami (28d)
+  skyCloudShadows(); // cienie płynących chmur (28g)
 }
 // Mała plakietka pod wieżą: czaszka i liczba pokonanych stworów
 function tdKillBadge(w) {
@@ -831,7 +833,9 @@ function drawTD() {
   tdDynamic(f);
   ctx.restore();
   tdOffMarks(f);
+  tdHurtFx(); // różowe brzegi przy utracie życia (28g)
   tdHUD();
+  tdCoinFx(f); // monetki lecące do licznika (28g)
   tdVendUI(); // dymek i przycisk „Dobij targu” (56)
   tdMenuDraw(f);
   if (TD.mode === "win" || TD.mode === "lose") tdDrawEnd();

@@ -74,6 +74,8 @@ function tdStart(levelIndex) {
     res: null,
     power: 1, // moc myszki: bańka dla wszystkich wrogów, raz na falę
     gateFx: 0,
+    hurt: 0, // błysk przy utracie życia (28g)
+    flyC: [], // monetki lecące do licznika (28g)
   };
   let seenTip = false;
   try {
@@ -236,6 +238,7 @@ function tdHit(e, dmg, pierce, quiet, src, shred) {
   const gold = boss && e.gm ? Math.round(def.gold * e.gm) : def.gold,
     dust = tdDust(e);
   TD.coins += gold + dust;
+  tdCoinFly(e.x, e.y, gold + dust);
   qEvt("kill", 1);
   tdText(e.x, e.y - 14, "+" + (gold + dust), dust ? "#FFD24A" : "#FFE07A");
   if (dust) tdFx(e.x, e.y, "#FFD45E", 4);
@@ -323,6 +326,7 @@ function tdUpdEnemies(dt) {
       TD.lost += def.lives;
       rapTd("leak", e.t);
       TD.fear = 1.2;
+      TD.hurt = 1;
       TD.rings.push({ k: "base", x: TD.L.base[0], y: TD.L.base[1] - 24, r: 40, t: 0, max: 0.5 });
       tdSfx("hurt");
       buzz(40);
