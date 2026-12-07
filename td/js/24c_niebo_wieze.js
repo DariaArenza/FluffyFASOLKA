@@ -16,7 +16,7 @@ Object.assign(TD_TOWERS, {
       [70, 0],
       [110, 0],
     ],
-    dmg: [9, 14, 21, 31],
+    dmg: [8, 12, 18, 26],
     rng: [88, 92, 96, 102],
     rate: [0.5, 0.46, 0.42, 0.38],
     pierce: [0, 0, 0, 1],
@@ -34,9 +34,9 @@ Object.assign(TD_TOWERS, {
       [100, 0],
       [150, 0],
     ],
-    dmg: [16, 23, 33, 46],
+    dmg: [18, 27, 39, 55],
     rng: [92, 96, 100, 106],
-    rate: [1.6, 1.5, 1.4, 1.3],
+    rate: [1.5, 1.4, 1.3, 1.2],
     chain: [3, 3, 3, 4],
     lv4: "piorun przeskakuje na 4 stwory",
   },
@@ -53,9 +53,9 @@ Object.assign(TD_TOWERS, {
       [120, 0],
     ],
     dmg: [0, 0, 0, 0],
-    rng: [76, 82, 88, 96],
+    rng: [84, 90, 96, 104],
     rate: [0.25, 0.25, 0.25, 0.25],
-    slow: [0.75, 0.7, 0.65, 0.6],
+    slow: [0.7, 0.65, 0.6, 0.55],
     weak: [0, 0, 0, 0.15],
     lv4: "stwory w zasięgu dostają +15% obrażeń od wszystkich wież",
   },
@@ -67,16 +67,16 @@ Object.assign(TD_TOWERS, {
     lvMax: 4,
     aura: 1,
     nomix: 1,
-    cost: 90,
+    cost: 80,
     up: [
       [60, 0],
       [95, 0],
       [150, 0],
     ],
     dmg: [0, 0, 0, 0],
-    rng: [100, 106, 112, 120],
+    rng: [130, 138, 146, 156],
     rate: [1, 1, 1, 1],
-    haste: [0.15, 0.18, 0.21, 0.25],
+    haste: [0.2, 0.23, 0.26, 0.3],
     srng: [0, 0, 0, 0],
     amp: [0, 0, 0, 0.1],
     lv4: "wieże w zasięgu zadają +10% obrażeń",
@@ -93,10 +93,10 @@ Object.assign(TD_TOWERS, {
       [85, 0],
       [130, 0],
     ],
-    dmg: [6, 9, 13, 18],
+    dmg: [8, 12, 17, 24],
     rng: [86, 90, 95, 100],
-    rate: [2.4, 2.2, 2, 1.8],
-    kb: [40, 48, 56, 64],
+    rate: [2, 1.85, 1.7, 1.55],
+    kb: [60, 70, 80, 90],
     hslow: [0.6, 0.55, 0.5, 0.45],
     lv4: "podmuch cofa też stwory tuż obok",
   },
@@ -107,7 +107,8 @@ TD_TORD.splice(0, TD_TORD.length, "kry", "grom", "wia", "alt", "pod");
 const TD_SKY_LOOK = { kry: "kr", grom: "lm", wia: "ba", alt: "sy", pod: "gej" };
 const TD_GROM_JUMP = 0.7, // każdy przeskok pioruna: 70% obrażeń poprzedniego
   TD_GROM_HOP = 70, // najdalszy przeskok
-  TD_POD_NEAR = 32; // mistrz Podmuchu: promień „tuż obok”
+  TD_POD_NEAR = 32, // mistrz Podmuchu: promień „tuż obok”
+  TD_WIA_LAST = 1.5; // spowolnienie Wiatraczka trwa jeszcze tyle s po wyjściu z zasięgu
 // Ciężki stwór (Podmuch go nie cofa): 3+ życia albo boss
 const tdHeavy = (e) => !!TD_EN[e.t].boss || TD_EN[e.t].lives >= 3;
 // Strzał wieży lokacji; zwraca true, gdy wieża zadziałała (wtedy czeka rate s)
@@ -124,7 +125,7 @@ function tdSkyFire(w) {
     const f = tdStat(w, "slow"),
       wk = tdStat(w, "weak");
     for (const e of list) {
-      tdSlow(e, f, 0.4);
+      tdSlow(e, f, TD_WIA_LAST); // wiatr trzyma jeszcze chwilę po wyjściu z zasięgu
       if (wk) (e.wk = Math.max(e.wk || 0, 0.4)), (e.wkF = Math.max(e.wkF || 0, wk));
     }
     w.anim = 1;
