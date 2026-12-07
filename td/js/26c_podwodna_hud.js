@@ -14,12 +14,23 @@ function tdDrawRange() {
       ctx.fillStyle = "rgba(200,240,255,.08)";
       ctx.fillRect(0, 0, TD_W, TD_H);
     } else if (range) {
-      ctx.fillStyle = "rgba(200,240,255,.14)";
-      circ(m.x, m.y - 12, range);
-      ctx.strokeStyle = "rgba(220,248,255,.6)";
-      ctx.lineWidth = 1.2;
+      // miękkie koło: w środku prawie przezroczyste, gęstnieje ku brzegowi; jasna obwódka z cieniem (7.12.2026)
+      const cx = m.x,
+        cy = m.y - 12,
+        g = ctx.createRadialGradient(cx, cy, range * 0.3, cx, cy, range);
+      g.addColorStop(0, "rgba(160,140,235,.06)");
+      g.addColorStop(0.8, "rgba(160,140,235,.16)");
+      g.addColorStop(1, "rgba(160,140,235,.3)");
+      ctx.fillStyle = g;
+      circ(cx, cy, range);
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "rgba(90,70,170,.28)";
       ctx.beginPath();
-      ctx.arc(m.x, m.y - 12, range, 0, 6.283);
+      ctx.arc(cx, cy + 1, range, 0, 6.283);
+      ctx.stroke();
+      ctx.strokeStyle = "rgba(255,255,255,.95)";
+      ctx.beginPath();
+      ctx.arc(cx, cy, range, 0, 6.283);
       ctx.stroke();
     }
     ctx.strokeStyle = "rgba(255,255,255,.85)";
@@ -28,23 +39,30 @@ function tdDrawRange() {
     ctx.ellipse(m.x, m.y, 18, 8, 0, 0, 6.283);
     ctx.stroke();
   }
-  // Wolne kręgi: świecący pierścień i „+”, żeby było widać, gdzie można budować
-  const p = 0.5 + 0.5 * Math.sin(4 * T),
+  // Wolne kręgi: świecący pierścień i duży „+” na fioletowym kółku, delikatnie pulsuje (przy CALM stoi) – 7.12.2026
+  const p = CALM ? 0.5 : 0.5 + 0.5 * Math.sin(4 * T),
     strong = TD.mode === "build";
   for (const pad of tdPads()) {
     if (tdTowerAt(pad.x, pad.y) || (m && m.x === pad.x && m.y === pad.y)) continue;
-    ctx.strokeStyle = `rgba(150,240,255,${(strong ? 0.45 : 0.25) + 0.35 * p})`;
+    ctx.strokeStyle = `rgba(255,255,255,${(strong ? 0.5 : 0.3) + 0.35 * p})`;
     ctx.lineWidth = 1.8;
     ctx.beginPath();
     ctx.ellipse(pad.x, pad.y, 17 + 1.5 * p, 7.5 + 0.7 * p, 0, 0, 6.283);
     ctx.stroke();
-    const by = pad.y - 16 - 2 * p;
-    ctx.globalAlpha = strong ? 1 : 0.6;
-    ctx.fillStyle = "rgba(255,253,248,.92)";
-    circ(pad.x, by, 6.5);
-    ctx.fillStyle = TDUI.acc;
-    ctx.fillRect(pad.x - 3.5, by - 1, 7, 2);
-    ctx.fillRect(pad.x - 1, by - 3.5, 2, 7);
+    const by = pad.y - 19 - 2 * p,
+      pr = 8.5 + (strong ? 0.8 * p : 0);
+    ctx.globalAlpha = strong ? 1 : 0.65;
+    ctx.fillStyle = TDUI.violetD;
+    circ(pad.x, by + 1.6, pr);
+    ctx.fillStyle = "#fff";
+    circ(pad.x, by, pr + 1.5);
+    ctx.fillStyle = TDUI.violet;
+    circ(pad.x, by, pr);
+    ctx.fillStyle = "#fff";
+    rr(pad.x - 4.5, by - 1.3, 9, 2.6, 1.3);
+    ctx.fill();
+    rr(pad.x - 1.3, by - 4.5, 2.6, 9, 1.3);
+    ctx.fill();
     ctx.globalAlpha = 1;
   }
   // tryb łączenia: złoty krąg pod wybraną wieżą, pulsujące kręgi i nazwy mutacji nad sąsiadami
@@ -324,6 +342,14 @@ function tdIco(kind, x, y, s) {
     ctx.lineTo(5, -1);
     ctx.lineTo(0, 7);
     ctx.fill();
+  } else if (kind === "cloud") {
+    // chmurka – licznik fal na niebie
+    ctx.fillStyle = TDUI.violet;
+    circ(-3, 1, 4.2);
+    circ(2, -1.5, 5);
+    circ(5.5, 2, 3.4);
+    rr(-7, 1, 15, 5, 2.5);
+    ctx.fill();
   } else if (kind === "wave") {
     ctx.strokeStyle = TDUI.acc;
     ctx.lineWidth = 2;
@@ -395,24 +421,26 @@ function tdHUD() {
     ctx.textBaseline = "alphabetic";
   }
   // dolny pasek
-  const y = VH - 48;
-  tdBtn(8, y, 62, 36, TD.back > 0 ? "Na pewno?" : "Mapy", () => (TD.back > 0 ? tdToSelect() : (TD.back = 2.5)), { fs: TD.back > 0 ? 11 : 13 });
+  // dolny pasek – małe pigułki w rogach, środek mapy wolny (7.12.2026)
+  const y = VH - 42,
+    bob = CALM ? 0 : 1;
+  tdBtn(8, y, 56, 32, TD.back > 0 ? "Na pewno?" : "Mapy", () => (TD.back > 0 ? tdToSelect() : (TD.back = 2.5)), { fs: TD.back > 0 ? 10 : 12 });
   ctx.fillStyle = TDUI.chip;
-  rr(76, y, VW - 76 - 176, 36, 16);
+  rr(70, y, 116, 32, 16);
   ctx.fill();
-  tdIco("wave", 92, y + 18, 1);
+  tdIco("cloud", 86, y + 16, 1);
   ctx.textAlign = "left";
   ctx.fillStyle = C.ink;
-  ctx.font = TDF(700, 13);
-  ctx.fillText(`Fala ${TD.wave}/${TD.L.waves}`, 104, y + 16);
+  ctx.font = TDF(700, 12);
+  ctx.fillText(`Fala ${TD.wave}/${TD.L.waves}`, 98, y + 14);
   ctx.fillStyle = TDUI.sub;
-  ctx.font = TDF(600, 10);
-  ctx.fillText(TD.mode === "wave" ? `wrogów: ${TD.enemies.length + TD.queue.length}` : "przerwa", 104, y + 29);
-  tdBtn(VW - 166, y, 44, 36, "x" + TD.speed, () => ((TD.speed = TD.speed === 1 ? 2 : TD.speed === 2 ? 4 : 1), tdSfx("fast")), { on: TD.speed > 1 });
-  if (TD.mode === "build") tdBtn(VW - 116, y - 1 + Math.sin(5 * T), 108, 37, "▶ Fala " + (TD.wave + 1), tdStartWave, { primary: 1 });
-  // w czasie fali: moc myszki (bańka dla wszystkich wrogów, raz na falę)
-  else if (TD.mode === "wave" && TD.power) tdBtn(VW - 116, y - 1 + 0.8 * Math.sin(4 * T), 108, 37, "Bańka!", tdMousePower, { violet: 1 });
-  else tdBtn(VW - 116, y, 108, 36, TD.mode === "wave" ? "Bańka użyta" : "Trwa fala…", null, { off: 1, fs: 12 });
+  ctx.font = TDF(600, 9.5);
+  ctx.fillText(TD.mode === "wave" ? `wrogów: ${TD.enemies.length + TD.queue.length}` : "przerwa", 98, y + 26);
+  tdBtn(VW - 154, y, 40, 32, "x" + TD.speed, () => ((TD.speed = TD.speed === 1 ? 2 : TD.speed === 2 ? 4 : 1), tdSfx("fast")), { on: TD.speed > 1, fs: 12 });
+  if (TD.mode === "build") tdBtn(VW - 108, y - bob + bob * Math.sin(5 * T), 100, 32, "▶ Fala " + (TD.wave + 1), tdStartWave, { primary: 1, fs: 12 });
+  // w czasie fali: moc myszki (obłok zatrzymuje wszystkich wrogów, raz na falę)
+  else if (TD.mode === "wave" && TD.power) tdBtn(VW - 108, y - bob + 0.8 * bob * Math.sin(4 * T), 100, 32, "Obłok!", tdMousePower, { violet: 1, fs: 12 });
+  else tdBtn(VW - 108, y, 100, 32, TD.mode === "wave" ? "Obłok użyty" : "Trwa fala…", null, { off: 1, fs: 11 });
   // zapowiedź następnej fali schowana pod okrągłym przyciskiem z lunetą (TD.prevOpen)
   if (TD.mode === "build" && !TD.menu && TD.wave < TD.L.waves) tdWavePreviewBtn(y);
   // komunikat w dymku, jak podpowiedzi w pozostałych biomach
@@ -731,6 +759,66 @@ function tdDrawEnd() {
   // powrót do menu gry
   tdBtn(x + 12, by + 46, w - 24, 36, "☰ Menu", () => (tdToSelect(), openMenu("start")), { fs: 13 });
 }
+// Znaczniki stworów poza ekranem: fioletowa kropla z białą strzałką na krawędzi widoku, wskazuje kierunek (7.12.2026)
+function tdOffMarks(f) {
+  if (TD.mode !== "wave") return;
+  const x0 = 14,
+    x1 = VW - 14,
+    y0 = 52,
+    y1 = VH - 56,
+    cx = VW / 2,
+    cy = (y0 + y1) / 2,
+    marks = [];
+  for (const e of TD.enemies) {
+    if (!(e.hp > 0) || e.x == null) continue;
+    const sx = e.x * f.sc + f.mx,
+      sy = (e.y - 8) * f.sc + f.my;
+    if (sx > -6 && sx < VW + 6 && sy > 30 && sy < VH - 44) continue;
+    const dx = sx - cx,
+      dy = sy - cy,
+      k = Math.min((dx > 0 ? x1 - cx : x0 - cx) / (dx || 1e-6), (dy > 0 ? y1 - cy : y0 - cy) / (dy || 1e-6)),
+      mx = cx + dx * k,
+      my = cy + dy * k,
+      a = Math.atan2(dy, dx);
+    // bliskie znaczniki łączą się w jeden z liczbą stworów
+    const near = marks.find((q) => Math.hypot(q.x - mx, q.y - my) < 22);
+    if (near) near.n++;
+    else marks.push({ x: mx, y: my, a, n: 1 });
+  }
+  for (const { x: mx, y: my, a, n } of marks) {
+    ctx.save();
+    ctx.translate(mx, my);
+    ctx.rotate(a);
+    ctx.globalAlpha = 0.9;
+    ctx.fillStyle = TDUI.violetD;
+    ctx.beginPath();
+    ctx.moveTo(11, 1.5);
+    ctx.lineTo(-3, -6.5);
+    ctx.lineTo(-3, 9.5);
+    ctx.fill();
+    ctx.fillStyle = TDUI.violet;
+    ctx.beginPath();
+    ctx.moveTo(11, 0);
+    ctx.lineTo(-3, -8);
+    ctx.lineTo(-3, 8);
+    ctx.fill();
+    ctx.fillStyle = "#fff";
+    circ(1, 0, 2.6);
+    ctx.restore();
+    if (n > 1) {
+      const tx = mx - Math.cos(a) * 14,
+        ty = my - Math.sin(a) * 14;
+      ctx.fillStyle = "#fff";
+      circ(tx, ty, 7);
+      ctx.fillStyle = TDUI.violetD;
+      ctx.font = TDF(800, 9);
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(n, tx, ty + 0.5);
+      ctx.textBaseline = "alphabetic";
+    }
+  }
+}
 function drawTD() {
   TDui = [];
   const f = tdTf();
@@ -742,6 +830,7 @@ function drawTD() {
   ctx.scale(f.sc, f.sc);
   tdDynamic(f);
   ctx.restore();
+  tdOffMarks(f);
   tdHUD();
   tdVendUI(); // dymek i przycisk „Dobij targu” (56)
   tdMenuDraw(f);

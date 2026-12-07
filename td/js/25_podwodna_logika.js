@@ -185,7 +185,7 @@ function tdStartWave() {
   } catch (err) {}
   const th = TD.queue.theme;
   tdMsg(
-    tip ? "Dotknij myszki, gdy zrobi się groźnie – bańka zatrzyma wrogów!" : TD.wave === TD.L.waves ? "Ostatnia fala!" : th ? `Fala ${TD.wave}: ${th}` : "Fala " + TD.wave,
+    tip ? "Dotknij myszki, gdy zrobi się groźnie – obłok zatrzyma wrogów!" : TD.wave === TD.L.waves ? "Ostatnia fala!" : th ? `Fala ${TD.wave}: ${th}` : "Fala " + TD.wave,
     tip ? 3.5 : th ? 2.4 : 1.6,
   );
   tdSfx("wave");

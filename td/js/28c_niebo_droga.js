@@ -176,13 +176,13 @@ function skySlabs(run, cap) {
     }
   }
 }
-// Biała strzałka „>” na drodze (z cieniem w kolorze spoin)
+// Strzałka „>” na drodze: lawendowo-szara z jasnym brzegiem pod spodem (czytelna na kremowych płytach, 7.12.2026)
 function skyChevrons(s) {
   for (let j = -1; j <= 1; j++) {
     const x = s.x + Math.cos(s.ang) * 8 * j,
       y = s.y + Math.sin(s.ang) * 8 * j;
-    tdChevron(x, y + 1.2, s.ang, 1.25, SKY.roadE);
-    tdChevron(x, y, s.ang, 1.25, "#FFFFFF");
+    tdChevron(x, y + 1.2, s.ang, 1.3, "rgba(255,255,255,.85)");
+    tdChevron(x, y, s.ang, 1.3, "#A194C6");
   }
 }
 // Krąg pod wieżę: lawendowa płyta z kremowym pierścieniem i rombem

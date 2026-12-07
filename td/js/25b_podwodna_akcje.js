@@ -129,7 +129,7 @@ function tdMousePower() {
   try {
     localStorage.setItem("lbd_td_pow", "1");
   } catch (err) {}
-  tdMsg("Bańka ochronna!", 1.4);
+  tdMsg("Obłok ochronny!", 1.4);
   rapTd("power");
   tdSfx("power");
 }
