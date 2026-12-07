@@ -184,7 +184,12 @@ function tdDrawShots() {
   }
   for (const g of TD.rings) {
     const p = g.t / g.max;
-    if (g.k === "beam") {
+    if (g.k === "beam" && g.c === "grom") {
+      // Piorun Wieży gromu: żółty zygzak (skyBolt w 28h), kształt stały przez cały błysk
+      skyBolt(g.x, g.y, g.x2, g.y2, 2.6 * (1 - p) + 1, 1 - p, g.x2 * 0.13);
+      ctx.fillStyle = `rgba(255,246,190,${0.8 * (1 - p)})`;
+      circ(g.x2, g.y2, 5);
+    } else if (g.k === "beam") {
       ctx.strokeStyle = g.c ? `rgba(255,190,225,${1 - p})` : `rgba(255,236,170,${1 - p})`;
       ctx.lineWidth = 3.5 * (1 - p) + 1;
       ctx.beginPath();

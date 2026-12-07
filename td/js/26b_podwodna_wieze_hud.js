@@ -1,13 +1,15 @@
 // 26b_podwodna_wieze_hud.js — Podwodna twierdza, część 2: wieże (tdTower, mutacje tdTowerMore), stworzenia (tdEnemy), algi, ruiny, zator, miny. Stałe wspólne (TDUI, TDF, TDui, tdTf) są w 26_podwodna_wyglad.js
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 function tdTower(w) {
-  const { x, y, k } = w,
+  const { x, y } = w,
+    k = TD_SKY_LOOK[w.k] || w.k, // wieże lokacji: na razie rysunek starej wieży (24c)
     lvR = w.lv,
     // kształt wieży rośnie do 5. poziomu, potem już tylko trochę (żeby wieża nie zasłaniała mapy), a od 9. – ledwo
     lv = lvR <= 4 ? lvR : lvR <= 7 ? 4 + 0.35 * (lvR - 4) : 5.05 + 0.12 * (lvR - 7),
-    master = lvR >= TD_LVM - 1,
+    master = TD_TOWERS[w.k] ? tdMaster(w) : lvR >= TD_LVM - 1,
     legend = lvR >= TD_LVMAX - 1,
     anim = w.anim,
+    skyDraw = SKY_TW[w.k], // wieża lokacji z własnym rysunkiem (28h)
     charge = TD.mode === "wave" && w.cd < 0.3 && !w.stun ? 1 - w.cd / 0.3 : 0;
   ctx.fillStyle = "rgba(40,30,90,.25)";
   ell(x, y + 1, 13, 4.5);
@@ -30,12 +32,12 @@ function tdTower(w) {
     ell(x, y, 17, 7);
   }
   // wysokie poziomy: złota poświata (od 4.), od 5. krążąca iskra, na 8. (mistrz) tęczowa aureola
-  if (master) {
+  if (master && !skyDraw) {
     const p = 0.5 + 0.5 * Math.sin(2 * T + x);
     ctx.fillStyle = `rgba(214,190,255,${0.2 + 0.1 * p})`;
     circ(x, y - 22, 25);
   }
-  if (lvR >= 3) {
+  if (lvR >= 3 && !skyDraw) {
     const p = 0.5 + 0.5 * Math.sin(2.5 * T + x);
     ctx.fillStyle = `rgba(255,226,140,${0.16 + 0.1 * p})`;
     circ(x, y - 22, 20);
@@ -45,7 +47,8 @@ function tdTower(w) {
     ctx.ellipse(x, y, 16, 6.5, 0, 0, 6.283);
     ctx.stroke();
   }
-  if (k === "kr") {
+  if (skyDraw) skyDraw(x, y, lvR, anim, charge, w);
+  else if (k === "kr") {
     // Kryształowa: unoszący się kryształ na kamiennym cokole
     ctx.fillStyle = TDC.stoneD;
     rr(x - 11, y - 9, 22, 10, 3);
@@ -200,7 +203,7 @@ function tdTower(w) {
     }
   } else tdTowerMore(w, x, y, k, lv, anim, charge);
   // iskry krążące wokół wieży: jedna od 5. poziomu, dwie od 7., trzy kolorowe u mistrza, pięć u legendy
-  const sparks = legend ? 5 : master ? 3 : lvR >= 6 ? 2 : lvR >= 4 ? 1 : 0;
+  const sparks = skyDraw ? 0 : legend ? 5 : master ? 3 : lvR >= 6 ? 2 : lvR >= 4 ? 1 : 0;
   for (let i = 0; i < sparks; i++) {
     const a = 2.2 * T + x + (i * 6.283) / sparks;
     ctx.fillStyle = master ? ["#FFF1B8", "#BDEFFF", "#F7C6E6", "#C9F7C2", "#FFD0A8"][i] : "#FFF1B8";

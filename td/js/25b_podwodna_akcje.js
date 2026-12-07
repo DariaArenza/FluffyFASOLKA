@@ -215,7 +215,7 @@ function tdAuras() {
           h = Math.max(h, tdStat(s, "haste"));
           r = Math.max(r, tdStat(s, "srng"));
           a = Math.max(a, tdStat(s, "amp"));
-          if (tdMaster(s)) pc = 1;
+          if (tdMaster(s) && !TD_TOWERS[s.k].lvMax) pc = 1; // mistrz Altany daje premię amp, nie przebicie
         }
     }
     for (const g of leg) if (g !== w && Math.hypot(g.x - w.x, g.y - w.y) <= TD_LEG_R) l = TD_LEG_D;

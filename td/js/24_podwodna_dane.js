@@ -583,7 +583,12 @@ const TD_LVMAX = 15,
   TD_LATE = [500, 700, 950, 1250, 1600, 2000, 2500];
 // Czy wieża jest mistrzem (od 8. poziomu) – wtedy działa umiejętność lv8
 function tdMaster(w) {
-  return w.lv >= TD_LVM - 1;
+  return w.lv >= tdLvMax(w.k, TD_LVM) - 1;
+}
+// Najwyższy poziom wieży k (wieże lokacji mają 4 – pole lvMax; stare podwodne 15, mistrz na 8.)
+function tdLvMax(k, old) {
+  const t = TD_TOWERS[k];
+  return (t && t.lvMax) || old || TD_LVMAX;
 }
 // Czy wieża jest legendą (15. poziom)
 function tdLegend(w) {
