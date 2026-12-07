@@ -104,7 +104,7 @@ Object.assign(TD_TOWERS, {
 // Menu budowy: tylko wieże lokacji (stare podwodne zostają w kodzie do usunięcia na końcu kroku 5)
 TD_TORD.splice(0, TD_TORD.length, "kry", "grom", "wia", "alt", "pod");
 // Zastępcze rysunki do czasu własnych (nowy klucz → stara wieża)
-const TD_SKY_LOOK = { alt: "sy", pod: "gej" };
+const TD_SKY_LOOK = { pod: "gej" };
 const TD_GROM_JUMP = 0.7, // każdy przeskok pioruna: 70% obrażeń poprzedniego
   TD_GROM_HOP = 70, // najdalszy przeskok
   TD_POD_NEAR = 32, // mistrz Podmuchu: promień „tuż obok”

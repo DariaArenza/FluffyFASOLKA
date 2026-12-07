@@ -538,6 +538,250 @@ function skyTwWiaIn(x, y, lv, anim, key) {
     leaves(true);
   }
 }
+// ---------- Altana ----------
+// Palety Altany (3 warianty do wyboru): s* – kolumny i płyty, b* – opaski, d* – kopuła
+const SKY_ALT_P = {
+  mieta: { sL: "#B4EBD3", s: "#7FD3B2", sD: "#5BB896", sDD: "#46997C", b: "#F4C74F", bD: "#D9A531", dL: "#FFC2B5", d: "#FF8F7A", dD: "#E56A5A", dDD: "#C9524A" },
+  miod: { sL: "#FBE3A0", s: "#F2C766", sD: "#DBA646", sDD: "#BF8A34", b: "#FFFFFF", bD: "#E9DCCB", dL: "#B4EBD3", d: "#7FD3B2", dD: "#5BB896", dDD: "#46997C" },
+  koral: { sL: "#FFC6B8", s: "#FF9E8A", sD: "#E57C6B", sDD: "#C66255", b: "#F4C74F", bD: "#D9A531", dL: "#FFFFFF", d: "#FFF4E6", dD: "#EEDCC8", dDD: "#D9C2AA" },
+};
+let SKY_ALT_PAL = "mieta";
+// Wymiary wg poziomu: wysokość kolumn, promień kopuły
+const SKY_ALT_CH = [10, 13, 15, 16],
+  SKY_ALT_R = [8, 9, 10, 10.5];
+// Latarenka na słupku przy płycie (x, y – podstawa, s – skala, gl – świecenie 0…1)
+function skyAltLamp(x, y, s, gl) {
+  const P = SKY_TWC,
+    hy = y - 8 * s;
+  ctx.fillStyle = P.sDD;
+  ctx.fillRect(x - 0.5 * s, hy, 1.1 * s, 8 * s);
+  if (gl > 0) {
+    ctx.fillStyle = `rgba(255,226,120,${0.35 * gl})`;
+    circ(x, hy - 2 * s, 4.2 * s);
+  }
+  ctx.fillStyle = "#D9A531";
+  rr(x - 2 * s, hy - 4.2 * s, 4 * s, 4.4 * s, 0.8 * s);
+  ctx.fill();
+  ctx.fillStyle = gl > 0 ? "#FFF3B0" : "#FFE48A";
+  ctx.fillRect(x - 1.2 * s, hy - 3.4 * s, 2.4 * s, 2.8 * s);
+  ctx.fillStyle = "#F4C74F";
+  ctx.beginPath();
+  ctx.moveTo(x - 2.6 * s, hy - 4 * s);
+  ctx.lineTo(x, hy - 6.2 * s);
+  ctx.lineTo(x + 2.6 * s, hy - 4 * s);
+  ctx.closePath();
+  ctx.fill();
+}
+// Złoty dzwonek (x, y – zaczep, s – wielkość, a – wychylenie)
+function skyAltBell(x, y, s, a) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(a);
+  ctx.fillStyle = "#D9A531";
+  ctx.fillRect(-0.4, 0, 0.8, 2);
+  ctx.beginPath();
+  ctx.moveTo(-0.9 * s, 2);
+  ctx.quadraticCurveTo(-1.2 * s, 2 + 2.6 * s, -1.8 * s, 2 + 3.4 * s);
+  ctx.lineTo(1.8 * s, 2 + 3.4 * s);
+  ctx.quadraticCurveTo(1.2 * s, 2 + 2.6 * s, 0.9 * s, 2);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = "#F4C74F";
+  ctx.beginPath();
+  ctx.moveTo(-0.9 * s, 2);
+  ctx.quadraticCurveTo(-1.2 * s, 2 + 2.6 * s, -1.8 * s, 2 + 3.4 * s);
+  ctx.lineTo(0.2 * s, 2 + 3.4 * s);
+  ctx.quadraticCurveTo(0, 2 + 2 * s, 0, 2);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = "#B88A22";
+  circ(0, 2 + 3.6 * s, 0.6 * s);
+  ctx.restore();
+}
+// Złota gwiazdka (mistrz)
+function skyAltStar(x, y, r, a) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(a);
+  ctx.fillStyle = "#F4C74F";
+  ctx.beginPath();
+  for (let i = 0; i < 8; i++) {
+    const rr2 = i % 2 ? 0.38 * r : r,
+      b = (i * Math.PI) / 4;
+    ctx.lineTo(rr2 * Math.cos(b), rr2 * Math.sin(b));
+  }
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = "#FFF6CF";
+  circ(0, 0, 0.3 * r);
+  ctx.restore();
+}
+// Altana: płyta, schodek, cztery kolumny (dwie przednie, dwie tylne w cieniu), fryz, kopuła z kulą; w środku złoty dzwonek.
+// W czasie fali dzwonek się kołysze, a od podstawy co chwilę rozchodzi się złoty krąg (przy CALM – nic się nie rusza).
+// Poziomy: 1 – niska, gładka kopuła; 2 – wyższa, złota opaska na fryzie, dwie latarenki przy płycie, żebra kopuły;
+// 3 – jeszcze wyższa, żebra złote, latarenka na szczycie kopuły, większy dzwonek, trzecia latarenka z tyłu; 4 (mistrz) – złota obręcz i trzy krążące gwiazdki.
+function skyTwAlt(x0, y0, lv, anim, charge) {
+  const old = SKY_TWC;
+  SKY_TWC = SKY_ALT_P[SKY_ALT_PAL];
+  ctx.save();
+  ctx.translate(x0, y0);
+  ctx.scale(SKY_TW_K, SKY_TW_K);
+  skyTwAltIn(0, 0, lv, x0 * 3 + y0);
+  ctx.restore();
+  SKY_TWC = old;
+}
+function skyTwAltIn(x, y, lv, seed) {
+  const P = SKY_TWC,
+    wave = !CALM && typeof TD !== "undefined" && TD.mode === "wave",
+    t = CALM ? 0 : T,
+    ch = SKY_ALT_CH[lv],
+    R = SKY_ALT_R[lv],
+    fl = y - 5, // podłoga
+    fy = fl - ch, // spód fryzu
+    ftop = fy - 3.5, // wierzch fryzu
+    cx = 6.3, // przednie kolumny
+    gl = wave ? 0.6 + 0.4 * Math.sin(3 * t + seed) : 0;
+  // złoty krąg od podstawy (w czasie fali)
+  if (wave) {
+    const p = (0.6 * t + (seed % 1)) % 1;
+    ctx.strokeStyle = `rgba(244,199,79,${0.55 * (1 - p)})`;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.ellipse(x, y - 1, 11 + 14 * p, (11 + 14 * p) * 0.4, 0, 0, 6.283);
+    ctx.stroke();
+  }
+  skyTwSlab(x, y + 1, 11, 4, 1.8);
+  if (lv >= 2) skyAltLamp(x + 5, y - 3, 0.8, gl); // trzecia latarenka za altaną
+  skyTwSlab(x, y - 3, 9, 2, 1.1); // schodek
+  // wnętrze w cieniu
+  ctx.fillStyle = P.sDD;
+  ctx.fillRect(x - cx, fy, 2 * cx, ch);
+  ctx.fillStyle = "rgba(0,0,0,.12)";
+  ctx.fillRect(x - cx, fy, 2 * cx, 2.5);
+  // tylne kolumny
+  ctx.fillStyle = P.sD;
+  for (const d of [-2.8, 2.8]) ctx.fillRect(x + d - 1, fy, 2, ch);
+  // dzwonek
+  const sw = wave ? 0.35 * Math.sin(4 * t + seed) : 0;
+  skyAltBell(x, fy, lv >= 2 ? 1.35 : 1.1, sw);
+  // przednie kolumny z głowicą i bazą
+  for (const d of [-cx, cx]) {
+    ctx.fillStyle = P.s;
+    ctx.fillRect(x + d - 1.6, fy, 3.2, ch);
+    ctx.fillStyle = P.sL;
+    ctx.fillRect(x + d - 1.6, fy, 1.1, ch);
+    ctx.fillStyle = P.sD;
+    ctx.fillRect(x + d + 0.8, fy, 0.8, ch);
+    ctx.fillStyle = P.sDD;
+    ctx.fillRect(x + d - 2.2, fl - 1.6, 4.4, 1.6);
+    ctx.fillRect(x + d - 2.2, fy, 4.4, 1.4);
+  }
+  // fryz
+  ctx.fillStyle = P.sD;
+  rr(x - 9, ftop, 18, 3.5, 1);
+  ctx.fill();
+  ctx.fillStyle = P.sL;
+  rr(x - 9, ftop, 18, 1.4, 0.7);
+  ctx.fill();
+  ctx.fillStyle = P.sDD;
+  for (let xx = -7.5; xx < 7.5; xx += 3) ctx.fillRect(x + xx, ftop + 2.2, 1.4, 1);
+  if (lv >= 1) {
+    ctx.fillStyle = P.b;
+    ctx.fillRect(x - 9, ftop + 1.4, 18, 0.9);
+    ctx.fillStyle = P.bD;
+    ctx.fillRect(x + 3, ftop + 1.4, 6, 0.9);
+  }
+  // przednie latarenki przy płycie
+  if (lv >= 1) {
+    const k = lv >= 2 ? 1.05 : 0.8;
+    skyAltLamp(x - 10, y - 0.5, k, gl);
+    skyAltLamp(x + 10, y - 0.5, k * 0.9, gl);
+  }
+  // mistrz: tylna połowa obręczy i gwiazdki
+  const ringR = R + 5,
+    ringY = ftop - 0.4 * R,
+    stars = (front) => {
+      for (let i = 0; i < 3; i++) {
+        const b = 1.4 * t + 0.5 + (i * 6.283) / 3;
+        if (Math.sin(b) >= 0 === front) skyAltStar(x + ringR * Math.cos(b), ringY + ringR * 0.32 * Math.sin(b), 2.4, 2 * t + i);
+      }
+    };
+  if (lv >= 3) {
+    ctx.strokeStyle = "#F4C74F";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.ellipse(x, ringY, ringR, ringR * 0.32, 0, Math.PI, 0);
+    ctx.stroke();
+    stars(false);
+  }
+  // kopuła
+  const Ry = 0.85 * R,
+    dome = () => {
+      ctx.beginPath();
+      ctx.ellipse(x, ftop, R, Ry, 0, Math.PI, 0);
+      ctx.closePath();
+    };
+  ctx.fillStyle = P.d;
+  dome();
+  ctx.fill();
+  ctx.save();
+  dome();
+  ctx.clip();
+  ctx.fillStyle = P.dD;
+  ctx.beginPath();
+  ctx.ellipse(x + 0.45 * R, ftop, 0.75 * R, Ry + 1, 0, 0, 6.283);
+  ctx.fill();
+  ctx.fillStyle = P.dL;
+  ctx.beginPath();
+  ctx.ellipse(x - 0.5 * R, ftop - 0.25 * Ry, 0.22 * R, 0.55 * Ry, 0.35, 0, 6.283);
+  ctx.fill();
+  if (lv >= 1) {
+    // żebra
+    ctx.strokeStyle = lv >= 2 ? "#F4C74F" : P.dDD;
+    ctx.lineWidth = 0.9;
+    for (const k of [-0.55, 0, 0.55]) {
+      ctx.beginPath();
+      ctx.ellipse(x, ftop, Math.abs(k) * R + 0.01, Ry, 0, k < 0 ? Math.PI : 1.5 * Math.PI, k < 0 ? 1.5 * Math.PI : 2 * Math.PI);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+  ctx.fillStyle = P.dDD;
+  ctx.fillRect(x - R, ftop - 0.8, 2 * R, 0.8);
+  // szczyt: latarenka (od 3. poziomu) i złota kula
+  let ty = ftop - Ry;
+  if (lv >= 2) {
+    ctx.fillStyle = P.sD;
+    ctx.fillRect(x - 2.4, ty - 4, 4.8, 4.4);
+    ctx.fillStyle = P.sL;
+    ctx.fillRect(x - 2.4, ty - 4, 1.4, 4.4);
+    ctx.fillStyle = gl > 0 ? "#FFF3B0" : "#FFE48A";
+    ctx.fillRect(x - 0.7, ty - 3.2, 1.6, 2.6);
+    ctx.fillStyle = P.dD;
+    ctx.beginPath();
+    ctx.ellipse(x, ty - 4, 3, 2.2, 0, Math.PI, 0);
+    ctx.fill();
+    ty -= 6;
+  }
+  ctx.fillStyle = "#D9A531";
+  ctx.fillRect(x - 0.4, ty - 2.5, 0.9, 2.5);
+  ctx.fillStyle = "#D9A531";
+  circ(x, ty - 3.2, 1.6);
+  ctx.fillStyle = "#F4C74F";
+  circ(x - 0.3, ty - 3.5, 1.2);
+  ctx.fillStyle = "#FFF3C4";
+  circ(x - 0.7, ty - 3.9, 0.45);
+  if (lv >= 3) {
+    ctx.strokeStyle = "#D9A531";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.ellipse(x, ringY, ringR, ringR * 0.32, 0, 0, Math.PI);
+    ctx.stroke();
+    ctx.fillStyle = "#FFE9A8";
+    circ(x - ringR * 0.55, ringY + ringR * 0.26, 1.1);
+    stars(true);
+  }
+}
 // Rysunki wież lokacji (klucz wieży → funkcja); brak klucza = zastępczy rysunek ze starej wieży (TD_SKY_LOOK w 24c)
 const SKY_TW_K = 1.25; // powiększenie wież lokacji
-const SKY_TW = { kry: skyTwKry, grom: skyTwGrom, wia: skyTwWia };
+const SKY_TW = { kry: skyTwKry, grom: skyTwGrom, wia: skyTwWia, alt: skyTwAlt };
