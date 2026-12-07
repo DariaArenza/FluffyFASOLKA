@@ -785,6 +785,194 @@ function skyTwAltIn(x, y, lv, seed) {
     stars(true);
   }
 }
+// ---------- Podmuch ----------
+// Palety Podmuchu (3 warianty do wyboru): s* – filar i płyty, b* – opaski, d* – bęben na głowicy; tuba zawsze złota
+const SKY_POD_P = {
+  mieta: { sL: "#B4EBD3", s: "#7FD3B2", sD: "#5BB896", sDD: "#46997C", b: "#F4C74F", bD: "#D9A531", dL: "#FFFFFF", d: "#FFF4E6", dD: "#EEDCC8" },
+  szmaragd: { sL: "#7FD9A8", s: "#3FB37A", sD: "#2A945F", sDD: "#1F774B", b: "#FFFFFF", bD: "#E2EDE6", dL: "#FFE0D0", d: "#FFB89A", dD: "#F2967A" },
+  kobalt: { sL: "#8DB8F5", s: "#4F8FE0", sD: "#3A74C4", sDD: "#2C5CA3", b: "#F4C74F", bD: "#D9A531", dL: "#FFFFFF", d: "#E2F6FF", dD: "#B9DDF2" },
+};
+let SKY_POD_PAL = "mieta";
+// Wymiary wg poziomu: wysokość filara, długość tuby, pół wysokości wylotu tuby
+const SKY_POD_PH = [9, 12, 15, 16],
+  SKY_POD_L = [11, 12, 14, 15],
+  SKY_POD_B = [4, 4.5, 5.5, 6];
+// Puszysty obłoczek (x, y – dół, s – skala)
+function skyPodPuff(x, y, s) {
+  ctx.fillStyle = "#DCE6FA";
+  ell(x + 0.6 * s, y - 2 * s, 4.4 * s, 2.2 * s);
+  ctx.fillStyle = "#FFFFFF";
+  circ(x - 1.8 * s, y - 2.4 * s, 2 * s);
+  circ(x + 0.6 * s, y - 3.4 * s, 2.5 * s);
+  circ(x + 2.8 * s, y - 2.2 * s, 1.7 * s);
+  ctx.fillStyle = "#DCE6FA";
+  ctx.fillRect(x - 3.4 * s, y - 1.2 * s, 7.6 * s, 1.2 * s);
+}
+// Piórko niesione wiatrem (mistrz)
+function skyPodFeather(x, y, a) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(a);
+  ctx.fillStyle = "#FFFFFF";
+  ell(0, 0, 3, 1.2);
+  ctx.fillStyle = "#C9D8F5";
+  ell(0.4, 0.45, 2.4, 0.55);
+  ctx.fillStyle = "#D9A531";
+  ctx.fillRect(-3.6, -0.25, 3.4, 0.5);
+  ctx.restore();
+}
+// Złota tuba (róg wiatru) wychodząca w prawo z bębna: x, cy – środek bębna, L – długość, hb – pół wysokości wylotu
+function skyPodHorn(x, cy, L, hb) {
+  const x1 = x + 2,
+    x2 = x + L,
+    y2 = cy - 1.5;
+  ctx.fillStyle = "#D9A531";
+  ctx.beginPath();
+  ctx.moveTo(x1, cy - 1.7);
+  ctx.quadraticCurveTo(x + 0.6 * L, cy - 1.6, x2, y2 - hb);
+  ctx.lineTo(x2, y2 + hb);
+  ctx.quadraticCurveTo(x + 0.6 * L, cy + 1.6, x1, cy + 1.7);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = "#F4C74F";
+  ctx.beginPath();
+  ctx.moveTo(x1, cy - 1.7);
+  ctx.quadraticCurveTo(x + 0.6 * L, cy - 1.6, x2, y2 - hb);
+  ctx.lineTo(x2, y2 - 0.2 * hb);
+  ctx.quadraticCurveTo(x + 0.6 * L, cy - 0.2, x1, cy + 0.2);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = "#FFF3C4";
+  ctx.fillRect(x + 0.35 * L, cy - 1.3, 0.3 * L, 0.6);
+  // złote okucie i wylot (ciemne wnętrze)
+  ctx.fillStyle = "#B88A22";
+  ell(x2, y2, 1.9, hb + 0.6);
+  ctx.fillStyle = "#6E5418";
+  ell(x2 + 0.4, y2, 1.1, hb - 0.6);
+}
+// Podmuch: miętowy filar (paleta SKY_POD_PAL), na głowicy jasny bęben ze złotą tubą zwróconą w stronę ostatniego celu.
+// Ładowanie – bęben się nadyma; strzał – tuba odskakuje, z wylotu wylatuje obłoczek i białe łuki wiatru.
+// Poziomy: 1 – niski filar, krótka tuba; 2 – wyższy, złota opaska, dwa obłoczki przy płycie; 3 – jeszcze wyższy,
+// druga opaska, dłuższa tuba z szerszym wylotem, trzeci obłoczek z tyłu; 4 (mistrz) – złota obręcz i trzy krążące piórka.
+function skyTwPod(x0, y0, lv, anim, charge, w) {
+  const old = SKY_TWC;
+  SKY_TWC = SKY_POD_P[SKY_POD_PAL];
+  ctx.save();
+  ctx.translate(x0, y0);
+  ctx.scale(SKY_TW_K, SKY_TW_K);
+  skyTwPodIn(0, 0, lv, anim, charge, w && w.aim != null ? w.aim : 0, x0 * 5 + y0);
+  ctx.restore();
+  SKY_TWC = old;
+}
+function skyTwPodIn(x, y, lv, anim, charge, aim, seed) {
+  const P = SKY_TWC,
+    t = CALM ? 0 : T,
+    ph = SKY_POD_PH[lv],
+    rb = 6.5,
+    rt = 4.5,
+    base = y - 3,
+    top = base - ph - 3,
+    dR = 5.4 * (1 + 0.1 * charge), // bęben nadyma się przy ładowaniu
+    cy = top - 5,
+    dir = Math.cos(aim) < 0 ? -1 : 1,
+    tilt = Math.max(-0.35, Math.min(0.35, Math.sin(aim) * 0.5)),
+    L = SKY_POD_L[lv] - 1.5 * anim, // odrzut tuby przy strzale
+    hb = SKY_POD_B[lv],
+    bob = (i) => (CALM ? 0 : 0.6 * Math.sin(1.5 * t + i * 2 + seed));
+  skyTwSlab(x, y + 1, 10, 4, 1.8);
+  if (lv >= 2) skyPodPuff(x + 4.5, y - 4 + bob(2), 0.75); // trzeci obłoczek za filarem
+  skyTwPillar(x, base, rb, rt, ph);
+  if (lv >= 1) skyTwBand(x, base - 2, rb - 0.4, 2);
+  if (lv >= 2) skyTwBand(x, base - ph + 3, rt + 0.6, 1.6);
+  skyTwSlab(x, base - ph + 0.5, 6.5, 3.5, 1.5);
+  if (lv >= 1) {
+    const k = lv >= 2 ? 1 : 0.8;
+    skyPodPuff(x - 9, y + 0.5 + bob(0), k);
+    skyPodPuff(x + 9.5, y + 0.5 + bob(1), k * 0.85);
+  }
+  // mistrz: tylna połowa obręczy i piórka
+  const ringR = 14,
+    ringY = cy + 2,
+    feathers = (front) => {
+      for (let i = 0; i < 3; i++) {
+        const b = 1.4 * t + 0.5 + (i * 6.283) / 3;
+        if (Math.sin(b) >= 0 === front) skyPodFeather(x + ringR * Math.cos(b), ringY + ringR * 0.32 * Math.sin(b), b + 1.6 + 0.4 * Math.sin(3 * t + i));
+      }
+    };
+  if (lv >= 3) {
+    ctx.strokeStyle = "#F4C74F";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.ellipse(x, ringY, ringR, ringR * 0.32, 0, Math.PI, 0);
+    ctx.stroke();
+    feathers(false);
+  }
+  // złota podpórka bębna
+  ctx.fillStyle = "#D9A531";
+  ctx.fillRect(x - 2.2, top - 1, 4.4, 2);
+  ctx.fillStyle = "#F4C74F";
+  ctx.fillRect(x - 2.2, top - 1, 2, 2);
+  // tuba i bęben (obrócone w stronę celu)
+  ctx.save();
+  ctx.translate(x, cy);
+  ctx.scale(dir, 1);
+  ctx.rotate(dir * tilt);
+  skyPodHorn(0, 0, L, hb);
+  // wiatr z wylotu po strzale
+  if (anim > 0 && !CALM) {
+    const p = 1 - anim,
+      mx = L + 1.5;
+    ctx.strokeStyle = `rgba(255,255,255,${0.9 * anim})`;
+    ctx.lineWidth = 1.4;
+    ctx.lineCap = "round";
+    for (let i = 0; i < 3; i++) {
+      const r = hb + 4 * p + 2 * i;
+      ctx.beginPath();
+      ctx.ellipse(mx + 2.5 * i + 4 * p - 3, -1.5, r * 0.45, r, 0, -1.1, 1.1);
+      ctx.stroke();
+    }
+    ctx.lineCap = "butt";
+    ctx.fillStyle = `rgba(255,255,255,${0.85 * anim})`;
+    circ(mx + 1 + 5 * p, -1.5, 2 + 1.5 * p);
+    circ(mx + 3 + 7 * p, -3.5, 1.4 + 1.2 * p);
+  }
+  ctx.restore();
+  // bęben
+  ctx.fillStyle = P.dD;
+  circ(x, cy, dR);
+  ctx.fillStyle = P.d;
+  circ(x - 0.5, cy - 0.5, dR - 0.8);
+  ctx.fillStyle = P.dL;
+  ell(x - 1.6, cy - 1.7, 1.5, 1);
+  // złota obręcz bębna i nit
+  ctx.fillStyle = "#D9A531";
+  ctx.fillRect(x - dR, cy + 0.6, 2 * dR, 1.1);
+  ctx.fillStyle = "#F4C74F";
+  ctx.fillRect(x - dR, cy + 0.6, dR, 1.1);
+  ctx.fillStyle = "#F4C74F";
+  circ(x, cy - dR - 0.6, 1.1);
+  // wciągane powietrze przy ładowaniu
+  if (charge > 0 && !CALM) {
+    ctx.strokeStyle = `rgba(255,255,255,${0.7 * charge})`;
+    ctx.lineWidth = 1.1;
+    for (let i = 0; i < 2; i++) {
+      const r = dR + 5 - 4 * charge + i * 2;
+      ctx.beginPath();
+      ctx.arc(x, cy, r, 3.6 + i * 1.6, 4.4 + i * 1.6);
+      ctx.stroke();
+    }
+  }
+  if (lv >= 3) {
+    ctx.strokeStyle = "#D9A531";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.ellipse(x, ringY, ringR, ringR * 0.32, 0, 0, Math.PI);
+    ctx.stroke();
+    ctx.fillStyle = "#FFE9A8";
+    circ(x - ringR * 0.55, ringY + ringR * 0.26, 1.1);
+    feathers(true);
+  }
+}
 // Rysunki wież lokacji (klucz wieży → funkcja); brak klucza = zastępczy rysunek ze starej wieży (TD_SKY_LOOK w 24c)
 const SKY_TW_K = 1.25; // powiększenie wież lokacji
-const SKY_TW = { kry: skyTwKry, grom: skyTwGrom, wia: skyTwWia, alt: skyTwAlt };
+const SKY_TW = { kry: skyTwKry, grom: skyTwGrom, wia: skyTwWia, alt: skyTwAlt, pod: skyTwPod };

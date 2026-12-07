@@ -47,7 +47,7 @@ function tdTower(w) {
     ctx.ellipse(x, y, 16, 6.5, 0, 0, 6.283);
     ctx.stroke();
   }
-  if (skyDraw) skyDraw(x, y, lvR, anim, charge);
+  if (skyDraw) skyDraw(x, y, lvR, anim, charge, w);
   else if (k === "kr") {
     // Kryształowa: unoszący się kryształ na kamiennym cokole
     ctx.fillStyle = TDC.stoneD;
