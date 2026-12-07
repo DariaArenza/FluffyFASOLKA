@@ -23,7 +23,7 @@ const SKY = {
   rockL: "#9AA0DA",
   rockD: "#7378BA",
   rockDD: "#6468A8",
-  haze: "rgba(236,246,255,.32)", // mgiełka na obrazie tła
+  bgA: 0.7, // krycie obrazu tła (zastąpiło mgiełkę)
   // wysepki pod kręgi (G.small) – delikatnie ciemniejsze, żeby nie zlewały się ze skałą dużych wysp za nimi (6.12.2026)
   rockT: "#777CBE",
   rockLT: "#8A90D0",
@@ -104,10 +104,10 @@ function tdSkyBG(f) {
       k = Math.max((VW * 1.18) / iw, (VH * 1.12) / ih), // zapas na paralaksę
       w = iw * k,
       h = ih * k;
+    // obraz tła na 70% krycia (7.12.2026, wybór użytkowniczki) – przez niebo prześwituje, tło cofa się, a mapa wychodzi do przodu
+    ctx.globalAlpha = SKY.bgA;
     ctx.drawImage(SKY_BGI, -(w - VW) * px, -(h - VH) * py, w, h);
-    // jasna mgiełka – tło cofa się, mapa z ozdobami wychodzi do przodu (6.12.2026)
-    ctx.fillStyle = SKY.haze;
-    ctx.fillRect(0, 0, VW, VH);
+    ctx.globalAlpha = 1;
   }
   const drift = CALM ? 0 : 5 * T;
   for (const c of SKY_FAR.clouds) {
@@ -116,6 +116,7 @@ function tdSkyBG(f) {
     if (x < -90 || x > VW + 90) continue;
     skyPuff(x, y, c.s, c.a);
   }
+  skyBirds(cx, cy); // ptaszki w tle (28g)
 }
 // Morze chmur u dołu mapy (warstwa stała, współrzędne mapy). back – warstwa za wyspami, inaczej przednia (zakrywa końce sopli).
 function tdSkySea(back) {

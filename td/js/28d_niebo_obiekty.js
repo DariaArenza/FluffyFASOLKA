@@ -12,8 +12,8 @@ const SKY3 = {
   foam: "#FFFFFF",
   foamS: "#DDF2FD", // cień piany
   mist: "rgba(255,255,255,.55)", // mgiełka rozprysku
-  wind: "rgba(176,224,252,.42)", // pas wiatru na płytach
-  windC: "#E6F7FF", // strzałki wiatru
+  wind: "rgba(140,200,246,.5)", // pas wiatru – błękitne zabarwienie płyt
+  windC: "#FFFFFF", // strzałki wiatru
   arch: "#F3EBDD", // kremowy kamień łuków
   archL: "#FFFAF1",
   archD: "#D9CCB6",
@@ -220,7 +220,30 @@ function skyFallDyn() {
 // ---------- wiatr „>>>” ----------
 // Pas wiatru: jasnoniebieskie płyty pod strzałkami
 function skyWindStatic() {
-  for (const run of skyKind("+")) skyStroke(run, 20, SKY3.wind, 0);
+  for (const run of skyKind("+")) {
+    // płyty zabarwione na błękit na całą szerokość drogi (spoiny prześwitują), ucięte końce – część drogi, nie naklejka (7.12.2026)
+    skyStroke(run, 28, SKY3.wind, 0, "butt");
+    // białe smugi powietrza wzdłuż pasa, na przemian przy górnym i dolnym brzegu
+    ctx.strokeStyle = "rgba(255,255,255,.75)";
+    ctx.lineWidth = 1.3;
+    ctx.lineCap = "round";
+    let next = run[0].d + 10,
+      j = 0;
+    for (const s of run) {
+      if (s.d < next || s.d > run[run.length - 1].d - 16) continue;
+      next = s.d + 17;
+      const c = Math.cos(s.ang),
+        sn = Math.sin(s.ang),
+        o = [-8, 7, -2, 9, -9, 3][j++ % 6],
+        l = 6 + (j % 3) * 3,
+        x = s.x - sn * o,
+        y = s.y + c * o;
+      ctx.beginPath();
+      ctx.moveTo(x - (c * l) / 2, y - (sn * l) / 2);
+      ctx.lineTo(x + (c * l) / 2, y + (sn * l) / 2);
+      ctx.stroke();
+    }
+  }
 }
 // Strzałki „>>>” jadące z wiatrem i zawijasy podmuchów przy brzegach drogi
 function skyWindDyn() {
@@ -236,8 +259,8 @@ function skyWindDyn() {
       ctx.globalAlpha = CALM ? 1 : a;
       for (let j = 0; j < 3; j++) {
         const s = at(run[0].d + 14 + (L - 40) * p + 8 * j);
-        tdChevron(s.x, s.y + 1.2, s.ang, 1.25, "#9ACBEB");
-        tdChevron(s.x, s.y, s.ang, 1.25, SKY3.windC);
+        tdChevron(s.x, s.y + 1.4, s.ang, 1.45, "#5E9FD6");
+        tdChevron(s.x, s.y, s.ang, 1.45, SKY3.windC);
       }
     }
     // podmuchy: smuga z zawinięciem na końcu, nad i pod drogą
@@ -269,6 +292,23 @@ function skyWindDyn() {
 // Kłęby z tyłu (nad drogą, częściowo przykryte płytami) i z przodu (pod drogą, na płytach) – warstwa stała
 // kłęby w kępach różnej wielkości z prześwitami (stała losowość z ziarna mapy), za drogą i na przednim brzegu
 function skyCloudBack(front) {
+  // przednie kłęby rysowane osobno i nakładane jako półprzezroczysta całość – widać przez nie drogę (7.12.2026)
+  if (front === true && skyKind("-").length) {
+    const main = ctx,
+      off = document.createElement("canvas");
+    off.width = main.canvas.width;
+    off.height = main.canvas.height;
+    ctx = off.getContext("2d");
+    ctx.setTransform(main.getTransform());
+    skyCloudBack(2);
+    ctx = main;
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 0.5;
+    ctx.drawImage(off, 0, 0);
+    ctx.restore();
+    return;
+  }
   for (const run of skyKind("-")) {
     const b = skyBox(run),
       y = (b.y0 + b.y1) / 2,
@@ -277,9 +317,9 @@ function skyCloudBack(front) {
     while (x < b.x1 + 10) {
       const n = 1 + Math.floor(3 * r()); // kępa 1–3 kłębów
       for (let i = 0; i < n; i++) {
-        const s = (front ? 0.34 : 0.4) + (front ? 0.26 : 0.32) * r(),
+        const s = (front ? 0.28 : 0.4) + (front ? 0.2 : 0.32) * r(),
           dx = i * (14 + 8 * r()),
-          dy = (front ? 19 : -9) + (r() - 0.5) * (front ? 6 : 10);
+          dy = (front ? 24 : -9) + (r() - 0.5) * (front ? 6 : 10);
         skyPuff(x + dx, y + dy, s);
       }
       x += n * 16 + 18 + 26 * r(); // prześwit między kępami
@@ -293,12 +333,12 @@ function tdSkyFront() {
     const b = skyBox(run),
       y = (b.y0 + b.y1) / 2,
       n = Math.max(2, Math.round((b.x1 - b.x0) / 18));
-    ctx.fillStyle = "rgba(255,255,255,.5)";
+    ctx.fillStyle = "rgba(255,255,255,.28)"; // lekki welon – stwory zawsze widać (czytelność, 7.12.2026)
     ctx.beginPath();
     for (let i = 0; i <= n; i++) {
       const x = b.x0 + ((b.x1 - b.x0) * i) / n + 3 * Math.sin(0.8 * t + i),
         yy = y - 2 + (i % 2 ? 4 : -3) + 1.5 * Math.sin(1.1 * t + 2 * i),
-        r = 11 + (i % 3) * 2;
+        r = 9 + (i % 3) * 1.5;
       ctx.moveTo(x + r, yy);
       ctx.arc(x, yy, r, 0, 6.283);
     }
@@ -309,6 +349,7 @@ function tdSkyDyn() {
   skyFallDyn();
   skyWindDyn();
   skyIsleDripsDyn(); // kropelki ze strużek pod wyspami (28b)
+  skyPetals(); // płatki sakury (28g)
   skyDecoDyn(); // ruchome ozdoby (balon, wiatraczki, flagi), 28f
 }
 
@@ -409,6 +450,15 @@ function skyGateDraw(x, y) {
   skyArchHole(x, yb, r, h);
   ctx.clip();
   ctx.lineCap = "round";
+  // wolno wirujące jasne łuki w tafli (przy CALM stoją)
+  for (let k = 0; k < 3; k++) {
+    const a0 = k * 2.1 + (k % 2 ? -1 : 1) * 1.3 * t;
+    ctx.strokeStyle = `rgba(170,215,255,${0.45 - k * 0.1})`;
+    ctx.lineWidth = 2.4 - k * 0.5;
+    ctx.beginPath();
+    ctx.arc(x, yb - h / 2 - 4, 5 + 5 * k, a0, a0 + 2.4);
+    ctx.stroke();
+  }
   for (let i = 0; i < 3; i++) {
     const yy = yb - h + 2 + i * 9;
     ctx.strokeStyle = `rgba(235,246,255,${0.95 - i * 0.12})`;
@@ -422,9 +472,13 @@ function skyGateDraw(x, y) {
     ctx.stroke();
   }
   ctx.restore();
-  if (TD.gateFx > 0 && !CALM) {
-    ctx.fillStyle = `rgba(214,240,255,${0.5 * TD.gateFx})`;
-    circ(x, yb - h + 4, 14 + 12 * (1 - TD.gateFx));
+  // błysk, gdy z portalu wychodzi stwór (przy CALM bez powiększania)
+  if (TD.gateFx > 0) {
+    const g = TD.gateFx;
+    ctx.fillStyle = `rgba(230,246,255,${0.6 * g})`;
+    circ(x, yb - h / 2 - 4, CALM ? 16 : 12 + 16 * (1 - g));
+    ctx.fillStyle = `rgba(255,255,255,${0.7 * g})`;
+    circ(x, yb - h / 2 - 4, CALM ? 7 : 5 + 6 * (1 - g));
   }
   skyArch(x, yb, r, 8, h);
 }
@@ -533,6 +587,14 @@ function tdSkyBase(x, y) {
     ctx.lineTo(x - 2, yb - 15);
     ctx.lineTo(x + 3, yb - 7);
     ctx.stroke();
+  }
+  // błysk kryształu przy utracie życia (TD.hurt, 28g) – różowo-biała poświata
+  if (TD.hurt > 0) {
+    const g = TD.hurt;
+    ctx.fillStyle = `rgba(255,190,220,${0.5 * g})`;
+    circ(x, yb - 20, CALM ? 22 : 18 + 12 * (1 - g));
+    ctx.fillStyle = `rgba(255,255,255,${0.55 * g})`;
+    circ(x, yb - 22, CALM ? 10 : 8 + 6 * (1 - g));
   }
   ctx.restore();
   // stopień pod łukiem

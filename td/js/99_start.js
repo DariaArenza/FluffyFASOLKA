@@ -9,6 +9,7 @@ function lbdDraw() {
   ctx.rect(0, 0, VW, VH);
   ctx.clip();
   drawTD();
+  tdTapFx(); // falka w miejscu dotknięcia (28g)
   ctx.restore();
 }
 let last = performance.now();
@@ -38,6 +39,7 @@ cv.addEventListener("pointerdown", (t) => {
   t.preventDefault();
   const x = (t.clientX - GX) / S,
     y = t.clientY / S;
+  tdTapAdd(x, y);
   if (!lbdCanDrag() || TD.menu || lbdOnUi(x, y)) return void tdTap(x, y);
   DRAG.id = t.pointerId;
   DRAG.x = x;
