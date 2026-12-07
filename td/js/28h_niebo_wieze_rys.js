@@ -205,6 +205,169 @@ function skyTwKryIn(x, y, lv, anim, charge, seed) {
     shards(true);
   }
 }
+// ---------- Wieża gromu ----------
+// Kolory burzowej chmurki i pioruna
+const SKY_GROM_C = { cl: "#8E93C9", c: "#62679F", cD: "#474B80", cDD: "#34375F", y: "#FFE45C", yD: "#F2B935", yL: "#FFF8C9" };
+// Paleta filara Wieży gromu (SKY_TWP)
+let SKY_GROM_PAL = "szafir";
+// Wymiary wg poziomu: wysokość filara, wysokość piorunochronu, pół szerokości chmurki
+const SKY_GROM_PH = [9, 12, 15, 16],
+  SKY_GROM_RH = [6, 7, 8, 8],
+  SKY_GROM_CW = [9, 10, 12, 13];
+// Dół chmurki względem środka kręgu (już w skali SKY_TW_K) – stąd wylatuje piorun (tdSkyFire w 24c)
+const skyGromTip = (lv) => SKY_TW_K * (-3 - SKY_GROM_PH[lv] - 3 - SKY_GROM_RH[lv] - 2.2 - 3);
+// Mały złoty piorunochron (x, y – podstawa, h – wysokość, s – grubość)
+function skyTwRod(x, y, h, s) {
+  ctx.fillStyle = SKY_TWC.b;
+  ctx.fillRect(x - 0.8 * s, y - h, 0.8 * s, h);
+  ctx.fillStyle = SKY_TWC.bD;
+  ctx.fillRect(x, y - h, 0.8 * s, h);
+  ctx.fillStyle = SKY_TWC.bD;
+  circ(x, y - h, 1.9 * s);
+  ctx.fillStyle = SKY_TWC.b;
+  circ(x - 0.35 * s, y - h - 0.35 * s, 1.5 * s);
+  ctx.fillStyle = "#FFF3C4";
+  circ(x - 0.7 * s, y - h - 0.75 * s, 0.55 * s);
+}
+// Zygzak pioruna z (x1, y1) do (x2, y2); w – grubość, a – krycie, sd – ziarno kształtu
+function skyBolt(x1, y1, x2, y2, w, a, sd) {
+  const n = 4,
+    dx = x2 - x1,
+    dy = y2 - y1,
+    L = Math.hypot(dx, dy) || 1,
+    nx = -dy / L,
+    ny = dx / L,
+    pts = [[x1, y1]];
+  for (let i = 1; i < n; i++) {
+    const o = (i % 2 ? 1 : -1) * (0.6 + 0.4 * Math.abs(Math.sin(sd * 7.1 + i * 3.3))) * Math.min(4, L * 0.12);
+    pts.push([x1 + (dx * i) / n + nx * o, y1 + (dy * i) / n + ny * o]);
+  }
+  pts.push([x2, y2]);
+  const line = (col, lw) => {
+    ctx.strokeStyle = col;
+    ctx.lineWidth = lw;
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    for (const p of pts) ctx.lineTo(p[0], p[1]);
+    ctx.stroke();
+  };
+  ctx.lineJoin = "round";
+  line(`rgba(242,185,53,${a})`, w + 1.2);
+  line(`rgba(255,228,92,${a})`, w);
+  line(`rgba(255,250,225,${a})`, Math.max(0.6, w * 0.35));
+  ctx.lineJoin = "miter";
+}
+// Burzowa chmurka: x, cy – środek, w – pół szerokości, fl – rozbłysk 0…1
+function skyStormCloud(x, cy, w, fl) {
+  const C = SKY_GROM_C,
+    // kępa: trzy kule + spłaszczony spód
+    puff = (dy, col) => {
+      ctx.fillStyle = col;
+      circ(x - 0.45 * w, cy + 0.05 * w + dy, 0.45 * w);
+      circ(x + 0.05 * w, cy - 0.22 * w + dy, 0.6 * w);
+      circ(x + 0.55 * w, cy + 0.08 * w + dy, 0.4 * w);
+      rr(x - 0.88 * w, cy + dy, 1.85 * w, 0.42 * w, 0.2 * w);
+      ctx.fill();
+    };
+  puff(1.6, C.cDD); // ciemny spód (cień)
+  puff(0, C.cD);
+  // jaśniejszy środek i czapy od lewej-góry
+  ctx.fillStyle = C.c;
+  circ(x - 0.5 * w, cy - 0.02 * w, 0.36 * w);
+  circ(x - 0.02 * w, cy - 0.3 * w, 0.5 * w);
+  circ(x + 0.48 * w, cy + 0.02 * w, 0.3 * w);
+  ctx.fillStyle = C.cl;
+  circ(x - 0.58 * w, cy - 0.1 * w, 0.2 * w);
+  circ(x - 0.12 * w, cy - 0.45 * w, 0.28 * w);
+  ctx.fillStyle = "rgba(220,225,255,.6)";
+  circ(x - 0.2 * w, cy - 0.55 * w, 0.1 * w);
+  // błysk w środku chmurki
+  if (fl > 0) {
+    ctx.fillStyle = `rgba(255,240,150,${0.55 * fl})`;
+    circ(x + 0.05 * w, cy - 0.1 * w, 0.55 * w);
+    ctx.fillStyle = `rgba(255,255,235,${0.6 * fl})`;
+    circ(x + 0.05 * w, cy - 0.1 * w, 0.28 * w);
+  }
+}
+// Gromu: granatowo-fioletowy filar (paleta szafir), na szczycie złoty piorunochron z kulą, nad nim unosi się burzowa chmurka.
+// Poziomy: 1 – niski filar, mała chmurka; 2 – wyższy, złota opaska, dwa małe piorunochrony przy płycie; 3 – jeszcze wyższy,
+// druga opaska, większa chmurka, trzeci piorunochron z tyłu; 4 (mistrz) – złota obręcz z trzema krążącymi iskrami.
+// Ładowanie: chmurka jaśnieje, między nią a kulą przeskakuje mały piorun; strzał – rozbłysk chmurki.
+function skyTwGrom(x0, y0, lv, anim, charge) {
+  const old = SKY_TWC;
+  SKY_TWC = SKY_TWP[SKY_GROM_PAL];
+  ctx.save();
+  ctx.translate(x0, y0);
+  ctx.scale(SKY_TW_K, SKY_TW_K);
+  skyTwGromIn(0, 0, lv, anim, charge, x0);
+  ctx.restore();
+  SKY_TWC = old;
+}
+function skyTwGromIn(x, y, lv, anim, charge, seed) {
+  const t = CALM ? 0 : T,
+    ph = SKY_GROM_PH[lv],
+    rb = 6.5,
+    rt = 4.5,
+    base = y - 3,
+    top = base - ph - 3, // wierzch głowicy
+    rh = SKY_GROM_RH[lv],
+    tip = top - rh, // kula piorunochronu
+    cw = SKY_GROM_CW[lv],
+    bob = 1 * Math.sin(1.7 * t + seed),
+    cy = tip - 2.2 - 3 - 0.42 * cw + bob, // spód chmurki 3 px nad kulą
+    fl = Math.max(anim, 0.6 * charge);
+  skyTwSlab(x, y + 1, 10, 4, 1.8);
+  if (lv >= 2) skyTwRod(x + 4.5, y - 3, 6, 0.8); // trzeci piorunochron za filarem
+  skyTwPillar(x, base, rb, rt, ph);
+  if (lv >= 1) skyTwBand(x, base - 2, rb - 0.4, 2);
+  if (lv >= 2) skyTwBand(x, base - ph + 3, rt + 0.6, 1.6);
+  skyTwSlab(x, base - ph + 0.5, 6.5, 3.5, 1.5);
+  // piorunochrony przy płycie
+  if (lv >= 1) {
+    const k = lv >= 2 ? 1 : 0.75;
+    skyTwRod(x - 8.5, y - 0.5, 7 * k, k);
+    skyTwRod(x + 8.5, y - 0.5, 6.3 * k, k);
+  }
+  // główny piorunochron na głowicy
+  skyTwRod(x, top, rh, 1.15);
+  // ładowanie: mały piorun z chmurki do kuli i żółta poświata
+  if (fl > 0) {
+    ctx.fillStyle = `rgba(255,236,140,${0.35 * fl})`;
+    ell(x, cy, cw + 3 + 3 * fl, 0.75 * cw + 2 + 2 * fl);
+  }
+  // mistrz: złota obręcz wokół chmurki (tylna połowa) i iskry
+  const ringR = cw + 5,
+    ringY = cy + 2,
+    sparks = (front) => {
+      for (let i = 0; i < 3; i++) {
+        const a = 1.4 * t + 0.5 + (i * 6.283) / 3;
+        if (Math.sin(a) >= 0 !== front) continue;
+        const sx = x + ringR * Math.cos(a),
+          sy = ringY + ringR * 0.32 * Math.sin(a);
+        skyBolt(sx - 1.2, sy - 3, sx + 1.2, sy + 3, 1.2, 1, i);
+      }
+    };
+  if (lv >= 3) {
+    ctx.strokeStyle = SKY_TWC.b;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.ellipse(x, ringY, ringR, ringR * 0.32, 0, Math.PI, 0);
+    ctx.stroke();
+    sparks(false);
+  }
+  if (charge > 0.4 || anim > 0) skyBolt(x + 0.5, cy + 0.42 * cw, x, tip - 2, 1.1, Math.max(anim, charge), seed + Math.floor(4 * t));
+  skyStormCloud(x, cy, cw, fl);
+  if (lv >= 3) {
+    ctx.strokeStyle = SKY_TWC.bD;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.ellipse(x, ringY, ringR, ringR * 0.32, 0, 0, Math.PI);
+    ctx.stroke();
+    ctx.fillStyle = "#FFE9A8";
+    circ(x - ringR * 0.55, ringY + ringR * 0.26, 1.1);
+    sparks(true);
+  }
+}
 // Rysunki wież lokacji (klucz wieży → funkcja); brak klucza = zastępczy rysunek ze starej wieży (TD_SKY_LOOK w 24c)
 const SKY_TW_K = 1.25; // powiększenie wież lokacji
-const SKY_TW = { kry: skyTwKry };
+const SKY_TW = { kry: skyTwKry, grom: skyTwGrom };

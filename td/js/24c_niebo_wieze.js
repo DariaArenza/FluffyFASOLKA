@@ -104,7 +104,7 @@ Object.assign(TD_TOWERS, {
 // Menu budowy: tylko wieże lokacji (stare podwodne zostają w kodzie do usunięcia na końcu kroku 5)
 TD_TORD.splice(0, TD_TORD.length, "kry", "grom", "wia", "alt", "pod");
 // Zastępcze rysunki do czasu własnych (nowy klucz → stara wieża)
-const TD_SKY_LOOK = { grom: "lm", wia: "ba", alt: "sy", pod: "gej" };
+const TD_SKY_LOOK = { wia: "ba", alt: "sy", pod: "gej" };
 const TD_GROM_JUMP = 0.7, // każdy przeskok pioruna: 70% obrażeń poprzedniego
   TD_GROM_HOP = 70, // najdalszy przeskok
   TD_POD_NEAR = 32, // mistrz Podmuchu: promień „tuż obok”
@@ -160,10 +160,10 @@ function tdSkyFire(w) {
       cur = nx;
     }
     let px = tx,
-      py = ty - 16,
+      py = w.y + skyGromTip(Math.min(w.lv, 3)), // spod burzowej chmurki (28h)
       d = dmg;
     for (const e of list) {
-      TD.rings.push({ k: "beam", x: px, y: py, x2: e.x, y2: e.y, t: 0, max: 0.3, c: 1 });
+      TD.rings.push({ k: "beam", x: px, y: py, x2: e.x, y2: e.y, t: 0, max: 0.3, c: "grom" });
       (px = e.x), (py = e.y);
       tdHit(e, d, false, false, w);
       d *= TD_GROM_JUMP;
