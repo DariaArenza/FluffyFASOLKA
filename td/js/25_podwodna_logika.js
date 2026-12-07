@@ -341,6 +341,7 @@ function tdUpdEnemies(dt) {
 
 // ---------- wieże i pociski ----------
 function tdFire(w) {
+  if (TD_TOWERS[w.k].sky) return tdSkyFire(w); // wieże lokacji (24c)
   const range = tdStat(w, "rng") * (w.bR || 1),
     tx = w.x,
     ty = w.y - 12,

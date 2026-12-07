@@ -1,11 +1,12 @@
 // 26b_podwodna_wieze_hud.js — Podwodna twierdza, część 2: wieże (tdTower, mutacje tdTowerMore), stworzenia (tdEnemy), algi, ruiny, zator, miny. Stałe wspólne (TDUI, TDF, TDui, tdTf) są w 26_podwodna_wyglad.js
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 function tdTower(w) {
-  const { x, y, k } = w,
+  const { x, y } = w,
+    k = TD_SKY_LOOK[w.k] || w.k, // wieże lokacji: na razie rysunek starej wieży (24c)
     lvR = w.lv,
     // kształt wieży rośnie do 5. poziomu, potem już tylko trochę (żeby wieża nie zasłaniała mapy), a od 9. – ledwo
     lv = lvR <= 4 ? lvR : lvR <= 7 ? 4 + 0.35 * (lvR - 4) : 5.05 + 0.12 * (lvR - 7),
-    master = lvR >= TD_LVM - 1,
+    master = TD_TOWERS[w.k] ? tdMaster(w) : lvR >= TD_LVM - 1,
     legend = lvR >= TD_LVMAX - 1,
     anim = w.anim,
     charge = TD.mode === "wave" && w.cd < 0.3 && !w.stun ? 1 - w.cd / 0.3 : 0;
