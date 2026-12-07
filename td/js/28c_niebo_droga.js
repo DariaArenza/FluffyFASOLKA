@@ -256,8 +256,10 @@ function tdSkyStatic(f) {
     skyStroke(run, 34, SKY.stoneD, 3, "butt");
     skyStroke(run, 34, SKY.stone, 0, "butt");
     skySlabs(run, "butt");
+    skyRail(run, -1);
+    skyRail(run, 1);
   }
-  for (const run of gaps) skyBridgePosts(run);
+  for (const run of gaps) skyRail(run, -1), skyRail(run, 1);
   skyFallStatic(); // wodospad na wierzchu drogi – przykrywa końce płyt (28d)
   skyCloudBack(true); // kłęby chmury na przednim brzegu drogi (28d)
   for (const p of tdPads()) tdSkyPad(p.x, p.y);
@@ -303,6 +305,59 @@ function skyBridge(run) {
   }
 }
 // Słupki barierki na końcach mostka (przy przednim brzegu drogi) – rysowane po płytach
+// Kamienna balustrada mostu wzdłuż brzegu drogi (7.12.2026): side -1 – tylny brzeg, 1 – przedni.
+// Tralki co 5,5 px, poręcz z jasnym wierzchem, na końcach słupki z kulą.
+function skyRail(run, side) {
+  const n = run.length;
+  if (n < 4) return;
+  const H = 8,
+    P = run.map((s) => {
+      const c = Math.cos(s.ang + Math.PI / 2),
+        sn = Math.sin(s.ang + Math.PI / 2),
+        sd = (sn >= 0 ? 1 : -1) * side;
+      return { x: s.x + 13 * c * sd, y: s.y + 13 * sn * sd, d: s.d };
+    }),
+    d1 = P[n - 1].d;
+  // tralki
+  let next = P[0].d + 6;
+  for (const p of P) {
+    if (p.d < next || p.d > d1 - 5) continue;
+    next = p.d + 5.5;
+    ctx.fillStyle = "#CDBFA6";
+    rr(p.x - 1.3, p.y - H, 2.6, H, 1.2);
+    ctx.fill();
+    ell(p.x, p.y - H / 2, 1.9, 1.5);
+    ctx.fillStyle = "#F3EBDD";
+    rr(p.x - 1.3, p.y - H, 1.1, H, 0.5);
+    ctx.fill();
+  }
+  // poręcz: ciemny spód, kremowy wierzch, jasna linia blasku
+  const line = (dy, col, w) => {
+    ctx.strokeStyle = col;
+    ctx.lineWidth = w;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    P.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y + dy) : ctx.moveTo(p.x, p.y + dy)));
+    ctx.stroke();
+  };
+  line(-H + 1.2, "#BFAF94", 3.4);
+  line(-H, "#F3EBDD", 2.6);
+  line(-H - 0.8, "#FFFAF1", 0.9);
+  // słupki na końcach
+  for (const p of [P[0], P[n - 1]]) {
+    ctx.fillStyle = "#CDBFA6";
+    rr(p.x - 3, p.y - H - 3, 6, H + 4, 1.5);
+    ctx.fill();
+    ctx.fillStyle = "#F3EBDD";
+    rr(p.x - 3, p.y - H - 3, 2.6, H + 4, 1.2);
+    ctx.fill();
+    rr(p.x - 3.8, p.y - H - 5, 7.6, 2.6, 1.2);
+    ctx.fill();
+    ctx.fillStyle = "#FFFAF1";
+    circ(p.x, p.y - H - 6.6, 2);
+  }
+}
+// (dawne słupki mostu – zastąpione balustradą skyRail, nieużywane)
 function skyBridgePosts(run) {
   const n = run.length;
   if (n < 6) return;

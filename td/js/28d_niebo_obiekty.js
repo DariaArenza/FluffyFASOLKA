@@ -270,6 +270,23 @@ function skyWindDyn() {
 // Kłęby z tyłu (nad drogą, częściowo przykryte płytami) i z przodu (pod drogą, na płytach) – warstwa stała
 // kłęby w kępach różnej wielkości z prześwitami (stała losowość z ziarna mapy), za drogą i na przednim brzegu
 function skyCloudBack(front) {
+  // przednie kłęby rysowane osobno i nakładane jako półprzezroczysta całość – widać przez nie drogę (7.12.2026)
+  if (front === true && skyKind("-").length) {
+    const main = ctx,
+      off = document.createElement("canvas");
+    off.width = main.canvas.width;
+    off.height = main.canvas.height;
+    ctx = off.getContext("2d");
+    ctx.setTransform(main.getTransform());
+    skyCloudBack(2);
+    ctx = main;
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 0.5;
+    ctx.drawImage(off, 0, 0);
+    ctx.restore();
+    return;
+  }
   for (const run of skyKind("-")) {
     const b = skyBox(run),
       y = (b.y0 + b.y1) / 2,
