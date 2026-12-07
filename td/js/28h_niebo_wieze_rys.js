@@ -368,6 +368,176 @@ function skyTwGromIn(x, y, lv, anim, charge, seed) {
     sparks(true);
   }
 }
+// ---------- Wiatraczek ----------
+// Palety filara Wiatraczka (3 warianty do wyboru, jak przy Kryształowej) + kolory łopatek: w1/w2 – dwie barwy łopatek na zmianę
+const SKY_WIA_P = {
+  mieta: { sL: "#B4EBD3", s: "#7FD3B2", sD: "#5BB896", sDD: "#46997C", b: "#F4C74F", bD: "#D9A531", w1: "#FFD84F", w1D: "#EDB22E", w2: "#FF8F7A", w2D: "#E56A5A" },
+  turkus: { sL: "#9EE3EE", s: "#5CC6D6", sD: "#3FA8BC", sDD: "#2F8A9E", b: "#F4C74F", bD: "#D9A531", w1: "#FFD84F", w1D: "#EDB22E", w2: "#FF8FB8", w2D: "#E5689A" },
+  miod: { sL: "#FBE3A0", s: "#F2C766", sD: "#DBA646", sDD: "#BF8A34", b: "#FFFFFF", bD: "#E9DCCB", w1: "#7FD3B2", w1D: "#55B591", w2: "#FF8F7A", w2D: "#E56A5A" },
+};
+let SKY_WIA_PAL = "mieta";
+// Wymiary wg poziomu: wysokość filara, wysokość osi, promień łopatek
+const SKY_WIA_PH = [9, 12, 15, 16],
+  SKY_WIA_RH = [7, 8, 9, 9],
+  SKY_WIA_R = [9, 10, 12, 13];
+// Kąt obrotu każdego wiatraczka (klucz – miejsce wieży); kręci się powoli, a gdy wieje na stwory – szybko
+const SKY_WIA_ROT = {};
+function skyWiaAngle(key, act) {
+  const r = SKY_WIA_ROT[key] || (SKY_WIA_ROT[key] = { a: key % 6.28, t: T, v: 1.2 });
+  if (CALM) return r.a;
+  const dt = Math.min(0.1, Math.max(0, T - r.t)),
+    v = 1.2 + 7 * Math.min(1, act * 2);
+  r.v += (v - r.v) * Math.min(1, 4 * dt); // płynnie przyspiesza i zwalnia
+  r.a += r.v * dt;
+  r.t = T;
+  return r.a;
+}
+// Łopatki wiatraczka: x, cy – oś, R – promień, a – kąt, n – liczba łopatek (4 lub 6)
+function skyWiaBlades(x, cy, R, a, n) {
+  const P = SKY_TWC;
+  for (let i = 0; i < n; i++) {
+    const c = i % 2 ? [P.w2, P.w2D] : [P.w1, P.w1D];
+    ctx.save();
+    ctx.translate(x, cy);
+    ctx.rotate(a + (i * 6.283) / n);
+    ctx.scale(R / 14, R / 14);
+    // ciemna, zawinięta połowa
+    ctx.fillStyle = c[1];
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(14, 0);
+    ctx.quadraticCurveTo(9, 5, 2.5, 4);
+    ctx.closePath();
+    ctx.fill();
+    // jasna połowa z wygięciem
+    ctx.fillStyle = c[0];
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(14, 0);
+    ctx.quadraticCurveTo(13, n > 4 ? -7 : -9, 4, n > 4 ? -9 : -12);
+    ctx.quadraticCurveTo(3, -6, 0, 0);
+    ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,.75)";
+    circ(8.5, -4, 1.3);
+    ctx.restore();
+  }
+  // złota piasta
+  ctx.fillStyle = "#D9A531";
+  circ(x, cy, 0.2 * R + 0.6);
+  ctx.fillStyle = "#F4C74F";
+  circ(x - 0.3, cy - 0.3, 0.2 * R);
+  ctx.fillStyle = "#FFF3C4";
+  circ(x - 0.8, cy - 0.8, 0.07 * R + 0.2);
+}
+// Mały wiatraczek na patyczku przy płycie (x, y – podstawa, s – skala, a – kąt)
+function skyWiaMini(x, y, s, a) {
+  ctx.fillStyle = SKY_TWC.sDD;
+  ctx.fillRect(x - 0.5 * s, y - 8 * s, 1.1 * s, 8 * s);
+  skyWiaBlades(x, y - 8 * s, 4.5 * s, a, 4);
+}
+// Smużka wiatru: łuk wokół (x, cy) o promieniu r, od kąta a, długość len, krycie al
+function skyWiaGust(x, cy, r, a, len, al) {
+  ctx.strokeStyle = `rgba(255,255,255,${al})`;
+  ctx.lineWidth = 1.6;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.ellipse(x, cy, r, r * 0.55, 0, a, a + len);
+  ctx.stroke();
+  ctx.lineCap = "butt";
+}
+// Listek niesiony wiatrem (mistrz)
+function skyWiaLeaf(x, y, a) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(a);
+  ctx.fillStyle = "#6FC08A";
+  ell(0, 0, 2.6, 1.3);
+  ctx.fillStyle = "#A6E0B4";
+  ell(-0.5, -0.4, 1.4, 0.6);
+  ctx.restore();
+}
+// Wiatraczek: miętowy filar (paleta SKY_WIA_PAL), na złotej osi kolorowy wiatraczek (łopatki żółte i koralowe na zmianę).
+// Kręci się powoli; gdy w zasięgu są stwory (anim > 0) – szybko, a wokół krążą białe smużki wiatru.
+// Poziomy: 1 – niski filar, 4 łopatki; 2 – wyższy, złota opaska, dwa małe wiatraczki przy płycie; 3 – jeszcze wyższy,
+// druga opaska, większy wiatraczek z 6 łopatkami, trzeci mały z tyłu; 4 (mistrz) – złota obręcz i trzy krążące listki.
+function skyTwWia(x0, y0, lv, anim, charge) {
+  const old = SKY_TWC;
+  SKY_TWC = SKY_WIA_P[SKY_WIA_PAL];
+  ctx.save();
+  ctx.translate(x0, y0);
+  ctx.scale(SKY_TW_K, SKY_TW_K);
+  skyTwWiaIn(0, 0, lv, anim, x0 * 7 + y0);
+  ctx.restore();
+  SKY_TWC = old;
+}
+function skyTwWiaIn(x, y, lv, anim, key) {
+  const t = CALM ? 0 : T,
+    ph = SKY_WIA_PH[lv],
+    rb = 6.5,
+    rt = 4.5,
+    base = y - 3,
+    top = base - ph - 3,
+    rh = SKY_WIA_RH[lv],
+    R = SKY_WIA_R[lv],
+    cy = top - rh,
+    a = skyWiaAngle(key, anim),
+    act = CALM ? 0 : Math.min(1, anim * 2);
+  skyTwSlab(x, y + 1, 10, 4, 1.8);
+  if (lv >= 2) skyWiaMini(x + 4.5, y - 3, 0.85, -a * 1.3 + 1); // trzeci mały wiatraczek za filarem
+  skyTwPillar(x, base, rb, rt, ph);
+  if (lv >= 1) skyTwBand(x, base - 2, rb - 0.4, 2);
+  if (lv >= 2) skyTwBand(x, base - ph + 3, rt + 0.6, 1.6);
+  skyTwSlab(x, base - ph + 0.5, 6.5, 3.5, 1.5);
+  if (lv >= 1) {
+    const k = lv >= 2 ? 1.1 : 0.8;
+    skyWiaMini(x - 8.5, y - 0.5, k, a * 1.3);
+    skyWiaMini(x + 8.5, y - 0.5, k * 0.9, a * 1.3 + 0.8);
+  }
+  // złota oś
+  ctx.fillStyle = "#F4C74F";
+  ctx.fillRect(x - 1, cy, 1, rh);
+  ctx.fillStyle = "#D9A531";
+  ctx.fillRect(x, cy, 1, rh);
+  // smużki wiatru z tyłu (gdy wieje)
+  const gR = R + 5,
+    gusts = (front) => {
+      if (act <= 0) return;
+      for (let i = 0; i < 3; i++) {
+        const g = 3 * t + (i * 6.283) / 3;
+        if (Math.sin(g + 0.5) >= 0 === front) skyWiaGust(x, cy + 2, gR + (i % 2) * 2, g, 1.1, 0.75 * act);
+      }
+    };
+  gusts(false);
+  // mistrz: tylna połowa obręczy i listki
+  const ringR = R + 4,
+    ringY = cy + 3,
+    leaves = (front) => {
+      for (let i = 0; i < 3; i++) {
+        const b = 1.4 * t + 0.5 + (i * 6.283) / 3;
+        if (Math.sin(b) >= 0 === front) skyWiaLeaf(x + ringR * Math.cos(b), ringY + ringR * 0.32 * Math.sin(b), 2 * t + i * 2);
+      }
+    };
+  if (lv >= 3) {
+    ctx.strokeStyle = "#F4C74F";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.ellipse(x, ringY, ringR, ringR * 0.32, 0, Math.PI, 0);
+    ctx.stroke();
+    leaves(false);
+  }
+  skyWiaBlades(x, cy, R, a, lv >= 2 ? 6 : 4);
+  gusts(true);
+  if (lv >= 3) {
+    ctx.strokeStyle = "#D9A531";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.ellipse(x, ringY, ringR, ringR * 0.32, 0, 0, Math.PI);
+    ctx.stroke();
+    ctx.fillStyle = "#FFE9A8";
+    circ(x - ringR * 0.55, ringY + ringR * 0.26, 1.1);
+    leaves(true);
+  }
+}
 // Rysunki wież lokacji (klucz wieży → funkcja); brak klucza = zastępczy rysunek ze starej wieży (TD_SKY_LOOK w 24c)
 const SKY_TW_K = 1.25; // powiększenie wież lokacji
-const SKY_TW = { kry: skyTwKry, grom: skyTwGrom };
+const SKY_TW = { kry: skyTwKry, grom: skyTwGrom, wia: skyTwWia };
