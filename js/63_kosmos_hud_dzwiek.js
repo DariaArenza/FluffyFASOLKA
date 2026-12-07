@@ -250,6 +250,8 @@ const KMM = {
   ],
 };
 const KMM_KEYS = [0, 3, -2, 5, -4, 1];
+// Głośność całej muzyki Księżyca – bez tego była ~2× cichsza od innych biomów i na głośniku telefonu prawie jej nie było.
+const KMM_V = 2.3;
 let kmmTr = 0;
 function kmMusicTick() {
   if (!AC || !musicOn) return;
@@ -268,26 +270,26 @@ function kmMusicTick() {
       tones = [ch[0], ch[1], ch[2], ch[0] + 12, ch[1] + 12];
     if (!musOff) {
       // pad na raz
-      o === 0 && ch.forEach((m) => noteAt(fq(m), c, s16 * 15, run ? 0.007 : 0.009, "triangle", 0, musBus, 0.25));
+      o === 0 && ch.forEach((m) => noteAt(fq(m), c, s16 * 15, (run ? 0.007 : 0.009) * KMM_V, "triangle", 0, musBus, 0.25));
       if (!run) {
-        o % 2 === 0 && noteAt(fq(tones[KMM.arp[o]] + 12), c, 0.4, 0.012, "sine", 0, musBus, 0.004);
-        o === 0 && noteAt(fq(KMM.root[bar]), c, s16 * 14, 0.03, "sine", 0, musBus, 0.05);
+        o % 2 === 0 && noteAt(fq(tones[KMM.arp[o]] + 12), c, 0.4, 0.012 * KMM_V, "sine", 0, musBus, 0.004);
+        o === 0 && noteAt(fq(KMM.root[bar]), c, s16 * 14, 0.03 * KMM_V, "sine", 0, musBus, 0.05);
       } else {
         // arpeggio
-        mPluck(fq(tones[KMM.arp[o]] + 12), c, s16 * 1.6, 0.011, "sawtooth", 1500 + 300 * Math.sin(step / 24), 2);
+        mPluck(fq(tones[KMM.arp[o]] + 12), c, s16 * 1.6, 0.011 * KMM_V, "sawtooth", 1500 + 300 * Math.sin(step / 24), 2);
         // bas ósemkami z oktawą
-        o % 2 === 0 && mBass(fq(KMM.root[bar] + (o % 4 === 2 ? 12 : 0)), c, s16 * 1.7, 0.026, 520);
+        o % 2 === 0 && mBass(fq(KMM.root[bar] + (o % 4 === 2 ? 12 : 0)), c, s16 * 1.7, 0.026 * KMM_V, 520);
         // perkusja
         const four = sec >= 2 || KM.g >= 2 * KM_SECN || KM.boss;
-        (o === 0 || o === 8 || (four && (o === 4 || o === 12))) && mKick(c, 0.11);
-        (o === 4 || o === 12) && (mSnare(c, 0.03), noiseHit(c + 0.03, 0.22, 1400, 0.012, musBus));
-        o % 2 === 0 && mHat(c, o % 4 === 2 ? 0.008 : 0.004, cb >= 3 && o === 14);
+        (o === 0 || o === 8 || (four && (o === 4 || o === 12))) && mKick(c, 0.11 * KMM_V);
+        (o === 4 || o === 12) && (mSnare(c, 0.03 * KMM_V), noiseHit(c + 0.03, 0.22, 1400, 0.012 * KMM_V, musBus));
+        o % 2 === 0 && mHat(c, (o % 4 === 2 ? 0.008 : 0.004) * KMM_V, cb >= 3 && o === 14);
         // melodia
-        KM.g >= 5 && mPhrase(KMM.mel[bar], o, (f, tt, d) => mLead(f * k, tt, d, 0.02, "square", 1700), c, s16);
+        KM.g >= 5 && mPhrase(KMM.mel[bar], o, (f, tt, d) => mLead(f * k, tt, d, 0.02 * KMM_V, "square", 1700), c, s16);
         // combo ≥6: iskierki dwie oktawy wyżej
-        cb >= 6 && o % 4 === 1 && noteAt(fq(tones[o % 3] + 24), c, 0.1, 0.007, "sine", 0, musBus, 0.002);
+        cb >= 6 && o % 4 === 1 && noteAt(fq(tones[o % 3] + 24), c, 0.1, 0.007 * KMM_V, "sine", 0, musBus, 0.002);
         // orbita: wysoki, długi ton nad akordem
-        KM.orb && o === 0 && noteAt(fq(ch[2] + 24), c, s16 * 8, 0.008, "sine", fq(ch[2] + 26), musBus, 0.1);
+        KM.orb && o === 0 && noteAt(fq(ch[2] + 24), c, s16 * 8, 0.008 * KMM_V, "sine", fq(ch[2] + 26), musBus, 0.1);
       }
     }
     ((nextNote += s16), step++);
