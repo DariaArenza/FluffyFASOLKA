@@ -209,7 +209,7 @@ function skyTwKryIn(x, y, lv, anim, charge, seed) {
 // Kolory burzowej chmurki i pioruna
 const SKY_GROM_C = { cl: "#8E93C9", c: "#62679F", cD: "#474B80", cDD: "#34375F", y: "#FFE45C", yD: "#F2B935", yL: "#FFF8C9" };
 // Paleta filara Wieży gromu (SKY_TWP)
-let SKY_GROM_PAL = "szafir";
+let SKY_GROM_PAL = "malina";
 // Wymiary wg poziomu: wysokość filara, wysokość piorunochronu, pół szerokości chmurki
 const SKY_GROM_PH = [9, 12, 15, 16],
   SKY_GROM_RH = [6, 7, 8, 8],
@@ -289,7 +289,7 @@ function skyStormCloud(x, cy, w, fl) {
     circ(x + 0.05 * w, cy - 0.1 * w, 0.28 * w);
   }
 }
-// Gromu: granatowo-fioletowy filar (paleta szafir), na szczycie złoty piorunochron z kulą, nad nim unosi się burzowa chmurka.
+// Gromu: malinowy filar (paleta malina), na szczycie złoty piorunochron z kulą, nad nim unosi się burzowa chmurka.
 // Poziomy: 1 – niski filar, mała chmurka; 2 – wyższy, złota opaska, dwa małe piorunochrony przy płycie; 3 – jeszcze wyższy,
 // druga opaska, większa chmurka, trzeci piorunochron z tyłu; 4 (mistrz) – złota obręcz z trzema krążącymi iskrami.
 // Ładowanie: chmurka jaśnieje, między nią a kulą przeskakuje mały piorun; strzał – rozbłysk chmurki.
