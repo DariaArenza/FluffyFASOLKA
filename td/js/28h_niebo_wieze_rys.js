@@ -539,11 +539,14 @@ function skyTwWiaIn(x, y, lv, anim, key) {
   }
 }
 // ---------- Altana ----------
-// Palety Altany (3 warianty do wyboru): s* – kolumny i płyty, b* – opaski, d* – kopuła
+// Palety Altany (6 wariantów do wyboru): s* – kolumny i płyty, b* – opaski, d* – kopuła
 const SKY_ALT_P = {
   mieta: { sL: "#B4EBD3", s: "#7FD3B2", sD: "#5BB896", sDD: "#46997C", b: "#F4C74F", bD: "#D9A531", dL: "#FFC2B5", d: "#FF8F7A", dD: "#E56A5A", dDD: "#C9524A" },
   miod: { sL: "#FBE3A0", s: "#F2C766", sD: "#DBA646", sDD: "#BF8A34", b: "#FFFFFF", bD: "#E9DCCB", dL: "#B4EBD3", d: "#7FD3B2", dD: "#5BB896", dDD: "#46997C" },
   koral: { sL: "#FFC6B8", s: "#FF9E8A", sD: "#E57C6B", sDD: "#C66255", b: "#F4C74F", bD: "#D9A531", dL: "#FFFFFF", d: "#FFF4E6", dD: "#EEDCC8", dDD: "#D9C2AA" },
+  szmaragd: { sL: "#7FD9A8", s: "#3FB37A", sD: "#2A945F", sDD: "#1F774B", b: "#F4C74F", bD: "#D9A531", dL: "#FFF3C4", d: "#F4C74F", dD: "#D9A531", dDD: "#B88A22" },
+  morela: { sL: "#FFD2A1", s: "#FFAE5C", sD: "#EB8F3C", sDD: "#C9722A", b: "#FFFFFF", bD: "#F2E4D4", dL: "#E2F6FF", d: "#8FD0F5", dD: "#5FAEE6", dDD: "#3E8FCC" },
+  kobalt: { sL: "#8DB8F5", s: "#4F8FE0", sD: "#3A74C4", sDD: "#2C5CA3", b: "#F4C74F", bD: "#D9A531", dL: "#FFE0D0", d: "#FFB89A", dD: "#F2967A", dDD: "#D9785F" },
 };
 let SKY_ALT_PAL = "mieta";
 // Wymiary wg poziomu: wysokość kolumn, promień kopuły
