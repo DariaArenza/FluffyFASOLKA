@@ -548,7 +548,7 @@ const SKY_ALT_P = {
   morela: { sL: "#FFD2A1", s: "#FFAE5C", sD: "#EB8F3C", sDD: "#C9722A", b: "#FFFFFF", bD: "#F2E4D4", dL: "#E2F6FF", d: "#8FD0F5", dD: "#5FAEE6", dDD: "#3E8FCC" },
   kobalt: { sL: "#8DB8F5", s: "#4F8FE0", sD: "#3A74C4", sDD: "#2C5CA3", b: "#F4C74F", bD: "#D9A531", dL: "#FFE0D0", d: "#FFB89A", dD: "#F2967A", dDD: "#D9785F" },
 };
-let SKY_ALT_PAL = "mieta";
+let SKY_ALT_PAL = "morela";
 // Wymiary wg poziomu: wysokość kolumn, promień kopuły
 const SKY_ALT_CH = [10, 13, 15, 16],
   SKY_ALT_R = [8, 9, 10, 10.5];
