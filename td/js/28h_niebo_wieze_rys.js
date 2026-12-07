@@ -375,7 +375,7 @@ const SKY_WIA_P = {
   turkus: { sL: "#9EE3EE", s: "#5CC6D6", sD: "#3FA8BC", sDD: "#2F8A9E", b: "#F4C74F", bD: "#D9A531", w1: "#FFD84F", w1D: "#EDB22E", w2: "#FF8FB8", w2D: "#E5689A" },
   miod: { sL: "#FBE3A0", s: "#F2C766", sD: "#DBA646", sDD: "#BF8A34", b: "#FFFFFF", bD: "#E9DCCB", w1: "#7FD3B2", w1D: "#55B591", w2: "#FF8F7A", w2D: "#E56A5A" },
 };
-let SKY_WIA_PAL = "mieta";
+let SKY_WIA_PAL = "turkus";
 // Wymiary wg poziomu: wysokość filara, wysokość osi, promień łopatek
 const SKY_WIA_PH = [9, 12, 15, 16],
   SKY_WIA_RH = [7, 8, 9, 9],
@@ -456,7 +456,7 @@ function skyWiaLeaf(x, y, a) {
   ell(-0.5, -0.4, 1.4, 0.6);
   ctx.restore();
 }
-// Wiatraczek: miętowy filar (paleta SKY_WIA_PAL), na złotej osi kolorowy wiatraczek (łopatki żółte i koralowe na zmianę).
+// Wiatraczek: turkusowy filar (paleta SKY_WIA_PAL), na złotej osi kolorowy wiatraczek (łopatki żółte i różowe na zmianę).
 // Kręci się powoli; gdy w zasięgu są stwory (anim > 0) – szybko, a wokół krążą białe smużki wiatru.
 // Poziomy: 1 – niski filar, 4 łopatki; 2 – wyższy, złota opaska, dwa małe wiatraczki przy płycie; 3 – jeszcze wyższy,
 // druga opaska, większy wiatraczek z 6 łopatkami, trzeci mały z tyłu; 4 (mistrz) – złota obręcz i trzy krążące listki.
