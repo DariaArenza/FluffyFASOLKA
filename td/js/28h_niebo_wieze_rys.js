@@ -793,7 +793,7 @@ const SKY_POD_P = {
   kobalt: { sL: "#8DB8F5", s: "#4F8FE0", sD: "#3A74C4", sDD: "#2C5CA3", b: "#F4C74F", bD: "#D9A531", dL: "#FFFFFF", d: "#E2F6FF", dD: "#B9DDF2" },
   fuksja: { sL: "#F59AD8", s: "#E45BBE", sD: "#C7409F", sDD: "#A33083", b: "#F4C74F", bD: "#D9A531", dL: "#FFFFFF", d: "#FFF4E6", dD: "#EEDCC8" },
 };
-let SKY_POD_PAL = "mieta";
+let SKY_POD_PAL = "fuksja";
 // Wymiary wg poziomu: wysokość filara, długość tuby, pół wysokości wylotu tuby
 const SKY_POD_PH = [9, 12, 15, 16],
   SKY_POD_L = [11, 12, 14, 15],
@@ -851,7 +851,7 @@ function skyPodHorn(x, cy, L, hb) {
   ctx.fillStyle = "#6E5418";
   ell(x2 + 0.4, y2, 1.1, hb - 0.6);
 }
-// Podmuch: miętowy filar (paleta SKY_POD_PAL), na głowicy jasny bęben ze złotą tubą zwróconą w stronę ostatniego celu.
+// Podmuch: fuksjowy filar (paleta SKY_POD_PAL), na głowicy jasny bęben ze złotą tubą zwróconą w stronę ostatniego celu.
 // Ładowanie – bęben się nadyma; strzał – tuba odskakuje, z wylotu wylatuje obłoczek i białe łuki wiatru.
 // Poziomy: 1 – niski filar, krótka tuba; 2 – wyższy, złota opaska, dwa obłoczki przy płycie; 3 – jeszcze wyższy,
 // druga opaska, dłuższa tuba z szerszym wylotem, trzeci obłoczek z tyłu; 4 (mistrz) – złota obręcz i trzy krążące piórka.
