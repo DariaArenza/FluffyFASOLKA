@@ -1,14 +1,14 @@
 // 24c_niebo_wieze.js — Little Bean Defense, Podniebne Królestwo: pięć wież lokacji (krok 5, 7.12.2026).
 // Każda wieża ma jedną wyraźną zasadę i 4 poziomy (lvMax); ulepszenia tylko za monety (bez energii, mutacji i legendy).
 // Na 4. poziomie (mistrz, tdMaster) dostaje małą premię – opis w polu lv4.
-// Działanie: tdSkyFire (woła tdFire w 25 dla wież z polem sky). Altana to aura – liczy ją tdAuras (25b) jak dawną syrenę.
-// Rysunki: na razie zastępcze ze starych wież (TD_SKY_LOOK, tdTower w 26b) – własne w kolejnej części kroku 5.
-Object.assign(TD_TOWERS, {
+// Działanie: tdSkyFire (woła je tdFire w 25). Altana to aura – liczy ją tdAuras (25b).
+// Rysunki: 28h_niebo_wieze_rys.js (SKY_TW). Stare podwodne wieże usunięte (krok 5) – są w historii gita.
+// Pola: cost – cena, up – ulepszenia [monety, energia], tablice statystyk po jednej wartości na poziom.
+const TD_TOWERS = {
   // Kryształowa – szybkie strzały w jeden cel: stwora najbliżej bazy
   kry: {
     n: "Kryształowa",
     d: "Szybkie kryształowe strzały w jednego stwora – tego, który jest najbliżej bazy.",
-    sky: 1,
     lvMax: 4,
     cost: 50,
     up: [
@@ -26,7 +26,6 @@ Object.assign(TD_TOWERS, {
   grom: {
     n: "Wieża gromu",
     d: "Piorun trafia stwora i przeskakuje na kolejne obok – każdy następny dostaje 70% obrażeń poprzedniego.",
-    sky: 1,
     lvMax: 4,
     cost: 85,
     up: [
@@ -44,7 +43,6 @@ Object.assign(TD_TOWERS, {
   wia: {
     n: "Wiatraczek",
     d: "Kręci się i wieje pod wiatr – wszystkie stwory w zasięgu idą wolniej. Sam nie rani, pomaga innym wieżom.",
-    sky: 1,
     lvMax: 4,
     cost: 65,
     up: [
@@ -63,10 +61,8 @@ Object.assign(TD_TOWERS, {
   alt: {
     n: "Altana",
     d: "Wsparcie: sama nie strzela, ale wieże w jej zasięgu strzelają szybciej. Dwie altany się nie sumują (działa silniejsza).",
-    sky: 1,
     lvMax: 4,
     aura: 1,
-    nomix: 1,
     cost: 80,
     up: [
       [60, 0],
@@ -77,7 +73,6 @@ Object.assign(TD_TOWERS, {
     rng: [130, 138, 146, 156],
     rate: [1, 1, 1, 1],
     haste: [0.2, 0.23, 0.26, 0.3],
-    srng: [0, 0, 0, 0],
     amp: [0, 0, 0, 0.1],
     lv4: "wieże w zasięgu zadają +10% obrażeń",
   },
@@ -85,7 +80,6 @@ Object.assign(TD_TOWERS, {
   pod: {
     n: "Podmuch",
     d: "Silny podmuch cofa stwora najbliżej bazy kawałek do tyłu. Ciężkich stworów nie przesunie – tylko je spowalnia.",
-    sky: 1,
     lvMax: 4,
     cost: 75,
     up: [
@@ -100,11 +94,13 @@ Object.assign(TD_TOWERS, {
     hslow: [0.6, 0.55, 0.5, 0.45],
     lv4: "podmuch cofa też stwory tuż obok",
   },
-});
-// Menu budowy: tylko wieże lokacji (stare podwodne zostają w kodzie do usunięcia na końcu kroku 5)
-TD_TORD.splice(0, TD_TORD.length, "kry", "grom", "wia", "alt", "pod");
-// Zastępcze rysunki do czasu własnych (nowy klucz → stara wieża)
-const TD_SKY_LOOK = {};
+};
+// Kolejność w menu budowy
+const TD_TORD = ["kry", "grom", "wia", "alt", "pod"];
+// Czy wieża jest mistrzem (ostatni, 4. poziom) – wtedy działa premia lv4
+function tdMaster(w) {
+  return w.lv >= TD_TOWERS[w.k].lvMax - 1;
+}
 const TD_GROM_JUMP = 0.7, // każdy przeskok pioruna: 70% obrażeń poprzedniego
   TD_GROM_HOP = 70, // najdalszy przeskok
   TD_POD_NEAR = 32, // mistrz Podmuchu: promień „tuż obok”
@@ -113,7 +109,7 @@ const TD_GROM_JUMP = 0.7, // każdy przeskok pioruna: 70% obrażeń poprzedniego
 const tdHeavy = (e) => !!TD_EN[e.t].boss || TD_EN[e.t].lives >= 3;
 // Strzał wieży lokacji; zwraca true, gdy wieża zadziałała (wtedy czeka rate s)
 function tdSkyFire(w) {
-  const range = tdStat(w, "rng") * (w.bR || 1),
+  const range = tdStat(w, "rng"),
     tx = w.x,
     ty = w.y - 12,
     master = tdMaster(w),

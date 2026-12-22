@@ -1,97 +1,16 @@
-// 26d_podwodna_panel.js — Podwodna twierdza, część 4: chmurka z opisem nad dolnym paskiem (tdInfoPanel):
+// 26d_podwodna_panel.js — Little Bean Defense, część 4: chmurka z opisem nad dolnym paskiem (tdInfoPanel):
 // ikonki statystyk wieży (tdChips), porównanie przy ulepszaniu (stara → nowa wartość), wstążka ⭐ z następną umiejętnością,
-// plakietka pokonanych stworów przy tytule, kolor tytułu wieży (TD_TCOL) i rozwijanie pełnego opisu dotknięciem chmurki (m.more)
+// plakietka pokonanych stworów przy tytule i rozwijanie pełnego opisu dotknięciem chmurki (m.more)
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
-const TD_TCOL = {
-  kr: "#2A93A6",
-  ko: "#D2507F",
-  ba: "#3E86CF",
-  st: "#5E4FA0",
-  fa: "#B8821A",
-  dia: "#2E8FB8",
-  uk: "#B9478C",
-  wir: "#2A8C9E",
-  lm: "#C27A12",
-  lod: "#3D84C4",
-  jez: "#7A5CC8",
-  grad: "#2A9A8C",
-  gab: "#B08A12",
-  wul: "#C8502A",
-  gej: "#2F86C6",
-  rg: "#D8643A",
-  kc: "#9C3E8E",
-  kg: "#3D84C4",
-  rf: "#D2507F",
-  pn: "#4A8FC8",
-  sg: "#B8821A",
-  sy: "#B0509E",
-  sk: "#A87812",
-};
 const tdNum = (x) => String(+(+x).toFixed(2)).replace(".", ",");
-// Statystyki wieży k na poziomie lv jako ikonki: {id, i (ikonka), v (tekst)}
+// Statystyki wieży k na poziomie lv jako ikonki: {id, i (ikonka), v (tekst)} – tdSkyChips w 24c
 function tdChips(k, lv) {
-  const t = TD_TOWERS[k],
-    v = (key) => (t[key] ? t[key][lv] : 0),
-    out = [],
-    add = (id, i, txt) => out.push({ id, i, v: String(txt) }),
-    pc = (f) => Math.round(100 - 100 * f);
-  if (t.sky) return tdSkyChips(k, lv); // wieże Podniebnego Królestwa (24c)
-  if (t.farm) {
-    add("gen", "◆", "1 co " + tdNum(v("gen")) + " s");
-    add("cap", "🌊", "max " + (lv >= TD_LVM - 1 ? TD_FARM_CAP_M : TD_FARM_CAP) + "◆/falę");
-    add("pool", "🦪", "razem " + tdFarmPool() + "◆");
-    if (lv >= TD_LVMAX - 1) add("leg", "👑", "+" + Math.round(100 * TD_LEG_D) + "% obok");
-    return out;
-  }
-  if (t.aura) {
-    // Muszla syreny: zasięg aury i to, co dostają wieże obok
-    add("rng", "◎", v("rng"));
-    add("haste", "⏱", "−" + Math.round(100 * v("haste")) + "% czasu");
-    if (v("srng")) add("srng", "↔", "+" + Math.round(100 * v("srng")) + "%");
-    if (v("amp")) add("amp", "⚔", "+" + Math.round(100 * v("amp")) + "%");
-    if (lv >= TD_LVM - 1) add("pierce", "🛡", "przebijają");
-    if (lv >= TD_LVMAX - 1) add("leg", "👑", "+" + Math.round(100 * TD_LEG_D) + "% obok");
-    return out;
-  }
-  if (t.bank) {
-    // Zatopiony skarbiec: wypłata po fali, złoty pył, odsetki
-    add("pay", "🪙", "+" + v("pay") + "/falę");
-    if (v("dust")) add("dust", "✨", "+" + v("dust") + "/stwór");
-    if (v("dust")) add("rng", "◎", v("rng"));
-    if (v("int")) add("int", "%", tdNum(100 * v("int")) + "% ≤" + v("imax"));
-    if (lv >= TD_LVMAX - 1) add("leg", "👑", "+" + Math.round(100 * TD_LEG_D) + "% obok");
-    return out;
-  }
-  if (k !== "ba") add("dmg", "⚔", v("dmg"));
-  add("rate", "⏱", tdNum(v("rate")) + " s");
-  add("rng", "◎", v("rng") >= TD_ALL ? "cała mapa" : v("rng"));
-  if (v("multi") > 1) add("multi", "🎯", "×" + v("multi"));
-  if (v("foc")) add("foc", "🔥", "+" + Math.round(100 * v("foc")) + "% ≤" + Math.round(100 * v("fmax")) + "%");
-  if (v("chain")) add("chain", "⚡", "×" + v("chain"));
-  if (v("spl")) add("spl", "💥", v("spl"));
-  if (v("blast")) add("blast", "💥", v("blast"));
-  if (v("bspl")) add("bspl", "💥", v("bspl"));
-  if (v("poi")) add("poi", "☠", v("poi") + "/s");
-  if (v("slow")) add("slow", "🐌", "−" + pc(v("slow")) + "%");
-  if (v("kslow")) add("kslow", "🐌", "−" + pc(v("kslow")) + "%");
-  if (v("sd")) add("sd", "⌛", tdNum(v("sd")) + " s");
-  if (v("kb")) add("kb", "↩", v("kb"));
-  if (v("frz")) add("frz", "❄", tdNum(v("frz")) + " s");
-  if (v("weak")) add("weak", "💢", "+" + Math.round(100 * v("weak")) + "%");
-  if (v("pierce") || k === "dia") add("pierce", "🛡", "przebija");
-  if (v("crit")) add("crit", "✖2", "co " + v("crit") + ".");
-  if (v("shred")) add("shred", "🦀", "−" + v("shred") + " pancerza");
-  if (lv >= TD_LVMAX - 1) add("leg", "👑", "legenda");
-  return out;
+  return tdSkyChips(k, lv);
 }
 // Tekst wstążki: następna umiejętność (przy ulepszaniu – ta, którą się odblokuje)
 // Progi umiejętności: [indeks poziomu, pole z opisem, numer poziomu]
 const TD_SKILLS = [
-  [2, "lv3", 3],
-  [3, "lv4", 4], // wieże Podniebnego Królestwa: premia mistrza (pole lv4 w 24c)
-  [4, "lv5", 5],
-  [7, "lv8", 8],
-  [14, "lv15", 15],
+  [3, "lv4", 4], // premia mistrza (pole lv4 w 24c)
 ];
 function tdNextSkill(k, lv, up) {
   const t = TD_TOWERS[k];
@@ -256,7 +175,7 @@ function tdInfoPanel(m, opt) {
   const kw = hasKills ? (ctx.measureText(killTxt).width + 17) * 1.3 + 8 : 0;
   const title = tdFitLine(info.t, cw - kw - infoR, 13, 10.5, 800);
   ctx.textAlign = "left";
-  ctx.fillStyle = tower ? TD_TCOL[info.k] || TDUI.title : TDUI.title;
+  ctx.fillStyle = TDUI.title;
   ctx.fillText(title, x0, ty);
   const tw = ctx.measureText(title).width;
   if (hasKills) tdSkullTag(x0 + tw + 8, ty - 11.5, killTxt, 1.3);

@@ -6,14 +6,10 @@ function tdDrawRange() {
   if (m && (m.kind === "pad" || m.kind === "tower")) {
     const opt = m.pick >= 0 && m.opts[m.pick];
     let range = 0;
-    // wieża: zasięg z wzmocnieniem syreny (bR); skarbiec pokazuje zasięg złotego pyłu, syrena – zasięg pieśni
-    if (m.kind === "tower") range = (TD_TOWERS[m.ref.k].rng[m.ref.lv + (opt && opt.id === "up" ? 1 : 0)] || 0) * (TD_TOWERS[m.ref.k].aura || TD_TOWERS[m.ref.k].bank ? 1 : m.ref.bR || 1);
+    // wieża: zasięg na bieżącym poziomie (przy wybranym ulepszeniu – na następnym)
+    if (m.kind === "tower") range = TD_TOWERS[m.ref.k].rng[m.ref.lv + (opt && opt.id === "up" ? 1 : 0)] || 0;
     else if (opt && TD_TOWERS[opt.id]) range = TD_TOWERS[opt.id].rng[0];
-    if (range >= TD_ALL) {
-      // zasięg na całą mapę: zamiast koła lekka poświata całej planszy
-      ctx.fillStyle = "rgba(200,240,255,.08)";
-      ctx.fillRect(0, 0, TD_W, TD_H);
-    } else if (range) {
+    if (range) {
       // miękkie koło: w środku prawie przezroczyste, gęstnieje ku brzegowi; jasna obwódka z cieniem (7.12.2026)
       const cx = m.x,
         cy = m.y - 12,
@@ -65,122 +61,21 @@ function tdDrawRange() {
     ctx.fill();
     ctx.globalAlpha = 1;
   }
-  // tryb łączenia: złoty krąg pod wybraną wieżą, pulsujące kręgi i nazwy mutacji nad sąsiadami
-  const a = TD.merge;
-  if (a && TD.towers.includes(a)) {
-    ctx.strokeStyle = "#FFD27A";
-    ctx.lineWidth = 2.4;
-    ctx.beginPath();
-    ctx.ellipse(a.x, a.y, 19, 8.5, 0, 0, 6.283);
-    ctx.stroke();
-    ctx.font = TDF(800, 9);
-    ctx.textAlign = "center";
-    for (const b of tdMergeNear(a)) {
-      ctx.strokeStyle = `rgba(233,184,255,${0.5 + 0.5 * p})`;
-      ctx.setLineDash([4, 4]);
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.moveTo(a.x, a.y - 8);
-      ctx.lineTo(b.x, b.y - 8);
-      ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.lineWidth = 2.4;
-      ctx.beginPath();
-      ctx.ellipse(b.x, b.y, 18 + 2 * p, 8 + p, 0, 0, 6.283);
-      ctx.stroke();
-      const name = TD_TOWERS[tdMixOf(a.k, b.k)].n,
-        tw = ctx.measureText(name).width + 10;
-      ctx.fillStyle = "rgba(255,253,248,.92)";
-      rr(b.x - tw / 2, b.y + 9, tw, 13, 6.5);
-      ctx.fill();
-      ctx.fillStyle = TDUI.violetD;
-      ctx.fillText(name, b.x, b.y + 18.5);
-    }
-  }
 }
 function tdDrawShots() {
   for (const s of TD.shots) {
-    if (tdGwShot(s)) continue; // pociski mutacji Rozgwiazdy (26i)
-    if (s.k === "rg") {
-      // wirująca rozgwiazda z lekką smugą
-      ctx.fillStyle = "rgba(255,190,150,.35)";
-      circ(s.x - s.vx * 6 * (s.back ? -1 : 1), s.y - s.vy * 6 * (s.back ? -1 : 1), 5);
-      ctx.save();
-      ctx.translate(s.x, s.y);
-      ctx.rotate(10 * T);
-      ctx.fillStyle = "#F2874E";
-      tdStar(0, 0, 7);
-      ctx.fillStyle = "#FFC08F";
-      tdStar(0, 0, 4);
-      ctx.fillStyle = "#FFF0DC";
-      circ(0, 0, 1.4);
-      ctx.restore();
-    } else if (s.k === "dia") {
-      ctx.save();
-      ctx.translate(s.x, s.y);
-      ctx.rotate(Math.atan2(s.tgt.y - s.y, s.tgt.x - s.x));
-      ctx.fillStyle = "rgba(214,200,255,.5)";
-      ell(-6, 0, 9, 2.4);
-      ctx.fillStyle = "#F1ECFF";
-      ctx.beginPath();
-      ctx.moveTo(6, 0);
-      ctx.lineTo(0, -3);
-      ctx.lineTo(-5, 0);
-      ctx.lineTo(0, 3);
-      ctx.fill();
-      ctx.restore();
-    } else if (s.k === "lod") {
-      ctx.fillStyle = "rgba(214,246,255,.6)";
-      circ(s.x, s.y, 5);
-      ctx.fillStyle = "#E6F9FF";
-      tdStar(s.x, s.y, 4);
-    } else if (s.k === "uk") {
-      ctx.fillStyle = "#8BCB5E";
-      tdStar(s.x, s.y, 4.5);
-      ctx.fillStyle = "#E86E9C";
-      circ(s.x, s.y, 1.8);
-    } else if (s.k === "kr" || s.k === "jez") {
-      ctx.save();
-      ctx.translate(s.x, s.y);
-      ctx.rotate(8 * T);
-      ctx.fillStyle = s.k === "jez" ? "#D9C9FF" : TDC.crysL;
-      ctx.beginPath();
-      ctx.moveTo(0, -4);
-      ctx.lineTo(2.5, 0);
-      ctx.lineTo(0, 4);
-      ctx.lineTo(-2.5, 0);
-      ctx.fill();
-      ctx.restore();
-    } else if (s.k === "grad") {
-      ctx.fillStyle = "#7FD6C8";
-      ell(s.x, s.y, 4.2, 3.4);
-      ctx.fillStyle = "#E8FFFB";
-      ell(s.x - 0.8, s.y - 0.8, 1.8, 1.3);
-    } else if (s.k === "gab") {
-      ctx.fillStyle = "rgba(242,211,107,.55)";
-      circ(s.x, s.y, 6);
-      ctx.fillStyle = "#F2C94C";
-      circ(s.x, s.y, 4);
-      ctx.fillStyle = "#FFF4C2";
-      circ(s.x - 1.2, s.y - 1.2, 1.3);
-    } else if (s.k === "wul") {
-      ctx.fillStyle = "rgba(255,150,80,.4)";
-      circ(s.x, s.y, 8);
-      ctx.fillStyle = "#E8572E";
-      circ(s.x, s.y, 5);
-      ctx.fillStyle = "#FFC46B";
-      circ(s.x - 1, s.y - 1, 2.4);
-    } else if (s.k === "ko") {
-      ctx.fillStyle = "#E86E9C";
-      tdStar(s.x, s.y, 4.5);
-      ctx.fillStyle = "#FFC3DA";
-      circ(s.x, s.y, 1.6);
-    } else {
-      ctx.fillStyle = "rgba(205,240,255,.7)";
-      circ(s.x, s.y, 4);
-      ctx.fillStyle = "#fff";
-      circ(s.x - 1.3, s.y - 1.3, 1.2);
-    }
+    // kryształek Kryształowej wieży
+    ctx.save();
+    ctx.translate(s.x, s.y);
+    ctx.rotate(8 * T);
+    ctx.fillStyle = TDC.crysL;
+    ctx.beginPath();
+    ctx.moveTo(0, -4);
+    ctx.lineTo(2.5, 0);
+    ctx.lineTo(0, 4);
+    ctx.lineTo(-2.5, 0);
+    ctx.fill();
+    ctx.restore();
   }
   for (const g of TD.rings) {
     const p = g.t / g.max;
@@ -189,18 +84,6 @@ function tdDrawShots() {
       skyBolt(g.x, g.y, g.x2, g.y2, 2.6 * (1 - p) + 1, 1 - p, g.x2 * 0.13);
       ctx.fillStyle = `rgba(255,246,190,${0.8 * (1 - p)})`;
       circ(g.x2, g.y2, 5);
-    } else if (g.k === "beam") {
-      ctx.strokeStyle = g.c ? `rgba(255,190,225,${1 - p})` : `rgba(255,236,170,${1 - p})`;
-      ctx.lineWidth = 3.5 * (1 - p) + 1;
-      ctx.beginPath();
-      ctx.moveTo(g.x, g.y);
-      ctx.lineTo(g.x2, g.y2);
-      ctx.stroke();
-      ctx.fillStyle = `rgba(255,246,210,${0.8 * (1 - p)})`;
-      circ(g.x2, g.y2, 5);
-    } else if (g.k === "spl") {
-      ctx.fillStyle = g.c === "poi" ? `rgba(170,220,110,${0.4 * (1 - p)})` : g.c === "bub" ? `rgba(190,235,255,${0.4 * (1 - p)})` : g.c === "boom" ? `rgba(255,226,150,${0.5 * (1 - p)})` : g.c === "goo" ? `rgba(242,211,107,${0.45 * (1 - p)})` : g.c ? `rgba(197,155,242,${0.4 * (1 - p)})` : `rgba(247,168,201,${0.35 * (1 - p)})`;
-      circ(g.x, g.y, g.r * (0.5 + 0.5 * p));
     } else if (g.k === "power") {
       ctx.strokeStyle = `rgba(200,245,255,${0.7 * (1 - p)})`;
       ctx.lineWidth = 6 * (1 - p) + 1;
@@ -208,7 +91,7 @@ function tdDrawShots() {
       ctx.arc(g.x, g.y, 20 + g.r * p, 0, 6.283);
       ctx.stroke();
     } else if (g.k === "gej") {
-      // Gejzer: słup wody wybija spod stwora
+      // Podmuch: słup powietrza spod stwora
       const hh = 46 * Math.sin(Math.PI * Math.min(1, p * 1.4)),
         a = 1 - p;
       ctx.fillStyle = `rgba(190,236,255,${0.55 * a})`;
@@ -223,14 +106,6 @@ function tdDrawShots() {
       ctx.beginPath();
       ctx.ellipse(g.x, g.y + 3, g.r * (0.6 + 0.6 * p), g.r * (0.6 + 0.6 * p) * 0.4, 0, 0, 6.283);
       ctx.stroke();
-    } else if (g.k === "wir") {
-      ctx.strokeStyle = `rgba(200,240,255,${0.55 * (1 - p)})`;
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.ellipse(g.x, g.y, g.r * (0.3 + 0.7 * p), g.r * (0.3 + 0.7 * p) * 0.8, 0, 0, 6.283);
-      ctx.stroke();
-      ctx.fillStyle = `rgba(150,210,245,${0.14 * (1 - p)})`;
-      circ(g.x, g.y, g.r * (0.3 + 0.7 * p));
     } else if (g.k === "heal") {
       ctx.strokeStyle = `rgba(140,230,160,${0.6 * (1 - p)})`;
       ctx.lineWidth = 2;
@@ -290,7 +165,7 @@ function tdDynamic(f) {
 // Mała plakietka pod wieżą: czaszka i liczba pokonanych stworów
 function tdKillBadge(w) {
   const n = w.kills || 0;
-  if (!n || tdPassive(w.k)) return;
+  if (!n || TD_TOWERS[w.k].aura) return;
   ctx.font = TDF(800, 8);
   tdSkullTag(w.x - (ctx.measureText("" + n).width + 17) / 2, w.y + 7, "" + n, 1);
 }
