@@ -37,8 +37,7 @@ function lbdOnUi(x, y) {
 }
 cv.addEventListener("pointerdown", (t) => {
   t.preventDefault();
-  const x = (t.clientX - GX) / S,
-    y = t.clientY / S;
+  const [x, y] = lbdPoint(t);
   tdTapAdd(x, y);
   if (!lbdCanDrag() || TD.menu || lbdOnUi(x, y)) return void tdTap(x, y);
   DRAG.id = t.pointerId;
@@ -53,8 +52,7 @@ cv.addEventListener("pointerdown", (t) => {
 });
 cv.addEventListener("pointermove", (t) => {
   if (t.pointerId !== DRAG.id) return;
-  const x = (t.clientX - GX) / S,
-    y = t.clientY / S;
+  const [x, y] = lbdPoint(t);
   if (!DRAG.moved && Math.hypot(x - DRAG.sx, y - DRAG.sy) > 8) DRAG.moved = true;
   if (DRAG.moved && lbdCanDrag()) tdCamDrag(x - DRAG.x, y - DRAG.y);
   DRAG.x = x;
@@ -78,3 +76,4 @@ cv.addEventListener(
 );
 addEventListener("keydown", (t) => tdKey(t));
 requestAnimationFrame(loop);
+if (ROT) tip("Połóż telefon bokiem 📱↻", 4000);

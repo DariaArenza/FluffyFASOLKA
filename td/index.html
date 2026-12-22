@@ -7,6 +7,9 @@
     <style>
       html,body{margin:0;height:100%;overflow:hidden;background:#2E2A55;touch-action:none;-webkit-user-select:none;user-select:none}
       canvas{display:block}
+      /* telefon w pionie (ROT w 00_baza): obraz obrócony o 90° w prawo */
+      .rot canvas{position:fixed;left:100vw;top:0;transform-origin:0 0;transform:rotate(90deg)}
+      .rot #tip{left:28px;top:50%;max-width:none;white-space:nowrap;transform:translate(-50%,-50%) rotate(90deg)}
       #tip{position:fixed;left:50%;top:12px;transform:translateX(-50%);max-width:90%;padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.92);color:#3B3550;font:600 14px system-ui,sans-serif;opacity:0;transition:opacity .3s;pointer-events:none;text-align:center}
     </style>
   </head>

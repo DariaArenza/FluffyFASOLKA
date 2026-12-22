@@ -530,6 +530,11 @@ function tdDrawSelect() {
     done = TD_LEVELS.filter((_, i) => TDS.won[i]).length,
     nextI = TD_LEVELS.findIndex((_, i) => tdLvOpen(i) && !TDS.won[i]);
   stHeader("Podniebne Królestwo", `Fasolka strzeże kryształu · wygrane ${done}/${n}`, ST_TD, TDF);
+  tdBtn(10, 10, 84, 32, "◀ Fasolka", () => openMenu("start"), { fs: 12 }); // wyjście do menu Fasolki
+  ctx.fillStyle = TDUI.sub;
+  ctx.font = TDF(600, 10);
+  ctx.textAlign = "center";
+  ctx.fillText("beta · " + GAME_VERSION, VW / 2, VH - 8); // numer do zgłoszeń od testerów
   const Ly = stLayout(n);
   TD_LEVELS.forEach((L, i) => {
     const [x, y] = Ly.pos(i),
@@ -538,7 +543,7 @@ function tdDrawSelect() {
       x, y, w: Ly.w, h: Ly.h, i, th: ST_TD, F: TDF,
       name: L.name, sub: L.sub, diff: L.diff, best: TDS.best[i] || 0, total: L.waves,
       lock: !open, won: !!TDS.won[i], perf: !!TDS.perf[i], next: i === nextI,
-      cheese: L.waves * L.perWave + L.winBonus,
+      cheese: 0, // ser Fasolki – nie w tej grze
       hats: [], // czapki Fasolki – nie w tej grze
       lockTxt: L.req !== undefined ? `Wygraj mapę ${TD_LEVELS[L.req].name}` : "Wygraj poprzednią mapę",
       // emblemat rysowany w rozmiarze 30 i skalowany do kółka karty
@@ -571,9 +576,9 @@ function tdDrawEnd() {
   ctx.fillRect(0, 0, VW, VH);
   if (R.t < 0.6) return;
   const w = Math.min(VW - 32, 300),
-    h = 280,
+    h = 232,
     x = (VW - w) / 2,
-    y = Math.max(80, (VH - h) / 2 - 20);
+    y = Math.max(60, (VH - h) / 2 - 20);
   ctx.fillStyle = TDUI.shadow;
   rr(x, y + 4, w, h, 20);
   ctx.fill();
@@ -587,16 +592,7 @@ function tdDrawEnd() {
   ctx.fillStyle = TDUI.text;
   ctx.font = TDF(700, 13);
   ctx.fillText(`${TD.L.name} · fale: ${R.cleared}/${TD.L.waves}`, VW / 2, y + 60);
-  drawCheese(VW / 2 - 30, y + 86, 1.2);
-  ctx.fillStyle = TDUI.title;
-  ctx.font = TDF(900, 18);
-  ctx.textAlign = "left";
-  ctx.fillText("+" + R.ch, VW / 2 - 14, y + 93);
-  ctx.textAlign = "center";
-  ctx.font = TDF(600, 11);
-  ctx.fillStyle = TDUI.sub;
-  ctx.fillText("sera do plecaka – wydasz je w sklepie", VW / 2, y + 114);
-  let ly = y + 136;
+  let ly = y + 100;
   if (R.perf) {
     ctx.fillStyle = "#E3A52C";
     ctx.font = TDF(800, 12);
@@ -631,8 +627,8 @@ function tdDrawEnd() {
   tdBtn(bx, by, bw, 38, "Mapy", tdToSelect, { fs: 12 });
   bx += bw + 8;
   if (next) tdBtn(bx, by, bw, 38, "Dalej ▶", () => tdStart(TD.lv + 1), { primary: 1, fs: 12 });
-  // powrót do menu gry
-  tdBtn(x + 12, by + 46, w - 24, 36, "☰ Menu", () => (tdToSelect(), openMenu("start")), { fs: 13 });
+  // powrót do menu Fasolki
+  tdBtn(x + 12, by + 46, w - 24, 36, "◀ Wróć do Fasolki", () => openMenu("start"), { fs: 13 });
 }
 // Znaczniki stworów poza ekranem: fioletowa kropla z białą strzałką na krawędzi widoku, wskazuje kierunek (7.12.2026)
 function tdOffMarks(f) {

@@ -20,6 +20,9 @@ services:
       - path: /img/*
         name: Cache-Control
         value: no-cache
+      - path: /td/*
+        name: Cache-Control
+        value: no-cache
       - path: /rpg/*
         name: Cache-Control
         value: no-cache
