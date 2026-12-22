@@ -157,3 +157,11 @@ Mapa 1 (`24b`): trasa ok. 2830 px (wcześniej 2250) – balans fal do sprawdzeni
    Krok 5 zamknięty (22.12.2026).
 
    **Energia ◆ (22.12.2026, lbd-0.9.0; decyzja użytkowniczki):** służy do 4. poziomu wież – monety jak dotąd + `TD_MASTER_EN` = 3◆ (24c); poziomy 1–3 tylko za monety. 2◆ na start, +1 za falę, limit 20, wymiana monet przy liczniku bez zmian. Bez wymiany starcza na 7 mistrzów na 11 kręgów. Sprzedaż w tej samej przerwie oddaje też ◆ (`freshEn`, `tdRefundEn` w 25b), później ◆ przepada. Symulacja (mapa 1): same Gromu wygrywają z wymianą i bez (12–20 i 8 żyć); Kryształowa+Gromu z wymianą wygrywa (10–12 żyć, jak przedtem), bez wymiany przegrywa 19.–20. falę – nadmiar monet trzeba zamieniać na ◆. Odrzucone: dodatkowe obłoki myszki za ◆, usunięcie energii.
+
+6. **Mapa 2 ze zwrotnicą** (kolejność: szkic trasy → działanie zwrotnicy i symulacja → wygląd: zachód słońca, sceny ozdób → karta mapy, Zasady gry, końcowy balans). Te same wieże i stwory.
+   **(1) szkic trasy (22.12.2026, czeka na ocenę)** – `docs/ref_podniebne/szkic_mapy2.png`, 960×540, jazda w lewo (odwrotnie niż mapa 1). Propozycja zapisu (`skyPath`; obie trasy mają wspólny początek i koniec):
+   - początek: `[925,280] [790,280]` = zwrotnica; koniec: `[330,280]` = złączenie, `[180,280] [180,430,"b"] [70,430]` = baza;
+   - góra: `[790,130,"s"] [690,130] [440,130,"+"] [330,130] [330,280,"s"]`; dół: `[790,450,"s"] [620,450] [620,335,"s"] [470,335] [470,450,"s"] [330,450] [330,280,"s"]`;
+   - kręgi (11): wspólne `870,205` `870,355` `255,205` `255,365` `95,350`; przy górnej `705,205` `560,205` `415,205` `560,58`; przy dolnej `705,372` `545,408`. Odległość od środka drogi co najmniej 72 px.
+   - Policzone (z prędkościami wiatru, schodów i wodospadu): dołem stwory idą ok. 30% dłużej; przy wszystkich kręgach zajętych łączny czas pod ostrzałem (zasięg 95) jest podobny: góra 1435, dół 1520.
+   - Zwrotnica (propozycja): stuknięcie przestawia także w trakcie fali, z kilkusekundową przerwą; stwory za rozwidleniem idą dalej swoją drogą.
