@@ -35,6 +35,7 @@ function tdChips(k, lv) {
     out = [],
     add = (id, i, txt) => out.push({ id, i, v: String(txt) }),
     pc = (f) => Math.round(100 - 100 * f);
+  if (t.sky) return tdSkyChips(k, lv); // wieże Podniebnego Królestwa (24c)
   if (t.farm) {
     add("gen", "◆", "1 co " + tdNum(v("gen")) + " s");
     add("cap", "🌊", "max " + (lv >= TD_LVM - 1 ? TD_FARM_CAP_M : TD_FARM_CAP) + "◆/falę");
@@ -87,6 +88,7 @@ function tdChips(k, lv) {
 // Progi umiejętności: [indeks poziomu, pole z opisem, numer poziomu]
 const TD_SKILLS = [
   [2, "lv3", 3],
+  [3, "lv4", 4], // wieże Podniebnego Królestwa: premia mistrza (pole lv4 w 24c)
   [4, "lv5", 5],
   [7, "lv8", 8],
   [14, "lv15", 15],
@@ -335,6 +337,7 @@ function tdDiver(f, m) {
   ctx.translate(f.mx + m.x * f.sc, f.my + (m.y + 4) * f.sc);
   ctx.scale(flip ? -s : s, s);
   sqNew(0, 0, 1, { happy: T - m.t0 < 0.7 });
+  if (TD.L && TD.L.look === "sky") return void ctx.restore(); // na niebie sama myszka – bez hełmu nurka i bąbelków
   const hx = -6,
     hy = -27;
   // szklana kula hełmu

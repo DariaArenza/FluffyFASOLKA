@@ -8,11 +8,11 @@ function tdTowerStats(k, lv) {
     pc = (f) => Math.round(100 - 100 * f),
     rg = () => (v("rng") >= TD_ALL ? "cała mapa" : v("rng")),
     stats = {
-      kry: () => `Obrażenia ${v("dmg")} co ${v("rate")} s w jeden cel · zasięg ${v("rng")}` + (v("pierce") ? " · przebija pancerz" : ""),
-      grom: () => `Piorun ${v("dmg")} obrażeń, przeskakuje na ${v("chain")} stwory (każdy następny 70%) co ${v("rate")} s · zasięg ${v("rng")}`,
-      wia: () => `Spowalnia wszystkie stwory w zasięgu ${v("rng")} o ${pc(v("slow"))}%` + (v("weak") ? ` · +${Math.round(100 * v("weak"))}% obrażeń od wszystkich wież` : ""),
+      kry: () => `Obrażenia ${v("dmg")} co ${tdNum(v("rate"))} s w jeden cel · zasięg ${v("rng")}` + (v("pierce") ? " · przebija pancerz" : ""),
+      grom: () => `Piorun ${v("dmg")} obrażeń, przeskakuje na ${v("chain")} stwory (każdy następny 70%) co ${tdNum(v("rate"))} s · zasięg ${v("rng")}`,
+      wia: () => `Spowalnia wszystkie stwory w zasięgu ${v("rng")} o ${pc(v("slow"))}%, jeszcze ${tdNum(TD_WIA_LAST)} s po wyjściu z zasięgu` + (v("weak") ? ` · +${Math.round(100 * v("weak"))}% obrażeń od wszystkich wież` : ""),
       alt: () => `Wieże w zasięgu ${v("rng")} strzelają o ${Math.round(100 * v("haste"))}% częściej` + (v("amp") ? ` · +${Math.round(100 * v("amp"))}% obrażeń` : ""),
-      pod: () => `Obrażenia ${v("dmg")} co ${v("rate")} s · cofa stwora o ${v("kb")} (ciężkie spowalnia o ${pc(v("hslow"))}%)` + (lv >= 3 ? " · także stwory obok" : "") + ` · zasięg ${v("rng")}`,
+      pod: () => `Obrażenia ${v("dmg")} co ${tdNum(v("rate"))} s · cofa stwora o ${v("kb")} (ciężkie spowalnia o ${pc(v("hslow"))}%)` + (lv >= 3 ? " · także stwory obok" : "") + ` · zasięg ${v("rng")}`,
       kr: () => `Obrażenia ${v("dmg")} co ${v("rate")} s w jeden cel · zasięg ${v("rng")}` + (v("foc") ? ` · skupienie +${Math.round(100 * v("foc"))}% za trafienie (do +${Math.round(100 * v("fmax"))}%)` : "") + (v("pierce") ? " · przebija pancerz" : ""),
       ko: () => `Obrażenia ${v("dmg")} w obszarze ${v("spl")} co ${v("rate")} s · zasięg ${v("rng")}` + (v("kslow") ? ` · spowalnia o ${pc(v("kslow"))}%` : ""),
       ba: () => `Spowalnia o ${pc(v("slow"))}% na ${v("sd")} s · zasięg ${v("rng")}` + (v("bspl") ? " · bańka pęka na sąsiadów" : "") + (v("weak") ? ` · +${Math.round(100 * v("weak"))}% obrażeń` : ""),
@@ -204,6 +204,7 @@ function tdTap(x, y) {
 }
 function tdKey(e) {
   const k = e.code;
+  if (TD_RULES.open) return void (e.preventDefault(), tdRulesKey(k)); // Zasady gry (28i)
   if (tdInfoPaused()) return void (k === "Escape" && (e.preventDefault(), tdInfoClose()));
   if (k === "Escape" || k === "KeyP") {
     e.preventDefault();
