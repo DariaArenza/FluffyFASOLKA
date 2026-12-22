@@ -90,7 +90,7 @@ function tdSwapEn() {
   rapTd("swap", cost);
   tdOpen("swap", 0, 0, null); // okienko zostaje otwarte – można kupić kolejną
 }
-// Moc myszki-strażniczki: wszyscy wrogowie na 3 s zamknięci w bańkach
+// Moc myszki-strażniczki: wszyscy wrogowie na 3 s zatrzymani w obłokach
 function tdMousePower() {
   if (TD.mode !== "wave" || !TD.power) return;
   TD.power = 0;

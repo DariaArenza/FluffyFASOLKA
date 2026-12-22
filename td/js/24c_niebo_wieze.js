@@ -115,7 +115,7 @@ function tdSkyFire(w) {
     master = tdMaster(w),
     inR = (e) => e.hp > 0 && Math.hypot(e.x - tx, e.y - ty) <= range;
   if (w.k === "wia") {
-    // Wiatraczek: co 0,25 s spowalnia wszystkich w zasięgu (atrament mu nie przeszkadza)
+    // Wiatraczek: co 0,25 s spowalnia wszystkich w zasięgu
     const list = TD.enemies.filter(inR);
     if (!list.length) return false;
     const f = tdStat(w, "slow"),
@@ -128,7 +128,7 @@ function tdSkyFire(w) {
     return true;
   }
   // Pozostałe celują w stwora najbliżej bazy; stwory, które i tak zginą od pocisków w locie (e.pend), na końcu
-  const cand = TD.enemies.filter((e) => inR(e) && !tdInInk(e)).map((e) => [e.d / e.route.len - ((e.pend || 0) >= e.hp ? 1e6 : 0), e]);
+  const cand = TD.enemies.filter((e) => inR(e)).map((e) => [e.d / e.route.len - ((e.pend || 0) >= e.hp ? 1e6 : 0), e]);
   if (!cand.length) return false;
   cand.sort((a, b) => b[0] - a[0]);
   const target = cand[0][1],

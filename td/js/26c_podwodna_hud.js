@@ -106,18 +106,10 @@ function tdDrawShots() {
       ctx.beginPath();
       ctx.ellipse(g.x, g.y + 3, g.r * (0.6 + 0.6 * p), g.r * (0.6 + 0.6 * p) * 0.4, 0, 0, 6.283);
       ctx.stroke();
-    } else if (g.k === "heal") {
-      ctx.strokeStyle = `rgba(140,230,160,${0.6 * (1 - p)})`;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(g.x, g.y, g.r * (0.4 + 0.6 * p), 0, 6.283);
-      ctx.stroke();
+    } else if (g.k === "gust") {
+      skyEnGustRing(g, p); // podmuch Porywacza (28k)
     } else if (g.k === "stun") {
-      ctx.strokeStyle = `rgba(200,170,255,${0.8 * (1 - p)})`;
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.arc(g.x, g.y, g.r * p, 0, 6.283);
-      ctx.stroke();
+      skyEnThunder(g, p); // grzmot Burzowego wieloryba (28k)
     } else {
       ctx.fillStyle = `rgba(255,140,170,${0.4 * (1 - p)})`;
       circ(g.x, g.y, g.r * (0.6 + 0.4 * p));
@@ -156,7 +148,6 @@ function tdDynamic(f) {
   if (TD.vd) all.push({ y: TD.vd.y + 16.3, draw: tdVendDiver }); // borsuk-nurek (56)
   all.sort((a, b) => a.y - b.y);
   for (const o of all) o.draw();
-  tdDrawInks();
   tdDrawShots();
   for (const w of TD.towers) tdKillBadge(w);
   tdSkyFront(); // welon gęstej chmury nad stworami (28d)
@@ -279,7 +270,7 @@ function tdHUD() {
     ctx.fillRect(242.6, 20, 2.8, 10);
     TDui.push({ x: 160, y: 6, w: 104, h: 38, fn: () => (TD.menu && TD.menu.kind === "swap" ? (TD.menu = null) : tdOpen("swap", 0, 0, null)) });
   }
-  // pasek zdrowia bossa (Wielka płaszczka, Kraken), gdy jest na mapie
+  // pasek zdrowia bossa (Burzowy wieloryb), gdy jest na mapie
   const boss = TD.enemies.find((e) => TD_EN[e.t].boss && e.hp > 0);
   if (boss) {
     const bx = 10,
@@ -356,7 +347,7 @@ function tdPreviewCalc() {
   }
 }
 // Okrągły przycisk z lunetą nad przyciskiem „Mapy”: dotknięcie pokazuje / chowa zapowiedź następnej fali.
-// Plakietka = ile stworów nadpłynie; czerwony „!” przy fali specjalnej albo bossie.
+// Plakietka = ile stworów nadejdzie; czerwony „!” przy fali specjalnej albo bossie.
 function tdWavePreviewBtn(barY) {
   tdPreviewCalc();
   const r = 20,
@@ -410,20 +401,20 @@ function tdWavePreview(y) {
   tdPreviewCalc();
   // przy wielu rodzajach stworów zapowiedź ma dwa rzędy
   const list = TD.preview.list,
-    per = Math.max(1, Math.floor((VW - 104) / 36)),
+    per = Math.max(1, Math.floor((VW - 124) / 48)),
     rows = Math.ceil(list.length / per),
     inRow = Math.ceil(list.length / rows),
-    step = Math.max(34, Math.min(46, (VW - 104) / Math.max(1, inRow)));
+    step = Math.max(48, Math.min(56, (VW - 124) / Math.max(1, inRow)));
   y -= 28 * (rows - 1);
   ctx.font = TDF(700, 12);
-  const w = 80 + inRow * step;
+  const w = 92 + inRow * step;
   ctx.fillStyle = TDUI.chip;
   rr(8, y, w, 32 + 28 * (rows - 1), 16);
   ctx.fill();
   ctx.fillStyle = TDUI.sub;
   ctx.textAlign = "left";
   ctx.textBaseline = "middle";
-  ctx.fillText("Nadpływa:", 18, y + 16.5);
+  ctx.fillText("Nadchodzi:", 18, y + 16.5);
   const th = TD.preview.th;
   if (th) {
     // fala specjalna albo boss – nazwa nad zapowiedzią
@@ -437,16 +428,16 @@ function tdWavePreview(y) {
     ctx.font = TDF(700, 12);
   }
   list.forEach(([t, c], i) => {
-    const x = 92 + (i % inRow) * step,
+    const x = 106 + (i % inRow) * step,
       ry = y + 28 * Math.floor(i / inRow),
-      sc = TD_EN[t].boss ? 0.42 : 0.72;
+      sc = TD_EN[t].boss ? 0.36 : t === "duch" ? 0.6 : 0.74;
     ctx.save();
     ctx.translate(x, ry + 16);
     ctx.scale(sc, sc);
-    tdEnemy({ t, x: 0, y: t === "jelly" ? 8 : 0, off: 0, dir: 1, ph: 0, k: "b", hp: 1, max: 1, slow: 0, hit: 0 });
+    tdEnemy({ t, x: 0, y: 0, off: 0, dir: 1, ph: 0, k: "", hp: 1, max: 1, slow: 0, hit: 0, icon: 1 });
     ctx.restore();
     ctx.fillStyle = C.ink;
-    ctx.fillText("×" + c, x + 10, ry + 16.5);
+    ctx.fillText("×" + c, x + 14, ry + 16.5);
   });
   ctx.textBaseline = "alphabetic";
   TDui.push({ x: 8, y: y - (th ? 24 : 0), w, h: 32 + 28 * (rows - 1) + (th ? 24 : 0), fn: () => (TD.prevOpen = false) });
@@ -618,13 +609,14 @@ function tdDrawEnd() {
     ctx.fillText("Nowa czapka: " + R.hats.map((t) => HD[t.id].n).join(", "), VW / 2, ly, w - 20);
   }
   if (!R.win) {
-    const tip = [
-      "Rada: perłopław da energię na ulepszenia i łączenie wież.",
-      "Rada: połącz dwie wieże w mutację – kraby nie lubią diamentów.",
-      "Rada: miny przebijają pancerz, a wir rani też meduzy.",
-      "Rada: wytnij algi – odsłonią nowe kręgi pod wieże.",
-      "Rada: Latarnia morska i wir trafiają stwory schowane w atramencie.",
-    ][TD.lv] || "";
+    // rada: co innego po każdej przegranej (wg liczby pokonanych fal)
+    const tips = [
+      "Rada: wieża gromu najlepiej radzi sobie ze stadem latawców.",
+      "Rada: Kryształowa na 4. poziomie przebija pancerz ptaków i wieloryba.",
+      "Rada: pokonaj Porywacza najpierw – przyspiesza całą grupę.",
+      "Rada: Ducha chmur bij, gdy opadnie jego mgła.",
+    ],
+      tip = tips[TD.wave % tips.length];
     ctx.fillStyle = TDUI.text;
     ctx.font = TDF(700, 11);
     ctx.fillText(tip, VW / 2, ly + 4, w - 20);

@@ -98,31 +98,21 @@ function tdAddEn(n) {
 const TD_SWAP = 150,
   TD_SWAP_UP = 50;
 const tdSwapCost = () => TD_SWAP + TD_SWAP_UP * (TD.swapN || 0);
-// Wrogowie: hp, sp – prędkość (px/s), gold – nagroda, r – promień, lives – ile żyć zabiera, fly – omija algi i miny,
-// stun – [co ile s, zasięg, czas ogłuszenia wież], armor – pancerz (odejmowany od każdego trafienia),
-// slowRes – odporność na spowolnienie (0–1), heal – [zasięg, % zdrowia/s] leczy pobliskie stwory,
-// boss – wielki stwór (pasek zdrowia u góry, zdrowie liczone od długości mapy),
-// ink – [promień, czas, progi zdrowia] chmura atramentu: wieże nie widzą stworów w środku (wir, miny i latarnia działają),
-// shell – [co ile s, na ile s, mnożnik obrażeń] chowa się w skorupę (stoi i prawie nie obrywa),
-// rush – szał przy połowie zdrowia (mnożnik prędkości), split – [rodzaj, ile] po śmierci wypuszcza mniejsze stwory
+// Stwory nieba: hp, sp – prędkość (px/s), gold – nagroda, r – promień, lives – ile żyć zabiera (3+ = ciężki, Podmuch go nie cofa),
+// fly – o ile px leci nad drogą (tylko rysunek), top – o ile px nad stworem jest pasek zdrowia (bez pola: 8), armor – pancerz (odejmowany od każdego trafienia),
+// noCloud – gęsta chmura na drodze go nie spowalnia, gust – [co ile s, zasięg, mnożnik prędkości, na ile s] przyspiesza stwory obok
+// (nie siebie i nie bossa), mist – [co ile s, na ile s, mnożnik obrażeń] osłona z mgły,
+// stun – [co ile s, zasięg, czas ogłuszenia wież], boss – wielki stwór (pasek zdrowia u góry, zdrowie liczone od długości mapy)
 const TD_EN = {
-  fish: { n: "Ławica", hp: 9, sp: 48, gold: 2, r: 6, lives: 1 },
-  shrimp: { n: "Krewetka", hp: 11, sp: 58, gold: 1, r: 5, lives: 1 },
-  puff: { n: "Rozdymka", hp: 46, sp: 22, gold: 7, r: 10, lives: 1 },
-  jelly: { n: "Meduza", hp: 24, sp: 30, gold: 5, r: 9, lives: 1, fly: 1 },
-  eel: { n: "Węgorz", hp: 26, sp: 64, gold: 6, r: 8, lives: 1, slowRes: 0.5 },
-  shark: { n: "Rekin", hp: 85, sp: 38, gold: 14, r: 12, lives: 2, rush: 1.8 },
-  crab: { n: "Krab pancerny", hp: 50, sp: 19, gold: 10, r: 10, lives: 2, armor: 4 },
-  hermit: { n: "Rak pustelnik", hp: 70, sp: 20, gold: 10, r: 10, lives: 2, armor: 3, split: ["shrimp", 3] },
-  octo: { n: "Ośmiornica", hp: 64, sp: 26, gold: 12, r: 10, lives: 2, ink: [44, 2.6, [0.5]] },
-  turtle: { n: "Żółw", hp: 170, sp: 15, gold: 18, r: 12, lives: 3, shell: [5, 1.6, 0.25] },
-  horse: { n: "Konik morski", hp: 40, sp: 24, gold: 10, r: 9, lives: 1, heal: [48, 0.05] },
-  ray: { n: "Płaszczka", hp: 95, sp: 25, gold: 14, r: 13, lives: 3, stun: [7, 70, 1.3] },
-  boss: { n: "Wielka płaszczka", hp: 620, sp: 16, gold: 90, r: 24, lives: 10, stun: [6, 85, 1.6], armor: 3, boss: 1 },
-  kraken: { n: "Kraken", hp: 880, sp: 13, gold: 150, r: 26, lives: 15, stun: [7, 95, 1.6], armor: 5, boss: 1, ink: [62, 3, [0.66, 0.33]] },
+  lat: { n: "Latawiec", hp: 10, sp: 50, gold: 2, r: 8, lives: 1, fly: 5 },
+  chm: { n: "Chmurak", hp: 60, sp: 21, gold: 8, r: 11, lives: 2 },
+  kpt: { n: "Kryształowy ptak", hp: 40, sp: 34, gold: 8, r: 9, lives: 2, armor: 4, fly: 6, top: 13, noCloud: 1 },
+  por: { n: "Porywacz", hp: 30, sp: 30, gold: 9, r: 9, lives: 1, fly: 3, top: 12, gust: [5, 56, 1.5, 2] },
+  duch: { n: "Duch chmur", hp: 150, sp: 19, gold: 18, r: 13, lives: 4, fly: 5, top: 10, mist: [10, 3, 0.6] },
+  boss: { n: "Burzowy wieloryb", hp: 620, sp: 16, gold: 90, r: 24, lives: 10, armor: 3, fly: 6, top: 20, stun: [6, 85, 1.6], boss: 1 },
 };
 // Kolejność w zapowiedzi fali
-const TD_EORD = ["fish", "shrimp", "eel", "shark", "puff", "jelly", "octo", "crab", "hermit", "turtle", "horse", "ray", "boss", "kraken"];
+const TD_EORD = ["lat", "chm", "kpt", "por", "duch", "boss"];
 // Mnożnik zdrowia stwora t w fali o indeksie n: rośnie z falami (na długich mapach coraz szybciej).
 // Boss: liczony od długości mapy, a w połowie mapy (boss środka) słabszy.
 // TD_HPQ – wzrost zdrowia po 9. fali; mapa może mieć własny (pole hpq w TD_LEVELS – długie mapy rosną szybciej)

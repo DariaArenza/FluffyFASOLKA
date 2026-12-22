@@ -185,11 +185,7 @@ function tdSfx(t) {
           ? (n(990, 0.22, 0.035, "triangle", 440), n(1980, 0.14, 0.012, "sine"), n(140, 0.2, 0.05, "sine", 70), noiseHit(l, 0.05, 2600, 0.03))
           : "pop" === t
             ? (n(700, 0.08, 0.05, "sine", 1400), n(1100, 0.06, 0.03, "sine", 1800, 0.04))
-            : "puff" === t
-              ? n(200, 0.25, 0.06, "sine", 420)
-              : "ink" === t
-                ? (n(150, 0.35, 0.06, "sine", 70), noiseHit(l, 0.3, 300, 0.05))
-              : "bossdie" === t
+            : "bossdie" === t
                 ? ([392, 523, 659, 784].forEach((t, l) => n(t, 0.4, 0.07, "triangle", 0, 0.08 * l)), noiseHit(l, 0.4, 600, 0.08))
                 : "boss" === t
                   ? (n(110, 0.9, 0.12, "sawtooth", 82), n(164, 0.9, 0.05, "triangle", 123))
@@ -254,11 +250,11 @@ function tdSfx(t) {
       [392, 523, 659, 784].forEach((f, i) => n(f, i > 2 ? 0.55 : 0.18, 0.05, "triangle", 0, 0.1 * i));
       [1568, 2093].forEach((f, i) => n(f, 0.5, 0.015, "sine", 0, 0.42 + 0.08 * i));
     },
-    // żółw chowa się w skorupę: ciche, tępe „klak”
-    shell: () => (n(240, 0.06, 0.025, "square", 160), noiseHit(l, 0.04, 1200, 0.02)),
-    // rak pustelnik: pęka muszla, wypływają krewetki
-    split: () => (noiseHit(l, 0.1, 2800, 0.04), n(900, 0.06, 0.02, "sine", 1400, 0.06), n(1100, 0.06, 0.02, "sine", 1700, 0.11)),
-    // śpiew wieloryba w oddali, gdy przepływa żółw albo wielka płaszczka
+    // Porywacz: krótki świst podmuchu
+    gust: () => (noiseHit(l, 0.3, 2200, 0.03), n(420, 0.3, 0.02, "sine", 780)),
+    // Duch chmur: miękkie „puff” mgły
+    mist: () => (noiseHit(l, 0.35, 700, 0.025), n(330, 0.35, 0.018, "sine", 247)),
+    // śpiew Burzowego wieloryba w oddali
     whale: () => {
       n(196, 1.6, 0.03, "sine", 147, 0);
       n(233, 1.4, 0.022, "sine", 294, 1.2);

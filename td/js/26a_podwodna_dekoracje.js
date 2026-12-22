@@ -69,7 +69,7 @@ function tdGuard() {
     P.sq = 0.25 + 0.1 * Math.sin(30 * T);
     P.face = Math.sin(9 * T) > 0 ? 1 : -1;
   }
-  // gotowa moc: pulsujący krąg i bańka nad głową
+  // gotowa moc: pulsujący krąg i obłoczek nad głową
   if (TD.mode === "wave" && TD.power) {
     const p = 0.5 + 0.5 * Math.sin(4 * T);
     ctx.fillStyle = `rgba(170,240,255,${0.16 + 0.12 * p})`;
@@ -80,10 +80,7 @@ function tdGuard() {
     ctx.arc(x, y - 10, 20 + 2 * p, 0, 6.283);
     ctx.stroke();
     const by = y - 38 - 2 * p;
-    ctx.fillStyle = "rgba(205,240,255,.75)";
-    circ(x, by, 6);
-    ctx.fillStyle = "#fff";
-    circ(x - 2, by - 2, 1.6);
+    skyEnPuff(x, by, 7, "#FFFFFF", "#D9E6FF"); // 28k
   }
   ctx.save();
   ctx.translate(x + (scared ? 1.5 * Math.sin(40 * T) : 0), y + 2);
