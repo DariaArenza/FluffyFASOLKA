@@ -1,5 +1,5 @@
-// 25b_podwodna_akcje.js — Podwodna twierdza, logika cz. 2: koniec gry i nagrody (tdEnd), akcje gracza (budowa, ulepszanie, sprzedaż, algi, zator, ruiny,
-// skrzynie, wymiana monet na energię, miny, moc myszki), farma energii, łączenie wież, aury, skarbiec, zwierzęta w tle i główna aktualizacja updateTD.
+// 25b_podwodna_akcje.js — Little Bean Defense, logika cz. 2: koniec gry i nagrody (tdEnd), akcje gracza (budowa, ulepszanie, sprzedaż,
+// wymiana monet na energię, moc myszki), aura altany (tdAuras) i główna aktualizacja updateTD.
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md). Stan TD i ruch/strzały – 25_podwodna_logika.js.
 
 function tdEnd(win) {
@@ -47,9 +47,8 @@ function tdPay(coins, energy) {
 }
 function tdBuild(x, y, k) {
   const cost = TD_TOWERS[k].cost;
-  if (k === "sk" && tdBankCount() >= TD_SK_MAX) return void (tdSfx("nope"), tdMsg(`Najwyżej ${TD_SK_MAX} skarbce na mapie`, 1.8));
   if (!tdPay(cost, 0)) return;
-  TD.towers.push({ k, x, y, lv: 0, cd: 0.2, stun: 0, aim: -1.57, anim: 0, spent: cost, fresh: cost, gen: TD_TOWERS[k].gen ? TD_TOWERS[k].gen[0] : 0 });
+  TD.towers.push({ k, x, y, lv: 0, cd: 0.2, stun: 0, aim: -1.57, anim: 0, spent: cost, fresh: cost });
   tdFx(x, y - 6, TDC.stoneL, 8);
   tdSfx("build");
   rapTd("build", k);
@@ -61,8 +60,7 @@ function tdUpgrade(w) {
   if (TD.mode === "build") w.fresh = (w.fresh || 0) + up[0];
   w.lv += 1;
   tdFx(w.x, w.y - 14, TDC.crys, 12, true);
-  tdSfx(tdLegend(w) || w.lv === TD_LVM - 1 ? "master" : "upg");
-  if (tdLegend(w)) (TD.rings.push({ k: "power", x: w.x, y: w.y - 14, r: TD_LEG_R, t: 0, max: 0.9 }), tdMsg(TD_TOWERS[w.k].n + " – Legenda!", 2.2), (TD.joy = 1.5));
+  tdSfx("upg");
   rapTd("up", w.k);
 }
 // Zwrot przy sprzedaży: 70%, ale monety wydane w tej samej przerwie wracają w całości (cofnięcie pomyłki)
@@ -92,29 +90,6 @@ function tdSwapEn() {
   rapTd("swap", cost);
   tdOpen("swap", 0, 0, null); // okienko zostaje otwarte – można kupić kolejną
 }
-// Koszt k kolejnych wymian monet na ◆ (każda o TD_SWAP_UP droższa)
-function tdSwapCostN(k) {
-  let s = 0;
-  for (let i = 0; i < k; i++) s += TD_SWAP + TD_SWAP_UP * ((TD.swapN || 0) + i);
-  return s;
-}
-// Dokupuje brakującą energię (do need◆), gdy po zakupie zostanie jeszcze keep monet – przycisk „Dokup ◆ i ulepsz” w menu wieży
-function tdBuyEnFor(need, keep) {
-  const k = Math.max(0, Math.min(need, TD_EN_MAX) - TD.en);
-  if (!k) return true;
-  const all = tdSwapCostN(k);
-  if (TD.coins < all + keep) return false;
-  for (let i = 0; i < k; i++) {
-    const c = tdSwapCost();
-    TD.coins -= c;
-    TD.swapN += 1;
-    tdAddEn(1);
-    rapTd("swap", c);
-  }
-  tdMsg(`+${k}◆ za ${all} monet`, 1.8);
-  tdSfx("crys");
-  return true;
-}
 // Moc myszki-strażniczki: wszyscy wrogowie na 3 s zamknięci w bańkach
 function tdMousePower() {
   if (TD.mode !== "wave" || !TD.power) return;
@@ -133,127 +108,24 @@ function tdMousePower() {
   rapTd("power");
   tdSfx("power");
 }
-// Perłopław: w czasie fali co gen s wyhodowuje kryształek energii
-function tdFarm(w, dt) {
-  const pool = tdFarmPool() - (TD.fpool || 0), // wspólny limit wszystkich perłopławów na falę
-    cap = Math.min(tdFarmCap(w), (w.fn || 0) + pool),
-    got = w.fn || 0;
-  w.gen = Math.min(w.gen, tdStat(w, "gen")); // po ulepszeniu odliczanie nie może być dłuższe niż nowy czas
-  if (got >= cap || (w.gen -= dt) > 0) return;
-  w.gen = tdStat(w, "gen");
-  w.anim = 1;
-  const n = tdAddEn(Math.min(tdMaster(w) ? 2 : 1, cap - got));
-  w.fn = got + n;
-  TD.fpool = (TD.fpool || 0) + n;
-  if (!n) return void tdText(w.x, w.y - 30, "max ◆", "#BDEFFF");
-  tdText(w.x, w.y - 30, "+" + n + "◆", "#BDEFFF");
-  // otwarte menu wieży pokazuje cenę „Dokup ◆ i ulepsz” z chwili otwarcia – po nowym ◆ odśwież je (ten sam wybór)
-  const m = TD.menu;
-  if (m && m.kind === "tower") (tdOpen("tower", m.x, m.y, m.ref, 1), (TD.menu.pick = m.pick));
-  tdFx(w.x, w.y - 14, TDC.crys, 8, true);
-  tdSfx("crys");
-}
-// ---------- łączenie wież (mutacje) ----------
-function tdCanMerge(w) {
-  return !!w && !TD_TOWERS[w.k].mut && !TD_TOWERS[w.k].sky && !TD_TOWERS[w.k].nomix && !tdPassive(w.k);
-}
-// Sąsiednie wieże, z którymi można połączyć wieżę w
-function tdMergeNear(w) {
-  if (!tdCanMerge(w)) return [];
-  return tdMergeAround(w).filter((o) => o.lv === w.lv);
-}
-// Sąsiednie wieże do łączenia bez względu na poziom (do podpowiedzi)
-function tdMergeAround(w) {
-  if (!tdCanMerge(w)) return [];
-  return TD.towers.filter((o) => o !== w && tdCanMerge(o) && Math.hypot(o.x - w.x, o.y - w.y) <= TD_MERGE_D);
-}
-function tdMergeStart(w) {
-  TD.menu = null;
-  if (TD.en < TD_MERGE) return void (tdSfx("nope"), tdMsg(`Łączenie kosztuje ${TD_MERGE}◆ energii – zbuduj perłopław`, 2.2));
-  if (!tdMergeNear(w).length)
-    return void (tdSfx("nope"), tdMsg(tdMergeAround(w).length ? `Połączyć można tylko wieże na tym samym poziomie (${w.lv + 1})` : "Obok nie stoi żadna wieża do połączenia", 2.2));
-  TD.merge = w;
-  tdMsg("Dotknij sąsiedniej wieży, żeby je połączyć", 3);
-  tdSfx("tap");
-}
-function tdMerge(a, b) {
-  const m = tdMixOf(a.k, b.k);
-  TD.merge = null;
-  if (!m || a.lv !== b.lv || !tdPay(0, TD_MERGE)) return;
-  a.k = m;
-  // mutacja zostaje na tym samym poziomie co łączone wieże
-  a.spent += b.spent;
-  a.kills = (a.kills || 0) + (b.kills || 0);
-  a.fresh = 0;
-  a.cd = 0.4;
-  a.stun = 0;
-  a.anim = 1;
-  TD.towers = TD.towers.filter((t) => t !== b);
-  TD.rings.push({ k: "power", x: a.x, y: a.y - 14, r: 50, t: 0, max: 0.7 });
-  tdFx(b.x, b.y - 10, TDC.crys, 10, true);
-  tdFx(a.x, a.y - 14, "#F7C6E6", 16, true);
-  tdMsg("Mutacja! Powstał(a): " + TD_TOWERS[m].n, 2.6);
-  rapTd("merge", m);
-  TD.joy = 1.5;
-  tdSfx("mutate");
-}
-// ---------- aury i skarbiec (nowe wieże) ----------
-// Liczy wzmocnienia każdej wieży: bC – mnożnik czasu między strzałami, bR – zasięgu, bD – obrażeń, bP – przebija pancerz.
-// Syrena: najsilniejsza w zasięgu (się nie sumują). Legenda (15. poziom): +TD_LEG_D obrażeń wieżom w promieniu TD_LEG_R.
+// ---------- altana (aura) ----------
+// Liczy wzmocnienia każdej wieży od altan w zasięgu: bC – mnożnik czasu między strzałami, bD – obrażeń.
+// Altany się nie sumują – działa najsilniejsza.
 function tdAuras() {
-  const sy = TD.towers.filter((s) => TD_TOWERS[s.k].aura),
-    leg = TD.towers.filter(tdLegend);
+  const al = TD.towers.filter((s) => TD_TOWERS[s.k].aura && !(s.stun > 0));
   for (const w of TD.towers) {
     let h = 0,
-      r = 0,
-      a = 0,
-      pc = 0,
-      l = 0;
-    if (!tdPassive(w.k)) {
-      for (const s of sy)
-        if (s.stun > 0 ? false : Math.hypot(s.x - w.x, s.y - w.y) <= tdStat(s, "rng")) {
+      a = 0;
+    if (!TD_TOWERS[w.k].aura)
+      for (const s of al)
+        if (Math.hypot(s.x - w.x, s.y - w.y) <= tdStat(s, "rng")) {
           h = Math.max(h, tdStat(s, "haste"));
-          r = Math.max(r, tdStat(s, "srng"));
           a = Math.max(a, tdStat(s, "amp"));
-          if (tdMaster(s) && !TD_TOWERS[s.k].lvMax) pc = 1; // mistrz Altany daje premię amp, nie przebicie
         }
-    }
-    for (const g of leg) if (g !== w && Math.hypot(g.x - w.x, g.y - w.y) <= TD_LEG_R) l = TD_LEG_D;
     w.bC = 1 - h;
-    w.bR = 1 + r;
-    w.bD = 1 + a + l;
-    w.bP = pc;
-    w.buf = h > 0 || l > 0; // do rysowania nutek / poświaty
+    w.bD = 1 + a;
+    w.buf = h > 0; // do rysowania poświaty
   }
-}
-function tdBankCount() {
-  return TD.towers.filter((w) => TD_TOWERS[w.k].bank).length;
-}
-// Złoty pył: stwór pokonany w zasięgu skarbca (od 3. poziomu) daje dodatkowe monety – liczy się najlepszy skarbiec
-function tdDust(e) {
-  let d = 0;
-  for (const w of TD.towers) if (TD_TOWERS[w.k].bank && Math.hypot(w.x - e.x, w.y - 12 - e.y) <= tdStat(w, "rng")) d = Math.max(d, tdStat(w, "dust"));
-  return d;
-}
-// Wypłata skarbców po fali: każdy płaci swoje, a odsetki (najlepszy skarbiec) liczą się od monet przed wypłatą
-function tdBankPay() {
-  let sum = 0,
-    rate = 0,
-    cap = 0;
-  for (const w of TD.towers) {
-    if (!TD_TOWERS[w.k].bank) continue;
-    const pay = tdStat(w, "pay");
-    sum += pay;
-    if (tdStat(w, "int") > rate) (rate = tdStat(w, "int")), (cap = tdStat(w, "imax"));
-    tdText(w.x, w.y - 34, "+" + pay, "#FFD24A");
-    tdFx(w.x, w.y - 16, "#FFD45E", 8);
-    w.anim = 1;
-  }
-  const inter = Math.min(cap, Math.floor(TD.coins * rate));
-  if (inter > 0) sum += inter;
-  TD.coins += sum;
-  if (sum) tdSfx("coin");
-  return sum;
 }
 function updateTD(dt) {
   if (menuOpen || popupOpen) return;

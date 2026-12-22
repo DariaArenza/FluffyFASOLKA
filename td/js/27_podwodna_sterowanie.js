@@ -1,4 +1,4 @@
-// 27_podwodna_sterowanie.js — Podwodna twierdza: dotyk i klawiatura (tdTap, tdKey), menu budowy i ulepszeń, opis w menu gry,
+// 27_podwodna_sterowanie.js — Little Bean Defense: dotyk i klawiatura (tdTap, tdKey), menu budowy i ulepszeń, opis w menu gry,
 // dźwięki (tdSfx), podwodna muzyka (tdMusicTick: calypso ze steel drumami, warstwy wg menu/budowy/fali, boss w e-moll) i szum wody (tdAmbTick)
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 // Statystyki wieży słowami (pełny opis po rozwinięciu chmurki)
@@ -6,37 +6,14 @@ function tdTowerStats(k, lv) {
   const t = TD_TOWERS[k],
     v = (key) => t[key][lv],
     pc = (f) => Math.round(100 - 100 * f),
-    rg = () => (v("rng") >= TD_ALL ? "cała mapa" : v("rng")),
     stats = {
       kry: () => `Obrażenia ${v("dmg")} co ${tdNum(v("rate"))} s w jeden cel · zasięg ${v("rng")}` + (v("pierce") ? " · przebija pancerz" : ""),
       grom: () => `Piorun ${v("dmg")} obrażeń, przeskakuje na ${v("chain")} stwory (każdy następny 70%) co ${tdNum(v("rate"))} s · zasięg ${v("rng")}`,
       wia: () => `Spowalnia wszystkie stwory w zasięgu ${v("rng")} o ${pc(v("slow"))}%, jeszcze ${tdNum(TD_WIA_LAST)} s po wyjściu z zasięgu` + (v("weak") ? ` · +${Math.round(100 * v("weak"))}% obrażeń od wszystkich wież` : ""),
       alt: () => `Wieże w zasięgu ${v("rng")} strzelają o ${Math.round(100 * v("haste"))}% częściej` + (v("amp") ? ` · +${Math.round(100 * v("amp"))}% obrażeń` : ""),
       pod: () => `Obrażenia ${v("dmg")} co ${tdNum(v("rate"))} s · cofa stwora o ${v("kb")} (ciężkie spowalnia o ${pc(v("hslow"))}%)` + (lv >= 3 ? " · także stwory obok" : "") + ` · zasięg ${v("rng")}`,
-      kr: () => `Obrażenia ${v("dmg")} co ${v("rate")} s w jeden cel · zasięg ${v("rng")}` + (v("foc") ? ` · skupienie +${Math.round(100 * v("foc"))}% za trafienie (do +${Math.round(100 * v("fmax"))}%)` : "") + (v("pierce") ? " · przebija pancerz" : ""),
-      ko: () => `Obrażenia ${v("dmg")} w obszarze ${v("spl")} co ${v("rate")} s · zasięg ${v("rng")}` + (v("kslow") ? ` · spowalnia o ${pc(v("kslow"))}%` : ""),
-      ba: () => `Spowalnia o ${pc(v("slow"))}% na ${v("sd")} s · zasięg ${v("rng")}` + (v("bspl") ? " · bańka pęka na sąsiadów" : "") + (v("weak") ? ` · +${Math.round(100 * v("weak"))}% obrażeń` : ""),
-      st: () => `Obrażenia ${v("dmg")} co ${v("rate")} s · zasięg: ${rg()}` + (v("pierce") ? " · przebija pancerz" : "") + (v("crit") ? ` · co ${v("crit")}. strzał ×2` : ""),
-      fa: () => `Daje ${lv >= TD_LVM - 1 ? 2 : 1}◆ co ${v("gen")} s w czasie fali · najwyżej ${lv >= TD_LVM - 1 ? TD_FARM_CAP_M : TD_FARM_CAP}◆ na falę (wszystkie razem ${TD_FARM_POOL}◆, z mistrzem ${TD_FARM_POOL_M}◆)`,
-      uk: () => `Obrażenia ${v("dmg")} w obszarze + trucizna ${v("poi")}/s · zasięg ${v("rng")}`,
-      wir: () => `Obrażenia ${v("dmg")} wszystkim w zasięgu ${v("rng")} co ${v("rate")} s · spowalnia o ${pc(v("slow"))}%`,
-      lm: () => `Obrażenia ${v("dmg")} · przeskakuje na ${v("chain")} cele · zasięg: ${rg()}`,
-      lod: () => `Obrażenia ${v("dmg")} · zamraża na ${v("frz")} s · zasięg ${v("rng")}`,
-      jez: () => `Obrażenia ${v("dmg")} co ${v("rate")} s · ${v("multi")} cele naraz · zasięg ${v("rng")}`,
-      grad: () => `${v("multi")} muszelki po ${v("dmg")} obrażeń w obszarze ${v("spl")} co ${v("rate")} s · zasięg ${v("rng")}`,
-      gab: () => `Obrażenia ${v("dmg")} w obszarze ${v("spl")} · spowalnia o ${pc(v("kslow"))}% na ${v("sd")} s · zasięg ${v("rng")}`,
-      wul: () => `Obrażenia ${v("dmg")} w obszarze ${v("spl")} + oparzenie ${v("poi")}/s co ${v("rate")} s · zasięg: ${rg()}`,
-      gej: () => `Obrażenia ${v("dmg")} co ${v("rate")} s · odrzuca o ${v("kb")} · zasięg: ${rg()}`,
-      rg: () => `${v("multi") > 1 ? v("multi") + " rozgwiazdy" : "Rozgwiazda"} po ${v("dmg")} obrażeń tam i z powrotem co ${v("rate")} s · zasięg ${v("rng")}` + (v("shred") ? ` · zdziera ${v("shred")} pancerza` : ""),
-      kc: () => `${v("multi")} rozgwiazd we wszystkie strony po ${v("dmg")} obrażeń tam i z powrotem co ${v("rate")} s · zasięg ${v("rng")} · zdziera ${v("shred")} pancerza`,
-      kg: () => `Obrażenia ${v("dmg")} co ${v("rate")} s · odbija się od ${v("chain")} stworów` + (lv >= TD_LVM - 1 ? " bez osłabienia" : " (każde odbicie −15%)") + ` · zasięg ${v("rng")}`,
-      rf: () => `${v("multi") > 1 ? v("multi") + " rozgwiazdy" : "Rozgwiazda"} po ${v("dmg")} obrażeń po drodze i w wybuchu ${v("spl")} co ${v("rate")} s · spowalnia o ${pc(v("kslow"))}% · zasięg ${v("rng")}`,
-      pn: () => `${v("multi") > 1 ? v("multi") + " rozgwiazdy" : "Rozgwiazda"} po ${v("dmg")} obrażeń co ${v("rate")} s · spowalnia o ${pc(v("slow"))}% na ${v("sd")} s · +${Math.round(100 * v("weak"))}% obrażeń od wszystkich wież · zasięg ${v("rng")}`,
-      sg: () => `Obrażenia ${v("dmg")} co ${v("rate")} s · wybuch ${v("blast")} · zdziera ${v("shred")} pancerza · zasięg: ${rg()}`,
-      sy: () => `Wieże w zasięgu ${v("rng")} strzelają o ${Math.round(100 * v("haste"))}% częściej` + (v("srng") ? ` · sięgają o ${Math.round(100 * v("srng"))}% dalej` : "") + (v("amp") ? ` · +${Math.round(100 * v("amp"))}% obrażeń` : "") + (lv >= TD_LVM - 1 ? " · przebijają pancerz" : ""),
-      sk: () => `Po każdej fali +${v("pay")} monet` + (v("dust") ? ` · +${v("dust")} za stwora pokonanego w zasięgu ${v("rng")}` : "") + (v("int") ? ` · odsetki ${tdNum(100 * v("int"))}% monet (najwyżej ${v("imax")})` : ""),
     }[k];
-  return stats ? stats() : `Obrażenia ${v("dmg")} · zasięg: ${rg()} · co ${v("rate")} s`;
+  return stats ? stats() : `Obrażenia ${v("dmg")} · zasięg: ${v("rng")} · co ${v("rate")} s`;
 }
 // Pozycje n przycisków na łuku nad (albo pod, przy górnej krawędzi) kręgiem; cały łuk przesuwa się, żeby zmieścić się na ekranie
 function tdArc(x, y, n) {
@@ -57,7 +34,7 @@ function tdArc(x, y, n) {
   return pos.map(([px, py]) => [px + shift, py]);
 }
 // Otwiera menu: kind = pad / tower / swap. Menu z jedną akcją ma ukrytą opcję wybraną od razu.
-// quiet – bez dźwięku (odświeżenie otwartego menu, np. gdy perłopław doda ◆ – tdFarm w 25b)
+// quiet – bez dźwięku
 function tdOpen(kind, x, y, ref, quiet) {
   const m = { kind, x, y, ref, opts: [], pick: -1, info: ["", ""] };
   if (kind === "pad") {
@@ -69,7 +46,7 @@ function tdOpen(kind, x, y, ref, quiet) {
         x: pos[i][0],
         y: pos[i][1],
         cost: String(t.cost),
-        okf: () => TD.coins >= t.cost && (id !== "sk" || tdBankCount() < TD_SK_MAX),
+        okf: () => TD.coins >= t.cost,
         act: 1,
         btn: "Zbuduj · " + t.cost,
         info: { t: /owa$/.test(t.n) ? t.n + " wieża" : t.n, k: id, lv: 0 },
@@ -81,52 +58,23 @@ function tdOpen(kind, x, y, ref, quiet) {
     const w = ref,
       t = TD_TOWERS[w.k],
       up = t.up[w.lv],
-      mix = tdCanMerge(w),
-      pos = tdArc(x, y, (up ? 1 : 0) + (mix ? 1 : 0) + 1),
+      pos = tdArc(x, y, (up ? 1 : 0) + 1),
       back = tdRefund(w);
     let slot = 0;
-    m.info = { t: `${t.n} · poziom ${w.lv + 1}/${tdLvMax(w.k)}`, k: w.k, lv: w.lv, kills: tdPassive(w.k) ? undefined : w.kills || 0 };
-    // Brakuje ◆, a monet starczy na wymianę i ulepszenie → przycisk „Dokup ◆ i ulepsz” (wymiana tdBuyEnFor w 25b)
-    const lack = up ? Math.max(0, up[1] - TD.en) : 0,
-      buy = lack && TD.coins >= up[0] + tdSwapCostN(lack) ? tdSwapCostN(lack) : 0;
+    m.info = { t: `${t.n} · poziom ${w.lv + 1}/${t.lvMax}`, k: w.k, lv: w.lv, kills: t.aura ? undefined : w.kills || 0 };
     if (up)
       m.opts.push({
         id: "up",
         ico: "⬆",
         x: pos[slot][0],
         y: pos[slot++][1],
-        cost: buy ? String(up[0] + buy) : up[0] + (up[1] ? "+" + up[1] + "◆" : ""),
-        okf: () => (TD.coins >= up[0] && TD.en >= up[1]) || (buy > 0 && TD.coins >= up[0] + tdSwapCostN(Math.max(0, up[1] - TD.en))),
+        cost: up[0] + (up[1] ? "+" + up[1] + "◆" : ""),
+        okf: () => TD.coins >= up[0] && TD.en >= up[1],
         act: 1,
-        btn: buy ? `Dokup ${lack}◆ i ulepsz · ${up[0] + buy}` : "Ulepsz · " + up[0] + (up[1] ? " +" + up[1] + "◆" : ""),
-        info: { t: `Ulepsz do poziomu ${w.lv + 2}/${tdLvMax(w.k)}`, k: w.k, lv: w.lv + 1, up: 1 },
-        fn: () => (!buy || tdBuyEnFor(up[1], up[0])) && tdUpgrade(w),
+        btn: "Ulepsz · " + up[0] + (up[1] ? " +" + up[1] + "◆" : ""),
+        info: { t: `Ulepsz do poziomu ${w.lv + 2}/${t.lvMax}`, k: w.k, lv: w.lv + 1, up: 1 },
+        fn: () => tdUpgrade(w),
       });
-    if (mix) {
-      const near = tdMergeNear(w),
-        around = tdMergeAround(w),
-        res = [...new Set(near.map((o) => TD_TOWERS[o.k].n + " → " + TD_TOWERS[tdMixOf(w.k, o.k)].n))];
-      m.opts.push({
-        id: "mix",
-        ico: "✦",
-        x: pos[slot][0],
-        y: pos[slot++][1],
-        cost: TD_MERGE + "◆",
-        okf: () => TD.en >= TD_MERGE && near.length > 0,
-        act: 1,
-        btn: "Połącz · " + TD_MERGE + "◆",
-        info: {
-          t: "Połącz z sąsiednią wieżą",
-          x:
-          near.length
-            ? `Za ${TD_MERGE}◆ dwie wieże na poziomie ${w.lv + 1} zmutują w nową na poziomie ${w.lv + 1}. Z: ` + res.join(" · ")
-            : around.length
-              ? `Łączyć można tylko wieże na tym samym poziomie. Ulepsz sąsiednią wieżę do poziomu ${w.lv + 1} (albo tę do jej poziomu).`
-              : `Postaw obok drugą wieżę na tym samym poziomie – za ${TD_MERGE}◆ zmutują w nową, silniejszą.`,
-        },
-        fn: () => tdMergeStart(w),
-      });
-    }
     const p = pos[slot];
     m.opts.push({
       id: "sell",
@@ -187,15 +135,6 @@ function tdTap(x, y) {
     L = TD.L,
     near = (px, py, r) => Math.hypot(mx - px, my - py) < r;
   const towerHit = (w) => Math.abs(mx - w.x) < 22 && my > w.y - 52 && my < w.y + 10;
-  // tryb łączenia: dotknięcie sąsiedniej wieży łączy, wszystko inne anuluje
-  if (TD.merge) {
-    const a = TD.merge,
-      b = tdMergeNear(a).find(towerHit);
-    TD.merge = null;
-    if (b) return void tdMerge(a, b);
-    if (!towerHit(a)) tdMsg("Łączenie anulowane", 1.2);
-    return;
-  }
   if (TD.mode === "wave" && TD.power && near(L.mouse[0], L.mouse[1] - 10, 24)) return void tdMousePower();
   // wieża: cały prostokąt od kręgu do czubka; krąg: także znak „+” nad nim
   for (const w of TD.towers) if (towerHit(w)) return void tdOpen("tower", w.x, w.y, w);
@@ -208,8 +147,7 @@ function tdKey(e) {
   if (tdInfoPaused()) return void (k === "Escape" && (e.preventDefault(), tdInfoClose()));
   if (k === "Escape" || k === "KeyP") {
     e.preventDefault();
-    if (TD.merge) TD.merge = null;
-    else if (TD.menu) TD.menu = null;
+    if (TD.menu) TD.menu = null;
     else openMenu("pause");
     return;
   }
