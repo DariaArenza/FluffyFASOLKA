@@ -162,7 +162,7 @@ function tdStartWave() {
   TD.power = 1;
   tdVendBye(0); // borsuk odpływa, gdy zaczyna się fala (56)
   TD.gateFx = 1;
-  for (const w of TD.towers) w.fresh = 0;
+  for (const w of TD.towers) w.fresh = w.freshEn = 0;
   tdFx(TD.L.gate[0], TD.L.gate[1] - 16, "#BDEFFF", 14, true);
   let tip = true;
   try {

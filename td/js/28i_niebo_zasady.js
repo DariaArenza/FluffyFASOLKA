@@ -18,7 +18,7 @@ const TD_RULES_PAGES = [
     t: "Budowa",
     rows: [
       ["+", "Dotknij kręgu z plusem, wybierz wieżę i dotknij jej jeszcze raz (albo przycisku), aby zbudować."],
-      ["⬆", "Dotknij wieży, aby ją ulepszyć – 4 poziomy, płacisz monetami."],
+      ["⬆", `Dotknij wieży, aby ją ulepszyć – 4 poziomy za monety, ostatni też za ${TD_MASTER_EN}◆.`],
       ["✕", "Sprzedaż oddaje 70% monet. Wieża postawiona w tej przerwie oddaje wszystko."],
       ["✋", "Mapę przesuwasz palcem. „x2/x4” przyspiesza grę, kółko z falą po lewej pokazuje, kto nadchodzi."],
       ["☁", "Obłok: raz na falę myszka zatrzymuje wszystkie stwory na chwilę."],
@@ -61,7 +61,7 @@ const TD_RULES_PAGES = [
     rows: [
       ["🪙", "Monety dostajesz za pokonane stwory i za każdą przetrwaną falę."],
       ["❤", "Życia widać w lewym górnym rogu. Nie wracają w trakcie mapy."],
-      ["◆", "Energia (przy kółku „+”) – nowe wieże jej nie potrzebują."],
+      ["◆", `Energia: +1 za falę, najwyżej ${TD_EN_MAX}. Za ${TD_MASTER_EN}◆ i monety wieża dostaje 4. poziom z premią. „+” wymienia monety na ◆.`],
     ],
   },
 ];

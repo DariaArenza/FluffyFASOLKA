@@ -59,7 +59,8 @@ function tdOpen(kind, x, y, ref, quiet) {
       t = TD_TOWERS[w.k],
       up = t.up[w.lv],
       pos = tdArc(x, y, (up ? 1 : 0) + 1),
-      back = tdRefund(w);
+      back = tdRefund(w),
+      backEn = tdRefundEn(w);
     let slot = 0;
     m.info = { t: `${t.n} · poziom ${w.lv + 1}/${t.lvMax}`, k: w.k, lv: w.lv, kills: t.aura ? undefined : w.kills || 0 };
     if (up)
@@ -84,7 +85,7 @@ function tdOpen(kind, x, y, ref, quiet) {
       cost: "+" + back,
       act: 1,
       btn: "Sprzedaj · " + back,
-      info: { t: "Sprzedaj wieżę", x: back === w.spent ? `Postawiona w tej przerwie – odzyskasz wszystkie ${back} monet.` : `Odzyskasz ${back} monet. Krąg znów będzie wolny.` },
+      info: { t: "Sprzedaj wieżę", x: (back === w.spent ? `Postawiona w tej przerwie – odzyskasz wszystkie ${back} monet` : `Odzyskasz ${back} monet`) + (backEn ? ` i ${backEn}◆.` : tdMaster(w) ? ". Energia ◆ nie wraca." : ".") + (back === w.spent ? "" : " Krąg znów będzie wolny.") },
       fn: () => tdSell(w),
     });
   } else {

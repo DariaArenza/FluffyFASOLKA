@@ -1,9 +1,11 @@
 // 24c_niebo_wieze.js — Little Bean Defense, Podniebne Królestwo: pięć wież lokacji (krok 5, 7.12.2026).
-// Każda wieża ma jedną wyraźną zasadę i 4 poziomy (lvMax); ulepszenia tylko za monety (bez energii, mutacji i legendy).
+// Każda wieża ma jedną wyraźną zasadę i 4 poziomy (lvMax); poziomy 2–3 za monety, 4. za monety i TD_MASTER_EN energii ◆.
 // Na 4. poziomie (mistrz, tdMaster) dostaje małą premię – opis w polu lv4.
 // Działanie: tdSkyFire (woła je tdFire w 25). Altana to aura – liczy ją tdAuras (25b).
 // Rysunki: 28h_niebo_wieze_rys.js (SKY_TW). Stare podwodne wieże usunięte (krok 5) – są w historii gita.
 // Pola: cost – cena, up – ulepszenia [monety, energia], tablice statystyk po jednej wartości na poziom.
+// Energia ◆ za 4. poziom (mistrza) – do ostatniej fali zbiera się 21◆ bez wymiany, czyli 7 mistrzów na 11 kręgów
+const TD_MASTER_EN = 3;
 const TD_TOWERS = {
   // Kryształowa – szybkie strzały w jeden cel: stwora najbliżej bazy
   kry: {
@@ -14,7 +16,7 @@ const TD_TOWERS = {
     up: [
       [40, 0],
       [70, 0],
-      [110, 0],
+      [110, TD_MASTER_EN],
     ],
     dmg: [8, 12, 18, 26],
     rng: [88, 92, 96, 102],
@@ -31,7 +33,7 @@ const TD_TOWERS = {
     up: [
       [60, 0],
       [100, 0],
-      [150, 0],
+      [150, TD_MASTER_EN],
     ],
     dmg: [18, 27, 39, 55],
     rng: [92, 96, 100, 106],
@@ -48,7 +50,7 @@ const TD_TOWERS = {
     up: [
       [45, 0],
       [75, 0],
-      [120, 0],
+      [120, TD_MASTER_EN],
     ],
     dmg: [0, 0, 0, 0],
     rng: [84, 90, 96, 104],
@@ -67,7 +69,7 @@ const TD_TOWERS = {
     up: [
       [60, 0],
       [95, 0],
-      [150, 0],
+      [150, TD_MASTER_EN],
     ],
     dmg: [0, 0, 0, 0],
     rng: [130, 138, 146, 156],
@@ -85,7 +87,7 @@ const TD_TOWERS = {
     up: [
       [50, 0],
       [85, 0],
-      [130, 0],
+      [130, TD_MASTER_EN],
     ],
     dmg: [8, 12, 17, 24],
     rng: [86, 90, 95, 100],

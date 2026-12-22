@@ -57,7 +57,10 @@ function tdUpgrade(w) {
   const up = TD_TOWERS[w.k].up[w.lv];
   if (!up || !tdPay(up[0], up[1])) return;
   w.spent += up[0];
-  if (TD.mode === "build") w.fresh = (w.fresh || 0) + up[0];
+  if (TD.mode === "build") {
+    w.fresh = (w.fresh || 0) + up[0];
+    w.freshEn = (w.freshEn || 0) + up[1];
+  }
   w.lv += 1;
   tdFx(w.x, w.y - 14, TDC.crys, 12, true);
   tdSfx("upg");
@@ -68,9 +71,12 @@ function tdRefund(w) {
   const fresh = TD.mode === "build" ? w.fresh || 0 : 0;
   return Math.round(0.7 * (w.spent - fresh) + fresh);
 }
+// Energia ◆ wraca tylko wtedy, gdy wydano ją w tej samej przerwie
+const tdRefundEn = (w) => (TD.mode === "build" ? w.freshEn || 0 : 0);
 function tdSell(w) {
   const back = tdRefund(w);
   TD.coins += back;
+  tdAddEn(tdRefundEn(w));
   rapTd("sell", w.k);
   TD.towers = TD.towers.filter((t) => t !== w);
   TD.menu = null;
