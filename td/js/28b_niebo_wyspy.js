@@ -1,7 +1,7 @@
 // 28b_niebo_wyspy.js — Little Bean Defense, Podniebne Królestwo: pływające wyspy (widok 3/4, flat-lay jak we wzorze):
 // zielony wierzch z fakturą (plamy jaśniejszej i ciemniejszej trawy, kępki źdźbeł, drobinki, nierówny tylny brzeg),
-// trawa zwisająca nierówną falką i źdźbłami na ścianę, lawendowa ściana skały z kamyczkami,
-// pod spodem zaokrąglone skalne bryły w trzech odcieniach – jasna lewa ścianka, środek, ciemna prawa; zwisające pnącza.
+// trawa zwisająca nierówną falką i źdźbłami na ścianę, pod nią płaska lawendowa skała
+// o profilu wysp z Lawendowej wieży: jasna lewa ścianka, zębaty spód, jaśniejsze grudki ziemi. Bez mchu, pnączy i korzeni (22.12.2026).
 // Kształty z danych mapy (L.sky.isles w 24b): ["r", x, y, szer, wys] zaokrąglony prostokąt, ["e", x, y, rx, ry] elipsa.
 // Wyspa złożona z kilku kształtów rysuje się jako jedna. Kręgi pod wieże poza wyspami dostają własną małą wysepkę.
 
@@ -89,19 +89,21 @@ function skyIsles() {
     const span = G.x1 - G.x0,
       area = span * (G.front - G.y0);
     // skalne bryły pod spodem: najgłębsze pod środkiem wyspy
-    if (!G.small && !G.thick) (G.face = Math.round(G.face * 1.45)), (G.thick = 1); // grubsza kamienna ściana, płytsze bryły
+    // płaski profil jak w lawendzie (22.12.2026): niska ściana, skała zwęża się od brzegów i jest najgłębsza pośrodku
+    G.face = G.small ? 5 : 9;
     // skała jak w Lawendowej wieży Fasolki (prepPlat w js/05): spód zębaty – wierzchołki co ~13 px, na przemian głębokie
     // i płytkie, najgłębiej pod środkiem; szczeliny-płytki (cracks) w górnej części
     const def = [];
     for (let x = G.x0 + 2; x <= G.x1 - 2; x += 2) if (skyBot(G, x) > -Infinity) def.push(x);
     G.bot = [];
     G.cracks = [];
+    G.clods = [];
     if (def.length > 2) {
       const xs = def[0],
         xe = def[def.length - 1],
         w = xe - xs,
-        c = Math.max(4, Math.round(w / 13)),
-        o = Math.min(18 + 0.22 * w, G.cone * 1.15);
+        c = Math.max(5, Math.round(w / (w > 150 ? 17 : 12))),
+        o = Math.min(12 + 0.15 * w, 40);
       G.depth = o;
       for (let i = 0; i <= c; i++) {
         const f = i / c,
@@ -109,7 +111,28 @@ function skyIsles() {
           x = def.reduce((p, q) => (Math.abs(q - xs - w * f) < Math.abs(p - xs - w * f) ? q : p));
         G.bot.push({ x, d: a * (i % 2 ? 0.72 + 0.28 * r() : 0.42 + 0.2 * r()) });
       }
-      for (let i = 0; i < w / 30; i++) G.cracks.push({ x: xs + 10 + r() * (w - 30), dy: 8 + r() * o * 0.35, w: 8 + 10 * r() });
+      // głębokość skały w x (między wierzchołkami spodu)
+      const dep = (x) => {
+        const i = Math.max(1, G.bot.findIndex((b) => b.x >= x)),
+          a = G.bot[i - 1],
+          b = G.bot[i];
+        return a.d + ((b.d - a.d) * (x - a.x)) / (b.x - a.x || 1);
+      };
+      for (let i = 0; i < w / 70; i++) {
+        const x = xs + w * (0.15 + 0.65 * r()),
+          cw = 7 + 8 * r();
+        if (Math.min(dep(x), dep(x + cw)) > 13) G.cracks.push({ x, dy: G.face * 0.5 + 3 + 3 * r(), w: cw });
+      }
+      // grudki ziemi: kępki 2–3 obłych kamyków w odcieniu odrobinę jaśniejszym od skały
+      for (let x = xs + w * 0.1 + 8 * r(); x < xe - w * 0.1; x += (G.small ? 13 : 20) + 16 * r()) {
+        const h = G.face + dep(x) - 9;
+        if (h < 6) continue;
+        const y = 7 + r() * h * 0.6,
+          k = 0.8 + 0.5 * r();
+        if (G.cracks.some((c) => x > c.x - 9 && x < c.x + c.w + 9)) continue;
+        G.clods.push({ x, y, rx: 3.6 * k, ry: 2.4 * k }, { x: x + 5.2 * k, y: y + 1.4 * k, rx: 2.3 * k, ry: 1.7 * k });
+        if (r() < 0.45) G.clods.push({ x: x + 1.4 * k, y: y + 4.2 * k, rx: 1.7 * k, ry: 1.2 * k });
+      }
     }
     // faktura trawy
     G.patch = [];
@@ -132,20 +155,6 @@ function skyIsles() {
     for (let x = G.x0 + 4; x < G.x1 - 3; x += 5 + 5 * r()) G.lip.push({ x, r: 2.6 + 2.6 * r(), blade: r() < 0.18 ? 4 + 6 * r() : 0 });
     G.back = [];
     for (let x = G.x0 + 8; x < G.x1 - 8; x += 4 + 7 * r()) if (r() < 0.6) G.back.push({ x, h: 2 + 3 * r(), w: 1.6 + 1.4 * r() });
-    // kamyczki w ścianie skały
-    G.peb = [];
-    if (!G.small)
-      for (let x = G.x0 + 14; x < G.x1 - 14; x += 18 + 40 * r()) {
-        if (r() < 0.6) G.peb.push({ x, dy: 9 + (G.face - 12) * r(), rx: 2.2 + 2.6 * r(), ry: 1.6 + 1.4 * r() });
-      }
-    // pnącza zwisające ze ściany
-    G.vines = [];
-    if (!G.small)
-      for (let i = 0; i < span / 65; i++) {
-        const x = G.x0 + 30 + r() * (span - 60);
-        if (x < 6 || x > TD_W - 6 || vert.some((vx) => Math.abs(vx - x) < 30) || skyBot(G, x) === -Infinity) continue;
-        G.vines.push({ x, l: 18 + 34 * r(), ph: 6 * r() });
-      }
   }
   list.sort((a, b) => a.front - b.front); // od tyłu do przodu
   skyIsleExtras(list, vert);
@@ -191,12 +200,18 @@ function skyRockMass(G) {
   for (let i = e - 1; i >= 0; i--) ctx.lineTo(B[i].x + (i ? 0 : 2), fb(B[i].x) + B[i].d - (i ? 3 : 0));
   ctx.closePath();
   ctx.fill();
+  // grudki ziemi – delikatnie jaśniejsze
+  ctx.fillStyle = SKY.clod;
+  for (const c of G.clods) {
+    const y = top(c.x);
+    if (y > -Infinity) ell(c.x, y + c.y, c.rx, c.ry);
+  }
   // szczeliny
   ctx.fillStyle = SKY["rockD" + q];
   for (const c of G.cracks) {
     const y = top(c.x + c.w / 2);
     if (y === -Infinity) continue;
-    rr(c.x, y + G.face * 0.5 + c.dy, c.w, 5, 2.5);
+    rr(c.x, y + c.dy, c.w, 4, 2);
     ctx.fill();
   }
 }
@@ -214,12 +229,7 @@ function tdSkyIsle(G) {
     ctx.fill();
   }
   skyRockMass(G); // słupy skały od trawy w dół
-  if (G.moss) {
-    skyIsleDripsStatic(G); // strużki wody z czubków
-    skyIsleMoss(G); // mech na kamieniach
-    skyIsleRoots(G); // korzenie spod trawy (brzeg trawy je przykrywa u góry)
-  }
-  for (const v of G.vines) skyVine(v.x, skyBot(G, v.x) + face - 4, v.l, v.ph);
+  skyIsleDripsStatic(G); // strużki wody z czubków
   // trawa zwisająca na ścianę: nierówne fale i pojedyncze źdźbła
   ctx.fillStyle = grD;
   skyGroupPath(G, 4);
@@ -280,85 +290,21 @@ function skyTuft(x, y, s, col) {
     ctx.fill();
   }
 }
-// Pnącze: łodyżka z listkami na przemian
-// Mech, korzenie i strużki wody na skale dużych wysp (osobne ziarno – reszta wyglądu wysp się nie zmienia)
+// Strużki wody z czubków skały dużych wysp (osobne ziarno – reszta wyglądu wysp się nie zmienia)
 function skyIsleExtras(list, vert) {
   const r = tdRng(TD.L.seed + 91),
     pads = TD.L.pads;
   for (const G of list) {
-    G.moss = [];
-    G.roots = [];
     G.drips = [];
     if (G.small || !G.bot || G.bot.length < 3) continue;
     const span = G.x1 - G.x0,
       okX = (x) => x > 8 && x < TD_W - 8 && !vert.some((vx) => Math.abs(vx - x) < 26) && skyBot(G, x) > -Infinity;
-    // mech: czapy na wystających płytkach skały i plamy tuż pod trawą
-    for (const c of G.cracks) if (r() < 0.55) G.moss.push({ x: c.x + c.w / 2, dy: G.face * 0.5 + c.dy - 1.5, rx: c.w / 2 + 2, k: 0 });
-    for (let i = 0; i < span / 90; i++) {
-      const x = G.x0 + 20 + r() * (span - 40);
-      if (okX(x)) G.moss.push({ x, dy: 5 + 5 * r(), rx: 5 + 5 * r(), k: 1 });
-    }
-    // korzenie spod trawy
-    for (let i = 0; i < span / 120; i++) {
-      const x = G.x0 + 24 + r() * (span - 48);
-      if (okX(x)) G.roots.push({ x, l: 14 + 14 * r(), b: (r() - 0.5) * 12, br: r() < 0.7 });
-    }
     // strużki wody z głębokich czubków (nie nad kręgami poniżej)
     const tips = G.bot.filter((b, i) => i % 2 && b.d > 12 && okX(b.x) && !pads.some(([px, py]) => Math.abs(px - b.x) < 34 && py > skyBot(G, b.x)));
     for (let n = span > 300 ? 2 : 1; n > 0 && tips.length; n--) {
       const b = tips.splice(Math.floor(r() * tips.length), 1)[0];
       G.drips.push({ x: b.x, y: skyFaceBot(G, b.x) + b.d, l: 10 + 8 * r(), ph: r() });
     }
-  }
-}
-function skyIsleMoss(G) {
-  for (const m of G.moss) {
-    const y = skyBot(G, m.x) + m.dy,
-      n = Math.max(3, Math.round(m.rx / 2.2));
-    // poduszka z kilku kępek: ciemny spód, kępki, jasne czubki; pod trawą zwisające nitki mchu
-    ctx.fillStyle = SKY.mossD;
-    for (let i = 0; i < n; i++) circ(m.x - m.rx + (2 * m.rx * (i + 0.5)) / n + 0.5, y + 1.2, 2.2 + (i % 2) * 0.7);
-    ctx.fillStyle = SKY.moss;
-    for (let i = 0; i < n; i++) circ(m.x - m.rx + (2 * m.rx * (i + 0.5)) / n, y - (i % 2) * 0.8, 2 + (i % 2) * 0.7);
-    ctx.fillStyle = SKY.mossL;
-    for (let i = 0; i < n; i += 2) circ(m.x - m.rx + (2 * m.rx * (i + 0.5)) / n - 0.6, y - 1 - (i % 2) * 0.8, 0.9);
-    if (m.k) {
-      ctx.strokeStyle = SKY.mossD;
-      ctx.lineWidth = 1.2;
-      ctx.lineCap = "round";
-      for (let i = 0; i < n; i += 2) {
-        const x = m.x - m.rx + (2 * m.rx * (i + 0.5)) / n;
-        ctx.beginPath();
-        ctx.moveTo(x, y + 2);
-        ctx.lineTo(x + 0.6, y + 5 + (i % 3) * 2);
-        ctx.stroke();
-      }
-    }
-  }
-}
-function skyIsleRoots(G) {
-  ctx.lineCap = "round";
-  for (const o of G.roots) {
-    const y = skyBot(G, o.x) + 2;
-    ctx.strokeStyle = SKY.root;
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(o.x, y);
-    ctx.quadraticCurveTo(o.x + o.b, y + o.l * 0.5, o.x + o.b * 0.4, y + o.l);
-    ctx.stroke();
-    if (o.br) {
-      ctx.lineWidth = 1.8;
-      ctx.beginPath();
-      ctx.moveTo(o.x + o.b * 0.45, y + o.l * 0.45);
-      ctx.quadraticCurveTo(o.x + o.b * 0.9 + 4, y + o.l * 0.6, o.x + o.b + 5, y + o.l * 0.85);
-      ctx.stroke();
-    }
-    ctx.strokeStyle = SKY.rootL;
-    ctx.lineWidth = 0.9;
-    ctx.beginPath();
-    ctx.moveTo(o.x - 0.6, y + 1);
-    ctx.quadraticCurveTo(o.x + o.b - 0.6, y + o.l * 0.5, o.x + o.b * 0.4 - 0.6, y + o.l - 2);
-    ctx.stroke();
   }
 }
 // strużka: mokry ślad na skale nad czubkiem i cienka woda spływająca z czubka (stała część)
@@ -402,17 +348,4 @@ function skyIsleDripsDyn() {
         circ(d.x - 0.5, y - 0.6, 0.6);
       }
     }
-}
-function skyVine(x, y, l, ph) {
-  ctx.strokeStyle = SKY.vine;
-  ctx.lineWidth = 2;
-  ctx.lineCap = "round";
-  ctx.beginPath();
-  ctx.moveTo(x, y);
-  ctx.quadraticCurveTo(x + 3 * Math.sin(ph), y + l / 2, x + 2 * Math.sin(ph + 1), y + l);
-  ctx.stroke();
-  for (let d = 6, i = 0; d < l; d += 6, i++) {
-    ctx.fillStyle = i % 2 ? SKY.vine : SKY.vineL;
-    ell(x + (i % 2 ? 3.2 : -3.2) + 1.5 * Math.sin(ph + d / l), y + d, 3, 1.8);
-  }
 }
