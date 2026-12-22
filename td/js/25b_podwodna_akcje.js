@@ -155,7 +155,7 @@ function tdFarm(w, dt) {
 }
 // ---------- łączenie wież (mutacje) ----------
 function tdCanMerge(w) {
-  return !!w && !TD_TOWERS[w.k].mut && !TD_TOWERS[w.k].nomix && !tdPassive(w.k);
+  return !!w && !TD_TOWERS[w.k].mut && !TD_TOWERS[w.k].sky && !TD_TOWERS[w.k].nomix && !tdPassive(w.k);
 }
 // Sąsiednie wieże, z którymi można połączyć wieżę w
 function tdMergeNear(w) {
@@ -257,6 +257,7 @@ function tdBankPay() {
 }
 function updateTD(dt) {
   if (menuOpen || popupOpen) return;
+  if (TD_RULES.open) return; // otwarte Zasady gry zatrzymują grę (28i)
   // otwarte okienko opisu stworów (#bestP, `45`) zatrzymuje falę
   if (tdInfoPaused()) return;
   if (!TD.L) return;

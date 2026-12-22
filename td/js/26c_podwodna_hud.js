@@ -389,6 +389,7 @@ function tdHUD() {
   tdChip(78, 10, 76, "coin", String(TD.coins));
   // licznik energii jest przyciskiem: „+” otwiera wymianę monet na ◆ (tdSwapEn w 25b)
   tdChip(160, 10, 100, "en", TD.en + "/" + TD_EN_MAX);
+  tdRulesBtn(); // „?” – Zasady gry (28i)
   if (TD.mode === "build" || TD.mode === "wave") {
     const can = TD.en < TD_EN_MAX && TD.coins >= tdSwapCost();
     // mało ◆, a monet dużo – „+” delikatnie świeci, żeby było widać wymianę (przy „Mniej ruchu” bez pulsowania)
@@ -830,7 +831,7 @@ function drawTD() {
   TDui = [];
   const f = tdTf();
   tdBG();
-  if (!TD.L) return void tdDrawSelect();
+  if (!TD.L) return void (tdDrawSelect(), tdRulesBtn(), tdRulesDraw()); // „?” i Zasady gry (28i)
   tdStatic(f);
   ctx.save();
   ctx.translate(f.mx, f.my);
@@ -844,4 +845,5 @@ function drawTD() {
   tdVendUI(); // dymek i przycisk „Dobij targu” (56)
   tdMenuDraw(f);
   if (TD.mode === "win" || TD.mode === "lose") tdDrawEnd();
+  tdRulesDraw(); // Zasady gry nad wszystkim (28i)
 }

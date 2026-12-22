@@ -57,7 +57,7 @@ Object.assign(TD_TOWERS, {
     rate: [0.25, 0.25, 0.25, 0.25],
     slow: [0.7, 0.65, 0.6, 0.55],
     weak: [0, 0, 0, 0.15],
-    lv4: "stwory w zasięgu dostają +15% obrażeń od wszystkich wież",
+    lv4: "stwory w zasięgu dostają +15% obrażeń",
   },
   // Altana – wsparcie: wieże w zasięgu strzelają szybciej (dwie altany się nie sumują – działa silniejsza)
   alt: {
@@ -184,4 +184,34 @@ function tdSkyFire(w) {
     tdSfx("slow");
   }
   return true;
+}
+// Ikonki statystyk w menu budowy dla wież lokacji (woła je tdChips w 26d). Pola id takie same na każdym poziomie,
+// żeby przy ulepszaniu było widać „stara → nowa”. Na 4. poziomie korona „mistrz”.
+function tdSkyChips(k, lv) {
+  const t = TD_TOWERS[k],
+    v = (key) => (t[key] ? t[key][lv] : 0),
+    out = [],
+    add = (id, i, txt) => out.push({ id, i, v: String(txt) }),
+    pc = (f) => Math.round(100 - 100 * f);
+  if (k === "wia") {
+    add("rng", "◎", v("rng"));
+    add("slow", "🐌", "−" + pc(v("slow")) + "%");
+    add("last", "⌛", "+" + tdNum(TD_WIA_LAST) + " s");
+    if (v("weak")) add("weak", "💢", "+" + Math.round(100 * v("weak")) + "%");
+  } else if (k === "alt") {
+    add("rng", "◎", v("rng"));
+    add("haste", "⏱", "+" + Math.round(100 * v("haste")) + "% strzałów");
+    if (v("amp")) add("amp", "⚔", "+" + Math.round(100 * v("amp")) + "%");
+  } else {
+    add("dmg", "⚔", v("dmg"));
+    add("rate", "⏱", tdNum(v("rate")) + " s");
+    add("rng", "◎", v("rng"));
+    if (v("chain")) add("chain", "⚡", "×" + v("chain"));
+    if (v("kb")) add("kb", "↩", v("kb"));
+    if (v("hslow")) add("hslow", "🐌", "ciężkie −" + pc(v("hslow")) + "%");
+    if (k === "pod" && lv >= 3) add("near", "↔", "także obok");
+    if (v("pierce")) add("pierce", "🛡", "przebija");
+  }
+  if (lv >= t.lvMax - 1) add("leg", "👑", "mistrz");
+  return out;
 }
