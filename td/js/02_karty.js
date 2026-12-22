@@ -204,7 +204,8 @@ function stCard(o) {
   const cy = Math.min(y + h - 15, r3 + 22);
   let cx = tx;
   const right = x + w - 12;
-  cx +=
+  if (o.cheese)
+    cx +=
     stChip(cx, cy, o.cheese ? (o.won ? "+" : "do ") + o.cheese : "", th, F, () => (ctx.scale(0.62, 0.62), drawCheese(0, 0, 1)), 13, 70, lock) + 5;
   const hats = o.hats || [];
   hats.forEach((hd, k) => {

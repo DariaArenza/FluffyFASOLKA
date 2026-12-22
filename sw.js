@@ -1,5 +1,5 @@
 // Fasolka – działanie offline. Zmień numer wersji przy każdej aktualizacji gry.
-const VERSION = 'fasolka-2.33.6';
+const VERSION = 'fasolka-2.34.0';
 const FILES = [
   './',
   './index.html',
@@ -126,7 +126,37 @@ const FILES = [
   './js/64_kosmos_przeszkody.js',
   './js/65_kosmos_stacja.js',
   './js/66_kosmos_duch_efekty.js',
-  './js/99_start.js'
+  './js/99_start.js',
+  // Little Bean Defense (zakładka Beta, folder td/)
+  './td/index.html',
+  './td/img/tlo_niebo.webp',
+  './td/js/00_baza.js',
+  './td/js/01_pomocnicze.js',
+  './td/js/02_karty.js',
+  './td/js/24_podwodna_dane.js',
+  './td/js/24a_niebo_trasa.js',
+  './td/js/24c_niebo_wieze.js',
+  './td/js/24b_podwodna_mapy.js',
+  './td/js/25_podwodna_logika.js',
+  './td/js/25b_podwodna_akcje.js',
+  './td/js/26_podwodna_wyglad.js',
+  './td/js/26a_podwodna_dekoracje.js',
+  './td/js/26b_podwodna_wieze_hud.js',
+  './td/js/26c_podwodna_hud.js',
+  './td/js/26d_podwodna_panel.js',
+  './td/js/27_podwodna_sterowanie.js',
+  './td/js/28_niebo_tlo.js',
+  './td/js/28b_niebo_wyspy.js',
+  './td/js/28c_niebo_droga.js',
+  './td/js/28d_niebo_obiekty.js',
+  './td/js/28e_niebo_ozdoby.js',
+  './td/js/28f_niebo_ozdoby_b.js',
+  './td/js/28g_niebo_zycie.js',
+  './td/js/28h_niebo_wieze_rys.js',
+  './td/js/28j_niebo_wieze_rys_b.js',
+  './td/js/28k_niebo_stwory.js',
+  './td/js/28i_niebo_zasady.js',
+  './td/js/99_start.js'
 ];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => {

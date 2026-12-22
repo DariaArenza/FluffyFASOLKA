@@ -1,6 +1,6 @@
 // 00_baza.js — Little Bean Defense: płótno, skalowanie i zastępniki rzeczy, których silnik TD (skopiowany z Fasolki) używał z innych plików Fasolki.
 // Krok 2 planu (docs/td_podniebne_krolestwo.md): ekran poziomy 640×360, mapa przesuwana palcem (kamera TDcam w 26). Zapis w kluczach "lbd_…" – nigdy "fasolka_…".
-const GAME_VERSION = "lbd-0.9.0";
+const GAME_VERSION = "lbd-0.9.1";
 const $ = (id) => document.getElementById(id);
 var BI = 2,
   T = 0,
@@ -21,14 +21,18 @@ let S = 1,
   GX = 0,
   GW = 640,
   lastIW = 0,
-  lastIH = 0;
+  lastIH = 0,
+  ROT = false; // telefon w pionie: obraz i dotyk obrócone o 90° (gracz kładzie telefon bokiem)
 function resize() {
   dpr = Math.max(1, Math.min(2, devicePixelRatio || 1));
-  const t = Math.max(200, innerWidth || 640),
-    l = Math.max(150, innerHeight || 360);
+  const iw = innerWidth || 640,
+    ih = innerHeight || 360;
+  ROT = ih > iw && ("ontouchstart" in window || navigator.maxTouchPoints > 0);
+  const t = Math.max(200, ROT ? ih : iw),
+    l = Math.max(150, ROT ? iw : ih);
   lastIW = innerWidth;
   lastIH = innerHeight;
-  // telefon trzymany pionowo: gra i tak w poziomie, tylko mniejsza (pełna szerokość 640)
+  // wąskie okno na komputerze: gra w poziomie, tylko mniejsza (pełna szerokość 640)
   S = Math.min(t / W, l / H0);
   VW = t / S;
   VH = l / S;
@@ -39,6 +43,13 @@ function resize() {
   cv.height = Math.round(l * dpr);
   cv.style.width = t + "px";
   cv.style.height = l + "px";
+  document.body.classList.toggle("rot", ROT); // obrót robi CSS w td/index.html
+}
+// Punkt dotknięcia ekranu → współrzędne logiczne gry (z uwzględnieniem obrotu)
+function lbdPoint(e) {
+  const x = ROT ? e.clientY : e.clientX,
+    y = ROT ? innerWidth - e.clientX : e.clientY;
+  return [(x - GX) / S, y / S];
 }
 addEventListener("resize", resize);
 resize();
@@ -67,7 +78,10 @@ function showChest() {}
 function qEvt() {}
 function rapTd() {}
 function buzz() {}
-function openMenu() {}
+// „start” = wyjście do menu Fasolki; pauzy z menu ta gra nie ma
+function openMenu(t) {
+  if (t === "start") location.href = "../index.html";
+}
 function menuSecSet() {}
 function menuHats() {}
 function discCount() {
