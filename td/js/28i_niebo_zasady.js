@@ -35,11 +35,23 @@ const TD_RULES_PAGES = [
       pod: "Cofa stwora do tyłu, ciężkie tylko spowalnia.",
     },
   },
+  // strona stworów (rysunek z 28k, nazwa i krótki opis)
+  {
+    t: "Stwory",
+    foes: {
+      lat: "Szybki i słaby, leci w stadzie. Dobra na niego wieża gromu.",
+      chm: "Wolny, ale dużo wytrzyma i zasłania innych.",
+      kpt: "Ma pancerz. Gęsta chmura go nie spowalnia.",
+      por: "Podmuchem przyspiesza stwory obok siebie.",
+      duch: "Co chwilę osłania się mgłą – wtedy dostaje mniej obrażeń.",
+      boss: "Boss: ma pancerz, a jego grzmot na chwilę ogłusza wieże.",
+    },
+  },
   {
     t: "Droga",
     rows: [
       [">>>", "Wiatr – na niebieskich płytach ze strzałkami stwory idą szybciej."],
-      ["☁", "Gęsta chmura – w niej stwory idą wolniej i trudniej je zobaczyć."],
+      ["☁", "Gęsta chmura – w niej stwory idą wolniej (oprócz Kryształowego ptaka)."],
       ["💧", "Wodospad – stwory szybko zjeżdżają nim na niższą drogę."],
       ["◎", "Wieże sięgają tylko w swoim zasięgu – stawiaj je tam, gdzie droga zawraca i przechodzi blisko."],
     ],
@@ -139,6 +151,24 @@ function tdRulesDraw() {
       const lines = tdWrap(short + " Na 4. poziomie: " + t.lv4 + ".", tw);
       lines.slice(0, 2).forEach((l, i) => ctx.fillText(l, tx, cy + 18 + 11 * i));
       cy += 38;
+    }
+  } else if (pg.foes) {
+    for (const [k, short] of Object.entries(pg.foes)) {
+      const t = TD_EN[k];
+      ctx.save();
+      ctx.translate(x + 32, cy + 6);
+      const sc = t.boss ? 0.55 : 0.95;
+      ctx.scale(sc, sc);
+      tdEnemy({ t: k, x: 0, y: 0, off: 0, dir: 1, ph: 0, k: "", hp: 1, max: 1, slow: 0, hit: 0, icon: 1 });
+      ctx.restore();
+      ctx.textAlign = "left";
+      ctx.fillStyle = TDUI.title;
+      ctx.font = TDF(800, 11.5);
+      ctx.fillText(t.n + " · zabiera " + t.lives + " ❤", tx, cy + 4);
+      ctx.fillStyle = TDUI.text;
+      ctx.font = TDF(600, 10);
+      ctx.fillText(short, tx, cy + 16, tw);
+      cy += 32;
     }
   } else {
     for (const [ico, txt] of pg.rows) {

@@ -1,8 +1,8 @@
-// 24b_podwodna_mapy.js — Podwodna twierdza, dane cz. 2: mapy (TD_LEVELS; stare podwodne mapy usunięte 6.12.2026 – są w historii gita), czapki-nagrody (TD_HATS), fale (tdWave, TD_THEMES,
+// 24b_podwodna_mapy.js — Little Bean Defense, dane cz. 2: mapy (TD_LEVELS; stare podwodne mapy usunięte 6.12.2026 – są w historii gita), czapki-nagrody (TD_HATS), fale (tdWave, TD_THEMES,
 // bossowie tdBossCount/tdCrowdBoss, premia tdWaveBonus) i zapis postępu TDS. Cz. 1 (paleta, wieże, wrogowie) – 24_podwodna_dane.js.
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 // Trasy: punkty [x, y, rodzaj odcinka od poprzedniego punktu]
-// "" zwykła droga, "s" schody między piętrami, "b" kolumna bąbelków (szybko), "+" prąd z biegiem (szybciej), "-" prąd pod prąd (wolniej)
+// "" zwykła droga, "s" schody między piętrami, "b" wodospad (szybko), "+" prąd z biegiem (szybciej), "-" prąd pod prąd (wolniej)
 const TD_LEVELS = [
   // Podniebne Królestwo – mapa 1 (plan docs/td_podniebne_krolestwo.md, wzór docs/ref_podniebne/mapa_wzor.webp).
   // Mapa 960×540 przesuwana palcem, własny wygląd nieba (look: "sky" – pliki 28_niebo_*). Trasa z zaokrąglonymi rogami
@@ -19,6 +19,7 @@ const TD_LEVELS = [
     diff: 1,
     waves: 20,
     hpMul: 2.0,
+    hpq: 0.045, // zdrowie rośnie szybciej po 9. fali (symulacja 22.12.2026)
     bossMul: 0.6,
     coins: 170,
     lives: 20,
@@ -26,7 +27,7 @@ const TD_LEVELS = [
     winBonus: 5,
     mid: [],
     final: ["boss"],
-    first: [2, 4, 6, 3, 5, 6, 9, 12, 14, 8],
+    first: [2, 4, 6, 9],
     A: skyPath([
       [30, 290],
       [140, 290, ""],
@@ -185,13 +186,13 @@ function tdRng(t) {
   let l = t >>> 0 || 1;
   return () => ((l = (1664525 * l + 1013904223) >>> 0), l / 4294967296);
 }
-// first: [od której fali rozdymki, meduzy, płaszczki, kraby, węgorze, koniki morskie, ośmiornice, żółwie, rekiny, raki pustelniki]
+// first: [od której fali Chmuraki, Kryształowe ptaki, Porywacze, Duchy chmur] (Latawce są od 1. fali)
 // mid: [[fala, boss]] – bossowie w środku mapy; final: bossowie ostatniej fali.
 // Co 5. fala jest specjalna (TD_THEMES): więcej stworów jednego rodzaju.
-const TD_THEMES = ["Ławica!", "Pancerna fala!", "Szybka fala!", "Fala atramentu!"];
+const TD_THEMES = ["Stado latawców!", "Kryształowa fala!", "Porywisty wiatr!", "Mgła!"];
 // Fala n (0..N-1) poziomu L → lista [rodzaj, odstęp w s przed pojawieniem się]; out.theme – nazwa fali specjalnej
-// Ilu bossów płynie w fali w (licząc od 1): od TD_BOSS_FROM co TD_BOSS_EVERY fal, za każdym razem o jednego więcej (do TD_BOSS_MAX).
-// Na końcu mapy (ostatnie TD_BOSS_END fal przed ostatnią) bossowie płyną w każdej fali: o jednego mniej niż w ostatniej fali z bossami.
+// Ilu bossów leci w fali w (licząc od 1): od TD_BOSS_FROM co TD_BOSS_EVERY fal, za każdym razem o jednego więcej (do TD_BOSS_MAX).
+// Na końcu mapy (ostatnie TD_BOSS_END fal przed ostatnią) bossowie lecą w każdej fali: o jednego mniej niż w ostatniej fali z bossami.
 // Ostatnia fala ma swoich bossów (final) i dodatkowych słabszych (TD_BOSS_FINAL), więc tu się nie liczy.
 const TD_BOSS_FROM = 10,
   TD_BOSS_EVERY = 3,
@@ -199,7 +200,7 @@ const TD_BOSS_FROM = 10,
   TD_BOSS_END = 5, // tyle fal przed ostatnią to „finał” – bossowie w każdej fali
   TD_BOSS_FINAL = [1, 2, 2, 3, 3], // dodatkowi (słabsi) bossowie w ostatniej fali każdej mapy
   TD_BOSS_WEAK = 0.55, // dodatkowi bossowie (drugi i kolejni w fali) mają tyle zdrowia co pełny boss
-  // od TD_CROWD_FROM fali (bez ostatniej) słabsi bossowie płyną też w tłumie zwykłych stworów:
+  // od TD_CROWD_FROM fali (bez ostatniej) słabsi bossowie lecą też w tłumie zwykłych stworów:
   // 1 + co TD_CROWD_EVERY fal jeszcze jeden, najwyżej TD_CROWD_MAX, każdy z TD_CROWD_HP zdrowia pełnego bossa
   TD_CROWD_FROM = 20,
   TD_CROWD_EVERY = 6,
@@ -229,40 +230,26 @@ function tdWave(L, n) {
     ew = w <= 12 ? w : 12 + (w - 12) * 0.3,
     cnt = (from, step, extra) => (from && w >= from ? Math.max(1, Math.floor((ew - from) / step) + 1) + extra : 0),
     theme = w % 5 === 0 && !last ? (w / 5 - 1) % TD_THEMES.length : -1,
-    fishG = 1 + Math.floor(ew / 2),
-    fishN = 5 + (w > 4 ? li + 1 : 0);
-  for (let t = 0; t < fishG; t++) groups.push(Array.from({ length: fishN }, (l, e) => ["fish", 0 === e ? 1.3 : 0.3]));
-  for (let t = cnt(F[0], 2, w > 5 ? li : 0); t > 0; t--) groups.push([["puff", 1.2]]);
-  for (let t = cnt(F[1], 2, li > 1 ? 1 : 0); t > 0; t--) groups.push([["jelly", 1.1], ["jelly", 0.55]]);
-  for (let t = cnt(F[2], 3, li > 1 ? 1 : 0); t > 0; t--) groups.push([["ray", 1.7]]);
-  for (let t = cnt(F[3], 2, 0); t > 0; t--) groups.push([["crab", 1.4], ["crab", 1]]);
-  for (let t = cnt(F[4], 2, 0); t > 0; t--) groups.push(Array.from({ length: 2 + (li > 0 ? 1 : 0) }, (l, e) => ["eel", 0 === e ? 1.2 : 0.4]));
-  // konik morski płynie w środku grupy, którą leczy
-  for (let t = cnt(F[5], 3, 0); t > 0; t--) groups.push([["puff", 1.2], ["horse", 0.5], ["crab", 0.6]]);
-  for (let t = cnt(F[6], 3, 0); t > 0; t--) groups.push([["octo", 1.4]]);
-  for (let t = cnt(F[7], 4, 0); t > 0; t--) groups.push([["turtle", 1.6]]);
-  for (let t = cnt(F[8], 3, 0); t > 0; t--) groups.push([["shark", 1.4]]);
-  for (let t = cnt(F[9], 3, 0); t > 0; t--) groups.push([["hermit", 1.3]]);
-  // od 20. fali słabsi bossowie płyną w tłumie (tasowani razem z grupami)
+    latG = 1 + Math.floor(ew / 2),
+    latN = 5 + (w > 4 ? li + 1 : 0),
+    // stado: n sztuk rodzaju t, pierwsza po a s, następne co b s
+    flock = (t, n, a, b) => Array.from({ length: n }, (l, e) => [t, 0 === e ? a : b]);
+  for (let t = 0; t < latG; t++) groups.push(flock("lat", latN, 1.3, 0.3));
+  for (let t = cnt(F[0], 2, w > 5 ? li + 1 : 0); t > 0; t--) groups.push([["chm", 1.3]]);
+  for (let t = cnt(F[1], 2, 0); t > 0; t--) groups.push(flock("kpt", 2 + (w > 9 ? 1 : 0), 1.3, 0.7));
+  // Porywacz leci w środku grupy, którą przyspiesza
+  for (let t = cnt(F[2], 3, 0); t > 0; t--) groups.push([["chm", 1.2], ["por", 0.5], ["lat", 0.4], ["lat", 0.3], ["lat", 0.3]]);
+  for (let t = cnt(F[3], 3, li); t > 0; t--) groups.push([["duch", 1.7]]);
+  // od 20. fali słabsi bossowie lecą w tłumie (tasowani razem z grupami)
   for (let t = tdCrowdBoss(L, w); t > 0; t--) groups.push([["boss", 1.6, TD_CROWD_HP]]);
   // fala specjalna: dodatkowe grupy jednego rodzaju
   const more = (k, n, f) => {
     for (let t = 0; t < n; t++) groups.push(f());
   };
-  if (theme === 0) {
-    more("fish", 2 + li, () => Array.from({ length: fishN + 3 }, (l, e) => ["fish", 0 === e ? 1 : 0.22]));
-    more("shrimp", 2, () => Array.from({ length: 6 }, (l, e) => ["shrimp", 0 === e ? 1 : 0.25]));
-  } else if (theme === 1) {
-    more("crab", 1 + li, () => [["crab", 1.2], ["crab", 0.8]]);
-    if (F[9] && w >= F[9]) more("hermit", 2, () => [["hermit", 1.1]]);
-    if (F[7] && w >= F[7]) more("turtle", 1, () => [["turtle", 1.4]]);
-  } else if (theme === 2) {
-    more("eel", 2 + li, () => Array.from({ length: 4 }, (l, e) => ["eel", 0 === e ? 1 : 0.35]));
-    if (F[8] && w >= F[8]) more("shark", 2, () => [["shark", 1.1]]);
-  } else if (theme === 3) {
-    more("jelly", 2 + li, () => [["jelly", 0.9], ["jelly", 0.45], ["jelly", 0.45]]);
-    if (F[6] && w >= F[6]) more("octo", 2, () => [["octo", 1.2]]);
-  }
+  if (theme === 0) more("lat", 4 + li, () => flock("lat", latN + 3, 1, 0.22));
+  else if (theme === 1) more("kpt", 3 + li, () => flock("kpt", 3, 1.1, 0.5));
+  else if (theme === 2) more("por", 3 + li, () => [["por", 1], ["kpt", 0.4], ["lat", 0.3], ["lat", 0.3], ["lat", 0.3], ["lat", 0.3]]);
+  else if (theme === 3) more("duch", 2 + li, () => [["duch", 1.4], ["chm", 0.7]]);
   const r = tdRng(97 * (n + 1) + L.seed);
   for (let t = groups.length - 1; t > 0; t--) {
     const l = Math.floor(r() * (t + 1));
@@ -270,21 +257,21 @@ function tdWave(L, n) {
   }
   const out = [];
   for (const t of groups) out.push(...t.map((e) => e.slice()));
-  // boss w środku mapy płynie na końcu swojej fali, z konikiem morskim
+  // boss w środku mapy leci na końcu swojej fali, z Porywaczem
   const mid = (L.mid || []).find((m) => m[0] === w);
-  if (mid) out.push([mid[1], 2.5], ["horse", 0.6]);
+  if (mid) out.push([mid[1], 2.5], ["por", 0.6]);
   // od 10. fali co 3 fale (10, 13, 16…) bossowie – za każdym razem o jednego więcej (boss środka mapy się wlicza)
   const bossN = tdBossCount(L, w),
     bossAdd = bossN - (mid ? 1 : 0);
   // pierwszy boss fali jest pełny, każdy kolejny słabszy (TD_BOSS_WEAK zdrowia)
-  for (let i = 0; i < bossAdd; i++) out.push(i || mid ? ["boss", 3.2, TD_BOSS_WEAK] : ["boss", 2.5], ["horse", 0.6]);
+  for (let i = 0; i < bossAdd; i++) out.push(i || mid ? ["boss", 3.2, TD_BOSS_WEAK] : ["boss", 2.5], ["por", 0.6]);
   if (last) {
-    (L.final || ["boss"]).forEach((b, i) => out.push([b, i ? 4 : 2.5], ["horse", 0.6]));
-    // finał: dodatkowi, słabsi bossowie płyną jeszcze za głównymi
-    for (let i = 0; i < (TD_BOSS_FINAL[L.diff - 1] || 1); i++) out.push(["boss", 3.2, TD_BOSS_WEAK], ["horse", 0.6]);
-    if (li > 0) out.push(["ray", 1.5], ["crab", 1], ["puff", 1]);
+    (L.final || ["boss"]).forEach((b, i) => out.push([b, i ? 4 : 2.5], ["por", 0.6]));
+    // finał: dodatkowi, słabsi bossowie lecą jeszcze za głównymi
+    for (let i = 0; i < (TD_BOSS_FINAL[L.diff - 1] || 1); i++) out.push(["boss", 3.2, TD_BOSS_WEAK], ["por", 0.6]);
+    if (li > 0) out.push(["duch", 1.5], ["kpt", 1], ["chm", 1]);
   }
-  // na późnych falach stwory płyną gęściej (fala nie ciągnie się w nieskończoność)
+  // na późnych falach stwory idą gęściej (fala nie ciągnie się w nieskończoność)
   const tight = Math.max(0.6, 1 - 0.012 * n);
   for (const e of out) e[1] *= tight;
   out.length && (out[0][1] = 0.6);

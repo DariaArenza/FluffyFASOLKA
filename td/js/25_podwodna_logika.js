@@ -18,7 +18,7 @@ function tdBuildRoute(points) {
 function tdCurRoute() {
   return TD.routeA;
 }
-// Stworzenia płyną tuż nad płytami trasy: środek uniesiony o tyle (meduzy unoszą się same).
+// Stwory chodzące są tuż nad płytami trasy: środek uniesiony o tyle (latające podnosi rysunek – pole fly).
 function tdLift(type) {
   return TD_EN[type].fly ? 0 : Math.round(TD_EN[type].r * 0.4);
 }
@@ -55,8 +55,6 @@ function tdStart(levelIndex) {
     shots: [],
     fx: [],
     txt: [],
-    inks: [], // chmury atramentu ośmiornic i krakena
-    add: [], // stwory, które wypłynęły z innych (krewetki)
     rings: [],
     queue: [],
     queueT: 0,
@@ -71,7 +69,7 @@ function tdStart(levelIndex) {
     routeA: tdBuildRoute(L.A),
     st: {},
     res: null,
-    power: 1, // moc myszki: bańka dla wszystkich wrogów, raz na falę
+    power: 1, // moc myszki: obłok dla wszystkich wrogów, raz na falę
     gateFx: 0,
     hurt: 0, // błysk przy utracie życia (28g)
     flyC: [], // monetki lecące do licznika (28g)
@@ -116,9 +114,8 @@ function tdText(x, y, s, color) {
 }
 
 // ---------- fale i wrogowie ----------
-// from – stwór, z którego wypływa nowy (rak pustelnik → krewetki): ta sama trasa i miejsce
 // mul – mnożnik zdrowia (słabsi dodatkowi bossowie, TD_BOSS_WEAK)
-function tdSpawn(type, from, mul) {
+function tdSpawn(type, mul) {
   const L = TD.L,
     def = TD_EN[type],
     n = TD.wave - 1,
@@ -129,40 +126,31 @@ function tdSpawn(type, from, mul) {
       max: hp,
       gm: mul && mul < 1 ? mul : 0,
       sp: def.sp * (1 + 0.025 * n),
-      d: from ? Math.max(0, from.d - 4 - 9 * Math.random()) : 0,
+      d: 0,
       seg: 0,
-      route: from ? from.route : tdCurRoute(),
+      route: tdCurRoute(),
       x: 0,
       y: 0,
       k: "",
       dir: 1,
       slow: 0,
       slowF: 1,
-      infl: 0,
-      inflated: false,
-      hcd: 1.5 * Math.random(),
+      gust: 0, // ile s jeszcze niesie go podmuch Porywacza
+      gustF: 1,
+      gustCd: def.gust ? def.gust[0] * (0.3 + 0.4 * Math.random()) : 0,
+      mist: 0, // ile s jeszcze trwa osłona z mgły
+      mistCd: def.mist ? def.mist[0] * (0.3 + 0.4 * Math.random()) : 0,
       stunCd: def.stun ? def.stun[0] * 0.6 : 0,
       ph: 6.28 * Math.random(),
       hit: 0,
-      off: type === "fish" || type === "shrimp" ? (Math.random() - 0.5) * 10 : 0,
-      ink: 0, // ile progów atramentu już użyto
-      shT: def.shell ? def.shell[0] * (0.5 + 0.5 * Math.random()) : 0, // za ile s schowa się w skorupę
-      shell: 0, // ile s jeszcze siedzi w skorupie
+      off: type === "lat" ? (Math.random() - 0.5) * 10 : 0, // stado nie leci gęsiego
     };
   tdPosAt(e);
-  // nowe stwory w czasie trafień (krewetki z raka) czekają w TD.add, żeby nie psuć pętli po TD.enemies
-  if (from) TD.add.push(e);
-  else TD.enemies.push(e);
+  TD.enemies.push(e);
   if (def.boss) {
-    tdMsg("Nadpływa " + def.n + "!", 3);
+    tdMsg("Nadlatuje " + def.n + "!", 3);
     tdSfx("boss");
   }
-}
-// Czy stwór jest schowany w chmurze atramentu (wieże go nie widzą)
-function tdInInk(e) {
-  // chmura szybko rośnie do pełnego promienia
-  for (const c of TD.inks) if (Math.hypot(e.x - c.x, e.y - c.y) < c.r * Math.min(1, 0.4 + (c.max - c.t) / 0.3)) return true;
-  return false;
 }
 function tdStartWave() {
   if (TD.mode !== "build") return;
@@ -195,32 +183,11 @@ function tdHit(e, dmg, pierce, quiet, src) {
   if (src && src.bD) dmg *= src.bD;
   const arm = TD_EN[e.t].armor || 0;
   if (arm && !pierce) dmg = Math.max(0.3 * dmg, dmg - arm);
-  if (e.infl > 0) dmg *= 0.6;
   if (e.wk > 0) dmg *= 1 + (e.wkF || 0);
   const def = TD_EN[e.t];
-  // żółw w skorupie prawie nie obrywa
-  if (e.shell > 0) dmg *= def.shell[2];
+  if (e.mist > 0) dmg *= def.mist[2]; // Duch chmur w osłonie z mgły
   e.hp -= dmg;
   if (!quiet) e.hit = 0.12;
-  // Rozdymka nadmuchuje się raz, gdy straci połowę zdrowia: jest twardsza i wolniejsza przez 3 s.
-  if (e.t === "puff" && !e.inflated && e.hp > 0 && e.hp < 0.5 * e.max) {
-    e.inflated = true;
-    e.infl = 3;
-    tdFx(e.x, e.y, "#F9C5D5", 6, true);
-    tdSfx("puff");
-  }
-  // ośmiornica i kraken: po spadku zdrowia poniżej progu wypuszczają chmurę atramentu
-  if (def.ink && e.hp > 0 && e.ink < def.ink[2].length && e.hp < def.ink[2][e.ink] * e.max) {
-    e.ink++;
-    TD.inks.push({ x: e.x, y: e.y, r: def.ink[0], t: def.ink[1], max: def.ink[1], ph: 6 * Math.random() });
-    tdFx(e.x, e.y, "#4B3F8F", 10, true);
-    tdSfx("ink");
-  }
-  // rekin przy połowie zdrowia wpada w szał (płynie szybciej)
-  if (def.rush && !e.rage && e.hp > 0 && e.hp < 0.5 * e.max) {
-    e.rage = 1;
-    tdText(e.x, e.y - 16, "szał!", "#FF8F8F");
-  }
   if (e.hp > 0) return;
   if (src) src.kills = (src.kills || 0) + 1;
   const boss = !!def.boss;
@@ -233,28 +200,21 @@ function tdHit(e, dmg, pierce, quiet, src) {
   tdFx(e.x, e.y, boss ? "#C9B6F2" : "#DFF6FF", boss ? 26 : 9, true);
   tdSfx(boss ? "bossdie" : "pop");
   TD.joy = Math.max(TD.joy, boss ? 2.5 : 0.5);
-  if (boss) tdMsg(def.n + " pokonan" + (e.t === "kraken" ? "y!" : "a!"), 2.5);
-  // rak pustelnik: z rozbitej muszli wypływają krewetki
-  if (def.split) {
-    for (let i = 0; i < def.split[1]; i++) tdSpawn(def.split[0], e);
-    tdFx(e.x, e.y, "#F3D9B8", 8);
-    tdSfx("split");
-  }
+  if (boss) tdMsg(def.n + " pokonany!", 2.5);
 }
 function tdEnemySpeed(e) {
-  if (e.freeze > 0 || e.shell > 0) return 0;
+  if (e.freeze > 0) return 0;
   let sp = e.sp;
-  if (e.rage) sp *= TD_EN[e.t].rush;
   if (e.slow > 0) sp *= e.slowF;
-  if (e.infl > 0) sp *= 0.7;
+  if (e.gust > 0) sp *= e.gustF;
+  if (e.k === "-" && TD_EN[e.t].noCloud) return sp; // Kryształowy ptak przelatuje nad chmurą
   sp *= { "+": 1.6, "-": 0.6, b: 2, s: 0.85 }[e.k] || 1;
   return sp;
 }
-// Spowolnienie z uwzględnieniem odporności (węgorze spowalniają się o połowę słabiej)
+// Spowolnienie: liczy się najsilniejsze
 function tdSlow(e, f, time) {
-  const res = TD_EN[e.t].slowRes || 0;
   e.slow = Math.max(e.slow, time);
-  e.slowF = Math.min(e.slowF, 1 - (1 - f) * (1 - res));
+  e.slowF = Math.min(e.slowF, f);
 }
 // Odrzucenie do tyłu trasy (Gejzer, mistrz Wiru): po każdym chwila odporności, a łącznie stwór może się cofnąć
 // najwyżej o TD_KB_MAX – inaczej mocny Wir/Gejzer ze spowolnieniem trzymał stwory w miejscu bez końca (fala się nie kończyła)
@@ -275,27 +235,29 @@ function tdUpdEnemies(dt) {
     if (e.kbImm > 0) e.kbImm -= dt;
     if (e.slow > 0 && (e.slow -= dt) <= 0) e.slowF = 1;
     if (e.wk > 0) e.wk -= dt;
-    if (e.infl > 0) e.infl -= dt;
+    if (e.gust > 0) e.gust -= dt;
+    if (e.mist > 0) e.mist -= dt;
     if (e.freeze > 0) e.freeze -= dt;
     const def = TD_EN[e.t];
-    // żółw co kilka sekund chowa się w skorupę
-    if (def.shell) {
-      if (e.shell > 0) e.shell -= dt;
-      else if ((e.shT -= dt) <= 0) (e.shT = def.shell[0]), (e.shell = def.shell[1]), tdSfx("shell");
-    }
     e.d += tdEnemySpeed(e) * dt;
     tdPosAt(e);
-    // Konik morski leczy stwory wokół siebie (wielką płaszczkę słabiej)
-    if (def.heal) {
+    const awake = !(e.freeze > 0); // w obłoku myszki moce stworów czekają
+    // Porywacz co kilka sekund podmuchem przyspiesza stwory obok (nie siebie, nie innych Porywaczy i nie bossa)
+    if (def.gust && awake && (e.gustCd -= dt) <= 0) {
+      e.gustCd = def.gust[0];
+      TD.rings.push({ k: "gust", x: e.x, y: e.y, r: def.gust[1], t: 0, max: 0.8 });
       for (const o of TD.enemies)
-        if (o.hp > 0 && o.hp < o.max && Math.hypot(o.x - e.x, o.y - e.y) < def.heal[0]) o.hp = Math.min(o.max, o.hp + o.max * def.heal[1] * (TD_EN[o.t].boss ? 0.2 : 1) * dt);
-      if ((e.hcd -= dt) <= 0) {
-        e.hcd = 1.6;
-        TD.rings.push({ k: "heal", x: e.x, y: e.y, r: def.heal[0], t: 0, max: 0.7 });
-      }
+        if (o.hp > 0 && !TD_EN[o.t].gust && !TD_EN[o.t].boss && Math.hypot(o.x - e.x, o.y - e.y) < def.gust[1]) (o.gust = def.gust[3]), (o.gustF = def.gust[2]);
+      tdSfx("gust");
     }
-    // Płaszczki co kilka sekund wysyłają falę, która ogłusza pobliskie wieże.
-    if (def.stun && !(e.freeze > 0) && (e.stunCd -= dt) <= 0) {
+    // Duch chmur co kilka sekund osłania się mgłą
+    if (def.mist && awake && (e.mistCd -= dt) <= 0) {
+      e.mistCd = def.mist[0];
+      e.mist = def.mist[1];
+      tdSfx("mist");
+    }
+    // Burzowy wieloryb co kilka sekund grzmi i ogłusza pobliskie wieże
+    if (def.stun && awake && (e.stunCd -= dt) <= 0) {
       e.stunCd = def.stun[0];
       TD.rings.push({ k: "stun", x: e.x, y: e.y, r: def.stun[1], t: 0, max: 0.6 });
       tdSfx("stun");
@@ -315,9 +277,6 @@ function tdUpdEnemies(dt) {
     }
   }
   TD.enemies = TD.enemies.filter((e) => e.hp > 0);
-  if (TD.add.length) TD.enemies.push(...TD.add.splice(0));
-  for (const c of TD.inks) c.t -= dt;
-  TD.inks = TD.inks.filter((c) => c.t > 0);
 }
 
 // ---------- wieże i pociski ----------
@@ -360,7 +319,7 @@ function tdSim(dt) {
   if (TD.mode !== "wave") return;
   if (TD.queue.length && (TD.queueT -= dt) <= 0) {
     const q = TD.queue.shift();
-    tdSpawn(q[0], null, q[2]);
+    tdSpawn(q[0], q[2]);
     TD.queueT = TD.queue.length ? TD.queue[0][1] : 0;
   }
   tdUpdEnemies(dt);
@@ -374,8 +333,7 @@ function tdSim(dt) {
     if ((w.cd -= dt) <= 0) w.cd = tdFire(w) ? tdStat(w, "rate") * (w.bC || 1) : 0.05;
   }
   tdUpdShots(dt);
-  if (TD.queue.length || TD.enemies.length || TD.add.length) return;
-  TD.inks = [];
+  if (TD.queue.length || TD.enemies.length) return;
   qEvt("wave", 1);
   if (TD.wave >= TD.L.waves) return void tdEnd(true);
   const bonus = tdWaveBonus(TD.L, TD.wave);

@@ -1,4 +1,4 @@
-// 26b_podwodna_wieze_hud.js — Little Bean Defense, część 2: wieże (tdTower – podstawa, poziom, ogłuszenie; rysunki w 28h) i stworzenia (tdEnemy). Stałe wspólne (TDUI, TDF, TDui, tdTf) są w 26_podwodna_wyglad.js
+// 26b_podwodna_wieze_hud.js — Little Bean Defense, część 2: wieże (tdTower – podstawa, poziom, ogłuszenie; rysunki w 28h) i stwory (tdEnemy; rysunki w 28k). Stałe wspólne (TDUI, TDF, TDui, tdTf) są w 26_podwodna_wyglad.js
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 // Wieża: cień, poświata od altany, rysunek z 28h (SKY_TW), kropki poziomu albo koronka mistrza, ogłuszenie
 function tdTower(w) {
@@ -31,7 +31,7 @@ function tdTower(w) {
     ctx.fillStyle = "#FFE79A";
     for (let i = 0; i < lv; i++) circ(x - 3 * (lv - 1) + 6 * i, y + 5, 1.8);
   }
-  // ogłuszenie przez płaszczkę
+  // ogłuszenie przez Burzowego wieloryba
   if (w.stun > 0) {
     ctx.fillStyle = "rgba(70,60,120,.35)";
     ell(x, y - 14, 13, 16);
@@ -64,275 +64,37 @@ function tdStar(x, y, r) {
   ctx.closePath();
   ctx.fill();
 }
+// Stwór: cień na drodze, rysunek z 28k (SKY_EN), znaki stanu (podmuch, spowolnienie, mgła, obłok myszki), pasek zdrowia
 function tdEnemy(e) {
   const type = e.t,
-    wob = Math.sin(6 * T + e.ph);
-  let x = e.x,
-    y = e.y + e.off;
-  if (type === "jelly") y -= 10 + 3 * Math.sin(2.5 * T + e.ph);
-  else if (e.k === "b") x += 3 * Math.sin(7 * T + e.ph);
-  // W kolumnie bąbelków stworzenia płyną pionowo – nie odwracamy ich.
-  const face = e.k === "b" ? 1 : e.dir || 1;
-  ctx.fillStyle = "rgba(30,26,90,.2)";
-  if (type !== "jelly" && e.k !== "b") ell(x, e.y + tdLift(type) + TD_EN[type].r * 0.35, TD_EN[type].r * 0.8, 2.4);
+    def = TD_EN[type],
+    r = def.r,
+    wob = Math.sin(6 * T + e.ph),
+    icon = !!e.icon, // obrazek w zapowiedzi fali i w Zasadach
+    x = e.x + (e.k === "b" ? 2 * Math.sin(7 * T + e.ph) : 0),
+    y = e.y + e.off - (def.fly && !icon ? def.fly + 1.5 * Math.sin(2.5 * T + e.ph) : 0);
+  if (!icon && e.k !== "b") {
+    ctx.fillStyle = "rgba(30,26,90,.2)";
+    ell(x, e.y + e.off + tdLift(type) + r * 0.35, r * 0.8, r * 0.24);
+  }
+  if (e.gust > 0) skyEnGust(e, x, y, r);
   ctx.save();
   ctx.translate(x, y);
-  if (type === "fish") {
-    ctx.scale(face, 1);
-    ctx.fillStyle = "#F4A949";
-    ctx.beginPath();
-    ctx.moveTo(-5, 0);
-    ctx.lineTo(-10, -4 + wob);
-    ctx.lineTo(-10, 4 + wob);
-    ctx.fill();
-    ctx.fillStyle = "#FFC861";
-    ell(0, 0, 7, 4.6);
-    ctx.fillStyle = "#FFE3A6";
-    ell(1, 1.6, 5, 2.2);
-    ctx.fillStyle = "#F4A949";
-    ell(-1, -4, 3, 1.4, -0.2);
-    ctx.fillStyle = TDC.ink;
-    circ(3.6, -0.8, 1.2);
-  } else if (type === "puff") {
-    const r = e.inflated && e.infl > 0 ? 13 : e.inflated ? 11 : 9;
-    if (e.inflated) {
-      ctx.fillStyle = "#E07C9C";
-      for (let i = 0; i < 10; i++) {
-        const a = (i * Math.PI) / 5 + 0.3;
-        ctx.beginPath();
-        ctx.moveTo(Math.cos(a - 0.15) * r, Math.sin(a - 0.15) * r);
-        ctx.lineTo(Math.cos(a) * (r + 4), Math.sin(a) * (r + 4));
-        ctx.lineTo(Math.cos(a + 0.15) * r, Math.sin(a + 0.15) * r);
-        ctx.fill();
-      }
-    }
-    ctx.scale(face, 1);
-    ctx.fillStyle = "#F7A1B8";
-    circ(0, 0, r);
-    ctx.fillStyle = "#FBD3DE";
-    ell(1, 0.45 * r, 0.7 * r, 0.4 * r);
-    ctx.fillStyle = "#E88AA6";
-    ell(-r + 1, 0, 3, 5 + wob);
-    ell(1, -r + 1, 3.5, 2);
-    ctx.fillStyle = "#fff";
-    circ(0.35 * r, -0.25 * r, 3);
-    ctx.fillStyle = TDC.ink;
-    circ(0.42 * r, -0.25 * r, 1.7);
-    ctx.fillStyle = "#E86E9C";
-    ell(0.75 * r, 0.25 * r, 1.8, 1.2);
-  } else if (type === "jelly") {
-    // jasna, pulsująca poświata – meduza nie ginie na lawendowym tle
-    const glow = 0.5 + 0.5 * Math.sin(3 * T + e.ph);
-    ctx.fillStyle = `rgba(214,246,255,${0.22 + 0.12 * glow})`;
-    circ(0, 1, 15 + 1.5 * glow);
-    ctx.fillStyle = `rgba(240,252,255,${0.3 + 0.12 * glow})`;
-    circ(0, 0, 11.5);
-    ctx.strokeStyle = "#EAD9FF";
-    ctx.lineWidth = 1.6;
-    ctx.lineCap = "round";
-    for (let i = -3; i <= 3; i += 2) {
-      ctx.beginPath();
-      ctx.moveTo(1.8 * i, 2);
-      for (let k = 1; k <= 4; k++) ctx.lineTo(1.8 * i + 1.6 * Math.sin(4 * T + k + i + e.ph), 2 + 3 * k);
-      ctx.stroke();
-    }
-    ctx.fillStyle = "rgba(217,189,245,.97)";
-    ctx.beginPath();
-    ctx.ellipse(0, 2, 9 + 0.8 * wob, 9, 0, Math.PI, 2 * Math.PI);
-    ctx.fill();
-    ctx.strokeStyle = "rgba(255,255,255,.85)";
-    ctx.lineWidth = 1.2;
-    ctx.beginPath();
-    ctx.ellipse(0, 2, 9 + 0.8 * wob, 9, 0, 1.15 * Math.PI, 1.85 * Math.PI);
-    ctx.stroke();
-    ctx.fillStyle = "#C9A6EE";
-    ell(0, 2, 9 + 0.8 * wob, 2);
-    ctx.fillStyle = "rgba(255,255,255,.55)";
-    ell(-3, -3, 3, 2);
-    ctx.fillStyle = TDC.ink;
-    circ(-2.4, -1, 1);
-    circ(2.4, -1, 1);
-  } else if (type === "eel") {
-    // Węgorz: długie, falujące ciało w zielono-żółte paski
-    ctx.scale(face, 1);
-    ctx.lineCap = "round";
-    const seg = 7;
-    let px = 7,
-      py = 0;
-    for (let i = 1; i <= seg; i++) {
-      const nx = 7 - i * 3.2,
-        ny = 2.6 * Math.sin(9 * T + e.ph - i * 0.9);
-      ctx.strokeStyle = i % 2 ? "#6FB86A" : "#8FD27A";
-      ctx.lineWidth = 6 - i * 0.55;
-      ctx.beginPath();
-      ctx.moveTo(px, py);
-      ctx.lineTo(nx, ny);
-      ctx.stroke();
-      px = nx;
-      py = ny;
-    }
-    ctx.fillStyle = "#F7E07A";
-    ctx.beginPath();
-    ctx.moveTo(px, py);
-    ctx.lineTo(px - 5, py - 3);
-    ctx.lineTo(px - 4, py + 3);
-    ctx.fill();
-    ctx.fillStyle = "#8FD27A";
-    ell(7, 0, 5, 3.4);
-    ctx.fillStyle = "#F7E07A";
-    ell(6, 1.6, 3.4, 1.2);
-    ctx.fillStyle = "#fff";
-    circ(9, -1, 1.5);
-    ctx.fillStyle = TDC.ink;
-    circ(9.4, -1, 0.8);
-  } else if (type === "crab") {
-    // Krab pancerny: czerwona skorupa z płytkami pancerza i szczypcami
-    const step = Math.sin(10 * T + e.ph);
-    ctx.strokeStyle = "#C2475C";
-    ctx.lineWidth = 1.8;
-    ctx.lineCap = "round";
-    for (const sx of [-1, 1])
-      for (let i = 0; i < 3; i++) {
-        ctx.beginPath();
-        ctx.moveTo(sx * (3 + 2.5 * i), 2);
-        ctx.lineTo(sx * (8 + 2.5 * i), 6 + (i % 2 ? step : -step));
-        ctx.stroke();
-      }
-    for (const sx of [-1, 1]) {
-      ctx.fillStyle = "#E0566F";
-      ell(sx * 11, -5 + (sx > 0 ? step : -step) * 0.8, 4, 3.2, sx * 0.4);
-      ctx.fillStyle = "#F7F0F4";
-      ctx.fillRect(sx * 11 - 0.6, -8.5, 1.2, 3);
-    }
-    ctx.fillStyle = "#C2475C";
-    ell(0, 1, 10, 6.5);
-    ctx.fillStyle = "#E86A7E";
-    ell(0, -0.5, 9, 5.5);
-    // płytki pancerza
-    ctx.fillStyle = "#B8B2D8";
-    rr(-6, -4.5, 12, 4.5, 2);
-    ctx.fill();
-    ctx.fillStyle = "#DCD7F2";
-    rr(-5, -4.5, 10, 1.6, 1);
-    ctx.fill();
-    ctx.fillStyle = "#fff";
-    circ(-2.6, -6.5, 1.8);
-    circ(2.6, -6.5, 1.8);
-    ctx.fillStyle = TDC.ink;
-    circ(-2.6, -6.8, 0.9);
-    circ(2.6, -6.8, 0.9);
-  } else if (type === "horse") {
-    // Konik morski: lecznicza zielona poświata, zawinięty ogon
-    const glow = 0.5 + 0.5 * Math.sin(3 * T + e.ph);
-    ctx.fillStyle = `rgba(170,240,190,${0.18 + 0.14 * glow})`;
-    circ(0, 0, 14);
-    ctx.scale(face, 1);
-    ctx.fillStyle = "#F2B04A";
-    ctx.beginPath();
-    ctx.moveTo(1, -9);
-    ctx.quadraticCurveTo(7, -6, 5, 0);
-    ctx.quadraticCurveTo(3, 6, -2, 8);
-    ctx.quadraticCurveTo(-6, 10, -4, 13);
-    ctx.quadraticCurveTo(-1, 15, 0, 12);
-    ctx.quadraticCurveTo(-3, 11, -1, 9);
-    ctx.quadraticCurveTo(-5, 4, -4, -2);
-    ctx.quadraticCurveTo(-3, -8, 1, -9);
-    ctx.fill();
-    ctx.fillStyle = "#FFD27A";
-    ell(1.5, 0, 2.5, 5);
-    ctx.fillStyle = "#F2B04A";
-    ell(4.5, -9, 5, 3, 0.25);
-    ctx.fillStyle = "#E2903A";
-    for (let i = 0; i < 4; i++) circ(-4.5, -6 + 3.5 * i, 1.4);
-    ctx.fillStyle = "#fff";
-    circ(4, -10, 1.6);
-    ctx.fillStyle = TDC.ink;
-    circ(4.4, -10, 0.85);
-    // mały zielony krzyżyk – leczy
-    ctx.fillStyle = `rgba(120,220,150,${0.6 + 0.4 * glow})`;
-    ctx.fillRect(-1.2, -19, 2.4, 6);
-    ctx.fillRect(-3, -17.2, 6, 2.4);
-  } else if (TD_NEW_EN[type]) {
-    TD_NEW_EN[type](e, face, wob);
-  } else {
-    // płaszczka i boss
-    const boss = type === "boss",
-      sz = boss ? 1.9 : 1,
-      dark = boss ? "#6B4FB3" : "#8E6CCB",
-      light = boss ? "#A58BE8" : "#B49BE6";
-    ctx.scale(sz * face, sz);
-    ctx.strokeStyle = dark;
-    ctx.lineWidth = 1.6;
-    ctx.beginPath();
-    ctx.moveTo(-8, 0);
-    ctx.quadraticCurveTo(-16, 2 + 2 * wob, -22, -1);
-    ctx.stroke();
-    ctx.fillStyle = dark;
-    ctx.beginPath();
-    ctx.moveTo(10, 0);
-    ctx.quadraticCurveTo(2, -6, -2, -13 - 3 * wob);
-    ctx.quadraticCurveTo(-6, -4, -10, 0);
-    ctx.quadraticCurveTo(-6, 4, -2, 13 + 3 * wob);
-    ctx.quadraticCurveTo(2, 6, 10, 0);
-    ctx.fill();
-    ctx.fillStyle = light;
-    ell(1, 0, 7, 4);
-    ctx.fillStyle = "#fff";
-    circ(6, -2.2, 1.6);
-    circ(6, 2.2, 1.6);
-    ctx.fillStyle = TDC.ink;
-    circ(6.4, -2.2, 0.9);
-    circ(6.4, 2.2, 0.9);
-    if (boss) {
-      ctx.fillStyle = "#7FE0F5";
-      circ(-3, -6, 1.3);
-      circ(-3, 6, 1.3);
-      circ(-6, 0, 1.4);
-      ctx.fillStyle = TDC.gold;
-      ctx.beginPath();
-      ctx.moveTo(-1, -3);
-      ctx.lineTo(1, -5);
-      ctx.lineTo(3, -3);
-      ctx.lineTo(3, 3);
-      ctx.lineTo(1, 5);
-      ctx.lineTo(-1, 3);
-      ctx.fill();
-    }
-  }
+  ctx.scale(e.dir < 0 ? -1 : 1, 1);
+  SKY_EN[type](e, wob);
   ctx.restore();
-  const r = TD_EN[type].r * (type === "puff" && e.inflated ? 1.35 : 1);
-  // rekin w szale: czerwona, pulsująca poświata
-  if (e.rage) {
-    ctx.fillStyle = `rgba(255,120,130,${0.18 + 0.1 * Math.sin(10 * T + e.ph)})`;
-    circ(x, y, r + 5);
-  }
-  if (e.slow > 0) {
-    ctx.fillStyle = "rgba(200,240,255,.32)";
-    circ(x, y, r + 4);
-    ctx.fillStyle = "rgba(255,255,255,.6)";
-    circ(x - 0.5 * r, y - 0.6 * r, 1.8);
-  }
-  if (e.freeze > 0) {
-    const a = Math.min(1, e.freeze / 0.4);
-    ctx.fillStyle = `rgba(205,240,255,${0.38 * a})`;
-    circ(x, y, r + 7);
-    ctx.strokeStyle = `rgba(235,252,255,${0.8 * a})`;
-    ctx.lineWidth = 1.4;
-    ctx.beginPath();
-    ctx.arc(x, y, r + 7, 0, 6.283);
-    ctx.stroke();
-    ctx.fillStyle = `rgba(255,255,255,${0.85 * a})`;
-    circ(x - 0.45 * (r + 7), y - 0.45 * (r + 7), 2.2);
-  }
+  if (e.slow > 0) skyEnSlow(x, y, r, e.ph);
+  if (e.mist > 0) skyEnMist(e, x, y, r);
+  if (e.freeze > 0) skyEnFreeze(e, x, y, r);
   if (e.hit > 0) {
     ctx.fillStyle = `rgba(255,255,255,${3 * e.hit})`;
     circ(x, y, r);
   }
   if (e.hp < e.max) {
-    const boss = !!TD_EN[type].boss,
+    const boss = !!def.boss,
       w = boss ? 48 : 18,
       h = boss ? 6 : 4,
-      by = y - r - (type === "jelly" ? 7 : 8) - (boss ? 6 : 0);
+      by = y - r - (def.top || 8);
     ctx.fillStyle = "rgba(255,255,255,.75)";
     rr(x - w / 2 - 1, by - 1, w + 2, h + 2, (h + 2) / 2);
     ctx.fill();
