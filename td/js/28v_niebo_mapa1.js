@@ -1,4 +1,4 @@
-// 28v_niebo_mapa1.js — Little Bean Defense, nowa mapa 1 „Podniebne wyspy” w widoku 3/4 (jedno duże pole, styl laka – zieleń pierwotnej mapy 1): układ, trasa, kręgi.
+// 28v_niebo_mapa1.js — Little Bean Defense, nowa mapa 1 „Wietrzna łąka” (stara nazywała się „Podniebne wyspy”) w widoku 3/4 (jedno duże pole, styl laka – zieleń pierwotnej mapy 1): układ, trasa, kręgi.
 // Na razie pod adresem td/index.html?nowa1 – testerzy widzą starą mapę 1 (24b). Starej nie kasować: po balansie nowej zostaje pod ?stara1.
 // Opis pól układu – w 28q (TP_M2); zasady wyglądu – docs/zasady_grafiki_map.md. Fale, monety i zdrowie na razie jak w starej mapie.
 const TP_M1 = {
@@ -18,19 +18,27 @@ const TP_M1 = {
     ["krz", 4, 388, 1.6, 0], ["krz", 0, 446, 1.7, 0], ["krz", 60, 440, 1.3, 0], ["krz", 246, 480, 1.05, 0], ["krz", 112, 468, 1.1, 0], ["ozWiatrak", 172, 492, 1.28], ["krz", 40, 500, 1.6, 1], ["krz", 96, 512, 1.2, 1], ["krz", 254, 516, 1, 1],
     ["ozPiwonie", 112, 527, 1.4, 1], ["krz", 62, 533, 0.95, 2], ["krz", 14, 536, 1.1, 2], ["ozPiwonie", 230, 531, 1.4, 0], ["krz", 284, 535, 0.8, 2], ["krz", 326, 538, 0.5, 2],
     // 2. prawy górny róg: balon na uwięzi
-    ["krz", 958, 50, 1.7, 0], ["krz", 896, 30, 1.2, 0], ["krz", 968, 118, 1.5, 0], ["ozBalon", 912, 196, 1.12], ["krz", 968, 204, 1.2, 1], ["krz", 958, 236, 0.9, 2], ["ozPiwonie", 876, 218, 0.95, 1],
+    ["krz", 958, 50, 1.7, 0], ["krz", 896, 30, 1.2, 0], ["krz", 968, 118, 1.5, 0], ["ozBalon", 914, 188, 0.94], ["krz", 968, 204, 1.2, 1], ["krz", 958, 236, 0.9, 2], ["ozPiwonie", 890, 216, 0.95, 1],
     // 3. lewy górny róg: sakura
     ["krz", 0, 60, 1.6, 0], ["krz", 60, 34, 1.3, 0], ["krz", 118, 22, 0.8, 1], ["krz", 0, 130, 1.4, 1], ["ozDrzewo", 40, 176, 1.12], ["krz", 6, 194, 1, 2], ["ozPiwonie", 80, 188, 0.95, 0],
-    // 4. prawy dolny róg: kamienny łuk w kwiatach, za nim kryształy bazy
-    ["ozKrysztaly", 952, 452, 1.25], ["krz", 962, 500, 1.5, 0], ["ozLuk", 818, 512, 1.16], ["krz", 912, 518, 1.05, 1], ["ozKrysztaly", 926, 526, 0.95], ["krz", 958, 536, 1, 2], ["krz", 728, 528, 0.85, 1], ["ozPiwonie", 766, 533, 1.15, 1], ["krz", 698, 534, 0.55, 2], ["krz", 872, 538, 0.5, 2],
+    // 4. prawy dolny róg: kamienny łuk w kwiatach, obok jedna kępa kryształów (z dala od myszki)
+    ["krz", 962, 496, 1.3, 0], ["ozLuk", 818, 512, 1.16], ["ozKrysztaly", 926, 514, 1.1], ["krz", 956, 536, 0.95, 2], ["krz", 902, 537, 0.55, 2], ["krz", 728, 528, 0.85, 1], ["ozPiwonie", 766, 533, 1.15, 1], ["krz", 698, 534, 0.55, 2], ["krz", 872, 538, 0.5, 2],
+    // górny brzeg: dwa odcinki płotka z girlandą, krzewy coraz niższe ku środkowi, między nimi polana ze stokrotkami
+    ["ozPlotek", 238, 42, 1, 7], ["krz", 346, 42, 0.95, 1], ["krz", 388, 42, 0.6, 2], ["krz", 146, 42, 0.7, 2],
+    ["ozPlotek", 700, 42, 1, 8], ["krz", 580, 42, 0.95, 1], ["krz", 540, 42, 0.6, 2], ["krz", 822, 40, 0.85, 1],
+    // łąka przy wiatraku: grządka tulipanów w łukach wokół niego
+    ["ozTulipany", 172, 434, 1],
+    // wiatraczki na obu końcach płyt wiatru
+    ["ozWiatraczek", 630, 211, 1], ["ozWiatraczek", 742, 211, 0.86],
     // środek: małe echo kryształów w zakolu drogi, latarenki parami przy bramie i bazie
     ["ozKrysztaly", 662, 424, 0.72],
     ["ozLatarnia", 92, 242, 0.92], ["ozLatarnia", 92, 336, 0.92], ["ozLatarnia", 746, 357, 0.92], ["ozLatarnia", 746, 450, 0.92],
   ],
-  small: [[372, 52, 5, 1], [600, 44, 4, -1], [176, 40, 4, 1], [366, 180, 4, 1], [630, 180, 4, -1], [500, 146, 4, 1], [262, 400, 5, 1], [330, 390, 4, -1], [470, 440, 4, 1], [440, 290, 4, 1], [850, 296, 4, 1], [640, 290, 4, 1], [560, 518, 5, 1], [420, 512, 4, -1]],
-  stones: [[236, 312, 0.9], [500, 516, 0.8], [700, 40, 0.8]],
+  small: [[466, 44, 11, 1], [500, 158, 9, -1], [446, 294, 9, 1], [852, 300, 9, 1], [446, 514, 11, 1]], // pięć większych kępek stokrotek
+  stones: [[262, 306, 0.9], [560, 518, 0.8]],
 };
 const TD_MAPA1N = Object.assign({}, TD_LEVELS[0], {
+  name: "Wietrzna łąka",
   // Ten sam przebieg co w starej mapie: wejście z lewej, zawijas, wodospad, wiatr, gęsta chmura, drugi zawijas, baza po prawej.
   A: tpWygnij(skyPath([[30, 280], [130, 280, ""], [130, 88, ""], [230, 88, ""], ["loop", 44, 46, -1, ""], [830, 88, ""], [830, 205, "b"], [830, 240, ""], [780, 240, ""], [610, 240, "+"], [560, 240, ""], [450, 240, "-"], [400, 240, ""], [400, 468, ""], [520, 468, ""], ["loop", 44, 46, 1, ""], [700, 468, ""], [700, 392, ""], [880, 392, ""]])),
   gate: [30, 280],

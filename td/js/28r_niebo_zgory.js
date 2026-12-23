@@ -187,7 +187,9 @@ function tpFree(x, y) {
 }
 function tpSmall(x, y, n, m) {
   if (!tpFree(x + 4 * m, y)) return;
-  for (const [dx, dy, r] of [[0, 0, 3], [9, -5, 2.4], [-8, 5, 2.4], [5, 8, 2], [16, 2, 1.9]].slice(0, n)) {
+  const k = n > 5 ? 1.25 : 1; // n > 5 = duża kępka (mapa 1)
+  for (const [dx, dy, r0] of [[0, 0, 3], [9, -5, 2.4], [-8, 5, 2.4], [5, 8, 2], [16, 2, 1.9], [-15, -3, 3.2], [-4, -9, 2.2], [20, -8, 2.8], [-20, 7, 2], [14, 11, 2.7], [-10, 14, 2.3]].slice(0, n)) {
+    const r = r0 * k;
     ctx.fillStyle = TS.sh;
     ell(x + dx * m + 0.5, y + dy + 1.4, r * 1.1, r * 0.9);
     dnBlossom(x + dx * m, y + dy, r, TS.fl, DM.core);

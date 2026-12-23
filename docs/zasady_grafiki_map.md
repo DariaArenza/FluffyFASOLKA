@@ -1,6 +1,6 @@
 # Zasady grafiki map – Little Bean Defense
 
-Ustalone z użytkowniczką 23.12.2026 na mapach 2 („Ogród dmuchawców”, mięta) i 1 („Podniebne wyspy”, zielona łąka). **Przeczytaj przed każdą zmianą wyglądu mapy albo nową mapą i sprawdź wynik listą na końcu** – użytkowniczka nie powinna musieć tego powtarzać.
+Ustalone z użytkowniczką 23.12.2026 na mapach 2 („Ogród dmuchawców”, mięta) i 1 („Wietrzna łąka”, zielona łąka). **Przeczytaj przed każdą zmianą wyglądu mapy albo nową mapą i sprawdź wynik listą na końcu** – użytkowniczka nie powinna musieć tego powtarzać.
 
 ## 1. Widok i plansza
 - Widok 3/4: ziemia i droga z góry, budowle, rośliny i postacie lekko od przodu. Podstawy, dachy, misy i podesty to elipsy (wysokość ok. 0,37 szerokości), a bok przedmiotu widać pod wierzchem.
@@ -31,6 +31,7 @@ Budynek musi wyglądać na budynek (drzwi wyższe od stwora), kwiat na kwiat. Oz
 - Zaplanowana, nigdy losowa. Rama z zieleni wzdłuż brzegów, najwyższa w rogach, coraz niższa ku środkowi.
 - Duże sceny w różnych rogach tworzą trójkąt albo czworokąt i mają różną wielkość; dwie duże nie stoją obok siebie.
 - W środku tylko jedna–dwie małe sceny, będące echem dużej (np. dmuchawce, kryształy), i pojedyncze kwiatki. Puste miejsce też jest potrzebne – inaczej jest oczopląs.
+- Każda mapa ma motyw przewodni powtórzony w kilku ozdobach (mapa 1 – wiatr: wiatrak, tulipany, wiatraczki, balon; mapa 2 – dmuchawce). Stokrotki w kilku większych kępkach, nie równo rozsypane.
 - Latarenki parami przy bramie i przy bazie. Trasa ma zawijasy i zakręty, bywa „zwariowana”.
 
 ## 5. Nakładanie i głębia
