@@ -157,9 +157,9 @@ function tdSkyIsle2(G) {
     ctx.fillStyle = p.c ? c.gL : c.gM;
     ell(p.x, p.y, p.rx * 1.1, p.ry);
   }
-  G.tuft.forEach((t, i) => i % 2 || skyTuft(t.x, t.y, t.s, t.c ? c.gD : c.gM));
+  // bez losowych kępek i z rzadkimi kropkami – trawa rośnie tylko przy drodze (skyVerge, 28p)
   ctx.fillStyle = c.dot;
-  for (const q of G.dot) circ(q.x, q.y, 1);
+  G.dot.forEach((q, i) => i % 3 || circ(q.x, q.y, 1));
   ctx.restore();
 }
 // ---------- naturalny brzeg wyspy (mapa z polem sky.blob) ----------

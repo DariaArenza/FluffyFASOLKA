@@ -102,75 +102,50 @@ const TD_MAPA2 = (() => {
         isle([[914, 222, 58, 26], [946, 212, 40, 24], [866, 206, 36, 20], [866, 228, 34, 22]]), // A portal
         isle([[764, 254, 40, 26], [736, 262, 34, 22]]), // B zwrotnica
         isle([[655, 94, 84, 30], [602, 100, 42, 28], [704, 84, 44, 26]]), // C
-        isle([[508, 150, 64, 27], [468, 132, 34, 24]]), // D wiatr
-        isle([[390, 104, 58, 46], [392, 64, 47, 41], [322, 130, 46, 19], [346, 146, 48, 24]]), // E zawijas 1
-        isle([[256, 202, 48, 30], [230, 182, 40, 22], [208, 216, 40, 22]]), // F złączenie
-        Object.assign(isle([[120, 256, 48, 27], [80, 252, 36, 20]]), { pale: 1 }), // G wodospad – bledsze obłoki
-        isle([[826, 396, 40, 26], [842, 438, 34, 38], [814, 464, 50, 26], [914, 446, 76, 31]]), // L
+        isle([[508, 150, 64, 27], [468, 134, 38, 24], [444, 152, 34, 22]]), // D wiatr
+        isle([[390, 104, 58, 46], [392, 64, 47, 41], [314, 132, 58, 21], [346, 146, 48, 24]]), // E zawijas 1
+        isle([[256, 202, 48, 30], [272, 168, 34, 32], [230, 182, 40, 22], [208, 216, 40, 22]]), // F złączenie
+        Object.assign(isle([[120, 256, 48, 27], [72, 254, 46, 22]]), { pale: 1 }), // G wodospad – bledsze obłoki
+        isle([[826, 396, 40, 26], [812, 370, 36, 24], [842, 438, 34, 38], [814, 464, 50, 26], [914, 446, 76, 31]]), // L
         isle([[655, 398, 68, 74], [672, 462, 58, 26], [706, 452, 34, 24], [600, 462, 56, 26], [568, 448, 36, 20]]), // K zawijas 2
         isle([[516, 418, 34, 26]]),
-        isle([[428, 292, 60, 25], [356, 294, 54, 24], [492, 300, 36, 21], [354, 322, 30, 18]]), // J
+        isle([[428, 292, 60, 25], [354, 293, 62, 25], [492, 300, 36, 21], [352, 322, 34, 22], [498, 318, 30, 26]]), // J
         isle([[318, 414, 50, 28], [274, 446, 42, 27]]), // I
-        isle([[251, 350, 47, 23]]), // półpiętro schodów
         isle([[118, 474, 88, 29], [166, 424, 36, 28], [60, 478, 52, 25], [128, 388, 32, 18], [128, 440, 38, 32], [192, 454, 32, 20]]), // H baza
       ],
       // sceny – litery jak na docs/ref_podniebne/plan_ozdob_mapy2.png; dyn: 1 – kołyszą się (dmDyn, 28m), L: 1 – przed drogą,
       // z: 1 – (razem z dyn) wysoka ozdoba przed drogą: może na nią nachodzić, stwory dalej od widza przechodzą za nią
+      // Zasada: jedna duża, własna ozdoba na wyspę (bez powtórek), wtopiona w trawę (DM_FOOT w 28p). Drobiazgi tylko przy ścieżce – skyVerge (28p).
       deco: [
-        // A – portal: trawy pampasowe i krzaki po bokach łuku, kępa z przodu
-        { t: "dmPampas", x: 884, y: 197, s: 0.6 },
-        { t: "dmBush", x: 860, y: 200, s: 0.62 },
+        // A – portal w ramie z traw pampasowych
+        { t: "dmPampas", x: 884, y: 196, s: 0.66 },
         { t: "dmPampas", x: 953, y: 206, s: 0.6 },
-        { t: "dmGold", x: 886, y: 247, s: 0.75, L: 1 },
-        // B – zwrotnica: dmuchawiec pokazuje otwartą drogę
-        { t: "dmFork", x: 736, y: 264, s: 0.82, dyn: 1, z: 1 },
-        // C – prawa górna, duża scena: drzewo, pod nim krzaki i dzwonki, obok trzy dmuchawce
-        { t: "dmTree", x: 616, y: 76, s: 1.15, dyn: 1 },
-        { t: "dmBush", x: 586, y: 83, s: 0.75 },
-        { t: "dmBells", x: 645, y: 77, s: 0.6 },
-        { t: "dmTrio", x: 692, y: 76, s: 0.78, dyn: 1 },
-        { t: "dmBush", x: 722, y: 83, s: 0.8 },
-        // D – wiatr: zgięte dmuchawce za pasem, dzwonki wietrzne przy krzaku
-        { t: "dmBush", x: 484, y: 117, s: 0.6 },
-        { t: "dmChime", x: 461, y: 118, s: 0.85 },
-        { t: "dmBent", x: 517, y: 135, s: 0.78, dyn: 1 },
-        // E – zawijas 1, główna ozdoba: olbrzymi dmuchawiec z krzakami i mleczami u stóp
-        { t: "dmBush", x: 344, y: 120, s: 0.7 },
-        { t: "dmGiant", x: 320, y: 131, s: 1.05, dyn: 1, z: 1 },
-        // F – złączenie: zamknięte pąki
-        { t: "dmBuds", x: 228, y: 178, s: 0.7 },
-        // G – wodospad: trawy pampasowe i kamyki
-        { t: "dmPampas", x: 72, y: 262, s: 0.66, L: 1 },
-        // H – baza: dmuchawce za łukiem, lampa, kępa z przodu
-        { t: "dmTrio", x: 126, y: 450, s: 0.55, v: 1, dyn: 1 },
-        { t: "dmLamp", x: 197, y: 454, s: 0.95, dyn: 1, z: 1 },
-        { t: "dmGold", x: 122, y: 502, s: 0.75, L: 1 },
-        { t: "dmPoppy", x: 136, y: 499, s: 0.6, L: 1 },
-        // wyspa pod schodami: mała kępa u podnóża
-        { t: "dmBush", x: 228, y: 354, s: 0.5 },
-        { t: "dmBells", x: 241, y: 361, s: 0.5 },
-        // I – zakręt schodów: mały dmuchawiec w dzwonkach, krzak na przedzie
-        { t: "dmBells", x: 301, y: 409, s: 0.5 },
-        { t: "dmOne", x: 316, y: 407, s: 0.55, dyn: 1 },
-        { t: "dmBush", x: 276, y: 466, s: 0.75, L: 1 },
-        // J – środkowa: kremowy łuk po lewej, drzewo z krzakiem po prawej
-        { t: "dmBush", x: 392, y: 286, s: 0.6 },
-        { t: "dmArch", x: 358, y: 293, s: 0.82 },
-        { t: "dmTree", x: 484, y: 293, s: 0.88, dyn: 1 },
-        { t: "dmBush", x: 498, y: 298, s: 0.55 },
-        // K – zawijas 2: w połowie zdmuchnięty olbrzym
-        { t: "dmBlown", x: 566, y: 447, s: 0.98, dyn: 1, z: 1 },
-        { t: "dmBush", x: 727, y: 446, s: 0.8 },
-        { t: "dmPoppy", x: 712, y: 445, s: 0.6 },
-        // L – prawa dolna: altana na cyplu w krzakach, lampa przy drodze
-        { t: "dmLamp", x: 804, y: 447, s: 1, dyn: 1, z: 1 },
-        { t: "dmBush", x: 866, y: 446, s: 0.75 },
-        { t: "dmBush", x: 950, y: 446, s: 0.85 },
-        { t: "dmGazebo", x: 908, y: 443, s: 0.96 },
-        { t: "dmPoppy", x: 872, y: 468, s: 0.6, L: 1 },
-        // M – wysepka na obłoku; w niebie koszyk
-        { t: "dmIsle", x: 652, y: 268, s: 0.72, dyn: 1 },
-        { t: "dmBasket", x: 250, y: 74, s: 0.8, dyn: 1 },
+        // B – dmuchawiec pokazuje otwartą drogę
+        { t: "dmFork", x: 734, y: 265, s: 0.95, dyn: 1, z: 1 },
+        // C – wielkie drzewo
+        { t: "dmTree", x: 655, y: 78, s: 1.25, dyn: 1 },
+        // D – dmuchawce zgięte wiatrem
+        { t: "dmBent", x: 506, y: 134, s: 1.1, dyn: 1 },
+        // E – główna ozdoba mapy: olbrzymi dmuchawiec
+        { t: "dmGiant", x: 312, y: 131, s: 1.24, dyn: 1, z: 1 },
+        // F – pąki
+        { t: "dmBuds", x: 230, y: 180, s: 0.8 },
+        // G – trawy pampasowe przy wodospadzie
+        { t: "dmPampas", x: 72, y: 260, s: 0.95, L: 1 },
+        // H – dmuchawce w zakolu przy bazie
+        { t: "dmTrio", x: 126, y: 451, s: 0.62, v: 1, dyn: 1 },
+        { t: "dmLamp", x: 197, y: 456, s: 1.05, dyn: 1, z: 1 },
+        // I – pojedynczy dmuchawiec między schodami
+        { t: "dmOne", x: 311, y: 409, s: 0.74, dyn: 1 },
+        // J – kwitnący łuk i duże dzwonki wietrzne
+        { t: "dmArch", x: 352, y: 294, s: 1.04 },
+        { t: "dmChime", x: 489, y: 292, s: 1.2 },
+        // K – w połowie zdmuchnięty olbrzym
+        { t: "dmBlown", x: 548, y: 443, s: 1.16, dyn: 1, z: 1 },
+        // L – altana na cyplu
+        { t: "dmGazebo", x: 902, y: 444, s: 1.06 },
+        // w pustce pośrodku mapy: koszyk na nasionkach
+        { t: "dmBasket", x: 652, y: 286, s: 1.25, dyn: 1 },
       ],
     },
     seed: 23,

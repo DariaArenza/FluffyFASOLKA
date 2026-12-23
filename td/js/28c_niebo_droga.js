@@ -273,6 +273,7 @@ function tdSkyStatic(f) {
     skyRail(run, 1);
   }
   for (const run of gaps) skyRail(run, -1), skyRail(run, 1);
+  if (TD.L.sky.st) skyVerge(); // trawa przy ścieżce (28p, mapa 2)
   skyFallStatic(); // wodospad na wierzchu drogi – przykrywa końce płyt (28d)
   skyCloudBack(true); // kłęby chmury na przednim brzegu drogi (28d)
   for (const p of tdPads()) tdSkyPad(p.x, p.y);
