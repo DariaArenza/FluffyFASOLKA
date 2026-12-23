@@ -142,7 +142,7 @@ function tpRoad() {
     if (s.cut) next = s.d + 60;
     if (s.d < next || s.k || s.br || tpPrzy(s, TP.zlacz, 50) || tpPrzy(s, TD.L.fork && TD.L.fork.at, 48)) continue;
     const e = S[i + 12];
-    if (e.k || e.br || Math.abs(e.ang - s.ang) > 0.05) continue;
+    if (e.k || e.br || (S[i - 8] && S[i - 8].k) || Math.abs(e.ang - s.ang) > 0.05) continue;
     skyChevrons(s);
     next = s.d + 330;
   }

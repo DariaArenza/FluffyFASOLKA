@@ -247,6 +247,7 @@ Mapa 1 (`24b`): trasa ok. 2830 px (wcześniej 2250) – balans fal do sprawdzeni
        - `26g_niebo_pasek.js` – górny pasek: życia, monety i energia na jednej tabliczce (`UI_BAR`); luneta połączona z licznikiem fali (osobna zasłaniała krąg); prędkość jako strzałki; „Fale ruszają same” (`TD_AUTO`, 8 s, przełącznik w Menu, domyślnie wyłączone; pierwszą falę zaczyna gracz, otwarte menu budowy wstrzymuje odliczanie).
        - Mapa 2: `hpMul` 1,4 (było 1,5). Symulacja z przestawianiem zwrotnicy: początkujący – Gromu + Kryształowa 81%, same Gromu 94%, same Kryształowe 69% (16 losowań); przeciętny i dobry z Gromu + Kryształową 100%, mieszana 50 / 75% (8 losowań). Tylko jedna droga, przeciętny gracz: góra 50 / 88 / 0%, dół 38 / 38 / 0%.
        - Większe karty na ekranie wyboru – dopiero gdy będzie więcej map.
+     - **Płyty wiatru bez zacinania (lbd-0.9.40, uwaga użytkowniczki):** na mapach 3/4 jeden równy sznur strzałek (`tpWiatrDyn`, 28d) zamiast grup strzałek i białych smug; kropki trasy na płytach schowane. Zasada: ruch po trasie licz między próbkami, nie zaokrąglaj do najbliższej, i jeden ruch na jednym odcinku.
      - **Następny krok:** ocena wyglądu interfejsu na telefonie, uwagi do głośności, plan mapy 3.
    **Tło mapy 2:** zrobione w kodzie (28n). Zapasowo, gdyby miało być z ChatGPT: prompt w `docs/ref_podniebne/prompt_tlo_mapy2.txt` (jako wzory dołączyć `td/img/tlo_niebo.webp` i `mapa2_podglad.png`; niebo lawendowo-brzoskwiniowe, bez różu, żeby nie zlewało się z trawą). Docelowo plik `td/img/tlo_zachod.webp`.
 

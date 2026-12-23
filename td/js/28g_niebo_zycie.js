@@ -19,6 +19,7 @@ function tdRoutePreview() {
       y = a.y + (b.y - a.y) * f,
       // kropki rozjaśniają się przy portalu i gasną przy bazie
       al = Math.min(1, d / 60, (R.len - d) / 60);
+    if (b.k === "+" && skyIsTop()) continue; // na płytach wiatru płyną strzałki (tpWiatrDyn, 28d)
     ctx.globalAlpha = 0.85 * al;
     ctx.fillStyle = "rgba(110,92,190,.45)";
     circ(x, y + 1, 3);
