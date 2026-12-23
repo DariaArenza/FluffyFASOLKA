@@ -1,5 +1,4 @@
-// 27_podwodna_sterowanie.js — Little Bean Defense: dotyk i klawiatura (tdTap, tdKey), menu budowy i ulepszeń, opis w menu gry,
-// dźwięki (tdSfx), podwodna muzyka (tdMusicTick: calypso ze steel drumami, warstwy wg menu/budowy/fali, boss w e-moll) i szum wody (tdAmbTick)
+// 27_podwodna_sterowanie.js — Little Bean Defense: dotyk i klawiatura (tdTap, tdKey), menu budowy i ulepszeń, opis w menu gry. Dźwięki – 29, muzyka – 29b.
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 // Statystyki wieży słowami (pełny opis po rozwinięciu chmurki)
 function tdTowerStats(k, lv) {
@@ -10,7 +9,7 @@ function tdTowerStats(k, lv) {
       kry: () => `Obrażenia ${v("dmg")} co ${tdNum(v("rate"))} s w jeden cel · zasięg ${v("rng")}` + (v("pierce") ? " · przebija pancerz" : ""),
       grom: () => `Piorun ${v("dmg")} obrażeń, przeskakuje na ${v("chain")} stwory (każdy następny 70%) co ${tdNum(v("rate"))} s · zasięg ${v("rng")}`,
       wia: () => `Spowalnia wszystkie stwory w zasięgu ${v("rng")} o ${pc(v("slow"))}%, jeszcze ${tdNum(TD_WIA_LAST)} s po wyjściu z zasięgu` + (v("weak") ? ` · +${Math.round(100 * v("weak"))}% obrażeń od wszystkich wież` : ""),
-      alt: () => `Wieże w zasięgu ${v("rng")} strzelają o ${Math.round(100 * v("haste"))}% częściej` + (v("amp") ? ` · +${Math.round(100 * v("amp"))}% obrażeń` : ""),
+      alt: () => `Wieże w zasięgu ${v("rng")} mają o ${Math.round(100 * v("haste"))}% krótszą przerwę między strzałami` + (v("amp") ? ` · +${Math.round(100 * v("amp"))}% obrażeń` : ""),
       pod: () => `Obrażenia ${v("dmg")} co ${tdNum(v("rate"))} s · cofa stwora o ${v("kb")} (ciężkie spowalnia o ${pc(v("hslow"))}%)` + (lv >= 3 ? " · także stwory obok" : "") + ` · zasięg ${v("rng")}`,
     }[k];
   return stats ? stats() : `Obrażenia ${v("dmg")} · zasięg: ${v("rng")} · co ${v("rate")} s`;
@@ -144,6 +143,7 @@ function tdTap(x, y) {
 function tdKey(e) {
   const k = e.code;
   if (TD_RULES.open) return void (e.preventDefault(), tdRulesKey(k)); // Zasady gry (28i)
+  if (TD_DATA.open) return void (e.preventDefault(), tdDataKey(k)); // Dokładne dane (29c)
   if (tdInfoPaused()) return void (k === "Escape" && (e.preventDefault(), tdInfoClose()));
   if (k === "Escape" || k === "KeyP") {
     e.preventDefault();
@@ -167,199 +167,4 @@ function tdKey(e) {
   if (k === "KeyM") tdMousePower();
   if (k === "KeyZ") tdSwitch();
   if (k === "KeyF") (TD.speed = TD.speed === 1 ? 2 : TD.speed === 2 ? 4 : 1), tdSfx("fast");
-}
-// ---------- dźwięk ----------
-const TDsfxT = {};
-function tdSfx(t) {
-  if (!AC || sfxOff) return;
-  const l = AC.currentTime;
-  if (TDsfxT[t] && l - TDsfxT[t] < 0.06) return;
-  TDsfxT[t] = l;
-  const n = (t, e, c, o, i, a) => noteAt(t, l + (a || 0), e, c, o, i);
-  "kr" === t
-    ? (n(1320, 0.12, 0.035, "sine", 1760), n(2640, 0.08, 0.012, "sine"))
-    : "ko" === t
-      ? (noiseHit(l, 0.06, 1400, 0.05), n(300, 0.1, 0.04, "triangle", 180))
-      : "ba" === t
-        ? n(380, 0.16, 0.05, "sine", 900)
-        : "st" === t
-          ? (n(990, 0.22, 0.035, "triangle", 440), n(1980, 0.14, 0.012, "sine"), n(140, 0.2, 0.05, "sine", 70), noiseHit(l, 0.05, 2600, 0.03))
-          : "pop" === t
-            ? (n(700, 0.08, 0.05, "sine", 1400), n(1100, 0.06, 0.03, "sine", 1800, 0.04))
-            : "bossdie" === t
-                ? ([392, 523, 659, 784].forEach((t, l) => n(t, 0.4, 0.07, "triangle", 0, 0.08 * l)), noiseHit(l, 0.4, 600, 0.08))
-                : "boss" === t
-                  ? (n(110, 0.9, 0.12, "sawtooth", 82), n(164, 0.9, 0.05, "triangle", 123))
-                  : "stun" === t
-                    ? (n(240, 0.4, 0.06, "sine", 120), noiseHit(l, 0.3, 500, 0.04))
-                    : "hurt" === t
-                      ? (n(330, 0.3, 0.08, "triangle", 160), noiseHit(l, 0.15, 900, 0.05))
-                      : "boom" === t
-                        ? (noiseHit(l, 0.35, 380, 0.16), n(120, 0.35, 0.12, "sine", 50))
-                        : "build" === t
-                          ? (n(260, 0.12, 0.09, "triangle", 200), n(520, 0.1, 0.04, "sine", 0, 0.06))
-                          : "upg" === t
-                            ? [523, 659, 784, 1046].forEach((t, l) => n(t, 0.22, 0.05, "triangle", 0, 0.06 * l))
-                            : "coin" === t
-                              ? (n(988, 0.08, 0.05, "triangle"), n(1318, 0.12, 0.05, "triangle", 0, 0.06))
-                              : "crys" === t
-                                ? [880, 1108, 1318, 1760].forEach((t, l) => n(t, 0.25, 0.05, "sine", 0, 0.05 * l))
-                                : "cut" === t
-                                  ? (noiseHit(l, 0.12, 3e3, 0.06), noiseHit(l + 0.08, 0.1, 2400, 0.05))
-                                  : "wave" === t
-                                    ? (n(294, 0.5, 0.07, "triangle", 0), n(440, 0.5, 0.05, "triangle", 0, 0.12), n(587, 0.6, 0.05, "triangle", 0, 0.24))
-                                    : "clear" === t
-                                      ? [587, 740, 880].forEach((t, l) => n(t, 0.3, 0.06, "triangle", 0, 0.1 * l))
-                                      : "lose" === t
-                                        ? [440, 370, 311, 247].forEach((t, l) => n(t, 0.45, 0.06, "triangle", 0, 0.16 * l))
-                                        : "tap" === t && n(660, 0.05, 0.03, "sine", 880);
-  // ---- dodatkowe dźwięki (czytelniej jako osobny słownik) ----
-  const more = {
-    // moc myszki: miękkie „wsss” i wznoszące się bąbelki
-    power: () => {
-      noiseHit(l, 0.5, 1800, 0.05);
-      n(220, 0.6, 0.06, "sine", 660);
-      [784, 988, 1175, 1568].forEach((f, i) => n(f, 0.18, 0.04, "sine", 1.5 * f, 0.12 + 0.07 * i));
-    },
-    // nasiono koralowe spada: mokry plusk
-    spl: () => (noiseHit(l, 0.12, 900, 0.05), n(180, 0.12, 0.04, "sine", 90)),
-    // bąbelek trafia i oblepia wroga
-    slow: () => (n(500, 0.1, 0.035, "sine", 1100), n(900, 0.08, 0.02, "sine", 1500, 0.05)),
-    // kryształ energii naładowany – cichy dzwoneczek
-    ready: () => (n(1568, 0.3, 0.025, "sine"), n(2093, 0.35, 0.018, "sine", 0, 0.08)),
-    // za mało monet / energii
-    nope: () => (n(260, 0.12, 0.05, "triangle", 220), n(196, 0.16, 0.05, "triangle", 170, 0.1)),
-    // wybór mapy / start obrony
-    start: () => [392, 523, 659].forEach((f, i) => (n(f, 0.35, 0.05, "triangle", 0, 0.09 * i), n(2 * f, 0.2, 0.012, "sine", 0, 0.09 * i))),
-    // przełączenie szybkości
-    fast: () => n(TD.speed > 1 ? 260 * TD.speed : 780, 0.1, 0.04, "sine", TD.speed > 1 ? 520 * TD.speed : 390),
-    // podwodna fanfara wygranej
-    win: () => {
-      [523, 659, 784, 1046, 784, 1046, 1318].forEach((f, i) => n(f, i > 4 ? 0.6 : 0.25, 0.055, "triangle", 0, 0.11 * i));
-      [1568, 2093, 2637].forEach((f, i) => n(f, 0.4, 0.015, "sine", 0, 0.8 + 0.1 * i));
-    },
-    // mutacja przy łączeniu wież: wirujące, wznoszące się bąbelki i magiczny akord
-    mutate: () => {
-      [523, 659, 784, 988, 1175, 1568].forEach((f, i) => n(f, 0.22, 0.035, "sine", f * 1.06, 0.05 * i));
-      [659, 831, 988].forEach((f) => n(f, 0.9, 0.025, "triangle", 0, 0.32));
-      noiseHit(l, 0.5, 2200, 0.03);
-    },
-    // rzut rozgwiazdy: krótki świst wody
-    rg: () => (noiseHit(l, 0.14, 2200, 0.035), n(520, 0.12, 0.025, "sine", 880)),
-    // wieża osiąga 8. poziom (mistrz): krótka fanfara z dzwoneczkiem
-    master: () => {
-      [392, 523, 659, 784].forEach((f, i) => n(f, i > 2 ? 0.55 : 0.18, 0.05, "triangle", 0, 0.1 * i));
-      [1568, 2093].forEach((f, i) => n(f, 0.5, 0.015, "sine", 0, 0.42 + 0.08 * i));
-    },
-    // Porywacz: krótki świst podmuchu
-    gust: () => (noiseHit(l, 0.3, 2200, 0.03), n(420, 0.3, 0.02, "sine", 780)),
-    // Duch chmur: miękkie „puff” mgły
-    mist: () => (noiseHit(l, 0.35, 700, 0.025), n(330, 0.35, 0.018, "sine", 247)),
-    // śpiew Burzowego wieloryba w oddali
-    whale: () => {
-      n(196, 1.6, 0.03, "sine", 147, 0);
-      n(233, 1.4, 0.022, "sine", 294, 1.2);
-    },
-  }[t];
-  more && more();
-}
-// ---------- muzyka: „Calypso na rafie” ----------
-// 16 kroków (szesnastki) na takt, forma A A B A' (16 taktów) w G-dur: A: G – Em – C – D, B: C – D – Bm – Em.
-// Melodię gra steel drum (mPan z 07), bas idzie rytmem tresillo (3+3+2), akordy steel drumów na „i”.
-// Warstwy rosną z grą: menu – spokojna laguna (bez bębnów), budowa – groove z shakerem, fala – stopa, bongosy,
-// i bąbelki; boss – e-moll (Em – C – Am – H7), szybciej, kotły i bas ósemkami.
-// Nuty melodii: [krok, MIDI, długość w krokach].
-const TDM = {
-  ch: { A: [[55, 59, 62], [52, 55, 59], [52, 55, 60], [50, 54, 57]], B: [[52, 55, 60], [50, 54, 57], [50, 54, 59], [52, 55, 59]] },
-  root: { A: [43, 40, 36, 38], B: [36, 38, 35, 40] },
-  mel: {
-    A: [
-      [[0, 74, 2], [2, 71, 1], [3, 74, 2], [6, 79, 2], [8, 78, 1], [9, 76, 1], [10, 74, 3], [14, 71, 2]],
-      [[0, 71, 2], [2, 67, 1], [3, 71, 2], [6, 76, 2], [8, 74, 1], [9, 72, 1], [10, 71, 4]],
-      [[0, 72, 2], [2, 76, 1], [3, 79, 2], [6, 81, 2], [8, 79, 1], [9, 76, 1], [10, 72, 2], [12, 76, 2], [14, 79, 2]],
-      [[0, 78, 3], [3, 76, 1], [4, 74, 2], [6, 72, 2], [8, 69, 2], [10, 66, 2], [12, 69, 2], [14, 74, 2]],
-    ],
-    A2: [[0, 78, 2], [2, 81, 2], [4, 78, 2], [6, 76, 2], [8, 74, 2], [10, 71, 2], [12, 67, 4]],
-    B: [
-      [[0, 76, 1], [1, 76, 1], [3, 76, 2], [6, 79, 2], [8, 84, 3], [11, 83, 1], [12, 81, 4]],
-      [[0, 78, 1], [1, 78, 1], [3, 78, 2], [6, 81, 2], [8, 86, 3], [11, 84, 1], [12, 83, 4]],
-      [[0, 83, 2], [3, 81, 2], [6, 78, 2], [8, 74, 2], [10, 78, 2], [12, 81, 2], [14, 83, 2]],
-      [[0, 79, 3], [3, 78, 1], [4, 76, 2], [6, 74, 2], [8, 71, 4], [12, 74, 2], [14, 78, 2]],
-    ],
-  },
-  bch: [[52, 55, 59], [52, 55, 60], [52, 57, 60], [51, 54, 57]],
-  broot: [40, 36, 45, 35],
-  bmel: [
-    [[0, 76, 2], [3, 79, 2], [6, 83, 2], [8, 81, 1], [9, 79, 1], [10, 78, 2], [12, 79, 2], [14, 76, 2]],
-    [[0, 76, 2], [3, 72, 2], [6, 76, 2], [8, 79, 3], [12, 78, 2], [14, 76, 2]],
-    [[0, 81, 2], [3, 84, 2], [6, 81, 2], [8, 79, 1], [9, 78, 1], [10, 76, 2], [12, 72, 2], [14, 76, 2]],
-    [[0, 75, 3], [3, 78, 2], [6, 81, 2], [8, 78, 2], [10, 75, 2], [12, 71, 4]],
-  ],
-};
-// bąbelek: krótki sinus z podjazdem w górę
-function tdBubble(t, v) {
-  const f = 500 + 500 * Math.random();
-  noteAt(f, t, 0.07, v, "sine", f * 2.4, musBus, 0.003);
-}
-function tdMusicTick() {
-  if (!AC || !musicOn) return;
-  const ph = !TD.L || (TD.mode !== "build" && TD.mode !== "wave") ? 0 : TD.mode === "build" ? 1 : 2, // 0 menu, 1 budowa, 2 fala
-    boss = ph === 2 && TD.enemies.some((e) => TD_EN[e.t].boss),
-    s16 = boss ? 0.128 : ph ? 0.14 : 0.16;
-  for (; nextNote < AC.currentTime + 0.3;) {
-    const c = nextNote,
-      o = step % 16,
-      barN = Math.floor(step / 16),
-      bar = barN % 4,
-      sec = ["A", "A", "B", "A2"][Math.floor(barN / 4) % 4],
-      sw = o % 2 ? s16 * 0.12 : 0, // lekkie kołysanie
-      t = c + sw;
-    if (!musOff) {
-      if (boss) {
-        const ch = TDM.bch[bar],
-          r = TDM.broot[bar];
-        o % 2 === 0 && mBass(mF(r + (o % 4 ? 12 : 0)), c, s16 * 1.7, 0.034, 800);
-        [0, 3, 6, 10, 12].includes(o) && ch.forEach((n) => mPan(mF(n + 12), c, 0.008, 0.3));
-        mPhrase(TDM.bmel[bar], o, (f, tt, d) => (mPan(f, tt, 0.03, Math.max(0.35, d)), mLead(f, tt, d, 0.008, "square", 1800)), c, s16);
-        o % 4 === 0 && mKick(c, 0.085);
-        (o === 4 || o === 12) && mSnare(c, 0.05);
-        (o === 0 || o === 3 || o === 6 || o === 10) && noteAt(o < 6 ? 130 : 98, c, 0.25, 0.05, "sine", o < 6 ? 80 : 60, musBus, 0.003); // kotły
-        mHat(t, o % 2 ? 0.006 : 0.011);
-      } else {
-        const sk = sec === "B" ? "B" : "A",
-          ch = TDM.ch[sk][bar],
-          r = TDM.root[sk][bar],
-          mel = sec === "A2" && bar === 3 ? TDM.mel.A2 : TDM.mel[sk][bar],
-          vol = ph ? 1 : 0.75;
-        // bas tresillo: pryma (0), pryma (3), kwinta (6), pryma (8), kwinta (11), oktawa (14)
-        const bn = { 0: r, 3: r, 6: r + 7, 8: r, 11: r + 7, 14: r + 12 }[o];
-        ph && bn && mBass(mF(bn), t, s16 * (o === 14 ? 1.6 : 2.6), 0.036, 520);
-        !ph && (o === 0 || o === 8) && noteAt(mF(r), c, s16 * 7, 0.05, "sine", 0, musBus, 0.02); // w menu miękki bas
-        // akordy steel drumów na „i” (2, 6, 10, 13); w menu długi akord na raz
-        ph && (o === 2 || o === 6 || o === 10 || o === 13) && ch.forEach((n) => mPan(mF(n + 12), t, 0.009, 0.25));
-        !ph && o === 0 && ch.forEach((n) => noteAt(mF(n + 12), c, s16 * 15, 0.01, "sine", 0, musBus, 0.05));
-        // melodia
-        mPhrase(mel, o, (f, tt, d) => mPan(f, tt + sw, 0.034 * vol, Math.max(0.4, d * 1.3)), c, s16);
-        // menu: echo melodii oktawę wyżej, cicho
-        !ph && mPhrase(mel, o, (f, tt) => mPan(f * 2, tt + s16 * 3, 0.007, 0.3), c, s16);
-        // shaker
-        ph && mHat(t, o % 4 === 2 ? 0.01 : 0.004);
-        if (ph === 2) {
-          (o === 0 || o === 8 || o === 6) && mKick(c, 0.07);
-          (o === 4 || o === 12) && noiseHit(c, 0.05, 2600, 0.04, musBus); // rimshot
-          (o === 3 || o === 7 || o === 11) && mBongo(t, 0.035, 1);
-          (o === 14 || o === 15) && mBongo(t, 0.04, 0);
-        }
-        // bąbelki co drugi takt
-        bar % 2 && o === 15 && [0, 1, 2].forEach((k) => tdBubble(c + k * 0.05, 0.012));
-      }
-    }
-    ((nextNote += s16), step++);
-  }
-}
-function tdAmbTick() {
-  const t = AC.currentTime;
-  (fallG.gain.setTargetAtTime(menuOpen ? 0.03 : 0.06, t, 0.4),
-    windG.gain.setTargetAtTime(0, t, 0.3),
-    !ambOff && Math.random() < 0.006 && noteAt(500 + 500 * Math.random(), t, 0.14, 0.015, "sine", 1100 + 600 * Math.random(), ambBus, 0.005));
 }

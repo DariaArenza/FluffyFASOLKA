@@ -259,6 +259,8 @@ function tdHUD() {
   // licznik energii jest przyciskiem: „+” otwiera wymianę monet na ◆ (tdSwapEn w 25b)
   tdChip(160, 10, 100, "en", TD.en + "/" + TD_EN_MAX);
   tdRulesBtn(); // „?” – Zasady gry (28i)
+  tdSndBtns(); // muzyka i dźwięki (29)
+  tdDataBtn(); // „i” – Dokładne dane (29c)
   if (TD.mode === "build" || TD.mode === "wave") {
     const can = TD.en < TD_EN_MAX && TD.coins >= tdSwapCost();
     // mało ◆, a monet dużo – „+” delikatnie świeci, żeby było widać wymianę (przy „Mniej ruchu” bez pulsowania)
@@ -278,7 +280,7 @@ function tdHUD() {
   if (boss) {
     // w wolnym miejscu górnego paska, między ◆ a „?” – nie zasłania mapy
     const bx = 270,
-      bw = Math.min(VW - 56 - bx, 340),
+      bw = Math.min(VW - 170 - bx, 340),
       by = 14;
     ctx.fillStyle = TDUI.chip;
     rr(bx, by, bw, 22, 11);
@@ -570,7 +572,7 @@ function drawTD() {
   TDui = [];
   const f = tdTf();
   tdBG();
-  if (!TD.L) return void (tdDrawSelect(), tdRulesBtn(), tdRulesDraw()); // „?” i Zasady gry (28i)
+  if (!TD.L) return void (tdDrawSelect(), tdRulesBtn(), tdSndBtns(), tdRulesDraw(), tdDataDraw()); // „?” i Zasady gry (28i)
   tdStatic(f);
   ctx.save();
   ctx.translate(f.mx, f.my);
@@ -585,4 +587,5 @@ function drawTD() {
   tdMenuDraw(f);
   if (TD.mode === "win" || TD.mode === "lose") tdDrawEnd();
   tdRulesDraw(); // Zasady gry nad wszystkim (28i)
+  tdDataDraw(); // Dokładne dane (29c)
 }

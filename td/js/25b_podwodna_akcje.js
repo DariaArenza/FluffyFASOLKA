@@ -51,6 +51,7 @@ function tdBuild(x, y, k) {
   TD.towers.push({ k, x, y, lv: 0, cd: 0.2, stun: 0, aim: -1.57, anim: 0, spent: cost, fresh: cost });
   tdFx(x, y - 6, TDC.stoneL, 8);
   tdSfx("build");
+  tdSfx({ kry: "kr", grom: "st", wia: "wia", alt: "alt", pod: "pod" }[k]); // wieża przedstawia się swoim odgłosem
   rapTd("build", k);
 }
 function tdUpgrade(w) {
@@ -63,7 +64,7 @@ function tdUpgrade(w) {
   }
   w.lv += 1;
   tdFx(w.x, w.y - 14, TDC.crys, 12, true);
-  tdSfx("upg");
+  tdSfx(tdMaster(w) ? "master" : "upg");
   rapTd("up", w.k);
 }
 // Zwrot przy sprzedaży: 70%, ale monety wydane w tej samej przerwie wracają w całości (cofnięcie pomyłki)
@@ -136,6 +137,7 @@ function tdAuras() {
 function updateTD(dt) {
   if (menuOpen || popupOpen) return;
   if (TD_RULES.open) return; // otwarte Zasady gry zatrzymują grę (28i)
+  if (TD_DATA.open) return; // Dokładne dane też (29c)
   // otwarte okienko opisu stworów (#bestP, `45`) zatrzymuje falę
   if (tdInfoPaused()) return;
   if (!TD.L) return;

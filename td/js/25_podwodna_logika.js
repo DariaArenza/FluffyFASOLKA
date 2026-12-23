@@ -212,14 +212,19 @@ function tdStartWave() {
   );
   tdSfx("wave");
 }
+// Obrażenia po pancerzu stwora t: od trafienia odejmuje się pancerz, ale zostaje co najmniej TD_ARM_MIN ciosu
+const TD_ARM_MIN = 0.3;
+function tdArmDmg(t, dmg, pierce) {
+  const arm = TD_EN[t].armor || 0;
+  return arm && !pierce ? Math.max(TD_ARM_MIN * dmg, dmg - arm) : dmg;
+}
 // pierce – ignoruje pancerz (Kryształowa-mistrz); quiet – bez białego błysku
 // src – wieża, która zadała cios (liczy pokonane stwory w src.kills)
 // Wzmocnienie z altany (tdAuras): src.bD – mnożnik obrażeń.
 function tdHit(e, dmg, pierce, quiet, src) {
   if (e.hp <= 0) return;
   if (src && src.bD) dmg *= src.bD;
-  const arm = TD_EN[e.t].armor || 0;
-  if (arm && !pierce) dmg = Math.max(0.3 * dmg, dmg - arm);
+  dmg = tdArmDmg(e.t, dmg, pierce);
   if (e.wk > 0) dmg *= 1 + (e.wkF || 0);
   const def = TD_EN[e.t];
   if (e.mist > 0) dmg *= def.mist[2]; // Duch chmur w osłonie z mgły
@@ -235,7 +240,7 @@ function tdHit(e, dmg, pierce, quiet, src) {
   qEvt("kill", 1);
   tdGoldText(e.x, e.y - 14, gold);
   TD.rings.push({ k: "pop", t0: e.t, x: e.x, y: e.y - (def.fly || 0), s: tdEnK(e.t), t: 0, max: POP_MAX[e.t] }); // znika po swojemu (28z)
-  tdSfx(boss ? "bossdie" : "pop");
+  tdSfx("x_" + e.t);
   TD.joy = Math.max(TD.joy, boss ? 2.5 : 0.5);
   if (boss) tdMsg(def.n + " pokonany!", 2.5);
 }

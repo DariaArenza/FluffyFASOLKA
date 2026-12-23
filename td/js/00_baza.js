@@ -1,6 +1,6 @@
 // 00_baza.js — Little Bean Defense: płótno, skalowanie i zastępniki rzeczy, których silnik TD (skopiowany z Fasolki) używał z innych plików Fasolki.
 // Krok 2 planu (docs/td_podniebne_krolestwo.md): ekran poziomy 640×360, mapa przesuwana palcem (kamera TDcam w 26). Zapis w kluczach "lbd_…" – nigdy "fasolka_…".
-const GAME_VERSION = "lbd-0.9.32";
+const GAME_VERSION = "lbd-0.9.36";
 const $ = (id) => document.getElementById(id);
 var BI = 2,
   T = 0,
@@ -56,14 +56,10 @@ resize();
 // kolory z palety C Fasolki (js/00), których używa silnik TD
 const C = { wall: "#433F7A", wallB: "#4C4888", wallBL: "#5E5AA3", rockL: "#6662AE", ink: "#2E2A36" };
 
-// ---- zastępniki Fasolki (menu, zapis, nagrody, dźwięk) ----
+// ---- zastępniki Fasolki (menu, zapis, nagrody) ----
 let menuOpen = false,
   popupOpen = false,
-  won = false,
-  AC = null,
-  sfxOff = 1,
-  musicOn = 0,
-  nextNote = 0;
+  won = false;
 const HS = { disc: {}, cnt: {}, traded: {} },
   HD = {},
   HATN = 0,

@@ -1,0 +1,306 @@
+// 29_niebo_dzwiek.js — Little Bean Defense: silnik dźwięku (lbdAudio, noteAt, noiseHit), odgłosy gry (tdSfx) i przyciski
+// muzyki i dźwięków w górnym pasku (tdSndBtns). Muzyka – 29b_niebo_muzyka.js.
+// Wybór gracza zapisany w "lbd_mus" i "lbd_sfx" ("0" = wyłączone). Dźwięk rusza po pierwszym dotknięciu (wymóg przeglądarek).
+let AC = null,
+  sfxBus = null,
+  musBus = null,
+  noiseW = null,
+  sfxOff = false,
+  musOff = false;
+const SFX_VOL = 3.4,
+  MUS_VOL = 1.6;
+try {
+  sfxOff = localStorage.getItem("lbd_sfx") === "0";
+  musOff = localStorage.getItem("lbd_mus") === "0";
+} catch (err) {}
+function lbdAudioInit() {
+  try {
+    AC = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: "playback" }) /* większy bufor – bez trzasków, gdy telefon ma dużo pracy */;
+    lbdAudioGraph();
+  } catch (err) {
+    AC = null;
+  }
+}
+// Połączenia: odgłosy → pogłos, muzyka → echo → kompresor → głośnik
+function lbdAudioGraph() {
+  const comp = AC.createDynamicsCompressor(),
+    rev = AC.createConvolver(),
+    sr = AC.sampleRate,
+    n = Math.floor(1.7 * sr),
+    ir = AC.createBuffer(2, n, sr);
+  comp.threshold.value = -6; // tylko zabezpieczenie przed przesterem – wyżej ściskał początki nut
+  comp.knee.value = 4;
+  comp.ratio.value = 12;
+  // Głośnik telefonu charczy od basu, którego i tak nie zagra – wszystko poniżej ok. 150 Hz jest odcięte
+  const out = AC.createGain();
+  out.gain.value = 0.8;
+  let last = comp;
+  for (let i = 0; i < 2; i++) {
+    const hp = AC.createBiquadFilter();
+    hp.type = "highpass";
+    hp.frequency.value = 150;
+    last.connect(hp);
+    last = hp;
+  }
+  last.connect(out);
+  out.connect(AC.destination);
+  for (let ch = 0; ch < 2; ch++) {
+    const d = ir.getChannelData(ch);
+    let lp = 0;
+    for (let i = 0; i < n; i++) {
+      lp += 0.35 * (2 * Math.random() - 1 - lp); // ciemniejszy, miękki pogłos
+      d[i] = lp * Math.pow(1 - i / n, 2.6);
+    }
+  }
+  rev.buffer = ir;
+  rev.connect(comp);
+  // Muzyka ma zamiast pogłosu delikatne, ciemne echo: szumowy pogłos robił z każdego stuknięcia „prrrt” i obciążał telefon
+  const echo = AC.createDelay(1),
+    soft = AC.createBiquadFilter(),
+    fb = AC.createGain();
+  echo.delayTime.value = 0.27;
+  soft.type = "lowpass";
+  soft.frequency.value = 1800;
+  fb.gain.value = 0.3;
+  echo.connect(soft);
+  soft.connect(fb);
+  fb.connect(echo);
+  soft.connect(comp);
+  const bus = (vol, send, to) => {
+    const g = AC.createGain(),
+      s = AC.createGain();
+    g.gain.value = vol;
+    s.gain.value = send;
+    g.connect(comp);
+    g.connect(s);
+    s.connect(to);
+    return g;
+  };
+  sfxBus = bus(sfxOff ? 0 : SFX_VOL, 0.12, rev);
+  musBus = bus(0, // głośność podnosi łagodnie musFadeIn (29b)
+    0.2, echo);
+  noiseW = AC.createBuffer(1, 2 * sr, sr);
+  const w = noiseW.getChannelData(0);
+  for (let i = 0; i < w.length; i++) w[i] = 2 * Math.random() - 1;
+}
+// Pierwsze dotknięcie włącza dźwięk; po powrocie do karty wznawia go (gdy obie rzeczy wyłączone – nic nie uruchamia)
+function lbdAudioWake() {
+  if (document.hidden || (sfxOff && musOff)) return;
+  if (!AC) lbdAudioInit();
+  if (AC && AC.state !== "running") AC.resume().catch(() => {});
+}
+// na telefonie dźwięk odblokowuje dopiero puszczenie palca, na komputerze – naciśnięcie
+for (const ev of ["pointerdown", "pointerup", "touchend", "keydown"]) addEventListener(ev, lbdAudioWake, true);
+document.addEventListener("visibilitychange", () => {
+  if (!AC) return;
+  if (document.hidden) AC.suspend().catch(() => {});
+  else lbdAudioWake();
+});
+function lbdAudioSet(kind) {
+  if (kind === "mus") musOff = !musOff;
+  else sfxOff = !sfxOff;
+  try {
+    localStorage.setItem("lbd_" + kind, (kind === "mus" ? musOff : sfxOff) ? "0" : "1");
+  } catch (err) {}
+  lbdAudioWake();
+  if (AC) {
+    sfxBus.gain.setTargetAtTime(sfxOff ? 0 : SFX_VOL, AC.currentTime, 0.04);
+    if (musOff) musBus.gain.cancelScheduledValues(AC.currentTime), musBus.gain.setTargetAtTime(0, AC.currentTime, 0.1);
+  }
+  tdSfx("tap");
+}
+// Nuta: f – wysokość (Hz), t – kiedy, d – jak długo, v – głośność, f2 – dokąd zjeżdża wysokość, atk – czas narastania
+function noteAt(f, t, d, v, type, f2, bus, atk) {
+  if (!AC || v < 0.0002) return;
+  const o = AC.createOscillator(),
+    g = AC.createGain();
+  o.type = type || "sine";
+  o.frequency.setValueAtTime(f, t);
+  if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+  g.gain.value = 0;
+  g.gain.setValueAtTime(1e-4, t);
+  g.gain.exponentialRampToValueAtTime(v, t + (atk || 0.008));
+  g.gain.exponentialRampToValueAtTime(1e-4, t + d);
+  o.connect(g);
+  g.connect(bus || sfxBus);
+  o.start(t);
+  o.stop(t + d + 0.03);
+}
+// Szum przez filtr: f → f2 to przesunięcie filtra (świst), atk – narastanie
+function noiseHit(t, d, f, v, bus, type, f2, atk) {
+  if (!AC || v < 0.0002) return;
+  const s = AC.createBufferSource(),
+    q = AC.createBiquadFilter(),
+    g = AC.createGain();
+  s.buffer = noiseW;
+  s.loop = true;
+  q.type = type || "bandpass";
+  q.frequency.setValueAtTime(f, t);
+  if (f2) q.frequency.exponentialRampToValueAtTime(f2, t + d);
+  q.Q.value = 1;
+  g.gain.value = 0;
+  g.gain.setValueAtTime(1e-4, t);
+  g.gain.exponentialRampToValueAtTime(v, t + (atk || 0.004));
+  g.gain.exponentialRampToValueAtTime(1e-4, t + d);
+  s.connect(q);
+  q.connect(g);
+  g.connect(bus || sfxBus);
+  s.start(t, Math.random());
+  s.stop(t + d + 0.03);
+}
+
+// ---------- odgłosy ----------
+// Najkrótsza przerwa między takimi samymi odgłosami (s) – przy x4 i wielu wieżach nie robi się hałas
+const SFX_GAP = { kr: 0.1, st: 0.14, pod: 0.16, wia: 2.6, gust: 0.5, mist: 0.4 },
+  sfxLast = {};
+let sfxHeat = 0, // ile odgłosów zagrało przed chwilą: im więcej, tym każdy cichszy
+  sfxHeatT = 0;
+function tdSfx(id) {
+  if (!AC || sfxOff || !SFX[id]) return;
+  const t = AC.currentTime;
+  if (sfxLast[id] !== undefined && t - sfxLast[id] < (SFX_GAP[id] || 0.06)) return;
+  sfxLast[id] = t;
+  sfxHeat = Math.max(0, sfxHeat - 7 * (t - sfxHeatT)) + 1;
+  sfxHeatT = t;
+  const k = 1 / (1 + 0.14 * (sfxHeat - 1)),
+    // n – nuta, z – szum; a – opóźnienie
+    n = (f, d, v, type, f2, a, atk) => noteAt(f, t + (a || 0), d, v * k, type, f2, sfxBus, atk),
+    z = (d, f, v, f2, a, atk, type) => noiseHit(t + (a || 0), d, f, v * k, sfxBus, type, f2, atk);
+  SFX[id](n, z);
+}
+const SFX = {
+  // --- wieże ---
+  // Kryształowa: szklane „ting” w tonacji muzyki (musTone – dźwięk bieżącego akordu)
+  kr: (n) => {
+    const f = musTone(2);
+    n(f, 0.22, 0.03);
+    n(f * 2.76, 0.07, 0.009);
+  },
+  // Wieża gromu: trzask iskry i miękki, niski pomruk
+  st: (n, z) => (z(0.07, 3200, 0.045, 1400), n(170, 0.34, 0.075, "triangle", 62), z(0.36, 420, 0.06, 160, 0.03)),
+  // Podmuch: szeroki świst i niskie „fuu”
+  pod: (n, z) => (z(0.34, 500, 0.075, 1900, 0, 0.07), n(210, 0.26, 0.03, "sine", 330, 0, 0.05)),
+  // Wiatraczek: co jakiś czas cichy szum skrzydełek
+  wia: (n, z) => [0, 0.17, 0.34].forEach((a, i) => z(0.2, 900, 0.02 - 0.004 * i, 1500, a, 0.08)),
+  // Altana (tylko przy budowie): dzwoneczki na wietrze
+  alt: (n) => [0, 0.09, 0.2, 0.28].forEach((a) => n(musTone(2), 0.6, 0.018, "sine", 0, a)),
+  // --- pokonane stwory (każdy znika po swojemu, jak w 28z) ---
+  // Latawiec: szelest papieru i opadający gwizdek
+  x_lat: (n, z) => (z(0.09, 4200, 0.03, 2400), n(1150, 0.13, 0.028, "sine", 620)),
+  // Chmurak: miękkie „puf”
+  x_chm: (n, z) => (z(0.2, 700, 0.075, 320, 0, 0.02), n(340, 0.18, 0.045, "sine", 190)),
+  // Kryształowy ptak: rozsypane szkiełka
+  x_kpt: (n, z) => (z(0.06, 5200, 0.025), [2093, 2637, 1760, 2349, 3136].forEach((f, i) => n(f, 0.2, 0.017, "sine", 0, 0.035 * i))),
+  // Porywacz: wirek, który się rozplątuje
+  x_por: (n, z) => (z(0.32, 1800, 0.05, 500, 0, 0.03), n(880, 0.3, 0.028, "sine", 330)),
+  // Duch chmur: westchnienie mgły i dwie krople
+  x_duch: (n, z) => (z(0.55, 900, 0.045, 350, 0, 0.12), n(440, 0.5, 0.035, "sine", 262, 0, 0.06), n(1175, 0.12, 0.022, "sine", 1568, 0.3), n(988, 0.12, 0.018, "sine", 1319, 0.42)),
+  // Burzowy wieloryb: śpiew, daleki grzmot i jasny akord
+  x_boss: (n, z) => {
+    n(247, 1.1, 0.06, "sine", 147, 0, 0.1);
+    z(0.9, 300, 0.09, 110, 0.05, 0.05);
+    [392, 494, 587, 784, 988].forEach((f, i) => n(f, 0.8, 0.04, "triangle", 0, 0.45 + 0.09 * i));
+  },
+  // --- moce stworów ---
+  gust: (n, z) => (z(0.4, 900, 0.035, 2600, 0, 0.12), n(420, 0.3, 0.014, "sine", 780)),
+  mist: (n, z) => (z(0.5, 600, 0.03, 380, 0, 0.15), n(330, 0.4, 0.016, "sine", 247, 0, 0.1)),
+  stun: (n, z) => (z(0.6, 260, 0.11, 100, 0, 0.02), n(110, 0.55, 0.08, "triangle", 55)),
+  // nadlatuje boss: śpiew wieloryba w oddali
+  boss: (n, z) => (n(196, 1.3, 0.06, "sine", 139, 0, 0.2), n(233, 1.3, 0.045, "sine", 311, 0.9, 0.2), z(1.2, 180, 0.07, 90, 0.2, 0.3)),
+  hurt: (n, z) => (n(392, 0.35, 0.06, "triangle", 196), n(1245, 0.25, 0.018, "sine", 1109), z(0.12, 900, 0.03)),
+  // --- budowanie i monety ---
+  build: (n, z) => (z(0.07, 700, 0.06, 350), n(200, 0.14, 0.08, "triangle", 130), n(523, 0.25, 0.03, "sine", 0, 0.07), n(784, 0.35, 0.025, "sine", 0, 0.13)),
+  upg: (n) => [523, 659, 784, 1047].forEach((f, i) => n(f, 0.35, 0.036, "triangle", 0, 0.065 * i)),
+  // 4. poziom (mistrz)
+  master: (n) => {
+    [523, 659, 784, 1047, 1319].forEach((f, i) => n(f, i > 3 ? 0.9 : 0.3, 0.042, "triangle", 0, 0.085 * i));
+    [2093, 2637, 3136].forEach((f, i) => n(f, 0.7, 0.011, "sine", 0, 0.42 + 0.07 * i));
+  },
+  coin: (n) => (n(988, 0.1, 0.035, "triangle"), n(1319, 0.2, 0.035, "triangle", 0, 0.06)),
+  crys: (n) => [880, 1109, 1319, 1760].forEach((f, i) => n(f, 0.35, 0.03, "sine", 0, 0.05 * i)),
+  nope: (n) => (n(262, 0.12, 0.045, "triangle", 233), n(208, 0.18, 0.045, "triangle", 185, 0.1)),
+  // --- przebieg gry ---
+  // obłok myszki: miękkie „wsss” i wznoszące się dzwoneczki
+  power: (n, z) => (z(0.7, 700, 0.06, 2200, 0, 0.15), [784, 988, 1175, 1568].forEach((f, i) => n(f, 0.4, 0.028, "sine", 0, 0.1 + 0.07 * i))),
+  start: (n) => [392, 523, 659].forEach((f, i) => n(f, 0.5, 0.04, "triangle", 0, 0.09 * i)),
+  // początek fali: róg z daleka
+  wave: (n) => (n(294, 0.5, 0.055, "triangle", 0, 0, 0.05), n(440, 0.8, 0.05, "triangle", 0, 0.24, 0.05)),
+  clear: (n) => [587, 740, 880, 1175].forEach((f, i) => n(f, 0.5, 0.036, "triangle", 0, 0.09 * i)),
+  win: (n) => {
+    [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => n(f, i > 4 ? 0.8 : 0.28, 0.045, "triangle", 0, 0.12 * i));
+    [1568, 2093, 2637].forEach((f, i) => n(f, 0.7, 0.012, "sine", 0, 0.85 + 0.1 * i));
+  },
+  lose: (n) => [440, 392, 330, 262].forEach((f, i) => n(f, 0.6, 0.045, "triangle", 0, 0.2 * i, 0.03)),
+  // --- przyciski ---
+  tap: (n) => n(660, 0.06, 0.025, "sine", 880),
+  ready: (n) => (n(1568, 0.25, 0.018), n(2093, 0.3, 0.013, "sine", 0, 0.07)),
+  fast: (n) => n(TD.speed > 1 ? 260 * TD.speed : 780, 0.1, 0.03, "sine", TD.speed > 1 ? 520 * TD.speed : 390),
+};
+
+// ---------- przyciski w górnym pasku ----------
+// Okrągły przycisk w prawym górnym rogu (jak „?” – 28i); slot 1 = tuż na lewo od „?”
+function tdRoundBtn(slot, on, draw, fn) {
+  const x = VW - 28 - 38 * slot,
+    y = 26;
+  ctx.fillStyle = TDUI.shadow;
+  circ(x, y + 2.5, 17);
+  ctx.fillStyle = TDUI.card;
+  circ(x, y, 17);
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.fillStyle = ctx.strokeStyle = on ? TDUI.violet : "#B9B0D0";
+  ctx.lineWidth = 2;
+  ctx.lineCap = ctx.lineJoin = "round";
+  draw();
+  if (!on) {
+    // przekreślenie = wyłączone
+    ctx.strokeStyle = TDUI.warn;
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(-8, 8);
+    ctx.lineTo(8, -8);
+    ctx.stroke();
+  }
+  ctx.restore();
+  TDui.push({ x: x - 19, y: y - 20, w: 38, h: 40, fn });
+}
+function tdSndBtns() {
+  tdRoundBtn(
+    1,
+    !musOff,
+    () => {
+      // nuta
+      ell(-4.5, 6, 3.6, 2.8, -0.3);
+      ell(5, 4, 3.6, 2.8, -0.3);
+      ctx.beginPath();
+      ctx.moveTo(-1.8, 5.5);
+      ctx.lineTo(-1.8, -6);
+      ctx.lineTo(7.6, -8);
+      ctx.lineTo(7.6, 3.5);
+      ctx.stroke();
+    },
+    () => lbdAudioSet("mus")
+  );
+  tdRoundBtn(
+    2,
+    !sfxOff,
+    () => {
+      // głośnik
+      ctx.beginPath();
+      ctx.moveTo(-9, -3);
+      ctx.lineTo(-5, -3);
+      ctx.lineTo(0, -7.5);
+      ctx.lineTo(0, 7.5);
+      ctx.lineTo(-5, 3);
+      ctx.lineTo(-9, 3);
+      ctx.closePath();
+      ctx.fill();
+      for (const r of [4.5, 8.5]) {
+        ctx.beginPath();
+        ctx.arc(1, 0, r, -0.8, 0.8);
+        ctx.stroke();
+      }
+    },
+    () => lbdAudioSet("sfx")
+  );
+}
