@@ -26,15 +26,7 @@ function stHeader(title, sub, th, F) {
     w = Math.min(maxW, Math.max(t1, t2) + 44),
     x = (VW - w) / 2,
     y = 30;
-  uiSlab(x, y, w, 58, 20, { th: 4, fill: TDUI.violet, edge: "#5F45A6", line: "#A78FE6" });
-  ctx.textAlign = "center";
-  ctx.fillStyle = "#fff";
-  ctx.font = F(900, 22);
-  ctx.fillText(title, VW / 2, y + 28, w - 24);
-  ctx.fillStyle = "#EFE6FF";
-  ctx.font = F(700, 11.5);
-  ctx.fillText(sub, VW / 2, y + 46, w - 24);
-  return y + 58;
+  return uiRibbon(VW / 2, y, w, 54, title, sub, { fs: 22, s: 1.25 }), y + 58; // wstążka jak w okienkach (26f)
 }
 // mała pigułka z ikonką; zwraca jej szerokość
 function stChip(x, cy, txt, th, F, ico, icoW, maxW, faded) {

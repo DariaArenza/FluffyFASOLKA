@@ -95,15 +95,15 @@ function tdRulesDraw() {
     w = Math.min(VW - 32, 460),
     h = Math.min(VH - 24, 300),
     x = (VW - w) / 2,
-    y = (VH - h) / 2;
+    y = (VH - h) / 2 + 6;
   ctx.fillStyle = "rgba(46,42,85,.45)";
   ctx.fillRect(0, 0, VW, VH);
   // dotknięcie poza kartą zamyka, na karcie – nic
   TDui.push({ x: 0, y: 0, w: VW, h: VH, fn: tdRulesClose });
   TDui.push({ x, y, w, h, fn: null });
-  uiWindow(x, y, w, h, 46, pg.t, "Zasady gry", tdRulesClose);
+  uiWindow(x, y, w, h, pg.t, pg.towers || pg.foes ? "" : "Zasady gry", tdRulesClose);
   // strony wież i stworów: przejście do dokładnych liczb (29c)
-  if (pg.towers || pg.foes) tdBtn(x + w - 184, y + 7, 130, 29, "Dokładne dane", () => tdDataOpen(pg.towers ? 1 : 0), { ico: "chart", fs: 12 });
+  if (pg.towers || pg.foes) tdBtn(x + 16, y + 11, 116, 27, "Dokładne dane", () => tdDataOpen(pg.towers ? 1 : 0), { soft: 1, ico: "chart", fs: 11 });
   // treść
   const tx = x + 58,
     tw = w - 78;

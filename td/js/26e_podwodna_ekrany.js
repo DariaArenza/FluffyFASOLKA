@@ -99,14 +99,11 @@ function tdDrawEnd() {
     h = 232,
     x = (VW - w) / 2,
     y = Math.max(60, (VH - h) / 2 - 20);
-  uiWindow(x, y, w, h, 46, "", "", null, R.win ? {} : { head: "#C9668A", deep: "#B4527A" });
+  uiWindow(x, y, w, h, R.win ? "Kryształ obroniony!" : "Kryształ pękł…", "", null, R.win ? {} : { head: "#C9668A", deep: "#A84A70", fold: "#7E3252" });
   ctx.textAlign = "center";
-  ctx.fillStyle = "#fff";
-  ctx.font = TDF(900, 20);
-  ctx.fillText(R.win ? "Kryształ obroniony!" : "Kryształ pękł…", VW / 2, y + 30);
   ctx.fillStyle = TDUI.text;
   ctx.font = TDF(700, 13);
-  ctx.fillText(`${TD.L.name} · fale: ${R.cleared}/${TD.L.waves}`, VW / 2, y + 70);
+  ctx.fillText(`${TD.L.name} · fale: ${R.cleared}/${TD.L.waves}`, VW / 2, y + 62);
   let ly = y + 100;
   if (R.perf) {
     ctx.fillStyle = "#E3A52C";

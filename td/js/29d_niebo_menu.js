@@ -49,17 +49,17 @@ function tdPauseDraw() {
   const inMap = !!TD.L,
     playing = inMap && (TD.mode === "build" || TD.mode === "wave"),
     w = 356,
-    h = inMap ? 318 : 252,
+    h = inMap ? 314 : 246,
     x = (VW - w) / 2,
-    y = Math.max(6, (VH - h) / 2 - 3),
+    y = (VH - h) / 2 + 6,
     ix = x + 16,
     half = (w - 40) / 2,
     ask = TD_PAUSE.ask;
   ctx.fillStyle = "rgba(46,42,85,.45)";
   ctx.fillRect(0, 0, VW, VH);
   TDui.push({ x: 0, y: 0, w: VW, h: VH, fn: tdPauseClose }, { x, y, w, h, fn: () => (TD_PAUSE.ask = "") });
-  uiWindow(x, y, w, h, 46, "Menu", inMap ? TD.L.name : "", tdPauseClose);
-  let cy = y + 57;
+  uiWindow(x, y, w, h, "Menu", inMap ? TD.L.name : "", tdPauseClose);
+  let cy = y + (inMap ? 54 : 50);
   if (inMap) {
     tdBtn(ix, cy, w - 32, 40, playing ? "Graj dalej" : "Zamknij menu", tdPauseClose, { primary: 1, ico: playing ? "play" : "close", fs: 16 });
     cy += 52;

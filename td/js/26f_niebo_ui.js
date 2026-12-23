@@ -1,6 +1,6 @@
-// 26f_niebo_ui.js — Little Bean Defense: wspólny wygląd interfejsu – tabliczki (uiSlab), okienka z nagłówkiem (uiWindow),
+// 26f_niebo_ui.js — Little Bean Defense: wspólny wygląd interfejsu – tabliczki (uiSlab), okienka ze wstążką (uiWindow),
 // przyciski (tdBtn), ikony (uiIco, tdIco). Wszystkie okienka i paski korzystają z tych funkcji – wygląd zmieniaj tutaj.
-// Styl: kremowa tabliczka z grubą liliową krawędzią, fioletowy nagłówek z dmuchawcami, jeden mocny kolor na ekran (turkus = główny przycisk).
+// Styl: motyw z Fasolki w wersji podniebnej – kremowa tabliczka z przeszyciem, wstążka z tytułem, a przy niej obłoczki i tulipany (uiRibbon, uiSprig); jeden mocny kolor na ekran (turkus = główny przycisk).
 const UI = {
   face: "#FFFDF8", // wierzch tabliczki
   edge: "#B9A4E3", // gruba krawędź pod spodem
@@ -27,60 +27,143 @@ function uiSlab(x, y, w, h, r, o) {
   rr(x + 2.6, y + 2.6, w - 5.2, h - 5.2, Math.max(2, r - 2.6));
   ctx.stroke();
 }
-// Mały dmuchawiec – ozdoba nagłówków (promień r, kolor c)
-function uiPuff(x, y, r, c) {
-  ctx.strokeStyle = ctx.fillStyle = c;
-  ctx.lineWidth = Math.max(0.7, r * 0.07);
-  ctx.lineCap = "round";
-  for (let i = 0; i < 12; i++) {
-    const a = (i * Math.PI) / 6,
-      k = i % 2 ? 0.78 : 1,
-      px = x + Math.cos(a) * r * k,
-      py = y + Math.sin(a) * r * k;
-    ctx.beginPath();
-    ctx.moveTo(x, y);
-    ctx.lineTo(px, py);
-    ctx.stroke();
-    circ(px, py, r * 0.12);
-  }
-  circ(x, y, r * 0.2);
-}
-// Okienko: tabliczka z kolorowym nagłówkiem (hh – wysokość nagłówka); close – co robi krzyżyk
-function uiWindow(x, y, w, h, hh, title, sub, close, o) {
-  o = o || {};
-  const head = o.head || TDUI.violet,
-    deep = o.deep || TDUI.violetD;
-  uiSlab(x, y, w, h, 22, { th: 5 });
+// Przeszycie: przerywana linia jak szew na materiale (motyw z okienek Fasolki)
+function uiStitch(x, y, w, h, r, c) {
   ctx.save();
-  rr(x, y, w, h, 22);
-  ctx.clip();
-  ctx.fillStyle = head;
-  ctx.fillRect(x, y, w, hh);
-  ctx.beginPath();
-  ctx.rect(x, y, w, hh);
-  ctx.clip();
-  // dmuchawiec w rogu i lecące nasionka, ciemniejszym tonem nagłówka
-  const cw = close ? 62 : -22;
-  uiPuff(x + w - cw - 34, y + hh * 0.62, 22, deep);
-  for (const [dx, dy, r] of [[72, 0.34, 5], [92, 0.7, 4], [112, 0.28, 3]]) uiPuff(x + w - cw - dx, y + hh * dy, r, deep);
-  ctx.fillStyle = deep;
-  ctx.fillRect(x, y + hh - 2.5, w, 2.5);
+  ctx.strokeStyle = c;
+  ctx.lineWidth = 1.4;
+  ctx.lineCap = "butt";
+  ctx.setLineDash([5, 3.5]);
+  rr(x, y, w, h, r);
+  ctx.stroke();
   ctx.restore();
-  ctx.textAlign = "left";
-  if (title) {
-    ctx.fillStyle = "#fff";
-    ctx.font = TDF(900, 19);
-    ctx.textBaseline = "middle";
-    ctx.fillText(title, x + 20, y + hh / 2);
-    const tw = ctx.measureText(title).width;
-    if (sub) {
-      ctx.fillStyle = "#EFE6FF";
-      ctx.font = TDF(700, 11.5);
-      ctx.fillText(sub, x + 30 + tw, y + hh / 2 + 2, w - tw - 50 - cw);
-    }
-    ctx.textBaseline = "alphabetic";
+}
+// Ozdoba przy końcu wstążki: obłoczek, a z niego dwa tulipany z listkami; d = -1 lewa strona, 1 prawa
+function uiSprig(x, y, d, s) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(d * s, s);
+  ctx.lineCap = "round";
+  const leaf = (lx, ly, a, l, c) => {
+    ctx.save();
+    ctx.translate(lx, ly);
+    ctx.rotate(a);
+    ctx.fillStyle = c;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.quadraticCurveTo(-4.2, -l * 0.5, 0, -l);
+    ctx.quadraticCurveTo(4.2, -l * 0.5, 0, 0);
+    ctx.fill();
+    ctx.restore();
+  };
+  const tulip = (bx, by, a, l, c1, c2, c3) => {
+    ctx.save();
+    ctx.translate(bx, by);
+    ctx.rotate(a);
+    ctx.strokeStyle = "#5FA878";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(0, -l);
+    ctx.stroke();
+    ctx.translate(0, -l);
+    // boczne płatki, potem środkowy
+    ctx.fillStyle = c2;
+    ctx.beginPath();
+    ctx.moveTo(0, 1.5);
+    ctx.bezierCurveTo(-7, 1, -6.5, -6, -5, -11);
+    ctx.quadraticCurveTo(-1.5, -8.5, 0, -5);
+    ctx.quadraticCurveTo(1.5, -8.5, 5, -11);
+    ctx.bezierCurveTo(6.5, -6, 7, 1, 0, 1.5);
+    ctx.fill();
+    ctx.fillStyle = c1;
+    ctx.beginPath();
+    ctx.moveTo(0, 1.5);
+    ctx.bezierCurveTo(-5.5, 0, -4, -7.5, 0, -11.5);
+    ctx.bezierCurveTo(4, -7.5, 5.5, 0, 0, 1.5);
+    ctx.fill();
+    ctx.fillStyle = c3;
+    ell(-1.3, -5.5, 0.9, 2.6, 0.15);
+    ctx.restore();
+  };
+  leaf(2, 2, 1.05, 18, "#5FA878");
+  tulip(5, 2, 0.72, 13, "#FFB59A", "#F2937F", "#FFD9C8");
+  leaf(0, 2, 0.05, 19, "#7CC092");
+  tulip(1, 2, 0.26, 19, "#F9A3BC", "#E57C9E", "#FFD3E0");
+  // obłoczek zakrywa łodyżki
+  ctx.fillStyle = "#BFD9F5";
+  circ(-5, 5.5, 5.5);
+  circ(2.5, 3.5, 7);
+  circ(10.5, 6, 5);
+  rr(-10.5, 5, 26, 7, 3.5);
+  ctx.fill();
+  ctx.fillStyle = "#F4FAFF";
+  circ(-5, 4, 5);
+  circ(2.5, 2, 6.5);
+  circ(10.5, 4.6, 4.5);
+  rr(-10, 3.6, 25, 5.6, 2.8);
+  ctx.fill();
+  ctx.restore();
+}
+// Wstążka z zagiętymi końcami i przeszyciem: cx – środek, y – góra, w×h – przód; sub – mniejszy napis pod spodem
+function uiRibbon(cx, y, w, h, title, sub, o) {
+  o = o || {};
+  const c = o.head || "#7E5FCB",
+    tail = o.deep || "#5F45A6",
+    fold = o.fold || "#46317F",
+    x = cx - w / 2,
+    t = 20, // ile końce wystają na boki
+    dy = 7;
+  for (const d of [-1, 1]) {
+    const e = d < 0 ? x : x + w;
+    ctx.fillStyle = tail;
+    ctx.beginPath();
+    ctx.moveTo(e - d * 14, y + dy);
+    ctx.lineTo(e + d * t, y + dy);
+    ctx.lineTo(e + d * (t - 9), y + dy + h / 2);
+    ctx.lineTo(e + d * t, y + dy + h);
+    ctx.lineTo(e - d * 14, y + dy + h);
+    ctx.fill();
+    ctx.fillStyle = fold;
+    ctx.beginPath();
+    ctx.moveTo(e, y + h - 3);
+    ctx.lineTo(e - d * 14, y + h + dy);
+    ctx.lineTo(e - d * 14, y + h - 3);
+    ctx.fill();
+    uiSprig(e + d * (t - 5), y + h * 0.42, d, o.s || 0.9);
   }
-  if (close) tdBtn(x + w - 45, y + hh / 2 - 16, 33, 29, "", close, { ico: "close" });
+  ctx.fillStyle = c;
+  rr(x, y, w, h, 7);
+  ctx.fill();
+  uiStitch(x + 3.5, y + 3.5, w - 7, h - 7, 4.5, "rgba(255,255,255,.5)");
+  ctx.fillStyle = "#fff";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.font = TDF(900, o.fs || 18);
+  ctx.fillText(title, cx, y + h / 2 + (sub ? -7 : 1), w - 16);
+  if (sub) {
+    ctx.fillStyle = "#EFE6FF";
+    ctx.font = TDF(700, 11.5);
+    ctx.fillText(sub, cx, y + h / 2 + 13, w - 16);
+  }
+  ctx.textBaseline = "alphabetic";
+}
+// Okienko: kremowa tabliczka z przeszyciem i wstążką z tytułem u góry; sub – mały napis pod wstążką, close – co robi krzyżyk.
+// Wstążka wystaje 9 px (ozdoby ok. 25 px) nad okienko; treść zaczyna się od ok. y + 50. Bez tytułu (zakładki w Danych) – bez wstążki.
+function uiWindow(x, y, w, h, title, sub, close, o) {
+  uiSlab(x, y, w, h, 22, { th: 5, line: 0 });
+  uiStitch(x + 6, y + 6, w - 12, h - 12, 16, "#D2C4EE");
+  if (title) {
+    ctx.font = TDF(900, 18);
+    uiRibbon(x + w / 2, y - 9, Math.max(116, ctx.measureText(title).width + 36), 33, title, "", o);
+    if (sub) {
+      ctx.fillStyle = TDUI.sub;
+      ctx.font = TDF(700, 11);
+      ctx.fillText(sub, x + w / 2, y + 44, w - 120);
+    }
+  }
+  ctx.textAlign = "left";
+  if (close) tdBtn(x + w - 46, y + 10, 32, 28, "", close, { soft: 1, ico: "close" });
 }
 // Przycisk. o: primary / violet / soft / on / off – kolor; ico – ikona przed napisem (nazwa z UI_ICO); fs – rozmiar napisu
 let UI_PRESS = { x: -99, y: -99, t: -9 }; // ostatnie dotknięcie: przycisk na chwilę się wciska
