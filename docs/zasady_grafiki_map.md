@@ -39,6 +39,7 @@ Budynek musi wyglądać na budynek (drzwi wyższe od stwora), kwiat na kwiat. Oz
 - Kolejność rysowania = od tyłu do przodu (mniejsze y wcześniej). Rośliny rosną z ciemniejszych rabat (`TP.bed`) o falistym brzegu, nie z gołej ziemi.
 - Ozdoba może odrobinę zajść na brzeg drogi, nigdy na jej środek, krąg, bramę, bazę ani inną ważną część ozdoby (drzwi, śmigi).
 - Trawa rzadko i delikatnie zachodzi na brzeg kamieni.
+- Duża budowla może częściowo zasłaniać niskie rośliny za sobą (np. tulipany za wiatrakiem) – to daje głębię.
 
 ## 6. Szczegółowość ozdób
 - Każda duża ozdoba jest **wieloelementowa**: podest (2 stopnie), bryła, dach lub zwieńczenie, oraz co najmniej 3–4 detale (okna, drzwi, balustrada, pnącze, girlanda, misa z kwiatami, cegły).
@@ -48,7 +49,7 @@ Budynek musi wyglądać na budynek (drzwi wyższe od stwora), kwiat na kwiat. Oz
 ## 7. Kolor
 - Ziemia i rośliny z jednej rodziny barw. Każda mapa ma swój styl w `TP_ST`: 1 – ciepła zieleń pierwotnej mapy 1 z błękitnym niebem i fioletową skałą (`laka`), 2 – mięta z niebieskofioletowym (`mieta`). Lawenda (`lawenda`) czeka na inną mapę. Gdy mapa ma starszą wersję, nowa zachowuje jej barwy trawy i nieba.
 - Budowle kremowe jak droga, dachy i kwiaty w jednym kolorze akcentu (mapa 1 – brzoskwinia, mapa 2 – róż).
-- **Kolor kręgów jest zarezerwowany:** żadna ozdoba stojąca na trawie go nie ma (mapy 1 i 2 – fioletowe; na lawendzie byłyby różowe).
+- **Kolor kręgów jest zarezerwowany:** żadna ozdoba stojąca na trawie go nie ma, także w cieniach białych kwiatów (mapy 1 i 2 – fioletowe; na lawendzie byłyby różowe).
 - Żółty tylko w drobnych środkach kwiatów, gałkach i strzałce zwrotnicy.
 
 ## 8. Droga mówi, co się dzieje (`TP_KOST`, 28t)

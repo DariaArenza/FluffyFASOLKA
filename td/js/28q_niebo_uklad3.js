@@ -11,12 +11,12 @@ const TP_ST = {
   },
   laka: {
     // mapa 1: ciepła zieleń, błękitne niebo i fioletowa skała jak w pierwotnej mapie; akcent brzoskwiniowy, kręgi fioletowe
-    near: ["#AFD070", "#A3C864"], g: "#ABCD6B", gL: "202,228,140", gD: "106,154,62", rim: "#D6EC9E", bed: ["#8DB752", "#79A648"], sh: "rgba(48,84,44,.27)",
+    near: ["#B0D17C", "#A4C86E"], g: "#AED07B", gL: "216,236,170", gD: "106,154,62", rim: "#D6EC9E", bed: ["#8DB752", "#79A648"], sh: "rgba(48,84,44,.27)",
     edge: ["#67923E", "#82AE4B"], earth: ["#6A65B0", "#8480C6", "#9C98D8"], road: "#86B04E",
     fol: [["#437C46", "#4E8A4B", "#5E9A52", "#70A95A"], ["#5A9A4A", "#69A950", "#80BB5C", "#9ACB6C"], ["#76B050", "#8CC25C", "#A6D26E", "#C4E48A"]],
     leaf: ["#5F9E4C", "#7DB85C", "#A2D073", "#457F45"], stem: ["#5F9A4E", "#8ABF66", "#437A44"], bark: ["#8A6480", "#A9839B", "#6C4C68"], bell: ["#F08FB6", "#FBB9D2", "#D46C98"],
     fl: "#FFFFFF", pal: { sky1: "#6DB8F2", sky2: "#8CCBF7", sky3: "#B4DFFB", pad: "#A594E4", padD: "#7263BC", padIn: "#C9BEF5" }, cl: ["#A5D3F6", "#C4E3FA", "#E0F1FD", "#FFFFFF"],
-    oz: { rf: "#F7B48F", rfL: "#FDD0B0", rfLL: "#FFE8D3", rfD: "#E08F74", rfDD: "#B96C68", puch: ["#DE8FB8", "#F3B2CF", "#FBD3E3", "#FFF1F6"], piw: [["#DE8872", "#F6AF90", "#FDD0B4", "#FFEBDB"], ["#D9BFD6", "#F3E1EC", "#FFF5FA", "#FFFFFF"]] },
+    oz: { rf: "#F7B48F", rfL: "#FDD0B0", rfLL: "#FFE8D3", rfD: "#E08F74", rfDD: "#B96C68", puch: ["#DF8C98", "#F6B1B3", "#FDD3CD", "#FFF1EA"], piw: [["#DE8872", "#F6AF90", "#FDD0B4", "#FFEBDB"], ["#DDC6A4", "#F4E4C9", "#FFF6E4", "#FFFFFF"]] },
   },
   lawenda: {
     // kręgi różowe (fiolet zginąłby na trawie), dlatego dachy i piwonie są brzoskwiniowe, nie różowe

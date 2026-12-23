@@ -14,8 +14,8 @@ const TP_M1 = {
     [[660, 420, 26], [676, 432, 18]],
   ],
   big: [
-    // 1. lewy dolny róg: wielki wiatrak – bohater mapy
-    ["krz", 4, 388, 1.6, 0], ["krz", 0, 446, 1.7, 0], ["krz", 60, 440, 1.3, 0], ["krz", 246, 480, 1.05, 0], ["krz", 112, 468, 1.1, 0], ["ozWiatrak", 172, 492, 1.28], ["krz", 40, 500, 1.6, 1], ["krz", 96, 512, 1.2, 1], ["krz", 254, 516, 1, 1],
+    // 1. lewy dolny róg: wielki wiatrak – bohater mapy; tulipany rosną za nim, więc wieża, śmigi i krzew mogą je zasłaniać
+    ["krz", 4, 388, 1.6, 0], ["krz", 0, 446, 1.7, 0], ["krz", 60, 440, 1.3, 0], ["ozTulipany", 172, 434, 1], ["krz", 246, 480, 1.05, 0], ["krz", 112, 468, 1.1, 0], ["ozWiatrak", 172, 492, 1.28], ["krz", 40, 500, 1.6, 1], ["krz", 96, 512, 1.2, 1], ["krz", 254, 516, 1, 1],
     ["ozPiwonie", 112, 527, 1.4, 1], ["krz", 62, 533, 0.95, 2], ["krz", 14, 536, 1.1, 2], ["ozPiwonie", 230, 531, 1.4, 0], ["krz", 284, 535, 0.8, 2], ["krz", 326, 538, 0.5, 2],
     // 2. prawy górny róg: balon na uwięzi
     ["krz", 958, 50, 1.7, 0], ["krz", 896, 30, 1.2, 0], ["krz", 968, 118, 1.5, 0], ["ozBalon", 914, 188, 0.94], ["krz", 968, 204, 1.2, 1], ["krz", 958, 236, 0.9, 2], ["ozPiwonie", 890, 216, 0.95, 1],
@@ -23,18 +23,16 @@ const TP_M1 = {
     ["krz", 0, 60, 1.6, 0], ["krz", 60, 34, 1.3, 0], ["krz", 118, 22, 0.8, 1], ["krz", 0, 130, 1.4, 1], ["ozDrzewo", 40, 176, 1.12], ["krz", 6, 194, 1, 2], ["ozPiwonie", 80, 188, 0.95, 0],
     // 4. prawy dolny róg: kamienny łuk w kwiatach, obok jedna kępa kryształów (z dala od myszki)
     ["krz", 962, 496, 1.3, 0], ["ozLuk", 818, 512, 1.16], ["ozKrysztaly", 926, 514, 1.1], ["krz", 956, 536, 0.95, 2], ["krz", 902, 537, 0.55, 2], ["krz", 728, 528, 0.85, 1], ["ozPiwonie", 766, 533, 1.15, 1], ["krz", 698, 534, 0.55, 2], ["krz", 872, 538, 0.5, 2],
-    // górny brzeg: dwa odcinki płotka z girlandą, krzewy coraz niższe ku środkowi, między nimi polana ze stokrotkami
-    ["ozPlotek", 238, 42, 1, 7], ["krz", 346, 42, 0.95, 1], ["krz", 388, 42, 0.6, 2], ["krz", 146, 42, 0.7, 2],
-    ["ozPlotek", 700, 42, 1, 8], ["krz", 580, 42, 0.95, 1], ["krz", 540, 42, 0.6, 2], ["krz", 822, 40, 0.85, 1],
-    // łąka przy wiatraku: grządka tulipanów w łukach wokół niego
-    ["ozTulipany", 172, 434, 1],
+    // górny brzeg: dwa nierówne odcinki płotka z girlandą, krzewy coraz niższe ku środkowi, między nimi polana ze stokrotkami
+    ["ozPlotek", 212, 42, 1, 4], ["krz", 284, 42, 1, 1], ["krz", 326, 43, 0.55, 2], ["krz", 146, 42, 0.7, 2],
+    ["ozPlotek", 680, 42, 1, 10], ["krz", 540, 43, 0.75, 2], ["krz", 822, 40, 0.85, 1],
     // wiatraczki na obu końcach płyt wiatru
     ["ozWiatraczek", 630, 211, 1], ["ozWiatraczek", 742, 211, 0.86],
     // środek: małe echo kryształów w zakolu drogi, latarenki parami przy bramie i bazie
     ["ozKrysztaly", 662, 424, 0.72],
     ["ozLatarnia", 92, 242, 0.92], ["ozLatarnia", 92, 336, 0.92], ["ozLatarnia", 746, 357, 0.92], ["ozLatarnia", 746, 450, 0.92],
   ],
-  small: [[466, 44, 11, 1], [500, 158, 9, -1], [446, 294, 9, 1], [852, 300, 9, 1], [446, 514, 11, 1]], // pięć większych kępek stokrotek
+  small: [[432, 44, 11, 1], [500, 158, 9, -1], [446, 294, 9, 1], [852, 300, 9, 1], [446, 514, 11, 1]], // pięć większych kępek stokrotek
   stones: [[262, 306, 0.9], [560, 518, 0.8]],
 };
 const TD_MAPA1N = Object.assign({}, TD_LEVELS[0], {

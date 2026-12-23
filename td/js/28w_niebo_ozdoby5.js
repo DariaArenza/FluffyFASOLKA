@@ -144,8 +144,8 @@ function ozTulipan(x, y, q, l, c) {
     ctx.fillStyle = c[3]; ell(-1.3, -17, 0.9, 2.6);
   });
 }
-// Grządka: trzy łuki tulipanów wokół wiatraka; (0,0) = środek łuków. Rząd: [promień, kąt od, kąt do, ile, barwa]
-const OZ_GRZADKA = [[97, -0.72, 0.02, 7, 0], [118, -0.76, -0.0, 8, 1], [139, -0.68, -0.1, 8, 0]];
+// Grządka: cztery łuki tulipanów wokół wiatraka; (0,0) = środek łuków. Rząd: [promień, kąt od, kąt do, ile, barwa]
+const OZ_GRZADKA = [[76, -1.15, 0.02, 7, 1], [97, -0.98, 0.02, 8, 0], [118, -0.86, 0, 8, 1], [139, -0.7, -0.1, 8, 0]];
 function ozTulipany() {
   const at = (r, a) => [Math.cos(a) * r, Math.sin(a) * r];
   for (const [c, w, d] of [[TS.sh, 30, 4], [TS.bed[0], 29, 0], [TS.bed[1], 11, 0]]) for (const [r, a, b] of OZ_GRZADKA) { ozLinia(c, w, () => { for (let i = 0; i <= 12; i++) { const [x, y] = at(r, a + ((b - a) * i) / 12); ctx.lineTo(x, y + d); } }); }
