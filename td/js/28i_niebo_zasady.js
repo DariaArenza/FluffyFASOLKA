@@ -1,5 +1,5 @@
 // 28i_niebo_zasady.js — Little Bean Defense: Zasady gry jako książeczka ze stronami (krok 5, 22.12.2026).
-// Otwiera ją przycisk „?” w prawym górnym rogu (w grze – tdHUD w 26c, na ekranie wyboru map – drawTD w 26c).
+// Otwiera ją przycisk „Zasady gry” w okienku Menu (29d).
 // Otwarta książeczka zatrzymuje grę (updateTD w 25b) i przejmuje dotyk (zeruje TDui, więc przyciski pod nią nie działają).
 // Strzałki ←/→ zmieniają stronę, Escape zamyka (tdKey w 27).
 const TD_RULES = { open: false, p: 0 };
@@ -12,7 +12,7 @@ const TD_RULES_PAGES = [
       ["❤", "Każdy stwór, który dojdzie do bazy, zabiera życie. Gdy skończą się życia – przegrana."],
       ["▶", "W przerwie budujesz wieże. Gdy jesteś gotowa, dotknij „▶ Fala” – przyjdzie kolejna fala."],
       ["🏆", "Przetrwaj wszystkie fale, a mapa jest wygrana i otwiera się następna."],
-      ["i", "„i” u góry pokazuje dokładne dane stworów i wież, a nuta i głośnik włączają muzykę i dźwięki."],
+      ["☰", "„Menu” u góry zatrzymuje grę: włączysz tam muzykę i dźwięki, zobaczysz dokładne dane i wrócisz do wyboru mapy."],
     ],
   },
   {
@@ -81,22 +81,6 @@ function tdRulesPage(d) {
   const n = TD_RULES_PAGES.length;
   TD_RULES.p = Math.max(0, Math.min(n - 1, TD_RULES.p + d));
   tdSfx("tap");
-}
-// okrągły przycisk „?” (prawy górny róg)
-function tdRulesBtn() {
-  const x = VW - 28,
-    y = 26;
-  ctx.fillStyle = TDUI.shadow;
-  circ(x, y + 2.5, 17);
-  ctx.fillStyle = TDUI.card;
-  circ(x, y, 17);
-  ctx.fillStyle = TDUI.violet;
-  ctx.font = TDF(900, 18);
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText("?", x, y + 1);
-  ctx.textBaseline = "alphabetic";
-  TDui.push({ x: x - 20, y: y - 20, w: 40, h: 40, fn: tdRulesOpen });
 }
 function tdRulesKey(k) {
   if (k === "Escape" || k === "KeyP") tdRulesClose();

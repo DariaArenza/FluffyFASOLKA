@@ -1,5 +1,5 @@
-// 29_niebo_dzwiek.js — Little Bean Defense: silnik dźwięku (lbdAudio, noteAt, noiseHit), odgłosy gry (tdSfx) i przyciski
-// muzyki i dźwięków w górnym pasku (tdSndBtns). Muzyka – 29b_niebo_muzyka.js.
+// 29_niebo_dzwiek.js — Little Bean Defense: silnik dźwięku (lbdAudio, noteAt, noiseHit) i odgłosy gry (tdSfx).
+// Muzyka – 29b_niebo_muzyka.js, przełączniki muzyki i dźwięków – w Menu (29d).
 // Wybór gracza zapisany w "lbd_mus" i "lbd_sfx" ("0" = wyłączone). Dźwięk rusza po pierwszym dotknięciu (wymóg przeglądarek).
 let AC = null,
   sfxBus = null,
@@ -236,71 +236,3 @@ const SFX = {
   ready: (n) => (n(1568, 0.25, 0.018), n(2093, 0.3, 0.013, "sine", 0, 0.07)),
   fast: (n) => n(TD.speed > 1 ? 260 * TD.speed : 780, 0.1, 0.03, "sine", TD.speed > 1 ? 520 * TD.speed : 390),
 };
-
-// ---------- przyciski w górnym pasku ----------
-// Okrągły przycisk w prawym górnym rogu (jak „?” – 28i); slot 1 = tuż na lewo od „?”
-function tdRoundBtn(slot, on, draw, fn) {
-  const x = VW - 28 - 38 * slot,
-    y = 26;
-  ctx.fillStyle = TDUI.shadow;
-  circ(x, y + 2.5, 17);
-  ctx.fillStyle = TDUI.card;
-  circ(x, y, 17);
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.fillStyle = ctx.strokeStyle = on ? TDUI.violet : "#B9B0D0";
-  ctx.lineWidth = 2;
-  ctx.lineCap = ctx.lineJoin = "round";
-  draw();
-  if (!on) {
-    // przekreślenie = wyłączone
-    ctx.strokeStyle = TDUI.warn;
-    ctx.lineWidth = 2.4;
-    ctx.beginPath();
-    ctx.moveTo(-8, 8);
-    ctx.lineTo(8, -8);
-    ctx.stroke();
-  }
-  ctx.restore();
-  TDui.push({ x: x - 19, y: y - 20, w: 38, h: 40, fn });
-}
-function tdSndBtns() {
-  tdRoundBtn(
-    1,
-    !musOff,
-    () => {
-      // nuta
-      ell(-4.5, 6, 3.6, 2.8, -0.3);
-      ell(5, 4, 3.6, 2.8, -0.3);
-      ctx.beginPath();
-      ctx.moveTo(-1.8, 5.5);
-      ctx.lineTo(-1.8, -6);
-      ctx.lineTo(7.6, -8);
-      ctx.lineTo(7.6, 3.5);
-      ctx.stroke();
-    },
-    () => lbdAudioSet("mus")
-  );
-  tdRoundBtn(
-    2,
-    !sfxOff,
-    () => {
-      // głośnik
-      ctx.beginPath();
-      ctx.moveTo(-9, -3);
-      ctx.lineTo(-5, -3);
-      ctx.lineTo(0, -7.5);
-      ctx.lineTo(0, 7.5);
-      ctx.lineTo(-5, 3);
-      ctx.lineTo(-9, 3);
-      ctx.closePath();
-      ctx.fill();
-      for (const r of [4.5, 8.5]) {
-        ctx.beginPath();
-        ctx.arc(1, 0, r, -0.8, 0.8);
-        ctx.stroke();
-      }
-    },
-    () => lbdAudioSet("sfx")
-  );
-}

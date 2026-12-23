@@ -55,6 +55,7 @@ const TD_MAPA2 = (() => {
     w: 960,
     h: 540,
     look: "sky",
+    song: 1, // melodia (LBD_SONGS w 29b); 1–3 to propozycje, wybiera użytkowniczka
     thumb: [112, 140, 232], // wycinek mapy na karcie wyboru: szklarnia [środek x, y, bok]
     diff: 2,
     waves: 20,

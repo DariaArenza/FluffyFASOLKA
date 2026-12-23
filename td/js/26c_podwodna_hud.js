@@ -169,7 +169,7 @@ function tdKillBadge(w) {
 function tdBtn(x, y, w, h, label, fn, o) {
   o = o || {};
   const rad = Math.min(h / 2, 16),
-    fill = o.off ? "rgba(255,253,248,.55)" : o.primary ? TDUI.acc : o.violet ? TDUI.violet : o.on ? "#FFF1C2" : TDUI.card,
+    fill = o.off ? "rgba(255,253,248,.55)" : o.primary ? TDUI.acc : o.violet ? TDUI.violet : o.on ? "#FFF1C2" : o.soft ? "#EDE5FA" : TDUI.card,
     edge = o.off ? "rgba(67,63,122,.12)" : o.primary ? TDUI.accD : o.violet ? TDUI.violetD : TDUI.shadow;
   ctx.fillStyle = edge;
   rr(x, y + 2.5, w, h, rad);
@@ -258,9 +258,7 @@ function tdHUD() {
   tdChip(78, 10, 76, "coin", String(TD.coins));
   // licznik energii jest przyciskiem: „+” otwiera wymianę monet na ◆ (tdSwapEn w 25b)
   tdChip(160, 10, 100, "en", TD.en + "/" + TD_EN_MAX);
-  tdRulesBtn(); // „?” – Zasady gry (28i)
-  tdSndBtns(); // muzyka i dźwięki (29)
-  tdDataBtn(); // „i” – Dokładne dane (29c)
+  tdMenuBtn(); // „Menu”: dźwięk, zasady, dane, wyjście (29d)
   if (TD.mode === "build" || TD.mode === "wave") {
     const can = TD.en < TD_EN_MAX && TD.coins >= tdSwapCost();
     // mało ◆, a monet dużo – „+” delikatnie świeci, żeby było widać wymianę (przy „Mniej ruchu” bez pulsowania)
@@ -278,9 +276,9 @@ function tdHUD() {
   // pasek zdrowia bossa (Burzowy wieloryb), gdy jest na mapie
   const boss = TD.enemies.find((e) => TD_EN[e.t].boss && e.hp > 0);
   if (boss) {
-    // w wolnym miejscu górnego paska, między ◆ a „?” – nie zasłania mapy
+    // w wolnym miejscu górnego paska, między ◆ a „Menu” – nie zasłania mapy
     const bx = 270,
-      bw = Math.min(VW - 170 - bx, 340),
+      bw = Math.min(VW - 106 - bx, 340),
       by = 14;
     ctx.fillStyle = TDUI.chip;
     rr(bx, by, bw, 22, 11);
@@ -304,18 +302,17 @@ function tdHUD() {
   // dolny pasek – małe pigułki w rogach, środek mapy wolny (7.12.2026)
   const y = VH - 42,
     bob = CALM ? 0 : 1;
-  tdBtn(8, y, 56, 32, TD.back > 0 ? "Na pewno?" : "Mapy", () => (TD.back > 0 ? tdToSelect() : (TD.back = 2.5)), { fs: TD.back > 0 ? 10 : 12 });
   ctx.fillStyle = TDUI.chip;
-  rr(70, y, 116, 32, 16);
+  rr(8, y, 116, 32, 16);
   ctx.fill();
-  tdIco("cloud", 86, y + 16, 1);
+  tdIco("cloud", 24, y + 16, 1);
   ctx.textAlign = "left";
   ctx.fillStyle = C.ink;
   ctx.font = TDF(700, 12);
-  ctx.fillText(`Fala ${TD.wave}/${TD.L.waves}`, 98, y + 14);
+  ctx.fillText(`Fala ${TD.wave}/${TD.L.waves}`, 36, y + 14);
   ctx.fillStyle = TDUI.sub;
   ctx.font = TDF(600, 9.5);
-  ctx.fillText(TD.mode === "wave" ? `wrogów: ${TD.enemies.length + TD.queue.length}` : "przerwa", 98, y + 26);
+  ctx.fillText(TD.mode === "wave" ? `wrogów: ${TD.enemies.length + TD.queue.length}` : "przerwa", 36, y + 26);
   tdBtn(VW - 154, y, 40, 32, "x" + TD.speed, () => ((TD.speed = TD.speed === 1 ? 2 : TD.speed === 2 ? 4 : 1), tdSfx("fast")), { on: TD.speed > 1, fs: 12 });
   if (TD.mode === "build") tdBtn(VW - 108, y - bob + bob * Math.sin(5 * T), 100, 32, "▶ Fala " + (TD.wave + 1), tdStartWave, { primary: 1, fs: 12 });
   // w czasie fali: moc myszki (obłok zatrzymuje wszystkich wrogów, raz na falę)
@@ -352,7 +349,7 @@ function tdPreviewCalc() {
     TD.preview = { w: TD.wave, th: wv.theme, n: wv.length, list: TD_EORD.filter((t) => n[t]).map((t) => [t, n[t]]) };
   }
 }
-// Okrągły przycisk z lunetą nad przyciskiem „Mapy”: dotknięcie pokazuje / chowa zapowiedź następnej fali.
+// Okrągły przycisk z lunetą nad licznikiem fali: dotknięcie pokazuje / chowa zapowiedź następnej fali.
 // Plakietka = ile stworów nadejdzie; czerwony „!” przy fali specjalnej albo bossie.
 function tdWavePreviewBtn(barY) {
   tdPreviewCalc();
@@ -572,7 +569,7 @@ function drawTD() {
   TDui = [];
   const f = tdTf();
   tdBG();
-  if (!TD.L) return void (tdDrawSelect(), tdRulesBtn(), tdSndBtns(), tdRulesDraw(), tdDataDraw()); // „?” i Zasady gry (28i)
+  if (!TD.L) return void (tdDrawSelect(), tdMenuBtn(), tdPauseDraw(), tdRulesDraw(), tdDataDraw());
   tdStatic(f);
   ctx.save();
   ctx.translate(f.mx, f.my);
@@ -586,6 +583,7 @@ function drawTD() {
   tdVendUI(); // dymek i przycisk „Dobij targu” (56)
   tdMenuDraw(f);
   if (TD.mode === "win" || TD.mode === "lose") tdDrawEnd();
+  tdPauseDraw(); // okienko Menu (29d)
   tdRulesDraw(); // Zasady gry nad wszystkim (28i)
   tdDataDraw(); // Dokładne dane (29c)
 }
