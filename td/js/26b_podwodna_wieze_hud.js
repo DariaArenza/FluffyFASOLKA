@@ -77,6 +77,19 @@ function tdStar(x, y, r) {
   ctx.closePath();
   ctx.fill();
 }
+// Stwór na mapie: w widoku 3/4 większy (droga jest szersza), Kryształowy ptak najbardziej – ma pancerz i nie może się mylić z latawcem.
+// Skaluje się od punktu na drodze; tylko rysunek, prędkość i trafienia bez zmian.
+const TD_TOP_EN = { lat: 1.15, chm: 1.15, kpt: 1.38, por: 1.15, duch: 1.15, boss: 1.15 };
+const tdEnK = (t) => (skyIsTop() ? TD_TOP_EN[t] : 1);
+function tdEnemyMap(e) {
+  const k = tdEnK(e.t), y = e.y + tdLift(e.t);
+  ctx.save();
+  ctx.translate(e.x, y);
+  ctx.scale(k, k);
+  ctx.translate(-e.x, -y);
+  tdEnemy(e);
+  ctx.restore();
+}
 const TD_HPBAR = 1.3; // ile s po trafieniu widać pasek zdrowia zwykłego stwora
 // Stwór: cień na drodze, rysunek z 28k (SKY_EN), znaki stanu (podmuch, spowolnienie, mgła, obłok myszki), pasek zdrowia
 function tdEnemy(e) {

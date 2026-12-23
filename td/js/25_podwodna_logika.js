@@ -141,6 +141,15 @@ function tdText(x, y, s, color) {
   TD.txt.push({ x, y, s, c: color || "#FFE79A", t: 0 });
 }
 
+// Napis „+monety”: kolejne w pobliżu, w krótkim czasie, dodają się do jednego („+16” zamiast ośmiu „+2”)
+function tdGoldText(x, y, n) {
+  const o = TD.txt.find((t) => t.gold && t.age < 1.2 && t.t < 0.6 && Math.hypot(t.x - x, t.y - y) < 60);
+  if (!o) return void TD.txt.push({ x, y, s: "+" + n, c: "#FFE07A", t: 0, gold: n, age: 0 });
+  o.gold += n;
+  o.s = "+" + o.gold;
+  o.t = 0;
+}
+
 // ---------- fale i wrogowie ----------
 // mul – mnożnik zdrowia (słabsi dodatkowi bossowie, TD_BOSS_WEAK)
 function tdSpawn(type, mul) {
@@ -224,8 +233,8 @@ function tdHit(e, dmg, pierce, quiet, src) {
   TD.coins += gold;
   tdCoinFly(e.x, e.y, gold);
   qEvt("kill", 1);
-  tdText(e.x, e.y - 14, "+" + gold, "#FFE07A");
-  tdFx(e.x, e.y, boss ? "#C9B6F2" : "#DFF6FF", boss ? 26 : 9, true);
+  tdGoldText(e.x, e.y - 14, gold);
+  TD.rings.push({ k: "pop", t0: e.t, x: e.x, y: e.y - (def.fly || 0), s: tdEnK(e.t), t: 0, max: POP_MAX[e.t] }); // znika po swojemu (28z)
   tdSfx(boss ? "bossdie" : "pop");
   TD.joy = Math.max(TD.joy, boss ? 2.5 : 0.5);
   if (boss) tdMsg(def.n + " pokonany!", 2.5);
