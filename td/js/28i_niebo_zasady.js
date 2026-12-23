@@ -50,9 +50,10 @@ const TD_RULES_PAGES = [
   {
     t: "Droga",
     rows: [
-      [">>>", "Wiatr – na niebieskich płytach ze strzałkami stwory idą szybciej."],
+      [">>>", "Wiatr – na błękitnych płytach stwory idą szybciej."],
       ["☁", "Gęsta chmura – w niej stwory idą wolniej (oprócz Kryształowego ptaka)."],
       ["💧", "Wodospad – stwory szybko zjeżdżają nim na niższą drogę."],
+      ["⇄", "Zwrotnica (mapa 2) – dotknij jej, aby puścić stwory drugą drogą. W czasie fali działa co kilka sekund."],
       ["◎", "Wieże sięgają tylko w swoim zasięgu – stawiaj je tam, gdzie droga zawraca i przechodzi blisko."],
     ],
   },

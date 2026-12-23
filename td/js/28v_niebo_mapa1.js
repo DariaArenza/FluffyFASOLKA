@@ -1,6 +1,6 @@
 // 28v_niebo_mapa1.js — Little Bean Defense, nowa mapa 1 „Wietrzna łąka” (stara nazywała się „Podniebne wyspy”) w widoku 3/4 (jedno duże pole, styl laka – zieleń pierwotnej mapy 1): układ, trasa, kręgi.
-// Na razie pod adresem td/index.html?nowa1 – testerzy widzą starą mapę 1 (24b). Starej nie kasować: po balansie nowej zostaje pod ?stara1.
-// Opis pól układu – w 28q (TP_M2); zasady wyglądu – docs/zasady_grafiki_map.md. Fale, monety i zdrowie na razie jak w starej mapie.
+// Mapa domyślna od lbd-0.9.29. Stara mapa 1 (24b) jest ukryta, nie skasowana: działa pod adresem td/index.html?stara1.
+// Opis pól układu – w 28q (TP_M2); zasady wyglądu – docs/zasady_grafiki_map.md. Fale i monety jak w starej mapie, zdrowie stworów (hpMul) własne.
 const TP_M1 = {
   rim: [[-70, 330], [-70, 200], [-20, 92], [10, 40], [56, 16], [150, 14], [290, 4], [430, 16], [580, 6], [720, 16], [830, 8], [930, 16], [986, 40], [1012, 100], [1032, 210], [1026, 330], [1010, 400], [1014, 470], [966, 530], [840, 538], [690, 532], [540, 542], [400, 536], [240, 546], [100, 542], [-70, 552]],
   kask: [106, 203, 796, 146],
@@ -36,7 +36,9 @@ const TP_M1 = {
   stones: [[262, 306, 0.9], [560, 518, 0.8]],
 };
 const TD_MAPA1N = Object.assign({}, TD_LEVELS[0], {
+  id: "laka1",
   name: "Wietrzna łąka",
+  hpMul: 1.75, // symulacja 23.12.2026: przeciętny gracz wygrywa każdą obroną z wieżami strzelającymi, początkujący zwykle też
   // Ten sam przebieg co w starej mapie: wejście z lewej, zawijas, wodospad, wiatr, gęsta chmura, drugi zawijas, baza po prawej.
   A: tpWygnij(skyPath([[30, 280], [130, 280, ""], [130, 88, ""], [230, 88, ""], ["loop", 44, 46, -1, ""], [830, 88, ""], [830, 205, "b"], [830, 240, ""], [780, 240, ""], [610, 240, "+"], [560, 240, ""], [450, 240, "-"], [400, 240, ""], [400, 468, ""], [520, 468, ""], ["loop", 44, 46, 1, ""], [700, 468, ""], [700, 392, ""], [880, 392, ""]])),
   gate: [30, 280],
@@ -45,4 +47,4 @@ const TD_MAPA1N = Object.assign({}, TD_LEVELS[0], {
   pads: [skyLoopHole([230, 88], [1, 0], 44, 46, -1), skyLoopHole([520, 468], [1, 0], 44, 46, 1), [181, 172], [430, 166], [570, 166], [705, 166], [338, 320], [338, 446], [460, 366], [690, 322], [790, 318]],
   sky: { top: 1, deco: [], tp: TP_M1, styl: "laka", pal: {}, isles: [], small: [] },
 });
-if (/[?&]nowa1\b/.test(location.search)) TD_LEVELS[0] = TD_MAPA1N;
+if (!/[?&]stara1\b/.test(location.search)) TD_LEVELS[0] = TD_MAPA1N;

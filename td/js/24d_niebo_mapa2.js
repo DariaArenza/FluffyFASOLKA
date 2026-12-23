@@ -1,8 +1,8 @@
-// 24d_niebo_mapa2.js — Little Bean Defense, mapa 2 ze zwrotnicą (w budowie, krok 6 w docs/td_podniebne_krolestwo.md).
-// Ładuje się przed 24b (TD_LEVELS dokłada ją na końcu). Testerzy jej nie widzą: jest na liście tylko pod adresem td/index.html?mapa2.
+// 24d_niebo_mapa2.js — Little Bean Defense, mapa 2 ze zwrotnicą (krok 6 w docs/td_podniebne_krolestwo.md).
+// Ładuje się przed 24b (TD_LEVELS dokłada ją na końcu). Otwiera się po wygraniu mapy 1.
+// Trasę, kręgi i wygląd podmienia 28q (widok 3/4); trasa i sky poniżej to dawny widok z boku, już nieużywany.
 // Wygląd: wyspy na obłokach z różową trawą (28l), niebo o zachodzie, tło w kodzie (28n), ozdoby-dmuchawce (28m, rozstawienie: sky.deco).
 // Dwie trasy: A – góra (krótsza, z wiatrem), B – dół (dłuższa). Wspólny początek do rozwidlenia i wspólny koniec od złączenia.
-const TD_TEST2 = /[?&]mapa2\b/.test(location.search);
 const TD_MAPA2 = (() => {
   const start = [
       [930, 215],
@@ -22,7 +22,6 @@ const TD_MAPA2 = (() => {
     isle = (list) => ({ g: list.map((e) => ["e", ...e]) });
   return {
     id: "niebo2",
-    test: 1, // w budowie: od razu odblokowana
     name: "Ogród dmuchawców",
     sub: "Średnia · zwrotnica i dwie drogi, 20 fal",
     w: 960,
@@ -31,10 +30,10 @@ const TD_MAPA2 = (() => {
     thumb: [0.113, 0.52, 0.45],
     diff: 2,
     waves: 20,
-    hpMul: 1.4, // symulacja 23.12.2026: jedna droga ledwo wystarcza, mądre przestawianie zwrotnicy wygrywa
+    hpMul: 1.5, // symulacja 23.12.2026 (widok 3/4): sama jedna droga zwykle przegrywa, przestawianie zwrotnicy wygrywa
     hpq: 0.035,
     bossMul: 0.6,
-    coins: 200,
+    coins: 280, // dwie drogi do obsadzenia; przy 200 zdarzały się porażki już w 5. fali
     lives: 20,
     perWave: 1,
     winBonus: 5,
