@@ -18,16 +18,14 @@ function tdTowerStats(k, lv) {
 // Pozycje n przycisków na łuku nad (albo pod, przy górnej krawędzi) kręgiem; cały łuk przesuwa się, żeby zmieścić się na ekranie
 function tdArc(x, y, n) {
   const V = tdView(), // widoczny wycinek mapy (kamera)
-    flip = y - V.y0 < (n > 4 ? 150 : 110) ? -1 : 1,
-    rad = n > 4 ? 60 : n > 3 ? 50 : 46,
-    angles = { 1: [-90], 2: [-125, -55], 3: [-150, -90, -30], 4: [-160, -113, -67, -20], 5: [-174, -132, -90, -48, -6] }[Math.min(n, 4)],
-    // więcej niż 4 przyciski (menu budowy): wewnętrzny łuk 4 przycisków i zewnętrzny z resztą
-    outer = n > 4 ? { 1: [-90], 2: [-120, -60], 3: [-140, -90, -40], 4: [-152, -114, -66, -28] }[n - 4] : [];
-  const at = (deg, r) => {
+    flip = y - V.y0 < (n > 4 ? 143 : 110) ? -1 : 1,
+    // menu budowy (5 wież): jeden szeroki łuk, żeby wieże i ceny nie zachodziły na siebie
+    rad = n > 4 ? 70 : n > 3 ? 50 : 46,
+    angles = { 1: [-90], 2: [-125, -55], 3: [-150, -90, -30], 4: [-160, -113, -67, -20], 5: [-180, -135, -90, -45, 0] }[n];
+  const pos = angles.map((deg) => {
     const a = (deg * Math.PI) / 180;
-    return [x + r * Math.cos(a), Math.max(V.y0 + 40, Math.min(V.y1 - 64, y - 10 + r * Math.sin(a) * flip))];
-  };
-  const pos = [...angles.map((d) => at(d, n > 4 ? 50 : rad)), ...outer.map((d) => at(d, 98))];
+    return [x + rad * Math.cos(a), Math.max(V.y0 + 40, Math.min(V.y1 - 64, y - 10 + rad * Math.sin(a) * flip))];
+  });
   const lo = Math.min(...pos.map((p) => p[0])),
     hi = Math.max(...pos.map((p) => p[0])),
     shift = lo < V.x0 + 22 ? V.x0 + 22 - lo : hi > V.x1 - 22 ? V.x1 - 22 - hi : 0;
@@ -53,7 +51,7 @@ function tdOpen(kind, x, y, ref, quiet) {
         fn: () => tdBuild(x, y, id),
       };
     });
-    m.info = { t: "Kamienny krąg", x: "Wybierz wieżę. Dotknij jej jeszcze raz albo przycisku, aby zbudować." };
+    m.info = { t: "Kamienny krąg", x: "Dotknij wieży, żeby zobaczyć opis." };
   } else if (kind === "tower") {
     const w = ref,
       t = TD_TOWERS[w.k],

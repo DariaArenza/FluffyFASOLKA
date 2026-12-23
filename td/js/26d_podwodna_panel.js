@@ -1,5 +1,5 @@
-// 26d_podwodna_panel.js — Little Bean Defense, część 4: chmurka z opisem nad dolnym paskiem (tdInfoPanel):
-// ikonki statystyk wieży (tdChips), porównanie przy ulepszaniu (stara → nowa wartość), wstążka ⭐ z następną umiejętnością,
+// 26d_podwodna_panel.js — Little Bean Defense, część 4: mała karta z opisem obok kręgu (tdInfoPanel, miejsce: tdPanelPos):
+// ikonki statystyk wieży (tdChips), porównanie przy ulepszaniu (stara → nowa wartość), złota ramka ⭐ z następną umiejętnością,
 // plakietka pokonanych stworów przy tytule i rozwijanie pełnego opisu dotknięciem chmurki (m.more)
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 const tdNum = (x) => String(+(+x).toFixed(2)).replace(".", ",");
@@ -92,28 +92,44 @@ function tdFitLine(text, maxW, fs, min, weight) {
   while (text.length > 1 && ctx.measureText(text + "…").width > maxW) text = text.slice(0, -1);
   return text.trimEnd() + "…";
 }
-// Chmurka z opisem nad dolnym paskiem. info: {t, x} albo dla wieży {t, k, lv, up, kills}
+// Miejsce na kartę w×h: obok menu (kręgu z przyciskami), po stronie z większą ilością wolnego miejsca – nigdy na wieżach do wyboru.
+function tdPanelPos(m, w, h) {
+  const top = 48,
+    bot = VH - 50,
+    clampY = (y) => Math.max(top, Math.min(bot - h, y));
+  if (m.kind === "swap") return [160, top]; // wymiana ◆: pod licznikiem energii
+  const f = tdTf(),
+    X = [f.mx + m.x * f.sc - 30, f.mx + m.x * f.sc + 30],
+    Y = [f.my + m.y * f.sc - 50, f.my + m.y * f.sc + 16];
+  for (const o of m.opts) {
+    if (o.hidden) continue;
+    const x = f.mx + o.x * f.sc,
+      y = f.my + o.y * f.sc;
+    X.push(x - 23, x + 23);
+    Y.push(y - 21, y + 28);
+  }
+  const x0 = Math.min(...X) - 8,
+    x1 = Math.max(...X) + 8,
+    right = VW - 8 - x1 >= x0 - 8;
+  return [Math.max(8, Math.min(VW - 8 - w, right ? x1 : x0 - w)), clampY((Math.min(...Y) + Math.max(...Y)) / 2 - h / 2)];
+}
+// Mała karta z opisem obok kręgu (23.12.2026, wcześniej pasek na całą szerokość zasłaniał mapę).
+// info: {t, x} albo dla wieży {t, k, lv, up, kills}
 function tdInfoPanel(m, opt) {
   const info = opt ? opt.info : m.info,
     tower = info.k !== undefined,
     act = opt && opt.act,
-    btnW = 108,
-    x = 8,
-    w = VW - 16,
-    x0 = 20,
-    cw = w - 24 - (act ? btnW + 14 : 0),
-    bottom = VH - 48 - 8;
+    hint = !tower && !act, // sama podpowiedź – węższa
+    w = tower && m.more && VW > 740 ? 256 : hint ? 164 : 206,
+    pad = 11,
+    cw = w - 2 * pad;
   // --- układ treści (najpierw liczymy wysokość) ---
-  let chips = [],
-    rows = [],
-    body = [],
-    expandable = tower;
+  const rows = [];
   if (tower) {
-    chips = tdChips(info.k, info.lv);
     const old = info.up ? tdChips(info.k, info.lv - 1) : null;
     let row = [],
       rw = 0;
-    for (const c of chips) {
+    for (const c of tdChips(info.k, info.lv)) {
       const prev = old ? old.find((o) => o.id === c.id) || null : undefined,
         cwid = tdChipW(c, prev);
       if (prev && prev.v === c.v) continue; // przy ulepszaniu tylko to, co się zmienia
@@ -122,66 +138,55 @@ function tdInfoPanel(m, opt) {
         row = [];
         rw = 0;
       }
-      row.push([c, prev, cwid]);
+      row.push([c, prev]);
       rw += cwid + 4;
     }
     if (row.length) rows.push(row);
   }
-  if (m.more) {
-    ctx.font = TDF(600, 11);
-    const paras = tower ? tdTowerFull(info.k, info.lv) : [info.x];
-    paras.forEach((p, i) => body.push(...tdWrap(p, cw).map((l, j) => ({ l, gap: i > 0 && j === 0 }))));
-  } else if (!tower) {
-    ctx.font = TDF(600, 11);
-    if (tdWrap(info.x, cw).length > 3) expandable = 1;
-  }
-  let h;
-  const skill = tower ? tdNextSkill(info.k, info.lv, info.up) : "",
-    tOff = skill && !m.more ? 20 : 18;
-  if (tower) h = tOff + 6 + rows.length * 19 + (m.more ? body.length * 13.5 + body.filter((b) => b.gap).length * 4 + 10 : 3);
-  else h = m.more ? 34 + body.length * 13 + 6 : 72;
-  h = Math.max(tower ? 52 : 72, h);
-  const y = bottom - h;
-  // --- chmurka ---
+  const body = [];
+  ctx.font = TDF(600, 10.5);
+  if (!tower || m.more) (tower ? tdTowerFull(info.k, info.lv) : [info.x]).forEach((p, i) => body.push(...tdWrap(p, cw).map((l, j) => ({ l, gap: i > 0 && j === 0 }))));
+  const skill = tower && !m.more ? tdNextSkill(info.k, info.lv, info.up) : "";
+  ctx.font = TDF(700, 9.5);
+  const skillL = skill ? tdWrap("⭐ " + skill, cw - 12) : [],
+    bodyH = body.length ? body.length * 13 + body.filter((b) => b.gap).length * 4 + 4 : 0,
+    h = 24 + rows.length * 19 + bodyH + (skill ? skillL.length * 12 + 10 : 0) + (act ? 36 : 0) + 7,
+    [x, y] = tdPanelPos(m, w, h),
+    x0 = x + pad,
+    ty = y + 18;
+  // --- karta ---
   ctx.fillStyle = TDUI.shadow;
-  rr(x, y + 3, w, h, 16);
+  rr(x, y + 3, w, h, 14);
   ctx.fill();
   ctx.fillStyle = TDUI.card;
-  rr(x, y, w, h, 16);
+  rr(x, y, w, h, 14);
   ctx.fill();
-  // wstążka ⭐ z następną umiejętnością – na górnej krawędzi chmurki
-  if (skill && !m.more) {
-    const txt = tdFitLine("⭐ " + skill, w - 40, 9.5, 8, 800),
-      rw = ctx.measureText(txt).width + 18,
-      ry = y - 10;
-    ctx.fillStyle = "#F0B341";
-    rr(x + 10, ry + 1.5, rw, 15, 7.5);
-    ctx.fill();
-    ctx.fillStyle = "#FFE79A";
-    rr(x + 10, ry, rw, 15, 7.5);
-    ctx.fill();
-    ctx.fillStyle = "#7A5410";
-    ctx.textAlign = "left";
-    ctx.textBaseline = "middle";
-    ctx.fillText(txt, x + 19, ry + 8);
-    ctx.textBaseline = "alphabetic";
-  }
-  // tytuł (w kolorze wieży), plakietka pokonanych, znaczek rozwijania
-  const ty = y + tOff,
-    hasKills = tower && info.kills !== undefined,
-    killTxt = hasKills ? "" + info.kills : "",
-    infoR = expandable ? 22 : 0;
+  // dotknięcie karty rozwija / zwija opis wieży (przycisk akcji, dodany niżej, ma pierwszeństwo)
+  TDui.push({
+    x,
+    y,
+    w,
+    h,
+    fn: () => {
+      if (!tower) return;
+      m.more = !m.more;
+      tdSfx("tap");
+    },
+  });
+  // tytuł, plakietka pokonanych, znaczek rozwijania
+  const hasKills = tower && info.kills !== undefined,
+    killTxt = hasKills ? "" + info.kills : "";
   ctx.font = TDF(800, 8);
   const kw = hasKills ? (ctx.measureText(killTxt).width + 17) * 1.3 + 8 : 0;
-  const title = tdFitLine(info.t, cw - kw - infoR, 13, 10.5, 800);
+  const title = tdFitLine(info.t, cw - kw - (tower ? 22 : 0), 13, 10, 800);
   ctx.textAlign = "left";
   ctx.fillStyle = TDUI.title;
   ctx.fillText(title, x0, ty);
   const tw = ctx.measureText(title).width;
   if (hasKills) tdSkullTag(x0 + tw + 8, ty - 11.5, killTxt, 1.3);
-  if (expandable) {
+  if (tower) {
     const ix = x0 + cw - 9,
-      iy = ty - 5;
+      iy = ty - 4;
     ctx.fillStyle = m.more ? TDUI.violet : "rgba(143,115,214,.16)";
     circ(ix, iy, 9);
     ctx.fillStyle = m.more ? "#fff" : TDUI.violetD;
@@ -193,53 +198,37 @@ function tdInfoPanel(m, opt) {
     ctx.textAlign = "left";
   }
   // ikonki statystyk
-  let cy = ty + 6;
+  let cy = y + 25;
   for (const row of rows) {
     let cx = x0;
-    for (const [c, prev] of row) cx += tdChipDraw(cx, cy, c, prev) + 5;
+    for (const [c, prev] of row) cx += tdChipDraw(cx, cy, c, prev) + 4;
     cy += 19;
   }
   // opis
   ctx.textAlign = "left";
   ctx.fillStyle = TDUI.sub;
-  if (m.more) {
-    ctx.font = TDF(600, 11);
-    let ly = (tower ? cy : ty) + 12;
-    for (const b of body) {
-      if (b.gap) ly += 4;
-      ctx.fillText(b.l, x0, ly);
-      ly += tower ? 13.5 : 13;
-    }
-  } else if (!tower) {
-    // zwykły tekst: mniejsza czcionka, aż zmieści się w 3 liniach
-    let fs = 11,
-      lines;
-    for (;;) {
-      ctx.font = TDF(600, fs);
-      lines = tdWrap(info.x, cw);
-      if (lines.length <= 3 || fs <= 9) break;
-      fs -= 0.5;
-    }
-    if (lines.length > 3) lines = [...lines.slice(0, 2), tdFitLine(lines.slice(2).join(" "), cw, fs, fs, 600)];
-    lines.forEach((line, i) => ctx.fillText(line, x0, y + 39 + 13 * i));
+  ctx.font = TDF(600, 10.5);
+  let ly = cy + 9;
+  for (const b of body) {
+    if (b.gap) ly += 4;
+    ctx.fillText(b.l, x0, ly);
+    ly += 13;
+  }
+  cy += bodyH;
+  // następna umiejętność – złota ramka
+  if (skill) {
+    ctx.fillStyle = "#FFE79A";
+    rr(x0, cy + 2, cw, skillL.length * 12 + 5, 7);
+    ctx.fill();
+    ctx.fillStyle = "#7A5410";
+    ctx.font = TDF(700, 9.5);
+    skillL.forEach((l, i) => ctx.fillText(l, x0 + 6, cy + 13 + 12 * i));
   }
   if (act) {
     ctx.font = TDF(800, 12);
-    const fs = ctx.measureText(opt.btn).width > btnW - 14 ? 10.5 : 12;
-    tdBtn(VW - 16 - btnW, y + h / 2 - 18.5, btnW, 34, opt.btn, tdDoPick, opt.ok ? { primary: 1, fs } : { off: 1, fs });
+    const fs = ctx.measureText(opt.btn).width > cw - 14 ? 10.5 : 12;
+    tdBtn(x0, y + h - 39, cw, 30, opt.btn, tdDoPick, opt.ok ? { primary: 1, fs } : { off: 1, fs });
   }
-  // dotknięcie chmurki rozwija / zwija opis (przycisk akcji ma pierwszeństwo)
-  TDui.unshift({
-    x,
-    y: y - (skill ? 10 : 0),
-    w,
-    h: h + (skill ? 10 : 0),
-    fn: () => {
-      if (!expandable) return;
-      m.more = !m.more;
-      tdSfx("tap");
-    },
-  });
 }
 
 // Wiewiórka-nurek w szklanym hełmie: wyskakuje pośrodku łuku z wieżami, gdy budujesz na pustym kręgu.
