@@ -8,6 +8,6 @@ Colours: warm sunset sky with a smooth vertical gradient – soft periwinkle lav
 
 Composition: the centre of the image must stay EMPTY – only calm sky and very faint, blurred, distant clouds and island silhouettes, because the game map is placed there. All details only along the left and right edges and in the corners. A sea of fluffy clouds along the whole bottom edge.
 
-Side details: small floating islands, different from the reference. Three kinds: islands with lavender fields and glowing light-blue crystals, islands with pink cherry trees and small cream stone lanterns, islands with big rounded pink and lilac mushrooms. Shallow violet-indigo rock under the islands. A few cream stone arches as in the reference, one small hot-air balloon in peach and lilac stripes, thin waterfalls, a few tiny warm lights in the windows and lanterns.
+Side details: small floating islands in ONE consistent style – soft green grass on top and shallow, smooth lavender rock carved by the wind. On them: cream stone arches and small pavilions as in the reference, pinwheels, flags and ribbons blowing in the wind, soft swirling wind trails in the air, one small hot-air balloon in peach and lilac stripes, thin waterfalls, a few tiny warm lights in lanterns.
 
 Low contrast and slightly hazy, so that it stays in the background. No characters, no roads or paths, no text, no user interface, no frame, no dark areas.

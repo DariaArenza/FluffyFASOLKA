@@ -198,7 +198,7 @@ function skyBlob(list, small) {
   const mix = small ? 10 : 46, // jak szeroko zlewają się sąsiednie elipsy
     q = small ? 2 : 3, // siatka
     m = 24,
-    amp = small ? 0.8 : 1,
+    amp = small ? 0 : 0.3, // spokojny, gładki brzeg (mocniejsze falowanie wyglądało „poszarpanie”)
     x0 = Math.min(...list.map((e) => e[1] - e[3])) - m,
     y0 = Math.min(...list.map((e) => e[2] - e[4])) - m,
     nx = Math.ceil((Math.max(...list.map((e) => e[1] + e[3])) + m - x0) / q),
