@@ -8,6 +8,6 @@ Colours: sunset sky with a smooth vertical gradient – periwinkle lavender at t
 
 Composition: the centre of the image must stay EMPTY – only calm sky and very faint, distant clouds and island silhouettes, because the game map is placed there. All details only along the left and right edges and in the corners. A sea of fluffy clouds along the whole bottom edge.
 
-Side details: small floating islands in ONE consistent style – soft muted pink grass on top, resting on fluffy cream and lilac clouds instead of rock. On them: cream stone arches and small pavilions as in the first reference, pinwheels, flags and ribbons blowing in the wind, soft swirling wind trails in the air, one small hot-air balloon in peach and lilac stripes, thin waterfalls, a few tiny warm lights in lanterns.
+Side details: a dandelion garden in the sky. Small floating islands in ONE consistent style – soft muted pink grass on top, resting on fluffy cream and lilac clouds instead of rock. On them: giant fluffy dandelion clocks with sage-green stems, some small golden dandelion flowers, soft cream pampas grass, a few cream stone arches and one small pavilion as in the first reference. Dandelion seeds drifting in the wind from both sides, soft swirling wind trails, thin waterfalls.
 
 Low contrast and slightly hazy, so that it stays in the background. No characters, no roads or paths, no text, no user interface, no frame, no dark areas.

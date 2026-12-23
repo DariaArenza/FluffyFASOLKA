@@ -23,7 +23,7 @@ const TD_MAPA2 = (() => {
   return {
     id: "niebo2",
     test: 1, // w budowie: od razu odblokowana
-    name: "Rozstaje",
+    name: "Ogród dmuchawców",
     sub: "Średnia · zwrotnica i dwie drogi, 20 fal",
     w: 960,
     h: 540,
