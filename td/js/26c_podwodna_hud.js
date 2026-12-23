@@ -106,6 +106,8 @@ function tdDrawShots() {
       ctx.beginPath();
       ctx.ellipse(g.x, g.y + 3, g.r * (0.6 + 0.6 * p), g.r * (0.6 + 0.6 * p) * 0.4, 0, 0, 6.283);
       ctx.stroke();
+    } else if (g.k === "pop") {
+      skyPop(g, p); // znikanie pokonanego stwora (28z)
     } else if (g.k === "gust") {
       skyEnGustRing(g, p); // podmuch Porywacza (28k)
     } else if (g.k === "stun") {
@@ -125,9 +127,9 @@ function tdDrawShots() {
     }
   }
   ctx.globalAlpha = 1;
-  ctx.font = TDF(800, 10);
   ctx.textAlign = "center";
   for (const t of TD.txt) {
+    ctx.font = TDF(800, t.gold ? Math.min(15, 10 + t.gold / 12) : 10); // duża suma – większy napis
     ctx.globalAlpha = 1 - t.t;
     ctx.fillStyle = "rgba(30,30,80,.5)";
     ctx.fillText(t.s, t.x + 0.8, t.y + 0.8);
@@ -145,7 +147,7 @@ function tdDynamic(f) {
   tdDrawRange();
   tdRoutePreview(); // kropki trasy w przerwie (28g)
   // wieże, stworzenia i myszka – od tyłu do przodu
-  const all = [...TD.towers.map((w) => ({ y: w.y, draw: () => tdTowerMap(w) })), ...TD.enemies.map((e) => ({ y: e.y + 0.5, draw: () => tdEnemy(e) })), { y: L.mouse[1] + 0.2, draw: tdGuard }];
+  const all = [...TD.towers.map((w) => ({ y: w.y, draw: () => tdTowerMap(w) })), ...TD.enemies.map((e) => ({ y: e.y + 0.5, draw: () => tdEnemyMap(e) })), { y: L.mouse[1] + 0.2, draw: tdGuard }];
   if (TD.vd) all.push({ y: TD.vd.y + 16.3, draw: tdVendDiver }); // borsuk-nurek (56)
   all.sort((a, b) => a.y - b.y);
   for (const o of all) o.draw();

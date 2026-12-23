@@ -1,5 +1,5 @@
 // Balans Little Bean Defense: gracz-automat (Playwright, bez rysowania). Użycie: node docs/narzedzia/lbd_symulacja.js '<json>'
-// np. '{"N":6,"cases":[{"n":"M2","q":"","lv":1,"sw":["A","B","smart"],"mods":[{"hpMul":1.6}]}]}'; plany wież: gk, g, k, mix, sup; skills: 0 początkujący, 1 przeciętny, 2 dobry.
+// np. '{"N":6,"cases":[{"n":"M2","q":"","lv":1,"sw":["A","B","smart"],"mods":[{"hpMul":1.6}]}]}'; plany wież: gk, g, k, mix, sup; mods.tw – statystyki wież, np. {"tw":{"grom":{"dmg":[16,24,35,50]}},"kb":1.4} (kb – Kryształowa na bossy); skills: 0 początkujący, 1 przeciętny, 2 dobry.
 const { chromium } = require('playwright'), path=require('path').join(__dirname,'../../td/index.html');
 const O = JSON.parse(process.argv[2]||'{}');
 (async()=>{
@@ -17,7 +17,7 @@ const O = JSON.parse(process.argv[2]||'{}');
      sup:i=>['kry','wia','grom','alt','kry','pod','grom','wia','kry','grom','pod'][i] };
    window.run=(o)=>{ // o: lv, plan, sw, skill 0..2, seed, mod
      Math.random=rnd(o.seed*7919+13); const rr=rnd(o.seed*31+5);
-     const L=TD_LEVELS[o.lv]; const sav={}; for(const k in o.mod||{}){sav[k]=L[k];L[k]=o.mod[k];}
+     const L=TD_LEVELS[o.lv]; const sav={}; if(o.mod&&o.mod.tw){for(const t in o.mod.tw)Object.assign(TD_TOWERS[t],o.mod.tw[t]);if(o.mod.kb)TD_KRY_BOSS=o.mod.kb;delete o.mod.tw;delete o.mod.kb;} for(const k in o.mod||{}){sav[k]=L[k];L[k]=o.mod[k];}
      tdStart(o.lv); const P=tdPads().map(p=>({...p,c:cov(p,TD.routeA,95)+(TD.routeB?cov(p,TD.routeB,95):0),z:rr()}));
      // 2: najlepsze kręgi; 1: lekko pomylona kolejność; 0: przypadkowe kręgi
      const mx=Math.max(...P.map(p=>p.c)); P.forEach(p=>p.s=o.skill===2?p.c:o.skill===1?p.c+p.z*.6*mx:p.z*mx); P.sort((a,b)=>b.s-a.s);

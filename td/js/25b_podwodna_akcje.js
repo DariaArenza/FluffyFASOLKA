@@ -155,6 +155,7 @@ function updateTD(dt) {
   }
   TD.fx = TD.fx.filter((p) => p.life > 0);
   for (const t of TD.txt) {
+    if (t.gold) t.age += dt;
     t.t += dt;
     t.y -= 18 * dt;
   }

@@ -10,7 +10,7 @@ const TD_TOWERS = {
   // Kryształowa – szybkie strzały w jeden cel: stwora najbliżej bazy
   kry: {
     n: "Kryształowa",
-    d: "Szybkie kryształowe strzały w jednego stwora – tego, który jest najbliżej bazy.",
+    d: "Szybkie kryształowe strzały w jednego stwora – tego, który jest najbliżej bazy. Bossy rani o 40% mocniej.",
     lvMax: 4,
     cost: 50,
     up: [
@@ -35,7 +35,7 @@ const TD_TOWERS = {
       [100, 0],
       [150, TD_MASTER_EN],
     ],
-    dmg: [18, 27, 39, 55],
+    dmg: [16, 24, 35, 50],
     rng: [92, 96, 100, 106],
     rate: [1.5, 1.4, 1.3, 1.2],
     chain: [3, 3, 3, 4],
@@ -103,6 +103,7 @@ const TD_TORD = ["kry", "grom", "wia", "alt", "pod"];
 function tdMaster(w) {
   return w.lv >= TD_TOWERS[w.k].lvMax - 1;
 }
+let TD_KRY_BOSS = 1.4; // Kryształowa rani bossy o tyle mocniej
 const TD_GROM_JUMP = 0.7, // każdy przeskok pioruna: 70% obrażeń poprzedniego
   TD_GROM_HOP = 70, // najdalszy przeskok
   TD_POD_NEAR = 32, // mistrz Podmuchu: promień „tuż obok”
@@ -138,7 +139,7 @@ function tdSkyFire(w) {
   w.aim = Math.atan2(target.y - ty, target.x - tx);
   w.anim = 1;
   if (w.k === "kry") {
-    tdShot({ k: "kr", x: tx, y: ty - 6, tgt: target, src: w, sp: 320, dmg, pc: !!tdStat(w, "pierce") });
+    tdShot({ k: "kr", x: tx, y: ty - 6, tgt: target, src: w, sp: 320, dmg: dmg * (TD_EN[target.t].boss ? TD_KRY_BOSS : 1), pc: !!tdStat(w, "pierce") });
     tdSfx("kr");
   } else if (w.k === "grom") {
     // Piorun: przeskakuje na najbliższego jeszcze nietrafionego stwora (do TD_GROM_HOP px)
