@@ -72,8 +72,8 @@ function gdDraw() {
   ctx.save();
   ctx.translate(0, 200);
   ctx.scale(1, 0.55);
-  g.addColorStop(0, "rgba(255,240,196,.95)");
-  g.addColorStop(0.45, "rgba(255,226,184,.5)");
+  g.addColorStop(0, "rgba(255,232,170,1)");
+  g.addColorStop(0.45, "rgba(255,214,160,.6)");
   g.addColorStop(1, "rgba(255,222,190,0)");
   ctx.fillStyle = g;
   ctx.fillRect(0, -400, 1000, 1200);
@@ -124,8 +124,8 @@ function skyGarden() {
     ctx.globalAlpha = 0.75;
     for (const [x, y, s, a] of [[212, 270, 0.8, -0.6], [178, 238, 0.6, -0.9], [285, 190, 0.6, -0.5], [716, 150, 0.7, -0.7], [690, 215, 0.5, -1], [820, 300, 0.7, -0.5], [150, 90, 0.7, -0.8]]) dmSeed(x, y, s, a);
     ctx.globalAlpha = 1;
-    gdSea(466, "#DCEBFB", 24, 3, "#FFF3E0");
-    gdSea(488, "#F3F9FF", 22, 5, "#FFFDF8");
+    gdSea(466, "#DCEBFB", 24, 3, "#FFE3AE");
+    gdSea(488, "#F3F9FF", 22, 5, "#FFE9BC");
   });
   return SKY_G.cv;
 }

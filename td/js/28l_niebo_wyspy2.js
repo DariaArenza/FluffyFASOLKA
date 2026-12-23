@@ -9,6 +9,8 @@ const SKY_ST = {
     small: { g: "#E791B8", gL: "#EFA5C6", gM: "#DE83AC", gD: "#B95A90", dot: "#F8C8DC" },
     earth: ["#8A6DB4", "#9A7DC2", "#AB8ECD", "#735A9F"], // ziemia: podstawa, warstwa, jasny pas pod trawą, cień
     cloud: ["#8DB4E6", "#A9CBF2", "#C6DFF9"], // od tyłu do przodu
+    pale: ["#CFE0F6", "#E0ECFB", "#F0F7FF"],
+    paleE: ["#B9CFEC", "#CDDFF6", "#DFEBFA"],
     edge: ["#7BA2DA", "#93B8E8", "#ADCDF2"], // cień u dołu każdej warstwy
   },
 };
@@ -54,10 +56,53 @@ function skyClouds2(G, c, i) {
     if (i < 2 || Math.sin(x * 0.045 + G.x0) > -0.1) P.push([x, skyBot(G, x) + skyEarth(G, x) + z * k * (dy - 2 + 3 * v), q]);
     x += Math.max(4, q * 1.12);
   }
-  ctx.fillStyle = c.edge[i];
+  // obłoki przy wodospadzie są bledsze (pole pale wyspy)
+  ctx.fillStyle = G.pale ? c.paleE[i] : c.edge[i];
   for (const [x, y, q] of P) circ(x, y, q);
-  ctx.fillStyle = c.cloud[i];
+  ctx.fillStyle = G.pale ? c.pale[i] : c.cloud[i];
   for (const [x, y, q] of P) circ(x - q * 0.05, y - Math.max(1.6, q * 0.17), q * 0.95);
+}
+// Wodospad na mapie 2: głębsza woda, białe brzegi i więcej piany – odcina się od błękitnych obłoków (wołane na końcu skyFallStatic, 28d)
+function skyFall2(G) {
+  const { x, y0, yb } = G;
+  ctx.save();
+  skyFallPath(G, 3.5);
+  ctx.clip();
+  const g = ctx.createLinearGradient(0, y0 + 10, 0, yb);
+  g.addColorStop(0, "rgba(44,104,214,.12)");
+  g.addColorStop(0.5, "rgba(44,104,214,.34)");
+  g.addColorStop(1, "rgba(44,104,214,.2)");
+  ctx.fillStyle = g;
+  ctx.fillRect(x - 40, y0 + 10, 80, yb - y0);
+  ctx.restore();
+  ctx.strokeStyle = "#FFFFFF";
+  ctx.lineWidth = 2.6;
+  ctx.lineCap = "round";
+  for (const k of [-1, 1]) {
+    ctx.beginPath();
+    ctx.moveTo(x + k * (G.w0 - 0.6), y0 + 10);
+    ctx.lineTo(x + k * (G.w1 - 0.6), yb - 4);
+    ctx.stroke();
+  }
+  for (const [c, o, q] of [["#C9DDF5", 1.6, 1], ["#FFFFFF", 0, 1]]) {
+    ctx.fillStyle = c;
+    for (const [dx, dy, r] of [[-29, 2, 5.5], [-20, -3, 8], [-9, -7, 9], [4, -8, 9.5], [16, -5, 8.5], [26, 0, 6.5], [33, 3, 4]]) circ(x + dx, yb + dy + o, r * q);
+  }
+}
+// Pas wiatru na mapie 2: błękit rozpływa się na obu końcach, w nim długie, miękkie smugi (wołane z skyWindStatic, 28d)
+function skyWind2(run) {
+  const a = run[0], b = run[run.length - 1],
+    fade = (c, m) => { const g = ctx.createLinearGradient(a.x, a.y, b.x, b.y); g.addColorStop(0, `rgba(${c},0)`); g.addColorStop(0.24, `rgba(${c},${m})`); g.addColorStop(0.76, `rgba(${c},${m})`); g.addColorStop(1, `rgba(${c},0)`); return g; };
+  skyStroke(run, 28, fade("138,196,242", 0.62), 0, "butt");
+  ctx.lineCap = "round";
+  ctx.strokeStyle = fade("255,255,255", 0.8);
+  [[-10, 0.02, 0.6, 1.5], [-5, 0.34, 0.98, 2], [1, 0.08, 0.5, 1.3], [6, 0.42, 0.94, 1.7], [10, 0.1, 0.66, 1.4]].forEach(([o, p, q, w], j) => {
+    const n = run.length - 1;
+    ctx.lineWidth = w;
+    ctx.beginPath();
+    for (let i = Math.round(n * p); i <= n * q; i++) ctx.lineTo(run[i].x, run[i].y + o + 1.3 * Math.sin(run[i].d * 0.08 + j * 2));
+    ctx.stroke();
+  });
 }
 function skyEarthPath(G, k) {
   ctx.beginPath();

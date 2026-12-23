@@ -56,6 +56,7 @@ const SKY = {
   padD: "#7C6EC2",
   padIn: "#B5AAE8",
   water: "#8FD3F6",
+  seaEdge: "", // złota krawędź morza chmur (mapa 2, zachód słońca)
 };
 // Barwy mapy: pole sky.pal podmienia wybrane kolory SKY (bez pola – kolory mapy 1); woła tdStart i tdToSelect (25)
 const SKY0 = Object.assign({}, SKY);
@@ -130,8 +131,16 @@ function tdSkySea(back) {
   for (const layer of back ? [0, 1] : [2]) {
     const yy = y0 + layer * 16,
       col = layer === 0 ? SKY.cloudS2 : layer === 1 ? SKY.cloudS : SKY.cloud;
+    const P = [];
+    for (let x = -140 + 30 * r(); x < TD_W + 140; x += 40 + 26 * r()) P.push([x, yy + 10 * r(), 30 + 22 * r()]);
+    if (SKY.seaEdge) {
+      ctx.fillStyle = SKY.seaEdge;
+      ctx.globalAlpha = layer === 2 ? 1 : 0.55;
+      for (const [x, y, q] of P) circ(x, y - 2.4, q);
+      ctx.globalAlpha = 1;
+    }
     ctx.fillStyle = col;
-    for (let x = -140 + 30 * r(); x < TD_W + 140; x += 40 + 26 * r()) circ(x, yy + 10 * r(), 30 + 22 * r());
+    for (const [x, y, q] of P) circ(x, y, q);
     ctx.fillRect(-200, yy + 12, TD_W + 400, bottom - yy);
     if (layer === 2) {
       // jasne grzbiety przedniej warstwy

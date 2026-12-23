@@ -185,6 +185,24 @@ function dmArch(x, y, s) {
     dmGoldClump(-30, 1, 0.55); dmGoldClump(31, 1, 0.68);
   });
 }
+// kopuła altany: gładka, puszysta półkula z miękkim brzegiem i kilkunastoma dużymi parasolikami (bez gęstej kreski)
+function dmDome(x, y, r) {
+  ctx.save();
+  ctx.beginPath(); ctx.rect(x - r * 1.2, y - r * 1.3, r * 2.4, r * 1.3); ctx.clip();
+  const rim = (c, k, dx, dy) => { ctx.fillStyle = c; circ(x + dx, y + dy, r * k); for (let i = 0; i <= 14; i++) { const a = Math.PI + (i / 14) * Math.PI; circ(x + dx + Math.cos(a) * r * k, y + dy + Math.sin(a) * r * k, r * 0.085); } };
+  rim(DM.puffDD, 0.93, 0.8, 0);
+  rim(DM.puffD, 0.91, -0.6, 0.4);
+  ctx.beginPath(); ctx.arc(x, y, r * 0.97, 0, 7); ctx.clip();
+  ctx.fillStyle = DM.puffM; circ(x - r * 0.14, y - r * 0.02, r * 0.84);
+  ctx.fillStyle = DM.puff; circ(x - r * 0.26, y - r * 0.08, r * 0.66);
+  for (const [a, k] of [[-0.25, 0.86], [-0.62, 0.86], [-1, 0.86], [-1.38, 0.86], [-1.76, 0.86], [-2.14, 0.86], [-2.52, 0.86], [-2.9, 0.86], [-0.42, 0.55], [-1, 0.55], [-1.57, 0.55], [-2.14, 0.55], [-2.72, 0.55], [-0.9, 0.22], [-2.24, 0.22]]) {
+    const px = x + Math.cos(a) * r * k, py = y + Math.sin(a) * r * k - r * 0.04;
+    ctx.strokeStyle = "rgba(160,136,204,.6)"; ctx.lineWidth = 0.7; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px - Math.cos(a) * r * 0.2, py - Math.sin(a) * r * 0.2); ctx.stroke();
+    dmTuft(px + 0.5, py + 0.8, a, k * 0.6, r * 0.155, DM.puffDD, 1.2);
+    dmTuft(px, py, a, k * 0.6, r * 0.15, DM.puffL, 1.1);
+  }
+  ctx.restore();
+}
 function dmGazebo(x, y, s) {
   dmIn(x, y, s, 0, () => {
     for (const [w, h, yy] of [[88, 5, -5], [78, 5, -10]]) { dmRect(-w / 2, yy, w, h + 0.6, 2, DM.stDD); dmRect(-w / 2, yy, w, h * 0.6, 2, DM.st); dmRect(-w / 2 + 2, yy, w * 0.5, 1.2, 0.6, DM.stL); }
@@ -193,7 +211,7 @@ function dmGazebo(x, y, s) {
     dmGold(0, -15, 5.4, 0.7, 0); dmLeaf(-2, -11.5, 3.3, 9, 2.6, 0, 1); dmLeaf(2, -11.5, -0.15, 9, 2.6, 0, 1);
     for (const q of [-32, 32, -10.5, 10.5]) { dmPillar(q, -47, -10, 6.4); dmRect(q - 5, -13, 10, 3.6, 1.2, DM.stD); dmRect(q - 5, -13.4, 10, 2.4, 1, DM.stL); dmRect(q - 5, -47.5, 10, 3.6, 1.2, DM.stD); dmRect(q - 5, -48, 10, 2.4, 1, DM.stL); }
     dmRect(-41, -57, 82, 10, 2, DM.stDD); dmRect(-41, -57, 82, 7.4, 2, DM.st); ctx.fillStyle = DM.stD; for (let q = -36; q < 38; q += 6) ctx.fillRect(q, -50.6, 3, 2.4);
-    dmHead(0, -57, 39, { half: 1, n: 130 });
+    dmDome(0, -57, 39);
     dmRect(-42, -60, 84, 4.6, 2.2, DM.coreD); dmRect(-42, -60, 84, 3.2, 1.6, DM.gold); dmRect(-39, -59.6, 42, 1.1, 0.5, DM.goldLL);
     dmRect(-1.4, -105, 2.8, 11, 1, DM.gold); ctx.fillStyle = DM.coreD; circ(0.3, -95.6, 3.6); ctx.fillStyle = DM.goldL; circ(-0.2, -96, 3); dmSeed(0, -110, 0.72, 0);
     dmGoldClump(-42, 1, 0.5); dmGoldClump(43, 1, 0.42);
@@ -212,7 +230,6 @@ function dmIsle(x, y, s) {
     ctx.fillStyle = c.gD; ell(0, 1.6, 47, 11.5); for (let q = -43; q <= 43; q += 6.2) circ(q, 1.8 + 11 * Math.sqrt(1 - (q / 47) ** 2), 2.7);
     ctx.fillStyle = c.g; ell(0, -1, 47, 11.5); ctx.fillStyle = c.gL; ell(-16, -5, 19, 4.4); ctx.fillStyle = c.gM; ell(21, 3, 17, 3.6);
     ctx.fillStyle = "#FFF1F6"; for (const [a, b] of [[-34, 0], [-22, 5], [8, 6], [32, -3], [14, -8], [-6, -9]]) circ(a, b, 0.9);
-    skyCurl2(-13, 17, 2.6, 1, "#C9B9EA", 1.5); skyCurl2(18, 16.5, 2.6, -1, "#C9B9EA", 1.5);
     dmStem([0, -1, 5, -30, -2, -58], 3); dmRosette(0, -1, 0.72); dmHead(-2, -60, 20);
     dmStem([15, 1, 17, -12, 21, -27], 2); dmHead(21, -28, 9.5); dmRosette(15, 1, 0.42);
     dmGoldClump(-24, 2, 0.55);
@@ -220,9 +237,12 @@ function dmIsle(x, y, s) {
 }
 // rodzaje ozdób do pola sky.deco (t: "dm…")
 Object.assign(SKY_DECO, {
-  dmTrio: () => { dmStem([2, 0, 6, -40, 1, -76], 3); dmStem([-7, 0, -18, -26, -31, -47], 2.7); dmStem([10, 0, 21, -18, 31, -33], 2.4); dmHead(1, -78, 21); dmHead(-32, -48, 17); dmHead(32, -34, 13); dmRosette(1, 1, 1.05); },
+  dmTrio: (v) => {
+    // v = 1: inny układ – wysoki z prawej, średni przytulony niżej, z lewej pąk
+    if (v) { dmStem([5, 0, 20, -44, 13, -84], 3); dmStem([-3, 0, -12, -24, -15, -44], 2.7); dmHead(13, -86, 20); dmHead(-16, -46, 16); dmBud(-6, 0, -34, -22, 0.95, 1); dmBud(8, 0, 31, -34, 1, 2); dmRosette(1, 1, 1.05); return; }
+    dmStem([2, 0, 6, -40, 1, -76], 3); dmStem([-7, 0, -18, -26, -31, -47], 2.7); dmStem([10, 0, 21, -18, 31, -33], 2.4); dmHead(1, -78, 21); dmHead(-32, -48, 17); dmHead(32, -34, 13); dmRosette(1, 1, 1.05); },
   dmBent: () => { for (const [a, hx, hy, r, w] of [[34, -13, -29, 10, 2], [14, -19, -40, 13, 2.4], [-8, -25, -31, 11.5, 2.2]]) { dmStem([a, 0, a + 9, hy * 1.02, a + hx, hy], w); dmHead(a + hx, hy, r); } dmLeaf(32, 0, Math.PI + 0.5, 20, 4.4, 5, 1); dmLeaf(12, 0, Math.PI + 0.45, 22, 4.6, 5); dmLeaf(-10, 0, Math.PI + 0.35, 21, 4.4, 4); dmLeaf(36, 0, Math.PI + 0.15, 18, 4, 1); dmLeaf(14, 0, Math.PI + 0.1, 19, 4, 1, 1); dmLeaf(-8, 0, Math.PI + 0.05, 18, 4, 1, 1); },
-  dmGiant: () => { dmStem([6, 0, 14, -30, -6, -64], 5); dmRosette(6, 0, 1.15); dmHead(-7, -72, 35); dmGoldClump(-15, 3, 0.62); dmGoldClump(25, 3, 0.5); },
+  dmGiant: () => { dmStem([6, 0, 14, -30, -6, -64], 5); dmRosette(6, 0, 1.15); dmHead(-7, -72, 35); dmIn(-17, 3, 0.62, 0, dmBells); dmIn(26, 3, 0.52, 0, dmBells); },
   dmBuds: () => { dmRosette(0, 0, 1.15); dmBud(1, 0, 3, -52, 1.15, 2.4); dmBud(-3, 0, -19, -40, 1.05, 0.6); dmBud(4, 0, 23, -36, 1, 1.2); dmBud(-5, 0, -33, -21, 0.85, 0); dmGoldStem(3, 0, 10, -22, 8, 0.75, 0.1); dmGoldStem(-2, 0, -11, -17, 7, 0.7, -0.15); dmBud(6, 0, 34, -17, 0.75, 0.4); dmLeaf(5, 1, 0.02, 22, 4.8, 2); dmLeaf(-5, 1, Math.PI, 22, 4.8, -2); },
   dmPampas: () => dmPampas(0, 0, 1),
   dmBlown: () => { dmStem([14, 0, 21, -30, 13, -64], 4.8); dmRosette(14, 0, 1.1); dmHead(13, -70, 33, { wedge: [-1.95, 1.75], gone: (a) => { const c = Math.atan2(Math.sin(a), Math.cos(a)); return c < -1.95 || c > 1.75; } }); },
@@ -291,7 +311,7 @@ function dmDyn(it, t) {
   ctx.save();
   ctx.translate(it.x, it.y + (isle && !CALM ? 2 * Math.sin(0.8 * t + ph) : 0));
   ctx.transform(it.m ? -s : s, 0, sh * s, s, 0, 0);
-  dmSprite(it.t, s, DM_BOX[it.t], () => SKY_DECO[it.t](it.v || 0));
+  dmSprite(it.t + (it.v || ""), s, DM_BOX[it.t], () => SKY_DECO[it.t](it.v || 0));
   ctx.restore();
   if (it.t !== "dmBlown") return;
   // K: puch odlatuje ze zdmuchniętej połowy

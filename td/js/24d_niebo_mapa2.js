@@ -95,7 +95,7 @@ const TD_MAPA2 = (() => {
       // barwy zachodu słońca podmieniane w SKY (skyPal w 28); bg: "ogrod" – tło rysowane w kodzie (28n); niebo bez różu, żeby trawa się odcinała
       bg: "ogrod",
       seeds: 1, // nasionka płynące z wiatrem (dmDrift, 28m)
-      pal: { bgA: 1, sky1: "#BBBBF0", sky2: "#E0D9F7", sky3: "#FFEBD2", cloud: "#F3F9FF", cloudS: "#D8E8FA", cloudS2: "#C3DAF6", moss: "#EFA9C6", mossL: "#F9CBDD" },
+      pal: { bgA: 1, sky1: "#BBBBF0", sky2: "#E6D9F3", sky3: "#FFD9A8", seaEdge: "#FFDFA0", cloud: "#F3F9FF", cloudS: "#D8E8FA", cloudS2: "#C3DAF6", moss: "#EFA9C6", mossL: "#F9CBDD" },
       blob: 1, // elipsy zlane w jeden naturalny brzeg (skyBlob, 28l)
       isles: [
         isle([[905, 222, 72, 30], [946, 212, 42, 26], [868, 204, 34, 20], [838, 240, 46, 34]]),
@@ -104,13 +104,13 @@ const TD_MAPA2 = (() => {
         isle([[520, 150, 70, 30], [455, 146, 44, 28], [566, 142, 34, 24]]),
         isle([[390, 104, 66, 52], [320, 128, 46, 20], [392, 62, 54, 48], [346, 150, 54, 30], [424, 140, 40, 30]]),
         isle([[272, 162, 48, 38], [262, 206, 50, 32], [196, 214, 50, 28]]),
-        isle([[122, 256, 48, 30], [84, 248, 34, 20]]),
+        Object.assign(isle([[122, 256, 48, 30], [84, 248, 34, 20]]), { pale: 1 }), // jaśniejsze obłoki – wodospad się odcina
         isle([[775, 340, 42, 30], [828, 396, 46, 36], [836, 440, 40, 42], [790, 466, 74, 28], [914, 446, 76, 33]]),
         isle([[660, 410, 72, 66], [640, 372, 58, 52], [690, 462, 52, 28], [602, 464, 66, 28]]),
         isle([[536, 446, 50, 38], [506, 398, 40, 38], [506, 344, 38, 34]]),
         isle([[428, 294, 62, 30], [354, 294, 54, 27], [494, 298, 34, 20], [370, 322, 38, 28], [470, 312, 34, 22]]),
         isle([[350, 392, 38, 34], [312, 428, 52, 28], [272, 440, 38, 30]]),
-        isle([[270, 330, 34, 56]]),
+        isle([[268, 302, 27, 24], [262, 334, 32, 32], [250, 364, 40, 22]]),
         isle([[128, 474, 96, 34], [160, 418, 46, 30], [60, 480, 54, 28], [128, 384, 36, 22]]),
       ],
       // sceny – litery jak na docs/ref_podniebne/plan_ozdob_mapy2.png; dyn: 1 – kołyszą się (dmDyn, 28m), L: 1 – przed drogą,
@@ -141,10 +141,13 @@ const TD_MAPA2 = (() => {
         // G – wodospad: trawy pampasowe i kamyki
         { t: "dmPampas", x: 72, y: 262, s: 0.66, L: 1 },
         // H – baza: dmuchawce za łukiem, lampa, kępa z przodu
-        { t: "dmTrio", x: 126, y: 450, s: 0.55, dyn: 1 },
+        { t: "dmTrio", x: 126, y: 450, s: 0.55, v: 1, dyn: 1 },
         { t: "dmLamp", x: 197, y: 454, s: 0.95, dyn: 1, z: 1 },
         { t: "dmGold", x: 122, y: 502, s: 0.75, L: 1 },
         { t: "dmPoppy", x: 136, y: 505, s: 0.6, L: 1 },
+        // wyspa pod schodami: mała kępa u podnóża
+        { t: "dmBush", x: 232, y: 361, s: 0.5 },
+        { t: "dmBells", x: 245, y: 367, s: 0.5 },
         // I – zakręt schodów: mały dmuchawiec w dzwonkach, krzak na przedzie
         { t: "dmBells", x: 301, y: 409, s: 0.5 },
         { t: "dmOne", x: 316, y: 407, s: 0.55, dyn: 1 },
@@ -172,28 +175,56 @@ const TD_MAPA2 = (() => {
     seed: 23,
   };
 })();
-// Zwrotnica (rysunek tymczasowy): pomarańczowa tarcza ze strzałką w stronę otwartej drogi; po przestawieniu w czasie fali
-// szary krążek z obręczą pokazuje, ile jeszcze trzeba czekać (TD_SW_CD w 25).
+// Zwrotnica: kamienny medalion wpuszczony w drogę (ta sama rodzina co kręgi pod wieże) ze złotą strzałką, która obraca się w stronę
+// otwartej drogi. Po przestawieniu w czasie fali strzałka szarzeje, a złoty pierścień pokazuje, ile jeszcze trzeba czekać (TD_SW_CD w 25).
 function tdDrawFork() {
   const [x, y] = TD.L.fork.at,
     wait = Math.max(0, TD.swCd) / TD_SW_CD,
-    dir = TD.sw ? 1 : -1; // góra / dół
-  ctx.fillStyle = "rgba(70,58,130,.3)";
-  ell(x, y + 5, 20, 18);
-  ctx.fillStyle = "#FFFFFF";
-  circ(x, y, 20);
-  ctx.fillStyle = wait ? "#B9B2CF" : "#F2AE3D";
-  circ(x, y, 16.5);
-  ctx.fillStyle = "#FFFFFF";
+    ring = (r, c, dy) => { ctx.fillStyle = c; ell(x, y + (dy || 0), r, r * 0.9); };
+  ring(23, "rgba(104,88,170,.32)", 4);
+  ring(22, SKY.stoneD, 2.6);
+  ring(22, SKY.roadL);
+  ring(20.4, SKY.stone);
+  // płytki obręczy
+  ctx.strokeStyle = SKY.stoneD;
+  ctx.lineWidth = 1.1;
   ctx.beginPath();
-  for (const [a, b] of [[0, 11], [8.5, 1.5], [3, 1.5], [3, -9], [-3, -9], [-3, 1.5], [-8.5, 1.5]]) ctx.lineTo(x + a, y + b * dir);
+  for (let i = 0; i < 12; i++) {
+    const a = (i + 0.5) * 0.5236;
+    ctx.moveTo(x + Math.cos(a) * 16.4, y + Math.sin(a) * 14.8);
+    ctx.lineTo(x + Math.cos(a) * 20.4, y + Math.sin(a) * 18.4);
+  }
+  ctx.stroke();
+  ring(16.4, SKY.padD);
+  ring(15.4, SKY.pad, 0.8);
+  // złoty pierścień: pełny, gdy można przestawić
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = "#8778C8";
+  ctx.beginPath();
+  ctx.ellipse(x, y + 0.4, 13.4, 12, 0, 0, 6.283);
+  ctx.stroke();
+  ctx.strokeStyle = "#FFD968";
+  ctx.beginPath();
+  ctx.ellipse(x, y + 0.4, 13.4, 12, 0, -1.571, -1.571 + 6.283 * (1 - wait));
+  ctx.stroke();
+  // strzałka-grot z dwoma listkami; dmLeanK (28m): 1 – góra, 0 – dół
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(Math.PI * (1 - dmLeanK));
+  for (const [c, dy] of [["rgba(70,54,140,.45)", 1.4], [wait ? "#D3CCE8" : "#FFD968", 0]]) {
+    ctx.fillStyle = c;
+    ctx.save();
+    ctx.translate(0, dy * (dmLeanK > 0.5 ? 1 : -1));
+    ctx.beginPath();
+    for (const [a, b] of [[0, -10], [8, -1.6], [2.8, -2.4], [2.8, 8.4], [-2.8, 8.4], [-2.8, -2.4], [-8, -1.6]]) ctx.lineTo(a, b);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+  ctx.fillStyle = wait ? "#EFEBF8" : "#FFF0B4";
+  ctx.beginPath();
+  for (const [a, b] of [[0, -10], [0, 8.4], [-2.8, 8.4], [-2.8, -2.4], [-8, -1.6]]) ctx.lineTo(a, b);
   ctx.closePath();
   ctx.fill();
-  if (!wait) return;
-  ctx.strokeStyle = "#F2AE3D";
-  ctx.lineWidth = 3.4;
-  ctx.lineCap = "round";
-  ctx.beginPath();
-  ctx.arc(x, y, 18.2, -1.571, -1.571 + 6.283 * (1 - wait));
-  ctx.stroke();
+  ctx.restore();
 }
