@@ -5,7 +5,8 @@ const DM = {
   puff: "#FFF6EA", puffL: "#FFFFFF", puffM: "#F6E6E6", puffD: "#CDB9E6", puffDD: "#AF98D6",
   core: "#EDB23F", coreL: "#FFD772", coreD: "#C98A2C",
   stem: "#6FA088", stemL: "#96C2A2", stemD: "#4F8070",
-  gold: "#F6BE3F", goldL: "#FFD968", goldLL: "#FFEDA6", goldD: "#DF9A2C",
+  // płatki i okucia: białe z lila cieniem – żółty jest jedynym akcentem (środki kwiatów i zwrotnica), decyzja 23.12.2026
+  gold: "#E8DDF6", goldL: "#F8F3FE", goldLL: "#FFFFFF", goldD: "#C7B4E4",
   pam: "#F7E7CF", pamL: "#FFF8EA", pamD: "#E2CBB4", pamDD: "#C9AFA8",
   st: "#F5EDDF", stL: "#FFFBF2", stD: "#DDD0BC", stDD: "#C2B2A2",
   pink: "#F3ADCB", pinkL: "#FAC8DC", pinkD: "#D680AB",
@@ -117,7 +118,7 @@ function dmGold(x, y, r, f, t) {
       ctx.fillStyle = c;
       for (let i = 0; i < n; i++) dmIn(0, j ? -r * 0.06 * j : r * 0.1, 1, p + (i / n) * 6.283, () => { ctx.beginPath(); ctx.roundRect(q * 0.2, -q * 0.12, q * 0.8, q * 0.24, q * 0.1); ctx.fill(); });
     });
-    ctx.fillStyle = DM.gold; circ(0, -r * 0.16, r * 0.2); ctx.fillStyle = DM.goldD; for (let i = 0; i < 6; i++) circ(Math.cos(i * 1.05) * r * 0.1, -r * 0.16 + Math.sin(i * 1.05) * r * 0.1, r * 0.032);
+    ctx.fillStyle = DM.core; circ(0, -r * 0.16, r * 0.26); ctx.fillStyle = DM.coreD; for (let i = 0; i < 6; i++) circ(Math.cos(i * 1.05) * r * 0.1, -r * 0.16 + Math.sin(i * 1.05) * r * 0.1, r * 0.032);
   });
 }
 function dmGoldStem(x, y, hx, hy, r, f, t) { dmStem([x, y, x + hx * 0.2, y + hy * 0.6, x + hx, y + hy], 1.9); dmCalyx(x + hx, y + hy + r * 0.25, 0, r * 0.13); dmGold(x + hx, y + hy, r, f, t); }
@@ -177,7 +178,7 @@ function dmArch(x, y, s) {
     for (let i = 1; i < 9; i++) { if (i === 4 || i === 5) continue; const a = Math.PI + (i / 9) * Math.PI; ctx.beginPath(); ctx.moveTo(Math.cos(a) * r, cy + Math.sin(a) * r); ctx.lineTo(Math.cos(a) * R, cy + Math.sin(a) * R); ctx.stroke(); }
     dmPoly([[-6, cy - R - 3], [6, cy - R - 3], [4.4, cy - r + 1], [-4.4, cy - r + 1]], DM.stD); dmPoly([[-6, cy - R - 3], [4.6, cy - R - 3], [3.4, cy - r], [-4.4, cy - r]], DM.stL);
     // mały złoty znak dmuchawca na zworniku
-    ctx.strokeStyle = DM.gold; ctx.lineWidth = 0.9; ctx.beginPath(); for (let i = -2; i <= 2; i++) { ctx.moveTo(-0.4, cy - R + 5.5); ctx.lineTo(-0.4 + Math.sin(i * 0.6) * 4, cy - R + 5.5 - Math.cos(i * 0.6) * 4.6); } ctx.moveTo(-0.4, cy - R + 5.5); ctx.lineTo(-0.4, cy - R + 9); ctx.stroke();
+    ctx.strokeStyle = DM.goldD; ctx.lineWidth = 0.9; ctx.beginPath(); for (let i = -2; i <= 2; i++) { ctx.moveTo(-0.4, cy - R + 5.5); ctx.lineTo(-0.4 + Math.sin(i * 0.6) * 4, cy - R + 5.5 - Math.cos(i * 0.6) * 4.6); } ctx.moveTo(-0.4, cy - R + 5.5); ctx.lineTo(-0.4, cy - R + 9); ctx.stroke();
     // girlanda mleczy po lewej stronie łuku i kępy u stóp
     const G = [[-37, -14, 4], [-33, -24, 5], [-36, -36, 4.6], [-32, -47, 5.6], [-26, -58, 4.8], [-17, -66, 5.4]];
     ctx.strokeStyle = DM.stemD; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(-36, 0); G.forEach((g) => ctx.lineTo(g[0], g[1])); ctx.stroke();
@@ -212,8 +213,8 @@ function dmGazebo(x, y, s) {
     for (const q of [-32, 32, -10.5, 10.5]) { dmPillar(q, -47, -10, 6.4); dmRect(q - 5, -13, 10, 3.6, 1.2, DM.stD); dmRect(q - 5, -13.4, 10, 2.4, 1, DM.stL); dmRect(q - 5, -47.5, 10, 3.6, 1.2, DM.stD); dmRect(q - 5, -48, 10, 2.4, 1, DM.stL); }
     dmRect(-41, -57, 82, 10, 2, DM.stDD); dmRect(-41, -57, 82, 7.4, 2, DM.st); ctx.fillStyle = DM.stD; for (let q = -36; q < 38; q += 6) ctx.fillRect(q, -50.6, 3, 2.4);
     dmDome(0, -57, 39);
-    dmRect(-42, -60, 84, 4.6, 2.2, DM.coreD); dmRect(-42, -60, 84, 3.2, 1.6, DM.gold); dmRect(-39, -59.6, 42, 1.1, 0.5, DM.goldLL);
-    dmRect(-1.4, -105, 2.8, 11, 1, DM.gold); ctx.fillStyle = DM.coreD; circ(0.3, -95.6, 3.6); ctx.fillStyle = DM.goldL; circ(-0.2, -96, 3); dmSeed(0, -110, 0.72, 0);
+    dmRect(-42, -60, 84, 4.6, 2.2, DM.goldD); dmRect(-42, -60, 84, 3.2, 1.6, DM.gold); dmRect(-39, -59.6, 42, 1.1, 0.5, DM.goldLL);
+    dmRect(-1.4, -105, 2.8, 11, 1, DM.gold); ctx.fillStyle = DM.goldD; circ(0.3, -95.6, 3.6); ctx.fillStyle = DM.goldL; circ(-0.2, -96, 3); dmSeed(0, -110, 0.72, 0);
     dmGoldClump(-42, 1, 0.5); dmGoldClump(43, 1, 0.42);
   });
 }

@@ -8,10 +8,10 @@ const SKY_ST = {
     big: { g: "#EE9CC0", gL: "#F4AECD", gM: "#E88FB6", gD: "#C4649A", dot: "#FBD3E3" },
     small: { g: "#E791B8", gL: "#EFA5C6", gM: "#DE83AC", gD: "#B95A90", dot: "#F8C8DC" },
     earth: ["#8876C6", "#9C8AD4", "#B2A2E2", "#7565B4"], // ziemia: podstawa, warstwa, jasny pas pod trawą, cień
-    cloud: ["#8DB4E6", "#A9CBF2", "#C6DFF9"], // od tyłu do przodu
-    pale: ["#CFE0F6", "#E0ECFB", "#F0F7FF"],
-    paleE: ["#B9CFEC", "#CDDFF6", "#DFEBFA"],
-    edge: ["#7BA2DA", "#93B8E8", "#ADCDF2"], // cień u dołu każdej warstwy
+    cloud: ["#90A6E4", "#A5BBEE", "#BDD1F6"], // od tyłu do przodu; blisko koloru nieba, żeby nie konkurowały z drogą
+    pale: ["#B4C6EF", "#C6D6F5", "#D8E5FA"],
+    paleE: ["#A2B5E6", "#B6C8F0", "#C9D8F6"],
+    edge: ["#7F93D8", "#94A9E4", "#ABC0EE"], // cień u dołu każdej warstwy
   },
 };
 // Zawijas wiatru: spirala z ogonem (dir – w którą stronę)

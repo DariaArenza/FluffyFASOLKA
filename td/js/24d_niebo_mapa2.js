@@ -95,7 +95,7 @@ const TD_MAPA2 = (() => {
       // barwy zachodu słońca podmieniane w SKY (skyPal w 28); bg: "ogrod" – tło rysowane w kodzie (28n); niebo bez różu, żeby trawa się odcinała
       bg: "ogrod",
       seeds: 1, // nasionka płynące z wiatrem (dmDrift, 28m)
-      pal: { bgA: 1, sky1: "#BBBBF0", sky2: "#E6D9F3", sky3: "#FFD9A8", seaEdge: "#FFDFA0", cloud: "#F3F9FF", cloudS: "#D8E8FA", cloudS2: "#C3DAF6", moss: "#EFA9C6", mossL: "#F9CBDD" },
+      pal: { bgA: 1, sky1: "#7F8FDD", sky2: "#B3A9EA", sky3: "#FFCDA6", seaEdge: "#FFE4D2", cloud: "#F3F9FF", cloudS: "#D8E8FA", cloudS2: "#C3DAF6", moss: "#EFA9C6", mossL: "#F9CBDD" },
       blob: 1, // elipsy zlane w jeden naturalny brzeg (skyBlob, 28l)
       // osobne, płaskie wyspy z prześwitami nieba; między nimi mostki i wolne schody (lekkość jak na mapie 1)
       isles: [

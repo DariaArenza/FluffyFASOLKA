@@ -79,9 +79,9 @@ function gdDraw() {
   ctx.fillRect(0, -400, 1000, 1200);
   ctx.restore();
   // dalekie ławice w środku i małe wysepki na horyzoncie
-  gdBank(640, 300, 150, "#C4D8F4", "#D8E8FA", 0.42);
-  gdBank(480, 130, 90, "#BCD2F4", "#D3E4FA", 0.32);
-  gdBank(760, 90, 80, "#BCD2F4", "#D3E4FA", 0.32);
+  gdBank(640, 300, 150, "#B4BCEC", "#C2CCF2", 0.45);
+  gdBank(480, 130, 90, "#9FB0EA", "#AFC0F0", 0.45);
+  gdBank(760, 90, 80, "#9FB0EA", "#AFC0F0", 0.45);
 }
 // boki rysujemy osobno (dwa plany), żeby mgiełka nie barwiła łuny
 function gdFar() {
@@ -89,7 +89,7 @@ function gdFar() {
   gdIsle(800, 208, 48, [18, 90], () => { gdD("dmArch", -4, 0, 0.6); });
   gdIsle(262, 338, 38, null, () => { gdD("dmPampas", 0, 0, 0.32); });
   gdIsle(752, 356, 38, null, () => { gdD("dmOne", 0, 0, 0.7); });
-  gdHaze("rgba(222,214,247,.8)");
+  gdHaze("rgba(154,156,226,.78)");
 }
 function skyGarden() {
   if (SKY_G.cv) return SKY_G.cv;
@@ -112,8 +112,8 @@ function skyGarden() {
     ctx.globalAlpha = 0.75;
     for (const [x, y, s, a] of [[212, 270, 0.8, -0.6], [178, 238, 0.6, -0.9], [285, 190, 0.6, -0.5], [716, 150, 0.7, -0.7], [690, 215, 0.5, -1], [820, 300, 0.7, -0.5], [150, 90, 0.7, -0.8]]) dmSeed(x, y, s, a);
     ctx.globalAlpha = 1;
-    gdSea(466, "#DCEBFB", 24, 3, "#FFE3AE");
-    gdSea(488, "#F3F9FF", 22, 5, "#FFE9BC");
+    gdSea(466, "#DCEBFB", 24, 3, "#FBE3DC");
+    gdSea(488, "#F3F9FF", 22, 5, "#FFE9DE");
   });
   return SKY_G.cv;
 }
