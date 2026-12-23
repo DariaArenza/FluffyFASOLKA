@@ -125,7 +125,8 @@ function tdInfoPanel(m, opt) {
     cw = w - 2 * pad;
   // --- układ treści (najpierw liczymy wysokość) ---
   const rows = [];
-  if (tower) {
+  // wąski ekran, pełny opis: bez ikonek (te same liczby są w tekście), żeby karta zmieściła się nad dolnym paskiem
+  if (tower && !(m.more && VW <= 740)) {
     const old = info.up ? tdChips(info.k, info.lv - 1) : null;
     let row = [],
       rw = 0;
