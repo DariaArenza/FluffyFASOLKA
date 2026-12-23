@@ -153,6 +153,8 @@ const TD_MAPA2 = (() => {
 // Zwrotnica: kamienny medalion wpuszczony w drogę (ta sama rodzina co kręgi pod wieże) ze złotą strzałką, która obraca się w stronę
 // otwartej drogi. Po przestawieniu w czasie fali strzałka szarzeje, a złoty pierścień pokazuje, ile jeszcze trzeba czekać (TD_SW_CD w 25).
 function tdDrawFork() {
+  const to = TD.sw ? 0 : 1;
+  dmLeanK = CALM ? to : dmLeanK + (to - dmLeanK) * 0.12; // obrót strzałki po przestawieniu
   const [x, y] = TD.L.fork.at,
     wait = Math.max(0, TD.swCd) / TD_SW_CD,
     ring = (r, c, dy) => { ctx.fillStyle = c; ell(x, y + (dy || 0), r, r * 0.9); };
