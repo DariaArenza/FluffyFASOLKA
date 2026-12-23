@@ -7,6 +7,7 @@ Ten plik czyta Claude na początku każdej sesji, więc jest krótki. Szczegół
 - Odpowiadaj po polsku.
 - Nie zmieniaj ustalonych rzeczy (wygląd, mechaniki, przezroczystości teł) bez pytania.
 - Grafika: flat-lay, ostra, bez konturu na myszce, bogate mapy z wyraźną hierarchią. Dekoracje nie mogą zasłaniać ścieżki gracza.
+- Grafika map w Little Bean Defense (`td/`): przed pracą przeczytaj `docs/zasady_grafiki_map.md` (widok 3/4, proporcje, kompozycja, szczegółowość, nakładanie, kolory) i sprawdź wynik listą na końcu tego pliku. Nowe ustalenia użytkowniczki o wyglądzie map dopisuj tam.
 - Po każdej zmianie podbij `VERSION` w `sw.js` (np. `fasolka-2.0.1`), żeby telefony pobrały nową wersję. Ten sam numer wpisz w `GAME_VERSION` w `js/00_podstawy.js` – pokazuje się małymi literami na dole menu.
 - Nowy plik JS dopisz w trzech miejscach: `<script>` w `index.html` (we właściwej kolejności), lista `FILES` w `sw.js` i tabela w odpowiednim pliku `docs/mapa/`.
 
@@ -36,5 +37,5 @@ Każdy plik ma tabelę „plik → co zawiera” i szybkie odnośniki (nazwy fun
 - Raport gry: gdy użytkowniczka wklei kod `FASOLKA-RAPORT:…`, zdekoduj base64 → JSON i na tej podstawie proponuj zmiany balansu (szczegóły w `docs/mapa/wspolne.md`).
 
 ## Zakładka „🧪 Beta testy” i RPG w archiwum
-- Zakładka Beta (`.mpan.mT`, `data-t="T"`, style `.mode.beta`/`.btn.beta` na końcu `style_b.css`) – miejsce na nowe gry w budowie; teraz karta „Little Bean Defense” z przyciskiem do `td/index.html` (osobna gra w folderze `td/`, plan w `docs/td_podniebne_krolestwo.md`). Nowy plik w `td/` dopisz też do `FILES` w `sw.js`, a po zmianie w `td/` podbij trzy miejsca: `lbd-…` w `td/js/00_baza.js` oraz `VERSION` w `sw.js` i `GAME_VERSION` w `js/00_podstawy.js`.
+- Zakładka Beta (`.mpan.mT`, `data-t="T"`, style `.mode.beta`/`.btn.beta` na końcu `style_c.css`) – miejsce na nowe gry w budowie; teraz karta „Little Bean Defense” z przyciskiem do `td/index.html` (osobna gra w folderze `td/`, plan w `docs/td_podniebne_krolestwo.md`). Nowy plik w `td/` dopisz też do `FILES` w `sw.js`, a po zmianie w `td/` podbij trzy miejsca: `lbd-…` w `td/js/00_baza.js` oraz `VERSION` w `sw.js` i `GAME_VERSION` w `js/00_podstawy.js`.
 - RPG „Mysia Wyprawa” zostało spakowane do `Mysia_Wyprawa_RPG.zip` (6.12.2026) i usunięte z repo. Gdy użytkowniczka wrzuci ZIP – rozpakuj, przeczytaj `CZYTAJ.txt` i przywróć kartę w Beta oraz fragment CLAUDE.md z `CLAUDE_rpg_fragment.md`.

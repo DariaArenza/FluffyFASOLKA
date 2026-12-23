@@ -4,7 +4,8 @@
 // Trasy: punkty [x, y, rodzaj odcinka od poprzedniego punktu]
 // "" zwykła droga, "s" schody między piętrami, "b" wodospad (szybko), "+" prąd z biegiem (szybciej), "-" prąd pod prąd (wolniej)
 const TD_LEVELS = [
-  // Podniebne Królestwo – mapa 1 (plan docs/td_podniebne_krolestwo.md, wzór docs/ref_podniebne/mapa_wzor.webp).
+  // Podniebne Królestwo – STARA mapa 1, ukryta: widać ją tylko pod td/index.html?stara1, normalnie zastępuje ją „Wietrzna łąka” (28v),
+  // która bierze stąd fale, monety i życia – nie kasować (plan docs/td_podniebne_krolestwo.md, wzór docs/ref_podniebne/mapa_wzor.webp).
   // Mapa 960×540 przesuwana palcem, własny wygląd nieba (look: "sky" – pliki 28_niebo_*). Trasa z zaokrąglonymi rogami
   // i dwoma zawijasami (skyPath w 24a): wejście po lewej → schody w górę → górny poziom (zawijas 1) → wodospad w dół →
   // środkowy poziom w lewo (wiatr „+”, chmura „-”) → schody w dół → dolny poziom (zawijas 2) → baza w prawym dolnym rogu.
@@ -176,6 +177,7 @@ const TD_LEVELS = [
     },
     seed: 11,
   },
+  TD_MAPA2, // mapa 2 (24d, widok 3/4)
 ];
 // Nagrody-czapki: [poziom, warunek] – "win" pierwsza wygrana, "perf" wygrana bez utraty życia
 const TD_HATS = [
@@ -290,7 +292,7 @@ TDS.won.forEach((w, i) => w && (TDS.unl = Math.max(TDS.unl, Math.min(TD_LEVELS.l
 // Czy mapa i jest odblokowana: kolejne po wygranej poprzedniej, a mapa z polem req – po wygranej mapy req
 function tdLvOpen(i) {
   const L = TD_LEVELS[i];
-  return i < TDS.unl || (L.req !== undefined && !!TDS.won[L.req]);
+  return i < TDS.unl || !!L.test || (L.req !== undefined && !!TDS.won[L.req]);
 }
 function tdSave() {
   try {

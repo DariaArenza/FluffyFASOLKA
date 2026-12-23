@@ -1,0 +1,13 @@
+Use the attached images as references: the first one shows the art style and composition, the second one shows the game map that will be placed on top. Create a new background for this second map: the same sky kingdom, but at sunset.
+
+Wide landscape image, 2:1 ratio (or as wide as possible).
+
+Style: identical to the first reference – clean flat 2D vector-like illustration, soft shapes, crisp edges, no outlines, gentle shading, pastel and cozy, high detail on the sides.
+
+Colours: sunset sky with a smooth vertical gradient – periwinkle lavender at the top (#A9A8E6), soft lilac in the middle (#CFC3EE), warm peach and pale gold at the bottom (#FFE0B8). Avoid pink in the sky, because the game islands are pink and must stand out. Clouds in cream and light lilac with softly glowing golden edges. A low, soft golden glow near the horizon in the centre, no hard sun disc.
+
+Composition: the centre of the image must stay EMPTY – only calm sky and very faint, distant clouds and island silhouettes, because the game map is placed there. All details only along the left and right edges and in the corners. A sea of fluffy clouds along the whole bottom edge.
+
+Side details: a dandelion garden in the sky. Small floating islands in ONE consistent style – soft muted pink grass on top, resting on fluffy cream and lilac clouds instead of rock. On them: giant fluffy dandelion clocks with sage-green stems, some small golden dandelion flowers, soft cream pampas grass, a few cream stone arches and one small pavilion as in the first reference. Dandelion seeds drifting in the wind from both sides, soft swirling wind trails, thin waterfalls.
+
+Low contrast and slightly hazy, so that it stays in the background. No characters, no roads or paths, no text, no user interface, no frame, no dark areas.

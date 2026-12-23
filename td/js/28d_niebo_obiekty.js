@@ -170,6 +170,7 @@ function skyFallStatic() {
   }
 }
 function skyFallDyn() {
+  if (skyIsTop()) return void skyTopDyn(); // strumień (28r)
   const t = skyT();
   for (const run of skyKind("b")) {
     const G = skyFallGeo(run),
@@ -578,15 +579,36 @@ function tdSkyBase(x, y) {
   skyCrystal(x - 9, yb - 3, 5, 18, hp);
   skyCrystal(x + 9, yb - 3, 5.5, 21, hp);
   skyCrystal(x, yb - 2 + 1.5 * s, 8, 38, hp);
-  if (hp < 0.5) {
-    ctx.strokeStyle = "rgba(70,70,130,.6)";
-    ctx.lineWidth = 1.2;
+  // pęknięcia: jedno od 3/4 żyć, drugie od połowy, trzecie od 1/4
+  ctx.strokeStyle = "rgba(58,72,140,.75)";
+  ctx.lineWidth = 1.1;
+  ctx.lineCap = ctx.lineJoin = "round";
+  [
+    [0.75, [-2, -31, 1.5, -26, -1, -22]],
+    [0.5, [4, -24, 0.5, -18, 3, -13, -1, -8]],
+    [0.25, [-5, -20, -1.5, -15, -4, -10, 0, -5]],
+  ].forEach(([q, p]) => {
+    if (hp > q) return;
     ctx.beginPath();
-    ctx.moveTo(x - 2, yb - 30);
-    ctx.lineTo(x + 2, yb - 22);
-    ctx.lineTo(x - 2, yb - 15);
-    ctx.lineTo(x + 3, yb - 7);
+    for (let i = 0; i < p.length; i += 2) ctx.lineTo(x + p[i], yb + p[i + 1]);
     ctx.stroke();
+  });
+  // przetrwana fala: kryształ rozbłyska (TD.shine, 25) – poświata, promienie i iskierki
+  if (TD.shine > 0) {
+    const q = TD.shine, a = Math.min(1, 2 * q), R = CALM ? 30 : 22 + 16 * (1 - q), g = ctx.createRadialGradient(x, yb - 22, 2, x, yb - 22, R);
+    g.addColorStop(0, `rgba(255,255,255,${0.85 * a})`);
+    g.addColorStop(0.45, `rgba(190,238,255,${0.55 * a})`);
+    g.addColorStop(1, "rgba(190,238,255,0)");
+    ctx.fillStyle = g;
+    circ(x, yb - 22, R);
+    if (!CALM)
+      for (let i = 0; i < 7; i++) {
+        const b = i * 0.898 + 0.4, d = 16 + 26 * (1 - q) + 3 * (i % 3), px = x + Math.cos(b) * d, py = yb - 22 + Math.sin(b) * d * 0.9, r = 3.4 * a;
+        ctx.fillStyle = i % 2 ? "#FFFFFF" : "#FFE9A8";
+        ctx.beginPath();
+        for (let k = 0; k < 8; k++) ctx.lineTo(px + Math.cos(k * 0.785) * (k % 2 ? r * 0.3 : r), py + Math.sin(k * 0.785) * (k % 2 ? r * 0.3 : r));
+        ctx.fill();
+      }
   }
   // błysk kryształu przy utracie życia (TD.hurt, 28g) – różowo-biała poświata
   if (TD.hurt > 0) {

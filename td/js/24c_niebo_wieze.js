@@ -130,7 +130,7 @@ function tdSkyFire(w) {
     return true;
   }
   // Pozostałe celują w stwora najbliżej bazy; stwory, które i tak zginą od pocisków w locie (e.pend), na końcu
-  const cand = TD.enemies.filter((e) => inR(e)).map((e) => [e.d / e.route.len - ((e.pend || 0) >= e.hp ? 1e6 : 0), e]);
+  const cand = TD.enemies.filter((e) => inR(e)).map((e) => [e.d - e.route.len - ((e.pend || 0) >= e.hp ? 1e6 : 0), e]);
   if (!cand.length) return false;
   cand.sort((a, b) => b[0] - a[0]);
   const target = cand[0][1],
@@ -158,7 +158,7 @@ function tdSkyFire(w) {
       cur = nx;
     }
     let px = tx,
-      py = w.y + skyGromTip(Math.min(w.lv, 3)), // spod burzowej chmurki (28h)
+      py = w.y + tdTopK() * skyGromTip(Math.min(w.lv, 3)), // spod burzowej chmurki (28h)
       d = dmg;
     for (const e of list) {
       TD.rings.push({ k: "beam", x: px, y: py, x2: e.x, y2: e.y, t: 0, max: 0.3, c: "grom" });

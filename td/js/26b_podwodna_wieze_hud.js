@@ -54,6 +54,19 @@ function tdTower(w) {
     ctx.stroke();
   }
 }
+// Wieża stojąca na mapie: w widoku 3/4 większa o TD_TOP_K, bo droga i kręgi są tam szersze (42 zamiast 30 px).
+// Tylko rysunek – zasięgi i obrażenia bez zmian; menu i okienka używają zwykłego tdTower.
+const TD_TOP_K = 1.25;
+const tdTopK = () => (skyIsTop() ? TD_TOP_K : 1);
+function tdTowerMap(w) {
+  const k = tdTopK();
+  ctx.save();
+  ctx.translate(w.x, w.y);
+  ctx.scale(k, k);
+  ctx.translate(-w.x, -w.y);
+  tdTower(w);
+  ctx.restore();
+}
 function tdStar(x, y, r) {
   ctx.beginPath();
   for (let i = 0; i < 10; i++) {
@@ -64,6 +77,7 @@ function tdStar(x, y, r) {
   ctx.closePath();
   ctx.fill();
 }
+const TD_HPBAR = 1.3; // ile s po trafieniu widać pasek zdrowia zwykłego stwora
 // Stwór: cień na drodze, rysunek z 28k (SKY_EN), znaki stanu (podmuch, spowolnienie, mgła, obłok myszki), pasek zdrowia
 function tdEnemy(e) {
   const type = e.t,
@@ -90,10 +104,14 @@ function tdEnemy(e) {
     ctx.fillStyle = `rgba(255,255,255,${3 * e.hit})`;
     circ(x, y, r);
   }
-  if (e.hp < e.max) {
-    const boss = !!def.boss,
-      w = boss ? 48 : 18,
-      h = boss ? 6 : 4,
+  // pasek zdrowia: zwykły stwór pokazuje go tylko chwilę po trafieniu (w stadzie paski się zlewały), boss – cały czas
+  if (e.hp !== e.hpS) (e.hpS = e.hp), (e.hpT = T);
+  const boss = !!def.boss,
+    vis = boss ? 1 : Math.min(1, (TD_HPBAR - (T - e.hpT)) / 0.4);
+  if (e.hp < e.max && vis > 0) {
+    ctx.globalAlpha = vis;
+    const w = boss ? 48 : 15,
+      h = boss ? 6 : 2.6,
       by = y - r - (def.top || 8);
     ctx.fillStyle = "rgba(255,255,255,.75)";
     rr(x - w / 2 - 1, by - 1, w + 2, h + 2, (h + 2) / 2);
@@ -104,5 +122,6 @@ function tdEnemy(e) {
     ctx.fillStyle = e.hp / e.max > 0.35 ? "#5FD08A" : "#FF7F9C";
     rr(x - w / 2, by, Math.max(h, (w * Math.max(0, e.hp)) / e.max), h, h / 2);
     ctx.fill();
+    ctx.globalAlpha = 1;
   }
 }

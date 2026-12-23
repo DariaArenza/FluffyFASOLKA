@@ -71,7 +71,7 @@ function skyIsles() {
     r = tdRng(L.seed + 3),
     list = L.sky.isles.map((G) => Object.assign({}, G)),
     vert = []; // pionowe odcinki trasy (schody, wodospad) – bez pnączy pod nimi
-  for (let i = 1; i < L.A.length; i++) if (L.A[i][2] === "s" || L.A[i][2] === "b") vert.push(L.A[i][0]);
+  for (const R of [L.A, L.B || []]) for (let i = 1; i < R.length; i++) if (R[i][2] === "s" || R[i][2] === "b") vert.push(R[i][0]);
   // wysepki pod kręgi: różna wielkość, niektóre z garbem z boku, co druga cieplejsza
   for (const [x, y] of L.pads)
     if (!list.some((G) => G.g.some((sh) => skyInShape(sh, x, y)))) {
@@ -79,7 +79,7 @@ function skyIsles() {
         g = [["e", x, y + 1, rx, 12.5 + 3 * r()]],
         side = r() < 0.5 ? -1 : 1;
       if (r() < 0.5) g.push(["e", x + side * (rx - 4), y + 3 + 3 * r(), 9 + 5 * r(), 7 + 2 * r()]);
-      list.push({ g, face: 9 + 5 * r(), cone: 24 + 14 * r(), small: 1, pal: r() < 0.5 ? 1 : 0 });
+      list.push({ g, face: 9 + 5 * r(), cone: 24 + 14 * r(), small: 1, pal: r() < 0.5 ? 1 : 0, });
     }
   for (const G of list) {
     G.x0 = Math.min(...G.g.map((sh) => (sh[0] === "e" ? sh[1] - sh[3] : sh[1])));
