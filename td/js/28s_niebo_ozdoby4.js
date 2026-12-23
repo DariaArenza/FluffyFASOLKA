@@ -1,12 +1,12 @@
 // 28s_niebo_ozdoby4.js — Little Bean Defense, mapa 2: ozdoby zaprojektowane pod widok 3/4 (podstawy i dachy to elipsy, światło z lewej u góry).
-// Budowle są kremowe jak droga, dachy w kolorze nieba i kręgów, żółte są tylko drobne środki. Barwy w OZ, styl planszy w TS (28r).
+// Budowle są kremowe jak droga, dachy, piwonie i drzewo różowe – jasny fiolet na ziemi mają tylko kręgi („tu stawiasz wieżę”), żółte są tylko drobne środki. Barwy w OZ, styl planszy w TS (28r).
 // Każda funkcja rysuje wokół (0,0) = środek podstawy; wpisane do SKY_DECO, ustawienie w TP.big (28r).
 const OZ = {
   st: "#F6EEDF", stL: "#FFFAF0", stD: "#DFD1BC", stDD: "#BFAEB2",
-  rf: "#A99BEA", rfL: "#C6BCF6", rfLL: "#E0DAFD", rfD: "#8573CF", rfDD: "#6656B0",
+  rf: "#F095AC", rfL: "#F9B7C5", rfLL: "#FFD9DF", rfD: "#D9738F", rfDD: "#B5557A",
   gl: "#CFE4FF", wa: "#7DBBF2", waL: "#B9DEFB", waD: "#5597DD",
-  puch: ["#C294CC", "#E3BCDF", "#F6DAEB", "#FFF4FA"],
-  piw: [["#8877D4", "#A99BEA", "#C6BCF6", "#E6E0FE"], ["#D9BFD6", "#F3E1EC", "#FFF5FA", "#FFFFFF"]],
+  puch: ["#DB8FAF", "#F2B3C8", "#FBD3DF", "#FFF1F4"],
+  piw: [["#D66C8E", "#EE92AC", "#FAB8C7", "#FFDDE3"], ["#D9BFD6", "#F3E1EC", "#FFF5FA", "#FFFFFF"]],
 };
 // walec widziany z ukosa: ściana o wysokości h i jasny wierzch; y – poziom dolnej krawędzi
 function ozWalec(y, rx, ry, h, side, sideD, top) {

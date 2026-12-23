@@ -2,34 +2,35 @@
 // Pomysł użytkowniczki na wzór Bloons: jedna duża różowa platforma, duże ozdoby w rogach i przy brzegach, na środku tylko drobne kwiatki,
 // w rogach niebo i chmury. Trasa, kręgi i zasady te same co w widoku z boku (schody = zwykła droga, wodospad = strumień).
 // Włącza to pole sky.top mapy; dane platformy i ozdób: TP.
-// Styl całej planszy: ziemia, rośliny, kręgi i niebo z jednej rodziny barw, jeden akcent. Podgląd: &styl=roz | lawenda | mieta
+// Styl całej planszy: ziemia, rośliny, kręgi i niebo z jednej rodziny barw, jeden akcent. Wybrana mięta (23.12.2026); podgląd innych: &styl=roz | lawenda
 const TP_ST = {
   roz: {
-    g: "#F0A8C6", gL: "255,214,230", gD: "206,100,154", rim: "#FBD0E1", bed: ["#DE86AF", "#C96C9E"], sh: "rgba(120,36,96,.28)",
+    near: ["#EFA6C5", "#E99CBD"], g: "#F0A8C6", gL: "255,214,230", gD: "206,100,154", rim: "#FBD0E1", bed: ["#DE86AF", "#C96C9E"], sh: "rgba(120,36,96,.28)",
     edge: ["#B9527F", "#CF6F9F"], earth: ["#6E4F92", "#8A66AC", "#A07CC0"], road: "#D37AA6",
     fol: [["#9A5189", "#A75B93", "#B5679E", "#C174A8"], ["#B1609A", "#C06DA4", "#CF7FB0", "#DC92BC"], ["#C46A9C", "#D983AE", "#EA9FC2", "#F6BDD5"]],
     leaf: ["#B5578F", "#CC72A4", "#E293BA", "#8E3F78"], stem: ["#A05A92", "#C481AE", "#7E4278"], bark: ["#94628C", "#B283A6", "#7C5078"], bell: ["#8E86E0", "#B5AEF2", "#6E64C4"],
     fl: "#FFFFFF", pal: { sky1: "#8E9BE6", sky2: "#99A4EA", sky3: "#A8AEF0", pad: "#8F7FD8", padD: "#6556B0", padIn: "#B9ACEE" }, cl: ["#8794E0", "#A2AFEB", "#BAC8F4", "#D6E1FB"],
   },
   lawenda: {
-    g: "#B7A6E6", gL: "214,202,248", gD: "116,96,190", rim: "#D9CDF7", bed: ["#9A86D6", "#8370C6"], sh: "rgba(58,40,130,.28)",
+    near: ["#B4A3E4", "#AB99DF"], g: "#B7A6E6", gL: "214,202,248", gD: "116,96,190", rim: "#D9CDF7", bed: ["#9A86D6", "#8370C6"], sh: "rgba(58,40,130,.28)",
     edge: ["#6D58B4", "#8672CC"], earth: ["#7A5A86", "#9A7598", "#B78FA8"], road: "#8C78CC",
     fol: [["#4A4594", "#5751A4", "#6661B4", "#7772C4"], ["#6558B4", "#7768C4", "#8C7DD4", "#A294E2"], ["#8570CC", "#9A86DA", "#B3A1E8", "#CBBDF4"]],
     leaf: ["#7563C0", "#8E7DD2", "#AC9DE4", "#564799"], stem: ["#6C62B4", "#938AD2", "#4F4794"], bark: ["#6E5A8E", "#8D78AC", "#524270"], bell: ["#F08FB6", "#FBB9D2", "#D46C98"],
     fl: "#FFFFFF", pal: { sky1: "#F7B7B4", sky2: "#F9C4B8", sky3: "#FBD2BE", pad: "#F29CC0", padD: "#C4688F", padIn: "#FAC8DA" }, cl: ["#F3AFB6", "#F9C7C4", "#FCDAD0", "#FFEDE2"],
   },
   mieta: {
-    g: "#A5DAC3", gL: "208,242,222", gD: "84,164,146", rim: "#CDF0DE", bed: ["#83C6AE", "#6AB39D"], sh: "rgba(24,84,92,.26)",
+    near: ["#B0DFC8", "#A5D9C1"], g: "#A5DAC3", gL: "208,242,222", gD: "84,164,146", rim: "#CDF0DE", bed: ["#83C6AE", "#6AB39D"], sh: "rgba(24,84,92,.26)",
     edge: ["#4D9A8C", "#68B3A0"], earth: ["#7B6FA8", "#978AC0", "#B0A4D4"], road: "#74BBA4",
     fol: [["#2F7078", "#3B8084", "#49908F", "#5AA09A"], ["#43907F", "#56A48F", "#6FB8A0", "#8BCBB2"], ["#62AF92", "#7CC3A3", "#99D6B6", "#B8E6CB"]],
     leaf: ["#4F9F8C", "#6CB79E", "#92D1B4", "#377C78"], stem: ["#4F9680", "#7DBB9C", "#367668"], bark: ["#8A6F8C", "#A88CA6", "#6C5470"], bell: ["#F08FB6", "#FBB9D2", "#D46C98"],
     fl: "#FFFFFF", pal: { sky1: "#A9B4F0", sky2: "#BBBDF3", sky3: "#CFC6F5", pad: "#A594E4", padD: "#7667BC", padIn: "#C9BEF5" }, cl: ["#A3AEEC", "#BCC6F4", "#D3DBFA", "#EAEFFE"],
   },
 };
-const TS = TP_ST[(/[?&]styl=(\w+)/.exec(location.search) || [])[1]] || TP_ST.roz;
+const TS = TP_ST[(/[?&]styl=(\w+)/.exec(location.search) || [])[1]] || TP_ST.mieta;
 const TP = {
   // brzeg platformy – punkty wygładzonej krzywej, zgodnie z ruchem wskazówek zegara
   rim: [[-70, 330], [-70, 215], [-24, 100], [2, 44], [44, 18], [130, 10], [250, 14], [400, 6], [540, 20], [680, 12], [810, 6], [916, 14], [978, 34], [1006, 84], [1030, 190], [1030, 330], [1004, 384], [1010, 460], [968, 528], [850, 534], [700, 536], [540, 530], [390, 542], [230, 546], [90, 540], [-70, 552]],
+  zlacz: [300, 300], // tu łączą się droga górą i dołem
   w: 42, // szerokość drogi (widok z boku miał 30)
   // Kompozycja: rama z roślin wzdłuż brzegów, najgęstsza i najwyższa w rogach, coraz niższa ku środkowi; środek planszy jest spokojny.
   // Trzy sceny, każda inna wielkością: 1. olbrzymi dmuchawiec (lewy górny róg, bohater), 2. altana (prawy dolny), 3. drzewo (prawy górny).
@@ -39,7 +40,8 @@ const TP = {
     [[960, 40, 95], [880, 40, 80], [806, 4, 50], [752, -4, 32], [960, 130, 66], [900, 128, 56]],
     [[985, 500, 104], [900, 524, 82], [820, 536, 56], [752, 550, 40], [700, 556, 26], [990, 410, 44]],
     [[-10, 566, 66], [60, 560, 52], [130, 560, 42], [190, 562, 28]],
-    [[302, 138, 56]],
+    [[318, 106, 34], [346, 116, 22]],
+    [[470, 508, 66], [400, 526, 34], [540, 526, 34], [362, 540, 22], [580, 540, 22]],
   ],
   // rośliny od tyłu do przodu: ["krz", x, y, skala, odcień 0–2] – krzew z drobnych liści; budowle, piwonie i latarenki z 28s
   big: [
@@ -52,14 +54,17 @@ const TP = {
     // 2. prawy dolny róg: altanka z dachem-kwiatem
     ["krz", 962, 440, 1.5, 0], ["ozAltanka", 896, 500, 1.34], ["krz", 966, 522, 1.2, 1], ["krz", 800, 524, 1.05, 1], ["ozPiwonie", 838, 532, 1.4, 1], ["krz", 750, 532, 0.75, 2], ["krz", 706, 530, 0.5, 2],
     // lewy dolny brzeg: niska zieleń pod bazą
-    ["krz", 6, 534, 1.2, 1], ["krz", 62, 537, 0.95, 2], ["ozPiwonie", 122, 532, 1.4, 0], ["krz", 176, 539, 0.6, 2],
-    // środek: jedna scena w pustym miejscu i dwie latarenki przy drodze
-    ["ozFontanna", 302, 146, 1.32], ["ozPiwonie", 254, 168, 1, 1], ["ozPiwonie", 352, 164, 1, 0],
-    ["ozLatarnia", 136, 306, 1.35], ["ozLatarnia", 355, 404, 1.35],
+    ["krz", 6, 534, 1.2, 1], ["krz", 62, 537, 0.95, 2], ["ozPiwonie", 108, 534, 1.2, 0], ["krz", 178, 539, 0.6, 2],
+    // środek u góry: dwa dmuchawce na małej rabacie, dalekie echo szklarni
+    ["dmOne", 312, 112, 1.05], ["dmOne", 342, 122, 0.7], ["krz", 322, 122, 0.55, 2],
+    // 4. środek u dołu: fontanna w zatoczce drogi, pod szklarnią, drzewem i altanką zamyka czworokąt
+    ["krz", 412, 520, 0.8, 1], ["krz", 530, 520, 0.8, 1], ["ozFontanna", 470, 506, 1.34], ["ozPiwonie", 404, 531, 1.1, 1], ["ozPiwonie", 537, 531, 1.1, 0], ["krz", 368, 536, 0.5, 2], ["krz", 574, 536, 0.5, 2],
+    // latarenki parami: przy bramie i przy bazie
+    ["ozLatarnia", 841, 240, 0.92], ["ozLatarnia", 841, 340, 0.92], ["ozLatarnia", 150, 432, 0.92], ["ozLatarnia", 150, 531, 0.92],
   ],
   // drobne kwiatki na trawie: [x, y, ile, odbicie]; te, które wypadłyby na drodze albo kręgu, są pomijane
-  small: [[372, 66, 4, -1], [224, 226, 4, 1], [590, 492, 4, 1], [740, 400, 5, 1], [840, 402, 4, 1], [330, 500, 5, 1], [92, 318, 4, 1], [440, 262, 4, 1], [640, 40, 4, 1]],
-  stones: [[500, 502, 0.9]],
+  small: [[390, 58, 4, -1], [224, 226, 4, 1], [262, 150, 4, 1], [640, 496, 4, 1], [355, 380, 5, 1], [740, 400, 5, 1], [840, 402, 4, 1], [290, 498, 5, 1], [92, 318, 4, 1], [440, 262, 4, 1], [640, 40, 4, 1]],
+  stones: [[232, 500, 0.9], [560, 60, 0.8]],
 };
 if (/[?&]gora\b/.test(location.search)) {
   const s = TD_MAPA2.sky,
@@ -74,8 +79,14 @@ if (/[?&]gora\b/.test(location.search)) {
     gate: [930, 270],
     base: [66, 460],
     mouse: [24, 464],
-    pads: [[880, 200], [880, 350], [245, 385], [120, 385], [745, 160], [745, 335], [602, 138], [362, 262], skyLoopHole([520, 215], [-1, 0], 44, 46, -1), [470, 390], skyLoopHole([690, 445], [-1, 0], 44, 46, -1)],
+    pads: [[880, 200], [880, 350], [256, 385], [120, 385], [745, 160], [745, 335], [602, 138], [362, 262], skyLoopHole([520, 215], [-1, 0], 44, 46, -1), [470, 390], skyLoopHole([690, 445], [-1, 0], 44, 46, -1)],
   });
+  // potok: zamiast prostego odcinka łagodny łuk w lewo i w prawo (prawie ta sama długość)
+  for (const k of ["A", "B"]) {
+    const P = TD_MAPA2[k], i = P.findIndex((p, n) => n && p[2] === "b" && Math.abs(p[1] - P[n - 1][1]) > 60), [x0, y0] = P[i - 1], y1 = P[i][1], Q = [];
+    for (let n = 1; n < 24; n++) { const u = n / 24; Q.push([Math.round(10 * (x0 - 11 * Math.sin(2 * Math.PI * u) * Math.sin(Math.PI * u))) / 10, Math.round(10 * (y0 + (y1 - y0) * u)) / 10, "b"]); }
+    P.splice(i, 0, ...Q);
+  }
   Object.assign(s, { top: 1, deco: [], seeds: 1 });
   Object.assign(s.pal, TS.pal);
   // rośliny z plików 28m i 28o w barwach stylu (używa ich tylko mapa 2)
@@ -154,7 +165,7 @@ function tpGround() {
   ctx.restore();
 }
 // Kamienne bloki jak na brukowanej ścieżce: dwa rzędy na mijankę, każdy blok trochę innej długości, z jasnym wierzchem i cieniem u dołu
-function tpStones(run) {
+function tpStones(run, K) {
   const hw = TP.w / 2 - 2.5, n = run.length - 1;
   for (const lane of [-1, 1]) {
     let i = lane < 0 ? 0 : 3, t = lane < 0 ? 0 : 3;
@@ -176,8 +187,8 @@ function tpStones(run) {
             ctx.fill();
             ctx.stroke();
           };
-        draw("#D5C7B3", 1.5, 0.76);
-        draw(["#F3EADB", "#F8F1E4", "#EEE4D3", "#F5EDDF"][(t * 3 + (lane > 0 ? 1 : 0)) % 4], -0.3, 0.75);
+        draw(K ? K.d : "#D5C7B3", 1.5, 0.76);
+        draw((K ? K.c : ["#F3EADB", "#F8F1E4", "#EEE4D3", "#F5EDDF"])[(t * 3 + (lane > 0 ? 1 : 0)) % 4], -0.3, 0.75);
       }
       i = e;
     }
@@ -188,6 +199,11 @@ function tpRoad() {
     road = skyRuns(S, () => true); // droga także pod strumieniem – woda leży na niej
   // kierunek wygładzony, żeby bloki na zakrętach nie nachodziły na siebie
   for (const run of road) run.forEach((s, i) => { const a = run[Math.max(0, i - 2)], b = run[Math.min(run.length - 1, i + 2)]; s.ang = Math.atan2(b.y - a.y, b.x - a.x); });
+  // trawa przy drodze o ton ciemniejsza, ledwo widoczna, z falistym brzegiem
+  for (const [q, a] of [[17, 0.4], [9, 0.75]]) {
+    ctx.fillStyle = TS.near[a > 0.5 ? 1 : 0];
+    for (const run of road) for (let i = 0; i < run.length; i += 3) for (const sd of [-1, 1]) { const s = run[i], o = sd * (TP.w / 2); circ(s.x - Math.sin(s.ang) * o, s.y + Math.cos(s.ang) * o + 3, q * (0.82 + 0.3 * Math.sin(i * 0.31 + sd) * Math.sin(i * 0.13))); }
+  }
   for (const run of road) skyStroke(run, TP.w + 7, TS.road, 2);
   // grubość drogi od przodu (widok 3/4): cień na trawie, ciemny bok płyt
   for (const run of road) skyStroke(run, TP.w + 1, TS.sh, 8);
@@ -196,37 +212,19 @@ function tpRoad() {
   for (const run of road) tpStones(run);
   // skrzyżowanie w zawijasie: późniejsza droga na wierzchu, płasko
   for (const run of skyRuns(S, (s) => s.br)) skyStroke(run, TP.w, "#C3B4B4", 0, "butt"), tpStones(run);
-  skyWindStatic();
+  tpDzieje(S); // inna kostka tam, gdzie coś się dzieje (28t)
   let next = 60;
   for (let i = 0; i < S.length - 12; i++) {
     const s = S[i];
     if (s.cut) next = s.d + 60;
-    if (s.d < next || s.k || s.br) continue;
+    if (s.d < next || s.k || s.br || Math.hypot(s.x - TP.zlacz[0], s.y - TP.zlacz[1]) < 50 || Math.hypot(s.x - TD.L.fork.at[0], s.y - TD.L.fork.at[1]) < 48) continue;
     const e = S[i + 12];
     if (e.k || e.br || Math.abs(e.ang - s.ang) > 0.05) continue;
     skyChevrons(s);
     next = s.d + 330;
   }
-  // strumień zamiast wodospadu
-  for (const all of skyRuns(S, (s) => s.k === "b")) {
-    const run = all.filter((s) => Math.abs(Math.sin(s.ang)) > 0.9); // sam prosty odcinek, bez łuków na końcach
-    const n = run.length - 1, a = run[0], b = run[n];
-    skyStroke(run, 50, TS.road, 1.5, "butt");
-    skyStroke(run, 44, "#4F8FD8", 0, "butt");
-    skyStroke(run, 39, "#72B2EE", 0, "butt");
-    for (const [o, p, q, c, w] of [[-12, 0.06, 0.55, "#A5D3F8", 3], [11, 0.3, 0.86, "#A5D3F8", 2.6], [-2, 0.5, 0.95, "#5C9FE3", 2.4], [2.5, 0.08, 0.4, "#5C9FE3", 2.4], [-16, 0.66, 0.92, "#D3EBFD", 1.6], [16, 0.1, 0.3, "#D3EBFD", 1.6]]) skyStroke(skyOffRun(run, o).slice(Math.round(n * p), Math.round(n * q)), w, c, 0);
-    // kamienie na obu brzegach, duże i małe na przemian
-    for (const sd of [-1, 1]) for (let i = 3 + (sd > 0 ? 2 : 0), m = 0; i < n - 1; m++) {
-      const s = run[i], k = [1, 0.6, 0.8, 0.5][m % 4];
-      dmPebble(s.x - Math.sin(s.ang) * sd * 23.5, s.y + Math.cos(s.ang) * sd * 23.5, 6.4 * k, 5 * k);
-      i += Math.round(1 + 3.4 * k);
-    }
-    // próg u góry i piana u dołu
-    for (const [e, up] of [[a, 1], [b, 0]]) {
-      const P = up ? [[-18, 0, 4.5], [-10, 1, 5.2], [-1, 0, 4.8], [8, 1, 5.2], [17, 0, 4.6]] : [[-20, 0, 6], [-11, -3, 7], [0, 1, 7.6], [11, -2, 7], [20, 1, 5.6]];
-      for (const [c, d] of [["#C8DEF8", 1.8], ["#FFFFFF", 0]]) { ctx.fillStyle = c; for (const [dx, dy, q] of P) circ(e.x + dx, e.y + dy + d, q); }
-    }
-  }
+  tpKaskada(S);
+  tpTrawa(S);
 }
 function tpPad(x, y) {
   for (const [c, r, dy] of [[TS.sh, 21, 4], [SKY.padD, 19, 2.6], [SKY.pad, 19, 0], [SKY.road, 15.4, 0], [SKY.padIn, 12.6, 0], [SKY.road, 6.4, 0], [SKY.pad, 3.4, 0]]) {
