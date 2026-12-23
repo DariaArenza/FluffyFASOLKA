@@ -4,10 +4,19 @@
 // Wodospad, wiatr, chmura, portal i baza – 28d.
 
 // Trasa zagęszczona co ~3 px: x, y, przebyta droga d, rodzaj k, kierunek ang, br – mostek
+// Mapa ze zwrotnicą: najpierw cała trasa A, potem z trasy B tylko kawałek między rozwidleniem a złączeniem (cut – początek nowego kawałka)
 function skyRoad() {
   if (TD.skyR) return TD.skyR;
-  const P = TD.L.A,
-    S = [];
+  const S = skyRoadOf(TD.L.A);
+  if (TD.L.B) {
+    const B = skyRoadOf(TD.L.B).filter((s) => !S.some((a) => Math.hypot(a.x - s.x, a.y - s.y) < 0.6 && a.k === s.k));
+    B[0].cut = 1;
+    S.push(...B);
+  }
+  return (TD.skyR = S);
+}
+function skyRoadOf(P) {
+  const S = [];
   let d = 0;
   for (let i = 1; i < P.length; i++) {
     const [ax, ay] = P[i - 1],
@@ -29,7 +38,7 @@ function skyRoad() {
   // przerwa między wyspami: pod drogą nie ma wyspy (schodów i wodospadu nie liczymy) – tam kamienne przęsło
   const isl = skyIsles();
   for (const s of S) s.gap = s.k !== "s" && s.k !== "b" && !isl.some((G) => G.g.some((sh) => skyOnShape(sh, s.x, s.y + 6)));
-  return (TD.skyR = S);
+  return S;
 }
 // Czy punkt leży na wierzchu kształtu wyspy (bez marginesu)
 function skyOnShape(sh, x, y) {
@@ -41,6 +50,7 @@ function skyRuns(S, ok) {
   const runs = [];
   let cur = null;
   for (const s of S) {
+    if (s.cut) cur = null;
     if (ok(s)) (cur || runs.push((cur = [])), cur.push(s));
     else cur = null;
   }
@@ -244,6 +254,7 @@ function tdSkyStatic(f) {
   let next = 60;
   for (let i = 0; i < S.length - 12; i++) {
     const s = S[i];
+    if (s.cut) next = s.d + 60;
     if (s.d < next || s.k || s.br) continue;
     const e = S[i + 12];
     if (e.k || e.br || Math.abs(e.ang - s.ang) > 0.05) continue;

@@ -15,8 +15,29 @@ function tdBuildRoute(points) {
   });
   return { pts, len: dist };
 }
+// Mapa ze zwrotnicą ma dwie trasy: A (routeA) i B (routeB). Do rozwidlenia (TD.forkD) są identyczne, więc stwora można
+// przepiąć na drugą bez zmiany e.d. TD.sw – ustawienie zwrotnicy: 0 = trasa A, 1 = trasa B.
 function tdCurRoute() {
-  return TD.routeA;
+  return TD.sw && TD.routeB ? TD.routeB : TD.routeA;
+}
+// Długość wspólnego początku dwóch tras (do ostatniego wspólnego punktu)
+function tdForkDist(a, b) {
+  let i = 0;
+  while (i < a.pts.length && i < b.pts.length && a.pts[i].x === b.pts[i].x && a.pts[i].y === b.pts[i].y) i++;
+  return i ? a.pts[i - 1].d : 0;
+}
+// Przestawienie zwrotnicy: w przerwie dowolnie, w czasie fali co TD_SW_CD sekund. Stwory przed rozwidleniem pójdą nową
+// drogą, te za nim idą dalej swoją (tdUpdEnemies).
+const TD_SW_CD = 4;
+function tdSwitch() {
+  if (!TD.routeB || (TD.mode !== "build" && TD.mode !== "wave")) return false;
+  if (TD.mode === "wave" && TD.swCd > 0) return void tdSfx("nope"), false;
+  TD.sw = TD.sw ? 0 : 1;
+  TD.swCd = TD.mode === "wave" ? TD_SW_CD : 0;
+  TD.menu = null;
+  tdMsg("Zwrotnica: " + TD.L.fork.names[TD.sw], 1.4);
+  tdSfx("tap");
+  return true;
 }
 // Stwory chodzące są tuż nad płytami trasy: środek uniesiony o tyle (latające podnosi rysunek – pole fly).
 function tdLift(type) {
@@ -67,6 +88,9 @@ function tdStart(levelIndex) {
     fear: 0,
     back: 0,
     routeA: tdBuildRoute(L.A),
+    routeB: tdBuildRoute(L.B), // druga trasa (mapa ze zwrotnicą) albo null
+    sw: 0, // zwrotnica: 0 – trasa A, 1 – trasa B
+    swCd: 0, // ile s do kolejnego przestawienia w czasie fali
     st: {},
     res: null,
     power: 1, // moc myszki: obłok dla wszystkich wrogów, raz na falę
@@ -74,6 +98,7 @@ function tdStart(levelIndex) {
     hurt: 0, // błysk przy utracie życia (28g)
     flyC: [], // monetki lecące do licznika (28g)
   };
+  TD.forkD = TD.routeB ? tdForkDist(TD.routeA, TD.routeB) : 0;
   let seenTip = false;
   try {
     seenTip = !!localStorage.getItem("lbd_td_tip");
@@ -239,6 +264,7 @@ function tdUpdEnemies(dt) {
     if (e.mist > 0) e.mist -= dt;
     if (e.freeze > 0) e.freeze -= dt;
     const def = TD_EN[e.t];
+    if (TD.routeB && e.d < TD.forkD) e.route = tdCurRoute(); // przed rozwidleniem decyduje zwrotnica
     e.d += tdEnemySpeed(e) * dt;
     tdPosAt(e);
     const awake = !(e.freeze > 0); // w obłoku myszki moce stworów czekają
@@ -322,6 +348,7 @@ function tdSim(dt) {
     tdSpawn(q[0], q[2]);
     TD.queueT = TD.queue.length ? TD.queue[0][1] : 0;
   }
+  if (TD.swCd > 0) TD.swCd -= dt;
   tdUpdEnemies(dt);
   if (TD.mode !== "wave") return;
   for (const w of TD.towers) {
@@ -340,6 +367,7 @@ function tdSim(dt) {
   TD.coins += bonus;
   const enGot = tdAddEn(1);
   TD.mode = "build";
+  TD.swCd = 0;
   TD.shots = [];
   TD.joy = 1;
   TD.wave === TD.vdW && tdVendCome(); // w tej przerwie podpływa borsuk (56)

@@ -71,7 +71,7 @@ function skyIsles() {
     r = tdRng(L.seed + 3),
     list = L.sky.isles.map((G) => Object.assign({}, G)),
     vert = []; // pionowe odcinki trasy (schody, wodospad) – bez pnączy pod nimi
-  for (let i = 1; i < L.A.length; i++) if (L.A[i][2] === "s" || L.A[i][2] === "b") vert.push(L.A[i][0]);
+  for (const R of [L.A, L.B || []]) for (let i = 1; i < R.length; i++) if (R[i][2] === "s" || R[i][2] === "b") vert.push(R[i][0]);
   // wysepki pod kręgi: różna wielkość, niektóre z garbem z boku, co druga cieplejsza
   for (const [x, y] of L.pads)
     if (!list.some((G) => G.g.some((sh) => skyInShape(sh, x, y)))) {
@@ -79,7 +79,7 @@ function skyIsles() {
         g = [["e", x, y + 1, rx, 12.5 + 3 * r()]],
         side = r() < 0.5 ? -1 : 1;
       if (r() < 0.5) g.push(["e", x + side * (rx - 4), y + 3 + 3 * r(), 9 + 5 * r(), 7 + 2 * r()]);
-      list.push({ g, face: 9 + 5 * r(), cone: 24 + 14 * r(), small: 1, pal: r() < 0.5 ? 1 : 0 });
+      list.push({ g, face: 9 + 5 * r(), cone: 24 + 14 * r(), small: 1, pal: r() < 0.5 ? 1 : 0, st: L.sky.padSt && L.sky.padSt[L.pads.findIndex((p) => p[0] === x && p[1] === y)] });
     }
   for (const G of list) {
     G.x0 = Math.min(...G.g.map((sh) => (sh[0] === "e" ? sh[1] - sh[3] : sh[1])));
@@ -90,7 +90,7 @@ function skyIsles() {
       area = span * (G.front - G.y0);
     // skalne bryły pod spodem: najgłębsze pod środkiem wyspy
     // płaski profil jak w lawendzie (22.12.2026): niska ściana, skała zwęża się od brzegów i jest najgłębsza pośrodku
-    G.face = G.small ? 5 : 9;
+    G.face = G.st ? (G.small ? 12 : 16) : G.small ? 5 : 9; // wyspy mapy 2 (st, 28l) mają w ścianie zdobiony pas
     // skała jak w Lawendowej wieży Fasolki (prepPlat w js/05): spód zębaty – wierzchołki co ~13 px, na przemian głębokie
     // i płytkie, najgłębiej pod środkiem; szczeliny-płytki (cracks) w górnej części
     const def = [];
@@ -103,7 +103,7 @@ function skyIsles() {
         xe = def[def.length - 1],
         w = xe - xs,
         c = Math.max(5, Math.round(w / (w > 150 ? 17 : 12))),
-        o = Math.min(12 + 0.15 * w, 40);
+        o = G.st ? Math.min(6 + 0.11 * w, 28) : Math.min(12 + 0.15 * w, 40);
       G.depth = o;
       for (let i = 0; i <= c; i++) {
         const f = i / c,
@@ -216,6 +216,7 @@ function skyRockMass(G) {
   }
 }
 function tdSkyIsle(G) {
+  if (G.st) return tdSkyIsle2(G); // trzy rodzaje wysp mapy 2 (28l)
   const face = G.face,
     v = (G.pal ? "2" : "") + (G.small ? "T" : ""), // odcień trawy (T – ciemniejsza wysepka pod krąg)
     gr = SKY["grass" + v],

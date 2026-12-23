@@ -167,6 +167,20 @@ Mapa 1 (`24b`): trasa ok. 2830 px (wcześniej 2250) – balans fal do sprawdzeni
    - Policzone: dołem stwory idą ok. 40% dłużej; łączny czas pod ostrzałem (zasięg 95, wszystkie kręgi) góra 1239, dół 1453 – dół ok. 17% lepszy dla gracza, do wyrównania w symulacji.
    - Ziemie – trzy rodzaje wysp (palety i kształty w `docs/ref_podniebne/szkic_mapy2_rysunek.js`, wzorce w Fasolce: `drawIsle`+`lavBand`, `drawIsleSak`, `glIsleBody`+`glIsleGrass`): **lawendowa** (soczysta trawa, granatowa skała, kratka z kryształkami, zębaty spód), **wiśniowa** (oliwkowa trawa, śliwkowa skała, wzór fal, zębaty spód), **grzybowa** (limonkowa trawa z falbanką, okrągła fioletowa skała, huby). Plików Fasolki nie zmieniamy – rysunek kopiujemy do `td/`.
    - Zwrotnica (propozycja): stuknięcie przestawia także w trakcie fali, z kilkusekundową przerwą; stwory za rozwidleniem idą dalej swoją drogą.
+   **(2) ✅ działanie zwrotnicy i symulacja (23.12.2026, lbd-0.9.4)** – mapa 2 „Rozstaje” (nazwa robocza) w `td/js/24d_niebo_mapa2.js`, wygląd tymczasowy. **Ukryta:** jest na liście map tylko pod adresem `td/index.html?mapa2` (`TD_TEST2`); przy udostępnieniu usunąć warunek i pole `test`.
+   - Zwrotnica: stuknięcie (albo klawisz Z) przestawia drogę – w przerwie dowolnie, w czasie fali co 4 s (`TD_SW_CD`, `tdSwitch` w 25). Stwory przed rozwidleniem (`TD.forkD`) idą nową drogą, te za nim idą dalej swoją; stwór cofnięty Podmuchem przed zwrotnicę znów jej słucha. Trasy `A`/`B` w danych mapy, `TD.routeA/routeB`, stan `TD.sw`. Kropki w przerwie pokazują otwartą drogę. Wieże celują w stwora, któremu zostało najmniej drogi do bazy (na mapie 1 bez różnicy).
+   - Balans (gracz-automat, 2 losowania, z wymianą monet): `diff` 2, `hpMul` 1,4, `hpq` 0,035, 200 monet. Ten sam automat na mapie 1 wygrywa zawsze (2–18 żyć).
+
+     | Wieże | zawsze góra | zawsze dół | przestawianie co ok. 8 s | mądre przestawianie |
+     |---|---|---|---|---|
+     | Gromu + Kryształowa | wygrana, 4 | przegrana (20. fala) | wygrana, 8–20 | wygrana, 12–16 |
+     | same Gromu | wygrana, 12–16 | wygrana, 12 | wygrana, 20 | wygrana, 20 |
+     | same Kryształowe | przegrana (19.–20.) | przegrana (19.) | przegrana (20.) | przegrana (20.) |
+     | mieszana ze wsparciem | przegrana (19.–20.) | przegrana (19.) | przegrana (19.) | wygrana 6 / przegrana (20.) |
+
+     Wnioski: góra i dół są podobnie trudne; zwrotnica się opłaca, ale dopiero gdy obie drogi mają wieże (ok. 7. fali). Do końcowego balansu: same Gromu są najmocniejsze.
+   **(3) próbka platform (23.12.2026) – czeka na ocenę:** `docs/ref_podniebne/probka_wysp_mapy2.png`, rysunek w `td/js/28l_niebo_wyspy2.js` (`SKY_ST`, `tdSkyIsle2`; pole `st` wyspy: `lav`, `wis`, `grz`; wysepki kręgów – `sky.padSt`). Na mapę 2 jeszcze nie założone. Prośba użytkowniczki: szata mapy 2 „delikatnie inna, ale powiązana tematycznie” – ta sama droga, kręgi i faktura trawy co na mapie 1.
+   **Tło mapy 2:** użytkowniczka wygeneruje je w ChatGPT; prompt w `docs/ref_podniebne/prompt_tlo_mapy2.txt` (jako wzór dołączyć `td/img/tlo_niebo.webp`). Docelowo plik `td/img/tlo_zachod.webp`.
 
 **Udostępnienie testerom (22.12.2026, lbd-0.9.1, prośba użytkowniczki):** karta w zakładce Beta Fasolki → `td/index.html` (tylko mapa 1). Telefon w pionie: obraz i dotyk obrócone o 90° (`ROT`, `lbdPoint` w 00, CSS `.rot` w `td/index.html`) z podpowiedzią „Połóż telefon bokiem”. Wyjście: „◀ Fasolka” na ekranie wyboru i „◀ Wróć do Fasolki” na ekranie końca (`openMenu("start")`). Usunięte napisy o serze i sklepie Fasolki (tej nagrody tu nie ma). Na dole ekranu wyboru numer wersji do zgłoszeń. Pliki `td/` są w `FILES` w `sw.js`.
 

@@ -133,6 +133,7 @@ function tdTap(x, y) {
     my = (y - f.my) / f.sc,
     L = TD.L,
     near = (px, py, r) => Math.hypot(mx - px, my - py) < r;
+  if (L.fork && near(L.fork.at[0], L.fork.at[1], 26)) return void tdSwitch(); // zwrotnica (25)
   const towerHit = (w) => Math.abs(mx - w.x) < 22 && my > w.y - 52 && my < w.y + 10;
   if (TD.mode === "wave" && TD.power && near(L.mouse[0], L.mouse[1] - 10, 24)) return void tdMousePower();
   // wieża: cały prostokąt od kręgu do czubka; krąg: także znak „+” nad nim
@@ -164,6 +165,7 @@ function tdKey(e) {
     else tdStartWave();
   }
   if (k === "KeyM") tdMousePower();
+  if (k === "KeyZ") tdSwitch();
   if (k === "KeyF") (TD.speed = TD.speed === 1 ? 2 : TD.speed === 2 ? 4 : 1), tdSfx("fast");
 }
 // ---------- dźwięk ----------

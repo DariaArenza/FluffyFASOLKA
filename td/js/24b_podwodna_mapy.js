@@ -176,6 +176,7 @@ const TD_LEVELS = [
     },
     seed: 11,
   },
+  ...(TD_TEST2 ? [TD_MAPA2] : []), // mapa 2 (24d) – ukryta, dopóki nie będzie gotowa
 ];
 // Nagrody-czapki: [poziom, warunek] – "win" pierwsza wygrana, "perf" wygrana bez utraty życia
 const TD_HATS = [
@@ -290,7 +291,7 @@ TDS.won.forEach((w, i) => w && (TDS.unl = Math.max(TDS.unl, Math.min(TD_LEVELS.l
 // Czy mapa i jest odblokowana: kolejne po wygranej poprzedniej, a mapa z polem req – po wygranej mapy req
 function tdLvOpen(i) {
   const L = TD_LEVELS[i];
-  return i < TDS.unl || (L.req !== undefined && !!TDS.won[L.req]);
+  return i < TDS.unl || !!L.test || (L.req !== undefined && !!TDS.won[L.req]);
 }
 function tdSave() {
   try {

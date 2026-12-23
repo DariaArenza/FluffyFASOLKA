@@ -5,7 +5,7 @@
 // ---------- 1. podgląd trasy: w przerwie jasne kropki płyną od portalu do bazy ----------
 function tdRoutePreview() {
   if (TD.mode !== "build" || !TD.routeA) return;
-  const R = TD.routeA,
+  const R = tdCurRoute(),
     P = R.pts,
     gap = 26,
     off = CALM ? 0 : (T * 38) % gap;

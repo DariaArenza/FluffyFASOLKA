@@ -1,0 +1,13 @@
+Use the attached image as the style and composition reference. Create a new background for the second level of the same mobile game: the same sky kingdom, but at sunset.
+
+Wide landscape image, 2:1 ratio (or as wide as possible).
+
+Style: identical to the reference – clean flat 2D vector-like illustration, soft shapes, crisp edges, no outlines, gentle shading, pastel and cozy, high detail on the sides.
+
+Colours: warm sunset sky with a smooth vertical gradient – soft periwinkle lavender at the top (#B9B4EA), dusty rose pink in the middle (#F3CBD9), light peach at the bottom (#FFE3C2). Clouds in cream, pale pink and light lilac, with softly glowing golden edges. A low, soft sun glow near the horizon in the centre, no hard sun disc.
+
+Composition: the centre of the image must stay EMPTY – only calm sky and very faint, blurred, distant clouds and island silhouettes, because the game map is placed there. All details only along the left and right edges and in the corners. A sea of fluffy clouds along the whole bottom edge.
+
+Side details: small floating islands, different from the reference. Three kinds: islands with lavender fields and glowing light-blue crystals, islands with pink cherry trees and small cream stone lanterns, islands with big rounded pink and lilac mushrooms. Shallow violet-indigo rock under the islands. A few cream stone arches as in the reference, one small hot-air balloon in peach and lilac stripes, thin waterfalls, a few tiny warm lights in the windows and lanterns.
+
+Low contrast and slightly hazy, so that it stays in the background. No characters, no roads or paths, no text, no user interface, no frame, no dark areas.

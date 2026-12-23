@@ -141,6 +141,7 @@ function tdDynamic(f) {
   tdSkyDyn(); // wodospad, wiatr, ruchome ozdoby (28d)
   tdGate(L.gate[0], L.gate[1]);
   tdBase(L.base[0], L.base[1]);
+  if (L.fork) tdDrawFork(); // zwrotnica (24d)
   tdDrawRange();
   tdRoutePreview(); // kropki trasy w przerwie (28g)
   // wieże, stworzenia i myszka – od tyłu do przodu
