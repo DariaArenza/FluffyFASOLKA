@@ -7,6 +7,7 @@ Ten plik czyta Claude na początku każdej sesji, więc jest krótki. Szczegół
 - Odpowiadaj po polsku.
 - Nie zmieniaj ustalonych rzeczy (wygląd, mechaniki, przezroczystości teł) bez pytania.
 - Grafika: flat-lay, ostra, bez konturu na myszce, bogate mapy z wyraźną hierarchią. Dekoracje nie mogą zasłaniać ścieżki gracza.
+- Grafika map w Little Bean Defense (`td/`): przed pracą przeczytaj `docs/zasady_grafiki_map.md` (widok 3/4, proporcje, kompozycja, szczegółowość, nakładanie, kolory) i sprawdź wynik listą na końcu tego pliku. Nowe ustalenia użytkowniczki o wyglądzie map dopisuj tam.
 - Po każdej zmianie podbij `VERSION` w `sw.js` (np. `fasolka-2.0.1`), żeby telefony pobrały nową wersję. Ten sam numer wpisz w `GAME_VERSION` w `js/00_podstawy.js` – pokazuje się małymi literami na dole menu.
 - Nowy plik JS dopisz w trzech miejscach: `<script>` w `index.html` (we właściwej kolejności), lista `FILES` w `sw.js` i tabela w odpowiednim pliku `docs/mapa/`.
 

@@ -62,6 +62,7 @@ const SKY = {
 const SKY0 = Object.assign({}, SKY);
 function skyPal(L) {
   Object.assign(SKY, SKY0, (L && L.sky && L.sky.pal) || {});
+  tpUstaw(L); // mapy w widoku 3/4: układ i barwy (28q)
 }
 // Puszysta chmura: kilka kół na płaskim spodzie, jaśniejszy wierzch i cień od spodu (dwa odcienie, bez konturu)
 function skyPuff(x, y, s, a) {

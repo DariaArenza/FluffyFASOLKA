@@ -115,6 +115,8 @@ function tpStones(run, K) {
     }
   }
 }
+// czy próbka drogi leży bliżej niż r od punktu P (P może nie być na danej mapie)
+const tpPrzy = (s, P, r) => !!P && Math.hypot(s.x - P[0], s.y - P[1]) < r;
 function tpRoad() {
   const S = skyRoad().map((s) => Object.assign({}, s, { k: s.k === "s" ? "" : s.k })),
     road = skyRuns(S, () => true); // droga także pod strumieniem – woda leży na niej
@@ -138,7 +140,7 @@ function tpRoad() {
   for (let i = 0; i < S.length - 12; i++) {
     const s = S[i];
     if (s.cut) next = s.d + 60;
-    if (s.d < next || s.k || s.br || Math.hypot(s.x - TP.zlacz[0], s.y - TP.zlacz[1]) < 50 || Math.hypot(s.x - TD.L.fork.at[0], s.y - TD.L.fork.at[1]) < 48) continue;
+    if (s.d < next || s.k || s.br || tpPrzy(s, TP.zlacz, 50) || tpPrzy(s, TD.L.fork && TD.L.fork.at, 48)) continue;
     const e = S[i + 12];
     if (e.k || e.br || Math.abs(e.ang - s.ang) > 0.05) continue;
     skyChevrons(s);
@@ -164,10 +166,9 @@ function tpLeaf(a, l, w, c, cL, b) {
   });
 }
 // odcienie kęp od tyłu do przodu: [liść w cieniu, liść, jasna połowa, najjaśniejsza]
-const TP_FOL = TS.fol;
 // Krzew: kilka zlanych kul obłożonych drobnymi listkami, ciemny spód, jasny wierzch z lewej; kilka kwiatków tylko na najjaśniejszych
 function tpKrz(tone, sd) {
-  const C = TP_FOL[tone], m = Math.sin(sd * 2.7) > 0 ? 1 : -1,
+  const C = TS.fol[tone], m = Math.sin(sd * 2.7) > 0 ? 1 : -1,
     L = [[-21, -7, 12], [-9, -17, 14], [9, -15, 15], [23, -6, 11], [1, -7, 14]].map(([x, y, q], i) => [x * m, y + 1.6 * Math.sin(sd + i * 2), q * (1 + 0.09 * Math.sin(sd * 1.7 + i))]),
     leaf = (x, y, a, l, c) => { ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(-l * 0.4, 0); ctx.quadraticCurveTo(l * 0.1, -l * 0.52, l * 0.75, 0); ctx.quadraticCurveTo(l * 0.1, l * 0.52, -l * 0.4, 0); ctx.fill(); ctx.restore(); };
   ctx.fillStyle = TS.sh;

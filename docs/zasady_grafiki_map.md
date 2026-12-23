@@ -1,0 +1,65 @@
+# Zasady grafiki map – Little Bean Defense
+
+Ustalone z użytkowniczką 23.12.2026 na mapach 2 („Ogród dmuchawców”, mięta) i 1 („Podniebne wyspy”, zielona łąka). **Przeczytaj przed każdą zmianą wyglądu mapy albo nową mapą i sprawdź wynik listą na końcu** – użytkowniczka nie powinna musieć tego powtarzać.
+
+## 1. Widok i plansza
+- Widok 3/4: ziemia i droga z góry, budowle, rośliny i postacie lekko od przodu. Podstawy, dachy, misy i podesty to elipsy (wysokość ok. 0,37 szerokości), a bok przedmiotu widać pod wierzchem.
+- **Jedno duże pole** na chmurach, z grubym brzegiem widocznym od dołu. Bez osobnych wysp, schodów i mostków. Niebo tylko wąskim pasem wokół, malowane jedynie tam, gdzie je widać (`TP.kryte`).
+- Światło z lewej u góry, wszystkie cienie w prawo i lekko w dół, miękkie, w ciemnym odcieniu barwy ziemi (`TS.sh`).
+- Nic nie lewituje: każda rzecz ma podstawę, cień i stoi na platformie. Balon stoi na podeście i ma liny.
+
+## 2. Hierarchia (co widać najpierw)
+1. droga i stwory, 2. kręgi i wieże, 3. **jeden bohater mapy** (największa ozdoba), 4. trzy–cztery mniejsze sceny, 5. krzewy i kwiatki, 6. ziemia i niebo.
+Droga jest najjaśniejsza. Środek planszy jest spokojny i jaśniejszy, rogi ciemniejsze i gęstsze. Gdy coś walczy o uwagę z drogą – zmniejsz to albo przygaś.
+
+## 3. Proporcje (mapa 960×540)
+| Rzecz | Rozmiar | Skala w `big` |
+|---|---|---|
+| droga | 42 szerokości (`TP.w`) – miara wszystkiego | – |
+| krąg pod wieżę | 38 × 28 | – |
+| odstęp między drogami | tyle, żeby zmieścił się krąg z odrobiną luzu (ok. 60–110) | – |
+| bohater mapy | ok. 150–190 wysokości = 3,5–4,5 drogi | 1,3–1,5 |
+| duża ozdoba (drzewo, altanka, balon) | 110–165 = 2,5–4 drogi | 1,1–1,45 |
+| średnia (fontanna, łuk) | 80–100 = ok. 2 drogi | 1,1–1,35 |
+| latarenka | ok. 45, wyższa od myszki | 0,9–1 |
+| piwonie | 25–45 szerokości, z przodu większe | 0,95–1,4 |
+| krzew | 30–110 szerokości | tył 1,2–1,9, środek 0,9–1,5, przód 0,5–1,1 |
+| kwiatek w trawie | 2–3 promienia, po 3–5 sztuk | – |
+Budynek musi wyglądać na budynek (drzwi wyższe od stwora), kwiat na kwiat. Ozdoby nie są malutkie: **mniej, ale większe i konkretniejsze**.
+
+## 4. Kompozycja
+- Zaplanowana, nigdy losowa. Rama z zieleni wzdłuż brzegów, najwyższa w rogach, coraz niższa ku środkowi.
+- Duże sceny w różnych rogach tworzą trójkąt albo czworokąt i mają różną wielkość; dwie duże nie stoją obok siebie.
+- W środku tylko jedna–dwie małe sceny, będące echem dużej (np. dmuchawce, kryształy), i pojedyncze kwiatki. Puste miejsce też jest potrzebne – inaczej jest oczopląs.
+- Latarenki parami przy bramie i przy bazie. Trasa ma zawijasy i zakręty, bywa „zwariowana”.
+
+## 5. Nakładanie i głębia
+- Scena ma trzy plany: ciemne wysokie krzewy z tyłu → budowla → jaśniejsze niskie krzewy i piwonie z przodu, **zachodzące na jej podstawę**. Podstawa nie może być cała odsłonięta ani cała zasłonięta.
+- Kolejność rysowania = od tyłu do przodu (mniejsze y wcześniej). Rośliny rosną z ciemniejszych rabat (`TP.bed`) o falistym brzegu, nie z gołej ziemi.
+- Ozdoba może odrobinę zajść na brzeg drogi, nigdy na jej środek, krąg, bramę, bazę ani inną ważną część ozdoby (drzwi, śmigi).
+- Trawa rzadko i delikatnie zachodzi na brzeg kamieni.
+
+## 6. Szczegółowość ozdób
+- Każda duża ozdoba jest **wieloelementowa**: podest (2 stopnie), bryła, dach lub zwieńczenie, oraz co najmniej 3–4 detale (okna, drzwi, balustrada, pnącze, girlanda, misa z kwiatami, cegły).
+- Każda bryła ma 3–4 tony: jasny bok z lewej, środek, cień z prawej, jasna krawędź u góry. Bez konturów, ostre kształty.
+- Bogactwo z warstw i drobnych elementów, a nie z wielu różnych kolorów. Bez kolczastych sylwetek, kulek zamiast liści i idealnie równych rządków; wielkości powtarzanych elementów się zmieniają.
+
+## 7. Kolor
+- Ziemia i rośliny z jednej rodziny barw. Każda mapa ma swój styl w `TP_ST`: 1 – ciepła zieleń pierwotnej mapy 1 z błękitnym niebem i fioletową skałą (`laka`), 2 – mięta z niebieskofioletowym (`mieta`). Lawenda (`lawenda`) czeka na inną mapę. Gdy mapa ma starszą wersję, nowa zachowuje jej barwy trawy i nieba.
+- Budowle kremowe jak droga, dachy i kwiaty w jednym kolorze akcentu (mapa 1 – brzoskwinia, mapa 2 – róż).
+- **Kolor kręgów jest zarezerwowany:** żadna ozdoba stojąca na trawie go nie ma (mapy 1 i 2 – fioletowe; na lawendzie byłyby różowe).
+- Żółty tylko w drobnych środkach kwiatów, gałkach i strzałce zwrotnicy.
+
+## 8. Droga mówi, co się dzieje (`TP_KOST`, 28t)
+Zwykła – kremowe kamienie; wiatr – błękitne płyty z zawijasami; gęsta chmura – białe kamienie z kłębami po bokach; skrzyżowanie i złączenie – różowa mozaika; zwrotnica – lila placyk; brama – lila; baza – lodowa; wodospad – kaskada trzech stopni z rozlewiskiem. Zmianę zaczyna i kończy próg z małych kamieni.
+
+## 9. Ruch
+Jeden wolny wiatr (`tpWiatr`) i małe wychylenia. Najwięcej rusza się woda, stwory i bohater mapy; krzewy i piwonie stoją. Przy „Mniej ruchu” (`CALM`) wszystko stoi.
+
+## 10. Sprawdź przed pokazaniem
+- [ ] obejrzana cała mapa i widok z telefonu z wieżami i stworami
+- [ ] po zmrużeniu oczu widać najpierw drogę, potem kręgi, potem jednego bohatera
+- [ ] nic nie wystaje za brzeg, nie wisi, nie wchodzi na drogę ani krąg
+- [ ] duże ozdoby mają trzy plany i zasłoniętą część podstawy
+- [ ] kolor kręgów nie powtarza się na trawie
+- [ ] fale działają na każdej trasie, inne mapy bez zmian, płynność w normie

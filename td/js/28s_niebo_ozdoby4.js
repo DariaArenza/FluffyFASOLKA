@@ -8,6 +8,7 @@ const OZ = {
   puch: ["#DB8FAF", "#F2B3C8", "#FBD3DF", "#FFF1F4"],
   piw: [["#D66C8E", "#EE92AC", "#FAB8C7", "#FFDDE3"], ["#D9BFD6", "#F3E1EC", "#FFF5FA", "#FFFFFF"]],
 };
+const OZ_ROZ = Object.assign({}, OZ); // barwy podstawowe; styl mapy może je podmienić (TS.oz)
 // walec widziany z ukosa: ściana o wysokości h i jasny wierzch; y – poziom dolnej krawędzi
 function ozWalec(y, rx, ry, h, side, sideD, top) {
   const g = ctx.createLinearGradient(-rx, 0, rx, 0);

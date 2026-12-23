@@ -9,12 +9,23 @@ const TP_ST = {
     leaf: ["#B5578F", "#CC72A4", "#E293BA", "#8E3F78"], stem: ["#A05A92", "#C481AE", "#7E4278"], bark: ["#94628C", "#B283A6", "#7C5078"], bell: ["#8E86E0", "#B5AEF2", "#6E64C4"],
     fl: "#FFFFFF", pal: { sky1: "#8E9BE6", sky2: "#99A4EA", sky3: "#A8AEF0", pad: "#8F7FD8", padD: "#6556B0", padIn: "#B9ACEE" }, cl: ["#8794E0", "#A2AFEB", "#BAC8F4", "#D6E1FB"],
   },
+  laka: {
+    // mapa 1: ciepła zieleń, błękitne niebo i fioletowa skała jak w pierwotnej mapie; akcent brzoskwiniowy, kręgi fioletowe
+    near: ["#AFD070", "#A3C864"], g: "#ABCD6B", gL: "202,228,140", gD: "106,154,62", rim: "#D6EC9E", bed: ["#8DB752", "#79A648"], sh: "rgba(48,84,44,.27)",
+    edge: ["#67923E", "#82AE4B"], earth: ["#6A65B0", "#8480C6", "#9C98D8"], road: "#86B04E",
+    fol: [["#437C46", "#4E8A4B", "#5E9A52", "#70A95A"], ["#5A9A4A", "#69A950", "#80BB5C", "#9ACB6C"], ["#76B050", "#8CC25C", "#A6D26E", "#C4E48A"]],
+    leaf: ["#5F9E4C", "#7DB85C", "#A2D073", "#457F45"], stem: ["#5F9A4E", "#8ABF66", "#437A44"], bark: ["#8A6480", "#A9839B", "#6C4C68"], bell: ["#F08FB6", "#FBB9D2", "#D46C98"],
+    fl: "#FFFFFF", pal: { sky1: "#6DB8F2", sky2: "#8CCBF7", sky3: "#B4DFFB", pad: "#A594E4", padD: "#7263BC", padIn: "#C9BEF5" }, cl: ["#A5D3F6", "#C4E3FA", "#E0F1FD", "#FFFFFF"],
+    oz: { rf: "#F7B48F", rfL: "#FDD0B0", rfLL: "#FFE8D3", rfD: "#E08F74", rfDD: "#B96C68", puch: ["#DE8FB8", "#F3B2CF", "#FBD3E3", "#FFF1F6"], piw: [["#DE8872", "#F6AF90", "#FDD0B4", "#FFEBDB"], ["#D9BFD6", "#F3E1EC", "#FFF5FA", "#FFFFFF"]] },
+  },
   lawenda: {
-    near: ["#B4A3E4", "#AB99DF"], g: "#B7A6E6", gL: "214,202,248", gD: "116,96,190", rim: "#D9CDF7", bed: ["#9A86D6", "#8370C6"], sh: "rgba(58,40,130,.28)",
-    edge: ["#6D58B4", "#8672CC"], earth: ["#7A5A86", "#9A7598", "#B78FA8"], road: "#8C78CC",
-    fol: [["#4A4594", "#5751A4", "#6661B4", "#7772C4"], ["#6558B4", "#7768C4", "#8C7DD4", "#A294E2"], ["#8570CC", "#9A86DA", "#B3A1E8", "#CBBDF4"]],
-    leaf: ["#7563C0", "#8E7DD2", "#AC9DE4", "#564799"], stem: ["#6C62B4", "#938AD2", "#4F4794"], bark: ["#6E5A8E", "#8D78AC", "#524270"], bell: ["#F08FB6", "#FBB9D2", "#D46C98"],
+    // kręgi różowe (fiolet zginąłby na trawie), dlatego dachy i piwonie są brzoskwiniowe, nie różowe
+    near: ["#BCADEA", "#B2A2E4"], g: "#B7A6E6", gL: "218,207,250", gD: "116,96,190", rim: "#DDD2F9", bed: ["#A08DDA", "#8B78CC"], sh: "rgba(58,40,130,.26)",
+    edge: ["#6D58B4", "#8672CC"], earth: ["#8A6488", "#AA819A", "#C799A8"], road: "#907DCF",
+    fol: [["#5B53A6", "#675FB3", "#766EC2", "#867FCE"], ["#7164BE", "#8174CC", "#9588DA", "#A99DE6"], ["#8E7AD2", "#A28FDE", "#B9A8EA", "#D0C3F6"]],
+    leaf: ["#7563C0", "#8E7DD2", "#AC9DE4", "#564799"], stem: ["#6C62B4", "#938AD2", "#4F4794"], bark: ["#84658F", "#A586AE", "#67507A"], bell: ["#F08FB6", "#FBB9D2", "#D46C98"],
     fl: "#FFFFFF", pal: { sky1: "#F7B7B4", sky2: "#F9C4B8", sky3: "#FBD2BE", pad: "#F29CC0", padD: "#C4688F", padIn: "#FAC8DA" }, cl: ["#F3AFB6", "#F9C7C4", "#FCDAD0", "#FFEDE2"],
+    oz: { rf: "#F7B48F", rfL: "#FDD0B0", rfLL: "#FFE8D3", rfD: "#E08F74", rfDD: "#B96C68", puch: ["#D98FBE", "#F0B4D3", "#FAD5E6", "#FFF2F8"], piw: [["#DE8872", "#F6AF90", "#FDD0B4", "#FFEBDB"], ["#D9BFD6", "#F3E1EC", "#FFF5FA", "#FFFFFF"]] },
   },
   mieta: {
     near: ["#B0DFC8", "#A5D9C1"], g: "#A5DAC3", gL: "208,242,222", gD: "84,164,146", rim: "#CDF0DE", bed: ["#83C6AE", "#6AB39D"], sh: "rgba(24,84,92,.26)",
@@ -24,10 +35,33 @@ const TP_ST = {
     fl: "#FFFFFF", pal: { sky1: "#A9B4F0", sky2: "#BBBDF3", sky3: "#CFC6F5", pad: "#A594E4", padD: "#7667BC", padIn: "#C9BEF5" }, cl: ["#A3AEEC", "#BCC6F4", "#D3DBFA", "#EAEFFE"],
   },
 };
-const TS = TP_ST[(/[?&]styl=(\w+)/.exec(location.search) || [])[1]] || TP_ST.mieta;
-const TP = {
+// Bieżąca mapa: TP – układ, TS – barwy; ustawia tpUstaw (woła skyPal w 28 przy starcie mapy)
+let TS = TP_ST.mieta, TP = null;
+const TP_STYL = TP_ST[(/[?&]styl=(\w+)/.exec(location.search) || [])[1]]; // podgląd innych barw
+function tpUstaw(L) {
+  if (!L || !L.sky || !L.sky.top) return;
+  TP = L.sky.tp;
+  TS = TP_STYL || TP_ST[L.sky.styl];
+  Object.assign(SKY, TS.pal);
+  // rośliny z plików 28m i 28o oraz dachy i piwonie (28s) w barwach stylu
+  [DN.leaf, DN.leafL, DN.leafLL, DN.leafD] = TS.leaf;
+  [DN.bark, DN.barkL, DN.barkD] = TS.bark;
+  [DN.bell, DN.bellL, DN.bellD] = TS.bell;
+  [DM.stem, DM.stemL, DM.stemD] = TS.stem;
+  Object.assign(OZ, OZ_ROZ, TS.oz || {});
+  DM_SPR.clear(); // obrazki ozdób mają barwy poprzedniej mapy
+}
+// potok: zamiast prostego odcinka łagodny łuk w lewo i w prawo (prawie ta sama długość)
+function tpWygnij(P) {
+  const i = P.findIndex((p, n) => n && p[2] === "b" && Math.abs(p[1] - P[n - 1][1]) > 60), [x0, y0] = P[i - 1], y1 = P[i][1], Q = [];
+  for (let n = 1; n < 24; n++) { const u = n / 24; Q.push([Math.round(10 * (x0 - 11 * Math.sin(2 * Math.PI * u) * Math.sin(Math.PI * u))) / 10, Math.round(10 * (y0 + (y1 - y0) * u)) / 10, "b"]); }
+  P.splice(i, 0, ...Q);
+  return P;
+}
+const TP_M2 = {
   // brzeg platformy – punkty wygładzonej krzywej, zgodnie z ruchem wskazówek zegara
   rim: [[-70, 330], [-70, 215], [-24, 100], [2, 44], [44, 18], [130, 10], [250, 14], [400, 6], [540, 20], [680, 12], [810, 6], [916, 14], [978, 34], [1006, 84], [1030, 190], [1030, 330], [1004, 384], [1010, 460], [968, 528], [850, 534], [700, 536], [540, 530], [390, 542], [230, 546], [90, 540], [-70, 552]],
+  kask: [316, 414, 156, 352], // kaskada: wysokość początku i końca wody, środek rozlewiska
   zlacz: [300, 300], // tu łączą się droga górą i dołem
   kryte: [0, 100, 960, 505], // prostokąt [x0, y0, x1, y1] cały pod platformą – pod nim nie rysujemy nieba
   w: 42, // szerokość drogi (widok z boku miał 30)
@@ -80,17 +114,7 @@ if (/[?&]gora\b/.test(location.search)) {
     mouse: [24, 464],
     pads: [[880, 200], [880, 350], [256, 385], [120, 385], [745, 160], [745, 335], [602, 138], [362, 262], skyLoopHole([520, 215], [-1, 0], 44, 46, -1), [470, 390], skyLoopHole([690, 445], [-1, 0], 44, 46, -1)],
   });
-  // potok: zamiast prostego odcinka łagodny łuk w lewo i w prawo (prawie ta sama długość)
-  for (const k of ["A", "B"]) {
-    const P = TD_MAPA2[k], i = P.findIndex((p, n) => n && p[2] === "b" && Math.abs(p[1] - P[n - 1][1]) > 60), [x0, y0] = P[i - 1], y1 = P[i][1], Q = [];
-    for (let n = 1; n < 24; n++) { const u = n / 24; Q.push([Math.round(10 * (x0 - 11 * Math.sin(2 * Math.PI * u) * Math.sin(Math.PI * u))) / 10, Math.round(10 * (y0 + (y1 - y0) * u)) / 10, "b"]); }
-    P.splice(i, 0, ...Q);
-  }
-  Object.assign(s, { top: 1, deco: [], seeds: 1 });
-  Object.assign(s.pal, TS.pal);
-  // rośliny z plików 28m i 28o w barwach stylu (używa ich tylko mapa 2)
-  [DN.leaf, DN.leafL, DN.leafLL, DN.leafD] = TS.leaf;
-  [DN.bark, DN.barkL, DN.barkD] = TS.bark;
-  [DN.bell, DN.bellL, DN.bellD] = TS.bell;
-  [DM.stem, DM.stemL, DM.stemD] = TS.stem;
+  tpWygnij(TD_MAPA2.A);
+  tpWygnij(TD_MAPA2.B);
+  Object.assign(s, { top: 1, deco: [], seeds: 1, tp: TP_M2, styl: "mieta" });
 }

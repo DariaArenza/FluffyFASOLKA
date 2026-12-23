@@ -1,12 +1,13 @@
 // 28t_niebo_droga3.js — Little Bean Defense, mapa 2 w widoku 3/4: nawierzchnia drogi, która mówi, co się dzieje, i kaskada.
 // Zasada: zwykła droga jest kremowa; gdzie coś się dzieje, zmienia się kostka, a początek i koniec zaznacza próg (tpProg).
 //   błękitna z zawijasami = wiatr, lila placyk = zwrotnica (jak kręgi: „dotknij”), różowa mozaika = skrzyżowanie i złączenie dróg,
-//   lila = brama, lodowa = baza, chłodny kamień = nad wodospadem i pod nim. Woła tpRoad w 28r.
+//   lila = brama, lodowa = baza, biała z kłębami = gęsta chmura, chłodny kamień = nad wodospadem i pod nim. Woła tpRoad w 28r.
 const TP_KOST = {
   wiatr: { fuga: "#93A9D6", d: "#A9C1E6", c: ["#CFE2F8", "#DCEBFC", "#C3D8F4", "#D5E6FA"] },
   brama: { fuga: "#8E80C4", d: "#A698DA", c: ["#CFC4F4", "#DCD3FA", "#C2B5EE", "#D5CBF7"] },
   baza: { fuga: "#7FAFD0", d: "#97C6E0", c: ["#C4E9F6", "#D6F2FB", "#B5DFF0", "#CCEDF8"] },
   roz: { fuga: "#CB9CA8", d: "#DDB0B8", c: ["#F8DADC", "#FCE6E5", "#F3CCD2", "#F9E0E0"] },
+  chmura: { fuga: "#B9B6E2", d: "#CFCDF0", c: ["#F4F3FE", "#FFFFFF", "#EAE9FA", "#F8F7FF"] },
   woda: { fuga: "#8E93BE", d: "#A3A8CF", c: ["#C9CCE8", "#D6D9F0", "#BCC0E0", "#CFD2EC"] },
 };
 // odcinek drogi w innej kostce
@@ -68,21 +69,27 @@ function tpDzieje(S) {
   }
   for (const [x, y, d, K] of [[gx, gy, 62, TP_KOST.brama], [bx, by, 58, TP_KOST.baza]])
     for (const run of skyRuns(S, (s) => Math.abs(s.y - y) < 4 && Math.abs(s.x - x) < d)) { tpKostka(run, K); tpProg(run.reduce((p, s) => (Math.abs(s.x - x) > Math.abs(p.x - x) ? s : p)), K); }
+  // gęsta chmura: białe, puchate kamienie i kłęby po obu stronach drogi
+  for (const run of skyRuns(S, (s) => s.k === "-")) {
+    tpKostka(run, TP_KOST.chmura);
+    tpProg(run[0], TP_KOST.chmura); tpProg(run[run.length - 1], TP_KOST.chmura);
+    const n = run.length - 1;
+    for (const sd of [-1, 1]) for (const [c, dy, m] of [["#C9C6EC", 2.5, 1], ["#FFFFFF", 0, 1], ["#F1EFFC", 2.2, 0.62]]) { ctx.fillStyle = c; for (let i = 0; i <= 8; i++) { const s = run[Math.round((n * (i + 0.2)) / 8.4)]; circ(s.x, s.y + sd * (TP.w / 2 + 2) + dy + (i % 2 ? 2 : -1) * sd, [6, 9, 7, 10.5, 8, 11, 7.5, 9, 5.5][i] * m); } }
+  }
   // skrzyżowania w zawijasach: środek grupy próbek „br”
   for (const run of skyRuns(S, (s) => s.br)) { const q = run.length, x = run.reduce((a, s) => a + s.x, 0) / q, y = run.reduce((a, s) => a + s.y, 0) / q; tpPlac(x, y, 27, TP_KOST.roz, 1); }
-  const z = near(...TP.zlacz);
-  tpPlac(z.x, z.y, 27, TP_KOST.roz, 1);
-  tpPlac(TD.L.fork.at[0], TD.L.fork.at[1], 34, TP_KOST.brama, 0);
+  if (TP.zlacz) { const z = near(...TP.zlacz); tpPlac(z.x, z.y, 27, TP_KOST.roz, 1); }
+  if (TD.L.fork) tpPlac(TD.L.fork.at[0], TD.L.fork.at[1], 34, TP_KOST.brama, 0);
 }
 // Trawa zachodząca miejscami na brzeg kamieni: rzadkie, miękkie języczki, parę źdźbeł i kwiatek; dolny brzeg częściej (rośnie z przodu)
 function tpTrawa(S) {
-  const special = (s) => s.k || s.br || Math.hypot(s.x - TD.L.fork.at[0], s.y - TD.L.fork.at[1]) < 46 || Math.hypot(s.x - TD.L.base[0], s.y - TD.L.base[1]) < 66 || Math.hypot(s.x - TD.L.gate[0], s.y - TD.L.gate[1]) < 66 || Math.hypot(s.x - TP.zlacz[0], s.y - TP.zlacz[1]) < 40,
+  const special = (s) => s.k || s.br || tpPrzy(s, TD.L.fork && TD.L.fork.at, 46) || tpPrzy(s, TD.L.base, 66) || tpPrzy(s, TD.L.gate, 66) || tpPrzy(s, TP.zlacz, 40),
     done = [];
   S.forEach((s, i) => {
     if (i % 9 !== 4 || special(s)) return;
     const h = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1, sd = h < 0.5 ? -1 : 1, e = TP.w / 2 + 2.5, x = s.x - Math.sin(s.ang) * sd * e, y = s.y + Math.cos(s.ang) * sd * e, front = Math.cos(s.ang) * sd > 0.5;
     if (!front && h * 10 % 1 < 0.35) return;
-    if (done.some(([a, b]) => Math.hypot(a - x, b - y) < 58) || tdPads().some((p) => Math.hypot(p.x - x, p.y - y) < 36) || S.some((q) => Math.hypot(q.x - x, q.y - y) < TP.w / 2 - 1)) return;
+    if (done.some(([a, b]) => Math.hypot(a - x, b - y) < 58) || tdPads().some((p) => Math.hypot(p.x - x, p.y - y) < 36) || S.some((q) => q.br && Math.hypot(q.x - x, q.y - y) < 34) || S.some((q) => Math.hypot(q.x - x, q.y - y) < TP.w / 2 - 1)) return;
     done.push([x, y]);
     const k = 0.75 + 0.45 * ((h * 100) % 1);
     dmIn(x, y + (front ? 3 : 0), k, front ? 0 : s.ang + (sd < 0 ? Math.PI : 0), () => {
@@ -94,12 +101,12 @@ function tpTrawa(S) {
 }
 // ---------- kaskada ----------
 // Woda schodzi trzema skalnymi stopniami; rozlewisko z liliami po zewnętrznej stronie łuku. u – miejsce stopnia wzdłuż biegu, h – wysokość ścianki
-const TP_POOL = [156, 352, 27, 16], TP_STOP = [[0.03, 13], [0.42, 12], [0.76, 11]];
+const TP_STOP = [[0.03, 13], [0.42, 12], [0.76, 11]];
 function tpKaskada(S) {
   for (const all of skyRuns(S, (s) => s.k === "b")) {
-    const run = all.filter((s) => s.y > 316 && s.y < 414), n = run.length - 1;
+    const run = all.filter((s) => s.y > TP.kask[0] && s.y < TP.kask[1]), n = run.length - 1;
     if (n < 5) continue;
-    const [px, py, prx, pry] = TP_POOL, cx = (i) => run[Math.max(0, Math.min(n, Math.round(i)))],
+    const [, , px, py] = TP.kask, prx = 27, pry = 16, cx = (i) => run[Math.max(0, Math.min(n, Math.round(i)))],
       wid = (i, sd) => 23.5 + 2 * Math.sin(i * 0.42 + sd * 1.3), // przekrój zawsze poziomy – końce równo stykają się z drogą
       E = (i) => Math.min(1, i / 4, (n - i) / 4), // brzeg zwęża się przy progach
       water = (c, e, dy) => {
@@ -131,9 +138,9 @@ function tpKaskada(S) {
       // skałki trzymające stopień z obu stron
       for (const sd of [-1, 1]) for (const [a, b, q] of [[W + 3, h * 0.35, 7], [W + 8, h * 0.95, 4.6]]) { ctx.fillStyle = TS.sh; ell(x + sd * a + 1.5, y + b + q * 0.6, q * 1.2, q * 0.7); dmPebble(x + sd * a, y + b, q, q * 0.85); }
     }
-    for (const [x, y, q] of [[126, 352, 5], [131, 361, 3.8], [140, 367, 5.8], [140, 338, 3.8]]) { ctx.fillStyle = TS.sh; ell(x + 1, y + q * 0.6, q * 1.15, q * 0.7); dmPebble(x, y, q, q * 0.78); }
+    for (const [x, y, q] of [[-30, 0, 5], [-25, 9, 3.8], [-16, 15, 5.8], [-16, -14, 3.8]].map(([a, b, q]) => [px + a, py + b, q])) { ctx.fillStyle = TS.sh; ell(x + 1, y + q * 0.6, q * 1.15, q * 0.7); dmPebble(x, y, q, q * 0.78); }
     // lilie
-    for (const [x, y, q, an, f] of [[147, 350, 7, 0.5, 1], [160, 359, 5.2, 2.4, 0], [156, 343, 4.2, 4, 0]]) {
+    for (const [x, y, q, an, f] of [[-9, -2, 7, 0.5, 1], [4, 7, 5.2, 2.4, 0], [0, -9, 4.2, 4, 0]].map(([a, b, ...q]) => [px + a, py + b, ...q])) {
       ctx.fillStyle = "rgba(50,95,170,.4)"; ell(x + 0.8, y + 1.8, q, q * 0.68);
       for (const [c, k] of [[TS.fol[1][0], 1], [TS.fol[2][1], 0.82]]) { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(x, y); ctx.ellipse(x, y, q * k, q * 0.68 * k, 0, an, an + 5.6); ctx.fill(); }
       if (f) { for (const [c, k, m] of [[OZ.piw[0][1], 4, 7], [OZ.piw[0][3], 2.5, 5]]) { ctx.fillStyle = c; for (let i = 0; i < m; i++) ell(x + 1 + Math.cos((i / m) * 6.283) * k * 0.75, y - 2 + Math.sin((i / m) * 6.283) * k * 0.5, k * 0.5, k * 0.42); } ctx.fillStyle = DM.core; circ(x + 1, y - 2.2, 1.2); }

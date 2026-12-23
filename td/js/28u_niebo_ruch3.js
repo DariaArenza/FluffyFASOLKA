@@ -66,7 +66,7 @@ function tpKaskadaDyn(t) {
   if (CALM) return;
   ctx.lineCap = "round";
   for (const all of skyKind("b")) {
-    const run = all.filter((s) => s.y > 316 && s.y < 414), n = run.length - 1;
+    const run = all.filter((s) => s.y > TP.kask[0] && s.y < TP.kask[1]), n = run.length - 1;
     if (n < 5) continue;
     for (let j = 0; j < TP_STOP.length; j++) {
       const [u, h] = TP_STOP[j], s = run[Math.round(n * u)], e = run[Math.round(n * ((TP_STOP[j + 1] || [0.98])[0]))], y1 = s.y + h + 5;
@@ -85,6 +85,6 @@ function tpKaskadaDyn(t) {
       }
     }
   }
-  const [px, py] = TP_POOL;
+  const [, , px, py] = TP.kask;
   for (let i = 0; i < 2; i++) { const p = (t * 0.28 + i / 2) % 1; ctx.strokeStyle = `rgba(217,238,254,${0.7 * Math.sin(Math.PI * p)})`; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.ellipse(px + 14, py - 2, 2 + 9 * p, 1 + 4.5 * p, 0, 0, 6.2832); ctx.stroke(); }
 }
