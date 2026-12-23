@@ -3,11 +3,13 @@
 //   oblok – mapa 2: różowa trawa (cała, bez zielonych plam – decyzja użytkowniczki), warstwa ziemi (skyEarth) na grubym, puszystym obłoku (23.12.2026)
 // Wysepki pod kręgi (G.small) mają odrobinę ciemniejszą trawę, żeby odcinały się od dużych wysp.
 const SKY_ST = {
+  // Hierarchia jak na mapie 1: najjaśniejsza jest droga, trawa ma średni ton, spód wysp jest ciemny i ciągły, obłoki spokojne (nigdy białe).
   oblok: {
-    big: { g: "#F3ADCB", gL: "#FAC8DC", gM: "#EA9ABD", gD: "#D680AB", dot: "#FFF1F6" },
-    small: { g: "#EC9FC1", gL: "#F6BDD5", gM: "#E08CB2", gD: "#C9729F", dot: "#FFF1F6" },
-    earth: ["#A98AA8", "#C3A3B4", "#D9BDC4", "#8F7296"], // ziemia: podstawa, warstwa, jasny pas pod trawą, cień
-    cloud: ["#A596DA", "#D3C6F3", "#FFFFFF"], // od tyłu do przodu; bielsze i z mocniejszym cieniem niż chmury w tle, żeby się nie zlewały
+    big: { g: "#EE9CC0", gL: "#F4AECD", gM: "#E88FB6", gD: "#C4649A", dot: "#FBD3E3" },
+    small: { g: "#E791B8", gL: "#EFA5C6", gM: "#DE83AC", gD: "#B95A90", dot: "#F8C8DC" },
+    earth: ["#8A6DB4", "#9A7DC2", "#AB8ECD", "#735A9F"], // ziemia: podstawa, warstwa, jasny pas pod trawą, cień
+    cloud: ["#A99DDC", "#BDB2E8", "#D0C7F1"], // od tyłu do przodu
+    edge: ["#998CD0", "#AA9EDD", "#BDB2E8"], // cień u dołu każdej warstwy
   },
 };
 // Zawijas wiatru: spirala z ogonem (dir – w którą stronę)
@@ -27,7 +29,7 @@ function skyCurl2(x, y, r, dir, col, w) {
 }
 // Grubość ziemi pod brzegiem trawy w miejscu x: spokojnie nierówna, najgrubsza pośrodku
 function skyEarth(G, x) {
-  const w = G.x1 - G.x0, f = Math.max(0, Math.min(1, (x - G.x0) / w)), m = G.small ? 10 : Math.min(24, 16 + w * 0.04);
+  const w = G.x1 - G.x0, f = Math.max(0, Math.min(1, (x - G.x0) / w)), m = G.small ? 14 : Math.min(34, 20 + w * 0.07);
   return m * Math.pow(Math.sin(Math.PI * f), 0.42) * (0.86 + 0.09 * Math.sin(x * 0.13) + 0.07 * Math.sin(x * 0.29 + 1));
 }
 // obłoczek: x, y – środek, r – wielkość; trzy odcienie od tyłu do przodu
@@ -42,17 +44,17 @@ function skyPuff2(x, y, r, c) {
 function skyClouds2(G, c, i) {
   const w = G.x1 - G.x0,
     z = G.small ? 0.55 : Math.min(1.1, 0.68 + w / 420),
-    [r0, dy, ph] = [[19, 17, 0], [16.5, 13, 1], [12.5, 8, 2]][i],
+    [r0, dy, ph] = [[17, 9, 0], [14, 7, 1], [10.5, 5, 2]][i],
     r = r0 * z,
     P = [];
   for (let x = G.x0 + r * (0.6 + 0.3 * ph), n = ph * 2; x <= G.x1 - r * 0.55; n++) {
     const k = 0.42 + 0.58 * Math.pow(Math.sin((Math.PI * (x - G.x0)) / w), 0.8),
       v = [1, 0.35, 0.7, 0.1, 0.85, 0.45][n % 6], // duże i małe kłęby na przemian
       q = r * k * (0.66 + 0.46 * v);
-    P.push([x, skyBot(G, x) + skyEarth(G, x) + z * k * (dy - 2 + 3 * v), q]);
+    if (i < 2 || Math.sin(x * 0.045 + G.x0) > -0.1) P.push([x, skyBot(G, x) + skyEarth(G, x) + z * k * (dy - 2 + 3 * v), q]);
     x += Math.max(4, q * 1.12);
   }
-  ctx.fillStyle = ["#8B7CC6", "#A999DB", "#C6B7EC"][i];
+  ctx.fillStyle = c.edge[i];
   for (const [x, y, q] of P) circ(x, y, q);
   ctx.fillStyle = c.cloud[i];
   for (const [x, y, q] of P) circ(x - q * 0.05, y - Math.max(1.6, q * 0.17), q * 0.95);

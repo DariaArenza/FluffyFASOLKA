@@ -90,14 +90,14 @@ function gdFar() {
   gdIsle(800, 208, 48, [18, 90], () => { gdD("dmArch", -4, 0, 0.6); });
   gdIsle(262, 338, 38, null, () => { gdD("dmPampas", 0, 0, 0.32); });
   gdIsle(752, 356, 38, null, () => { gdD("dmOne", 0, 0, 0.7); });
-  gdHaze("rgba(214,200,238,.62)");
+  gdHaze("rgba(222,214,247,.76)");
 }
 function gdNear() {
   gdIsle(74, 146, 82, [48, 130], () => { gdD("dmTree", 42, -2, 0.85); gdD("dmArch", -12, 2, 0.95); gdD("dmPoppy", 24, 10, 0.55); });
   gdIsle(926, 136, 82, [-46, 140], () => { gdD("dmChime", -32, 0, 0.85); gdD("dmTrio", 20, 0, 1, 1); gdD("dmBells", 56, 8, 0.55); });
   gdIsle(106, 342, 108, null, () => { gdD("dmPampas", -62, -4, 0.85); gdD("dmBush", 62, -4, 1.1); gdD("dmGiant", 2, 2, 1.2); gdD("dmBells", 78, 8, 0.7); });
   gdIsle(894, 340, 112, null, () => { gdD("dmTree", 74, -4, 1.15); gdD("dmGazebo", 0, 2, 1.1); gdD("dmTrio", -74, 6, 0.6); gdD("dmPoppy", 58, 14, 0.7); });
-  gdHaze("rgba(216,202,236,.42)");
+  gdHaze("rgba(220,212,246,.62)");
 }
 function skyGarden() {
   if (SKY_G.cv) return SKY_G.cv;
@@ -115,7 +115,7 @@ function skyGarden() {
   SKY_G.cv = mk(() => {
     gdDraw();
     ctx.drawImage(far, 0, 0, SKY_G.w, SKY_G.h);
-    gdSea(440, "#B9AEE3", 24, 1);
+    gdSea(440, "#DAD2F3", 24, 1);
     ctx.drawImage(near, 0, 0, SKY_G.w, SKY_G.h);
     // smugi wiatru po bokach
     ctx.globalAlpha = 0.6;
@@ -124,8 +124,8 @@ function skyGarden() {
     ctx.globalAlpha = 0.75;
     for (const [x, y, s, a] of [[212, 270, 0.8, -0.6], [178, 238, 0.6, -0.9], [285, 190, 0.6, -0.5], [716, 150, 0.7, -0.7], [690, 215, 0.5, -1], [820, 300, 0.7, -0.5], [150, 90, 0.7, -0.8]]) dmSeed(x, y, s, a);
     ctx.globalAlpha = 1;
-    gdSea(466, "#D2C5EC", 24, 3, "#F6D9CF");
-    gdSea(488, "#FFEAD4", 22, 5, "#FFF0D2");
+    gdSea(466, "#EDE4F5", 24, 3, "#FFF0DA");
+    gdSea(488, "#FFF5E8", 22, 5, "#FFFAF0");
   });
   return SKY_G.cv;
 }

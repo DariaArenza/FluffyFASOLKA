@@ -2,9 +2,9 @@
 // i ich ruch (dmDyn – z skyDecoDyn w 28f): łodygi kołyszą się, dmuchawiec przy zwrotnicy pochyla się w stronę otwartej drogi, nasionka płyną z wiatrem.
 // Jednostka = piksel gry przy s = 1; (0,0) ozdoby = punkt na ziemi. Podgląd zestawu: docs/ref_podniebne/zestaw_ozdob_mapy2.png.
 const DM = {
-  puff: "#FFF6EA", puffL: "#FFFFFF", puffM: "#F6E6E6", puffD: "#DCCBEA", puffDD: "#C6B2E2",
+  puff: "#FFF6EA", puffL: "#FFFFFF", puffM: "#F6E6E6", puffD: "#CDB9E6", puffDD: "#AF98D6",
   core: "#EDB23F", coreL: "#FFD772", coreD: "#C98A2C",
-  stem: "#8DB49A", stemL: "#B4D3B7", stemD: "#6B9680",
+  stem: "#6FA088", stemL: "#96C2A2", stemD: "#4F8070",
   gold: "#F6BE3F", goldL: "#FFD968", goldLL: "#FFEDA6", goldD: "#DF9A2C",
   pam: "#F7E7CF", pamL: "#FFF8EA", pamD: "#E2CBB4", pamDD: "#C9AFA8",
   st: "#F5EDDF", stL: "#FFFBF2", stD: "#DDD0BC", stDD: "#C2B2A2",
@@ -237,7 +237,7 @@ const DM_SH = { dmTrio: 24, dmBent: 38, dmGiant: 34, dmBuds: 22, dmPampas: 24, d
 function dmShadow(it) {
   const w = DM_SH[it.t] * (it.s || 1);
   if (!w) return;
-  ctx.fillStyle = "rgba(150,62,118,.2)";
+  ctx.fillStyle = "rgba(120,40,110,.26)";
   ell(it.x + (it.t === "dmBlown" ? 12 * it.s : 0) + w * 0.08, it.y + 1.5, w, Math.max(2, w * 0.17));
 }
 // Obrazek ozdoby zapamiętany raz (puch ma setki kresek – nie rysujemy ich co klatkę); draw – funkcja rysująca wokół (0,0), box – [x0, y0, x1, y1]

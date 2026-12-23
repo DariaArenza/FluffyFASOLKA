@@ -1,7 +1,7 @@
 // 28o_niebo_ozdoby3.js — Little Bean Defense, mapa 2: ozdoby urozmaicające dmuchawce (dalszy ciąg 28m): drzewo wygięte wiatrem dmTree, krzak dmBush,
 // niebieskie dzwonki dmBells, koralowe maki dmPoppy, lampa z puchu dmLamp, dzwonki wietrzne dmChime, głazy dmRocks, koszyk niesiony przez nasionka dmBasket.
 const DN = {
-  leaf: "#7FB8A4", leafL: "#A0D0B8", leafLL: "#C6E6CD", leafD: "#5F9A8B", bark: "#9C7F92", barkL: "#B99CAA", barkD: "#7E6479",
+  leaf: "#5FA596", leafL: "#7FBFA8", leafLL: "#A5D8BC", leafD: "#467F7E", bark: "#9C7F92", barkL: "#B99CAA", barkD: "#7E6479",
   bell: "#7F9BE8", bellL: "#A9BFF7", bellD: "#6079CC", pop: "#F58F72", popL: "#FFB596", popD: "#DB6E5C",
   rock: "#A9A3D2", rockL: "#CBC6E8", rockD: "#8780B8", wood: "#C49A74", woodL: "#DDB88F", woodD: "#A07853",
 };
