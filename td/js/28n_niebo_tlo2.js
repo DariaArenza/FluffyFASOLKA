@@ -2,19 +2,27 @@
 // Układ jak w obrazie tła mapy 1: wszystko po bokach, środek pusty (tam leży mapa). Im dalej, tym bardziej za mgiełką koloru nieba.
 // skyBgImg(L) – obraz tła mapy (28 i znaczek na karcie w 26c).
 const SKY_G = { w: 1000, h: 500, k: 1.8, cv: null };
-// wyspa na obłoku w tle: x, y – środek trawy, w – połowa szerokości, fall – strużka wody [przesunięcie, długość]
-function gdIsle(x, y, w, fall, fn) {
-  const h = w * 0.2;
-  [["#C3B7E8", 0.17, 0.27, 0.15], ["#DDCFF1", 0.15, 0.19, 0.14], ["#FFF4EC", 0.13, 0.11, 0.12]].forEach(([c, st, dy, r], i) => {
-    ctx.fillStyle = c;
-    for (let q = -0.92 + i * 0.03; q <= 0.93 - i * 0.03; q += st) {
-      const k = Math.sqrt(1 - q * q * 0.86);
-      circ(x + q * w, y + h * 0.45 + dy * w * k, r * w * (0.5 + 0.5 * k));
-    }
-  });
+// wyspa w tle: x, y – środek trawy, w – połowa szerokości, fall – strużka wody [przesunięcie, długość], sd – kształt.
+// Nieregularny brzeg, gruba bryła ziemi zwężająca się w dół i kilka obłoków u spodu.
+function gdIsle(x, y, w, fall, fn, sd) {
+  const h = w * 0.2, D = w * 0.62, p = sd || x * 0.1,
+    edge = (a) => 1 + 0.07 * Math.sin(3 * a + p) + 0.045 * Math.sin(5 * a + p * 2),
+    top = (dy, k) => { ctx.beginPath(); for (let i = 0; i < 60; i++) { const a = (i / 60) * 6.283, q = edge(a) * (k || 1); ctx.lineTo(x + Math.cos(a) * w * q, y + dy + Math.sin(a) * h * q); } ctx.closePath(); },
+    dep = (q) => D * Math.pow(Math.max(0, 1 - Math.abs(q)), 0.62) * (0.84 + 0.1 * Math.sin(q * 11 + p) + 0.07 * Math.sin(q * 23 + p * 3)),
+    earth = (k, c, x0, x1) => { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(x + w * x0, y); for (let q = x0; q <= x1 + 0.001; q += 0.04) ctx.lineTo(x + q * w, y + h * 0.5 * Math.sqrt(Math.max(0, 1 - q * q)) + dep(q) * k); ctx.lineTo(x + w * x1, y); ctx.fill(); };
+  const puff = (q, dy, r) => { for (const [c, o, k] of [["#C3B7E8", 0.1, 1], ["#E6DAF3", 0, 0.94], ["#FFF4EC", -0.12, 0.8]]) { ctx.fillStyle = c; for (const [a, b, s] of [[-1.1, 0.25, 0.62], [0, 0, 1], [1.05, 0.2, 0.7], [1.8, 0.45, 0.4]]) circ(x + (q + a * r) * w, y + (dy + b * r + o * r) * w, s * k * r * w); } };
+  puff(-0.55, 0.5, 0.15); puff(0.5, 0.52, 0.16);
+  earth(1, "#8F7AA8", -0.96, 0.96);
+  earth(0.86, "#A48BB2", -0.96, 0.6);
+  earth(0.55, "#BC9FBC", -0.96, 0.96);
+  earth(0.27, "#D2B6C6", -0.96, 0.96);
+  // kamienie i szczeliny
+  for (let i = 0; i < 9; i++) { const q = -0.7 + i * 0.17, yy = y + h * 0.5 + dep(q) * (0.42 + 0.22 * Math.sin(i * 2.2)); ctx.fillStyle = "#CDB4CB"; ell(x + q * w, yy, w * 0.035, w * 0.021); ctx.fillStyle = "#8F7AA8"; ell(x + (q + 0.06) * w, yy + w * 0.03, w * 0.02, w * 0.011); }
+  puff(-0.22, 0.62, 0.12); puff(0.2, 0.7, 0.1);
   if (fall) {
     const fx = x + fall[0], g = ctx.createLinearGradient(0, y, 0, y + fall[1]);
-    g.addColorStop(0, "rgba(196,226,250,.95)");
+    g.addColorStop(0, "rgba(196,226,250,1)");
+    g.addColorStop(0.5, "rgba(204,228,250,.8)");
     g.addColorStop(1, "rgba(220,226,250,0)");
     ctx.fillStyle = g;
     ctx.fillRect(fx - 6, y + h * 0.6, 12, fall[1]);
@@ -22,12 +30,15 @@ function gdIsle(x, y, w, fall, fn) {
     ctx.fillRect(fx - 3, y + h * 0.8, 1.6, fall[1] * 0.6);
     ctx.fillRect(fx + 2, y + h * 0.9, 1.2, fall[1] * 0.45);
   }
-  ctx.fillStyle = "#CE90B6";
-  ell(x, y + h * 0.2, w, h);
-  ctx.fillStyle = "#E3AECB";
-  ell(x, y, w, h);
-  ctx.fillStyle = "#EDC3D9";
-  ell(x - w * 0.3, y - h * 0.32, w * 0.45, h * 0.4);
+  // trawa zwisająca na ziemię, wierzch i łączka
+  ctx.fillStyle = "#8FB59A";
+  top(h * 0.22); ctx.fill();
+  for (let a = 0.12; a < 3.05; a += 0.16) circ(x + Math.cos(a) * w * 0.97 * edge(a), y + h * 0.26 + Math.sin(a) * h * edge(a), w * (0.034 + 0.016 * Math.sin(a * 13 + p)));
+  ctx.fillStyle = "#B4D0B0"; top(0); ctx.fill();
+  ctx.save(); top(0); ctx.clip();
+  ctx.fillStyle = "#CBE0C2"; ell(x - w * 0.35, y - h * 0.4, w * 0.5, h * 0.4); ell(x + w * 0.5, y + h * 0.35, w * 0.35, h * 0.3);
+  ctx.fillStyle = "#E9C3D3"; ell(x + w * 0.35, y - h * 0.35, w * 0.36, h * 0.3); ell(x - w * 0.45, y + h * 0.5, w * 0.4, h * 0.3);
+  ctx.restore();
   dmIn(x, y, 1, 0, fn);
 }
 const gdD = (t, x, y, s, m) => { ctx.save(); ctx.translate(x, y); ctx.scale(m ? -s : s, s); SKY_DECO[t](0); ctx.restore(); };
@@ -75,18 +86,18 @@ function gdDraw() {
 }
 // boki rysujemy osobno (dwa plany), żeby mgiełka nie barwiła łuny
 function gdFar() {
-  gdIsle(222, 128, 46, null, () => { gdD("dmTrio", 0, 0, 0.62); });
-  gdIsle(800, 210, 50, [18, 90], () => { gdD("dmArch", -4, 0, 0.62); });
-  gdIsle(250, 345, 40, null, () => { gdD("dmPampas", 0, 0, 0.45); });
-  gdIsle(770, 372, 40, null, () => { gdD("dmOne", 0, 0, 0.7); });
-  gdHaze("rgba(214,200,238,.66)");
+  gdIsle(222, 122, 46, null, () => { gdD("dmTree", 4, 0, 0.72); });
+  gdIsle(800, 208, 48, [18, 90], () => { gdD("dmArch", -4, 0, 0.6); });
+  gdIsle(262, 338, 38, null, () => { gdD("dmPampas", 0, 0, 0.45); });
+  gdIsle(752, 356, 38, null, () => { gdD("dmOne", 0, 0, 0.7); });
+  gdHaze("rgba(214,200,238,.62)");
 }
 function gdNear() {
-  gdIsle(70, 150, 84, [46, 120], () => { gdD("dmPampas", 52, 2, 0.62); gdD("dmArch", -4, 0, 1.05); gdD("dmGold", 34, 9, 0.6); });
-  gdIsle(930, 140, 84, [-44, 130], () => { gdD("dmTrio", 14, 0, 1.05, 1); gdD("dmGold", -38, 5, 0.7); gdD("dmBuds", 54, 6, 0.6); });
-  gdIsle(112, 338, 112, null, () => { gdD("dmPampas", -62, -4, 0.85); gdD("dmGiant", 8, 2, 1.25); gdD("dmGold", 76, 4, 0.8); });
-  gdIsle(890, 336, 116, null, () => { gdD("dmPampas", 78, -2, 0.8); gdD("dmGazebo", 6, 2, 1.1); gdD("dmOne", -76, 4, 0.95); gdD("dmGold", 52, 12, 0.6); });
-  gdHaze("rgba(216,202,236,.48)");
+  gdIsle(74, 146, 82, [48, 130], () => { gdD("dmTree", 42, -2, 0.85); gdD("dmArch", -12, 2, 0.95); gdD("dmPoppy", 24, 10, 0.55); });
+  gdIsle(926, 136, 82, [-46, 140], () => { gdD("dmChime", -32, 0, 0.85); gdD("dmTrio", 20, 0, 1, 1); gdD("dmBells", 56, 8, 0.55); });
+  gdIsle(106, 342, 108, null, () => { gdD("dmPampas", -62, -4, 0.85); gdD("dmBush", 62, -4, 1.1); gdD("dmGiant", 2, 2, 1.2); gdD("dmBells", 78, 8, 0.7); });
+  gdIsle(894, 340, 112, null, () => { gdD("dmTree", 74, -4, 1.15); gdD("dmGazebo", 0, 2, 1.1); gdD("dmTrio", -74, 6, 0.6); gdD("dmPoppy", 58, 14, 0.7); });
+  gdHaze("rgba(216,202,236,.42)");
 }
 function skyGarden() {
   if (SKY_G.cv) return SKY_G.cv;

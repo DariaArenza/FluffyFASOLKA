@@ -201,9 +201,16 @@ function dmGazebo(x, y, s) {
 }
 function dmIsle(x, y, s) {
   dmIn(x, y, s, 0, () => {
-    [["#BDB0E6", 12, 17, 9.5], ["#DDCDF2", 11, 13, 9], ["#FFF4F2", 9, 9, 7.6]].forEach(([c, st, dy, r], i) => { ctx.fillStyle = c; for (let q = -43 + i * 2; q <= 44 - i * 2; q += st) { const k = Math.cos((q / 50) * 1.25); circ(q, 2 + dy * k, r * (0.5 + 0.5 * k)); } });
-        ctx.fillStyle = DM.pinkD; ell(0, 1.6, 47, 11.5); for (let q = -43; q <= 43; q += 6.2) circ(q, 1.8 + 11 * Math.sqrt(1 - (q / 47) ** 2), 2.7);
-    ctx.fillStyle = DM.pink; ell(0, -1, 47, 11.5); ctx.fillStyle = DM.pinkL; ell(-16, -5, 19, 4.4); ctx.fillStyle = "#EA9ABD"; ell(21, 3, 17, 3.6);
+    const cl = SKY_ST.oblok.cloud, E = SKY_ST.oblok.earth, c = SKY_ST.oblok.small;
+    for (const [k, col] of [[1, E[3]], [0.84, E[0]], [0.56, E[1]], [0.34, E[2]]]) {
+      ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(-46, 0);
+      for (let q = -46; q <= 46; q += 2) ctx.lineTo(q, 9 * Math.sqrt(1 - (q / 47) ** 2) + k * 24 * Math.pow(1 - Math.abs(q) / 47, 0.6) * (0.88 + 0.12 * Math.sin(q * 0.31)));
+      ctx.lineTo(46, 0); ctx.fill();
+    }
+    ctx.fillStyle = E[2]; ell(-14, 20, 3.4, 2); ell(-8, 22, 2, 1.3); ell(17, 18, 3, 1.8);
+    skyPuff2(-20, 28, 7.5, cl); skyPuff2(18, 30, 7, cl);
+    ctx.fillStyle = c.gD; ell(0, 1.6, 47, 11.5); for (let q = -43; q <= 43; q += 6.2) circ(q, 1.8 + 11 * Math.sqrt(1 - (q / 47) ** 2), 2.7);
+    ctx.fillStyle = c.g; ell(0, -1, 47, 11.5); ctx.fillStyle = c.gL; ell(-16, -5, 19, 4.4); ctx.fillStyle = c.m; ell(21, 3, 17, 3.6);
     ctx.fillStyle = "#FFF1F6"; for (const [a, b] of [[-34, 0], [-22, 5], [8, 6], [32, -3], [14, -8], [-6, -9]]) circ(a, b, 0.9);
     skyCurl2(-13, 17, 2.6, 1, "#C9B9EA", 1.5); skyCurl2(18, 16.5, 2.6, -1, "#C9B9EA", 1.5);
     dmStem([0, -1, 5, -30, -2, -58], 3); dmRosette(0, -1, 0.72); dmHead(-2, -60, 20);
@@ -275,14 +282,14 @@ function dmForkDyn(it, t) {
   }
 }
 // Pola obrazka ruchomych rodzajów
-const DM_BOX = { dmTrio: [-56, -106, 52, 12], dmBent: [-54, -62, 60, 12], dmGiant: [-52, -116, 56, 14], dmBlown: [-32, -112, 58, 14], dmOne: [-34, -84, 32, 12], dmPampas: [-68, -112, 68, 10], dmBuds: [-52, -80, 54, 12], dmIsle: [-58, -90, 58, 36] };
+const DM_BOX = { dmTrio: [-56, -106, 52, 12], dmBent: [-54, -62, 60, 12], dmGiant: [-52, -116, 56, 14], dmBlown: [-32, -112, 58, 14], dmOne: [-34, -84, 32, 12], dmPampas: [-68, -112, 68, 10], dmBuds: [-52, -80, 54, 12], dmIsle: [-58, -90, 58, 46] };
 function dmDyn(it, t) {
   if (it.t === "dmFork") return dmForkDyn(it, t);
-  const s = it.s || 1, ph = it.x * 0.031 + it.y * 0.017, isle = it.t === "dmIsle",
+  const s = it.s || 1, ph = it.x * 0.031 + it.y * 0.017, isle = it.t === "dmIsle" || it.t === "dmBasket", // unoszą się
     // przechył rośnie z wysokością (nasada stoi); zgięte wiatrem drżą szybciej
     sh = CALM || isle ? 0 : it.t === "dmBent" ? 0.05 * Math.sin(2.6 * t + ph) + 0.02 * Math.sin(5.3 * t + ph) : 0.035 * Math.sin(1.05 * t + ph);
   ctx.save();
-  ctx.translate(it.x, it.y + (isle && !CALM ? 2 * Math.sin(0.8 * t) : 0));
+  ctx.translate(it.x, it.y + (isle && !CALM ? 2 * Math.sin(0.8 * t + ph) : 0));
   ctx.transform(it.m ? -s : s, 0, sh * s, s, 0, 0);
   dmSprite(it.t, s, DM_BOX[it.t], () => SKY_DECO[it.t](it.v || 0));
   ctx.restore();

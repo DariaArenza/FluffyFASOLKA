@@ -105,7 +105,7 @@ const TD_MAPA2 = (() => {
         isle([[390, 104, 66, 52], [392, 62, 54, 48], [346, 150, 54, 30], [424, 140, 40, 30]]),
         isle([[272, 162, 48, 38], [262, 206, 50, 32], [196, 214, 50, 28]]),
         isle([[122, 256, 48, 30], [84, 248, 34, 20]]),
-        isle([[775, 340, 42, 30], [828, 396, 46, 36], [836, 440, 40, 42], [790, 466, 74, 28]]),
+        isle([[775, 340, 42, 30], [828, 396, 46, 36], [836, 440, 40, 42], [790, 466, 74, 28], [900, 446, 56, 28]]),
         isle([[660, 410, 72, 66], [640, 372, 58, 52], [690, 462, 52, 28], [602, 464, 66, 28]]),
         isle([[536, 446, 50, 38], [506, 398, 40, 38], [506, 344, 38, 34]]),
         isle([[428, 294, 62, 30], [370, 322, 38, 28], [470, 312, 34, 22]]),
@@ -113,54 +113,66 @@ const TD_MAPA2 = (() => {
         isle([[270, 330, 34, 56]]),
         isle([[128, 474, 96, 34], [160, 418, 46, 30], [60, 480, 54, 28], [128, 384, 36, 22]]),
       ],
+      // dodatkowe łączki [x, y, rx, ry] tam, gdzie nie ma ozdób – żeby róż nie dominował (28l)
+      meadow: [[668, 330, 40, 14], [660, 432, 44, 16], [772, 175, 34, 26], [270, 330, 34, 34], [512, 352, 40, 24], [396, 40, 44, 18], [430, 285, 30, 10], [120, 400, 36, 14], [826, 392, 40, 18], [536, 440, 38, 14], [165, 222, 34, 9]],
       // sceny – litery jak na docs/ref_podniebne/plan_ozdob_mapy2.png; dyn: 1 – kołyszą się (dmDyn, 28m), L: 1 – przed drogą
       deco: [
         // A – portal: trawy pampasowe po bokach, złote mlecze z przodu
         { t: "dmPampas", x: 884, y: 204, s: 0.5 },
         { t: "dmPampas", x: 953, y: 206, s: 0.52 },
-        { t: "dmGold", x: 842, y: 221, s: 0.5 },
+        { t: "dmBush", x: 840, y: 221, s: 0.5 },
         { t: "dmGold", x: 880, y: 246, s: 0.62, L: 1 },
-        { t: "dmGold", x: 912, y: 241, s: 0.48, L: 1 },
+        { t: "dmPoppy", x: 913, y: 243, s: 0.55, L: 1 },
         // B – zwrotnica: dmuchawiec pokazuje otwartą drogę
         { t: "dmFork", x: 735, y: 262, s: 0.68, dyn: 1 },
+        { t: "dmRocks", x: 812, y: 276, s: 0.5, L: 1 },
         // C – prawa górna: trzy dmuchawce za drogą
-        { t: "dmTrio", x: 652, y: 79, s: 0.62, dyn: 1 },
-        { t: "dmGold", x: 612, y: 80, s: 0.5 },
-        { t: "dmGold", x: 730, y: 88, s: 0.55 },
-        { t: "dmGold", x: 660, y: 123, s: 0.45, L: 1 },
+        { t: "dmTrio", x: 678, y: 79, s: 0.66, dyn: 1 },
+        { t: "dmTree", x: 602, y: 80, s: 0.92, dyn: 1 },
+        { t: "dmBells", x: 730, y: 90, s: 0.62, dyn: 1 },
+        { t: "dmPoppy", x: 660, y: 124, s: 0.5, L: 1 },
         // D – wiatr: zgięte dmuchawce za pasem
-        { t: "dmBent", x: 476, y: 133, s: 0.55, dyn: 1 },
-        { t: "dmBent", x: 526, y: 133, s: 0.72, dyn: 1 },
-        { t: "dmGold", x: 500, y: 178, s: 0.45, L: 1 },
+        { t: "dmBent", x: 503, y: 134, s: 0.55, dyn: 1 },
+        { t: "dmBent", x: 548, y: 134, s: 0.7, dyn: 1 },
+        { t: "dmRocks", x: 500, y: 177, s: 0.5, L: 1 },
         // E – zawijas 1: olbrzymi dmuchawiec
         { t: "dmGiant", x: 316, y: 129, s: 0.82, dyn: 1 },
-        { t: "dmGold", x: 452, y: 116, s: 0.55 },
+        { t: "dmChime", x: 462, y: 117, s: 0.78 },
         // F – złączenie: zamknięte pąki i mlecze
         { t: "dmBuds", x: 230, y: 178, s: 0.62 },
-        { t: "dmGold", x: 218, y: 242, s: 0.45, L: 1 },
+        { t: "dmBells", x: 218, y: 243, s: 0.42, L: 1 },
         // G – wodospad: trawy pampasowe i kamyki
         { t: "dmPampas", x: 70, y: 262, s: 0.55, L: 1 },
         // H – baza: dwa dmuchawce, mlecze przy łuku
         { t: "dmTrio", x: 128, y: 450, s: 0.5, dyn: 1 },
-        { t: "dmOne", x: 194, y: 452, s: 0.55, dyn: 1 },
+        { t: "dmLamp", x: 197, y: 452, s: 0.78 },
         { t: "dmGold", x: 112, y: 500, s: 0.6, L: 1 },
-        { t: "dmGold", x: 152, y: 502, s: 0.5, L: 1 },
+        { t: "dmPoppy", x: 154, y: 502, s: 0.6, L: 1 },
         // I – zakręt schodów: mały dmuchawiec i mlecze
         { t: "dmOne", x: 316, y: 412, s: 0.5, dyn: 1 },
-        { t: "dmGold", x: 298, y: 417, s: 0.5 },
-        { t: "dmGold", x: 262, y: 469, s: 0.55, L: 1 },
+        { t: "dmBells", x: 297, y: 416, s: 0.45 },
+        { t: "dmBush", x: 262, y: 468, s: 0.6, L: 1 },
         // J – środkowa: kremowy łuk z mleczami
-        { t: "dmArch", x: 360, y: 297, s: 0.52 },
-        { t: "dmGold", x: 484, y: 291, s: 0.55 },
+        { t: "dmArch", x: 360, y: 293, s: 0.78 },
+        { t: "dmTree", x: 486, y: 293, s: 0.78, dyn: 1 },
         // K – zawijas 2: w połowie zdmuchnięty olbrzym
         { t: "dmBlown", x: 564, y: 446, s: 0.72, dyn: 1 },
-        { t: "dmGold", x: 726, y: 446, s: 0.6 },
-        { t: "dmGold", x: 630, y: 494, s: 0.5, L: 1 },
+        { t: "dmBush", x: 728, y: 446, s: 0.6 },
+        { t: "dmPoppy", x: 712, y: 450, s: 0.5 },
+        { t: "dmRocks", x: 628, y: 493, s: 0.6, L: 1 },
+        { t: "dmGold", x: 694, y: 492, s: 0.5, L: 1 },
         // L – prawa dolna: altana z kopułą z puchu
-        { t: "dmGazebo", x: 797, y: 446, s: 0.5 },
+        { t: "dmGazebo", x: 908, y: 440, s: 0.86 },
+        { t: "dmBush", x: 942, y: 456, s: 0.6 },
+        { t: "dmPoppy", x: 868, y: 466, s: 0.55, L: 1 },
         { t: "dmGold", x: 800, y: 494, s: 0.55, L: 1 },
+        { t: "dmLamp", x: 802, y: 446, s: 0.8 },
+        { t: "dmBells", x: 750, y: 350, s: 0.45 },
         // M – wysepka na obłoku
         { t: "dmIsle", x: 652, y: 268, s: 0.68, dyn: 1 },
+        // niebo: koszyki niesione przez nasionka
+        { t: "dmBasket", x: 252, y: 72, s: 0.72, dyn: 1 },
+        { t: "dmBasket", x: 556, y: 318, s: 0.52, dyn: 1 },
       ],
     },
     seed: 23,
