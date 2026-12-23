@@ -1,0 +1,27 @@
+Use the attached images as references. Image 1 is my sketch of the decoration set: keep the same 12 objects, the same order and the same 4 x 3 layout. Image 2 is the game map where the decorations will be placed: match its style, colours and level of detail.
+
+Create a polished sprite sheet of 12 game decorations for a cozy tower defense game, theme: a dandelion garden in the sky at sunset.
+
+Format: landscape 3:2, 4 columns x 3 rows, transparent background. If transparency is not possible, use one flat solid colour #8E9ADB with no gradient. Every object fully visible, centred in its own cell, with wide empty space around it. Objects must never touch, overlap or be cut off.
+
+Objects, left to right, top to bottom:
+1. Tall dandelion clock leaning to the left, two seeds flying off to the left.
+2. Group of three dandelion clocks of different heights growing from one leaf rosette.
+3. Three low dandelion clocks bent strongly to the left by the wind, two flying seeds.
+4. Giant dandelion clock, the main decoration, with small golden dandelion flowers at its foot.
+5. Clump of closed green dandelion buds with golden tips and two small open golden flowers.
+6. Clump of soft, feathery cream pampas grass with a few small lilac pebbles.
+7. Giant dandelion clock half blown away: the left half is bare and shows the golden centre, seeds drift to the left.
+8. Clump of golden dandelion flowers with toothed leaves.
+9. Cream stone arch, open and empty inside, with a garland of golden dandelions on the left side and flowers at both feet.
+10. Small cream stone pavilion with columns, a golden ring and a dome that looks like half of a dandelion clock, one seed as the finial.
+11. Tiny floating island with pink grass resting on a fluffy cream and lilac cloud, with one dandelion clock, a smaller one and golden flowers.
+12. Four separate dandelion seeds in flight, different sizes and angles.
+
+Style: clean flat 2D vector-like illustration, crisp edges, NO outlines, soft simple shading, light from the upper left. Delicate, refined and detailed, but readable at small size: the fluffy heads need a clear round silhouette, airy and soft, not spiky, with a visible golden centre.
+
+View: the objects are seen from the front, the same as the arches and towers in image 2.
+
+Colours: dandelion heads warm cream #FFF6EA with soft lilac shadows #DCCBEA; golden centres #EDB23F; stems and leaves sage green #8DB49A, light #B4D3B7, dark #6B9680; golden flowers #F6BE3F and #FFD968; pampas grass and stone cream #F5EDDF with beige shadows #DDD0BC; pink grass #F3ADCB; cloud #FFF4F2, #DDCDF2, #BDB0E6.
+
+No ground shadows, no glow, no background scenery, no roads, no characters, no text, no letters, no numbers, no grid lines, no frames.
