@@ -1,13 +1,13 @@
 // 28l_niebo_wyspy2.js — Little Bean Defense: style platform kolejnych map (pole st wyspy; jedna mapa = jeden styl) i gładki brzeg wysp
 // (skyBlob, pole sky.blob). Kształt i fakturę liczy skyIsles (28b); tdSkyIsle oddaje tu rysowanie wysp z polem st.
-//   oblok – mapa 2: różowa trawa z szałwiowymi łączkami pod ozdobami, warstwa ziemi (skyEarth) na grubym, puszystym obłoku (23.12.2026)
-// Wysepki pod kręgi (G.small) mają szałwiową trawę, żeby odcinały się od różowych dużych wysp.
+//   oblok – mapa 2: różowa trawa (cała, bez zielonych plam – decyzja użytkowniczki), warstwa ziemi (skyEarth) na grubym, puszystym obłoku (23.12.2026)
+// Wysepki pod kręgi (G.small) mają odrobinę ciemniejszą trawę, żeby odcinały się od dużych wysp.
 const SKY_ST = {
   oblok: {
-    big: { g: "#F3ADCB", gL: "#FAC8DC", gM: "#EA9ABD", gD: "#D680AB", dot: "#FFF1F6", m: "#BCD8B6", mL: "#D0E6C6" },
-    small: { g: "#B9D6B4", gL: "#CDE4C4", gM: "#A9C9A8", gD: "#8DB294", dot: "#FFF6F9", m: "#E9BFD0", mL: "#F3D3DF" },
+    big: { g: "#F3ADCB", gL: "#FAC8DC", gM: "#EA9ABD", gD: "#D680AB", dot: "#FFF1F6" },
+    small: { g: "#EC9FC1", gL: "#F6BDD5", gM: "#E08CB2", gD: "#C9729F", dot: "#FFF1F6" },
     earth: ["#A98AA8", "#C3A3B4", "#D9BDC4", "#8F7296"], // ziemia: podstawa, warstwa, jasny pas pod trawą, cień
-    cloud: ["#BDB0E6", "#DDCDF2", "#FFF4F2"], // od tyłu do przodu
+    cloud: ["#A596DA", "#D3C6F3", "#FFFFFF"], // od tyłu do przodu; bielsze i z mocniejszym cieniem niż chmury w tle, żeby się nie zlewały
   },
 };
 // Zawijas wiatru: spirala z ogonem (dir – w którą stronę)
@@ -52,7 +52,7 @@ function skyClouds2(G, c, i) {
     P.push([x, skyBot(G, x) + skyEarth(G, x) + z * k * (dy - 2 + 3 * v), q]);
     x += Math.max(4, q * 1.12);
   }
-  ctx.fillStyle = ["#AFA2DD", "#CDBDEA", "#E6DAF4"][i];
+  ctx.fillStyle = ["#8B7CC6", "#A999DB", "#C6B7EC"][i];
   for (const [x, y, q] of P) circ(x, y, q);
   ctx.fillStyle = c.cloud[i];
   for (const [x, y, q] of P) circ(x - q * 0.05, y - Math.max(1.6, q * 0.17), q * 0.95);
@@ -100,18 +100,7 @@ function tdSkyIsle2(G) {
     ctx.fillStyle = p.c ? c.gL : c.gM;
     ell(p.x, p.y, p.rx * 1.1, p.ry);
   }
-  // łączki: każda scena ozdób rośnie na własnej plamie (pole meadow mapy: dodatkowe [x, y, rx, ry])
-  const M = [...(TD.L.sky.deco || []).filter((d) => DM_SH[d.t]).map((d) => { const q = DM_SH[d.t] * d.s; return [d.x, d.y - 2, 14 + q * 1.7, 7 + q * 0.5]; }), ...(TD.L.sky.meadow || [])];
-  for (const [col, k] of [[c.m, 1], [c.mL, 0.62]]) {
-    ctx.fillStyle = col;
-    for (const [x, y, rx, ry] of M) {
-      ell(x, y, rx * k, ry * k);
-      ell(x - rx * 0.5 * k, y + ry * 0.35 * k, rx * 0.6 * k, ry * 0.75 * k);
-      ell(x + rx * 0.55 * k, y - ry * 0.3 * k, rx * 0.55 * k, ry * 0.7 * k);
-    }
-  }
-  const onM = (x, y) => M.some(([a, b, rx, ry]) => ((x - a) / rx) ** 2 + ((y - b) / ry) ** 2 < 1);
-  G.tuft.forEach((t, i) => i % 2 || skyTuft(t.x, t.y, t.s, onM(t.x, t.y) ? "#93BC97" : t.c ? c.gD : c.gM));
+  G.tuft.forEach((t, i) => i % 2 || skyTuft(t.x, t.y, t.s, t.c ? c.gD : c.gM));
   ctx.fillStyle = c.dot;
   for (const q of G.dot) circ(q.x, q.y, 1);
   ctx.restore();

@@ -210,7 +210,7 @@ function dmIsle(x, y, s) {
     ctx.fillStyle = E[2]; ell(-14, 20, 3.4, 2); ell(-8, 22, 2, 1.3); ell(17, 18, 3, 1.8);
     skyPuff2(-20, 28, 7.5, cl); skyPuff2(18, 30, 7, cl);
     ctx.fillStyle = c.gD; ell(0, 1.6, 47, 11.5); for (let q = -43; q <= 43; q += 6.2) circ(q, 1.8 + 11 * Math.sqrt(1 - (q / 47) ** 2), 2.7);
-    ctx.fillStyle = c.g; ell(0, -1, 47, 11.5); ctx.fillStyle = c.gL; ell(-16, -5, 19, 4.4); ctx.fillStyle = c.m; ell(21, 3, 17, 3.6);
+    ctx.fillStyle = c.g; ell(0, -1, 47, 11.5); ctx.fillStyle = c.gL; ell(-16, -5, 19, 4.4); ctx.fillStyle = c.gM; ell(21, 3, 17, 3.6);
     ctx.fillStyle = "#FFF1F6"; for (const [a, b] of [[-34, 0], [-22, 5], [8, 6], [32, -3], [14, -8], [-6, -9]]) circ(a, b, 0.9);
     skyCurl2(-13, 17, 2.6, 1, "#C9B9EA", 1.5); skyCurl2(18, 16.5, 2.6, -1, "#C9B9EA", 1.5);
     dmStem([0, -1, 5, -30, -2, -58], 3); dmRosette(0, -1, 0.72); dmHead(-2, -60, 20);
