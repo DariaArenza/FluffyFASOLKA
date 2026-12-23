@@ -18,6 +18,18 @@ function ozWalec(y, rx, ry, h, side, sideD, top) {
   ell(0, y - h, rx, ry);
 }
 function ozLinia(c, w, f) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.lineCap = "round"; ctx.beginPath(); f(); ctx.stroke(); }
+// olbrzymi dmuchawiec w szklarni (szkło lekko go chłodzi)
+function ozDmuch() {
+  ozLinia(TS.stem[2], 5.5, () => { ctx.moveTo(1, -6); ctx.quadraticCurveTo(4, -20, 0, -36); });
+  ozLinia(TS.stem[1], 2.6, () => { ctx.moveTo(0, -6); ctx.quadraticCurveTo(3, -20, -1, -36); });
+  dmHead(0, -48, 22);
+}
+// przednie żebra i obręcz kopuły
+function ozZebra() {
+  const R = 47, r = 17, y0 = -13, H = 70;
+  for (const k of [0.5, 1.2, 1.94, 2.64]) for (const [c, w] of [[OZ.stDD, 3], [OZ.stL, 1.9]]) ozLinia(c, w, () => { const x = R * Math.cos(k), y = y0 + r * Math.sin(k); ctx.moveTo(x, y); ctx.bezierCurveTo(x, y - H * 0.72, x * 0.62, y0 - H - 5, 0, y0 - H - 7); });
+  ozLinia(OZ.stL, 2.2, () => ctx.ellipse(0, y0 - 38, 43.5, 12, 0, 0.12, Math.PI - 0.12));
+}
 // Szklarnia: kopuła ze szkła, w środku olbrzymi dmuchawiec – bohater mapy
 function ozSzklarnia() {
   const R = 47, r = 17, y0 = -13, H = 70;
@@ -30,9 +42,7 @@ function ozSzklarnia() {
   for (const k of [0.75, 1.57, 2.39]) rib(k, "rgba(255,255,255,.55)", 1.6, false);
   // wnętrze: niska zieleń i dmuchawiec
   dmIn(-20, -8, 0.6, 0, () => tpKrz(1, 2)); dmIn(21, -7, 0.6, 0, () => tpKrz(1, 5));
-  ozLinia(TS.stem[2], 5.5, () => { ctx.moveTo(1, -6); ctx.quadraticCurveTo(4, -20, 0, -36); });
-  ozLinia(TS.stem[1], 2.6, () => { ctx.moveTo(0, -6); ctx.quadraticCurveTo(3, -20, -1, -36); });
-  dmHead(0, -48, 22);
+  ctx.save(); ctx.beginPath(); ctx.rect(-10, -24, 20, 22); ctx.clip(); ozDmuch(); ctx.restore(); // dół łodygi; reszta się kołysze (28u)
   dmIn(-6, 0, 0.5, 0, () => tpKrz(2, 3)); dmIn(12, 1, 0.42, 0, () => tpKrz(2, 7));
   // szkło z przodu: błękitny cień z prawej, odblask z lewej, żebra i obręcze
   ctx.save(); ctx.beginPath(); dome(); ctx.clip();
@@ -41,9 +51,8 @@ function ozSzklarnia() {
   ctx.fillStyle = "rgba(255,255,255,.6)";
   ctx.beginPath(); ctx.moveTo(-37, -28); ctx.quadraticCurveTo(-37, -58, -18, -75); ctx.quadraticCurveTo(-29, -55, -30, -27); ctx.closePath(); ctx.fill();
   ctx.restore();
-  for (const k of [0.5, 1.2, 1.94, 2.64]) rib(k, OZ.stDD, 3, true), rib(k, OZ.stL, 1.9, true);
   ozLinia(OZ.stL, 2.2, () => dome());
-  ozLinia(OZ.stL, 2.2, () => ctx.ellipse(0, y0 - 38, 43.5, 12, 0, 0.12, Math.PI - 0.12));
+  ozZebra();
   ozWalec(y0 - H - 5, 9, 3.4, 5, OZ.rf, OZ.rfD, OZ.rfL);
   ctx.fillStyle = DM.core; circ(0, y0 - H - 14, 4); ctx.fillStyle = DM.coreL; circ(-1.2, y0 - H - 15.2, 1.7);
 }
@@ -77,7 +86,7 @@ function ozAltanka() {
   ozLinia(TS.fol[1][1], 3.4, () => { ctx.moveTo(-39, -46); ctx.quadraticCurveTo(-30, -31, -20, -38); ctx.quadraticCurveTo(0, -21, 20, -38); ctx.quadraticCurveTo(30, -31, 39, -46); });
   for (const [x, y] of [[-31, -36], [-10, -31], [0, -29], [10, -31], [31, -36]]) dnBlossom(x, y, 3.2, TS.fl, DM.core);
   ozPlatki(-46, 50, 19, 30, 14);
-  dmHead(0, -82, 10);
+  // puch na czubku kołysze się w 28u
 }
 function ozMisa(x, y, s) {
   dmIn(x, y, s, 0, () => {
@@ -105,18 +114,20 @@ function ozFontanna() {
   ctx.fillStyle = DM.core; circ(0, y, 3.8); ctx.fillStyle = DM.coreL; circ(-1.1, y - 1.1, 1.6);
 }
 // kula puchu z drobnych płatków: cień z prawej u dołu, jasno z lewej u góry
-function ozPuch(x, y, r, C) {
+function ozPuch(x, y, r, C, sd) {
+  if (sd === undefined) sd = x;
   ctx.fillStyle = C[0]; circ(x, y, r);
   for (const [c, k, o, n] of [[C[0], 1, 0, 15], [C[1], 0.84, 0.08, 13], [C[2], 0.6, 0.2, 10], [C[3], 0.2, 0.38, 6]]) {
     ctx.fillStyle = c; circ(x - r * o, y - r * o, r * k);
-    for (let i = 0; i < n; i++) { const a = (i / n) * 6.283 + x; circ(x - r * o + Math.cos(a) * r * k, y - r * o + Math.sin(a) * r * k, r * 0.15); }
+    for (let i = 0; i < n; i++) { const a = (i / n) * 6.283 + sd; circ(x - r * o + Math.cos(a) * r * k, y - r * o + Math.sin(a) * r * k, r * 0.15); }
   }
 }
 // Puchate drzewo: rozłożysta korona z kul puchu
+const OZ_KORONA = [[-20, -76, 17], [16, -80, 18], [-38, -56, 16], [38, -58, 17], [0, -62, 20], [-20, -46, 13], [21, -47, 14]];
 function ozDrzewo() {
   ctx.fillStyle = TS.bark[2]; ctx.beginPath(); ctx.moveTo(-13, 3); ctx.quadraticCurveTo(-5, -3, -6, -24); ctx.lineTo(-22, -46); ctx.lineTo(-15, -47); ctx.lineTo(0, -31); ctx.lineTo(17, -48); ctx.lineTo(23, -45); ctx.lineTo(7, -22); ctx.quadraticCurveTo(6, -3, 15, 3); ctx.quadraticCurveTo(0, 7, -13, 3); ctx.fill();
   ctx.fillStyle = TS.bark[1]; ctx.beginPath(); ctx.moveTo(-13, 3); ctx.quadraticCurveTo(-5, -3, -6, -24); ctx.lineTo(-22, -46); ctx.lineTo(-18, -46); ctx.lineTo(-1, -25); ctx.quadraticCurveTo(-1, -3, -4, 4.4); ctx.closePath(); ctx.fill();
-  for (const [x, y, r] of [[-20, -76, 17], [16, -80, 18], [-38, -56, 16], [38, -58, 17], [0, -62, 20], [-20, -46, 13], [21, -47, 14]]) ozPuch(x, y, r, OZ.puch);
+  // koronę (OZ_KORONA) rysuje warstwa ruchoma, 28u
 }
 // Piwonie: trzy duże kwiaty na listkach; v – 0 lila, 1 białe
 function ozPiwonie(v) {

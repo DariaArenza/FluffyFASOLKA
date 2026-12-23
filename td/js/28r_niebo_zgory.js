@@ -56,7 +56,7 @@ const TP = {
     // lewy dolny brzeg: niska zieleń pod bazą
     ["krz", 6, 534, 1.2, 1], ["krz", 62, 537, 0.95, 2], ["ozPiwonie", 108, 534, 1.2, 0], ["krz", 178, 539, 0.6, 2],
     // środek u góry: dwa dmuchawce na małej rabacie, dalekie echo szklarni
-    ["dmOne", 312, 112, 1.05], ["dmOne", 342, 122, 0.7], ["krz", 322, 122, 0.55, 2],
+    ["dmOne", 312, 112, 1.05], ["dmOne", 342, 122, 0.7], ["krz", 322, 122, 0.55, 2, 0, "r"],
     // 4. środek u dołu: fontanna w zatoczce drogi, pod szklarnią, drzewem i altanką zamyka czworokąt
     ["krz", 412, 520, 0.8, 1], ["krz", 530, 520, 0.8, 1], ["ozFontanna", 470, 506, 1.34], ["ozPiwonie", 404, 531, 1.1, 1], ["ozPiwonie", 537, 531, 1.1, 0], ["krz", 368, 536, 0.5, 2], ["krz", 574, 536, 0.5, 2],
     // latarenki parami: przy bramie i przy bazie
@@ -294,22 +294,9 @@ function skyTopStatic() {
   for (const [x, y, n, m] of TP.small) tpSmall(x, y, n, m);
   for (const [x, y, s] of TP.stones) { if (!tpFree(x, y)) continue; ctx.fillStyle = TS.sh; ell(x + 1, y + 2.5, 8 * s, 5 * s); dmPebble(x, y, 7 * s, 5 * s); dmPebble(x + 8 * s, y + 3 * s, 3.6 * s, 2.7 * s); }
   for (const p of tdPads()) tpPad(p.x, p.y);
-  TP.big.forEach(([t, x, y, s, v, tilt], i) => {
+  TP.big.forEach(([t, x, y, s, v, tilt, ruch], i) => {
     if (t !== "fol" && t !== "krz") { ctx.fillStyle = TS.sh; const q = (DM_SH[t] || 26) * s; ctx.save(); ctx.translate(x + q * 0.45, y + q * 0.12); ctx.rotate(0.16); ell(0, 0, q * 1.35, q * 0.34); ctx.restore(); }
+    if (ruch || t === "dmOne") return; // całe rysuje warstwa ruchoma (28u)
     dmIn(x, y, s, 0, t === "krz" ? () => tpKrz(v, i * 1.3) : t === "fol" ? () => tpFol(v, tilt, i * 1.3) : () => SKY_DECO[t](v || 0));
   });
-}
-// błyski płynące strumieniem; przy CALM stoją
-function skyTopDyn() {
-  const t = CALM ? 0 : T;
-  ctx.lineCap = "round";
-  for (const run of skyKind("b")) for (let i = 0; i < 5; i++) {
-    const p = (t * 0.55 + i / 5) % 1, s = run[Math.floor(p * (run.length - 1))], o = [-6, 4, -1, 7, -4][i];
-    ctx.strokeStyle = `rgba(255,255,255,${0.85 * Math.sin(Math.PI * p)})`;
-    ctx.lineWidth = 1.8;
-    ctx.beginPath();
-    ctx.moveTo(s.x + o, s.y - 4);
-    ctx.lineTo(s.x + o, s.y + 4);
-    ctx.stroke();
-  }
 }
