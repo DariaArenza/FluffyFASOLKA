@@ -79,7 +79,6 @@ function gdDraw() {
   ctx.fillRect(0, -400, 1000, 1200);
   ctx.restore();
   // dalekie ławice w środku i małe wysepki na horyzoncie
-  gdBank(330, 330, 120, "#C4D8F4", "#D8E8FA", 0.42);
   gdBank(640, 300, 150, "#C4D8F4", "#D8E8FA", 0.42);
   gdBank(480, 130, 90, "#BCD2F4", "#D3E4FA", 0.32);
   gdBank(760, 90, 80, "#BCD2F4", "#D3E4FA", 0.32);
