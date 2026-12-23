@@ -8,14 +8,14 @@ let AC = null,
   sfxOff = false,
   musOff = false;
 const SFX_VOL = 3.4,
-  MUS_VOL = 2;
+  MUS_VOL = 1.6;
 try {
   sfxOff = localStorage.getItem("lbd_sfx") === "0";
   musOff = localStorage.getItem("lbd_mus") === "0";
 } catch (err) {}
 function lbdAudioInit() {
   try {
-    AC = new (window.AudioContext || window.webkitAudioContext)();
+    AC = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: "playback" }) /* większy bufor – bez trzasków, gdy telefon ma dużo pracy */;
     lbdAudioGraph();
   } catch (err) {
     AC = null;
@@ -31,7 +31,19 @@ function lbdAudioGraph() {
   comp.threshold.value = -14;
   comp.knee.value = 12;
   comp.ratio.value = 5;
-  comp.connect(AC.destination);
+  // Głośnik telefonu charczy od basu, którego i tak nie zagra – wszystko poniżej ok. 150 Hz jest odcięte
+  const out = AC.createGain();
+  out.gain.value = 0.8;
+  let last = comp;
+  for (let i = 0; i < 2; i++) {
+    const hp = AC.createBiquadFilter();
+    hp.type = "highpass";
+    hp.frequency.value = 150;
+    last.connect(hp);
+    last = hp;
+  }
+  last.connect(out);
+  out.connect(AC.destination);
   for (let ch = 0; ch < 2; ch++) {
     const d = ir.getChannelData(ch);
     let lp = 0;
