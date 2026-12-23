@@ -89,14 +89,28 @@ const SKY_FAR = (() => {
   for (let i = 0; i < 6; i++) clouds.push({ x: i * 260 + 90 * r(), y: 30 + 260 * r(), s: 0.6 + 0.5 * r(), a: 0.45 + 0.3 * r() });
   return { clouds, span: 6 * 260 };
 })();
+// Tło przeskalowane raz do rozmiaru ekranu – skalowanie dużego obrazu co klatkę było najdroższą częścią rysowania
+const SKY_BGC = { k: "", im: null, cv: null };
+function skyBgScaled(im, w, h) {
+  const W = Math.round(w * S * dpr), H = Math.round(h * S * dpr), k = W + "|" + H;
+  if (SKY_BGC.k !== k || SKY_BGC.im !== im) {
+    SKY_BGC.cv = SKY_BGC.cv || document.createElement("canvas");
+    SKY_BGC.cv.width = W;
+    SKY_BGC.cv.height = H;
+    SKY_BGC.cv.getContext("2d").drawImage(im, 0, 0, W, H);
+    SKY_BGC.k = k;
+    SKY_BGC.im = im;
+  }
+  return SKY_BGC.cv;
+}
 function tdSkyBG(f) {
+  if (skyIsTop()) return void skyTopBG(TDcam.x, TDcam.y); // widok 3/4 (28r)
   const g = ctx.createLinearGradient(0, 0, 0, VH);
   g.addColorStop(0, SKY.sky1);
   g.addColorStop(0.55, SKY.sky2);
   g.addColorStop(1, SKY.sky3);
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, VW, VH);
-  if (skyIsTop()) return void skyTopBG(TDcam.x, TDcam.y); // widok z góry (28r)
   const on = !!TD.L,
     cx = on ? TDcam.x : 0,
     cy = on ? TDcam.y : 0,
@@ -112,7 +126,8 @@ function tdSkyBG(f) {
       h = ih * k;
     // obraz tła na 70% krycia (7.12.2026, wybór użytkowniczki) – przez niebo prześwituje, tło cofa się, a mapa wychodzi do przodu
     ctx.globalAlpha = SKY.bgA;
-    ctx.drawImage(im, -(w - VW) * px, -(h - VH) * py, w, h);
+    const q = S * dpr, bg = skyBgScaled(im, w, h); // piksel w piksel, więc obraz zostaje ostry
+    ctx.drawImage(bg, -Math.round((w - VW) * px * q) / q, -Math.round((h - VH) * py * q) / q, bg.width / q, bg.height / q);
     ctx.globalAlpha = 1;
   }
   const drift = CALM ? 0 : 5 * T;
