@@ -273,9 +273,10 @@ function tdHUD() {
   // pasek zdrowia bossa (Burzowy wieloryb), gdy jest na mapie
   const boss = TD.enemies.find((e) => TD_EN[e.t].boss && e.hp > 0);
   if (boss) {
-    const bx = 10,
-      bw = VW - 20,
-      by = 46;
+    // w wolnym miejscu górnego paska, między ◆ a „?” – nie zasłania mapy
+    const bx = 270,
+      bw = Math.min(VW - 56 - bx, 340),
+      by = 14;
     ctx.fillStyle = TDUI.chip;
     rr(bx, by, bw, 22, 11);
     ctx.fill();
@@ -327,7 +328,7 @@ function tdHUD() {
       w = Math.min(room, ctx.measureText(m.s).width + 32),
       mx = 8 + (room - w) / 2;
     ctx.fillStyle = TDUI.card;
-    const my = boss ? 74 : 48; // pod paskiem bossa
+    const my = 48;
     rr(mx, my, w, 30, 15);
     ctx.fill();
     ctx.fillStyle = TDUI.title;
@@ -394,41 +395,38 @@ function tdWavePreviewBtn(barY) {
   ctx.fillText(th ? "!" + s : s, cx + r - bw / 2 + 6, cy - r + 4.5);
   ctx.textBaseline = "alphabetic";
   TDui.push({ x: cx - r - 4, y: cy - r - 6, w: 2 * r + 8, h: 2 * r + 10, fn: () => ((TD.prevOpen = !TD.prevOpen), tdSfx("ready")) });
-  if (open) tdWavePreview(cy - r - 44);
+  if (open) tdWavePreview(cx + r + 12, cy - 16);
 }
-// Zapowiedź następnej fali: małe stworzenia i ich liczba (dotknięcie chowa)
-function tdWavePreview(y) {
+// Zapowiedź następnej fali – mały dymek obok lunety: małe stworzenia i ich liczba (dotknięcie chowa)
+function tdWavePreview(x0, y) {
   tdPreviewCalc();
-  // przy wielu rodzajach stworów zapowiedź ma dwa rzędy
+  // najwyżej 3 stwory w rzędzie; kolejne rzędy rosną w górę
   const list = TD.preview.list,
-    per = Math.max(1, Math.floor((VW - 124) / 48)),
-    rows = Math.ceil(list.length / per),
+    rows = Math.ceil(list.length / 3),
     inRow = Math.ceil(list.length / rows),
-    step = Math.max(48, Math.min(56, (VW - 124) / Math.max(1, inRow)));
+    step = 50;
   y -= 28 * (rows - 1);
   ctx.font = TDF(700, 12);
-  const w = 92 + inRow * step;
+  const w = 12 + inRow * step;
   ctx.fillStyle = TDUI.chip;
-  rr(8, y, w, 32 + 28 * (rows - 1), 16);
+  rr(x0, y, w, 32 + 28 * (rows - 1), 16);
   ctx.fill();
-  ctx.fillStyle = TDUI.sub;
   ctx.textAlign = "left";
   ctx.textBaseline = "middle";
-  ctx.fillText("Nadchodzi:", 18, y + 16.5);
   const th = TD.preview.th;
   if (th) {
     // fala specjalna albo boss – nazwa nad zapowiedzią
     ctx.font = TDF(800, 11);
     const tw = ctx.measureText(th).width + 20;
     ctx.fillStyle = TDUI.card;
-    rr(8, y - 24, tw, 20, 10);
+    rr(x0, y - 24, tw, 20, 10);
     ctx.fill();
     ctx.fillStyle = TDUI.violetD;
-    ctx.fillText(th, 18, y - 13.5);
+    ctx.fillText(th, x0 + 10, y - 13.5);
     ctx.font = TDF(700, 12);
   }
   list.forEach(([t, c], i) => {
-    const x = 106 + (i % inRow) * step,
+    const x = x0 + 20 + (i % inRow) * step,
       ry = y + 28 * Math.floor(i / inRow),
       sc = TD_EN[t].boss ? 0.36 : t === "duch" ? 0.6 : 0.74;
     ctx.save();
@@ -440,7 +438,7 @@ function tdWavePreview(y) {
     ctx.fillText("×" + c, x + 14, ry + 16.5);
   });
   ctx.textBaseline = "alphabetic";
-  TDui.push({ x: 8, y: y - (th ? 24 : 0), w, h: 32 + 28 * (rows - 1) + (th ? 24 : 0), fn: () => (TD.prevOpen = false) });
+  TDui.push({ x: x0, y: y - (th ? 24 : 0), w, h: 32 + 28 * (rows - 1) + (th ? 24 : 0), fn: () => (TD.prevOpen = false) });
 }
 // Menu budowy wokół kręgu / wieży i panel z opisem nad dolnym paskiem
 function tdMenuDraw(f) {
@@ -466,7 +464,7 @@ function tdMenuDraw(f) {
     }
     ctx.save();
     ctx.translate(x, y);
-    ctx.globalAlpha = o.ok ? 1 : 0.5;
+    ctx.globalAlpha = o.ok ? 1 : 0.8; // za droga – lekko przygaszona, ale dobrze widoczna
     if (TD_TOWERS[o.id]) {
       ctx.scale(0.62, 0.62);
       tdTower({ k: o.id, x: 0, y: 14, lv: 0, anim: 0, cd: 1, stun: 0 });
