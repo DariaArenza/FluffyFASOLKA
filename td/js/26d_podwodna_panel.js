@@ -97,7 +97,7 @@ function tdPanelPos(m, w, h) {
   const top = 48,
     bot = VH - 50,
     clampY = (y) => Math.max(top, Math.min(bot - h, y));
-  if (m.kind === "swap") return [160, top]; // wymiana ◆: pod licznikiem energii
+  if (m.kind === "swap") return [UI_BAR.en - 14, top + 2]; // wymiana ◆: pod licznikiem energii
   const f = tdTf(),
     X = [f.mx + m.x * f.sc - 30, f.mx + m.x * f.sc + 30],
     Y = [f.my + m.y * f.sc - 50, f.my + m.y * f.sc + 16];
@@ -156,12 +156,7 @@ function tdInfoPanel(m, opt) {
     x0 = x + pad,
     ty = y + 18;
   // --- karta ---
-  ctx.fillStyle = TDUI.shadow;
-  rr(x, y + 3, w, h, 14);
-  ctx.fill();
-  ctx.fillStyle = TDUI.card;
-  rr(x, y, w, h, 14);
-  ctx.fill();
+  uiSlab(x, y, w, h, 14);
   // dotknięcie karty rozwija / zwija opis wieży (przycisk akcji, dodany niżej, ma pierwszeństwo)
   TDui.push({
     x,

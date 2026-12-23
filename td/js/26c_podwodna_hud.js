@@ -1,4 +1,4 @@
-// 26c_podwodna_hud.js — Podwodna twierdza, część 3: zasięg wieży, pociski, przygaszone boki, pierwszy plan, prądy i bąbelki (tdDynamic), przyciski i ikonki, HUD, zapowiedź fali, menu budowy, wybór mapy, ekran końca, główna funkcja drawTD
+// 26c_podwodna_hud.js — Podwodna twierdza, część 3: zasięg wieży, pociski, przygaszone boki, pierwszy plan, prądy i bąbelki (tdDynamic), menu budowy, główna funkcja drawTD (przyciski i ikony – 26f, paski i zapowiedź fali – 26g, ekrany – 26e)
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 // Zasięg wybranej wieży albo podpowiedź „tu postaw wieżę”
 function tdDrawRange() {
@@ -166,282 +166,6 @@ function tdKillBadge(w) {
 
 // ---------- interfejs ----------
 // Przycisk w stylu okien gry: jasny, zaokrąglony, z miękkim cieniem. o: {primary, off, on, fs}
-function tdBtn(x, y, w, h, label, fn, o) {
-  o = o || {};
-  const rad = Math.min(h / 2, 16),
-    fill = o.off ? "rgba(255,253,248,.55)" : o.primary ? TDUI.acc : o.violet ? TDUI.violet : o.on ? "#FFF1C2" : o.soft ? "#EDE5FA" : TDUI.card,
-    edge = o.off ? "rgba(67,63,122,.12)" : o.primary ? TDUI.accD : o.violet ? TDUI.violetD : TDUI.shadow;
-  ctx.fillStyle = edge;
-  rr(x, y + 2.5, w, h, rad);
-  ctx.fill();
-  ctx.fillStyle = fill;
-  rr(x, y, w, h, rad);
-  ctx.fill();
-  ctx.fillStyle = o.off ? TDUI.sub : o.primary || o.violet ? "#fff" : TDUI.text;
-  ctx.font = TDF(800, o.fs || 13);
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText(label, x + w / 2, y + h / 2 + 0.5);
-  ctx.textBaseline = "alphabetic";
-  if (!o.off && fn) TDui.push({ x, y, w, h, fn });
-}
-function tdIco(kind, x, y, s) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(s, s);
-  if (kind === "heart") {
-    ctx.fillStyle = "#FF8FB0";
-    ctx.beginPath();
-    ctx.moveTo(0, 6);
-    ctx.bezierCurveTo(-9, -1, -5, -8, 0, -3);
-    ctx.bezierCurveTo(5, -8, 9, -1, 0, 6);
-    ctx.fill();
-  } else if (kind === "coin") {
-    ctx.fillStyle = "#E3A52C";
-    circ(0, 0.8, 6.5);
-    ctx.fillStyle = TDC.gold;
-    circ(0, 0, 6.5);
-    ctx.fillStyle = "#FFE38A";
-    circ(0, 0, 3.6);
-    ctx.fillStyle = TDC.gold;
-    ctx.fillRect(-0.8, -2.5, 1.6, 5);
-  } else if (kind === "en") {
-    ctx.fillStyle = TDC.crysD;
-    ctx.beginPath();
-    ctx.moveTo(0, -7);
-    ctx.lineTo(-5, -1);
-    ctx.lineTo(0, 7);
-    ctx.fill();
-    ctx.fillStyle = TDC.crys;
-    ctx.beginPath();
-    ctx.moveTo(0, -7);
-    ctx.lineTo(5, -1);
-    ctx.lineTo(0, 7);
-    ctx.fill();
-  } else if (kind === "cloud") {
-    // chmurka – licznik fal na niebie
-    ctx.fillStyle = TDUI.violet;
-    circ(-3, 1, 4.2);
-    circ(2, -1.5, 5);
-    circ(5.5, 2, 3.4);
-    rr(-7, 1, 15, 5, 2.5);
-    ctx.fill();
-  } else if (kind === "wave") {
-    ctx.strokeStyle = TDUI.acc;
-    ctx.lineWidth = 2;
-    ctx.lineCap = "round";
-    for (const yy of [-3, 2]) {
-      ctx.beginPath();
-      ctx.moveTo(-6, yy);
-      ctx.quadraticCurveTo(-3, yy - 3, 0, yy);
-      ctx.quadraticCurveTo(3, yy + 3, 6, yy);
-      ctx.stroke();
-    }
-  }
-  ctx.restore();
-}
-// Licznik jak w HUD platformówki: jasna pigułka, ikona i ciemny tekst
-function tdChip(x, y, w, ico, txt) {
-  ctx.fillStyle = TDUI.chip;
-  rr(x, y, w, 30, 15);
-  ctx.fill();
-  tdIco(ico, x + 16, y + 15, 1);
-  ctx.fillStyle = C.ink;
-  ctx.font = TDF(700, 14);
-  ctx.textAlign = "left";
-  ctx.textBaseline = "middle";
-  ctx.fillText(txt, x + 29, y + 16);
-  ctx.textBaseline = "alphabetic";
-}
-function tdHUD() {
-  tdChip(10, 10, 62, "heart", String(TD.lives));
-  tdChip(78, 10, 76, "coin", String(TD.coins));
-  // licznik energii jest przyciskiem: „+” otwiera wymianę monet na ◆ (tdSwapEn w 25b)
-  tdChip(160, 10, 100, "en", TD.en + "/" + TD_EN_MAX);
-  tdMenuBtn(); // „Menu”: dźwięk, zasady, dane, wyjście (29d)
-  if (TD.mode === "build" || TD.mode === "wave") {
-    const can = TD.en < TD_EN_MAX && TD.coins >= tdSwapCost();
-    // mało ◆, a monet dużo – „+” delikatnie świeci, żeby było widać wymianę (przy „Mniej ruchu” bez pulsowania)
-    if (can && TD.en < 8 && TD.coins >= tdSwapCost() + 300) {
-      ctx.fillStyle = "rgba(190,160,255,.45)";
-      circ(244, 25, CALM ? 14 : 13 + 2.5 * Math.sin(T * 4));
-    }
-    ctx.fillStyle = can ? TDUI.violet : "rgba(120,110,160,.35)";
-    circ(244, 25, 10);
-    ctx.fillStyle = "#fff";
-    ctx.fillRect(239, 23.6, 10, 2.8);
-    ctx.fillRect(242.6, 20, 2.8, 10);
-    TDui.push({ x: 160, y: 6, w: 104, h: 38, fn: () => (TD.menu && TD.menu.kind === "swap" ? (TD.menu = null) : tdOpen("swap", 0, 0, null)) });
-  }
-  // pasek zdrowia bossa (Burzowy wieloryb), gdy jest na mapie
-  const boss = TD.enemies.find((e) => TD_EN[e.t].boss && e.hp > 0);
-  if (boss) {
-    // w wolnym miejscu górnego paska, między ◆ a „Menu” – nie zasłania mapy
-    const bx = 270,
-      bw = Math.min(VW - 106 - bx, 340),
-      by = 14;
-    ctx.fillStyle = TDUI.chip;
-    rr(bx, by, bw, 22, 11);
-    ctx.fill();
-    ctx.fillStyle = TDUI.text;
-    ctx.font = TDF(800, 11);
-    ctx.textAlign = "left";
-    ctx.textBaseline = "middle";
-    ctx.fillText(TD_EN[boss.t].n, bx + 10, by + 11.5, 100);
-    const tx = bx + 112,
-      tw = bw - 122;
-    ctx.fillStyle = "rgba(30,30,80,.25)";
-    rr(tx, by + 7, tw, 8, 4);
-    ctx.fill();
-    ctx.fillStyle = boss.hp / boss.max > 0.35 ? TDUI.violet : TDUI.warn;
-    rr(tx, by + 7, Math.max(8, (tw * boss.hp) / boss.max), 8, 4);
-    ctx.fill();
-    ctx.textBaseline = "alphabetic";
-  }
-  // dolny pasek
-  // dolny pasek – małe pigułki w rogach, środek mapy wolny (7.12.2026)
-  const y = VH - 42,
-    bob = CALM ? 0 : 1;
-  ctx.fillStyle = TDUI.chip;
-  rr(8, y, 116, 32, 16);
-  ctx.fill();
-  tdIco("cloud", 24, y + 16, 1);
-  ctx.textAlign = "left";
-  ctx.fillStyle = C.ink;
-  ctx.font = TDF(700, 12);
-  ctx.fillText(`Fala ${TD.wave}/${TD.L.waves}`, 36, y + 14);
-  ctx.fillStyle = TDUI.sub;
-  ctx.font = TDF(600, 9.5);
-  ctx.fillText(TD.mode === "wave" ? `wrogów: ${TD.enemies.length + TD.queue.length}` : "przerwa", 36, y + 26);
-  tdBtn(VW - 154, y, 40, 32, "x" + TD.speed, () => ((TD.speed = TD.speed === 1 ? 2 : TD.speed === 2 ? 4 : 1), tdSfx("fast")), { on: TD.speed > 1, fs: 12 });
-  if (TD.mode === "build") tdBtn(VW - 108, y - bob + bob * Math.sin(5 * T), 100, 32, "▶ Fala " + (TD.wave + 1), tdStartWave, { primary: 1, fs: 12 });
-  // w czasie fali: moc myszki (obłok zatrzymuje wszystkich wrogów, raz na falę)
-  else if (TD.mode === "wave" && TD.power) tdBtn(VW - 108, y - bob + 0.8 * bob * Math.sin(4 * T), 100, 32, "Obłok!", tdMousePower, { violet: 1, fs: 12 });
-  else tdBtn(VW - 108, y, 100, 32, TD.mode === "wave" ? "Obłok użyty" : "Trwa fala…", null, { off: 1, fs: 11 });
-  // zapowiedź następnej fali schowana pod okrągłym przyciskiem z lunetą (TD.prevOpen)
-  if (TD.mode === "build" && !TD.menu && TD.wave < TD.L.waves) tdWavePreviewBtn(y);
-  // komunikat w dymku, jak podpowiedzi w pozostałych biomach
-  if (TD.msg) {
-    const m = TD.msg;
-    ctx.globalAlpha = Math.max(0, Math.min(1, m.t / 0.3, (m.max - m.t) / 0.2 + 0.2));
-    ctx.font = TDF(700, 13);
-    // dymek omija kolumnę okrągłych przycisków po prawej (menu, pauza, restart, stwory)
-    const room = VW - 66,
-      w = Math.min(room, ctx.measureText(m.s).width + 32),
-      mx = 8 + (room - w) / 2;
-    ctx.fillStyle = TDUI.card;
-    const my = 48;
-    rr(mx, my, w, 30, 15);
-    ctx.fill();
-    ctx.fillStyle = TDUI.title;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText(m.s, mx + w / 2, my + 15.5, w - 22);
-    ctx.textBaseline = "alphabetic";
-    ctx.globalAlpha = 1;
-  }
-}
-function tdPreviewCalc() {
-  if (!TD.preview || TD.preview.w !== TD.wave) {
-    const n = {};
-    const wv = tdWave(TD.L, TD.wave);
-    for (const [t] of wv) n[t] = (n[t] || 0) + 1;
-    TD.preview = { w: TD.wave, th: wv.theme, n: wv.length, list: TD_EORD.filter((t) => n[t]).map((t) => [t, n[t]]) };
-  }
-}
-// Okrągły przycisk z lunetą nad licznikiem fali: dotknięcie pokazuje / chowa zapowiedź następnej fali.
-// Plakietka = ile stworów nadejdzie; czerwony „!” przy fali specjalnej albo bossie.
-function tdWavePreviewBtn(barY) {
-  tdPreviewCalc();
-  const r = 20,
-    cx = 8 + r,
-    cy = barY - 10 - r,
-    open = !!TD.prevOpen,
-    th = TD.preview.th;
-  ctx.fillStyle = TDUI.shadow;
-  circ(cx, cy + 2.5, r);
-  ctx.fillStyle = open ? TDUI.violet : TDUI.card;
-  circ(cx, cy, r);
-  // luneta
-  const ink = open ? "#fff" : TDUI.violetD;
-  ctx.save();
-  ctx.translate(cx, cy);
-  ctx.rotate(-0.5);
-  ctx.fillStyle = ink;
-  rr(-11, -4.5, 13, 9, 3);
-  ctx.fill();
-  rr(1, -6, 9, 12, 3);
-  ctx.fill();
-  ctx.fillStyle = open ? TDUI.violet : TDUI.card;
-  ell(10, 0, 1.8, 4);
-  ctx.restore();
-  ctx.strokeStyle = ink;
-  ctx.lineWidth = 2;
-  ctx.lineCap = "round";
-  ctx.beginPath();
-  ctx.moveTo(cx - 2, cy + 4);
-  ctx.lineTo(cx - 6, cy + 12);
-  ctx.moveTo(cx - 2, cy + 4);
-  ctx.lineTo(cx + 2, cy + 12);
-  ctx.stroke();
-  // plakietka z liczbą stworów
-  ctx.font = TDF(800, 10);
-  const s = String(TD.preview.n),
-    bw = Math.max(18, ctx.measureText(s).width + 10);
-  ctx.fillStyle = th ? "#FF6F8E" : TDUI.acc;
-  rr(cx + r - bw + 6, cy - r - 4, bw, 16, 8);
-  ctx.fill();
-  ctx.fillStyle = "#fff";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText(th ? "!" + s : s, cx + r - bw / 2 + 6, cy - r + 4.5);
-  ctx.textBaseline = "alphabetic";
-  TDui.push({ x: cx - r - 4, y: cy - r - 6, w: 2 * r + 8, h: 2 * r + 10, fn: () => ((TD.prevOpen = !TD.prevOpen), tdSfx("ready")) });
-  if (open) tdWavePreview(cx + r + 12, cy - 16);
-}
-// Zapowiedź następnej fali – mały dymek obok lunety: małe stworzenia i ich liczba (dotknięcie chowa)
-function tdWavePreview(x0, y) {
-  tdPreviewCalc();
-  // najwyżej 3 stwory w rzędzie; kolejne rzędy rosną w górę
-  const list = TD.preview.list,
-    rows = Math.ceil(list.length / 3),
-    inRow = Math.ceil(list.length / rows),
-    step = 50;
-  y -= 28 * (rows - 1);
-  ctx.font = TDF(700, 12);
-  const w = 12 + inRow * step;
-  ctx.fillStyle = TDUI.chip;
-  rr(x0, y, w, 32 + 28 * (rows - 1), 16);
-  ctx.fill();
-  ctx.textAlign = "left";
-  ctx.textBaseline = "middle";
-  const th = TD.preview.th;
-  if (th) {
-    // fala specjalna albo boss – nazwa nad zapowiedzią
-    ctx.font = TDF(800, 11);
-    const tw = ctx.measureText(th).width + 20;
-    ctx.fillStyle = TDUI.card;
-    rr(x0, y - 24, tw, 20, 10);
-    ctx.fill();
-    ctx.fillStyle = TDUI.violetD;
-    ctx.fillText(th, x0 + 10, y - 13.5);
-    ctx.font = TDF(700, 12);
-  }
-  list.forEach(([t, c], i) => {
-    const x = x0 + 20 + (i % inRow) * step,
-      ry = y + 28 * Math.floor(i / inRow),
-      sc = TD_EN[t].boss ? 0.36 : t === "duch" ? 0.6 : 0.74;
-    ctx.save();
-    ctx.translate(x, ry + 16);
-    ctx.scale(sc, sc);
-    tdEnemy({ t, x: 0, y: 0, off: 0, dir: 1, ph: 0, k: "", hp: 1, max: 1, slow: 0, hit: 0, icon: 1 });
-    ctx.restore();
-    ctx.fillStyle = C.ink;
-    ctx.fillText("×" + c, x + 14, ry + 16.5);
-  });
-  ctx.textBaseline = "alphabetic";
-  TDui.push({ x: x0, y: y - (th ? 24 : 0), w, h: 32 + 28 * (rows - 1) + (th ? 24 : 0), fn: () => (TD.prevOpen = false) });
-}
 // Menu budowy wokół kręgu / wieży i panel z opisem nad dolnym paskiem
 function tdMenuDraw(f) {
   const m = TD.menu;
@@ -453,24 +177,25 @@ function tdMenuDraw(f) {
     const x = f.mx + o.x * f.sc,
       y = f.my + o.y * f.sc,
       picked = i === m.pick;
-    ctx.fillStyle = TDUI.shadow;
-    circ(x, y + 2.5, 19);
-    ctx.fillStyle = picked ? "#FFE79A" : o.ok ? TDUI.card : "#E4DEF2";
-    circ(x, y, 19);
-    if (picked) {
-      ctx.strokeStyle = "#F7B84A";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(x, y, 19, 0, 6.283);
-      ctx.stroke();
-    }
+    ctx.fillStyle = UI.drop;
+    circ(x, y + 5, 20.5);
+    ctx.fillStyle = picked ? "#D9962E" : UI.edge;
+    circ(x, y + 3, 20);
+    ctx.fillStyle = picked ? "#FFE79A" : o.ok ? UI.face : "#E4DEF2";
+    circ(x, y, 20);
+    ctx.strokeStyle = picked ? "#F7B84A" : UI.line;
+    ctx.lineWidth = picked ? 2 : 1.4;
+    ctx.beginPath();
+    ctx.arc(x, y, 17.6, 0, 6.283);
+    ctx.stroke();
     ctx.save();
     ctx.translate(x, y);
     ctx.globalAlpha = o.ok ? 1 : 0.8; // za droga – lekko przygaszona, ale dobrze widoczna
     if (TD_TOWERS[o.id]) {
       ctx.scale(0.62, 0.62);
       tdTower({ k: o.id, x: 0, y: 14, lv: 0, anim: 0, cd: 1, stun: 0 });
-    } else {
+    } else if (o.ico === "✕") uiIco("close", 0, 0, 1, TDUI.text);
+    else {
       ctx.fillStyle = TDUI.text;
       ctx.font = TDF(800, 16);
       ctx.textAlign = "center";
@@ -481,11 +206,11 @@ function tdMenuDraw(f) {
     if (o.cost) {
       ctx.font = TDF(800, 10);
       ctx.textAlign = "center";
-      const w = Math.max(30, ctx.measureText(o.cost).width + 12);
-      ctx.fillStyle = TDUI.card;
-      rr(x - w / 2, y + 13, w, 14, 7);
+      const w = Math.max(30, ctx.measureText(o.cost).width + 14);
+      ctx.fillStyle = o.ok ? TDUI.violet : "#B9ACD2"; // za droga – szara cena
+      rr(x - w / 2, y + 13, w, 15, 7.5);
       ctx.fill();
-      ctx.fillStyle = o.ok ? TDUI.text : TDUI.warn;
+      ctx.fillStyle = "#fff";
       ctx.fillText(o.cost, x, y + 23.5);
     }
     TDui.push({ x: x - 21, y: y - 21, w: 42, h: 42, fn: () => tdPick(i) });

@@ -4,7 +4,7 @@
 // Zapis: jeden krok = ósemka; takt ma „n” kroków (6 = karuzela na 6/8, 8 = na cztery). Melodia: "nuta:ile kroków", „-” to pauza, „|” dzieli takty.
 // Układ utworu: A A2 B A2, potem 8 taktów samego akompaniamentu (oddech) i od nowa. Boss ma własne 8 taktów w molu.
 // e / be – długość kroku w sekundach (zwykle / boss); inst – instrument melodii (box – pozytywka, flet, kalimba, krople).
-const LBD_MENU_SONG = 2; // propozycja, czeka na wybór użytkowniczki
+const LBD_MENU_SONG = 2; // Nasionka na wietrze: spokojna kalimba na ekran wyboru
 const LBD_SONGS = [
   {
     name: "Wiatraczkowa karuzela",
@@ -20,7 +20,7 @@ const LBD_SONGS = [
       X: "E5:1 G5:1 B5:1 E6:2 B5:1|C6:2 B5:1 G5:3|A5:2 C6:1 E6:2 C6:1|B5:2 F#5:1 D#5:3|E5:1 G5:1 B5:1 E6:2 B5:1|D6:2 B5:1 G5:3|C6:2 B5:1 A5:2 E5:1|F#5:2 A5:1 D#6:3",
     },
   },
-  // --- propozycje do wyboru dla mapy 2 i menu (1–3), po wyborze usunąć niewybraną ---
+  // --- 1: mapa 2, 2: ekran wyboru map, 3: czeka na mapę 3 (użytkowniczce podobają się wszystkie, 23.12.2026) ---
   {
     name: "Taniec dmuchawców",
     inst: "flet",

@@ -121,6 +121,7 @@ function tdTap(x, y) {
   if (popupOpen) return;
   // pauza przez okienko opisu stworów (`45`): dotknięcie gry tylko zamyka okienko, niczego nie buduje
   if (tdInfoPaused()) return void tdInfoClose();
+  UI_PRESS = { x, y, t: T }; // wciśnięcie przycisku (tdBtn, 26f)
   // przyciski interfejsu – od narysowanego najpóźniej
   for (let i = TDui.length - 1; i >= 0; i--) {
     const b = TDui[i];

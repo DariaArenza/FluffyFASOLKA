@@ -122,14 +122,8 @@ function tdDataDraw() {
   ctx.fillStyle = "rgba(46,42,85,.45)";
   ctx.fillRect(0, 0, VW, VH);
   TDui.push({ x: 0, y: 0, w: VW, h: VH, fn: tdDataClose }, { x, y, w, h, fn: null });
-  ctx.fillStyle = TDUI.shadow;
-  rr(x, y + 4, w, h, 18);
-  ctx.fill();
-  ctx.fillStyle = "#FFFDF8";
-  rr(x, y, w, h, 18);
-  ctx.fill();
-  ["Stwory", "Wieże", "Jak liczyć"].forEach((s, i) => tdBtn(x + 14 + 94 * i, y + 10, 88, 28, s, () => ((D.tab = i), tdSfx("tap")), { violet: D.tab === i, fs: 12 }));
-  tdBtn(x + w - 46, y + 9, 34, 30, "✕", tdDataClose, { fs: 13 });
+  uiWindow(x, y, w, h, 46, "", "", tdDataClose);
+  ["Stwory", "Wieże", "Jak liczyć"].forEach((s, i) => tdBtn(x + 14 + 94 * i, y + 7, 88, 29, s, () => ((D.tab = i), tdSfx("tap")), { violet: D.tab !== i, fs: 12 }));
   if (D.tab === 2) return void tdDataCalcDraw(x, y, w);
   // lewa kolumna: obrazki do wyboru
   const list = D.tab ? TD_TORD : TD_EORD,

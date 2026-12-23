@@ -50,7 +50,7 @@ function tdDrawSelect() {
     done = TD_LEVELS.filter((_, i) => TDS.won[i]).length,
     nextI = TD_LEVELS.findIndex((_, i) => tdLvOpen(i) && !TDS.won[i]);
   stHeader("Podniebne Królestwo", `Fasolka strzeże kryształu · wygrane ${done}/${n}`, ST_TD, TDF);
-  tdBtn(10, 10, 84, 32, "◀ Fasolka", () => openMenu("start"), { fs: 12 }); // wyjście do menu Fasolki
+  tdBtn(8, 9, 98, 34, "Fasolka", () => openMenu("start"), { ico: "back", fs: 14 }); // wyjście do menu Fasolki
   ctx.fillStyle = TDUI.sub;
   ctx.font = TDF(600, 10);
   ctx.textAlign = "center";
@@ -99,19 +99,14 @@ function tdDrawEnd() {
     h = 232,
     x = (VW - w) / 2,
     y = Math.max(60, (VH - h) / 2 - 20);
-  ctx.fillStyle = TDUI.shadow;
-  rr(x, y + 4, w, h, 20);
-  ctx.fill();
-  ctx.fillStyle = TDUI.card;
-  rr(x, y, w, h, 20);
-  ctx.fill();
+  uiWindow(x, y, w, h, 46, "", "", null, R.win ? {} : { head: "#C9668A", deep: "#B4527A" });
   ctx.textAlign = "center";
-  ctx.fillStyle = R.win ? TDUI.accD : TDUI.warn;
+  ctx.fillStyle = "#fff";
   ctx.font = TDF(900, 20);
-  ctx.fillText(R.win ? "Kryształ obroniony!" : "Kryształ pękł…", VW / 2, y + 36);
+  ctx.fillText(R.win ? "Kryształ obroniony!" : "Kryształ pękł…", VW / 2, y + 30);
   ctx.fillStyle = TDUI.text;
   ctx.font = TDF(700, 13);
-  ctx.fillText(`${TD.L.name} · fale: ${R.cleared}/${TD.L.waves}`, VW / 2, y + 60);
+  ctx.fillText(`${TD.L.name} · fale: ${R.cleared}/${TD.L.waves}`, VW / 2, y + 70);
   let ly = y + 100;
   if (R.perf) {
     ctx.fillStyle = "#E3A52C";
@@ -142,11 +137,11 @@ function tdDrawEnd() {
     n = next ? 3 : 2,
     bw = (w - 24 - 8 * (n - 1)) / n;
   let bx = x + 12;
-  tdBtn(bx, by, bw, 38, "Jeszcze raz", () => tdStart(TD.lv), { violet: 1, fs: 12 });
+  tdBtn(bx, by, bw, 38, "Jeszcze raz", () => tdStart(TD.lv), { violet: 1, ico: next ? "" : "again", fs: 12 });
   bx += bw + 8;
-  tdBtn(bx, by, bw, 38, "Mapy", tdToSelect, { fs: 12 });
+  tdBtn(bx, by, bw, 38, "Mapy", tdToSelect, { soft: 1, ico: "map", fs: 12 });
   bx += bw + 8;
-  if (next) tdBtn(bx, by, bw, 38, "Dalej ▶", () => tdStart(TD.lv + 1), { primary: 1, fs: 12 });
+  if (next) tdBtn(bx, by, bw, 38, "Dalej", () => tdStart(TD.lv + 1), { primary: 1, ico: "play", fs: 12 });
   // powrót do menu Fasolki
-  tdBtn(x + 12, by + 46, w - 24, 36, "◀ Wróć do Fasolki", () => openMenu("start"), { fs: 13 });
+  tdBtn(x + 12, by + 46, w - 24, 36, "Wróć do Fasolki", () => openMenu("start"), { soft: 1, ico: "home", fs: 13 });
 }

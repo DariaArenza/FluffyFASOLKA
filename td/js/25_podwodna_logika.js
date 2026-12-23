@@ -191,6 +191,7 @@ function tdSpawn(type, mul) {
 function tdStartWave() {
   if (TD.mode !== "build") return;
   TD.wave += 1;
+  TD.autoT = undefined;
   TD.queue = tdWave(TD.L, TD.wave - 1);
   TD.queueT = TD.queue.length ? TD.queue[0][1] : 0;
   TD.mode = "wave";

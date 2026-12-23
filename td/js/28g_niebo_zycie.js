@@ -151,7 +151,7 @@ function tdCoinFly(x, y, n) {
 }
 function tdCoinFx(f) {
   if (!TD.flyC) return;
-  const tx = 93, // ikonka monety w liczniku (tdChip 78, 10 w tdHUD)
+  const tx = UI_BAR.coin, // ikonka monety w górnym pasku (26g)
     ty = 25;
   for (let i = TD.flyC.length - 1; i >= 0; i--) {
     const c = TD.flyC[i];

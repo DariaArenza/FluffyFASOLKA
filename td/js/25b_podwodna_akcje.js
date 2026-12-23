@@ -148,7 +148,7 @@ function updateTD(dt) {
     if (TD.speed > 1) rapTd("fast", dt);
     for (let i = 0; i < TD.speed && TD.mode === "wave"; i++) tdSim(dt);
   }
-  else if (TD.mode === "build") tdSim(dt);
+  else if (TD.mode === "build") tdSim(dt), tdAutoTick(dt); // fale ruszają same (26g)
   for (const p of TD.fx) {
     p.life -= dt;
     p.x += p.vx * dt;
