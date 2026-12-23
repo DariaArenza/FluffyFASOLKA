@@ -95,7 +95,7 @@ const TD_MAPA2 = (() => {
       // barwy zachodu słońca podmieniane w SKY (skyPal w 28); bg: "ogrod" – tło rysowane w kodzie (28n); niebo bez różu, żeby trawa się odcinała
       bg: "ogrod",
       seeds: 1, // nasionka płynące z wiatrem (dmDrift, 28m)
-      pal: { bgA: 1, sky1: "#A9A8E6", sky2: "#D3C6EE", sky3: "#FFE0B8", cloud: "#FFF6F0", cloudS: "#F6DCE6", cloudS2: "#E2CDEC", moss: "#EFA9C6", mossL: "#F9CBDD" },
+      pal: { bgA: 1, sky1: "#A9A8E6", sky2: "#D3C6EE", sky3: "#FFE0B8", cloud: "#FFF8EE", cloudS: "#E9E1F5", cloudS2: "#D3CBF0", moss: "#EFA9C6", mossL: "#F9CBDD" },
       blob: 1, // elipsy zlane w jeden naturalny brzeg (skyBlob, 28l)
       isles: [
         isle([[905, 222, 72, 30], [838, 240, 46, 34]]),
@@ -113,8 +113,6 @@ const TD_MAPA2 = (() => {
         isle([[270, 330, 34, 56]]),
         isle([[128, 474, 96, 34], [160, 418, 46, 30], [60, 480, 54, 28], [128, 384, 36, 22]]),
       ],
-      // dodatkowe łączki [x, y, rx, ry] tam, gdzie nie ma ozdób – żeby róż nie dominował (28l)
-      meadow: [[668, 330, 40, 14], [660, 432, 44, 16], [772, 175, 34, 26], [270, 330, 34, 34], [512, 352, 40, 24], [396, 40, 44, 18], [430, 285, 30, 10], [120, 400, 36, 14], [826, 392, 40, 18], [536, 440, 38, 14], [165, 222, 34, 9]],
       // sceny – litery jak na docs/ref_podniebne/plan_ozdob_mapy2.png; dyn: 1 – kołyszą się (dmDyn, 28m), L: 1 – przed drogą,
       // z: 1 – (razem z dyn) wysoka ozdoba przed drogą: może na nią nachodzić, stwory dalej od widza przechodzą za nią
       deco: [

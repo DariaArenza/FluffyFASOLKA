@@ -3,22 +3,22 @@
 // skyBgImg(L) – obraz tła mapy (28 i znaczek na karcie w 26c).
 const SKY_G = { w: 1000, h: 500, k: 1.8, cv: null };
 // wyspa w tle: x, y – środek trawy, w – połowa szerokości, fall – strużka wody [przesunięcie, długość], sd – kształt.
-// Nieregularny brzeg, gruba bryła ziemi zwężająca się w dół i kilka obłoków u spodu.
+// Nieregularny brzeg, gruba bryła ziemi zwężająca się w dół i puszysty obłok u spodu; bez różu, żeby tło nie zlewało się z mapą.
 function gdIsle(x, y, w, fall, fn, sd) {
-  const h = w * 0.2, D = w * 0.62, p = sd || x * 0.1,
+  const h = w * 0.2, D = w * 0.56, p = sd || x * 0.1,
     edge = (a) => 1 + 0.07 * Math.sin(3 * a + p) + 0.045 * Math.sin(5 * a + p * 2),
     top = (dy, k) => { ctx.beginPath(); for (let i = 0; i < 60; i++) { const a = (i / 60) * 6.283, q = edge(a) * (k || 1); ctx.lineTo(x + Math.cos(a) * w * q, y + dy + Math.sin(a) * h * q); } ctx.closePath(); },
     dep = (q) => D * Math.pow(Math.max(0, 1 - Math.abs(q)), 0.62) * (0.84 + 0.1 * Math.sin(q * 11 + p) + 0.07 * Math.sin(q * 23 + p * 3)),
     earth = (k, c, x0, x1) => { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(x + w * x0, y); for (let q = x0; q <= x1 + 0.001; q += 0.04) ctx.lineTo(x + q * w, y + h * 0.5 * Math.sqrt(Math.max(0, 1 - q * q)) + dep(q) * k); ctx.lineTo(x + w * x1, y); ctx.fill(); };
-  const puff = (q, dy, r) => { for (const [c, o, k] of [["#C3B7E8", 0.1, 1], ["#E6DAF3", 0, 0.94], ["#FFF4EC", -0.12, 0.8]]) { ctx.fillStyle = c; for (const [a, b, s] of [[-1.1, 0.25, 0.62], [0, 0, 1], [1.05, 0.2, 0.7], [1.8, 0.45, 0.4]]) circ(x + (q + a * r) * w, y + (dy + b * r + o * r) * w, s * k * r * w); } };
-  puff(-0.55, 0.5, 0.15); puff(0.5, 0.52, 0.16);
-  earth(1, "#8F7AA8", -0.96, 0.96);
-  earth(0.86, "#A48BB2", -0.96, 0.6);
-  earth(0.55, "#BC9FBC", -0.96, 0.96);
-  earth(0.27, "#D2B6C6", -0.96, 0.96);
+  const puff = (q, dy, r) => { for (const [c, o, k] of [["#C3B7E8", 0.1, 1], ["#E3DCF6", 0, 0.94], ["#F8F6FA", -0.12, 0.8]]) { ctx.fillStyle = c; for (const [a, b, s] of [[-1.1, 0.25, 0.62], [0, 0, 1], [1.05, 0.2, 0.7], [1.8, 0.45, 0.4]]) circ(x + (q + a * r) * w, y + (dy + b * r + o * r) * w, s * k * r * w); } };
+  puff(-0.6, 0.42, 0.17); puff(0.58, 0.44, 0.18); puff(0, 0.7, 0.2);
+  earth(1, "#8278AE", -0.96, 0.96);
+  earth(0.86, "#968ABD", -0.96, 0.6);
+  earth(0.55, "#AC9FCB", -0.96, 0.96);
+  earth(0.27, "#C6BBDC", -0.96, 0.96);
   // kamienie i szczeliny
-  for (let i = 0; i < 9; i++) { const q = -0.7 + i * 0.17, yy = y + h * 0.5 + dep(q) * (0.42 + 0.22 * Math.sin(i * 2.2)); ctx.fillStyle = "#CDB4CB"; ell(x + q * w, yy, w * 0.035, w * 0.021); ctx.fillStyle = "#8F7AA8"; ell(x + (q + 0.06) * w, yy + w * 0.03, w * 0.02, w * 0.011); }
-  puff(-0.22, 0.62, 0.12); puff(0.2, 0.7, 0.1);
+  for (let i = 0; i < 9; i++) { const q = -0.7 + i * 0.17, yy = y + h * 0.5 + dep(q) * (0.42 + 0.22 * Math.sin(i * 2.2)); ctx.fillStyle = "#C3B8DC"; ell(x + q * w, yy, w * 0.035, w * 0.021); ctx.fillStyle = "#8278AE"; ell(x + (q + 0.06) * w, yy + w * 0.03, w * 0.02, w * 0.011); }
+  puff(-0.5, 0.52, 0.16); puff(0.46, 0.54, 0.17); puff(-0.04, 0.68, 0.2);
   if (fall) {
     const fx = x + fall[0], g = ctx.createLinearGradient(0, y, 0, y + fall[1]);
     g.addColorStop(0, "rgba(196,226,250,1)");
@@ -37,7 +37,7 @@ function gdIsle(x, y, w, fall, fn, sd) {
   ctx.fillStyle = "#B4D0B0"; top(0); ctx.fill();
   ctx.save(); top(0); ctx.clip();
   ctx.fillStyle = "#CBE0C2"; ell(x - w * 0.35, y - h * 0.4, w * 0.5, h * 0.4); ell(x + w * 0.5, y + h * 0.35, w * 0.35, h * 0.3);
-  ctx.fillStyle = "#E9C3D3"; ell(x + w * 0.35, y - h * 0.35, w * 0.36, h * 0.3); ell(x - w * 0.45, y + h * 0.5, w * 0.4, h * 0.3);
+  ctx.fillStyle = "#DCE9CC"; ell(x + w * 0.35, y - h * 0.35, w * 0.36, h * 0.3); ell(x - w * 0.45, y + h * 0.5, w * 0.4, h * 0.3);
   ctx.restore();
   dmIn(x, y, 1, 0, fn);
 }
@@ -79,8 +79,8 @@ function gdDraw() {
   ctx.fillRect(0, -400, 1000, 1200);
   ctx.restore();
   // dalekie ławice w środku i małe wysepki na horyzoncie
-  gdBank(330, 330, 120, "#D9CCEE", "#F6E8E6", 0.5);
-  gdBank(640, 300, 150, "#D9CCEE", "#F9EBE2", 0.5);
+  gdBank(330, 330, 120, "#D9CCEE", "#F0EAF3", 0.5);
+  gdBank(640, 300, 150, "#D9CCEE", "#F6EEEA", 0.5);
   gdBank(480, 130, 90, "#CFC6F0", "#E6DDF4", 0.45);
   gdBank(760, 90, 80, "#CFC6F0", "#E6DDF4", 0.45);
 }
@@ -124,7 +124,7 @@ function skyGarden() {
     ctx.globalAlpha = 0.75;
     for (const [x, y, s, a] of [[212, 270, 0.8, -0.6], [178, 238, 0.6, -0.9], [285, 190, 0.6, -0.5], [716, 150, 0.7, -0.7], [690, 215, 0.5, -1], [820, 300, 0.7, -0.5], [150, 90, 0.7, -0.8]]) dmSeed(x, y, s, a);
     ctx.globalAlpha = 1;
-    gdSea(466, "#F1DFEA", 24, 3, "#FFE7BE");
+    gdSea(466, "#EAE2F5", 24, 3, "#FFE7BE");
     gdSea(488, "#FFF3EA", 22, 5, "#FFE9C6");
   });
   return SKY_G.cv;

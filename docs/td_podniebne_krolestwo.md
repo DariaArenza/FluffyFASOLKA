@@ -195,9 +195,9 @@ Mapa 1 (`24b`): trasa ok. 2830 px (wcześniej 2250) – balans fal do sprawdzeni
      - Dmuchawiec przy zwrotnicy (B): droga górą – stoi wysoko, dołem – kłania się; puszki lecą w stronę otwartej drogi.
      - Rozstawienie scen: `sky.deco` w `td/js/24d_niebo_mapa2.js` z literami scen.
      - `td/js/28n_niebo_tlo2.js`: tło `skyGarden` (`sky.bg: "ogrod"`), rysowane raz do pamięci; `skyBgImg(L)` wybiera tło mapy i obrazek na kartę wyboru.
-   - **Poprawki po ocenie (23.12.2026, lbd-0.9.10)** – uwagi użytkowniczki: „za dużo różu”, „duża powtarzalność”, platformy (zwłaszcza w tle) „jak dyski, bardzo cienkie”, „altana za mała, to budynek – stawiaj na brzegach, wtedy niczego nie zasłoni, naturalnie”.
-     - Trawa pudrowo-różowa, pod każdą sceną szałwiowa łączka (automatycznie pod ozdobami + `sky.meadow`), wysepki pod kręgi szałwiowe.
-     - Wyspy mają grubą warstwę ziemi (`skyEarth`, kolory `SKY_ST.oblok.earth`) i osobne obłoki pod spodem (`skyClouds2`, `skyPuff2`); wyspy w tle (`gdIsle`) nieregularne, z bryłą ziemi.
+   - **Poprawki po ocenie (23.12.2026, lbd-0.9.10–0.9.12)** – uwagi użytkowniczki: „za dużo różu”, „duża powtarzalność”, platformy (zwłaszcza w tle) „jak dyski, bardzo cienkie”, „altana za mała, to budynek – stawiaj na brzegach, wtedy niczego nie zasłoni, naturalnie”.
+     - **Doprecyzowanie:** „za dużo różu” dotyczyło TŁA; platformy z różową trawą na obłokach się podobają, tylko nie mogą być płaskie jak dysk. Dlatego: na mapie różowa trawa, łączki szałwiowe tylko pod ozdobami i na wysepkach kręgów; tło bez różu (szałwia, lila, krem).
+     - Wyspy mają warstwę ziemi (`skyEarth`, kolory `SKY_ST.oblok.earth`) i leżą na grubym obłoku z trzech rzędów kłębów (`skyClouds2`); wyspy w tle (`gdIsle`) nieregularne, z bryłą ziemi na obłokach.
      - Nowe ozdoby w `td/js/28o_niebo_ozdoby3.js`: drzewo, krzak, niebieskie dzwonki, koralowe maki, lampa z puchu, dzwonki wietrzne, głazy, koszyk na nasionkach. Mleczy jest mniej.
      - **Zasada:** budynki i drzewa w prawdziwej wielkości, na tylnym brzegu wyspy (na tle nieba) albo na własnym kawałku lądu za drogą. Altana stoi na cyplu dobudowanym na prawo od drogi. Ozdoba może trochę nachodzić na drogę, jeśli wynika to z perspektywy (stoi bliżej niż droga) – wtedy pole `z: 1`, a stwory przechodzą za nią (`dmTall`, 28m).
    - Dalej: ocena wyglądu → karta mapy, Zasady gry, końcowy balans.

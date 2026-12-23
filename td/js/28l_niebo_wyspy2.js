@@ -1,10 +1,10 @@
 // 28l_niebo_wyspy2.js — Little Bean Defense: style platform kolejnych map (pole st wyspy; jedna mapa = jeden styl) i gładki brzeg wysp
 // (skyBlob, pole sky.blob). Kształt i fakturę liczy skyIsles (28b); tdSkyIsle oddaje tu rysowanie wysp z polem st.
-//   oblok – mapa 2: pudrowo-różowa trawa z szałwiowymi łączkami pod ozdobami, gruba warstwa ziemi (skyEarth) na puszystym obłoku (23.12.2026)
+//   oblok – mapa 2: różowa trawa z szałwiowymi łączkami pod ozdobami, warstwa ziemi (skyEarth) na grubym, puszystym obłoku (23.12.2026)
 // Wysepki pod kręgi (G.small) mają szałwiową trawę, żeby odcinały się od różowych dużych wysp.
 const SKY_ST = {
   oblok: {
-    big: { g: "#EFC6D6", gL: "#F8DCE6", gM: "#E6B3C8", gD: "#CF93B0", dot: "#FFF6F9", m: "#BCD8B6", mL: "#D0E6C6" },
+    big: { g: "#F3ADCB", gL: "#FAC8DC", gM: "#EA9ABD", gD: "#D680AB", dot: "#FFF1F6", m: "#BCD8B6", mL: "#D0E6C6" },
     small: { g: "#B9D6B4", gL: "#CDE4C4", gM: "#A9C9A8", gD: "#8DB294", dot: "#FFF6F9", m: "#E9BFD0", mL: "#F3D3DF" },
     earth: ["#A98AA8", "#C3A3B4", "#D9BDC4", "#8F7296"], // ziemia: podstawa, warstwa, jasny pas pod trawą, cień
     cloud: ["#BDB0E6", "#DDCDF2", "#FFF4F2"], // od tyłu do przodu
@@ -27,7 +27,7 @@ function skyCurl2(x, y, r, dir, col, w) {
 }
 // Grubość ziemi pod brzegiem trawy w miejscu x: spokojnie nierówna, najgrubsza pośrodku
 function skyEarth(G, x) {
-  const w = G.x1 - G.x0, f = Math.max(0, Math.min(1, (x - G.x0) / w)), m = G.small ? 13 : Math.min(30, 17 + w * 0.07);
+  const w = G.x1 - G.x0, f = Math.max(0, Math.min(1, (x - G.x0) / w)), m = G.small ? 10 : Math.min(24, 16 + w * 0.04);
   return m * Math.pow(Math.sin(Math.PI * f), 0.42) * (0.86 + 0.09 * Math.sin(x * 0.13) + 0.07 * Math.sin(x * 0.29 + 1));
 }
 // obłoczek: x, y – środek, r – wielkość; trzy odcienie od tyłu do przodu
@@ -37,13 +37,25 @@ function skyPuff2(x, y, r, c) {
     for (const [a, b, s] of [[-1.85, 0.42, 0.45], [-1.05, 0.2, 0.72], [0, 0, 1], [1.1, 0.16, 0.76], [1.9, 0.42, 0.42]]) circ(x + a * r, y + (b + o) * r, s * k * r);
   });
 }
-// obłoki, na których leży wyspa: kilka osobnych kłębów, między nimi widać ziemię (back – rząd za wyspą, niżej i pomiędzy)
-function skyClouds2(G, c, back) {
-  const w = G.x1 - G.x0, n = G.small ? 1 : Math.max(2, Math.round(w / 78)), r = G.small ? 7.5 : 12.5;
-  for (let i = 0; i < n + (back ? 1 : 0); i++) {
-    const f = back ? (i + 0.45) / (n + 0.9) : (i + 0.5 + 0.12 * Math.sin(i * 2.6 + G.x0)) / n, x = G.x0 + w * Math.max(0.12, Math.min(0.88, f)), k = 0.85 + 0.2 * Math.sin(i * 1.9 + G.x1);
-    skyPuff2(x, skyBot(G, x) + skyEarth(G, x) + (back ? 5 : 1), r * k, back ? [c.cloud[0], c.cloud[0], c.cloud[1]] : c.cloud);
+// Obłok, na którym leży wyspa: trzy zlane warstwy kłębów różnej wielkości (duże co jakiś czas, między nimi małe), najgrubszy pośrodku.
+// Każda warstwa ma wspólny jaśniejszy wierzch, więc kłęby łączą się w jedną chmurę. i – 0 tył (przed ziemią), 1 środek, 2 przód
+function skyClouds2(G, c, i) {
+  const w = G.x1 - G.x0,
+    z = G.small ? 0.55 : Math.min(1.1, 0.68 + w / 420),
+    [r0, dy, ph] = [[19, 17, 0], [16.5, 13, 1], [12.5, 8, 2]][i],
+    r = r0 * z,
+    P = [];
+  for (let x = G.x0 + r * (0.6 + 0.3 * ph), n = ph * 2; x <= G.x1 - r * 0.55; n++) {
+    const k = 0.42 + 0.58 * Math.pow(Math.sin((Math.PI * (x - G.x0)) / w), 0.8),
+      v = [1, 0.35, 0.7, 0.1, 0.85, 0.45][n % 6], // duże i małe kłęby na przemian
+      q = r * k * (0.66 + 0.46 * v);
+    P.push([x, skyBot(G, x) + skyEarth(G, x) + z * k * (dy - 2 + 3 * v), q]);
+    x += Math.max(4, q * 1.12);
   }
+  ctx.fillStyle = ["#AFA2DD", "#CDBDEA", "#E6DAF4"][i];
+  for (const [x, y, q] of P) circ(x, y, q);
+  ctx.fillStyle = c.cloud[i];
+  for (const [x, y, q] of P) circ(x - q * 0.05, y - Math.max(1.6, q * 0.17), q * 0.95);
 }
 function skyEarthPath(G, k) {
   ctx.beginPath();
@@ -56,7 +68,7 @@ function tdSkyIsle2(G) {
   const st = SKY_ST[G.st],
     c = G.small ? st.small : st.big,
     E = st.earth;
-  skyClouds2(G, st, 1);
+  skyClouds2(G, st, 0);
   // ziemia: cień u dołu, podstawa, jaśniejsze warstwy pod trawą, kamyki
   for (const [k, col] of [[1, E[3]], [0.82, E[0]], [0.52, E[1]], [0.3, E[2]]]) {
     ctx.fillStyle = col;
@@ -71,7 +83,8 @@ function tdSkyIsle2(G) {
     ctx.fillStyle = E[3];
     ell(x + 9 * s, y - 3 * s, 1.6 * s, 1 * s);
   }
-  skyClouds2(G, st, 0);
+  skyClouds2(G, st, 1);
+  skyClouds2(G, st, 2);
   // trawa: gładki brzeg z miękką falbanką z przodu
   ctx.fillStyle = c.gD;
   skyGroupPath(G, 3);
