@@ -1,6 +1,6 @@
 // 24d_niebo_mapa2.js — Little Bean Defense, mapa 2 ze zwrotnicą (w budowie, krok 6 w docs/td_podniebne_krolestwo.md).
 // Ładuje się przed 24b (TD_LEVELS dokłada ją na końcu). Testerzy jej nie widzą: jest na liście tylko pod adresem td/index.html?mapa2.
-// Wygląd: wyspy na obłokach z różową trawą (28l), niebo o zachodzie; w budowie – brak obrazu tła i ozdób.
+// Wygląd: wyspy na obłokach z różową trawą (28l), niebo o zachodzie, tło w kodzie (28n), ozdoby-dmuchawce (28m, rozstawienie: sky.deco).
 // Dwie trasy: A – góra (krótsza, z wiatrem), B – dół (dłuższa). Wspólny początek do rozwidlenia i wspólny koniec od złączenia.
 const TD_TEST2 = /[?&]mapa2\b/.test(location.search);
 const TD_MAPA2 = (() => {
@@ -28,7 +28,7 @@ const TD_MAPA2 = (() => {
     w: 960,
     h: 540,
     look: "sky",
-    thumb: [0.14, 0.3, 0.42],
+    thumb: [0.113, 0.52, 0.45],
     diff: 2,
     waves: 20,
     hpMul: 1.4, // symulacja 23.12.2026: jedna droga ledwo wystarcza, mądre przestawianie zwrotnicy wygrywa
@@ -92,9 +92,10 @@ const TD_MAPA2 = (() => {
     ],
     sky: {
       st: "oblok", // jeden styl platform na całej mapie (SKY_ST w 28l), także wysepki pod kręgi
-      // barwy zachodu słońca podmieniane w SKY (skyPal w 28); bg: 0 – bez obrazu tła mapy 1, sam gradient (do czasu nowego tła)
-      bg: 0,
-      pal: { sky1: "#B9B4EA", sky2: "#F3CBD9", sky3: "#FFE3C2", cloud: "#FFF6F0", cloudS: "#F6DCE6", cloudS2: "#E2CDEC", moss: "#EFA9C6", mossL: "#F9CBDD" },
+      // barwy zachodu słońca podmieniane w SKY (skyPal w 28); bg: "ogrod" – tło rysowane w kodzie (28n); niebo bez różu, żeby trawa się odcinała
+      bg: "ogrod",
+      seeds: 1, // nasionka płynące z wiatrem (dmDrift, 28m)
+      pal: { bgA: 1, sky1: "#A9A8E6", sky2: "#D3C6EE", sky3: "#FFE0B8", cloud: "#FFF6F0", cloudS: "#F6DCE6", cloudS2: "#E2CDEC", moss: "#EFA9C6", mossL: "#F9CBDD" },
       blob: 1, // elipsy zlane w jeden naturalny brzeg (skyBlob, 28l)
       isles: [
         isle([[905, 222, 72, 30], [838, 240, 46, 34]]),
@@ -111,6 +112,55 @@ const TD_MAPA2 = (() => {
         isle([[350, 392, 38, 34], [312, 428, 52, 28], [272, 440, 38, 30]]),
         isle([[270, 330, 34, 56]]),
         isle([[128, 474, 96, 34], [160, 418, 46, 30], [60, 480, 54, 28], [128, 384, 36, 22]]),
+      ],
+      // sceny – litery jak na docs/ref_podniebne/plan_ozdob_mapy2.png; dyn: 1 – kołyszą się (dmDyn, 28m), L: 1 – przed drogą
+      deco: [
+        // A – portal: trawy pampasowe po bokach, złote mlecze z przodu
+        { t: "dmPampas", x: 884, y: 204, s: 0.5 },
+        { t: "dmPampas", x: 953, y: 206, s: 0.52 },
+        { t: "dmGold", x: 842, y: 221, s: 0.5 },
+        { t: "dmGold", x: 880, y: 246, s: 0.62, L: 1 },
+        { t: "dmGold", x: 912, y: 241, s: 0.48, L: 1 },
+        // B – zwrotnica: dmuchawiec pokazuje otwartą drogę
+        { t: "dmFork", x: 735, y: 262, s: 0.68, dyn: 1 },
+        // C – prawa górna: trzy dmuchawce za drogą
+        { t: "dmTrio", x: 652, y: 79, s: 0.62, dyn: 1 },
+        { t: "dmGold", x: 612, y: 80, s: 0.5 },
+        { t: "dmGold", x: 730, y: 88, s: 0.55 },
+        { t: "dmGold", x: 660, y: 123, s: 0.45, L: 1 },
+        // D – wiatr: zgięte dmuchawce za pasem
+        { t: "dmBent", x: 476, y: 133, s: 0.55, dyn: 1 },
+        { t: "dmBent", x: 526, y: 133, s: 0.72, dyn: 1 },
+        { t: "dmGold", x: 500, y: 178, s: 0.45, L: 1 },
+        // E – zawijas 1: olbrzymi dmuchawiec
+        { t: "dmGiant", x: 316, y: 129, s: 0.82, dyn: 1 },
+        { t: "dmGold", x: 452, y: 116, s: 0.55 },
+        // F – złączenie: zamknięte pąki i mlecze
+        { t: "dmBuds", x: 230, y: 178, s: 0.62 },
+        { t: "dmGold", x: 218, y: 242, s: 0.45, L: 1 },
+        // G – wodospad: trawy pampasowe i kamyki
+        { t: "dmPampas", x: 70, y: 262, s: 0.55, L: 1 },
+        // H – baza: dwa dmuchawce, mlecze przy łuku
+        { t: "dmTrio", x: 128, y: 450, s: 0.5, dyn: 1 },
+        { t: "dmOne", x: 194, y: 452, s: 0.55, dyn: 1 },
+        { t: "dmGold", x: 112, y: 500, s: 0.6, L: 1 },
+        { t: "dmGold", x: 152, y: 502, s: 0.5, L: 1 },
+        // I – zakręt schodów: mały dmuchawiec i mlecze
+        { t: "dmOne", x: 316, y: 412, s: 0.5, dyn: 1 },
+        { t: "dmGold", x: 298, y: 417, s: 0.5 },
+        { t: "dmGold", x: 262, y: 469, s: 0.55, L: 1 },
+        // J – środkowa: kremowy łuk z mleczami
+        { t: "dmArch", x: 360, y: 297, s: 0.52 },
+        { t: "dmGold", x: 484, y: 291, s: 0.55 },
+        // K – zawijas 2: w połowie zdmuchnięty olbrzym
+        { t: "dmBlown", x: 564, y: 446, s: 0.72, dyn: 1 },
+        { t: "dmGold", x: 726, y: 446, s: 0.6 },
+        { t: "dmGold", x: 630, y: 494, s: 0.5, L: 1 },
+        // L – prawa dolna: altana z kopułą z puchu
+        { t: "dmGazebo", x: 797, y: 446, s: 0.5 },
+        { t: "dmGold", x: 800, y: 494, s: 0.55, L: 1 },
+        // M – wysepka na obłoku
+        { t: "dmIsle", x: 652, y: 268, s: 0.68, dyn: 1 },
       ],
     },
     seed: 23,

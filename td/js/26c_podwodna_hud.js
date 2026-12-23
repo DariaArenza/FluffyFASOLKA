@@ -508,17 +508,18 @@ function tdWrap(text, maxW) {
 // Znaczek mapy na karcie wyboru: wycinek obrazu tła mapy (SKY_BGI z 28) w kółku.
 // Pole thumb mapy: [środek x, środek y, bok kwadratu] jako ułamki szerokości / wysokości obrazu.
 function tdLevelEmblem(i, x, y) {
-  ctx.fillStyle = SKY.sky2;
+  const Lm = TD_LEVELS[i],
+    im = skyBgImg(Lm); // 28n
+  ctx.fillStyle = (Lm.sky.pal && Lm.sky.pal.sky2) || SKY.sky2;
   circ(x, y, 30);
-  const im = SKY_BGI;
-  if (!(im.complete && im.naturalWidth)) return;
+  if (!im) return;
   ctx.save();
   ctx.beginPath();
   ctx.arc(x, y, 30, 0, 6.283);
   ctx.clip();
   const [cx, cy, sz] = (TD_LEVELS[i] && TD_LEVELS[i].thumb) || [0.5, 0.5, 1],
-    iw = im.naturalWidth,
-    ih = im.naturalHeight,
+    iw = im.naturalWidth || im.width,
+    ih = im.naturalHeight || im.height,
     s = sz * ih;
   ctx.drawImage(im, cx * iw - s / 2, cy * ih - s / 2, s, s, x - 30, y - 30, 60, 60);
   ctx.restore();

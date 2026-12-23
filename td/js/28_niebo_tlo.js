@@ -101,15 +101,16 @@ function tdSkyBG(f) {
     // położenie kamery 0…1 w poziomie i pionie
     px = on && TD_W > VW ? Math.max(0, Math.min(1, cx / (TD_W - VW))) : 0.5,
     py = on ? Math.max(0, Math.min(1, (cy + TD_CAM_T) / Math.max(1, TD_H + TD_CAM_T + TD_CAM_B - VH))) : 0.5;
-  if (SKY_BGI.complete && SKY_BGI.naturalWidth && !(on && TD.L.sky.bg === 0)) {
-    const iw = SKY_BGI.naturalWidth,
-      ih = SKY_BGI.naturalHeight,
+  const im = skyBgImg(TD.L); // mapa 2 ma tło rysowane w kodzie (28n)
+  if (im) {
+    const iw = im.naturalWidth || im.width,
+      ih = im.naturalHeight || im.height,
       k = Math.max((VW * 1.18) / iw, (VH * 1.12) / ih), // zapas na paralaksę
       w = iw * k,
       h = ih * k;
     // obraz tła na 70% krycia (7.12.2026, wybór użytkowniczki) – przez niebo prześwituje, tło cofa się, a mapa wychodzi do przodu
     ctx.globalAlpha = SKY.bgA;
-    ctx.drawImage(SKY_BGI, -(w - VW) * px, -(h - VH) * py, w, h);
+    ctx.drawImage(im, -(w - VW) * px, -(h - VH) * py, w, h);
     ctx.globalAlpha = 1;
   }
   const drift = CALM ? 0 : 5 * T;
