@@ -96,3 +96,10 @@ function skyLoopHole(P, h, R, k, side) {
     v = k + R * Math.SQRT2;
   return [Math.round(P[0] + u * h[0] + v * nn[0]), Math.round(P[1] + u * h[1] + v * nn[1])];
 }
+// potok: zamiast prostego odcinka łagodny łuk w lewo i w prawo (prawie ta sama długość)
+function tpWygnij(P) {
+  const i = P.findIndex((p, n) => n && p[2] === "b" && Math.abs(p[1] - P[n - 1][1]) > 60), [x0, y0] = P[i - 1], y1 = P[i][1], Q = [];
+  for (let n = 1; n < 24; n++) { const u = n / 24; Q.push([Math.round(10 * (x0 - 11 * Math.sin(2 * Math.PI * u) * Math.sin(Math.PI * u))) / 10, Math.round(10 * (y0 + (y1 - y0) * u)) / 10, "b"]); }
+  P.splice(i, 0, ...Q);
+  return P;
+}

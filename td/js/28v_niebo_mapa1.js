@@ -1,6 +1,6 @@
 // 28v_niebo_mapa1.js — Little Bean Defense, nowa mapa 1 „Wietrzna łąka” (stara nazywała się „Podniebne wyspy”) w widoku 3/4 (jedno duże pole, styl laka – zieleń pierwotnej mapy 1): układ, trasa, kręgi.
 // Mapa domyślna od lbd-0.9.29. Stara mapa 1 (24b) jest ukryta, nie skasowana: działa pod adresem td/index.html?stara1.
-// Opis pól układu – w 28q (TP_M2); zasady wyglądu – docs/zasady_grafiki_map.md. Fale i monety jak w starej mapie, zdrowie stworów (hpMul) własne.
+// Opis pól układu – w 24d (TP_M2); zasady wyglądu – docs/zasady_grafiki_map.md. Fale i monety jak w starej mapie, zdrowie stworów (hpMul) własne.
 const TP_M1 = {
   rim: [[-70, 330], [-70, 200], [-20, 92], [10, 40], [56, 16], [150, 14], [290, 4], [430, 16], [580, 6], [720, 16], [830, 8], [930, 16], [986, 40], [1012, 100], [1032, 210], [1026, 330], [1010, 400], [1014, 470], [966, 530], [840, 538], [690, 532], [540, 542], [400, 536], [240, 546], [100, 542], [-70, 552]],
   kask: [106, 203, 796, 146],

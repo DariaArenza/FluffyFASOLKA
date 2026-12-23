@@ -1,5 +1,5 @@
-// 28m_niebo_ozdoby2.js — Little Bean Defense, mapa 2 „Ogród dmuchawców”: rysunki ozdób (paleta DM, funkcje dm…), rodzaje „dm…” w SKY_DECO (28f)
-// i ich ruch (dmDyn – z skyDecoDyn w 28f): łodygi kołyszą się, dmuchawiec przy zwrotnicy pochyla się w stronę otwartej drogi, nasionka płyną z wiatrem.
+// 28m_niebo_ozdoby2.js — Little Bean Defense, mapa 2 „Ogród dmuchawców”: dmuchawce i trawy (paleta DM, funkcje dm…), rodzaje „dm…” w SKY_DECO (28f),
+// obrazki zapamiętane raz (dmSprite) i nasionka płynące z wiatrem (dmDrift).
 // Jednostka = piksel gry przy s = 1; (0,0) ozdoby = punkt na ziemi. Podgląd zestawu: docs/ref_podniebne/zestaw_ozdob_mapy2.png.
 const DM = {
   puff: "#FFF6EA", puffL: "#FFFFFF", puffM: "#F6E6E6", puffD: "#CDB9E6", puffDD: "#AF98D6",
@@ -90,14 +90,6 @@ function dmHead(x, y, r, o) {
 function dmCalyx(x, y, a, s) {
   dmIn(x, y, s, a, () => { for (const [u, c] of [[-0.75, DM.stemL], [0.75, DM.stemD], [-0.3, DM.stemL], [0.3, DM.stem]]) dmIn(0, 0, 1, u, () => { ctx.fillStyle = c; ell(0, 3.4, 1.3, 3.8); }); });
 }
-// cały dmuchawiec: czubek (hx, hy) względem ziemi, promień r, wygięcie b
-function dmClock(x, y, hx, hy, r, b, o) {
-  const w = Math.max(1.8, r * 0.13), ang = Math.atan2(-hy, hx - (x - x + b));
-  dmStem([x, y, x + b, y + hy * 0.5, x + hx, y + hy], w);
-  const a = Math.atan2(hx - b, -hy * 0.5);
-  dmHead(x + hx, y + hy, r, o);
-  return a;
-}
 // nasionko w locie: a – pochylenie
 function dmSeed(x, y, s, a) {
   dmIn(x, y, s, a, () => {
@@ -186,81 +178,14 @@ function dmArch(x, y, s) {
     dmGoldClump(-30, 1, 0.55); dmGoldClump(31, 1, 0.68);
   });
 }
-// kopuła altany: gładka, puszysta półkula z miękkim brzegiem i kilkunastoma dużymi parasolikami (bez gęstej kreski)
-function dmDome(x, y, r) {
-  ctx.save();
-  ctx.beginPath(); ctx.rect(x - r * 1.2, y - r * 1.3, r * 2.4, r * 1.3); ctx.clip();
-  const rim = (c, k, dx, dy) => { ctx.fillStyle = c; circ(x + dx, y + dy, r * k); for (let i = 0; i <= 14; i++) { const a = Math.PI + (i / 14) * Math.PI; circ(x + dx + Math.cos(a) * r * k, y + dy + Math.sin(a) * r * k, r * 0.085); } };
-  rim(DM.puffDD, 0.93, 0.8, 0);
-  rim(DM.puffD, 0.91, -0.6, 0.4);
-  ctx.beginPath(); ctx.arc(x, y, r * 0.97, 0, 7); ctx.clip();
-  ctx.fillStyle = DM.puffM; circ(x - r * 0.14, y - r * 0.02, r * 0.84);
-  ctx.fillStyle = DM.puff; circ(x - r * 0.26, y - r * 0.08, r * 0.66);
-  for (const [a, k] of [[-0.25, 0.86], [-0.62, 0.86], [-1, 0.86], [-1.38, 0.86], [-1.76, 0.86], [-2.14, 0.86], [-2.52, 0.86], [-2.9, 0.86], [-0.42, 0.55], [-1, 0.55], [-1.57, 0.55], [-2.14, 0.55], [-2.72, 0.55], [-0.9, 0.22], [-2.24, 0.22]]) {
-    const px = x + Math.cos(a) * r * k, py = y + Math.sin(a) * r * k - r * 0.04;
-    ctx.strokeStyle = "rgba(160,136,204,.6)"; ctx.lineWidth = 0.7; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px - Math.cos(a) * r * 0.2, py - Math.sin(a) * r * 0.2); ctx.stroke();
-    dmTuft(px + 0.5, py + 0.8, a, k * 0.6, r * 0.155, DM.puffDD, 1.2);
-    dmTuft(px, py, a, k * 0.6, r * 0.15, DM.puffL, 1.1);
-  }
-  ctx.restore();
-}
-function dmGazebo(x, y, s) {
-  dmIn(x, y, s, 0, () => {
-    for (const [w, h, yy] of [[88, 5, -5], [78, 5, -10]]) { dmRect(-w / 2, yy, w, h + 0.6, 2, DM.stDD); dmRect(-w / 2, yy, w, h * 0.6, 2, DM.st); dmRect(-w / 2 + 2, yy, w * 0.5, 1.2, 0.6, DM.stL); }
-    ctx.fillStyle = "#B4A8DA"; ctx.fillRect(-31, -47, 62, 37); ctx.fillStyle = "#C9BEE6"; ctx.beginPath(); ctx.arc(0, -28, 14, Math.PI, 0); ctx.lineTo(14, -10); ctx.lineTo(-14, -10); ctx.fill();
-    for (const q of [-17, 17]) dmPillar(q, -46, -10, 4.6);
-    dmGold(0, -15, 5.4, 0.7, 0); dmLeaf(-2, -11.5, 3.3, 9, 2.6, 0, 1); dmLeaf(2, -11.5, -0.15, 9, 2.6, 0, 1);
-    for (const q of [-32, 32, -10.5, 10.5]) { dmPillar(q, -47, -10, 6.4); dmRect(q - 5, -13, 10, 3.6, 1.2, DM.stD); dmRect(q - 5, -13.4, 10, 2.4, 1, DM.stL); dmRect(q - 5, -47.5, 10, 3.6, 1.2, DM.stD); dmRect(q - 5, -48, 10, 2.4, 1, DM.stL); }
-    dmRect(-41, -57, 82, 10, 2, DM.stDD); dmRect(-41, -57, 82, 7.4, 2, DM.st); ctx.fillStyle = DM.stD; for (let q = -36; q < 38; q += 6) ctx.fillRect(q, -50.6, 3, 2.4);
-    dmDome(0, -57, 39);
-    dmRect(-42, -60, 84, 4.6, 2.2, DM.goldD); dmRect(-42, -60, 84, 3.2, 1.6, DM.gold); dmRect(-39, -59.6, 42, 1.1, 0.5, DM.goldLL);
-    dmRect(-1.4, -105, 2.8, 11, 1, DM.gold); ctx.fillStyle = DM.goldD; circ(0.3, -95.6, 3.6); ctx.fillStyle = DM.goldL; circ(-0.2, -96, 3); dmSeed(0, -110, 0.72, 0);
-    dmGoldClump(-42, 1, 0.5); dmGoldClump(43, 1, 0.42);
-  });
-}
-function dmIsle(x, y, s) {
-  dmIn(x, y, s, 0, () => {
-    const cl = SKY_ST.oblok.cloud, E = SKY_ST.oblok.earth, c = SKY_ST.oblok.small;
-    for (const [k, col] of [[1, E[3]], [0.84, E[0]], [0.56, E[1]], [0.34, E[2]]]) {
-      ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(-46, 0);
-      for (let q = -46; q <= 46; q += 2) ctx.lineTo(q, 9 * Math.sqrt(1 - (q / 47) ** 2) + k * 24 * Math.pow(1 - Math.abs(q) / 47, 0.6) * (0.88 + 0.12 * Math.sin(q * 0.31)));
-      ctx.lineTo(46, 0); ctx.fill();
-    }
-    ctx.fillStyle = E[2]; ell(-14, 20, 3.4, 2); ell(-8, 22, 2, 1.3); ell(17, 18, 3, 1.8);
-    skyPuff2(-20, 28, 7.5, cl); skyPuff2(18, 30, 7, cl);
-    ctx.fillStyle = c.gD; ell(0, 1.6, 47, 11.5); for (let q = -43; q <= 43; q += 6.2) circ(q, 1.8 + 11 * Math.sqrt(1 - (q / 47) ** 2), 2.7);
-    ctx.fillStyle = c.g; ell(0, -1, 47, 11.5); ctx.fillStyle = c.gL; ell(-16, -5, 19, 4.4); ctx.fillStyle = c.gM; ell(21, 3, 17, 3.6);
-    ctx.fillStyle = "#FFF1F6"; for (const [a, b] of [[-34, 0], [-22, 5], [8, 6], [32, -3], [14, -8], [-6, -9]]) circ(a, b, 0.9);
-    dmStem([0, -1, 5, -30, -2, -58], 3); dmRosette(0, -1, 0.72); dmHead(-2, -60, 20);
-    dmStem([15, 1, 17, -12, 21, -27], 2); dmHead(21, -28, 9.5); dmRosette(15, 1, 0.42);
-    dmGoldClump(-24, 2, 0.55);
-  });
-}
 // rodzaje ozdób do pola sky.deco (t: "dm…")
 Object.assign(SKY_DECO, {
-  dmTrio: (v) => {
-    // v = 1: inny układ – wysoki z prawej, średni przytulony niżej, z lewej pąk
-    if (v) { dmStem([5, 0, 20, -44, 13, -84], 3); dmStem([-3, 0, -12, -24, -15, -44], 2.7); dmHead(13, -86, 20); dmHead(-16, -46, 16); dmBud(-6, 0, -34, -22, 0.95, 1); dmBud(8, 0, 31, -34, 1, 2); dmRosette(1, 1, 1.05); return; }
-    dmStem([2, 0, 6, -40, 1, -76], 3); dmStem([-7, 0, -18, -26, -31, -47], 2.7); dmStem([10, 0, 21, -18, 31, -33], 2.4); dmHead(1, -78, 21); dmHead(-32, -48, 17); dmHead(32, -34, 13); dmRosette(1, 1, 1.05); },
-  dmBent: () => { for (const [a, hx, hy, r, w] of [[34, -13, -29, 10, 2], [14, -19, -40, 13, 2.4], [-8, -25, -31, 11.5, 2.2]]) { dmStem([a, 0, a + 9, hy * 1.02, a + hx, hy], w); dmHead(a + hx, hy, r); } dmLeaf(32, 0, Math.PI + 0.5, 20, 4.4, 5, 1); dmLeaf(12, 0, Math.PI + 0.45, 22, 4.6, 5); dmLeaf(-10, 0, Math.PI + 0.35, 21, 4.4, 4); dmLeaf(36, 0, Math.PI + 0.15, 18, 4, 1); dmLeaf(14, 0, Math.PI + 0.1, 19, 4, 1, 1); dmLeaf(-8, 0, Math.PI + 0.05, 18, 4, 1, 1); },
-  dmGiant: () => { dmStem([6, 0, 14, -30, -6, -64], 5); dmRosette(6, 0, 1.15); dmHead(-7, -72, 35); dmIn(-17, 3, 0.62, 0, dmBells); dmIn(26, 3, 0.52, 0, dmBells); },
-  dmBuds: () => { dmRosette(0, 0, 1.15); dmBud(1, 0, 3, -52, 1.15, 2.4); dmBud(-3, 0, -19, -40, 1.05, 0.6); dmBud(4, 0, 23, -36, 1, 1.2); dmBud(-5, 0, -33, -21, 0.85, 0); dmGoldStem(3, 0, 10, -22, 8, 0.75, 0.1); dmGoldStem(-2, 0, -11, -17, 7, 0.7, -0.15); dmBud(6, 0, 34, -17, 0.75, 0.4); dmLeaf(5, 1, 0.02, 22, 4.8, 2); dmLeaf(-5, 1, Math.PI, 22, 4.8, -2); },
   dmPampas: () => dmPampas(0, 0, 1),
-  dmBlown: () => { dmStem([14, 0, 21, -30, 13, -64], 4.8); dmRosette(14, 0, 1.1); dmHead(13, -70, 33, { wedge: [-1.95, 1.75], gone: (a) => { const c = Math.atan2(Math.sin(a), Math.cos(a)); return c < -1.95 || c > 1.75; } }); },
-  dmGold: () => dmGoldClump(0, 0, 1),
   dmArch: () => dmArch(0, 0, 1),
-  dmGazebo: () => dmGazebo(0, 0, 1),
-  dmIsle: () => dmIsle(0, 0, 1),
   dmOne: () => { dmStem([0, 0, 6, -30, -2, -54], 3); dmRosette(0, 0, 0.85); dmHead(-2, -56, 21); }, // pojedynczy
 });
 // cień na trawie: połowa szerokości podstawy (bez wpisu – bez cienia)
-const DM_SH = { dmTrio: 24, dmBent: 38, dmGiant: 34, dmBuds: 22, dmPampas: 24, dmBlown: 22, dmGold: 18, dmArch: 44, dmGazebo: 50, dmOne: 17, dmFork: 20 };
-function dmShadow(it) {
-  const w = DM_SH[it.t] * (it.s || 1);
-  if (!w) return;
-  ctx.fillStyle = "rgba(120,40,110,.26)";
-  ell(it.x + (it.t === "dmBlown" ? 12 * it.s : 0) + w * 0.08, it.y + 1.5, w, Math.max(2, w * 0.17));
-}
+const DM_SH = { dmOne: 17 }; // ozdoby oz… dopisują swoje w 28s i 28w
 // Obrazek ozdoby zapamiętany raz (puch ma setki kresek – nie rysujemy ich co klatkę); draw – funkcja rysująca wokół (0,0), box – [x0, y0, x1, y1]
 const DM_SPR = new Map();
 function dmSprite(key, s, box, draw) {
@@ -282,45 +207,8 @@ function dmSprite(key, s, box, draw) {
 }
 const dmSeedSpr = (x, y, s, a, al) => { ctx.save(); ctx.globalAlpha = al; ctx.translate(x, y); ctx.rotate(a); ctx.scale(s, s); dmSprite("seed", s, [-11, -9, 11, 17], () => dmSeed(0, 0, 1, 0)); ctx.restore(); };
 // Dmuchawiec przy zwrotnicy (B): droga górą – stoi prosto i wysoko, dołem – kłania się w dół; nasionka lecą w stronę otwartej drogi
-let dmLeanK = 1;
-function dmForkDyn(it, t) {
-  const to = TD.sw ? 0 : 1, s = it.s || 1;
-  dmLeanK = CALM ? to : dmLeanK + (to - dmLeanK) * 0.06;
-  const k = dmLeanK, w = CALM ? 0 : 1.2 * Math.sin(1.1 * t);
-  // nasionka: wzdłuż otwartej drogi
-  const hx = -5 - 21 * (1 - k) + w, hy = -80 + 62 * (1 - k);
-  dmIn(it.x, it.y, s, 0, () => {
-    dmStem([0, 0, 9 - 14 * (1 - k), -46 - 22 * (1 - k), hx, hy], 3.2);
-    dmRosette(0, 0, 0.85);
-  });
-  ctx.save(); ctx.translate(it.x + hx * s, it.y + hy * s); ctx.scale(s, s);
-  dmSprite("head22", s, [-27, -27, 27, 27], () => dmHead(0, 0, 22));
-  ctx.restore();
-  const d = to ? -1 : 1;
-  for (let i = 0; i < 5; i++) {
-    const p = CALM ? (i + 1) / 6 : (0.13 * t + i / 5) % 1;
-    dmSeedSpr(it.x + hx * s + 34 * p + 5 * Math.sin(2 * t + i * 2), it.y + hy * s + d * (12 + 82 * p), 0.42, d < 0 ? 0.3 : 2.6, Math.min(1, 6 * p, 3 * (1 - p)));
-  }
-}
-// Pola obrazka ruchomych rodzajów
-const DM_BOX = { dmTrio: [-56, -106, 52, 12], dmBent: [-54, -62, 60, 12], dmGiant: [-52, -116, 56, 14], dmBlown: [-32, -112, 58, 14], dmOne: [-34, -84, 32, 12], dmPampas: [-68, -112, 68, 10], dmBuds: [-52, -80, 54, 12], dmIsle: [-58, -90, 58, 46] };
-function dmDyn(it, t) {
-  if (it.t === "dmFork") return dmForkDyn(it, t);
-  const s = it.s || 1, ph = it.x * 0.031 + it.y * 0.017, isle = it.t === "dmIsle" || it.t === "dmBasket", // unoszą się
-    // przechył rośnie z wysokością (nasada stoi); zgięte wiatrem drżą szybciej
-    sh = CALM || isle || it.t === "dmLamp" ? 0 : it.t === "dmBent" ? 0.05 * Math.sin(2.6 * t + ph) + 0.02 * Math.sin(5.3 * t + ph) : 0.035 * Math.sin(1.05 * t + ph);
-  ctx.save();
-  ctx.translate(it.x, it.y + (isle && !CALM ? 2 * Math.sin(0.8 * t + ph) : 0));
-  ctx.transform(it.m ? -s : s, 0, sh * s, s, 0, 0);
-  dmSprite(it.t + (it.v || ""), s, DM_BOX[it.t], () => SKY_DECO[it.t](it.v || 0));
-  ctx.restore();
-  if (it.t !== "dmBlown") return;
-  // K: puch odlatuje ze zdmuchniętej połowy
-  for (let i = 0; i < 6; i++) {
-    const p = CALM ? (i + 0.6) / 6.5 : (0.09 * t + i / 6) % 1;
-    dmSeedSpr(it.x + s * (4 - 62 * p), it.y + s * (-74 + ((i * 29) % 44) - 22 - 16 * p) + 3 * Math.sin(1.7 * t + i), 0.36 + 0.05 * (i % 3), -0.6 - 0.35 * p, Math.min(1, 8 * p, 3 * (1 - p)));
-  }
-}
+// Pola obrazka ruchomych rodzajów (28u)
+const DM_BOX = { dmOne: [-34, -84, 32, 12] };
 // Nasionka nad całą mapą, gęściej nad pasem wiatru (D); płyną w lewo, przy CALM stoją
 function dmDrift(t) {
   const span = TD_W + 80;
@@ -332,9 +220,4 @@ function dmDrift(t) {
     const p = CALM ? i / 6 : (0.16 * t + i / 6) % 1;
     dmSeedSpr(562 - 130 * p, 126 + ((i * 7) % 16) + 4 * Math.sin(2 * t + i * 1.9), 0.38, -1.15, Math.min(1, 6 * p, 5 * (1 - p)));
   }
-}
-// wysokie ozdoby (z: 1) do wspólnej kolejki z wieżami i stworami (tdDynamic, 26c) – kto stoi niżej na ekranie, zasłania tego za nim
-function dmTall() {
-  const t = CALM ? 0 : T;
-  return ((TD.L.sky && TD.L.sky.deco) || []).filter((it) => it.z).map((it) => ({ y: it.y, draw: () => dmDyn(it, t) }));
 }

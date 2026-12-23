@@ -43,7 +43,6 @@ function skyRoadOf(P) {
 // Czy punkt leży na wierzchu kształtu wyspy (bez marginesu)
 function skyOnShape(sh, x, y) {
   if (sh[0] === "e") return ((x - sh[1]) / sh[3]) ** 2 + ((y - sh[2]) / sh[4]) ** 2 < 1;
-  if (sh[0] === "p") return skyInPoly(sh[5], x, y);
   return x >= sh[1] && x <= sh[1] + sh[3] && y >= sh[2] && y <= sh[2] + sh[4];
 }
 // Kawałki trasy: kolejne próbki spełniające warunek
@@ -231,7 +230,6 @@ function tdSkyStatic(f) {
   const S = skyRoad();
   // skalne kolumny pod schodami
   for (const run of skyRuns(S, (s) => s.k === "s")) {
-    if (TD.L.sky.blob) break; // mapa 2: schody leżą na wyspach, bez kolumn
     const x = run[0].x,
       y0 = Math.min(...run.map((s) => s.y)),
       y1 = Math.max(...run.map((s) => s.y));
@@ -274,7 +272,6 @@ function tdSkyStatic(f) {
     skyRail(run, 1);
   }
   for (const run of gaps) skyRail(run, -1), skyRail(run, 1);
-  if (TD.L.sky.st) skyVerge(); // trawa przy ścieżce (28p, mapa 2)
   skyFallStatic(); // wodospad na wierzchu drogi – przykrywa końce płyt (28d)
   skyCloudBack(true); // kłęby chmury na przednim brzegu drogi (28d)
   for (const p of tdPads()) tdSkyPad(p.x, p.y);
@@ -370,25 +367,5 @@ function skyRail(run, side) {
     ctx.fill();
     ctx.fillStyle = "#FFFAF1";
     circ(p.x, p.y - H - 6.6, 2);
-  }
-}
-// (dawne słupki mostu – zastąpione balustradą skyRail, nieużywane)
-function skyBridgePosts(run) {
-  const n = run.length;
-  if (n < 6) return;
-  for (const s of [run[0], run[n - 1]]) {
-    const c = Math.cos(s.ang + Math.PI / 2),
-      sn = Math.sin(s.ang + Math.PI / 2),
-      sd = sn >= 0 ? 1 : -1, // przedni (dolny) brzeg drogi
-      px = s.x + 13 * c * sd,
-      py = s.y + 13 * sn * sd;
-    ctx.fillStyle = "#C4B59C";
-    rr(px - 3, py - 7, 6, 9, 2);
-    ctx.fill();
-    ctx.fillStyle = "#F3EBDD";
-    rr(px - 3, py - 8, 6, 6, 2);
-    ctx.fill();
-    ctx.fillStyle = "#FFFAF1";
-    ell(px - 0.5, py - 7.5, 2.2, 1.2);
   }
 }

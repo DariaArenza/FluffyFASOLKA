@@ -545,7 +545,6 @@ function skyDecoItem(it) {
 }
 function skyDecoLayer(L) {
   const d = TD.L.sky && TD.L.sky.deco;
-  if (d && L === 0) for (const it of d) if (it.t.startsWith("dm")) dmShadow(it); // cienie na różowej trawie (28m)
   if (d) for (const it of d) if (!it.dyn && (it.L || 0) === L) skyDecoItem(it);
 }
 // ozdoby z polem dyn: 1 – rysowane co klatkę (tdSkyDyn w 28d): wolne kołysanie i unoszenie się, przy CALM stoją
@@ -554,10 +553,9 @@ function skyDecoDyn() {
   if (!d) return;
   const t = CALM ? 0 : T;
   for (const it of d)
-    if (it.dyn && !it.z) {
+    if (it.dyn) {
       const ph = it.x * 0.01;
-      if (it.t.startsWith("dm")) dmDyn(it, t); // mapa 2: dmuchawce (28m)
-      else if (it.t === "pinwheel") skyDecoItem(Object.assign({}, it, { v: (it.v || 0) + 6 * t })); // kręci się z wiatrem
+      if (it.t === "pinwheel") skyDecoItem(Object.assign({}, it, { v: (it.v || 0) + 6 * t })); // kręci się z wiatrem
       else if (it.t === "flag") skyDecoItem(Object.assign({}, it, { v: (it.v || 0) + 14 * t })); // powiewa
       else skyDecoItem(Object.assign({}, it, { y: it.y + 2.5 * Math.sin(0.9 * t + ph), r: (it.r || 0) + 2.5 * Math.sin(0.6 * t + ph) })); // balon
     }

@@ -167,7 +167,6 @@ function skyFallStatic() {
       ctx.fillStyle = c;
       circ(x + dx, yb + dy, r);
     }
-    if (TD.L.sky.st) skyFall2(G); // mapa 2 (28l)
   }
 }
 function skyFallDyn() {
@@ -223,7 +222,6 @@ function skyFallDyn() {
 // Pas wiatru: jasnoniebieskie płyty pod strzałkami
 function skyWindStatic() {
   for (const run of skyKind("+")) {
-    if (TD.L.sky.st) { skyWind2(run); continue; } // mapa 2 (28l)
     // płyty zabarwione na błękit na całą szerokość drogi (spoiny prześwitują), ucięte końce – część drogi, nie naklejka (7.12.2026)
     skyStroke(run, 28, SKY3.wind, 0, "butt");
     // białe smugi powietrza wzdłuż pasa, na przemian przy górnym i dolnym brzegu

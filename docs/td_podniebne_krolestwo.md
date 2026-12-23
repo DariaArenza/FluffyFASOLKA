@@ -38,7 +38,7 @@ Opis referencji:
 |---|---|
 | `td/index.html` | płótno, okienko podpowiedzi `#tip`, skrypty po kolei |
 | `td/js/00_baza.js` | płótno i skalowanie (resize jak w Fasolce), CALM (`lbd_calm`), zastępniki rzeczy z Fasolki: menu, nagrody, czapki (`hatShape`), ser (`drawCheese`), paleta `C` (5 kolorów), tymczasowa myszka-fasolka `drawMouse`/`sqNew`, wyłączony borsuk (`tdVend*`) i okienko stworów (`tdInfoPaused`); dźwięk wyłączony (`AC = null`) |
-| `td/js/01_pomocnicze.js` | funkcje skopiowane z Fasolki bez zmian: rng, rr, circ, ell, rope, stoneL, shard, shipHull, shipLantern, barrelShape, mouseSkull, pirateFlag, glMixAny, glHex |
+| `td/js/01_pomocnicze.js` | funkcje skopiowane z Fasolki bez zmian: rng, rr, circ, ell i inne używane (nieużywane usunięte 23.12.2026) |
 | `td/js/02_karty.js` | kopia `js/52_karty_etapow.js` – karty ekranu wyboru mapy |
 | `td/js/24…27*.js` | kopia silnika Podwodnej twierdzy (opis plików: `docs/mapa/podwodna.md`). Zmiany względem Fasolki: zapis w `lbd_td`, `lbd_td_tip`, `lbd_td_pow` (nigdy `fasolka_…`), karty map bez czapek |
 | `td/js/99_start.js` | pętla, dotyk → `tdTap`, klawisze → `tdKey` |
@@ -216,7 +216,18 @@ Mapa 1 (`24b`): trasa ok. 2830 px (wcześniej 2250) – balans fal do sprawdzeni
      - Odłożony pomysł (układ-rama z poziomych pasów, użytkowniczka go nie wybrała): `ref_podniebne/mapa2_nowy_uklad.png` i `.js`.
      - Nowe ozdoby w `td/js/28o_niebo_ozdoby3.js`: drzewo, krzak, niebieskie dzwonki, koralowe maki, lampa z puchu, dzwonki wietrzne, głazy, koszyk na nasionkach. Mleczy jest mniej.
      - **Zasada:** budynki i drzewa w prawdziwej wielkości, na tylnym brzegu wyspy (na tle nieba) albo na własnym kawałku lądu za drogą. Altana stoi na cyplu dobudowanym na prawo od drogi. Ozdoba może trochę nachodzić na drogę, jeśli wynika to z perspektywy (stoi bliżej niż droga) – wtedy pole `z: 1`, a stwory przechodzą za nią (`dmTall`, 28m).
-   - Dalej: ocena wyglądu → karta mapy, Zasady gry, końcowy balans.
+     - **✅ Balans i mapy domyślne (lbd-0.9.29, 23.12.2026):** obie mapy 3/4 są domyślne, mapa 2 otwiera się po wygraniu mapy 1. Stara mapa 1 „Podniebne wyspy” jest ukryta pod `?stara1` (nie kasować). Zasady gry: dopisana zwrotnica. Skrypt: `docs/narzedzia/lbd_symulacja.js` (gracz początkujący / przeciętny / dobry, 8–10 losowań).
+       Mapa 1: `hpMul` 1,75 (było 2,0), `hpq` 0,045, 170 monet. Mapa 2: `hpMul` 1,5, `hpq` 0,035, 280 monet (było 1,4 i 200 – zdarzały się porażki już w 5. fali, a z używaną zwrotnicą była łatwiejsza niż mapa 1).
+
+       | Wieże | mapa 1: początkujący / przeciętny / dobry | mapa 2 z przestawianiem zwrotnicy | mapa 2, przeciętny, tylko góra / tylko dół |
+       |---|---|---|---|
+       | Gromu + Kryształowa | 100 / 100 / 100% | 75 / 100 / 100% | 0 / 25% |
+       | same Gromu | 100 / 100 / 100% | 88 / 100 / 100% | 88 / 63% |
+       | same Kryształowe | 40 / 100 / 100% | 0 / 100 / 100% | 0 / 0% |
+       | mieszana ze wsparciem | 40 / 100 / 100% | 0 / 38 / 38% | 0 / 0% |
+
+       Do rozważenia po uwagach testerów: same Gromu nadal najmocniejsze; obrona ze wsparciem na mapie 2 słaba (automat stawia wsparcie bez wybierania miejsca).
+     - **Porządki w kodzie (lbd-0.9.30):** usunięty dawny widok mapy 2 z boku (pliki 28l, 28p, stare ozdoby z 28m i 28o) i nieużywane funkcje w 00, 01, 28c – razem ok. 1000 linii; 420 obrazów kontrolnych bez zmian. Układ mapy 2 (`TP_M2`, trasy, kręgi) jest w `24d`, style barw w `28q`, zwrotnica w `28x_niebo_zwrotnica.js`, ekrany wyboru i końca w `26e_podwodna_ekrany.js`. Naprawiona strzałka zwrotnicy (w widoku 3/4 się nie obracała). Wcześniejsze opisy 28l/28p są historyczne.
    **Tło mapy 2:** zrobione w kodzie (28n). Zapasowo, gdyby miało być z ChatGPT: prompt w `docs/ref_podniebne/prompt_tlo_mapy2.txt` (jako wzory dołączyć `td/img/tlo_niebo.webp` i `mapa2_podglad.png`; niebo lawendowo-brzoskwiniowe, bez różu, żeby nie zlewało się z trawą). Docelowo plik `td/img/tlo_zachod.webp`.
 
 **Udostępnienie testerom (22.12.2026, lbd-0.9.1, prośba użytkowniczki):** karta w zakładce Beta Fasolki → `td/index.html` (tylko mapa 1). Telefon w pionie: obraz i dotyk obrócone o 90° (`ROT`, `lbdPoint` w 00, CSS `.rot` w `td/index.html`) z podpowiedzią „Połóż telefon bokiem”. Wyjście: „◀ Fasolka” na ekranie wyboru i „◀ Wróć do Fasolki” na ekranie końca (`openMenu("start")`). Usunięte napisy o serze i sklepie Fasolki (tej nagrody tu nie ma). Na dole ekranu wyboru numer wersji do zgłoszeń. Pliki `td/` są w `FILES` w `sw.js`.

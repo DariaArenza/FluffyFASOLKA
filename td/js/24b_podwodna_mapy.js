@@ -177,7 +177,7 @@ const TD_LEVELS = [
     },
     seed: 11,
   },
-  TD_MAPA2, // mapa 2 (24d, widok 3/4 w 28q)
+  TD_MAPA2, // mapa 2 (24d, widok 3/4)
 ];
 // Nagrody-czapki: [poziom, warunek] – "win" pierwsza wygrana, "perf" wygrana bez utraty życia
 const TD_HATS = [
