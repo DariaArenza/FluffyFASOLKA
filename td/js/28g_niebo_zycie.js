@@ -30,7 +30,7 @@ function tdRoutePreview() {
 
 // ---------- 5. cienie chmur: duże miękkie plamy wolno płyną po mapie ----------
 function skyCloudShadows() {
-  if (CALM) return;
+  if (CALM || skyIsTop()) return; // widok z góry: bez cieni, trawa ma być spokojna
   const span = TD_W + 700;
   for (let i = 0; i < 3; i++) {
     const x = ((T * 9 + i * 430) % span) - 350,

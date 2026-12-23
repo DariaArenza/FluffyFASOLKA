@@ -101,7 +101,7 @@ function skyFall2(G) {
 function skyWind2(run) {
   const a = run[0], b = run[run.length - 1],
     fade = (c, m) => { const g = ctx.createLinearGradient(a.x, a.y, b.x, b.y); g.addColorStop(0, `rgba(${c},0)`); g.addColorStop(0.24, `rgba(${c},${m})`); g.addColorStop(0.76, `rgba(${c},${m})`); g.addColorStop(1, `rgba(${c},0)`); return g; };
-  skyStroke(run, 28, fade("138,196,242", 0.62), 0, "butt");
+  skyStroke(run, skyIsTop() ? TP.w - 2 : 28, fade("138,196,242", 0.62), 0, "butt");
   ctx.lineCap = "round";
   ctx.strokeStyle = fade("255,255,255", 0.8);
   [[-10, 0.02, 0.6, 1.5], [-5, 0.34, 0.98, 2], [1, 0.08, 0.5, 1.3], [6, 0.42, 0.94, 1.7], [10, 0.1, 0.66, 1.4]].forEach(([o, p, q, w], j) => {

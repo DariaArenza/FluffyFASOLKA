@@ -78,5 +78,5 @@ const DM_FOOT = { dmTree: [0, 34], dmGiant: [4, 34], dmBlown: [14, 26], dmFork: 
 for (const t in DM_FOOT) {
   const [x, w] = DM_FOOT[t], f = SKY_DECO[t];
   if (!w || !f) continue;
-  SKY_DECO[t] = (...a) => { dmMound(x, w); f(...a); dmSkirt(x, w); };
+  SKY_DECO[t] = (...a) => { if (skyIsTop()) return f(...a); dmMound(x, w); f(...a); dmSkirt(x, w); };
 }

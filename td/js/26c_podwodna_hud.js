@@ -32,7 +32,7 @@ function tdDrawRange() {
     ctx.strokeStyle = "rgba(255,255,255,.85)";
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.ellipse(m.x, m.y, 18, 8, 0, 0, 6.283);
+    ctx.ellipse(m.x, m.y, 18, skyIsTop() ? 13.5 : 8, 0, 0, 6.283);
     ctx.stroke();
   }
   // Wolne kręgi: świecący pierścień i duży „+” na fioletowym kółku, delikatnie pulsuje (przy CALM stoi) – 7.12.2026
@@ -43,7 +43,7 @@ function tdDrawRange() {
     ctx.strokeStyle = `rgba(255,255,255,${(strong ? 0.5 : 0.3) + 0.35 * p})`;
     ctx.lineWidth = 1.8;
     ctx.beginPath();
-    ctx.ellipse(pad.x, pad.y, 17 + 1.5 * p, 7.5 + 0.7 * p, 0, 0, 6.283);
+    ctx.ellipse(pad.x, pad.y, 17 + 1.5 * p, skyIsTop() ? 12.6 + 1.1 * p : 7.5 + 0.7 * p, 0, 0, 6.283);
     ctx.stroke();
     const by = pad.y - 19 - 2 * p,
       pr = 8.5 + (strong ? 0.8 * p : 0);

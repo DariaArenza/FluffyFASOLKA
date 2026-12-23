@@ -96,6 +96,7 @@ function tdSkyBG(f) {
   g.addColorStop(1, SKY.sky3);
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, VW, VH);
+  if (skyIsTop()) return void skyTopBG(TDcam.x, TDcam.y); // widok z góry (28r)
   const on = !!TD.L,
     cx = on ? TDcam.x : 0,
     cy = on ? TDcam.y : 0,

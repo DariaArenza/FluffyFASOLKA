@@ -224,6 +224,7 @@ function tdSkyPad(x, y) {
   ctx.fill();
 }
 function tdSkyStatic(f) {
+  if (skyIsTop()) return void skyTopStatic(); // widok z góry (28r)
   tdSkySea(true);
   for (const G of skyIsles()) tdSkyIsle(G);
   skyDecoLayer(0); // ozdoby za drogą (28f)

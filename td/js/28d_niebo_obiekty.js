@@ -171,6 +171,7 @@ function skyFallStatic() {
   }
 }
 function skyFallDyn() {
+  if (skyIsTop()) return void skyTopDyn(); // strumień (28r)
   const t = skyT();
   for (const run of skyKind("b")) {
     const G = skyFallGeo(run),
