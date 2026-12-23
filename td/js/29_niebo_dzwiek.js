@@ -28,9 +28,9 @@ function lbdAudioGraph() {
     sr = AC.sampleRate,
     n = Math.floor(1.7 * sr),
     ir = AC.createBuffer(2, n, sr);
-  comp.threshold.value = -14;
-  comp.knee.value = 12;
-  comp.ratio.value = 5;
+  comp.threshold.value = -6; // tylko zabezpieczenie przed przesterem – wyżej ściskał początki nut
+  comp.knee.value = 4;
+  comp.ratio.value = 12;
   // Głośnik telefonu charczy od basu, którego i tak nie zagra – wszystko poniżej ok. 150 Hz jest odcięte
   const out = AC.createGain();
   out.gain.value = 0.8;
@@ -77,7 +77,8 @@ function lbdAudioGraph() {
     return g;
   };
   sfxBus = bus(sfxOff ? 0 : SFX_VOL, 0.12, rev);
-  musBus = bus(musOff ? 0 : MUS_VOL, 0.2, echo);
+  musBus = bus(0, // głośność podnosi łagodnie musFadeIn (29b)
+    0.2, echo);
   noiseW = AC.createBuffer(1, 2 * sr, sr);
   const w = noiseW.getChannelData(0);
   for (let i = 0; i < w.length; i++) w[i] = 2 * Math.random() - 1;
@@ -104,7 +105,7 @@ function lbdAudioSet(kind) {
   lbdAudioWake();
   if (AC) {
     sfxBus.gain.setTargetAtTime(sfxOff ? 0 : SFX_VOL, AC.currentTime, 0.04);
-    musBus.gain.setTargetAtTime(musOff ? 0 : MUS_VOL, AC.currentTime, 0.12);
+    if (musOff) musBus.gain.cancelScheduledValues(AC.currentTime), musBus.gain.setTargetAtTime(0, AC.currentTime, 0.1);
   }
   tdSfx("tap");
 }

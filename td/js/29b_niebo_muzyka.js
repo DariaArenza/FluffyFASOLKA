@@ -1,38 +1,10 @@
-// 29b_niebo_muzyka.js — Little Bean Defense: podniebna muzyka z warstwami (menu, budowa, fala, boss) – trzy melodie w LBD_SONGS,
-// grana jest ta o numerze LBD_SONG. Granie: musTick(faza, boss), w grze woła je tdMusicTick (pętla w 99_start).
+// 29b_niebo_muzyka.js — Little Bean Defense: podniebna muzyka z warstwami (menu, budowa, fala, boss) – melodie w LBD_SONGS,
+// grana jest ta o numerze LBD_SONG (wybór użytkowniczki 23.12.2026: Wiatraczkowa karuzela). Granie: musTick(faza, boss), w grze woła je tdMusicTick (pętla w 99_start).
 // Zapis: jeden krok = ósemka; takt ma „n” kroków (6 = karuzela na 6/8, 8 = na cztery). Melodia: "nuta:ile kroków", „-” to pauza, „|” dzieli takty.
 // Układ utworu: A A2 B A2, potem 8 taktów samego akompaniamentu (oddech) i od nowa. Boss ma własne 8 taktów w molu.
-// e / be – długość kroku w sekundach (zwykle / boss); inst – instrument melodii (box, marimba, whistle).
+// e / be – długość kroku w sekundach (zwykle / boss); inst – instrument melodii (box – pozytywka).
 const LBD_SONG = 0;
 const LBD_SONGS = [
-  {
-    name: "Skoczne obłoczki",
-    inst: "marimba",
-    n: 8,
-    e: 0.2,
-    be: 0.175,
-    ch: { A: "C G Am F C G F G", A2: "C G Am F C F G C", B: "F C G Am F C Dm G7", X: "Am F Dm E Am C Dm E7" },
-    mel: {
-      A: "E5:1 G5:1 -:1 G5:1 A5:2 G5:2|D5:1 G5:1 -:1 B5:1 A5:2 G5:2|C6:2 B5:1 A5:1 G5:2 E5:2|F5:1 A5:1 -:1 A5:1 G5:2 F5:2|E5:1 G5:1 -:1 G5:1 C6:2 G5:2|B5:2 A5:1 G5:1 D5:2 G5:2|A5:1 A5:1 -:1 C6:1 A5:2 F5:2|G5:3 F5:1 D5:4",
-      A2: "E5:1 G5:1 -:1 G5:1 A5:2 G5:2|D5:1 G5:1 -:1 B5:1 A5:2 G5:2|C6:2 B5:1 A5:1 G5:2 E5:2|F5:1 A5:1 -:1 A5:1 G5:2 F5:2|E5:1 G5:1 -:1 C6:1 E6:2 C6:2|D6:2 C6:1 A5:1 F5:2 A5:2|B5:1 B5:1 -:1 D6:1 B5:2 G5:2|C6:3 G5:1 C6:2 -:2",
-      B: "A5:3 G5:1 F5:2 A5:2|G5:3 E5:1 C5:4|B5:3 A5:1 G5:2 B5:2|C6:2 B5:2 A5:4|A5:1 C6:1 -:1 C6:1 A5:2 C6:2|G5:1 C6:1 -:1 C6:1 G5:2 E5:2|F5:2 A5:2 D6:2 C6:2|B5:2 A5:2 G5:2 D5:2",
-      X: "A5:1 A5:1 -:1 C6:1 B5:2 A5:2|A5:1 A5:1 -:1 C6:1 A5:2 F5:2|F5:2 A5:1 F5:1 D5:4|E5:2 G#5:2 B5:4|C6:2 B5:1 A5:1 E5:4|G5:2 C6:2 E6:2 C6:2|D6:2 C6:2 A5:2 F5:2|E5:2 G#5:2 B5:2 D6:2",
-    },
-  },
-  {
-    name: "Latawce nad ogrodem",
-    inst: "whistle",
-    n: 8,
-    e: 0.2,
-    be: 0.175,
-    ch: { A: "D Bm G A D Bm Em A", A2: "D Bm G A D Bm A7 D", B: "G A F#m Bm G D Em A7", X: "Bm G Em F# Bm D Em F#7" },
-    mel: {
-      A: "F#5:3 E5:1 D5:2 A4:2|B4:2 D5:2 F#5:4|G5:3 F#5:1 E5:2 D5:2|E5:6 -:2|F#5:3 G5:1 A5:2 F#5:2|B5:3 A5:1 F#5:4|G5:2 F#5:2 E5:2 B4:2|C#5:2 E5:4 -:2",
-      A2: "F#5:3 E5:1 D5:2 A4:2|B4:2 D5:2 F#5:4|G5:3 F#5:1 E5:2 D5:2|E5:6 -:2|A5:3 B5:1 D6:2 A5:2|B5:2 A5:2 F#5:4|G5:2 F#5:2 E5:2 C#5:2|D5:6 -:2",
-      B: "B4:2 D5:2 G5:3 F#5:1|E5:2 C#5:2 A4:4|A4:2 C#5:2 F#5:3 E5:1|D5:2 F#5:2 B4:4|B4:2 D5:2 B5:3 A5:1|A5:2 F#5:2 D5:4|E5:2 G5:2 F#5:2 E5:2|E5:4 C#5:2 E5:2",
-      X: "F#5:3 E5:1 D5:2 B4:2|B4:2 D5:2 G5:4|G5:3 F#5:1 E5:2 B4:2|C#5:4 A#4:4|F#5:3 G5:1 F#5:2 D5:2|A5:3 F#5:1 D5:4|E5:2 G5:2 B5:2 G5:2|A#5:4 F#5:4",
-    },
-  },
   {
     name: "Wiatraczkowa karuzela",
     inst: "box",
@@ -87,18 +59,6 @@ const MUS_INST = {
     noteAt(f, t, 0.8, v, "sine", 0, musBus, 0.008);
     noteAt(2 * f, t, 0.45, 0.25 * v, "sine", 0, musBus, 0.008);
   },
-  // marimba: ciepłe, sprężyste „tok”
-  marimba(f, t, d, v) {
-    noteAt(f, t, 0.42, 1.25 * v, "sine", 0, musBus, 0.008);
-    noteAt(2 * f, t, 0.25, 0.25 * v, "sine", 0, musBus, 0.008);
-    noteAt(4 * f, t, 0.08, 0.1 * v, "sine", 0, musBus, 0.008);
-  },
-  // wesołe pogwizdywanie: krótkie, z lekkim podjazdem do dźwięku
-  whistle(f, t, d, v) {
-    noteAt(f, t + 0.01, 0.85 * d + 0.12, 0.8 * v, "sine", 0, musBus, 0.025);
-    noteAt(2 * f, t + 0.01, 0.6 * d + 0.08, 0.16 * v, "sine", 0, musBus, 0.02);
-    noteAt(f, t, 0.18, 0.4 * v, "sine", 0, musBus, 0.01);
-  },
 };
 function musHarp(f, t, v) {
   noteAt(f, t, 0.6, v, "sine", 0, musBus, 0.008);
@@ -124,9 +84,20 @@ function musRestart(song) {
   MUS.e = 0;
   MUS.chord = null;
 }
+// Start muzyki: chwila ciszy na rozruch głośnika, potem 2,5 s łagodnego narastania (bez tego początek „wybuchał”)
+function musFadeIn(now) {
+  const g = musBus.gain;
+  g.cancelScheduledValues(now);
+  g.setTargetAtTime(0, now, 0.05);
+  g.setValueAtTime(0, now + 0.55);
+  g.linearRampToValueAtTime(MUS_VOL, now + 3.05);
+  MUS.next = now + 0.6;
+  MUS.st = 0;
+}
 function musTick(ph, boss) {
   if (!AC || AC.state !== "running" || musOff) return void (MUS.next = 0);
   const now = AC.currentTime;
+  if (!MUS.next) musFadeIn(now);
   if (MUS.next < now) MUS.next = now + 0.08; // start albo powrót po przerwie – bez nadrabiania nut
   while (MUS.next < now + 0.4) musStep(ph, boss);
 }
@@ -163,11 +134,11 @@ function musStep(ph, boss) {
   // akompaniament: miękkie akordy na słabe części. Nuty RÓWNO razem – rozłożone co 12 ms brzmiały jak „prrrt”
   if (S.n === 8 ? i === 2 || i === 6 : i === 2 || i === 5)
     c.pad.slice(0, 3).forEach((p) => noteAt(mF(p + 12), t, 0.24, 0.015 * m.strum, "sine", 0, musBus, 0.018));
-  // bas: krótki i sprężysty, pryma i kwinta na zmianę
+  // bas: miękki, pryma i kwinta na zmianę
   const bn = i === 0 ? c.bass : i === half ? c.bass + 7 : b && i % 2 === 0 ? c.bass + 12 : 0;
   if (bn) {
-    noteAt(mF(bn), t, 0.3, 0.04 * m.bass, "triangle", 0, musBus, 0.008);
-    noteAt(mF(bn + 12), t, 0.2, 0.012 * m.bass, "sine", 0, musBus, 0.008);
+    noteAt(mF(bn), t, 0.42, 0.026 * m.bass, "sine", 0, musBus, 0.045); // miękkie wejście – nagłe brzmiało jak „puch” w mikrofon
+    noteAt(mF(bn + 12), t, 0.34, 0.012 * m.bass, "sine", 0, musBus, 0.035);
   }
   // melodia; w fali cichutko podwojona oktawę wyżej
   if (sec !== "-")
