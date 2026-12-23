@@ -96,6 +96,7 @@ function tdStart(levelIndex) {
     res: null,
     power: 1, // moc myszki: obłok dla wszystkich wrogów, raz na falę
     gateFx: 0,
+    shine: 0, // rozbłysk kryształu po przetrwanej fali (28d)
     hurt: 0, // błysk przy utracie życia (28g)
     flyC: [], // monetki lecące do licznika (28g)
   };
@@ -372,6 +373,7 @@ function tdSim(dt) {
   TD.swCd = 0;
   TD.shots = [];
   TD.joy = 1;
+  TD.shine = 1; // kryształ w bazie rozbłyska (tdSkyBase, 28d)
   TD.wave === TD.vdW && tdVendCome(); // w tej przerwie podpływa borsuk (56)
   for (const w of TD.towers) w.stun = 0;
   tdMsg(`Fala pokonana! +${bonus} monet` + ", " + (enGot ? "+1 energii" : `energia pełna (${TD_EN_MAX}◆)`), 2.6);

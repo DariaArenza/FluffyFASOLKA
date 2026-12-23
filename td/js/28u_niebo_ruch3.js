@@ -14,6 +14,7 @@ function skyTopDyn() {
     f(t, CALM ? 0 : tpWiatr(t, it[1]), it, i);
     ctx.restore();
   });
+  skyZycie(t); // motyle i ważka (28y)
 }
 // pochylenie od podstawy: korzeń stoi, czubek się kołysze
 const tpKolysz = (w, k, draw) => { ctx.save(); ctx.transform(1, 0, w * k, 1, 0, 0); draw(); ctx.restore(); };

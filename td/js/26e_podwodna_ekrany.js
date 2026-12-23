@@ -1,22 +1,47 @@
 // 26e_podwodna_ekrany.js — Little Bean Defense: ekran wyboru mapy (tdLevelEmblem, tdDrawSelect) i ekran końca gry (tdDrawEnd). Woła je drawTD (26c).
 // ---------- ekran wyboru mapy ----------
-// Znaczek mapy na karcie wyboru: wycinek obrazu tła mapy (SKY_BGI z 28) w kółku.
-// Pole thumb mapy: [środek x, środek y, bok kwadratu] jako ułamki szerokości / wysokości obrazu.
+// Znaczek mapy na karcie wyboru: prawdziwy wycinek mapy, narysowany raz do pamięci (TD_MINI).
+// Pole thumb: mapa 3/4 – [środek x, środek y, bok] w pikselach mapy; stara mapa 1 – ułamki obrazu tła SKY_BGI (28).
+const TD_MINI = {};
+function tdMini(L) {
+  const px = Math.min(320, Math.round(80 * S * dpr)), key = L.id + "|" + px;
+  if (TD_MINI[key]) return TD_MINI[key];
+  const [cx, cy, sz] = L.thumb, k = px / sz, c = document.createElement("canvas"), sav = { ctx, TD, S, dpr, CALM };
+  c.width = c.height = px;
+  // na chwilę udajemy, że ta mapa jest otwarta, żeby narysowały ją zwykłe funkcje mapy
+  try {
+    ctx = c.getContext("2d");
+    S = k;
+    dpr = 1;
+    CALM = 1;
+    TD = { mode: "select", L, routeA: tdBuildRoute(L.A), routeB: tdBuildRoute(L.B), towers: [], enemies: [] };
+    skyPal(L);
+    ctx.fillStyle = SKY.sky2;
+    ctx.fillRect(0, 0, px, px);
+    ctx.setTransform(k, 0, 0, k, px / 2 - cx * k, px / 2 - cy * k);
+    tdSkyStatic();
+    skyTopDyn();
+  } finally {
+    ({ ctx, TD, S, dpr, CALM } = sav);
+    skyPal(TD.L);
+    DM_SPR.clear();
+  }
+  return (TD_MINI[key] = c);
+}
 function tdLevelEmblem(i, x, y) {
-  const Lm = TD_LEVELS[i],
-    im = skyBgImg(Lm); // 28n
-  ctx.fillStyle = (Lm.sky.pal && Lm.sky.pal.sky2) || SKY.sky2;
+  const L = TD_LEVELS[i], top = L.sky.top, im = top ? tdMini(L) : skyBgImg();
+  ctx.fillStyle = SKY.sky2;
   circ(x, y, 30);
   if (!im) return;
   ctx.save();
   ctx.beginPath();
   ctx.arc(x, y, 30, 0, 6.283);
   ctx.clip();
-  const [cx, cy, sz] = (TD_LEVELS[i] && TD_LEVELS[i].thumb) || [0.5, 0.5, 1],
-    iw = im.naturalWidth || im.width,
-    ih = im.naturalHeight || im.height,
-    s = sz * ih;
-  ctx.drawImage(im, cx * iw - s / 2, cy * ih - s / 2, s, s, x - 30, y - 30, 60, 60);
+  if (top) ctx.drawImage(im, x - 30, y - 30, 60, 60);
+  else {
+    const [cx, cy, sz] = L.thumb, h = im.naturalHeight, s = sz * h;
+    ctx.drawImage(im, cx * im.naturalWidth - s / 2, cy * h - s / 2, s, s, x - 30, y - 30, 60, 60);
+  }
   ctx.restore();
 }
 function tdDrawSelect() {

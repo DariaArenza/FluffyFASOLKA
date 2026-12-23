@@ -167,6 +167,7 @@ function updateTD(dt) {
   TD.back = Math.max(0, TD.back - dt);
   TD.gateFx = Math.max(0, TD.gateFx - dt / 1.4);
   TD.hurt = Math.max(0, TD.hurt - dt / 0.8);
+  TD.shine = Math.max(0, TD.shine - dt / 1.8);
   // Okienko z nowymi czapkami chwilę po wygranej.
   const R = TD.res;
   if (R && !R.shown && (R.t += dt) > 1.2) {

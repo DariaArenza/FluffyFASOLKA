@@ -158,7 +158,7 @@ function tdSkyFire(w) {
       cur = nx;
     }
     let px = tx,
-      py = w.y + skyGromTip(Math.min(w.lv, 3)), // spod burzowej chmurki (28h)
+      py = w.y + tdTopK() * skyGromTip(Math.min(w.lv, 3)), // spod burzowej chmurki (28h)
       d = dmg;
     for (const e of list) {
       TD.rings.push({ k: "beam", x: px, y: py, x2: e.x, y2: e.y, t: 0, max: 0.3, c: "grom" });

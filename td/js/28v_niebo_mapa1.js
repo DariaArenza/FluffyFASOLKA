@@ -4,6 +4,7 @@
 const TP_M1 = {
   rim: [[-70, 330], [-70, 200], [-20, 92], [10, 40], [56, 16], [150, 14], [290, 4], [430, 16], [580, 6], [720, 16], [830, 8], [930, 16], [986, 40], [1012, 100], [1032, 210], [1026, 330], [1010, 400], [1014, 470], [966, 530], [840, 538], [690, 532], [540, 542], [400, 536], [240, 546], [100, 542], [-70, 552]],
   kask: [106, 203, 796, 146],
+  zycie: [["motyl", 262, 398, 26, 14, 0], ["motyl", 500, 146, 24, 9, 2], ["motyl", 866, 296, 18, 9, 1]],
   kryte: [0, 100, 960, 505],
   w: 42,
   bed: [
@@ -38,6 +39,7 @@ const TP_M1 = {
 const TD_MAPA1N = Object.assign({}, TD_LEVELS[0], {
   id: "laka1",
   name: "Wietrzna łąka",
+  thumb: [196, 420, 236], // wycinek mapy na karcie wyboru: wiatrak i tulipany [środek x, y, bok]
   hpMul: 1.75, // symulacja 23.12.2026: przeciętny gracz wygrywa każdą obroną z wieżami strzelającymi, początkujący zwykle też
   // Ten sam przebieg co w starej mapie: wejście z lewej, zawijas, wodospad, wiatr, gęsta chmura, drugi zawijas, baza po prawej.
   A: tpWygnij(skyPath([[30, 280], [130, 280, ""], [130, 88, ""], [230, 88, ""], ["loop", 44, 46, -1, ""], [830, 88, ""], [830, 205, "b"], [830, 240, ""], [780, 240, ""], [610, 240, "+"], [560, 240, ""], [450, 240, "-"], [400, 240, ""], [400, 468, ""], [520, 468, ""], ["loop", 44, 46, 1, ""], [700, 468, ""], [700, 392, ""], [880, 392, ""]])),

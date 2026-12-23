@@ -134,7 +134,7 @@ function tdTap(x, y) {
     L = TD.L,
     near = (px, py, r) => Math.hypot(mx - px, my - py) < r;
   if (L.fork && near(L.fork.at[0], L.fork.at[1], 26)) return void tdSwitch(); // zwrotnica (25)
-  const towerHit = (w) => Math.abs(mx - w.x) < 22 && my > w.y - 52 && my < w.y + 10;
+  const towerHit = (w) => Math.abs(mx - w.x) < 22 * tdTopK() && my > w.y - 52 * tdTopK() && my < w.y + 10;
   if (TD.mode === "wave" && TD.power && near(L.mouse[0], L.mouse[1] - 10, 24)) return void tdMousePower();
   // wieża: cały prostokąt od kręgu do czubka; krąg: także znak „+” nad nim
   for (const w of TD.towers) if (towerHit(w)) return void tdOpen("tower", w.x, w.y, w);

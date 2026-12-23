@@ -5,6 +5,7 @@ const TP_M2 = {
   // brzeg platformy – punkty wygładzonej krzywej, zgodnie z ruchem wskazówek zegara
   rim: [[-70, 330], [-70, 215], [-24, 100], [2, 44], [44, 18], [130, 10], [250, 14], [400, 6], [540, 20], [680, 12], [810, 6], [916, 14], [978, 34], [1006, 84], [1030, 190], [1030, 330], [1004, 384], [1010, 460], [968, 528], [850, 534], [700, 536], [540, 530], [390, 542], [230, 546], [90, 540], [-70, 552]],
   kask: [316, 414, 156, 352], // kaskada: wysokość początku i końca wody, środek rozlewiska
+  zycie: [["wazka", 146, 336, 20, 8]], // drobne zwierzaki (28y)
   zlacz: [300, 300], // tu łączą się droga górą i dołem
   kryte: [0, 100, 960, 505], // prostokąt [x0, y0, x1, y1] cały pod platformą – pod nim nie rysujemy nieba
   w: 42, // szerokość drogi (widok z boku miał 30)
@@ -54,7 +55,7 @@ const TD_MAPA2 = (() => {
     w: 960,
     h: 540,
     look: "sky",
-    thumb: [0.113, 0.52, 0.45],
+    thumb: [112, 140, 232], // wycinek mapy na karcie wyboru: szklarnia [środek x, y, bok]
     diff: 2,
     waves: 20,
     hpMul: 1.5, // symulacja 23.12.2026 (widok 3/4): sama jedna droga zwykle przegrywa, przestawianie zwrotnicy wygrywa
@@ -74,14 +75,12 @@ const TD_MAPA2 = (() => {
     base: [66, 460],
     mouse: [24, 464],
     pads: [[880, 200], [880, 350], [256, 385], [120, 385], [745, 160], [745, 335], [602, 138], [362, 262], skyLoopHole([520, 215], [-1, 0], 44, 46, -1), [470, 390], skyLoopHole([690, 445], [-1, 0], 44, 46, -1)],
-    // bg i pal: obraz nieba na karcie wyboru mapy (skyGarden, 28n); barwy planszy daje styl „mieta” (28q)
     sky: {
       top: 1,
       tp: TP_M2,
       styl: "mieta",
       seeds: 1, // nasionka płynące z wiatrem (dmDrift, 28m)
-      bg: "ogrod",
-      pal: { bgA: 1, sky1: "#7F8FDD", sky2: "#B3A9EA", sky3: "#FFCDA6", seaEdge: "#FFE4D2", cloud: "#F3F9FF", cloudS: "#D8E8FA", cloudS2: "#C3DAF6", moss: "#EFA9C6", mossL: "#F9CBDD" },
+      pal: {}, // barwy planszy daje styl „mieta” (28q)
       deco: [],
       isles: [],
     },

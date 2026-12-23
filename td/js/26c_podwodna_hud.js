@@ -145,7 +145,7 @@ function tdDynamic(f) {
   tdDrawRange();
   tdRoutePreview(); // kropki trasy w przerwie (28g)
   // wieże, stworzenia i myszka – od tyłu do przodu
-  const all = [...TD.towers.map((w) => ({ y: w.y, draw: () => tdTower(w) })), ...TD.enemies.map((e) => ({ y: e.y + 0.5, draw: () => tdEnemy(e) })), { y: L.mouse[1] + 0.2, draw: tdGuard }];
+  const all = [...TD.towers.map((w) => ({ y: w.y, draw: () => tdTowerMap(w) })), ...TD.enemies.map((e) => ({ y: e.y + 0.5, draw: () => tdEnemy(e) })), { y: L.mouse[1] + 0.2, draw: tdGuard }];
   if (TD.vd) all.push({ y: TD.vd.y + 16.3, draw: tdVendDiver }); // borsuk-nurek (56)
   all.sort((a, b) => a.y - b.y);
   for (const o of all) o.draw();
@@ -159,7 +159,7 @@ function tdKillBadge(w) {
   const n = w.kills || 0;
   if (!n || TD_TOWERS[w.k].aura) return;
   ctx.font = TDF(800, 8);
-  tdSkullTag(w.x - (ctx.measureText("" + n).width + 17) / 2, w.y + 7, "" + n, 1);
+  tdSkullTag(w.x - (ctx.measureText("" + n).width + 17) / 2, w.y + (skyIsTop() ? 12 : 7), "" + n, 1);
 }
 
 // ---------- interfejs ----------
