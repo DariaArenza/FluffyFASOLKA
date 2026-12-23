@@ -1,6 +1,6 @@
 // 24d_niebo_mapa2.js — Little Bean Defense, mapa 2 ze zwrotnicą (w budowie, krok 6 w docs/td_podniebne_krolestwo.md).
 // Ładuje się przed 24b (TD_LEVELS dokłada ją na końcu). Testerzy jej nie widzą: jest na liście tylko pod adresem td/index.html?mapa2.
-// Wygląd TYMCZASOWY (kolory i skały mapy 1) – docelowo jeden własny styl platform dla całej mapy, niebo o zachodzie i ozdoby.
+// Wygląd: wyspy na obłokach z różową trawą (28l), niebo o zachodzie; w budowie – brak obrazu tła i ozdób.
 // Dwie trasy: A – góra (krótsza, z wiatrem), B – dół (dłuższa). Wspólny początek do rozwidlenia i wspólny koniec od złączenia.
 const TD_TEST2 = /[?&]mapa2\b/.test(location.search);
 const TD_MAPA2 = (() => {
@@ -91,6 +91,10 @@ const TD_MAPA2 = (() => {
       skyLoopHole([695, 465], [-1, 0], 38, 42, -1),
     ],
     sky: {
+      st: "oblok", // jeden styl platform na całej mapie (SKY_ST w 28l), także wysepki pod kręgi
+      // barwy zachodu słońca podmieniane w SKY (skyPal w 28); bg: 0 – bez obrazu tła mapy 1, sam gradient (do czasu nowego tła)
+      bg: 0,
+      pal: { sky1: "#B9B4EA", sky2: "#F3CBD9", sky3: "#FFE3C2", cloud: "#FFF6F0", cloudS: "#F6DCE6", cloudS2: "#E2CDEC", moss: "#EFA9C6", mossL: "#F9CBDD" },
       blob: 1, // elipsy zlane w jeden naturalny brzeg (skyBlob, 28l)
       isles: [
         isle([[905, 222, 72, 30], [838, 240, 46, 34]]),

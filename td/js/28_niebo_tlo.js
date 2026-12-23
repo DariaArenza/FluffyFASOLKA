@@ -57,6 +57,11 @@ const SKY = {
   padIn: "#B5AAE8",
   water: "#8FD3F6",
 };
+// Barwy mapy: pole sky.pal podmienia wybrane kolory SKY (bez pola – kolory mapy 1); woła tdStart i tdToSelect (25)
+const SKY0 = Object.assign({}, SKY);
+function skyPal(L) {
+  Object.assign(SKY, SKY0, (L && L.sky && L.sky.pal) || {});
+}
 // Puszysta chmura: kilka kół na płaskim spodzie, jaśniejszy wierzch i cień od spodu (dwa odcienie, bez konturu)
 function skyPuff(x, y, s, a) {
   ctx.globalAlpha = a == null ? 1 : a;
@@ -96,7 +101,7 @@ function tdSkyBG(f) {
     // położenie kamery 0…1 w poziomie i pionie
     px = on && TD_W > VW ? Math.max(0, Math.min(1, cx / (TD_W - VW))) : 0.5,
     py = on ? Math.max(0, Math.min(1, (cy + TD_CAM_T) / Math.max(1, TD_H + TD_CAM_T + TD_CAM_B - VH))) : 0.5;
-  if (SKY_BGI.complete && SKY_BGI.naturalWidth) {
+  if (SKY_BGI.complete && SKY_BGI.naturalWidth && !(on && TD.L.sky.bg === 0)) {
     const iw = SKY_BGI.naturalWidth,
       ih = SKY_BGI.naturalHeight,
       k = Math.max((VW * 1.18) / iw, (VH * 1.12) / ih), // zapas na paralaksę

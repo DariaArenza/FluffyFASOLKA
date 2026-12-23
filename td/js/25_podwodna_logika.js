@@ -63,6 +63,7 @@ function tdStart(levelIndex) {
   TD_H = L.h || 640;
   TDST.k = ""; // nowa mapa – przerysuj warstwę stałą
   tdPal(levelIndex);
+  skyPal(L); // barwy mapy (28)
   TD = {
     mode: "build",
     lv: levelIndex,
@@ -113,6 +114,7 @@ function tdStart(levelIndex) {
 function tdToSelect() {
   if (TD.mode === "build" || TD.mode === "wave") rapTd("quit");
   TD = { mode: "select" };
+  skyPal(null);
 }
 function tdMsg(text, time) {
   TD.msg = { s: text, t: time || 2.5, max: time || 2.5 };
