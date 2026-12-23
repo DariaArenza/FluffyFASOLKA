@@ -128,6 +128,7 @@ function tdSkyFire(w) {
       if (wk) (e.wk = Math.max(e.wk || 0, 0.4)), (e.wkF = Math.max(e.wkF || 0, wk));
     }
     w.anim = 1;
+    tdSfx("wia");
     return true;
   }
   // Pozostałe celują w stwora najbliżej bazy; stwory, które i tak zginą od pocisków w locie (e.pend), na końcu
@@ -180,7 +181,7 @@ function tdSkyFire(w) {
     }
     TD.rings.push({ k: "gej", x: target.x, y: target.y, r: master ? TD_POD_NEAR : 18, t: 0, max: 0.6 });
     tdFx(target.x, target.y, "#E6F9FF", 8, true);
-    tdSfx("slow");
+    tdSfx("pod");
   }
   return true;
 }
@@ -199,7 +200,7 @@ function tdSkyChips(k, lv) {
     if (v("weak")) add("weak", "💢", "+" + Math.round(100 * v("weak")) + "%");
   } else if (k === "alt") {
     add("rng", "◎", v("rng"));
-    add("haste", "⏱", "+" + Math.round(100 * v("haste")) + "% strzałów");
+    add("haste", "⏱", "przerwa −" + Math.round(100 * v("haste")) + "%");
     if (v("amp")) add("amp", "⚔", "+" + Math.round(100 * v("amp")) + "%");
   } else {
     add("dmg", "⚔", v("dmg"));

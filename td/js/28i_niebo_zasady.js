@@ -12,6 +12,7 @@ const TD_RULES_PAGES = [
       ["❤", "Każdy stwór, który dojdzie do bazy, zabiera życie. Gdy skończą się życia – przegrana."],
       ["▶", "W przerwie budujesz wieże. Gdy jesteś gotowa, dotknij „▶ Fala” – przyjdzie kolejna fala."],
       ["🏆", "Przetrwaj wszystkie fale, a mapa jest wygrana i otwiera się następna."],
+      ["i", "„i” u góry pokazuje dokładne dane stworów i wież, a nuta i głośnik włączają muzykę i dźwięki."],
     ],
   },
   {
@@ -31,7 +32,7 @@ const TD_RULES_PAGES = [
       kry: "Szybkie strzały w stwora, który jest najbliżej bazy.",
       grom: "Piorun przeskakuje na kolejne stwory obok.",
       wia: "Spowalnia wszystkie stwory w zasięgu. Sam nie rani.",
-      alt: "Sama nie strzela – wieże w jej zasięgu strzelają częściej.",
+      alt: "Sama nie strzela – wieże w jej zasięgu strzelają szybciej.",
       pod: "Cofa stwora do tyłu, ciężkie tylko spowalnia.",
     },
   },
@@ -131,6 +132,8 @@ function tdRulesDraw() {
   ctx.font = TDF(900, 18);
   ctx.fillText(pg.t, x + 20, y + 42);
   tdBtn(x + w - 44, y + 10, 34, 30, "✕", tdRulesClose, { fs: 13 });
+  // strony wież i stworów: przejście do dokładnych liczb (29c)
+  if (pg.towers || pg.foes) tdBtn(x + w - 168, y + 10, 116, 30, "Dokładne dane", () => tdDataOpen(pg.towers ? 1 : 0), { violet: 1, fs: 12 });
   // treść
   const tx = x + 58,
     tw = w - 78;
