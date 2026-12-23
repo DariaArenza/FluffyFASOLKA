@@ -10,7 +10,7 @@ function gdIsle(x, y, w, fall, fn, sd) {
     top = (dy, k) => { ctx.beginPath(); for (let i = 0; i < 60; i++) { const a = (i / 60) * 6.283, q = edge(a) * (k || 1); ctx.lineTo(x + Math.cos(a) * w * q, y + dy + Math.sin(a) * h * q); } ctx.closePath(); },
     dep = (q) => D * Math.pow(Math.max(0, 1 - Math.abs(q)), 0.62) * (0.84 + 0.1 * Math.sin(q * 11 + p) + 0.07 * Math.sin(q * 23 + p * 3)),
     earth = (k, c, x0, x1) => { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(x + w * x0, y); for (let q = x0; q <= x1 + 0.001; q += 0.04) ctx.lineTo(x + q * w, y + h * 0.5 * Math.sqrt(Math.max(0, 1 - q * q)) + dep(q) * k); ctx.lineTo(x + w * x1, y); ctx.fill(); };
-  const puff = (q, dy, r) => { for (const [c, o, k] of [["#C3B7E8", 0.1, 1], ["#E3DCF6", 0, 0.94], ["#F8F6FA", -0.12, 0.8]]) { ctx.fillStyle = c; for (const [a, b, s] of [[-1.1, 0.25, 0.62], [0, 0, 1], [1.05, 0.2, 0.7], [1.8, 0.45, 0.4]]) circ(x + (q + a * r) * w, y + (dy + b * r + o * r) * w, s * k * r * w); } };
+  const puff = (q, dy, r) => { for (const [c, o, k] of [["#9DC0EA", 0.1, 1], ["#C3DBF6", 0, 0.94], ["#E6F2FE", -0.12, 0.8]]) { ctx.fillStyle = c; for (const [a, b, s] of [[-1.1, 0.25, 0.62], [0, 0, 1], [1.05, 0.2, 0.7], [1.8, 0.45, 0.4]]) circ(x + (q + a * r) * w, y + (dy + b * r + o * r) * w, s * k * r * w); } };
   puff(-0.6, 0.42, 0.17); puff(0.58, 0.44, 0.18); puff(0, 0.7, 0.2);
   earth(1, "#8278AE", -0.96, 0.96);
   earth(0.86, "#968ABD", -0.96, 0.6);
@@ -79,10 +79,10 @@ function gdDraw() {
   ctx.fillRect(0, -400, 1000, 1200);
   ctx.restore();
   // dalekie ławice w środku i małe wysepki na horyzoncie
-  gdBank(330, 330, 120, "#D9CCEE", "#DCD0EF", 0.42);
-  gdBank(640, 300, 150, "#D9CCEE", "#E4D4EA", 0.42);
-  gdBank(480, 130, 90, "#CFC6F0", "#E6DDF4", 0.32);
-  gdBank(760, 90, 80, "#CFC6F0", "#E6DDF4", 0.32);
+  gdBank(330, 330, 120, "#C4D8F4", "#D8E8FA", 0.42);
+  gdBank(640, 300, 150, "#C4D8F4", "#D8E8FA", 0.42);
+  gdBank(480, 130, 90, "#BCD2F4", "#D3E4FA", 0.32);
+  gdBank(760, 90, 80, "#BCD2F4", "#D3E4FA", 0.32);
 }
 // boki rysujemy osobno (dwa plany), żeby mgiełka nie barwiła łuny
 function gdFar() {
@@ -115,7 +115,7 @@ function skyGarden() {
   SKY_G.cv = mk(() => {
     gdDraw();
     ctx.drawImage(far, 0, 0, SKY_G.w, SKY_G.h);
-    gdSea(440, "#DAD2F3", 24, 1);
+    gdSea(440, "#C6DCF7", 24, 1);
     ctx.drawImage(near, 0, 0, SKY_G.w, SKY_G.h);
     // smugi wiatru po bokach
     ctx.globalAlpha = 0.6;
@@ -124,8 +124,8 @@ function skyGarden() {
     ctx.globalAlpha = 0.75;
     for (const [x, y, s, a] of [[212, 270, 0.8, -0.6], [178, 238, 0.6, -0.9], [285, 190, 0.6, -0.5], [716, 150, 0.7, -0.7], [690, 215, 0.5, -1], [820, 300, 0.7, -0.5], [150, 90, 0.7, -0.8]]) dmSeed(x, y, s, a);
     ctx.globalAlpha = 1;
-    gdSea(466, "#EDE4F5", 24, 3, "#FFF0DA");
-    gdSea(488, "#FFF5E8", 22, 5, "#FFFAF0");
+    gdSea(466, "#DCEBFB", 24, 3, "#FFF3E0");
+    gdSea(488, "#F3F9FF", 22, 5, "#FFFDF8");
   });
   return SKY_G.cv;
 }

@@ -3,13 +3,13 @@
 //   oblok – mapa 2: różowa trawa (cała, bez zielonych plam – decyzja użytkowniczki), warstwa ziemi (skyEarth) na grubym, puszystym obłoku (23.12.2026)
 // Wysepki pod kręgi (G.small) mają odrobinę ciemniejszą trawę, żeby odcinały się od dużych wysp.
 const SKY_ST = {
-  // Hierarchia jak na mapie 1: najjaśniejsza jest droga, trawa ma średni ton, spód wysp jest ciemny i ciągły, obłoki spokojne (nigdy białe).
+  // Hierarchia jak na mapie 1: najjaśniejsza jest droga, trawa ma średni ton, spód wysp jest ciemny i ciągły, obłoki spokojne, błękitne (nigdy białe).
   oblok: {
     big: { g: "#EE9CC0", gL: "#F4AECD", gM: "#E88FB6", gD: "#C4649A", dot: "#FBD3E3" },
     small: { g: "#E791B8", gL: "#EFA5C6", gM: "#DE83AC", gD: "#B95A90", dot: "#F8C8DC" },
     earth: ["#8A6DB4", "#9A7DC2", "#AB8ECD", "#735A9F"], // ziemia: podstawa, warstwa, jasny pas pod trawą, cień
-    cloud: ["#A99DDC", "#BDB2E8", "#D0C7F1"], // od tyłu do przodu
-    edge: ["#998CD0", "#AA9EDD", "#BDB2E8"], // cień u dołu każdej warstwy
+    cloud: ["#8DB4E6", "#A9CBF2", "#C6DFF9"], // od tyłu do przodu
+    edge: ["#7BA2DA", "#93B8E8", "#ADCDF2"], // cień u dołu każdej warstwy
   },
 };
 // Zawijas wiatru: spirala z ogonem (dir – w którą stronę)
@@ -47,7 +47,7 @@ function skyClouds2(G, c, i) {
     [r0, dy, ph] = [[17, 9, 0], [14, 7, 1], [10.5, 5, 2]][i],
     r = r0 * z,
     P = [];
-  for (let x = G.x0 + r * (0.6 + 0.3 * ph), n = ph * 2; x <= G.x1 - r * 0.55; n++) {
+  for (let x = G.x0 + Math.max(r * 0.8, w * (0.09 + 0.03 * ph)), n = ph * 2; x <= G.x1 - Math.max(r * 0.8, w * 0.1); n++) {
     const k = 0.42 + 0.58 * Math.pow(Math.sin((Math.PI * (x - G.x0)) / w), 0.8),
       v = [1, 0.35, 0.7, 0.1, 0.85, 0.45][n % 6], // duże i małe kłęby na przemian
       q = r * k * (0.66 + 0.46 * v);
