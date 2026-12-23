@@ -287,7 +287,7 @@ function dmDyn(it, t) {
   if (it.t === "dmFork") return dmForkDyn(it, t);
   const s = it.s || 1, ph = it.x * 0.031 + it.y * 0.017, isle = it.t === "dmIsle" || it.t === "dmBasket", // unoszą się
     // przechył rośnie z wysokością (nasada stoi); zgięte wiatrem drżą szybciej
-    sh = CALM || isle ? 0 : it.t === "dmBent" ? 0.05 * Math.sin(2.6 * t + ph) + 0.02 * Math.sin(5.3 * t + ph) : 0.035 * Math.sin(1.05 * t + ph);
+    sh = CALM || isle || it.t === "dmLamp" ? 0 : it.t === "dmBent" ? 0.05 * Math.sin(2.6 * t + ph) + 0.02 * Math.sin(5.3 * t + ph) : 0.035 * Math.sin(1.05 * t + ph);
   ctx.save();
   ctx.translate(it.x, it.y + (isle && !CALM ? 2 * Math.sin(0.8 * t + ph) : 0));
   ctx.transform(it.m ? -s : s, 0, sh * s, s, 0, 0);
@@ -311,4 +311,9 @@ function dmDrift(t) {
     const p = CALM ? i / 6 : (0.16 * t + i / 6) % 1;
     dmSeedSpr(562 - 130 * p, 126 + ((i * 7) % 16) + 4 * Math.sin(2 * t + i * 1.9), 0.38, -1.15, Math.min(1, 6 * p, 5 * (1 - p)));
   }
+}
+// wysokie ozdoby (z: 1) do wspólnej kolejki z wieżami i stworami (tdDynamic, 26c) – kto stoi niżej na ekranie, zasłania tego za nim
+function dmTall() {
+  const t = CALM ? 0 : T;
+  return ((TD.L.sky && TD.L.sky.deco) || []).filter((it) => it.z).map((it) => ({ y: it.y, draw: () => dmDyn(it, t) }));
 }

@@ -199,7 +199,7 @@ Mapa 1 (`24b`): trasa ok. 2830 px (wcześniej 2250) – balans fal do sprawdzeni
      - Trawa pudrowo-różowa, pod każdą sceną szałwiowa łączka (automatycznie pod ozdobami + `sky.meadow`), wysepki pod kręgi szałwiowe.
      - Wyspy mają grubą warstwę ziemi (`skyEarth`, kolory `SKY_ST.oblok.earth`) i osobne obłoki pod spodem (`skyClouds2`, `skyPuff2`); wyspy w tle (`gdIsle`) nieregularne, z bryłą ziemi.
      - Nowe ozdoby w `td/js/28o_niebo_ozdoby3.js`: drzewo, krzak, niebieskie dzwonki, koralowe maki, lampa z puchu, dzwonki wietrzne, głazy, koszyk na nasionkach. Mleczy jest mniej.
-     - **Zasada:** budynki i drzewa w prawdziwej wielkości, na tylnym brzegu wyspy (na tle nieba) albo na własnym kawałku lądu za drogą. Altana stoi na cyplu dobudowanym na prawo od drogi.
+     - **Zasada:** budynki i drzewa w prawdziwej wielkości, na tylnym brzegu wyspy (na tle nieba) albo na własnym kawałku lądu za drogą. Altana stoi na cyplu dobudowanym na prawo od drogi. Ozdoba może trochę nachodzić na drogę, jeśli wynika to z perspektywy (stoi bliżej niż droga) – wtedy pole `z: 1`, a stwory przechodzą za nią (`dmTall`, 28m).
    - Dalej: ocena wyglądu → karta mapy, Zasady gry, końcowy balans.
    **Tło mapy 2:** zrobione w kodzie (28n). Zapasowo, gdyby miało być z ChatGPT: prompt w `docs/ref_podniebne/prompt_tlo_mapy2.txt` (jako wzory dołączyć `td/img/tlo_niebo.webp` i `mapa2_podglad.png`; niebo lawendowo-brzoskwiniowe, bez różu, żeby nie zlewało się z trawą). Docelowo plik `td/img/tlo_zachod.webp`.
 

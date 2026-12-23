@@ -115,7 +115,8 @@ const TD_MAPA2 = (() => {
       ],
       // dodatkowe łączki [x, y, rx, ry] tam, gdzie nie ma ozdób – żeby róż nie dominował (28l)
       meadow: [[668, 330, 40, 14], [660, 432, 44, 16], [772, 175, 34, 26], [270, 330, 34, 34], [512, 352, 40, 24], [396, 40, 44, 18], [430, 285, 30, 10], [120, 400, 36, 14], [826, 392, 40, 18], [536, 440, 38, 14], [165, 222, 34, 9]],
-      // sceny – litery jak na docs/ref_podniebne/plan_ozdob_mapy2.png; dyn: 1 – kołyszą się (dmDyn, 28m), L: 1 – przed drogą
+      // sceny – litery jak na docs/ref_podniebne/plan_ozdob_mapy2.png; dyn: 1 – kołyszą się (dmDyn, 28m), L: 1 – przed drogą,
+      // z: 1 – (razem z dyn) wysoka ozdoba przed drogą: może na nią nachodzić, stwory dalej od widza przechodzą za nią
       deco: [
         // A – portal: trawy pampasowe po bokach, złote mlecze z przodu
         { t: "dmPampas", x: 884, y: 204, s: 0.5 },
@@ -124,7 +125,7 @@ const TD_MAPA2 = (() => {
         { t: "dmGold", x: 880, y: 246, s: 0.62, L: 1 },
         { t: "dmPoppy", x: 913, y: 243, s: 0.55, L: 1 },
         // B – zwrotnica: dmuchawiec pokazuje otwartą drogę
-        { t: "dmFork", x: 735, y: 262, s: 0.68, dyn: 1 },
+        { t: "dmFork", x: 736, y: 264, s: 0.82, dyn: 1, z: 1 },
         { t: "dmRocks", x: 812, y: 276, s: 0.5, L: 1 },
         // C – prawa górna: trzy dmuchawce za drogą
         { t: "dmTrio", x: 678, y: 79, s: 0.66, dyn: 1 },
@@ -136,7 +137,7 @@ const TD_MAPA2 = (() => {
         { t: "dmBent", x: 548, y: 134, s: 0.7, dyn: 1 },
         { t: "dmRocks", x: 500, y: 177, s: 0.5, L: 1 },
         // E – zawijas 1: olbrzymi dmuchawiec
-        { t: "dmGiant", x: 316, y: 129, s: 0.82, dyn: 1 },
+        { t: "dmGiant", x: 322, y: 131, s: 0.98, dyn: 1, z: 1 },
         { t: "dmChime", x: 462, y: 117, s: 0.78 },
         // F – złączenie: zamknięte pąki i mlecze
         { t: "dmBuds", x: 230, y: 178, s: 0.62 },
@@ -145,7 +146,7 @@ const TD_MAPA2 = (() => {
         { t: "dmPampas", x: 70, y: 262, s: 0.55, L: 1 },
         // H – baza: dwa dmuchawce, mlecze przy łuku
         { t: "dmTrio", x: 128, y: 450, s: 0.5, dyn: 1 },
-        { t: "dmLamp", x: 197, y: 452, s: 0.78 },
+        { t: "dmLamp", x: 197, y: 454, s: 0.95, dyn: 1, z: 1 },
         { t: "dmGold", x: 112, y: 500, s: 0.6, L: 1 },
         { t: "dmPoppy", x: 154, y: 502, s: 0.6, L: 1 },
         // I – zakręt schodów: mały dmuchawiec i mlecze
@@ -156,17 +157,17 @@ const TD_MAPA2 = (() => {
         { t: "dmArch", x: 360, y: 293, s: 0.78 },
         { t: "dmTree", x: 486, y: 293, s: 0.78, dyn: 1 },
         // K – zawijas 2: w połowie zdmuchnięty olbrzym
-        { t: "dmBlown", x: 564, y: 446, s: 0.72, dyn: 1 },
+        { t: "dmBlown", x: 566, y: 447, s: 0.92, dyn: 1, z: 1 },
         { t: "dmBush", x: 728, y: 446, s: 0.6 },
         { t: "dmPoppy", x: 712, y: 450, s: 0.5 },
         { t: "dmRocks", x: 628, y: 493, s: 0.6, L: 1 },
         { t: "dmGold", x: 694, y: 492, s: 0.5, L: 1 },
         // L – prawa dolna: altana z kopułą z puchu
-        { t: "dmGazebo", x: 908, y: 440, s: 0.86 },
+        { t: "dmGazebo", x: 907, y: 443, s: 0.94 },
         { t: "dmBush", x: 942, y: 456, s: 0.6 },
         { t: "dmPoppy", x: 868, y: 466, s: 0.55, L: 1 },
         { t: "dmGold", x: 800, y: 494, s: 0.55, L: 1 },
-        { t: "dmLamp", x: 802, y: 446, s: 0.8 },
+        { t: "dmLamp", x: 804, y: 447, s: 1, dyn: 1, z: 1 },
         { t: "dmBells", x: 750, y: 350, s: 0.45 },
         // M – wysepka na obłoku
         { t: "dmIsle", x: 652, y: 268, s: 0.68, dyn: 1 },

@@ -98,4 +98,4 @@ function dmBasket() {
 }
 Object.assign(SKY_DECO, { dmTree, dmBush, dmBells, dmPoppy, dmLamp, dmChime, dmRocks, dmBasket });
 Object.assign(DM_SH, { dmTree: 20, dmBush: 20, dmBells: 14, dmPoppy: 14, dmLamp: 10, dmChime: 24, dmRocks: 22 });
-Object.assign(DM_BOX, { dmTree: [-54, -92, 44, 12], dmBells: [-36, -62, 36, 8], dmPoppy: [-26, -46, 28, 8], dmBasket: [-36, -84, 36, 8] });
+Object.assign(DM_BOX, { dmTree: [-54, -92, 44, 12], dmBells: [-36, -62, 36, 8], dmPoppy: [-26, -46, 28, 8], dmBasket: [-36, -84, 36, 8], dmLamp: [-36, -76, 14, 8] });

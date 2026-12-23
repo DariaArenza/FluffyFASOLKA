@@ -554,7 +554,7 @@ function skyDecoDyn() {
   if (!d) return;
   const t = CALM ? 0 : T;
   for (const it of d)
-    if (it.dyn) {
+    if (it.dyn && !it.z) {
       const ph = it.x * 0.01;
       if (it.t.startsWith("dm")) dmDyn(it, t); // mapa 2: dmuchawce (28m)
       else if (it.t === "pinwheel") skyDecoItem(Object.assign({}, it, { v: (it.v || 0) + 6 * t })); // kręci się z wiatrem

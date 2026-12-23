@@ -147,6 +147,7 @@ function tdDynamic(f) {
   // wieże, stworzenia i myszka – od tyłu do przodu
   const all = [...TD.towers.map((w) => ({ y: w.y, draw: () => tdTower(w) })), ...TD.enemies.map((e) => ({ y: e.y + 0.5, draw: () => tdEnemy(e) })), { y: L.mouse[1] + 0.2, draw: tdGuard }];
   if (TD.vd) all.push({ y: TD.vd.y + 16.3, draw: tdVendDiver }); // borsuk-nurek (56)
+  all.push(...dmTall()); // wysokie ozdoby mapy 2 (28m)
   all.sort((a, b) => a.y - b.y);
   for (const o of all) o.draw();
   tdDrawShots();
