@@ -246,8 +246,33 @@ function skyWindStatic() {
     }
   }
 }
-// Strzałki „>>>” jadące z wiatrem i zawijasy podmuchów przy brzegach drogi
+// Mapy 3/4: jeden równy sznur strzałek płynie przez całe płyty i łagodnie znika na końcach. Miejsce liczone dokładnie między
+// próbkami trasy (zaokrąglanie do próbki dawało „zacinanie”). Kropki trasy na tym odcinku są schowane (tdRoutePreview, 28g).
+const TP_WIATR_V = 46, // px/s
+  TP_WIATR_GAP = 24;
+function tpWiatrDyn() {
+  for (const run of skyKind("+")) {
+    const d0 = run[0].d,
+      L = run[run.length - 1].d - d0;
+    if (L < 40) continue;
+    let i = 0;
+    for (let q = (skyT() * TP_WIATR_V) % TP_WIATR_GAP; q < L; q += TP_WIATR_GAP) {
+      while (i < run.length - 2 && run[i + 1].d - d0 < q) i++;
+      const a = run[i],
+        b = run[i + 1],
+        f = Math.max(0, Math.min(1, (d0 + q - a.d) / Math.max(1e-4, b.d - a.d))),
+        x = a.x + (b.x - a.x) * f,
+        y = a.y + (b.y - a.y) * f;
+      ctx.globalAlpha = Math.max(0, Math.min(1, (q - 8) / 22, (L - 8 - q) / 22));
+      tdChevron(x, y + 1.4, a.ang, 1.5, "#5E9FD6");
+      tdChevron(x, y, a.ang, 1.5, SKY3.windC);
+    }
+    ctx.globalAlpha = 1;
+  }
+}
+// Stara mapa 1 (widok z boku): strzałki „>>>” jadące z wiatrem i zawijasy podmuchów przy brzegach drogi
 function skyWindDyn() {
+  if (skyIsTop()) return void tpWiatrDyn();
   const t = skyT();
   for (const run of skyKind("+")) {
     const n = run.length,
