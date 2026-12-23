@@ -10,21 +10,24 @@ const SKY_ST = {
   grz: { g: "#A2D85C", gL: "#C3EC7E", gM: "#90C84F", gD: "#75B246", r: "#8069CB", rL: "#A08BE0", rD: "#6853AF", clod: "rgba(206,192,250,.35)", band: "", pat: "", rim: "#5E4AA2", dot: "#FFF3D6" },
 };
 const SKY_HUB = [["#FFB3DE", "#E588BF", "#FFE0F2"], ["#A8EEFF", "#6FCBE6", "#E4FBFF"]];
-// Ścieżka spodu skały: od brzegu trawy w dół; okrągła (grz) albo zębata; up – o ile podnieść spód (jaśniejsza ścianka)
-function skyRock2Path(G, i0, i1, up) {
+// Ścieżka spodu skały: idzie za przednim brzegiem trawy co 2 px (bez „kolców” przy wcięciach brzegu), głębokość między
+// wierzchołkami G.bot zębata albo (grz) okrągła; up – o ile podnieść spód (dla ścianek jasnej i ciemnej)
+function skyRock2Path(G, up) {
   const B = G.bot,
-    x0 = B[i0].x,
-    x1 = B[i1].x,
+    x0 = B[0].x,
+    x1 = B[B.length - 1].x,
     P = [];
-  for (let i = i0; i <= i1; i++) P.push([B[i].x, skyFaceBot(G, B[i].x) + (G.st === "grz" ? Math.pow(Math.sin((Math.PI * i) / (B.length - 1)), 0.6) * G.depth * 0.85 : B[i].d) - (i && i < B.length - 1 ? up : 0)]);
-  ctx.beginPath();
-  for (let x = x0; x <= x1; x += 2) ctx.lineTo(x, skyBot(G, x) + 1);
-  if (G.st !== "grz") for (let i = P.length - 1; i >= 0; i--) ctx.lineTo(P[i][0], P[i][1]);
-  else {
-    ctx.lineTo(...P[P.length - 1]);
-    for (let i = P.length - 2; i > 0; i--) ctx.quadraticCurveTo(P[i][0], P[i][1], (P[i][0] + P[i - 1][0]) / 2, (P[i][1] + P[i - 1][1]) / 2);
-    ctx.lineTo(...P[0]);
+  let i = 1;
+  for (let x = x0; x <= x1; x += 2) {
+    while (i < B.length - 1 && B[i].x < x) i++;
+    const a = B[i - 1],
+      b = B[i],
+      d = G.st === "grz" ? Math.pow(Math.sin((Math.PI * (x - x0)) / (x1 - x0)), 0.6) * G.depth * 0.85 : a.d + ((b.d - a.d) * (x - a.x)) / (b.x - a.x || 1);
+    P.push([x, skyFaceBot(G, x) + Math.max(0, d - up)]);
   }
+  ctx.beginPath();
+  for (const [x] of P) ctx.lineTo(x, skyBot(G, x) + 1);
+  for (let k = P.length - 1; k >= 0; k--) ctx.lineTo(P[k][0], P[k][1]);
   ctx.closePath();
 }
 // Zdobiony pas biegnący pod trawą wzdłuż przedniego brzegu wyspy: a – odstęp od trawy, h – wysokość
@@ -108,12 +111,12 @@ function tdSkyIsle2(G) {
     n = B.length - 1;
   // skała: bryła, jasna lewa ścianka, ciemniejsza prawa
   ctx.fillStyle = c.r;
-  skyRock2Path(G, 0, n, 0);
+  skyRock2Path(G, 0);
   ctx.fill();
   const l = Math.max(1, Math.floor(0.3 * n)),
     d = Math.min(n - 1, Math.ceil(0.68 * n));
   ctx.save();
-  skyRock2Path(G, 0, n, 3);
+  skyRock2Path(G, 3);
   ctx.clip();
   const bottom = G.front + G.face + G.depth + 8,
     side = (x0, x1, lean, col) => {
@@ -130,7 +133,7 @@ function tdSkyIsle2(G) {
   ctx.restore();
   // kamyczki i pas przycięte do bryły skały
   ctx.save();
-  skyRock2Path(G, 0, n, 0);
+  skyRock2Path(G, 0);
   ctx.clip();
   ctx.fillStyle = c.clod;
   for (const q of G.clods) {
@@ -187,4 +190,89 @@ function tdSkyIsle2(G) {
     else circ(q.x, q.y, 1.4);
   });
   ctx.restore();
+}
+// ---------- naturalny brzeg wyspy (mapa z polem sky.blob) ----------
+// Elipsy z danych mapy to tylko szkic: skyBlob łączy je w jeden płynny kształt (bez „bąbli” i ostrych wcięć między kołami)
+// i lekko go faluje. Wynik ["p", x, y, szer, wys, punkty, spód, góra] – spód i góra: brzeg dla każdego całego x.
+function skyBlob(list, small) {
+  const mix = small ? 10 : 46, // jak szeroko zlewają się sąsiednie elipsy
+    q = small ? 2 : 3, // siatka
+    m = 24,
+    amp = small ? 0.8 : 1,
+    x0 = Math.min(...list.map((e) => e[1] - e[3])) - m,
+    y0 = Math.min(...list.map((e) => e[2] - e[4])) - m,
+    nx = Math.ceil((Math.max(...list.map((e) => e[1] + e[3])) + m - x0) / q),
+    ny = Math.ceil((Math.max(...list.map((e) => e[2] + e[4])) + m - y0) / q),
+    // odległość od brzegu (ujemna w środku); elipsa trochę „kwadratowa”, żeby boki były spokojniejsze
+    field = (x, y) => {
+      let d = 1e3;
+      for (const [, ex, ey, rx, ry] of list) {
+        const k = Math.pow(Math.pow(Math.abs(x - ex) / rx, 2.4) + Math.pow(Math.abs(y - ey) / ry, 2.4), 1 / 2.4),
+          a = (k - 1) * Math.min(rx, ry),
+          h = Math.max(0, mix - Math.abs(d - a)) / mix;
+        d = Math.min(d, a) - (h * h * mix) / 4;
+      }
+      return d + (small ? 0 : 4) + amp * (3.4 * Math.sin(x * 0.051 + y * 0.037) + 2.2 * Math.sin(x * 0.093 - y * 0.071 + 2) + 1.2 * Math.sin(x * 0.19 + y * 0.16));
+    },
+    F = [];
+  for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) F.push(field(x0 + i * q, y0 + j * q));
+  // obrys: odcinki na oczkach siatki, potem połączone w pętlę (najdłuższa)
+  const at = (i, j) => F[j * (nx + 1) + i],
+    P = new Map(),
+    next = new Map(),
+    cut = (i, j, i2, j2) => {
+      const a = at(i, j),
+        t = a / (a - at(i2, j2)),
+        key = [Math.min(i, i2), Math.min(j, j2), i === i2 ? "v" : "h"].join();
+      P.set(key, [x0 + (i + (i2 - i) * t) * q, y0 + (j + (j2 - j) * t) * q]);
+      return key;
+    };
+  for (let j = 0; j < ny; j++)
+    for (let i = 0; i < nx; i++) {
+      const c = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]],
+        outs = [],
+        ins = [];
+      for (let k = 0; k < 4; k++) {
+        const a = c[k],
+          b = c[(k + 1) % 4],
+          ia = at(...a) < 0,
+          ib = at(...b) < 0;
+        if (ia && !ib) outs.push(cut(...a, ...b));
+        if (!ia && ib) ins.push(cut(...a, ...b));
+      }
+      outs.forEach((o, k) => next.set(o, ins[k]));
+    }
+  let best = [];
+  while (next.size) {
+    const loop = [];
+    let k = next.keys().next().value;
+    while (next.has(k)) {
+      loop.push(P.get(k));
+      const n = next.get(k);
+      next.delete(k);
+      k = n;
+    }
+    if (loop.length > best.length) best = loop;
+  }
+  const xs = best.map((p) => p[0]),
+    ys = best.map((p) => p[1]),
+    bx = Math.min(...xs),
+    by = Math.min(...ys),
+    bot = {},
+    top = {};
+  best.forEach((a, i) => {
+    const b = best[(i + 1) % best.length],
+      [l, r] = a[0] < b[0] ? [a, b] : [b, a];
+    for (let x = Math.ceil(l[0]); x <= r[0]; x++) {
+      const y = l[1] + ((r[1] - l[1]) * (x - l[0])) / (r[0] - l[0] || 1);
+      bot[x] = Math.max(bot[x] == null ? -Infinity : bot[x], y);
+      top[x] = Math.min(top[x] == null ? Infinity : top[x], y);
+    }
+  });
+  return ["p", bx, by, Math.max(...xs) - bx, Math.max(...ys) - by, best, bot, top];
+}
+function skyInPoly(P, x, y) {
+  let on = false;
+  for (let i = 0, j = P.length - 1; i < P.length; j = i++) if (P[i][1] > y !== P[j][1] > y && x < ((P[j][0] - P[i][0]) * (y - P[i][1])) / (P[j][1] - P[i][1]) + P[i][0]) on = !on;
+  return on;
 }

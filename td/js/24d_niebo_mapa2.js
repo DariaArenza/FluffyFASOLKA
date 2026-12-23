@@ -1,6 +1,6 @@
 // 24d_niebo_mapa2.js — Little Bean Defense, mapa 2 ze zwrotnicą (w budowie, krok 6 w docs/td_podniebne_krolestwo.md).
 // Ładuje się przed 24b (TD_LEVELS dokłada ją na końcu). Testerzy jej nie widzą: jest na liście tylko pod adresem td/index.html?mapa2.
-// Wygląd TYMCZASOWY (kolory i skały mapy 1, bez ozdób) – docelowo zachód słońca i trzy rodzaje wysp.
+// Wygląd w budowie: trzy rodzaje wysp (28l) – do oceny; niebo i ozdoby jeszcze nie zrobione.
 // Dwie trasy: A – góra (krótsza, z wiatrem), B – dół (dłuższa). Wspólny początek do rozwidlenia i wspólny koniec od złączenia.
 const TD_TEST2 = /[?&]mapa2\b/.test(location.search);
 const TD_MAPA2 = (() => {
@@ -18,8 +18,8 @@ const TD_MAPA2 = (() => {
       [165, 470, ""],
       [88, 470, ""],
     ],
-    // wyspa z listy elips [x, y, rx, ry]
-    isle = (list, pal) => ({ g: list.map((e) => ["e", ...e]), pal });
+    // wyspa z listy elips [x, y, rx, ry] – szkic kształtu (sky.blob), st – rodzaj (28l)
+    isle = (list, st) => ({ g: list.map((e) => ["e", ...e]), st });
   return {
     id: "niebo2",
     test: 1, // w budowie: od razu odblokowana
@@ -91,21 +91,23 @@ const TD_MAPA2 = (() => {
       skyLoopHole([695, 465], [-1, 0], 38, 42, -1),
     ],
     sky: {
+      blob: 1, // elipsy zlane w jeden naturalny brzeg (skyBlob, 28l)
+      padSt: ["wis", "grz", "wis", "wis", "lav", "lav", "lav", "grz", null, "grz", null],
       isles: [
-        isle([[905, 222, 72, 30], [838, 240, 46, 34]]),
-        isle([[768, 250, 44, 30], [770, 200, 36, 60], [762, 152, 42, 30]], 1),
-        isle([[655, 98, 88, 34], [600, 112, 40, 30], [690, 84, 44, 30]]),
-        isle([[520, 150, 70, 30], [455, 146, 44, 28], [566, 142, 34, 24]], 1),
-        isle([[390, 104, 66, 52], [392, 62, 54, 48], [352, 150, 46, 28], [424, 140, 40, 30]]),
-        isle([[272, 162, 48, 38], [262, 206, 50, 32], [196, 214, 50, 28]], 1),
-        isle([[122, 256, 48, 30], [84, 248, 34, 20]]),
-        isle([[775, 340, 42, 30], [828, 396, 46, 36], [836, 440, 40, 42], [790, 466, 74, 28]], 1),
-        isle([[660, 410, 72, 66], [640, 372, 58, 52], [690, 462, 52, 28], [610, 464, 52, 28]]),
-        isle([[528, 440, 44, 34], [506, 398, 40, 38], [506, 344, 38, 34]], 1),
-        isle([[428, 294, 62, 30], [370, 322, 38, 28], [470, 312, 34, 22]]),
-        isle([[350, 392, 38, 34], [312, 428, 52, 28], [272, 440, 38, 30]], 1),
-        isle([[270, 330, 34, 56]]),
-        isle([[128, 474, 96, 34], [160, 418, 46, 30], [60, 480, 54, 28], [128, 384, 36, 22]], 1),
+        isle([[905, 222, 72, 30], [838, 240, 46, 34]], "lav"),
+        isle([[768, 250, 48, 32], [770, 200, 36, 60], [766, 152, 42, 30]], "wis"),
+        isle([[655, 98, 88, 34], [600, 112, 40, 30], [690, 84, 44, 30]], "grz"),
+        isle([[520, 150, 70, 30], [455, 146, 44, 28], [566, 142, 34, 24]], "lav"),
+        isle([[390, 104, 66, 52], [392, 62, 54, 48], [346, 150, 54, 30], [424, 140, 40, 30]], "wis"),
+        isle([[272, 162, 48, 38], [262, 206, 50, 32], [196, 214, 50, 28]], "grz"),
+        isle([[122, 256, 48, 30], [84, 248, 34, 20]], "lav"),
+        isle([[775, 340, 42, 30], [828, 396, 46, 36], [836, 440, 40, 42], [790, 466, 74, 28]], "lav"),
+        isle([[660, 410, 72, 66], [640, 372, 58, 52], [690, 462, 52, 28], [602, 464, 66, 28]], "grz"),
+        isle([[536, 446, 50, 38], [506, 398, 40, 38], [506, 344, 38, 34]], "wis"),
+        isle([[428, 294, 62, 30], [370, 322, 38, 28], [470, 312, 34, 22]], "lav"),
+        isle([[350, 392, 38, 34], [312, 428, 52, 28], [272, 440, 38, 30]], "wis"),
+        isle([[270, 330, 34, 56]], "lav"),
+        isle([[128, 474, 96, 34], [160, 418, 46, 30], [60, 480, 54, 28], [128, 384, 36, 22]], "grz"),
       ],
     },
     seed: 23,

@@ -12,6 +12,12 @@ function skyShapeAdd(sh, dy) {
     ctx.ellipse(sh[1], sh[2] + dy, sh[3], sh[4], 0, 0, 6.283);
     return;
   }
+  if (sh[0] === "p") {
+    // gotowy obrys (skyBlob w 28l)
+    sh[5].forEach(([x, y], i) => (i ? ctx.lineTo(x, y + dy) : ctx.moveTo(x, y + dy)));
+    ctx.closePath();
+    return;
+  }
   const [, x, y0, w, h] = sh,
     y = y0 + dy,
     r = Math.min(h / 2, 26);
@@ -34,6 +40,10 @@ function skyShapeBot(sh, x, top) {
     if (Math.abs(k) >= 1) return top ? Infinity : -Infinity;
     return sh[2] + (top ? -1 : 1) * sh[4] * Math.sqrt(1 - k * k);
   }
+  if (sh[0] === "p") {
+    const v = sh[top ? 7 : 6][Math.round(x)];
+    return v == null ? (top ? Infinity : -Infinity) : v;
+  }
   const [, x0, y0, w, h] = sh,
     r = Math.min(h / 2, 26);
   if (x < x0 || x > x0 + w) return top ? Infinity : -Infinity;
@@ -43,6 +53,7 @@ function skyShapeBot(sh, x, top) {
 }
 function skyInShape(sh, x, y) {
   if (sh[0] === "e") return ((x - sh[1]) / sh[3]) ** 2 + ((y - sh[2]) / sh[4]) ** 2 < 1;
+  if (sh[0] === "p") return skyInPoly(sh[5], x, y);
   return x > sh[1] + 4 && x < sh[1] + sh[3] - 4 && y > sh[2] + 3 && y < sh[2] + sh[4] - 3;
 }
 function skyBot(G, x) {
@@ -81,6 +92,7 @@ function skyIsles() {
       if (r() < 0.5) g.push(["e", x + side * (rx - 4), y + 3 + 3 * r(), 9 + 5 * r(), 7 + 2 * r()]);
       list.push({ g, face: 9 + 5 * r(), cone: 24 + 14 * r(), small: 1, pal: r() < 0.5 ? 1 : 0, st: L.sky.padSt && L.sky.padSt[L.pads.findIndex((p) => p[0] === x && p[1] === y)] });
     }
+  if (L.sky.blob) for (const G of list) G.g = [skyBlob(G.g, G.small)]; // naturalne brzegi (28l)
   for (const G of list) {
     G.x0 = Math.min(...G.g.map((sh) => (sh[0] === "e" ? sh[1] - sh[3] : sh[1])));
     G.x1 = Math.max(...G.g.map((sh) => (sh[0] === "e" ? sh[1] + sh[3] : sh[1] + sh[3])));
@@ -297,7 +309,7 @@ function skyIsleExtras(list, vert) {
     pads = TD.L.pads;
   for (const G of list) {
     G.drips = [];
-    if (G.small || !G.bot || G.bot.length < 3) continue;
+    if (G.st || G.small || !G.bot || G.bot.length < 3) continue;
     const span = G.x1 - G.x0,
       okX = (x) => x > 8 && x < TD_W - 8 && !vert.some((vx) => Math.abs(vx - x) < 26) && skyBot(G, x) > -Infinity;
     // strużki wody z głębokich czubków (nie nad kręgami poniżej)

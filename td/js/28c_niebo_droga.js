@@ -43,6 +43,7 @@ function skyRoadOf(P) {
 // Czy punkt leży na wierzchu kształtu wyspy (bez marginesu)
 function skyOnShape(sh, x, y) {
   if (sh[0] === "e") return ((x - sh[1]) / sh[3]) ** 2 + ((y - sh[2]) / sh[4]) ** 2 < 1;
+  if (sh[0] === "p") return skyInPoly(sh[5], x, y);
   return x >= sh[1] && x <= sh[1] + sh[3] && y >= sh[2] && y <= sh[2] + sh[4];
 }
 // Kawałki trasy: kolejne próbki spełniające warunek
@@ -229,6 +230,7 @@ function tdSkyStatic(f) {
   const S = skyRoad();
   // skalne kolumny pod schodami
   for (const run of skyRuns(S, (s) => s.k === "s")) {
+    if (TD.L.sky.blob) break; // mapa 2: schody leżą na wyspach, bez kolumn
     const x = run[0].x,
       y0 = Math.min(...run.map((s) => s.y)),
       y1 = Math.max(...run.map((s) => s.y));
