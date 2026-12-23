@@ -7,7 +7,7 @@ function tdDrawRange() {
     const opt = m.pick >= 0 && m.opts[m.pick];
     let range = 0;
     // wieża: zasięg na bieżącym poziomie (przy wybranym ulepszeniu – na następnym)
-    if (m.kind === "tower") range = TD_TOWERS[m.ref.k].rng[m.ref.lv + (opt && opt.id === "up" ? 1 : 0)] || 0;
+    if (m.kind === "tower") range = TD_TOWERS[m.ref.k].rng[opt && opt.id === "up" ? opt.info.lv : m.ref.lv] * (m.ref.bR || 1) || 0;
     else if (opt && TD_TOWERS[opt.id]) range = TD_TOWERS[opt.id].rng[0];
     if (range) {
       // miękkie koło: w środku prawie przezroczyste, gęstnieje ku brzegowi; jasna obwódka z cieniem (7.12.2026)
@@ -68,6 +68,7 @@ function tdDrawShots() {
     ctx.save();
     ctx.translate(s.x, s.y);
     ctx.rotate(8 * T);
+    if (s.big) ctx.scale(1.7, 1.7);
     ctx.fillStyle = TDC.crysL;
     ctx.beginPath();
     ctx.moveTo(0, -4);
@@ -110,6 +111,8 @@ function tdDrawShots() {
       skyPop(g, p); // znikanie pokonanego stwora (28z)
     } else if (g.k === "gust") {
       skyEnGustRing(g, p); // podmuch Porywacza (28k)
+    } else if (SKY_RING[g.k]) {
+      SKY_RING[g.k](g, p); // nowe efekty (28p)
     } else if (g.k === "stun") {
       skyEnThunder(g, p); // grzmot Burzowego wieloryba (28k)
     } else {
@@ -145,6 +148,7 @@ function tdDynamic(f) {
   tdBase(L.base[0], L.base[1]);
   if (L.fork) tdDrawFork(); // zwrotnica (24d)
   tdDrawRange();
+  tdDrawMore(); // mgiełka ślimaka, nasionka, nitka iskierek (28l)
   tdRoutePreview(); // kropki trasy w przerwie (28g)
   // wieże, stworzenia i myszka – od tyłu do przodu
   const all = [...TD.towers.map((w) => ({ y: w.y, draw: () => tdTowerMap(w) })), ...TD.enemies.map((e) => ({ y: e.y + 0.5, draw: () => tdEnemyMap(e) })), { y: L.mouse[1] + 0.2, draw: tdGuard }];
@@ -152,6 +156,7 @@ function tdDynamic(f) {
   all.sort((a, b) => a.y - b.y);
   for (const o of all) o.draw();
   tdDrawShots();
+  tdDrawMerge(); // tryb łączenia (24e)
   for (const w of TD.towers) tdKillBadge(w);
   tdSkyFront(); // welon gęstej chmury nad stworami (28d)
   skyCloudShadows(); // cienie płynących chmur (28g)
@@ -194,7 +199,8 @@ function tdMenuDraw(f) {
     if (TD_TOWERS[o.id]) {
       ctx.scale(0.62, 0.62);
       tdTower({ k: o.id, x: 0, y: 14, lv: 0, anim: 0, cd: 1, stun: 0 });
-    } else if (o.ico === "✕") uiIco("close", 0, 0, 1, TDUI.text);
+    } else if (o.ico === "mix") uiMixIco();
+    else if (o.ico === "✕") uiIco("close", 0, 0, 1, TDUI.text);
     else {
       ctx.fillStyle = TDUI.text;
       ctx.font = TDF(800, 16);
@@ -294,21 +300,24 @@ function drawTD() {
   TDui = [];
   const f = tdTf();
   tdBG();
-  if (!TD.L) return void (tdDrawSelect(), tdMenuBtn(), tdPauseDraw(), tdRulesDraw(), tdDataDraw());
+  if (!TD.L) return void (tdDrawSelect(), tdMenuBtn(), tdPauseDraw(), tdRulesDraw(), tdDataDraw(), tdAlbumDraw());
   tdStatic(f);
   ctx.save();
   ctx.translate(f.mx, f.my);
   ctx.scale(f.sc, f.sc);
   tdDynamic(f);
   ctx.restore();
+  tdBossShadow(); // cień nadlatującego bossa (29f)
   tdOffMarks(f);
   tdHurtFx(); // różowe brzegi przy utracie życia (28g)
   tdHUD();
   tdCoinFx(f); // monetki lecące do licznika (28g)
   tdVendUI(); // dymek i przycisk „Dobij targu” (56)
+  tdBossRibbon();
   tdMenuDraw(f);
   if (TD.mode === "win" || TD.mode === "lose") tdDrawEnd();
   tdPauseDraw(); // okienko Menu (29d)
   tdRulesDraw(); // Zasady gry nad wszystkim (28i)
   tdDataDraw(); // Dokładne dane (29c)
+  tdAlbumDraw(); // album stworów (29e)
 }

@@ -6,21 +6,33 @@ function tdTowerStats(k, lv) {
     v = (key) => t[key][lv],
     pc = (f) => Math.round(100 - 100 * f),
     stats = {
-      kry: () => `Obrażenia ${v("dmg")} co ${tdNum(v("rate"))} s w jeden cel · zasięg ${v("rng")}` + (v("pierce") ? " · przebija pancerz" : ""),
+      kry: () => (v("multi") ? "Dwa strzały naraz. " : "") + `Obrażenia ${v("dmg")} co ${tdNum(v("rate"))} s w jeden cel · zasięg ${v("rng")}` + (v("pierce") ? " · przebija pancerz" : ""),
       grom: () => `Piorun ${v("dmg")} obrażeń, przeskakuje na ${v("chain")} stwory (każdy następny 70%) co ${tdNum(v("rate"))} s · zasięg ${v("rng")}`,
       wia: () => `Spowalnia wszystkie stwory w zasięgu ${v("rng")} o ${pc(v("slow"))}%, jeszcze ${tdNum(TD_WIA_LAST)} s po wyjściu z zasięgu` + (v("weak") ? ` · +${Math.round(100 * v("weak"))}% obrażeń od wszystkich wież` : ""),
-      alt: () => `Wieże w zasięgu ${v("rng")} mają o ${Math.round(100 * v("haste"))}% krótszą przerwę między strzałami` + (v("amp") ? ` · +${Math.round(100 * v("amp"))}% obrażeń` : ""),
-      pod: () => `Obrażenia ${v("dmg")} co ${tdNum(v("rate"))} s · cofa stwora o ${v("kb")} (ciężkie spowalnia o ${pc(v("hslow"))}%)` + (lv >= 3 ? " · także stwory obok" : "") + ` · zasięg ${v("rng")}`,
+      alt: () => `Wieże w zasięgu ${v("rng")} mają o ${Math.round(100 * v("haste"))}% krótszą przerwę między strzałami` + (v("amp") ? ` · +${Math.round(100 * v("amp"))}% obrażeń` : "") + (v("reach") ? ` · +${Math.round(100 * v("reach"))}% zasięgu` : ""),
+      pod: () => `Obrażenia ${v("dmg")} co ${tdNum(v("rate"))} s · cofa stwora o ${v("kb")} (ciężkie ${v("heavy") ? "cofa o połowę mniej" : `spowalnia o ${pc(v("hslow"))}%`})` + (lv === 3 ? " · także stwory obok" : "") + ` · zasięg ${v("rng")}`,
     }[k];
-  return stats ? stats() : `Obrażenia ${v("dmg")} · zasięg: ${v("rng")} · co ${v("rate")} s`;
+  if (stats) return stats();
+  // połączone wieże (24e): zdanie z tego, co mają
+  return (
+    `Obrażenia ${v("dmg")} co ${tdNum(v("rate"))} s` +
+    (t.area ? ` w kręgu ${v("area")}` : k === "tra" || k === "cyk" ? " wszystkim w zasięgu" : "") +
+    (t.chain ? ` · piorun na ${v("chain") - 1} stwory obok (60%)` : "") +
+    (t.slow ? ` · spowalnia o ${pc(v("slow"))}%` : "") +
+    (t.stop ? ` · zatrzymuje na ${tdNum(v("stop"))} s` : "") +
+    (t.kb ? ` · cofa o ${v("kb")}` : "") +
+    (t.haste ? ` · wieże obok mają o ${Math.round(100 * v("haste"))}% krótszą przerwę` : "") +
+    (t.pierce && v("pierce") ? " · przebija pancerz" : "") +
+    ` · zasięg ${v("rng")}`
+  );
 }
 // Pozycje n przycisków na łuku nad (albo pod, przy górnej krawędzi) kręgiem; cały łuk przesuwa się, żeby zmieścić się na ekranie
 function tdArc(x, y, n) {
   const V = tdView(), // widoczny wycinek mapy (kamera)
     flip = y - V.y0 < (n > 4 ? 143 : 110) ? -1 : 1,
     // menu budowy (5 wież): jeden szeroki łuk, żeby wieże i ceny nie zachodziły na siebie
-    rad = n > 4 ? 70 : n > 3 ? 50 : 46,
-    angles = { 1: [-90], 2: [-125, -55], 3: [-150, -90, -30], 4: [-160, -113, -67, -20], 5: [-180, -135, -90, -45, 0] }[n];
+    rad = n > 4 ? 70 : n > 3 ? 68 : 46,
+    angles = { 1: [-90], 2: [-125, -55], 3: [-150, -90, -30], 4: [-172, -117, -63, -8], 5: [-180, -135, -90, -45, 0] }[n];
   const pos = angles.map((deg) => {
     const a = (deg * Math.PI) / 180;
     return [x + rad * Math.cos(a), Math.max(V.y0 + 40, Math.min(V.y1 - 64, y - 10 + rad * Math.sin(a) * flip))];
@@ -55,24 +67,48 @@ function tdOpen(kind, x, y, ref, quiet) {
     const w = ref,
       t = TD_TOWERS[w.k],
       up = t.up[w.lv],
-      pos = tdArc(x, y, (up ? 1 : 0) + 1),
+      ways = up && w.lv === 2 && t.lv4b ? [0, 1] : up ? [0] : [], // na 4. poziom prowadzą dwie drogi
+      mix = tdMergeAround(w),
+      pos = tdArc(x, y, ways.length + (mix.length ? 1 : 0) + 1),
       back = tdRefund(w),
       backEn = tdRefundEn(w);
     let slot = 0;
-    m.info = { t: `${t.n} · poziom ${w.lv + 1}/${t.lvMax}`, k: w.k, lv: w.lv, kills: t.aura ? undefined : w.kills || 0 };
-    if (up)
+    m.info = { t: `${t.n} · poziom ${tdLvN(w) + 1}/${t.lvMax}`, k: w.k, lv: w.lv, kills: t.aura ? undefined : w.kills || 0 };
+    for (const i of ways)
       m.opts.push({
         id: "up",
-        ico: "⬆",
+        ico: ways.length > 1 ? t.wayI[i] : "⬆",
         x: pos[slot][0],
         y: pos[slot++][1],
         cost: up[0] + (up[1] ? "+" + up[1] + "◆" : ""),
         okf: () => TD.coins >= up[0] && TD.en >= up[1],
         act: 1,
         btn: "Ulepsz · " + up[0] + (up[1] ? " +" + up[1] + "◆" : ""),
-        info: { t: `Ulepsz do poziomu ${w.lv + 2}/${t.lvMax}`, k: w.k, lv: w.lv + 1, up: 1 },
-        fn: () => tdUpgrade(w),
+        info: { t: ways.length > 1 ? "Poziom 4: " + t.way[i] : `Ulepsz do poziomu ${w.lv + 2}/${t.lvMax}`, k: w.k, lv: w.lv + 1 + i, up: 1 },
+        fn: () => tdUpgrade(w, i),
       });
+    // łączenie z sąsiednią wieżą (24e)
+    if (mix.length) {
+      const near = tdMergeNear(w),
+        res = [...new Set(near.map((o) => `${TD_TOWERS[o.k].n} → ${TD_TOWERS[tdMixOf(w.k, o.k)].n}`))];
+      m.opts.push({
+        id: "mix",
+        ico: "mix",
+        x: pos[slot][0],
+        y: pos[slot++][1],
+        cost: TD_MERGE + "◆",
+        okf: () => TD.en >= TD_MERGE && near.length > 0,
+        act: 1,
+        btn: "Połącz · " + TD_MERGE + "◆",
+        info: {
+          t: "Połącz z sąsiednią",
+          x: near.length
+            ? `Dwie wieże zamienią się w jedną nową, a drugi krąg będzie wolny. ${res.join(" · ")}.`
+            : `Obok stoi pasująca: ${TD_TOWERS[mix[0].k].n}. Obie muszą mieć ten sam poziom (ta ${tdLvN(w) + 1}, tamta ${tdLvN(mix[0]) + 1}).`,
+        },
+        fn: () => tdMergeStart(w),
+      });
+    }
     const p = pos[slot];
     m.opts.push({
       id: "sell",
@@ -133,8 +169,15 @@ function tdTap(x, y) {
     my = (y - f.my) / f.sc,
     L = TD.L,
     near = (px, py, r) => Math.hypot(mx - px, my - py) < r;
-  if (L.fork && near(L.fork.at[0], L.fork.at[1], 26)) return void tdSwitch(); // zwrotnica (25)
   const towerHit = (w) => Math.abs(mx - w.x) < 22 * tdTopK() && my > w.y - 52 * tdTopK() && my < w.y + 10;
+  // łączenie wież: dotknięcie podświetlonej łączy, każde inne anuluje
+  if (TD.merge) {
+    const a = TD.merge,
+      b = tdMergeNear(a).find(towerHit);
+    TD.merge = null;
+    return void (b ? tdMerge(a, b) : tdMsg("Łączenie anulowane", 1.2));
+  }
+  if (L.fork && near(L.fork.at[0], L.fork.at[1], 26)) return void tdSwitch(); // zwrotnica (25)
   if (TD.mode === "wave" && TD.power && near(L.mouse[0], L.mouse[1] - 10, 24)) return void tdMousePower();
   // wieża: cały prostokąt od kręgu do czubka; krąg: także znak „+” nad nim
   for (const w of TD.towers) if (towerHit(w)) return void tdOpen("tower", w.x, w.y, w);
@@ -145,11 +188,13 @@ function tdKey(e) {
   const k = e.code;
   if (TD_RULES.open) return void (e.preventDefault(), tdRulesKey(k)); // Zasady gry (28i)
   if (TD_DATA.open) return void (e.preventDefault(), tdDataKey(k)); // Dokładne dane (29c)
+  if (TD_ALBUM.open) return void (/^(Escape|KeyP|Enter|Space)$/.test(k) && (e.preventDefault(), tdAlbumClose())); // album (29e)
   if (TD_PAUSE.open && k !== "Escape" && k !== "KeyP") return; // Menu (29d)
   if (tdInfoPaused()) return void (k === "Escape" && (e.preventDefault(), tdInfoClose()));
   if (k === "Escape" || k === "KeyP") {
     e.preventDefault();
-    if (TD.menu) TD.menu = null;
+    if (TD.merge) TD.merge = null;
+    else if (TD.menu) TD.menu = null;
     else TD_PAUSE.open ? tdPauseClose() : tdPauseOpen(); // Menu (29d)
     return;
   }

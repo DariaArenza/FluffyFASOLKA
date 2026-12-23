@@ -2,7 +2,39 @@
 // wymiana monet na energię, moc myszki), aura altany (tdAuras) i główna aktualizacja updateTD.
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md). Stan TD i ruch/strzały – 25_podwodna_logika.js.
 
+// Gwiazdki za wygraną: 1 – mapa ukończona, 2 – stracone najwyżej TD_STAR2 żyć, 3 – żadne
+const TD_STAR2 = 5;
+const tdStars = (lost) => (lost ? (lost <= TD_STAR2 ? 2 : 1) : 3);
+// Gra bez końca: po wygranej kolejne, coraz trudniejsze fale z tymi samymi wieżami
+function tdInfGo() {
+  const c = tdWaveBonus(TD.L, TD.wave);
+  TD.inf = true;
+  TD.infOld = TDS.inf[TD.lv] || 0; // rekord sprzed tej gry
+  TD.res = null;
+  TD.mode = "build";
+  TD.joy = 1;
+  TD.swCd = 0;
+  TD.coins += c;
+  tdAddEn(1);
+  tdMsg(`Gra bez końca! +${c} monet`, 2.6);
+  tdSfx("start");
+}
+function tdInfSave() {
+  TDS.inf[TD.lv] = Math.max(TDS.inf[TD.lv] || 0, TD.wave);
+  tdSave();
+}
+function tdInfEnd() {
+  const w = TD.wave - 1,
+    old = TD.infOld || 0;
+  TD.res = { win: false, inf: 1, cleared: w, rec: w > old, ch: 0, hats: [], perf: false, shown: false, t: 0 };
+  TD.mode = "lose";
+  TD.menu = TD.merge = null;
+  TD.shots = [];
+  TD.fear = 99;
+  tdSfx(w > old ? "win" : "lose");
+}
 function tdEnd(win) {
+  if (TD.inf) return void tdInfEnd();
   const L = TD.L,
     i = TD.lv,
     cleared = win ? L.waves : TD.wave - 1,
@@ -15,6 +47,8 @@ function tdEnd(win) {
     TDS.unl = Math.max(TDS.unl, Math.min(TD_LEVELS.length, i + 2));
   }
   if (perf) TDS.perf[i] = 1;
+  const stars = win ? tdStars(TD.lost) : 0;
+  TDS.stars[i] = Math.max(TDS.stars[i] || 0, stars);
   for (const h of TD_HATS)
     if (h.lv === i && (h.k === "win" ? win : perf) && HD[h.id] && !HS.disc[h.id]) {
       giveHat(h.id);
@@ -23,10 +57,12 @@ function tdEnd(win) {
   if (cheese > 0) addCheese(cheese);
   tdSave();
   rapTd("end", win);
-  TD.res = { win, cleared, ch: cheese, hats, perf, shown: false, t: 0 };
+  TD.res = { win, cleared, ch: cheese, hats, perf, stars, shown: false, t: 0 };
   TD.mode = win ? "win" : "lose";
-  TD.menu = null;
+  TD.menu = TD.merge = null;
   TD.shots = [];
+  TD.fog = [];
+  TD.back = [];
   if (win) {
     TD.joy = 99;
     tdSfx("win");
@@ -54,7 +90,8 @@ function tdBuild(x, y, k) {
   tdSfx({ kry: "kr", grom: "st", wia: "wia", alt: "alt", pod: "pod" }[k]); // wieża przedstawia się swoim odgłosem
   rapTd("build", k);
 }
-function tdUpgrade(w) {
+// b – druga droga 4. poziomu (lv 4 zamiast 3, zob. 24c)
+function tdUpgrade(w, b) {
   const up = TD_TOWERS[w.k].up[w.lv];
   if (!up || !tdPay(up[0], up[1])) return;
   w.spent += up[0];
@@ -62,8 +99,9 @@ function tdUpgrade(w) {
     w.fresh = (w.fresh || 0) + up[0];
     w.freshEn = (w.freshEn || 0) + up[1];
   }
-  w.lv += 1;
+  w.lv += b && w.lv === 2 ? 2 : 1;
   tdFx(w.x, w.y - 14, TDC.crys, 12, true);
+  if (tdMaster(w)) TD.rings.push({ k: "up4", x: w.x, y: w.y, b: w.lv === 4, t: 0, max: 1.1 }); // rozbłysk mistrza (28p)
   tdSfx(tdMaster(w) ? "master" : "upg");
   rapTd("up", w.k);
 }
@@ -119,18 +157,21 @@ function tdMousePower() {
 // Liczy wzmocnienia każdej wieży od altan w zasięgu: bC – mnożnik czasu między strzałami, bD – obrażeń.
 // Altany się nie sumują – działa najsilniejsza.
 function tdAuras() {
-  const al = TD.towers.filter((s) => TD_TOWERS[s.k].aura && !(s.stun > 0));
+  const al = TD.towers.filter((s) => TD_TOWERS[s.k].haste && !(s.stun > 0));
   for (const w of TD.towers) {
     let h = 0,
-      a = 0;
+      a = 0,
+      r = 0;
     if (!TD_TOWERS[w.k].aura)
       for (const s of al)
-        if (Math.hypot(s.x - w.x, s.y - w.y) <= tdStat(s, "rng")) {
+        if (s !== w && Math.hypot(s.x - w.x, s.y - w.y) <= tdStat(s, "rng")) {
           h = Math.max(h, tdStat(s, "haste"));
           a = Math.max(a, tdStat(s, "amp"));
+          r = Math.max(r, tdStat(s, "reach"));
         }
     w.bC = 1 - h;
     w.bD = 1 + a;
+    w.bR = 1 + r;
     w.buf = h > 0; // do rysowania poświaty
   }
 }
@@ -141,7 +182,10 @@ function updateTD(dt) {
   if (TD_DATA.open) return; // Dokładne dane też (29c)
   // otwarte okienko opisu stworów (#bestP, `45`) zatrzymuje falę
   if (tdInfoPaused()) return;
+  if (TD_ALBUM.open) return; // karta stwora / album (29e)
   if (!TD.L) return;
+  if (TD.bossIn && (TD.bossIn.t += dt) >= TD_BOSS_T) TD.bossIn = null; // wejście bossa (29f)
+  tdAlbumTick();
   tdVendUpd(dt); // borsuk-nurek (56)
   // przyspieszenie ×2/×4: kilka zwykłych kroków na klatkę (pociski nie przeskakują celów)
   if (TD.mode === "wave") {

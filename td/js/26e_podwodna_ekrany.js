@@ -49,8 +49,9 @@ function tdDrawSelect() {
   const n = TD_LEVELS.length,
     done = TD_LEVELS.filter((_, i) => TDS.won[i]).length,
     nextI = TD_LEVELS.findIndex((_, i) => tdLvOpen(i) && !TDS.won[i]);
-  stHeader("Podniebne Królestwo", `Fasolka strzeże kryształu · wygrane ${done}/${n}`, ST_TD, TDF);
+  stHeader("Podniebne Królestwo", `wygrane mapy ${done}/${n} · gwiazdki ${TDS.stars.reduce((a, b) => a + b, 0)}/${3 * n}`, ST_TD, TDF);
   tdBtn(8, 9, 98, 34, "Fasolka", () => openMenu("start"), { ico: "back", fs: 14 }); // wyjście do menu Fasolki
+  tdBtn(8, 50, 98, 32, "Album", tdAlbumOpen, { ico: "book", fs: 13, soft: 1 }); // album stworów (29e)
   ctx.fillStyle = TDUI.sub;
   ctx.font = TDF(600, 10);
   ctx.textAlign = "center";
@@ -62,7 +63,7 @@ function tdDrawSelect() {
     stCard({
       x, y, w: Ly.w, h: Ly.h, i, th: ST_TD, F: TDF,
       name: L.name, sub: L.sub, diff: L.diff, best: TDS.best[i] || 0, total: L.waves,
-      lock: !open, won: !!TDS.won[i], perf: !!TDS.perf[i], next: i === nextI,
+      lock: !open, won: !!TDS.won[i], perf: !!TDS.perf[i], next: i === nextI, stars: TDS.stars[i] || 0, inf: TDS.inf[i] || 0,
       cheese: 0, // ser Fasolki – nie w tej grze
       hats: [], // czapki Fasolki – nie w tej grze
       lockTxt: L.req !== undefined ? `Wygraj mapę ${TD_LEVELS[L.req].name}` : "Wygraj poprzednią mapę",
@@ -99,30 +100,46 @@ function tdDrawEnd() {
     h = 232,
     x = (VW - w) / 2,
     y = Math.max(60, (VH - h) / 2 - 20);
-  uiWindow(x, y, w, h, R.win ? "Kryształ obroniony!" : "Kryształ pękł…", "", null, R.win ? {} : { head: "#C9668A", deep: "#A84A70", fold: "#7E3252" });
+  uiWindow(x, y, w, h, R.win ? "Kryształ obroniony!" : R.inf ? "Gra bez końca" : "Kryształ pękł…", "", null, R.win || R.inf ? {} : { head: "#C9668A", deep: "#A84A70", fold: "#7E3252" });
   ctx.textAlign = "center";
-  ctx.fillStyle = TDUI.text;
-  ctx.font = TDF(700, 13);
-  ctx.fillText(`${TD.L.name} · fale: ${R.cleared}/${TD.L.waves}`, VW / 2, y + 62);
   let ly = y + 100;
-  if (R.perf) {
-    ctx.fillStyle = "#E3A52C";
-    ctx.font = TDF(800, 12);
-    ctx.fillText("★ Bez utraty życia!", VW / 2, ly);
-    ly += 18;
+  const line = (s, yy, c, f) => ((ctx.fillStyle = c), (ctx.font = f), (ctx.textAlign = "center"), ctx.fillText(s, VW / 2, yy, w - 24));
+  if (R.win) {
+    // gwiazdki wskakują po kolei
+    for (let i = 0; i < 3; i++) {
+      const on = i < R.stars,
+        p = CALM ? 1 : Math.max(0, Math.min(1, (R.t - 0.8 - 0.3 * i) / 0.25)),
+        sx = VW / 2 + 42 * (i - 1),
+        sy = y + 58 - (i === 1 ? 5 : 0);
+      ctx.fillStyle = "#E2DCF2";
+      tdStar(sx, sy, 18);
+      if (on && p) {
+        ctx.fillStyle = "#E3A52C";
+        tdStar(sx, sy + 1.5, 18 * (1.5 - 0.5 * p));
+        ctx.fillStyle = "#FFD45E";
+        tdStar(sx, sy, 17 * (1.5 - 0.5 * p));
+      }
+    }
+    line(R.stars === 3 ? "Bez straty życia!" : R.stars === 2 ? "Druga gwiazdka! Trzecia jest za brak strat." : `Druga gwiazdka: strać najwyżej ${TD_STAR2} żyć.`, y + 92, TDUI.text, TDF(700, 12));
+    ly = y + 108;
+  } else {
+    line(R.inf ? `Fala ${R.cleared}` + (R.rec ? " – nowy rekord!" : "") : `${TD.L.name} · fale: ${R.cleared}/${TD.L.waves}`, y + 62, R.rec ? "#C98518" : TDUI.text, TDF(R.inf ? 900 : 700, R.inf ? 17 : 13));
+    if (R.inf) line(`${TD.L.name} · rekord: fala ${TDS.inf[TD.lv] || 0}`, y + 84, TDUI.text, TDF(700, 12));
   }
   if (R.hats.length) {
     ctx.fillStyle = TDUI.violetD;
     ctx.font = TDF(800, 12);
     ctx.fillText("Nowa czapka: " + R.hats.map((t) => HD[t.id].n).join(", "), VW / 2, ly, w - 20);
   }
-  if (!R.win) {
+  if (!R.win && !R.inf) {
     // rada: co innego po każdej przegranej (wg liczby pokonanych fal)
     const tips = [
       "Rada: wieża gromu najlepiej radzi sobie ze stadem latawców.",
       "Rada: Kryształowa na 4. poziomie przebija pancerz ptaków i wieloryba.",
       "Rada: pokonaj Porywacza najpierw – przyspiesza całą grupę.",
       "Rada: Ducha chmur bij, gdy opadnie jego mgła.",
+      "Rada: parasol Parasolnika zużyje się najszybciej od wieży gromu.",
+      "Rada: dwie sąsiednie wieże na tym samym poziomie można połączyć.",
     ],
       tip = tips[TD.wave % tips.length];
     ctx.fillStyle = TDUI.text;
@@ -140,5 +157,7 @@ function tdDrawEnd() {
   bx += bw + 8;
   if (next) tdBtn(bx, by, bw, 38, "Dalej", () => tdStart(TD.lv + 1), { primary: 1, ico: "play", fs: 12 });
   // powrót do menu Fasolki
-  tdBtn(x + 12, by + 46, w - 24, 36, "Wróć do Fasolki", () => openMenu("start"), { soft: 1, ico: "home", fs: 13 });
+  const half = R.win ? (w - 32) / 2 : w - 24;
+  if (R.win) tdBtn(x + 12, by + 46, half, 36, "Bez końca", tdInfGo, { violet: 1, ico: "auto", fs: 13 }); // dalsze fale z tymi samymi wieżami (25b)
+  tdBtn(x + w - 12 - half, by + 46, half, 36, R.win ? "Do Fasolki" : "Wróć do Fasolki", () => openMenu("start"), { soft: 1, ico: "home", fs: 13 });
 }

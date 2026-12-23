@@ -44,7 +44,7 @@ function tdPauseSwitch(x, y, w, ico, label, on, fn) {
   TDui.push({ x, y, w, h: 38, fn });
 }
 function tdPauseDraw() {
-  if (!TD_PAUSE.open || TD_RULES.open || TD_DATA.open) return;
+  if (!TD_PAUSE.open || TD_RULES.open || TD_DATA.open || TD_ALBUM.open) return;
   TDui = []; // pod okienkiem nic nie reaguje
   const inMap = !!TD.L,
     playing = inMap && (TD.mode === "build" || TD.mode === "wave"),
@@ -69,8 +69,10 @@ function tdPauseDraw() {
   cy += 44;
   tdPauseSwitch(ix, cy, w - 32, "auto", `Fale ruszają same po ${TD_AUTO_S} s`, TD_AUTO, tdAutoSet);
   cy += 48;
-  tdBtn(ix, cy, half, 34, "Zasady gry", tdRulesOpen, { soft: 1, ico: "book", fs: 13 });
-  tdBtn(ix + half + 8, cy, half, 34, "Dokładne dane", () => tdDataOpen(0), { soft: 1, ico: "chart", fs: 13 });
+  const third = (w - 48) / 3;
+  tdBtn(ix, cy, third, 34, "Zasady", tdRulesOpen, { soft: 1, ico: "book", fs: 13 });
+  tdBtn(ix + third + 8, cy, third, 34, "Album", tdAlbumOpen, { soft: 1, ico: "cloud", fs: 13 });
+  tdBtn(ix + 2 * third + 16, cy, third, 34, "Dane", () => tdDataOpen(0), { soft: 1, ico: "chart", fs: 13 });
   cy += 44;
   // wyjścia – na dole, w trakcie mapy z potwierdzeniem drugim dotknięciem
   const leave = (lx, lw, id, ico, label, fn) => tdBtn(lx, cy, lw, 34, ask === id ? "Na pewno?" : label, () => tdPauseLeave(id, fn), { violet: ask === id, soft: 1, ico, fs: 13 });

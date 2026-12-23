@@ -151,7 +151,7 @@ function noiseHit(t, d, f, v, bus, type, f2, atk) {
 
 // ---------- odgłosy ----------
 // Najkrótsza przerwa między takimi samymi odgłosami (s) – przy x4 i wielu wieżach nie robi się hałas
-const SFX_GAP = { kr: 0.1, st: 0.14, pod: 0.16, wia: 2.6, gust: 0.5, mist: 0.4 },
+const SFX_GAP = { kr: 0.1, st: 0.14, pod: 0.16, wia: 2.6, gust: 0.5, mist: 0.4, ray: 0.12, umb: 0.12, slam: 0.2, ice: 0.15, seed: 1, x_pus: 0.12 },
   sfxLast = {};
 let sfxHeat = 0, // ile odgłosów zagrało przed chwilą: im więcej, tym każdy cichszy
   sfxHeatT = 0;
@@ -201,7 +201,36 @@ const SFX = {
     z(0.9, 300, 0.09, 110, 0.05, 0.05);
     [392, 494, 587, 784, 988].forEach((f, i) => n(f, 0.8, 0.04, "triangle", 0, 0.45 + 0.09 * i));
   },
+  // Balonik: „pyk” i ulatujące powietrze
+  x_bal: (n, z) => (z(0.05, 2600, 0.09, 900), n(520, 0.09, 0.05, "sine", 210), z(0.3, 3000, 0.022, 1200, 0.05)),
+  // Parasolnik: żabie „kum” i furkot parasola
+  x_par: (n, z) => (n(240, 0.12, 0.05, "triangle", 330), n(210, 0.16, 0.045, "triangle", 300, 0.13), z(0.35, 800, 0.03, 1800, 0.1, 0.1)),
+  // Zając: szybki wirek w górę
+  x_zaj: (n, z) => (z(0.25, 900, 0.045, 2800, 0, 0.04), n(494, 0.2, 0.028, "sine", 988)),
+  // Ślimak: długie, miękkie „pufff”
+  x_sli: (n, z) => (z(0.5, 600, 0.06, 260, 0, 0.06), n(294, 0.4, 0.035, "sine", 175)),
+  // Iskierka: drobne gwiazdkowe dzwonki
+  x_isk: (n) => [1568, 1976, 2349].forEach((f, i) => n(f, 0.18, 0.02, "sine", 0, 0.045 * i)),
+  // Siewka: małe pyknięcie
+  x_pus: (n, z) => (z(0.05, 1400, 0.035, 700), n(700, 0.08, 0.025, "sine", 420)),
+  // Królowa dmuchawców: długi wydech i pogodny akord
+  x_kro: (n, z) => {
+    z(1.1, 1400, 0.06, 3200, 0, 0.3);
+    n(659, 0.9, 0.05, "sine", 440, 0, 0.1);
+    [440, 554, 659, 880, 1109].forEach((f, i) => n(f, 0.8, 0.04, "triangle", 0, 0.45 + 0.09 * i));
+  },
   // --- moce stworów ---
+  umb: (n) => n(620, 0.09, 0.022, "triangle", 440),
+  umb0: (n, z) => (n(440, 0.25, 0.04, "triangle", 196), z(0.18, 900, 0.04, 300)),
+  jump: (n) => n(392, 0.22, 0.025, "sine", 784),
+  seed: (n, z) => (z(0.4, 2200, 0.02, 3600, 0, 0.15), n(988, 0.25, 0.012, "sine", 1319)),
+  twin: (n) => (n(1319, 0.12, 0.02), n(1760, 0.2, 0.02, "sine", 0, 0.08)),
+  // Królowa nadlatuje: trzy dworskie nuty
+  boss2: (n, z) => ([440, 554, 659].forEach((f, i) => n(f, 0.9, 0.045, "triangle", 0, 0.22 * i, 0.06)), z(1.2, 1200, 0.025, 2600, 0.2, 0.4)),
+  // --- połączone wieże ---
+  ice: (n, z) => (z(0.12, 5000, 0.022, 2600), n(1760, 0.2, 0.018, "sine", 1175)),
+  ray: (n) => n(musTone(2), 0.18, 0.022, "sine", 0),
+  slam: (n, z) => (z(0.35, 380, 0.08, 140), n(150, 0.3, 0.07, "triangle", 70)),
   gust: (n, z) => (z(0.4, 900, 0.035, 2600, 0, 0.12), n(420, 0.3, 0.014, "sine", 780)),
   mist: (n, z) => (z(0.5, 600, 0.03, 380, 0, 0.15), n(330, 0.4, 0.016, "sine", 247, 0, 0.1)),
   stun: (n, z) => (z(0.6, 260, 0.11, 100, 0, 0.02), n(110, 0.55, 0.08, "triangle", 55)),

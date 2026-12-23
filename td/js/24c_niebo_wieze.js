@@ -1,6 +1,7 @@
 // 24c_niebo_wieze.js — Little Bean Defense, Podniebne Królestwo: pięć wież lokacji (krok 5, 7.12.2026).
 // Każda wieża ma jedną wyraźną zasadę i 4 poziomy (lvMax); poziomy 2–3 za monety, 4. za monety i TD_MASTER_EN energii ◆.
-// Na 4. poziomie (mistrz, tdMaster) dostaje małą premię – opis w polu lv4.
+// Na 4. poziomie (mistrz, tdMaster) wybiera się jedną z dwóch dróg (24.12.2026): lv = 3 – pierwsza (opis lv4), lv = 4 – druga (lv4b);
+// dlatego tablice mają pięć wartości: poziomy 1–3, 4A, 4B. way / wayI – nazwy i ikonki dróg.
 // Działanie: tdSkyFire (woła je tdFire w 25). Altana to aura – liczy ją tdAuras (25b).
 // Rysunki: 28h_niebo_wieze_rys.js (SKY_TW). Stare podwodne wieże usunięte (krok 5) – są w historii gita.
 // Pola: cost – cena, up – ulepszenia [monety, energia], tablice statystyk po jednej wartości na poziom.
@@ -18,11 +19,15 @@ const TD_TOWERS = {
       [70, 0],
       [110, TD_MASTER_EN],
     ],
-    dmg: [8, 12, 18, 26],
-    rng: [88, 92, 96, 102],
-    rate: [0.5, 0.46, 0.42, 0.38],
-    pierce: [0, 0, 0, 1],
+    dmg: [8, 12, 18, 26, 20],
+    rng: [88, 92, 96, 102, 102],
+    rate: [0.5, 0.46, 0.42, 0.38, 0.38],
+    pierce: [0, 0, 0, 1, 0],
     lv4: "przebija pancerz",
+    lv4b: "strzela w dwa stwory naraz",
+    way: ["Przebicie", "Podwójny strzał"], // nazwy dwóch dróg 4. poziomu
+    wayI: ["🛡", "×2"],
+    multi: [0, 0, 0, 0, 2],
   },
   // Gromu – piorun w stwora najbliżej bazy, przeskakuje na kolejne najbliższe (każdy przeskok słabszy)
   grom: {
@@ -35,11 +40,14 @@ const TD_TOWERS = {
       [100, 0],
       [150, TD_MASTER_EN],
     ],
-    dmg: [16, 24, 35, 50],
-    rng: [92, 96, 100, 106],
-    rate: [1.5, 1.4, 1.3, 1.2],
-    chain: [3, 3, 3, 4],
+    dmg: [16, 24, 35, 50, 68],
+    rng: [92, 96, 100, 106, 106],
+    rate: [1.5, 1.4, 1.3, 1.2, 1.2],
+    chain: [3, 3, 3, 4, 2],
     lv4: "piorun przeskakuje na 4 stwory",
+    lv4b: "mocniejszy piorun, ale tylko w 2 stwory",
+    way: ["Długi piorun", "Ciężki piorun"], // nazwy dwóch dróg 4. poziomu
+    wayI: ["⚡", "💥"],
   },
   // Wiatraczek – kręci się i spowalnia wszystkie stwory w zasięgu (nie rani)
   wia: {
@@ -52,12 +60,15 @@ const TD_TOWERS = {
       [75, 0],
       [120, TD_MASTER_EN],
     ],
-    dmg: [0, 0, 0, 0],
-    rng: [84, 90, 96, 104],
-    rate: [0.25, 0.25, 0.25, 0.25],
-    slow: [0.7, 0.65, 0.6, 0.55],
-    weak: [0, 0, 0, 0.15],
+    dmg: [0, 0, 0, 0, 0],
+    rng: [84, 90, 96, 104, 104],
+    rate: [0.25, 0.25, 0.25, 0.25, 0.25],
+    slow: [0.7, 0.65, 0.6, 0.55, 0.42],
+    weak: [0, 0, 0, 0.15, 0],
     lv4: "stwory w zasięgu dostają +15% obrażeń",
+    lv4b: "wieje najmocniej: stwory idą ponad 2 razy wolniej",
+    way: ["Osłabienie", "Wichura"], // nazwy dwóch dróg 4. poziomu
+    wayI: ["💢", "🌀"],
   },
   // Altana – wsparcie: wieże w zasięgu strzelają szybciej (dwie altany się nie sumują – działa silniejsza)
   alt: {
@@ -71,12 +82,16 @@ const TD_TOWERS = {
       [95, 0],
       [150, TD_MASTER_EN],
     ],
-    dmg: [0, 0, 0, 0],
-    rng: [130, 138, 146, 156],
-    rate: [1, 1, 1, 1],
-    haste: [0.2, 0.23, 0.26, 0.3],
-    amp: [0, 0, 0, 0.1],
+    dmg: [0, 0, 0, 0, 0],
+    rng: [130, 138, 146, 156, 156],
+    rate: [1, 1, 1, 1, 1],
+    haste: [0.2, 0.23, 0.26, 0.3, 0.3],
+    amp: [0, 0, 0, 0.1, 0],
     lv4: "wieże w zasięgu zadają +10% obrażeń",
+    lv4b: "wieże w zasięgu strzelają o 15% dalej",
+    way: ["Siła", "Daleki wzrok"], // nazwy dwóch dróg 4. poziomu
+    wayI: ["⚔", "◎"],
+    reach: [0, 0, 0, 0, 0.15],
   },
   // Podmuch – silny wiatr cofa zwykłe stwory po trasie; ciężkie (3+ życia, bossy) tylko spowalnia
   pod: {
@@ -89,12 +104,16 @@ const TD_TOWERS = {
       [85, 0],
       [130, TD_MASTER_EN],
     ],
-    dmg: [8, 12, 17, 24],
-    rng: [86, 90, 95, 100],
-    rate: [2, 1.85, 1.7, 1.55],
-    kb: [60, 70, 80, 90],
-    hslow: [0.6, 0.55, 0.5, 0.45],
+    dmg: [8, 12, 17, 24, 24],
+    rng: [86, 90, 95, 100, 100],
+    rate: [2, 1.85, 1.7, 1.55, 1.55],
+    kb: [60, 70, 80, 90, 90],
+    hslow: [0.6, 0.55, 0.5, 0.45, 0.45],
     lv4: "podmuch cofa też stwory tuż obok",
+    lv4b: "cofa też ciężkie stwory (o połowę mniej), oprócz bossa",
+    way: ["Szeroki podmuch", "Wielki podmuch"], // nazwy dwóch dróg 4. poziomu
+    wayI: ["↔", "🐘"],
+    heavy: [0, 0, 0, 0, 0.5],
   },
 };
 // Kolejność w menu budowy
@@ -112,10 +131,10 @@ const TD_GROM_JUMP = 0.7, // każdy przeskok pioruna: 70% obrażeń poprzedniego
 const tdHeavy = (e) => !!TD_EN[e.t].boss || TD_EN[e.t].lives >= 3;
 // Strzał wieży lokacji; zwraca true, gdy wieża zadziałała (wtedy czeka rate s)
 function tdSkyFire(w) {
-  const range = tdStat(w, "rng"),
+  const range = tdStat(w, "rng") * (w.bR || 1), // bR – altana „Daleki wzrok”
     tx = w.x,
     ty = w.y - 12,
-    master = tdMaster(w),
+    master = w.lv === 3, // pierwsza droga 4. poziomu
     inR = (e) => e.hp > 0 && Math.hypot(e.x - tx, e.y - ty) <= range;
   if (w.k === "wia") {
     // Wiatraczek: co 0,25 s spowalnia wszystkich w zasięgu
@@ -139,8 +158,9 @@ function tdSkyFire(w) {
     dmg = tdStat(w, "dmg"); // premię altany (bD) dolicza tdHit
   w.aim = Math.atan2(target.y - ty, target.x - tx);
   w.anim = 1;
+  if (TD_MIX_FIRE[w.k]) return TD_MIX_FIRE[w.k](w, target, tx, ty, cand.map((c) => c[1])), true; // połączona wieża (24e)
   if (w.k === "kry") {
-    tdShot({ k: "kr", x: tx, y: ty - 6, tgt: target, src: w, sp: 320, dmg: dmg * (TD_EN[target.t].boss ? TD_KRY_BOSS : 1), pc: !!tdStat(w, "pierce") });
+    for (const [, o] of cand.slice(0, tdStat(w, "multi") || 1)) tdShot({ k: "kr", x: tx, y: ty - 6, tgt: o, src: w, sp: 320, dmg: dmg * (TD_EN[o.t].boss ? TD_KRY_BOSS : 1), pc: !!tdStat(w, "pierce") });
     tdSfx("kr");
   } else if (w.k === "grom") {
     // Piorun: przeskakuje na najbliższego jeszcze nietrafionego stwora (do TD_GROM_HOP px)
@@ -176,7 +196,8 @@ function tdSkyFire(w) {
     for (const e of list) {
       tdHit(e, dmg, false, false, w);
       if (e.hp <= 0) continue;
-      if (tdHeavy(e)) tdSlow(e, tdStat(w, "hslow"), 1.5);
+      if (tdHeavy(e) && tdStat(w, "heavy") && !TD_EN[e.t].boss) tdKnock(e, kb * tdStat(w, "heavy"));
+      else if (tdHeavy(e)) tdSlow(e, tdStat(w, "hslow"), 1.5);
       else tdKnock(e, kb);
     }
     TD.rings.push({ k: "gej", x: target.x, y: target.y, r: master ? TD_POD_NEAR : 18, t: 0, max: 0.6 });
@@ -193,6 +214,7 @@ function tdSkyChips(k, lv) {
     out = [],
     add = (id, i, txt) => out.push({ id, i, v: String(txt) }),
     pc = (f) => Math.round(100 - 100 * f);
+  if (t.multi && v("multi")) add("multi", "➶", "×" + v("multi") + " cele");
   if (k === "wia") {
     add("rng", "◎", v("rng"));
     add("slow", "🐌", "−" + pc(v("slow")) + "%");
@@ -201,6 +223,7 @@ function tdSkyChips(k, lv) {
   } else if (k === "alt") {
     add("rng", "◎", v("rng"));
     add("haste", "⏱", "przerwa −" + Math.round(100 * v("haste")) + "%");
+    if (v("reach")) add("reach", "↗", "zasięg +" + Math.round(100 * v("reach")) + "%");
     if (v("amp")) add("amp", "⚔", "+" + Math.round(100 * v("amp")) + "%");
   } else {
     add("dmg", "⚔", v("dmg"));
@@ -209,7 +232,12 @@ function tdSkyChips(k, lv) {
     if (v("chain")) add("chain", "⚡", "×" + v("chain"));
     if (v("kb")) add("kb", "↩", v("kb"));
     if (v("hslow")) add("hslow", "🐌", "ciężkie −" + pc(v("hslow")) + "%");
-    if (k === "pod" && lv >= 3) add("near", "↔", "także obok");
+    if (v("heavy")) add("heavy", "🐘", "cofa ciężkie");
+    if (v("slow")) add("slow", "🐌", "−" + pc(v("slow")) + "%");
+    if (v("area")) add("area", "◉", "krąg " + v("area"));
+    if (v("stop")) add("stop", "❄", tdNum(v("stop")) + " s");
+    if (v("haste")) add("haste", "⏱", "wieże −" + Math.round(100 * v("haste")) + "%");
+    if (k === "pod" && lv === 3) add("near", "↔", "także obok");
     if (v("pierce")) add("pierce", "🛡", "przebija");
   }
   if (lv >= t.lvMax - 1) add("leg", "👑", "mistrz");

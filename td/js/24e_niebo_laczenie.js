@@ -1,0 +1,170 @@
+// 24e_niebo_laczenie.js — Little Bean Defense: łączenie wież (24.12.2026, pomysł z Podwodnej twierdzy w Fasolce).
+// Dwie sąsiednie wieże na tym samym poziomie za TD_MERGE ◆ zamieniają się w jedną nową na tym poziomie, a drugi krąg się zwalnia.
+// Dane nowych wież dopisują się do TD_TOWERS (pole mut), TD_MIX – co z czego powstaje, działanie – TD_MIX_FIRE (woła tdSkyFire w 24c).
+// Rysunki – 28p. Wybór drugiej wieży: TD.merge, dotknięcie w tdTap (27), podświetlenie w tdDrawMerge (niżej).
+const TD_MERGE = 4, // koszt w ◆
+  TD_MERGE_D = 175; // jak blisko muszą stać kręgi
+const TD_MIX = { "grom+kry": "bur", "grom+wia": "tra", "kry+wia": "lod", "pod+wia": "cyk", "alt+kry": "swi", "grom+pod": "mlo" };
+const TD_MIXORD = ["bur", "tra", "lod", "cyk", "swi", "mlo"];
+const tdMixOf = (a, b) => TD_MIX[[a, b].sort().join("+")] || null;
+// Z czego jest wieża m: [klucz, klucz]
+const tdMixFrom = (m) => (Object.keys(TD_MIX).find((q) => TD_MIX[q] === m) || "").split("+");
+Object.assign(TD_TOWERS, {
+  bur: {
+    n: "Burzowy kryształ",
+    d: "Mocny kryształowy strzał, z którego przy trafieniu wyskakuje piorun na stwory obok. Bossy rani o 40% mocniej.",
+    up: [[95, 0], [150, 0], [230, TD_MASTER_EN]],
+    dmg: [22, 33, 48, 68], rng: [98, 103, 108, 116], rate: [0.72, 0.66, 0.6, 0.55], chain: [3, 3, 3, 4], pierce: [1, 1, 1, 1],
+    lv4: "piorun sięga jednego stwora więcej",
+  },
+  tra: {
+    n: "Trąba powietrzna",
+    d: "Wir z piorunami rani i spowalnia wszystkie stwory w zasięgu naraz.",
+    up: [[95, 0], [155, 0], [240, TD_MASTER_EN]],
+    dmg: [6, 9, 13, 18], rng: [86, 91, 96, 104], rate: [0.6, 0.57, 0.54, 0.5], slow: [0.65, 0.6, 0.55, 0.5],
+    lv4: "jeszcze mocniejszy wir",
+  },
+  lod: {
+    n: "Lodowy wiatrak",
+    d: "Rzuca lodowym kryształem: trafiony stwór na chwilę zamarza w miejscu, a stwory obok też obrywają. Bossa tylko spowalnia.",
+    up: [[85, 0], [140, 0], [215, TD_MASTER_EN]],
+    dmg: [24, 36, 52, 74], rng: [90, 95, 100, 108], rate: [1.6, 1.5, 1.4, 1.3], area: [30, 32, 34, 38], stop: [0.6, 0.7, 0.8, 1],
+    lv4: "mróz trzyma całą sekundę",
+  },
+  cyk: {
+    n: "Cyklon",
+    d: "Co kilka sekund zdmuchuje do tyłu wszystkie stwory w zasięgu. Ciężkie cofa o połowę mniej, bossa tylko spowalnia.",
+    up: [[90, 0], [145, 0], [225, TD_MASTER_EN]],
+    dmg: [14, 21, 30, 42], rng: [82, 87, 92, 100], rate: [3.2, 3, 2.8, 2.5], kb: [60, 68, 76, 88], heavy: [0.5, 0.5, 0.5, 0.5], hslow: [0.6, 0.55, 0.5, 0.45],
+    lv4: "zdmuchuje najdalej",
+  },
+  swi: {
+    n: "Świetlna altana",
+    d: "Strzela promieniem światła, a wieże w zasięgu dalej strzelają szybciej – altana, która sama walczy.",
+    up: [[95, 0], [150, 0], [235, TD_MASTER_EN]],
+    dmg: [15, 23, 33, 47], rng: [120, 127, 134, 144], rate: [0.7, 0.66, 0.62, 0.56], haste: [0.2, 0.23, 0.26, 0.3], pierce: [0, 0, 0, 1],
+    lv4: "promień przebija pancerz",
+  },
+  mlo: {
+    n: "Gromowy młot",
+    d: "Uderza w ziemię piorunem: rani wszystkie stwory w kręgu i na mgnienie je zatrzymuje. Bossa nie zatrzyma.",
+    up: [[100, 0], [160, 0], [245, TD_MASTER_EN]],
+    dmg: [36, 54, 78, 112], rng: [92, 97, 102, 110], rate: [2.1, 1.95, 1.8, 1.65], area: [42, 45, 48, 54], stop: [0.35, 0.4, 0.45, 0.6],
+    lv4: "większy krąg uderzenia",
+  },
+});
+for (const k of TD_MIXORD) Object.assign(TD_TOWERS[k], { mut: 1, lvMax: 4, cost: tdMixFrom(k).reduce((s, q) => s + TD_TOWERS[q].cost, 0) });
+// Zatrzymanie w miejscu: ten sam stwór najwyżej co 3 s, żeby kilka wież nie trzymało go bez końca
+function tdStop(e, s) {
+  if (TD_EN[e.t].boss) return tdSlow(e, 0.7, s + 0.6);
+  if (e.stopIm > 0 || e.jmp > 0) return;
+  e.freeze = Math.max(e.freeze || 0, s);
+  e.ice = s;
+  e.stopIm = 3;
+}
+const tdNear = (x, y, r) => TD.enemies.filter((o) => o.hp > 0 && Math.hypot(o.x - x, o.y - y) < r);
+// Strzał połączonej wieży: w – wieża, e – cel, list – wszystkie stwory w zasięgu
+const TD_MIX_FIRE = {
+  bur(w, e, tx, ty) {
+    tdShot({ k: "kr", big: 1, x: tx, y: ty - 10, tgt: e, src: w, sp: 340, dmg: tdStat(w, "dmg") * (TD_EN[e.t].boss ? TD_KRY_BOSS : 1), pc: true, arc: tdStat(w, "chain") });
+    tdSfx("kr");
+  },
+  tra(w, e, tx, ty, list) {
+    for (const o of list) tdSlow(o, tdStat(w, "slow"), 1.2), tdHit(o, tdStat(w, "dmg"), false, true, w);
+    tdSfx("wia");
+  },
+  lod(w, e, tx, ty) {
+    const r = tdStat(w, "area");
+    for (const o of tdNear(e.x, e.y, r)) tdHit(o, tdStat(w, "dmg") * (o === e ? 1 : 0.6), false, false, w);
+    if (e.hp > 0) tdStop(e, tdStat(w, "stop"));
+    TD.rings.push({ k: "ice", x0: tx, y0: ty - 14, x: e.x, y: e.y, r, t: 0, max: 0.55 });
+    tdSfx("ice");
+  },
+  cyk(w, e, tx, ty, list) {
+    for (const o of list) {
+      tdHit(o, tdStat(w, "dmg"), false, false, w);
+      if (o.hp <= 0) continue;
+      if (TD_EN[o.t].boss) tdSlow(o, tdStat(w, "hslow"), 1.5);
+      else tdKnock(o, tdStat(w, "kb") * (tdHeavy(o) ? 0.5 : 1));
+    }
+    TD.rings.push({ k: "cyk", x: w.x, y: w.y - 6, r: tdStat(w, "rng"), t: 0, max: 0.7 });
+    tdSfx("pod");
+  },
+  swi(w, e, tx) {
+    TD.rings.push({ k: "ray", x: tx, y: w.y - 40 * tdTopK(), x2: e.x, y2: e.y, t: 0, max: 0.25 });
+    tdHit(e, tdStat(w, "dmg"), !!tdStat(w, "pierce"), false, w);
+    tdSfx("ray");
+  },
+  mlo(w, e, tx) {
+    const r = tdStat(w, "area");
+    for (const o of tdNear(e.x, e.y, r)) {
+      tdHit(o, tdStat(w, "dmg"), false, false, w);
+      if (o.hp > 0) tdStop(o, tdStat(w, "stop"));
+    }
+    TD.rings.push({ k: "beam", x: tx, y: w.y - 44 * tdTopK(), x2: e.x, y2: e.y, t: 0, max: 0.3, c: "grom" }, { k: "slam", x: e.x, y: e.y, r, t: 0, max: 0.5 });
+    tdSfx("slam");
+  },
+};
+// ---------- łączenie ----------
+const tdCanMerge = (w) => !!w && !TD_TOWERS[w.k].mut;
+const tdLvN = (w) => Math.min(3, w.lv); // obie wersje 4. poziomu (lv 3 i 4) to ten sam poziom
+// Sąsiednie wieże pasujące rodzajem (bez względu na poziom) i te, z którymi można połączyć od razu
+const tdMergeAround = (w) => (tdCanMerge(w) ? TD.towers.filter((o) => o !== w && tdMixOf(o.k, w.k) && Math.hypot(o.x - w.x, o.y - w.y) <= TD_MERGE_D) : []);
+const tdMergeNear = (w) => tdMergeAround(w).filter((o) => tdLvN(o) === tdLvN(w));
+function tdMergeStart(w) {
+  if (TD.en < TD_MERGE) return void (tdSfx("nope"), tdMsg(`Łączenie kosztuje ${TD_MERGE}◆`, 2));
+  if (!tdMergeNear(w).length) return void tdSfx("nope");
+  TD.menu = null;
+  TD.merge = w;
+  tdMsg("Dotknij podświetlonej wieży, żeby je połączyć", 3);
+  tdSfx("tap");
+}
+function tdMerge(a, b) {
+  const m = tdMixOf(a.k, b.k);
+  TD.merge = null;
+  if (!m || tdLvN(a) !== tdLvN(b) || !tdPay(0, TD_MERGE)) return;
+  a.k = m;
+  a.lv = tdLvN(a);
+  a.spent += b.spent;
+  a.kills = (a.kills || 0) + (b.kills || 0);
+  a.fresh = a.freshEn = 0;
+  a.cd = 0.4;
+  a.stun = 0;
+  a.anim = 1;
+  TD.towers = TD.towers.filter((t) => t !== b);
+  TD.shots = TD.shots.filter((s) => s.src !== b);
+  for (const e of TD.enemies) e.pend = TD.shots.reduce((q, s) => q + (s.tgt === e ? s.dmg : 0), 0);
+  TD.rings.push({ k: "mix", x0: b.x, y0: b.y - 14, x: a.x, y: a.y, t: 0, max: 1 });
+  tdMsg("Powstała nowa wieża: " + TD_TOWERS[m].n + "!", 2.8);
+  rapTd("merge", m);
+  TD.joy = 1.5;
+  tdSfx("master");
+}
+// Tryb łączenia: złoty krąg pod wybraną wieżą, a nad pasującymi – nazwa tego, co powstanie
+function tdDrawMerge() {
+  const a = TD.merge;
+  if (!a) return;
+  if (!TD.towers.includes(a)) return void (TD.merge = null);
+  const p = CALM ? 0.6 : 0.5 + 0.5 * Math.sin(5 * T),
+    ring = (w, c) => ((ctx.strokeStyle = c), (ctx.lineWidth = 3), ctx.beginPath(), ctx.ellipse(w.x, w.y, 21 + p, 15 + p, 0, 0, 6.283), ctx.stroke());
+  ring(a, "#FFD45E");
+  ctx.font = TDF(800, 11);
+  ctx.textAlign = "center";
+  for (const b of tdMergeNear(a)) {
+    ctx.strokeStyle = "rgba(255,255,255,.9)";
+    ctx.lineWidth = 2.4;
+    ctx.setLineDash([5, 5]);
+    ctx.beginPath();
+    ctx.moveTo(a.x, a.y - 8);
+    ctx.lineTo(b.x, b.y - 8);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ring(b, `rgba(160,120,240,${0.6 + 0.4 * p})`);
+    const s = TD_TOWERS[tdMixOf(a.k, b.k)].n,
+      tw = ctx.measureText(s).width + 18;
+    uiSlab(b.x - tw / 2, b.y + 14, tw, 20, 10, { th: 2 });
+    ctx.fillStyle = TDUI.violetD;
+    ctx.textAlign = "center";
+    ctx.fillText(s, b.x, b.y + 28);
+  }
+}
