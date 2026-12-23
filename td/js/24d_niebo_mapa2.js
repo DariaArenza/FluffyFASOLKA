@@ -55,10 +55,11 @@ const TD_MAPA2 = (() => {
     w: 960,
     h: 540,
     look: "sky",
+    song: 1, // melodia „Taniec dmuchawców” (LBD_SONGS w 29b)
     thumb: [112, 140, 232], // wycinek mapy na karcie wyboru: szklarnia [środek x, y, bok]
     diff: 2,
     waves: 20,
-    hpMul: 1.5, // symulacja 23.12.2026 (widok 3/4): sama jedna droga zwykle przegrywa, przestawianie zwrotnicy wygrywa
+    hpMul: 1.4, // symulacja 23.12.2026 (po zmianie wież z 0.9.32; było 1,5): sama jedna droga zwykle przegrywa, przestawianie zwrotnicy wygrywa
     hpq: 0.035,
     bossMul: 0.6,
     coins: 280, // dwie drogi do obsadzenia; przy 200 zdarzały się porażki już w 5. fali

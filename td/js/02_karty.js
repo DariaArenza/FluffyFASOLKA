@@ -26,20 +26,7 @@ function stHeader(title, sub, th, F) {
     w = Math.min(maxW, Math.max(t1, t2) + 44),
     x = (VW - w) / 2,
     y = 30;
-  ctx.fillStyle = th.sh;
-  rr(x, y + 3, w, 58, 20);
-  ctx.fill();
-  ctx.fillStyle = th.card;
-  rr(x, y, w, 58, 20);
-  ctx.fill();
-  ctx.textAlign = "center";
-  ctx.fillStyle = th.title;
-  ctx.font = F(900, 22);
-  ctx.fillText(title, VW / 2, y + 28, w - 24);
-  ctx.fillStyle = th.sub;
-  ctx.font = F(700, 11.5);
-  ctx.fillText(sub, VW / 2, y + 46, w - 24);
-  return y + 58;
+  return uiRibbon(VW / 2, y, w, 54, title, sub, { fs: 22, s: 1.25 }), y + 58; // wstążka jak w okienkach (26f)
 }
 // mała pigułka z ikonką; zwraca jej szerokość
 function stChip(x, cy, txt, th, F, ico, icoW, maxW, faded) {
@@ -69,12 +56,7 @@ function stCard(o) {
     tw = x + w - 12 - tx,
     compact = h < 92;
   // karta
-  ctx.fillStyle = th.sh;
-  rr(x, y + 3, w, h, 18);
-  ctx.fill();
-  ctx.fillStyle = lock ? th.cardL : th.card;
-  rr(x, y, w, h, 18);
-  ctx.fill();
+  uiSlab(x, y, w, h, 18, { th: 4, fill: lock ? th.cardL : th.card, line: lock ? "#D9D1EC" : UI.line });
   if (o.next) {
     const p = CALM ? 0.6 : 0.5 + 0.5 * Math.sin(T * 3);
     ctx.strokeStyle = th.acc;
@@ -151,19 +133,24 @@ function stCard(o) {
     badgeW = 28;
   } else if (o.next) {
     ctx.font = F(900, 10.5);
-    const pw = ctx.measureText("Graj ▶").width + 16;
+    const pw = ctx.measureText("Graj").width + 32;
     ctx.fillStyle = th.acc;
     rr(x + w - 10 - pw, by - 10, pw, 20, 10);
     ctx.fill();
     ctx.fillStyle = "#fff";
     ctx.textAlign = "center";
-    ctx.fillText("Graj ▶", x + w - 10 - pw / 2, by + 4);
+    ctx.fillText("Graj", x + w - 17 - pw / 2, by + 4);
+    uiIco("play", x + w - 22, by, 0.55, "#fff");
     badgeW = pw + 6;
   }
   // nazwa i opis
   ctx.textAlign = "left";
   ctx.fillStyle = lock ? th.sub : th.title;
-  ctx.font = F(900, 15);
+  // długa nazwa: najpierw mniejsze litery, dopiero potem „…”
+  for (let fs = 15; fs >= 12; fs -= 0.5) {
+    ctx.font = F(900, fs);
+    if (ctx.measureText(o.name).width <= tw - badgeW) break;
+  }
   ctx.fillText(stEllip(o.name, tw - badgeW), tx, y + 24);
   let ry = y + 24;
   if (!compact) {

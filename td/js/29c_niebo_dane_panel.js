@@ -1,6 +1,6 @@
 // 29c_niebo_dane_panel.js — Little Bean Defense: okienko „Dokładne dane” (odpowiednik js/45 z Fasolki), rysowane na płótnie.
 // Zakładki: Stwory (zdrowie, pancerz, szybkość, moce i ile trafień trzeba – dla wybranej fali), Wieże (tabela 4 poziomów), Jak liczyć.
-// Otwiera je „i” w górnym pasku (w grze) i przycisk „Dokładne dane” w Zasadach gry (28i). Otwarte zatrzymuje grę (updateTD w 25b)
+// Otwiera je przycisk w Menu (29d) i przycisk „Dokładne dane” w Zasadach gry (28i). Otwarte zatrzymuje grę (updateTD w 25b)
 // i przejmuje dotyk (zeruje TDui). Wszystkie liczby biorą się z TD_EN, TD_TOWERS i tych samych wzorów co walka (tdHpMul, tdArmDmg).
 const TD_DATA = { open: false, tab: 0, foe: 0, tow: 0, n: 0, cache: {} };
 const TD_FOE_TXT = {
@@ -122,14 +122,8 @@ function tdDataDraw() {
   ctx.fillStyle = "rgba(46,42,85,.45)";
   ctx.fillRect(0, 0, VW, VH);
   TDui.push({ x: 0, y: 0, w: VW, h: VH, fn: tdDataClose }, { x, y, w, h, fn: null });
-  ctx.fillStyle = TDUI.shadow;
-  rr(x, y + 4, w, h, 18);
-  ctx.fill();
-  ctx.fillStyle = "#FFFDF8";
-  rr(x, y, w, h, 18);
-  ctx.fill();
-  ["Stwory", "Wieże", "Jak liczyć"].forEach((s, i) => tdBtn(x + 14 + 94 * i, y + 10, 88, 28, s, () => ((D.tab = i), tdSfx("tap")), { violet: D.tab === i, fs: 12 }));
-  tdBtn(x + w - 46, y + 9, 34, 30, "✕", tdDataClose, { fs: 13 });
+  uiWindow(x, y, w, h, "", "", tdDataClose);
+  ["Stwory", "Wieże", "Jak liczyć"].forEach((s, i) => tdBtn(x + 14 + 94 * i, y + 11, 88, 27, s, () => ((D.tab = i), tdSfx("tap")), { violet: D.tab === i, soft: 1, fs: 12 }));
   if (D.tab === 2) return void tdDataCalcDraw(x, y, w);
   // lewa kolumna: obrazki do wyboru
   const list = D.tab ? TD_TORD : TD_EORD,
@@ -271,17 +265,4 @@ function tdDataCalcDraw(x, y, w) {
     lines.forEach((l, i) => tdDataText(l, x + 58, cy + 8 + 14 * i - 7 * (lines.length - 1), TDF(600, 11.5), TDUI.text));
     cy += 38;
   }
-}
-// przycisk „i” w górnym pasku (tylko w grze)
-function tdDataBtn() {
-  tdRoundBtn(
-    3,
-    true,
-    () => {
-      circ(0, -6, 2);
-      rr(-1.7, -2, 3.4, 10, 1.7);
-      ctx.fill();
-    },
-    () => tdDataOpen(0)
-  );
 }

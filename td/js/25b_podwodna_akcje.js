@@ -136,6 +136,7 @@ function tdAuras() {
 }
 function updateTD(dt) {
   if (menuOpen || popupOpen) return;
+  if (TD_PAUSE.open) return; // otwarte Menu zatrzymuje grę (29d)
   if (TD_RULES.open) return; // otwarte Zasady gry zatrzymują grę (28i)
   if (TD_DATA.open) return; // Dokładne dane też (29c)
   // otwarte okienko opisu stworów (#bestP, `45`) zatrzymuje falę
@@ -147,7 +148,7 @@ function updateTD(dt) {
     if (TD.speed > 1) rapTd("fast", dt);
     for (let i = 0; i < TD.speed && TD.mode === "wave"; i++) tdSim(dt);
   }
-  else if (TD.mode === "build") tdSim(dt);
+  else if (TD.mode === "build") tdSim(dt), tdAutoTick(dt); // fale ruszają same (26g)
   for (const p of TD.fx) {
     p.life -= dt;
     p.x += p.vx * dt;
@@ -167,7 +168,6 @@ function updateTD(dt) {
   if (TD.msg && (TD.msg.t -= dt) <= 0) TD.msg = null;
   TD.joy = Math.max(0, TD.joy - dt);
   TD.fear = Math.max(0, TD.fear - dt);
-  TD.back = Math.max(0, TD.back - dt);
   TD.gateFx = Math.max(0, TD.gateFx - dt / 1.4);
   TD.hurt = Math.max(0, TD.hurt - dt / 0.8);
   TD.shine = Math.max(0, TD.shine - dt / 1.8);

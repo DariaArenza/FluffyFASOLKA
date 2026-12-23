@@ -121,6 +121,7 @@ function tdTap(x, y) {
   if (popupOpen) return;
   // pauza przez okienko opisu stworów (`45`): dotknięcie gry tylko zamyka okienko, niczego nie buduje
   if (tdInfoPaused()) return void tdInfoClose();
+  UI_PRESS = { x, y, t: T }; // wciśnięcie przycisku (tdBtn, 26f)
   // przyciski interfejsu – od narysowanego najpóźniej
   for (let i = TDui.length - 1; i >= 0; i--) {
     const b = TDui[i];
@@ -144,11 +145,12 @@ function tdKey(e) {
   const k = e.code;
   if (TD_RULES.open) return void (e.preventDefault(), tdRulesKey(k)); // Zasady gry (28i)
   if (TD_DATA.open) return void (e.preventDefault(), tdDataKey(k)); // Dokładne dane (29c)
+  if (TD_PAUSE.open && k !== "Escape" && k !== "KeyP") return; // Menu (29d)
   if (tdInfoPaused()) return void (k === "Escape" && (e.preventDefault(), tdInfoClose()));
   if (k === "Escape" || k === "KeyP") {
     e.preventDefault();
     if (TD.menu) TD.menu = null;
-    else openMenu("pause");
+    else TD_PAUSE.open ? tdPauseClose() : tdPauseOpen(); // Menu (29d)
     return;
   }
   if (!TD.L) {

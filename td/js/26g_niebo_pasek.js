@@ -1,0 +1,212 @@
+// 26g_niebo_pasek.js — Little Bean Defense: paski w grze (tdHUD) – licznik żyć, monet i energii, pasek bossa, licznik fali z zapowiedzią
+// (tdWaveBtn, tdWavePreview), prędkość, przycisk fali i „fale ruszają same” (TD_AUTO). Wygląd tabliczek i przycisków – 26f, okienko Menu – 29d.
+// Położenie części górnego paska; z coin korzysta też lot monetek (tdCoinFx, 28g)
+const UI_BAR = { x: 8, y: 8, w: 236, h: 34, heart: 26, coin: 84, en: 160, plus: 226 };
+// „Fale ruszają same”: po przetrwanej fali następna startuje po TD_AUTO_S sekundach (przełącznik w Menu, zapis lbd_auto).
+// Pierwszą falę zawsze zaczyna gracz. Otwarte menu budowy wstrzymuje odliczanie. Odlicza tdAutoTick (updateTD w 25b).
+const TD_AUTO_S = 8;
+let TD_AUTO = false;
+try {
+  TD_AUTO = localStorage.getItem("lbd_auto") === "1";
+} catch (err) {}
+function tdAutoSet() {
+  TD_AUTO = !TD_AUTO;
+  TD.autoT = TD_AUTO_S;
+  try {
+    localStorage.setItem("lbd_auto", TD_AUTO ? "1" : "0");
+  } catch (err) {}
+  tdSfx("tap");
+}
+const tdAutoOn = () => TD_AUTO && TD.mode === "build" && TD.wave > 0 && TD.wave < TD.L.waves;
+function tdAutoTick(dt) {
+  if (!tdAutoOn()) return void (TD.autoT = TD_AUTO_S);
+  if (TD.menu) return;
+  TD.autoT = (TD.autoT === undefined ? TD_AUTO_S : TD.autoT) - dt;
+  if (TD.autoT <= 0) tdStartWave();
+}
+function tdHUD() {
+  // --- górny pasek: życia, monety i energia na jednej tabliczce ---
+  const B = UI_BAR,
+    my = B.y + B.h / 2;
+  uiSlab(B.x, B.y, B.w, B.h, 15);
+  ctx.fillStyle = UI.line;
+  for (const x of [B.coin - 16, B.en - 15]) ctx.fillRect(x, B.y + 8, 1.4, B.h - 16);
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+  const num = (ico, x, txt, color, maxW) => {
+    tdIco(ico, x, my, 1);
+    ctx.fillStyle = color || TDUI.title;
+    ctx.font = TDF(900, 15);
+    ctx.fillText(txt, x + 13, my + 1, maxW);
+  };
+  num("heart", B.heart, String(TD.lives), TD.lives <= 5 ? TDUI.warn : 0, 28);
+  num("coin", B.coin, String(TD.coins), 0, 44);
+  num("en", B.en, TD.en + "/" + TD_EN_MAX, 0, 40);
+  ctx.textBaseline = "alphabetic";
+  if (TD.mode === "build" || TD.mode === "wave") {
+    // licznik energii jest przyciskiem: „+” otwiera wymianę monet na ◆ (tdSwapEn w 25b)
+    const can = TD.en < TD_EN_MAX && TD.coins >= tdSwapCost();
+    // mało ◆, a monet dużo – „+” delikatnie świeci, żeby było widać wymianę (przy „Mniej ruchu” bez pulsowania)
+    if (can && TD.en < 8 && TD.coins >= tdSwapCost() + 300) {
+      ctx.fillStyle = "rgba(190,160,255,.45)";
+      circ(B.plus, my, CALM ? 14 : 13 + 2.5 * Math.sin(T * 4));
+    }
+    ctx.fillStyle = can ? "#5F45A6" : "#C3B9DA";
+    circ(B.plus, my + 1.6, 10);
+    ctx.fillStyle = can ? TDUI.violet : "#D8D0E8";
+    circ(B.plus, my, 10);
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(B.plus - 5, my - 1.4, 10, 2.8);
+    ctx.fillRect(B.plus - 1.4, my - 5, 2.8, 10);
+    TDui.push({ x: B.en - 14, y: 4, w: B.x + B.w - B.en + 16, h: 42, fn: () => (TD.menu && TD.menu.kind === "swap" ? (TD.menu = null) : tdOpen("swap", 0, 0, null)) });
+  }
+  tdMenuBtn(); // „Menu”: dźwięk, zasady, dane, wyjście (29d)
+  // --- pasek zdrowia bossa (Burzowy wieloryb), w wolnym miejscu między licznikami a „Menu” ---
+  const boss = TD.enemies.find((e) => TD_EN[e.t].boss && e.hp > 0);
+  if (boss) {
+    const bx = B.x + B.w + 8,
+      bw = Math.min(VW - 106 - bx, 340),
+      by = 11;
+    uiSlab(bx, by, bw, 27, 13);
+    ctx.fillStyle = TDUI.title;
+    ctx.font = TDF(800, 11);
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText(TD_EN[boss.t].n, bx + 11, by + 14, 96);
+    const tx = bx + 112,
+      tw = bw - 124;
+    ctx.fillStyle = "#DCD2EE";
+    rr(tx, by + 9, tw, 9, 4.5);
+    ctx.fill();
+    ctx.fillStyle = boss.hp / boss.max > 0.35 ? TDUI.violet : TDUI.warn;
+    rr(tx, by + 9, Math.max(9, (tw * boss.hp) / boss.max), 9, 4.5);
+    ctx.fill();
+    ctx.textBaseline = "alphabetic";
+  }
+  // --- dolne rogi, środek mapy wolny ---
+  const y = VH - 45,
+    h = 36,
+    bob = CALM ? 0 : 1;
+  tdWaveBtn(8, y, 146, h);
+  tdSpeedBtn(VW - 184, y, 58, h);
+  const bx = VW - 118;
+  if (TD.mode === "build") {
+    const auto = tdAutoOn(),
+      left = Math.max(1, Math.ceil(TD.autoT === undefined ? TD_AUTO_S : TD.autoT));
+    tdBtn(bx, y - bob + bob * Math.sin(5 * T), 110, h, `Fala ${TD.wave + 1}` + (auto ? ` · ${left} s` : ""), tdStartWave, { primary: 1, ico: "play", fs: auto ? 13 : 15 });
+  }
+  // w czasie fali: moc myszki (obłok zatrzymuje wszystkich wrogów, raz na falę)
+  else if (TD.mode === "wave" && TD.power) tdBtn(bx, y - bob + 0.8 * bob * Math.sin(4 * T), 110, h, "Obłok!", tdMousePower, { violet: 1, ico: "cloud", fs: 14 });
+  else tdBtn(bx, y, 110, h, TD.mode === "wave" ? "Obłok użyty" : "Koniec gry", null, { off: 1, fs: 12 });
+  // --- komunikat w dymku ---
+  if (TD.msg && !TD.menu) {
+    const m = TD.msg;
+    ctx.globalAlpha = Math.max(0, Math.min(1, m.t / 0.3, (m.max - m.t) / 0.2 + 0.2));
+    ctx.font = TDF(800, 13);
+    const w = Math.min(VW - 24, ctx.measureText(m.s).width + 34),
+      mx = (VW - w) / 2;
+    uiSlab(mx, 52, w, 29, 14);
+    ctx.fillStyle = TDUI.title;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(m.s, VW / 2, 67.5, w - 22);
+    ctx.textBaseline = "alphabetic";
+    ctx.globalAlpha = 1;
+  }
+}
+// Prędkość: jedna, dwie albo trzy zapalone strzałki = x1, x2, x4
+function tdSpeedBtn(x, y, w, h) {
+  const n = TD.speed === 1 ? 1 : TD.speed === 2 ? 2 : 3;
+  tdBtn(x, y, w, h, "", () => ((TD.speed = TD.speed === 1 ? 2 : TD.speed === 2 ? 4 : 1), tdSfx("fast")), { on: n > 1 });
+  for (let i = 0; i < 3; i++) uiIco("play", x + w / 2 + 14 * (i - 1) - 0.5, y + h / 2 + 0.5, 0.72, i < n ? (n > 1 ? "#C9801F" : TDUI.violet) : n > 1 ? "#EBD9A2" : "#DDD2F0");
+}
+// Licznik fali = luneta: w przerwie dotknięcie pokazuje / chowa, kto nadejdzie (TD.prevOpen); w czasie fali – ilu wrogów zostało.
+// Plakietka = ile stworów w następnej fali, różowa z „!” przy fali specjalnej albo bossie. Pasek na dole = postęp na mapie.
+function tdWaveBtn(x, y, w, h) {
+  const build = TD.mode === "build" && TD.wave < TD.L.waves,
+    open = build && !!TD.prevOpen;
+  if (build) tdPreviewCalc();
+  tdBtn(x, y, w, h, "", build ? () => ((TD.menu = null), (TD.prevOpen = !open), tdSfx("ready")) : null, { violet: open });
+  const c1 = open ? "#fff" : TDUI.title,
+    c2 = open ? "#EFE6FF" : TDUI.sub;
+  uiIco(build ? "spy" : "cloud", x + 19, y + h / 2 - 1, 1.1, open ? "#fff" : TDUI.violet);
+  ctx.textAlign = "left";
+  ctx.fillStyle = c1;
+  ctx.font = TDF(900, 13);
+  ctx.fillText(`Fala ${TD.wave}/${TD.L.waves}`, x + 37, y + 15.5);
+  ctx.fillStyle = c2;
+  ctx.font = TDF(700, 10);
+  ctx.fillText(build ? "kto nadchodzi?" : TD.mode === "wave" ? `wrogów: ${TD.enemies.length + TD.queue.length}` : "koniec", x + 37, y + 26.5);
+  // postęp na mapie
+  const pw = w - 24;
+  ctx.fillStyle = open ? "#7A5CC7" : "#E2D8F4";
+  rr(x + 12, y + h - 6, pw, 3, 1.5);
+  ctx.fill();
+  if (TD.wave) {
+    ctx.fillStyle = open ? "#fff" : TDUI.acc;
+    rr(x + 12, y + h - 6, Math.max(3, (pw * TD.wave) / TD.L.waves), 3, 1.5);
+    ctx.fill();
+  }
+  if (!build) return;
+  const th = TD.preview.th,
+    s = (th ? "!" : "") + TD.preview.n;
+  ctx.font = TDF(900, 11);
+  const bw = Math.max(22, ctx.measureText(s).width + 12);
+  ctx.fillStyle = th ? "#E0567C" : TDUI.acc;
+  rr(x + w - bw - 7, y + 5, bw, 17, 8.5);
+  ctx.fill();
+  ctx.fillStyle = "#fff";
+  ctx.textAlign = "center";
+  ctx.fillText(s, x + w - bw / 2 - 7, y + 17.5);
+  if (open && !TD.menu) tdWavePreview(x, y - 8);
+}
+// Skład następnej fali, liczony raz na przerwę
+function tdPreviewCalc() {
+  if (!TD.preview || TD.preview.w !== TD.wave) {
+    const n = {};
+    const wv = tdWave(TD.L, TD.wave);
+    for (const [t] of wv) n[t] = (n[t] || 0) + 1;
+    TD.preview = { w: TD.wave, th: wv.theme, n: wv.length, list: TD_EORD.filter((t) => n[t]).map((t) => [t, n[t]]) };
+  }
+}
+// Zapowiedź następnej fali – mały dymek nad licznikiem fali: małe stworzenia i ich liczba (dotknięcie chowa)
+function tdWavePreview(x0, y) {
+  tdPreviewCalc();
+  // najwyżej 3 stwory w rzędzie; kolejne rzędy rosną w górę
+  const list = TD.preview.list,
+    rows = Math.ceil(list.length / 3),
+    inRow = Math.ceil(list.length / rows),
+    step = 50;
+  y -= 32 + 28 * (rows - 1); // y – dolny brzeg dymku
+  ctx.font = TDF(700, 12);
+  const w = 12 + inRow * step;
+  uiSlab(x0, y, w, 32 + 28 * (rows - 1), 14);
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+  const th = TD.preview.th;
+  if (th) {
+    // fala specjalna albo boss – nazwa nad zapowiedzią
+    ctx.font = TDF(800, 11);
+    const tw = ctx.measureText(th).width + 20;
+    ctx.fillStyle = "#E0567C";
+    rr(x0, y - 25, tw, 21, 10);
+    ctx.fill();
+    ctx.fillStyle = "#fff";
+    ctx.fillText(th, x0 + 10, y - 13.5);
+    ctx.font = TDF(700, 12);
+  }
+  list.forEach(([t, c], i) => {
+    const x = x0 + 20 + (i % inRow) * step,
+      ry = y + 28 * Math.floor(i / inRow),
+      sc = TD_EN[t].boss ? 0.36 : t === "duch" ? 0.6 : 0.74;
+    ctx.save();
+    ctx.translate(x, ry + 16);
+    ctx.scale(sc, sc);
+    tdEnemy({ t, x: 0, y: 0, off: 0, dir: 1, ph: 0, k: "", hp: 1, max: 1, slow: 0, hit: 0, icon: 1 });
+    ctx.restore();
+    ctx.fillStyle = C.ink;
+    ctx.fillText("×" + c, x + 14, ry + 16.5);
+  });
+  ctx.textBaseline = "alphabetic";
+  TDui.push({ x: x0, y: y - (th ? 24 : 0), w, h: 32 + 28 * (rows - 1) + (th ? 24 : 0), fn: () => (TD.prevOpen = false) });
+}

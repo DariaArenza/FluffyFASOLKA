@@ -1,5 +1,5 @@
 // 28i_niebo_zasady.js — Little Bean Defense: Zasady gry jako książeczka ze stronami (krok 5, 22.12.2026).
-// Otwiera ją przycisk „?” w prawym górnym rogu (w grze – tdHUD w 26c, na ekranie wyboru map – drawTD w 26c).
+// Otwiera ją przycisk „Zasady gry” w okienku Menu (29d).
 // Otwarta książeczka zatrzymuje grę (updateTD w 25b) i przejmuje dotyk (zeruje TDui, więc przyciski pod nią nie działają).
 // Strzałki ←/→ zmieniają stronę, Escape zamyka (tdKey w 27).
 const TD_RULES = { open: false, p: 0 };
@@ -10,9 +10,9 @@ const TD_RULES_PAGES = [
     rows: [
       ["🌀", "Stwory wychodzą z portalu i idą drogą do kryształowej bazy."],
       ["❤", "Każdy stwór, który dojdzie do bazy, zabiera życie. Gdy skończą się życia – przegrana."],
-      ["▶", "W przerwie budujesz wieże. Gdy jesteś gotowa, dotknij „▶ Fala” – przyjdzie kolejna fala."],
+      ["▶", "W przerwie budujesz wieże. Gdy jesteś gotowa, dotknij „Fala” – przyjdzie kolejna fala."],
       ["🏆", "Przetrwaj wszystkie fale, a mapa jest wygrana i otwiera się następna."],
-      ["i", "„i” u góry pokazuje dokładne dane stworów i wież, a nuta i głośnik włączają muzykę i dźwięki."],
+      ["☰", "„Menu” u góry zatrzymuje grę: włączysz tam muzykę i dźwięki, zobaczysz dokładne dane i wrócisz do wyboru mapy. Możesz też włączyć, żeby fale ruszały same."],
     ],
   },
   {
@@ -21,7 +21,7 @@ const TD_RULES_PAGES = [
       ["+", "Dotknij kręgu z plusem, wybierz wieżę i dotknij jej jeszcze raz (albo przycisku), aby zbudować."],
       ["⬆", `Dotknij wieży, aby ją ulepszyć – 4 poziomy za monety, ostatni też za ${TD_MASTER_EN}◆.`],
       ["✕", "Sprzedaż oddaje 70% monet. Wieża postawiona w tej przerwie oddaje wszystko."],
-      ["✋", "Mapę przesuwasz palcem. „x2/x4” przyspiesza grę, kółko z falą po lewej pokazuje, kto nadchodzi."],
+      ["✋", "Mapę przesuwasz palcem. Strzałki przyspieszają grę, a licznik fali po lewej pokazuje, kto nadchodzi."],
       ["☁", "Obłok: raz na falę myszka zatrzymuje wszystkie stwory na chwilę."],
     ],
   },
@@ -82,22 +82,6 @@ function tdRulesPage(d) {
   TD_RULES.p = Math.max(0, Math.min(n - 1, TD_RULES.p + d));
   tdSfx("tap");
 }
-// okrągły przycisk „?” (prawy górny róg)
-function tdRulesBtn() {
-  const x = VW - 28,
-    y = 26;
-  ctx.fillStyle = TDUI.shadow;
-  circ(x, y + 2.5, 17);
-  ctx.fillStyle = TDUI.card;
-  circ(x, y, 17);
-  ctx.fillStyle = TDUI.violet;
-  ctx.font = TDF(900, 18);
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText("?", x, y + 1);
-  ctx.textBaseline = "alphabetic";
-  TDui.push({ x: x - 20, y: y - 20, w: 40, h: 40, fn: tdRulesOpen });
-}
 function tdRulesKey(k) {
   if (k === "Escape" || k === "KeyP") tdRulesClose();
   else if (k === "ArrowLeft") tdRulesPage(-1);
@@ -111,29 +95,15 @@ function tdRulesDraw() {
     w = Math.min(VW - 32, 460),
     h = Math.min(VH - 24, 300),
     x = (VW - w) / 2,
-    y = (VH - h) / 2;
+    y = (VH - h) / 2 + 6;
   ctx.fillStyle = "rgba(46,42,85,.45)";
   ctx.fillRect(0, 0, VW, VH);
   // dotknięcie poza kartą zamyka, na karcie – nic
   TDui.push({ x: 0, y: 0, w: VW, h: VH, fn: tdRulesClose });
   TDui.push({ x, y, w, h, fn: null });
-  ctx.fillStyle = TDUI.shadow;
-  rr(x, y + 4, w, h, 18);
-  ctx.fill();
-  ctx.fillStyle = TDUI.card;
-  rr(x, y, w, h, 18);
-  ctx.fill();
-  // nagłówek
-  ctx.textAlign = "left";
-  ctx.fillStyle = TDUI.sub;
-  ctx.font = TDF(700, 10);
-  ctx.fillText("ZASADY GRY", x + 20, y + 22);
-  ctx.fillStyle = TDUI.title;
-  ctx.font = TDF(900, 18);
-  ctx.fillText(pg.t, x + 20, y + 42);
-  tdBtn(x + w - 44, y + 10, 34, 30, "✕", tdRulesClose, { fs: 13 });
+  uiWindow(x, y, w, h, pg.t, pg.towers || pg.foes ? "" : "Zasady gry", tdRulesClose);
   // strony wież i stworów: przejście do dokładnych liczb (29c)
-  if (pg.towers || pg.foes) tdBtn(x + w - 168, y + 10, 116, 30, "Dokładne dane", () => tdDataOpen(pg.towers ? 1 : 0), { violet: 1, fs: 12 });
+  if (pg.towers || pg.foes) tdBtn(x + 16, y + 11, 116, 27, "Dokładne dane", () => tdDataOpen(pg.towers ? 1 : 0), { soft: 1, ico: "chart", fs: 11 });
   // treść
   const tx = x + 58,
     tw = w - 78;
@@ -193,8 +163,8 @@ function tdRulesDraw() {
   }
   // strony: ‹ kropki ›
   const by = y + h - 40;
-  if (TD_RULES.p > 0) tdBtn(x + 14, by, 40, 30, "‹", () => tdRulesPage(-1), { fs: 16 });
-  if (TD_RULES.p < n - 1) tdBtn(x + w - 54, by, 40, 30, "›", () => tdRulesPage(1), { primary: 1, fs: 16 });
+  if (TD_RULES.p > 0) tdBtn(x + 14, by, 44, 30, "", () => tdRulesPage(-1), { soft: 1, ico: "back" });
+  if (TD_RULES.p < n - 1) tdBtn(x + w - 58, by, 44, 30, "", () => tdRulesPage(1), { primary: 1, ico: "play" });
   for (let i = 0; i < n; i++) {
     ctx.fillStyle = i === TD_RULES.p ? TDUI.violet : "#DCD3EE";
     circ(x + w / 2 + (i - (n - 1) / 2) * 14, by + 15, i === TD_RULES.p ? 4.5 : 3.5);

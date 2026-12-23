@@ -87,7 +87,6 @@ function tdStart(levelIndex) {
     swapN: 0, // ile razy wymieniono monety na energię (tdSwapCost)
     joy: 0,
     fear: 0,
-    back: 0,
     routeA: tdBuildRoute(L.A),
     routeB: tdBuildRoute(L.B), // druga trasa (mapa ze zwrotnicą) albo null
     sw: 0, // zwrotnica: 0 – trasa A, 1 – trasa B
@@ -192,6 +191,7 @@ function tdSpawn(type, mul) {
 function tdStartWave() {
   if (TD.mode !== "build") return;
   TD.wave += 1;
+  TD.autoT = undefined;
   TD.queue = tdWave(TD.L, TD.wave - 1);
   TD.queueT = TD.queue.length ? TD.queue[0][1] : 0;
   TD.mode = "wave";

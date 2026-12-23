@@ -1,0 +1,87 @@
+// 29d_niebo_menu.js — Little Bean Defense: przycisk „Menu” w prawym górnym rogu (tdMenuBtn) i okienko menu (tdPauseDraw).
+// W jednym miejscu: muzyka, dźwięki, fale ruszające same (26g), Zasady gry (28i), Dokładne dane (29c), wybór mapy i wyjście do Fasolki.
+// Otwarte zatrzymuje grę (updateTD w 25b) i przejmuje dotyk (zeruje TDui). Zasady i Dane otwierają się nad nim, po zamknięciu wraca się do menu.
+// ask – co czeka na drugie dotknięcie („Na pewno?”), bo wyjście w trakcie mapy kasuje postęp.
+const TD_PAUSE = { open: false, ask: "" };
+function tdPauseOpen() {
+  TD_PAUSE.open = true;
+  TD_PAUSE.ask = "";
+  TD.menu = null;
+  tdSfx("tap");
+}
+function tdPauseClose() {
+  TD_PAUSE.open = false;
+  tdSfx("tap");
+}
+function tdPauseLeave(where, fn) {
+  const playing = TD.L && (TD.mode === "build" || TD.mode === "wave");
+  if (playing && TD_PAUSE.ask !== where) return void ((TD_PAUSE.ask = where), tdSfx("tap"));
+  TD_PAUSE.open = false;
+  tdSfx("tap");
+  fn();
+}
+// Przycisk z napisem, żeby od razu było wiadomo, gdzie szukać wyjścia i ustawień
+function tdMenuBtn() {
+  tdBtn(VW - 98, 9, 90, 34, "Menu", tdPauseOpen, { violet: 1, ico: "menu", fs: 15 });
+}
+// Wiersz z przełącznikiem: ikonka, nazwa, suwak wł./wył.
+function tdPauseSwitch(x, y, w, ico, label, on, fn) {
+  ctx.fillStyle = "#F4EFFA";
+  rr(x, y, w, 38, 13);
+  ctx.fill();
+  uiIco(ico, x + 21, y + 19, 1.05, on ? TDUI.violet : "#A79DC4");
+  ctx.fillStyle = TDUI.text;
+  ctx.font = TDF(800, 13);
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+  ctx.fillText(label, x + 38, y + 19.5);
+  ctx.textBaseline = "alphabetic";
+  ctx.fillStyle = on ? TDUI.acc : "#C9C1DB";
+  rr(x + w - 48, y + 9, 38, 20, 10);
+  ctx.fill();
+  ctx.fillStyle = "#fff";
+  circ(x + w - (on ? 20 : 38), y + 19, 7.5);
+  TDui.push({ x, y, w, h: 38, fn });
+}
+function tdPauseDraw() {
+  if (!TD_PAUSE.open || TD_RULES.open || TD_DATA.open) return;
+  TDui = []; // pod okienkiem nic nie reaguje
+  const inMap = !!TD.L,
+    playing = inMap && (TD.mode === "build" || TD.mode === "wave"),
+    w = 356,
+    h = inMap ? 314 : 246,
+    x = (VW - w) / 2,
+    y = (VH - h) / 2 + 6,
+    ix = x + 16,
+    half = (w - 40) / 2,
+    ask = TD_PAUSE.ask;
+  ctx.fillStyle = "rgba(46,42,85,.45)";
+  ctx.fillRect(0, 0, VW, VH);
+  TDui.push({ x: 0, y: 0, w: VW, h: VH, fn: tdPauseClose }, { x, y, w, h, fn: () => (TD_PAUSE.ask = "") });
+  uiWindow(x, y, w, h, "Menu", inMap ? TD.L.name : "", tdPauseClose);
+  let cy = y + (inMap ? 54 : 50);
+  if (inMap) {
+    tdBtn(ix, cy, w - 32, 40, playing ? "Graj dalej" : "Zamknij menu", tdPauseClose, { primary: 1, ico: playing ? "play" : "close", fs: 16 });
+    cy += 52;
+  }
+  tdPauseSwitch(ix, cy, half, "mus", "Muzyka", !musOff, () => lbdAudioSet("mus"));
+  tdPauseSwitch(ix + half + 8, cy, half, "sfx", "Dźwięki", !sfxOff, () => lbdAudioSet("sfx"));
+  cy += 44;
+  tdPauseSwitch(ix, cy, w - 32, "auto", `Fale ruszają same po ${TD_AUTO_S} s`, TD_AUTO, tdAutoSet);
+  cy += 48;
+  tdBtn(ix, cy, half, 34, "Zasady gry", tdRulesOpen, { soft: 1, ico: "book", fs: 13 });
+  tdBtn(ix + half + 8, cy, half, 34, "Dokładne dane", () => tdDataOpen(0), { soft: 1, ico: "chart", fs: 13 });
+  cy += 44;
+  // wyjścia – na dole, w trakcie mapy z potwierdzeniem drugim dotknięciem
+  const leave = (lx, lw, id, ico, label, fn) => tdBtn(lx, cy, lw, 34, ask === id ? "Na pewno?" : label, () => tdPauseLeave(id, fn), { violet: ask === id, soft: 1, ico, fs: 13 });
+  if (inMap) {
+    leave(ix, half, "maps", "map", "Wybór mapy", tdToSelect);
+    leave(ix + half + 8, half, "exit", "home", "Do Fasolki", () => openMenu("start"));
+    if (ask) {
+      ctx.fillStyle = TDUI.warn;
+      ctx.font = TDF(800, 11);
+      ctx.textAlign = "center";
+      ctx.fillText("Postęp na tej mapie przepadnie. Dotknij jeszcze raz.", x + w / 2, cy + 51);
+    }
+  } else leave(ix, w - 32, "exit", "home", "Wróć do Fasolki", () => openMenu("start"));
+}
