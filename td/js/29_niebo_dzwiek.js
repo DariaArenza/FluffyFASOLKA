@@ -21,7 +21,7 @@ function lbdAudioInit() {
     AC = null;
   }
 }
-// Połączenia: muzyka i odgłosy → pogłos (podniebna przestrzeń) → kompresor → głośnik
+// Połączenia: odgłosy → pogłos, muzyka → echo → kompresor → głośnik
 function lbdAudioGraph() {
   const comp = AC.createDynamicsCompressor(),
     rev = AC.createConvolver(),
@@ -54,18 +54,30 @@ function lbdAudioGraph() {
   }
   rev.buffer = ir;
   rev.connect(comp);
-  const bus = (vol, send) => {
+  // Muzyka ma zamiast pogłosu delikatne, ciemne echo: szumowy pogłos robił z każdego stuknięcia „prrrt” i obciążał telefon
+  const echo = AC.createDelay(1),
+    soft = AC.createBiquadFilter(),
+    fb = AC.createGain();
+  echo.delayTime.value = 0.27;
+  soft.type = "lowpass";
+  soft.frequency.value = 1800;
+  fb.gain.value = 0.3;
+  echo.connect(soft);
+  soft.connect(fb);
+  fb.connect(echo);
+  soft.connect(comp);
+  const bus = (vol, send, to) => {
     const g = AC.createGain(),
       s = AC.createGain();
     g.gain.value = vol;
     s.gain.value = send;
     g.connect(comp);
     g.connect(s);
-    s.connect(rev);
+    s.connect(to);
     return g;
   };
-  sfxBus = bus(sfxOff ? 0 : SFX_VOL, 0.12);
-  musBus = bus(musOff ? 0 : MUS_VOL, 0.42);
+  sfxBus = bus(sfxOff ? 0 : SFX_VOL, 0.12, rev);
+  musBus = bus(musOff ? 0 : MUS_VOL, 0.2, echo);
   noiseW = AC.createBuffer(1, 2 * sr, sr);
   const w = noiseW.getChannelData(0);
   for (let i = 0; i < w.length; i++) w[i] = 2 * Math.random() - 1;

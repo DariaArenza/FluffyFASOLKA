@@ -84,26 +84,24 @@ function musParse(song) {
 const MUS_INST = {
   // pozytywka: czysty ton i krótki metaliczny błysk
   box(f, t, d, v) {
-    noteAt(f, t, Math.max(0.9, 1.5 * d), v, "sine", 0, musBus, 0.003);
-    noteAt(2 * f, t, 0.5, 0.3 * v, "sine", 0, musBus, 0.003);
-    noteAt(5.4 * f, t, 0.07, 0.12 * v, "sine", 0, musBus, 0.002);
+    noteAt(f, t, 0.8, v, "sine", 0, musBus, 0.008);
+    noteAt(2 * f, t, 0.45, 0.25 * v, "sine", 0, musBus, 0.008);
   },
   // marimba: ciepłe, sprężyste „tok”
   marimba(f, t, d, v) {
-    noteAt(f, t, 0.42, 1.25 * v, "sine", 0, musBus, 0.004);
-    noteAt(2 * f, t, 0.25, 0.3 * v, "triangle", 0, musBus, 0.004);
-    noteAt(4 * f, t, 0.07, 0.2 * v, "sine", 0, musBus, 0.002);
+    noteAt(f, t, 0.42, 1.25 * v, "sine", 0, musBus, 0.008);
+    noteAt(2 * f, t, 0.25, 0.25 * v, "sine", 0, musBus, 0.008);
+    noteAt(4 * f, t, 0.08, 0.1 * v, "sine", 0, musBus, 0.008);
   },
   // wesołe pogwizdywanie: krótkie, z lekkim podjazdem do dźwięku
   whistle(f, t, d, v) {
-    noteAt(0.97 * f, t, 0.05, 0.25 * v, "sine", f, musBus, 0.01);
     noteAt(f, t + 0.01, 0.85 * d + 0.12, 0.8 * v, "sine", 0, musBus, 0.025);
     noteAt(2 * f, t + 0.01, 0.6 * d + 0.08, 0.16 * v, "sine", 0, musBus, 0.02);
-    noteAt(f, t, 0.18, 0.4 * v, "triangle", 0, musBus, 0.004);
+    noteAt(f, t, 0.18, 0.4 * v, "sine", 0, musBus, 0.01);
   },
 };
 function musHarp(f, t, v) {
-  noteAt(f, t, 0.75, v, "triangle", 0, musBus, 0.004);
+  noteAt(f, t, 0.6, v, "sine", 0, musBus, 0.008);
   noteAt(2 * f, t, 0.3, 0.25 * v, "sine", 0, musBus, 0.003);
 }
 // ---------- granie ----------
@@ -130,7 +128,7 @@ function musTick(ph, boss) {
   if (!AC || AC.state !== "running" || musOff) return void (MUS.next = 0);
   const now = AC.currentTime;
   if (MUS.next < now) MUS.next = now + 0.08; // start albo powrót po przerwie – bez nadrabiania nut
-  while (MUS.next < now + 0.25) musStep(ph, boss);
+  while (MUS.next < now + 0.4) musStep(ph, boss);
 }
 function musStep(ph, boss) {
   const S = musParse(LBD_SONGS[MUS.song]),
@@ -157,15 +155,14 @@ function musStep(ph, boss) {
   // tło: długi, miękki akord
   if (i === 0)
     c.pad.forEach((p) => {
-      noteAt(mF(p), t, e * S.n * 1.15, 0.016 * m.pad, "triangle", 0, musBus, e * 1.6);
-      noteAt(mF(p) * 1.004, t, e * S.n * 1.15, 0.012 * m.pad, "sine", 0, musBus, e * 2);
+      noteAt(mF(p), t, e * S.n * 1.15, 0.022 * m.pad, "sine", 0, musBus, e * 1.6);
     });
   // harfa: fala w górę i w dół; w bossie krótki, uparty motyw
   const up = S.n === 6 ? [0, 1, 2, 4, 2, 1] : [0, 1, 2, 3, 4, 3, 2, 1];
   musHarp(mF(b ? c.harp[[0, 2, 1, 2][i % 4]] : c.harp[up[i]]), t, 0.02 * m.harp * (i % 2 ? 0.75 : 1));
-  // ukulele: krótkie akordy na słabe części – to one „podskakują”
-  if (S.n === 8 ? i === 2 || i === 5 || i === 6 : i === 2 || i === 5)
-    c.pad.forEach((p, j) => noteAt(mF(p + 12), t + 0.012 * j, 0.16, 0.013 * m.strum * (i === 5 && S.n === 8 ? 0.6 : 1), "triangle", 0, musBus, 0.004));
+  // akompaniament: miękkie akordy na słabe części. Nuty RÓWNO razem – rozłożone co 12 ms brzmiały jak „prrrt”
+  if (S.n === 8 ? i === 2 || i === 6 : i === 2 || i === 5)
+    c.pad.slice(0, 3).forEach((p) => noteAt(mF(p + 12), t, 0.24, 0.015 * m.strum, "sine", 0, musBus, 0.018));
   // bas: krótki i sprężysty, pryma i kwinta na zmianę
   const bn = i === 0 ? c.bass : i === half ? c.bass + 7 : b && i % 2 === 0 ? c.bass + 12 : 0;
   if (bn) {
@@ -179,13 +176,10 @@ function musStep(ph, boss) {
         MUS_INST[S.inst](mF(note), t, len * e, 0.04 * m.mel);
         noteAt(mF(note + 12), t + 0.015, 0.45, 0.009 * m.hi, "sine", 0, musBus, 0.004);
       }
-  // perkusja bez niskich uderzeń: piasek, drewienka i lekkie pstryknięcia; boss – dodatkowo bongosy
-  const pv = m.perc,
-    off = S.n === 8 ? i % 4 === 2 : i === 3;
-  noiseHit(t, 0.045, 6000, (i % 2 ? 0.006 : 0.011) * pv, musBus, "highpass", 0, 0.01);
-  if (off) noiseHit(t, 0.07, 1900, 0.035 * pv, musBus, "bandpass", 0, 0.003);
-  if (i === 0 || (S.n === 8 && (i === 3 || i === 4))) noteAt(i === 3 ? 700 : 520, t, 0.06, 0.016 * pv, "sine", 460, musBus, 0.002);
-  if (b && (i % 2 === 0 || i === S.n - 1)) noteAt(i % 4 ? 330 : 262, t, 0.14, 0.03, "sine", i % 4 ? 262 : 208, musBus, 0.003);
+  // rytm: tylko miękkie, ciche drewienka – żadnego szumu w muzyce (szumowe „pstryk” drażniło uszy)
+  const pv = m.perc;
+  if (i === 0 || i === half) noteAt(i ? 660 : 523, t, 0.09, 0.012 * pv, "sine", 0, musBus, 0.006);
+  if (b && i % 2 === 0) noteAt(i % 4 ? 392 : 330, t, 0.14, 0.018, "sine", 0, musBus, 0.008);
   MUS.next += e;
   MUS.st++;
 }
