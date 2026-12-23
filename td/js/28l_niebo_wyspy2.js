@@ -7,7 +7,7 @@ const SKY_ST = {
   oblok: {
     big: { g: "#EE9CC0", gL: "#F4AECD", gM: "#E88FB6", gD: "#C4649A", dot: "#FBD3E3" },
     small: { g: "#E791B8", gL: "#EFA5C6", gM: "#DE83AC", gD: "#B95A90", dot: "#F8C8DC" },
-    earth: ["#9385CE", "#A597DC", "#B9ACE8", "#8071BE"], // ziemia: podstawa, warstwa, jasny pas pod trawą, cień
+    earth: ["#8876C6", "#9C8AD4", "#B2A2E2", "#7565B4"], // ziemia: podstawa, warstwa, jasny pas pod trawą, cień
     cloud: ["#8DB4E6", "#A9CBF2", "#C6DFF9"], // od tyłu do przodu
     pale: ["#CFE0F6", "#E0ECFB", "#F0F7FF"],
     paleE: ["#B9CFEC", "#CDDFF6", "#DFEBFA"],
@@ -29,13 +29,20 @@ function skyCurl2(x, y, r, dir, col, w) {
   }
   ctx.stroke();
 }
-// Grubość ziemi pod brzegiem trawy w miejscu x: cienka na bokach, pośrodku miękkie szpice co ok. 26 px (lekko, jak skała na mapie 1)
+// Proporcje wyspy: im szersza, tym grubsza ziemia i większy obłok (razem ok. 1/4 szerokości). peak – gdzie (0…1) spód jest najgłębszy:
+// lekko z boku, na przemian w lewo i w prawo, żeby sylwetki nie były symetryczne.
+function skyProp(G) {
+  const w = G.x1 - G.x0;
+  return (G.prop = G.prop || { w, peak: Math.round(G.x0 * 7) % 2 ? 0.4 : 0.6, earth: G.small ? 12 : Math.min(29, 14 + w * 0.075), puff: G.small ? 9 : Math.min(21, 11 + w * 0.055) });
+}
+// 0 na brzegach, 1 w najgłębszym miejscu
+function skyDome(G, x) {
+  const p = skyProp(G), f = Math.max(0, Math.min(1, (x - G.x0) / p.w));
+  return Math.sin(Math.PI * (f < p.peak ? (0.5 * f) / p.peak : 1 - (0.5 * (1 - f)) / (1 - p.peak)));
+}
+// Grubość ziemi pod brzegiem trawy w miejscu x: cienka na bokach, łagodnie rośnie ku najgłębszemu miejscu
 function skyEarth(G, x) {
-  const w = G.x1 - G.x0, f = Math.max(0, Math.min(1, (x - G.x0) / w)), m = G.small ? 19 : Math.min(38, 17 + w * 0.12),
-    n = G.small ? 3 : Math.max(3, Math.round(w / 27)), u = f * n, i = Math.floor(u),
-    tooth = Math.pow(1 - Math.abs(2 * (u - i) - 1), 0.85), // szpic pośrodku każdego odcinka
-    big = [1, 0.66, 0.9, 0.58, 0.8][(i + Math.round(G.x0)) % 5];
-  return 2 + m * Math.pow(Math.sin(Math.PI * f), 0.8) * (0.42 + 0.58 * tooth * big);
+  return skyProp(G).earth * Math.pow(skyDome(G, x), 0.65) * (0.9 + 0.06 * Math.sin(x * 0.13) + 0.04 * Math.sin(x * 0.29 + 1));
 }
 // obłoczek: x, y – środek, r – wielkość; trzy odcienie od tyłu do przodu
 function skyPuff2(x, y, r, c) {
@@ -44,16 +51,24 @@ function skyPuff2(x, y, r, c) {
     for (const [a, b, s] of [[-1.85, 0.42, 0.45], [-1.05, 0.2, 0.72], [0, 0, 1], [1.1, 0.16, 0.76], [1.9, 0.42, 0.42]]) circ(x + a * r, y + (b + o) * r, s * k * r);
   });
 }
-// Obłoczki przy wyspie: kilka osobnych, małych kłębów między szpicami – nie zakrywają spodu. i – 0 za ziemią, 1 przed ziemią
+// Obłok, na którym leży wyspa: jedna chmura z dużą kopułą w najgłębszym miejscu i coraz mniejszymi kłębami ku brzegom (węższa niż wyspa).
+// i – 0 tył (za ziemią), 1 środek, 2 jasny przód tylko przy kopule – tam patrzy oko
 function skyClouds2(G, c, i) {
-  const w = G.x1 - G.x0,
-    C = G.pale ? c.pale : c.cloud,
-    set = G.small ? [[0.3, 7, 6.5, 0]] : w < 110 ? [[0.26, 9, 9, 0], [0.76, 6, 7, 1]] : [[0.16, 6, 9, 1], [0.38, 17, 10.5, 0], [0.68, 15, 11.5, 0], [0.86, 6, 8.5, 1]];
-  for (const [f, dy, r, front] of set) {
-    if (front !== i) continue;
-    const x = G.x0 + w * f;
-    skyPuff2(x, skyBot(G, x) + dy + r * 0.4, r, C);
+  const p = skyProp(G),
+    [size, dy, a, b] = [[1, 0.42, 0.13, 0.87], [0.84, 0.4, 0.2, 0.84], [0.62, 0.42, p.peak - 0.2, p.peak + 0.2]][i],
+    P = [];
+  for (let x = G.x0 + p.w * a, n = i; x <= G.x0 + p.w * b; n++) {
+    const k = 0.34 + 0.66 * Math.pow(skyDome(G, x), 1.3),
+      v = [1, 0.3, 0.72, 0.12, 0.88, 0.42][(n + i) % 6], // duże i małe kłęby na przemian
+      q = p.puff * size * k * (0.62 + 0.5 * v);
+    P.push([x, skyBot(G, x) + skyEarth(G, x) + p.puff * k * (dy - 0.3 + 0.3 * v), q]);
+    x += Math.max(3.5, q * 1.14);
   }
+  // obłoki przy wodospadzie są bledsze (pole pale wyspy)
+  ctx.fillStyle = G.pale ? c.paleE[i] : c.edge[i];
+  for (const [x, y, q] of P) circ(x, y, q);
+  ctx.fillStyle = G.pale ? c.pale[i] : c.cloud[i];
+  for (const [x, y, q] of P) circ(x - q * 0.05, y - Math.max(1.3, q * 0.16), q * 0.95);
 }
 // Wodospad na mapie 2: głębsza woda, białe brzegi i więcej piany – odcina się od błękitnych obłoków (wołane na końcu skyFallStatic, 28d)
 function skyFall2(G) {
@@ -117,7 +132,7 @@ function tdSkyIsle2(G) {
   }
   for (let x = G.x0 + (G.small ? 12 : 20), i = 0; x < G.x1 - 12; x += (G.small ? 15 : 23) + 6 * Math.sin(i * 2.3), i++) {
     const d = skyEarth(G, x);
-    if (d < (G.small ? 9 : 16)) continue; // przy cienkich bokach bez kamyków
+    if (Math.min(d, skyEarth(G, x + 10)) < (G.small ? 7 : 11)) continue; // przy cienkich bokach bez kamyków
     const y = skyBot(G, x) + d * (0.5 + 0.13 * Math.sin(i * 1.9)), s = G.small ? 0.7 : 1;
     ctx.fillStyle = E[2];
     ell(x, y, 3.4 * s, 2.1 * s);
@@ -126,6 +141,7 @@ function tdSkyIsle2(G) {
     ell(x + 9 * s, y - 3 * s, 1.6 * s, 1 * s);
   }
   skyClouds2(G, st, 1);
+  skyClouds2(G, st, 2);
   // trawa: gładki brzeg z miękką falbanką z przodu
   ctx.fillStyle = c.gD;
   skyGroupPath(G, 3);
