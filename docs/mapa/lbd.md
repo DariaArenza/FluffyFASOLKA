@@ -18,7 +18,7 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | `24b_podwodna_mapy.js` | dane cz. 2: mapy (TD_LEVELS; stare podwodne mapy usunięte 6.12.2026 – są w historii gita), czapki-nagrody (TD_HATS), fale (tdWave, TD_THEMES, bossowie tdBossCount/tdCrowdBoss, premia tdWaveBonus) i zapis postępu TDS. Cz. 1 (paleta, wieże, wrogowie) – 24_podwodna_dane.js. |
 | `24c_niebo_wieze.js` | pięć wież lokacji (krok 5, 7.12.2026). |
 | `24d_niebo_mapa2.js` | mapa 2 „Ogród dmuchawców” (widok 3/4, mięta, zwrotnica): układ ozdób i brzegu (TP_M2), trasy, kręgi, fale. |
-| `24e_niebo_laczenie.js` | łączenie wież (24.12.2026, pomysł z Podwodnej twierdzy w Fasolce). |
+| `24e_niebo_laczenie.js` | łączenie wież (24.12.2026, pomysł z Podwodnej twierdzy w Fasolce). Wieże z altany z „Dalekim wzrokiem”: `TD_FARMIX`, `tdMixRes`, pole `only4`. |
 | `24f_niebo_mapa3.js` | mapa 3 „Wełniana Dolina” (widok 3/4, lawenda, owieczki i włóczka): trasa, układ ozdób (TP_M3), kręgi. |
 
 ## Logika i sterowanie
@@ -39,8 +39,8 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | `26e_podwodna_ekrany.js` | ekran wyboru mapy (tdLevelEmblem, tdDrawSelect) i ekran końca gry (tdDrawEnd). Woła je drawTD (26c). |
 | `26f_niebo_ui.js` | wspólny wygląd interfejsu – tabliczki (uiSlab), okienka ze wstążką (uiWindow), przyciski (tdBtn), ikony (uiIco, tdIco). Wszystkie okienka i paski korzystają z tych funkcji – wygląd zmieniaj tutaj. |
 | `26g_niebo_pasek.js` | paski w grze (tdHUD) – licznik żyć, monet i energii, pasek bossa, licznik fali z zapowiedzią (tdWaveBtn, tdWavePreview), prędkość, przycisk fali i „fale ruszają same” (TD_AUTO). Wygląd tabliczek i przycisków – 26f, okienko Menu – 29d. |
-| `28i_niebo_zasady.js` | Zasady gry jako książeczka ze stronami (krok 5, 22.12.2026). |
-| `29c_niebo_dane_panel.js` | okienko „Dokładne dane” (odpowiednik js/45 z Fasolki), rysowane na płótnie. |
+| `28i_niebo_zasady.js` | Zasady gry jako książeczka ze stronami. Wieże i „Łączenie wież” (dwie strony po 3, pole `ord`) mają liczby od 1. do 4. poziomu (`tdRangeTxt`), a dotknięcie wieży otwiera jej Dokładne dane. |
+| `29c_niebo_dane_panel.js` | okienko „Dokładne dane” (odpowiednik js/45 z Fasolki), rysowane na płótnie. `tdDataOpen(zakładka, wieża)`; otwarte z Zasad wraca do nich po zamknięciu. Karta wieży z wyborem poziomu – `tdDataTower`, kafelki `TD_TILE`, zmiany poziomu `tdLvGain`; wartości karty i tabeli – `tdTowerRows` (nową moc wieży dopisz tutaj i w `tdTowerStats`, 27). |
 | `29d_niebo_menu.js` | przycisk „Menu” w prawym górnym rogu (tdMenuBtn) i okienko menu (tdPauseDraw). |
 | `29e_niebo_album.js` | album stworów (24.12.2026). Pierwsze spotkanie stwora otwiera okienko z jego kartą i zatrzymuje grę, a cały album (poznane stwory w kolorze, reszta jako cienie) otwiera się z Menu (29d) i z ekranu map (26e). |
 | `29f_niebo_wejscie.js` | wejście bossa (24.12.2026). Przez mapę przesuwa się jego wielki cień, a na środku pojawia się wstążka z imieniem. TD.bossIn = {t, k} ustawia tdSpawn (25) dla pełnego bossa; czas liczy updateTD (25b). Przy CALM sama wstążka. |
@@ -74,7 +74,7 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | `28j_niebo_wieze_rys_b.js` | rysunki wież cz. 2 – Altana i Podmuch, powiększenie SKY_TW_K i mapa SKY_TW (klucz wieży → rysunek). Część 1 (pomocnicze, Kryształowa, Gromu, Wiatraczek) – 28h_niebo_wieze_rys.js. |
 | `28k_niebo_stwory.js` | rysunki stworów nieba (SKY_EN, wołane z tdEnemy w 26b po przesunięciu ctx do środka stwora; wszystkie patrzą w prawo) i znaki ich stanu: podmuch, spowolnienie, mgła, obłok myszki, grzmot. Dane stworów – TD_EN w 24. |
 | `28l_niebo_stwory2.js` | stwory z 24.12.2026 (dopisane do SKY_EN z 28k, POP_MAX i SKY_POP z 28z) |
-| `28p_niebo_laczenie_rys.js` | rysunki połączonych wież (SKY_TW: bur, tra, lod, cyk, swi, mlo – dane w 24e), ozdoba 4. poziomu (skyMasterGlow, skyCrown), nowe efekty na mapie (SKY_RING, woła tdDrawShots w 26c) i ikonka „Połącz” (uiMixIco). |
+| `28p_niebo_laczenie_rys.js` | rysunki połączonych wież (SKY_TW: bur, tra, lod, cyk, swi, mlo, dal – dane w 24e), ozdoba 4. poziomu (skyMasterGlow, skyCrown), nowe efekty na mapie (SKY_RING, woła tdDrawShots w 26c) i ikonka „Połącz” (uiMixIco). |
 | `28z_niebo_znikanie.js` | jak znika pokonany stwór (rings k: "pop", dodaje tdHit w 25, rysuje tdDrawShots w 26c). |
 
 ## Dźwięk i przeloty

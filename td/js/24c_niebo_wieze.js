@@ -7,6 +7,8 @@
 // Pola: cost – cena, up – ulepszenia [monety, energia], tablice statystyk po jednej wartości na poziom.
 // Energia ◆ za 4. poziom (mistrza) – do ostatniej fali zbiera się 21◆ bez wymiany, czyli 7 mistrzów na 11 kręgów
 const TD_MASTER_EN = 3;
+const TD_ALL = 999; // zasięg na całą mapę (altana „Daleki wzrok”)
+const tdRngTxt = (r) => (r >= TD_ALL ? "cała mapa" : r); // zasięg do pokazania
 const TD_TOWERS = {
   // Kryształowa – szybkie strzały w jeden cel: stwora najbliżej bazy
   kry: {
@@ -83,12 +85,12 @@ const TD_TOWERS = {
       [150, TD_MASTER_EN],
     ],
     dmg: [0, 0, 0, 0, 0],
-    rng: [145, 154, 163, 174, 174],
+    rng: [145, 154, 163, 174, TD_ALL],
     rate: [1, 1, 1, 1, 1],
     haste: [0.2, 0.23, 0.26, 0.3, 0.3],
-    amp: [0, 0, 0, 0.1, 0],
-    lv4: "wieże w zasięgu zadają +10% obrażeń",
-    lv4b: "wieże w zasięgu strzelają o 15% dalej",
+    amp: [0, 0, 0, 0.25, 0],
+    lv4: "wieże w zasięgu zadają +25% obrażeń",
+    lv4b: "działa na całą mapę, a wieże strzelają o 15% dalej",
     way: ["Siła", "Daleki wzrok"], // nazwy dwóch dróg 4. poziomu
     wayI: ["⚔", "◎"],
     reach: [0, 0, 0, 0, 0.15],
@@ -217,19 +219,19 @@ function tdSkyChips(k, lv, sen) {
     pc = (f) => Math.round(100 - 100 * f);
   if (t.multi && v("multi")) add("multi", "➶", "×" + v("multi") + " cele");
   if (k === "wia") {
-    add("rng", "◎", v("rng"));
+    add("rng", "◎", tdRngTxt(v("rng")));
     add("slow", "🐌", "−" + pc(v("slow")) + "%");
     add("last", "⌛", "+" + tdNum(TD_WIA_LAST) + " s");
     if (v("weak")) add("weak", "💢", "+" + Math.round(100 * v("weak")) + "%");
   } else if (k === "alt") {
-    add("rng", "◎", v("rng"));
+    add("rng", "◎", tdRngTxt(v("rng")));
     add("haste", "⏱", "przerwa −" + Math.round(100 * v("haste")) + "%");
     if (v("reach")) add("reach", "↗", "zasięg +" + Math.round(100 * v("reach")) + "%");
     if (v("amp")) add("amp", "⚔", "+" + Math.round(100 * v("amp")) + "%");
   } else {
     add("dmg", "⚔", v("dmg"));
     add("rate", "⏱", tdNum(v("rate") * tdSenK(sen)) + " s");
-    add("rng", "◎", v("rng"));
+    add("rng", "◎", tdRngTxt(v("rng")));
     if (v("chain")) add("chain", "⚡", "×" + v("chain"));
     if (v("kb")) add("kb", "↩", v("kb"));
     if (v("hslow")) add("hslow", "🐌", "ciężkie −" + pc(v("hslow")) + "%");
@@ -237,6 +239,7 @@ function tdSkyChips(k, lv, sen) {
     if (v("slow")) add("slow", "🐌", "−" + pc(v("slow")) + "%");
     if (v("area")) add("area", "◉", "krąg " + v("area"));
     if (v("stop")) add("stop", "❄", tdNum(v("stop")) + " s");
+    if (v("reach")) add("reach", "↗", "zasięg +" + Math.round(100 * v("reach")) + "%");
     if (v("haste")) add("haste", "⏱", "wieże −" + Math.round(100 * v("haste")) + "%");
     if (k === "pod" && lv === 3) add("near", "↔", "także obok");
     if (v("pierce")) add("pierce", "🛡", "przebija");

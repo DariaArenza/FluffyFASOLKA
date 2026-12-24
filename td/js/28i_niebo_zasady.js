@@ -33,13 +33,15 @@ const TD_RULES_PAGES = [
     towers: {
       kry: "Szybkie strzały w stwora, który jest najbliżej bazy.",
       grom: "Piorun przeskakuje na kolejne stwory obok.",
-      wia: "Spowalnia wszystkie stwory w zasięgu. Sam nie rani.",
-      alt: "Sama nie strzela – wieże w jej zasięgu strzelają szybciej.",
+      wia: "Spowalnia stwory w zasięgu, sam nie rani.",
+      alt: "Sama nie strzela, przyspiesza wieże w zasięgu.",
       pod: "Cofa stwora do tyłu, ciężkie tylko spowalnia.",
     },
   },
-  // łączenie wież (24e)
-  { t: "Łączenie wież", mix: `Dwie sąsiednie wieże na tym samym poziomie połączysz za ${TD_MERGE}◆: dotknij jednej, wybierz „Połącz”, potem dotknij drugiej.` },
+  // łączenie wież (24e): po trzy na stronie, z opisem i liczbami; dotknięcie wieży otwiera jej Dokładne dane
+  { t: "Łączenie wież", mix: `Dwie sąsiednie wieże na tym samym poziomie połączysz za ${TD_MERGE}◆: dotknij jednej, wybierz „Połącz”, potem dotknij drugiej.`, ord: TD_MIXORD.slice(0, 3) },
+  { t: "Łączenie wież", mix: "Strzałka pokazuje zmianę od 1. do 4. poziomu. Dotknij wieży, aby zobaczyć liczby dla każdego poziomu i wszystkie jej moce.", ord: TD_MIXORD.slice(3, 6) },
+  { t: "Łączenie: Daleki wzrok", mix: "Najpierw wykup altanie „Daleki wzrok” na 4. poziomie, a dopiero potem połącz ją z wieżą, która też ma 4. poziom. Powstanie inna, wyjątkowa wieża:", ord: TD_MIXORD.slice(6) },
   // strona stworów (rysunek z 28k, nazwa i krótki opis)
   {
     t: "Stwory",
@@ -95,6 +97,17 @@ const TD_RULES_PAGES = [
     ],
   },
 ];
+// Najważniejsze liczby wieży k od 1. do 4. poziomu (pierwsza droga), np. „obrażenia 8→26 · co 0,5→0,38 s · zasięg 110→127”
+function tdRangeTxt(k) {
+  const t = TD_TOWERS[k],
+    r = (key, f) => ((f = f || tdNum), t.only4 ? f(t[key][3]) : `${f(t[key][0])}→${f(t[key][3])}`),
+    pc = (g) => (v) => Math.round(100 * g(v)),
+    a = [];
+  if (t.dmg[0]) a.push("obrażenia " + r("dmg"), `co ${r("rate")} s`);
+  if (k === "wia") a.push(`spowalnia o ${r("slow", pc((v) => 1 - v))}%`);
+  if (k === "alt") a.push(`przerwa krótsza o ${r("haste", pc((v) => v))}%`);
+  return [...a, "zasięg " + r("rng", tdRngTxt)].join(" · ");
+}
 // Stwór w kubraczku z dywanika jako ikonka (30g)
 function tdRulesKub(t, x, y) {
   ctx.save();
@@ -155,7 +168,13 @@ function tdRulesDraw() {
       ctx.textAlign = "left";
       ctx.fillStyle = TDUI.title;
       ctx.font = TDF(800, 11.5);
-      ctx.fillText(t.n + " · " + t.cost + " monet", tx, cy + 6);
+      const nm = t.n + " · " + t.cost + " monet";
+      ctx.fillText(nm, tx, cy + 6);
+      const nw = ctx.measureText(nm).width + 10;
+      ctx.fillStyle = TDUI.violetD;
+      ctx.font = TDF(800, 9.5);
+      ctx.fillText(tdRangeTxt(k), tx + nw, cy + 6, tw - nw);
+      TDui.push({ x: x + 12, y: cy - 6, w: w - 24, h: 37, fn: () => tdDataOpen(1, k) });
       ctx.fillStyle = TDUI.text;
       ctx.font = TDF(600, 10);
       const lines = tdWrap(short + " Na 4. poziomie: " + tdLv4Txt(t) + ".", tw);
@@ -167,29 +186,47 @@ function tdRulesDraw() {
     ctx.fillStyle = TDUI.text;
     ctx.font = TDF(600, 11.5);
     tdWrap(pg.mix, w - 44).forEach((l, i) => ctx.fillText(l, x + 22, cy - 4 + 14 * i));
-    cy += 28;
-    const pic = (k, px, s) => (ctx.save(), ctx.translate(px, cy + (TD_TOWERS[k].mut ? 24 : 20)), ctx.scale(s, s), tdTower({ k, x: 0, y: 14, lv: 0, anim: 0, cd: 1, stun: 0 }), ctx.restore());
-    TD_MIXORD.forEach((m, i) => {
-      const cw = (w - 36) / 2,
-        px = x + 18 + (i % 2) * cw,
+    cy += 24;
+    const pic = (k, px) => (ctx.save(), ctx.translate(px, cy + (TD_TOWERS[k].mut ? 25 : 21)), ctx.scale(0.5, 0.5), tdTower({ k, x: 0, y: 14, lv: 0, anim: 0, cd: 1, stun: 0 }), ctx.restore());
+    for (const m of pg.ord) {
+      const px = x + 18,
+        cw = w - 36,
         [a, b] = tdMixFrom(m);
       ctx.fillStyle = "#F4EFFA";
-      rr(px + 2, cy - 8, cw - 4, 47, 12);
+      rr(px, cy - 8, cw, 51, 12);
       ctx.fill();
-      pic(a, px + 22, 0.5);
-      pic(b, px + 58, 0.5);
-      pic(m, px + 98, 0.5);
+      TDui.push({ x: px, y: cy - 8, w: cw, h: 51, fn: () => tdDataOpen(1, m) });
+      pic(a, px + 20);
+      pic(b, px + 56);
+      pic(m, px + 96);
       ctx.fillStyle = TDUI.violet;
       ctx.font = TDF(900, 13);
       ctx.textAlign = "center";
-      ctx.fillText("+", px + 40, cy + 20);
-      ctx.fillText("=", px + 77, cy + 20);
+      ctx.fillText("+", px + 38, cy + 21);
+      ctx.fillText("=", px + 75, cy + 21);
+      ctx.fillText("›", px + cw - 10, cy + 21);
       ctx.textAlign = "left";
       ctx.fillStyle = TDUI.title;
-      ctx.font = TDF(800, 10.5);
-      tdWrap(TD_TOWERS[m].n, cw - 124).forEach((l, j, q) => ctx.fillText(l, px + 120, cy + 20 - 6 * (q.length - 1) + 12 * j));
-      if (i % 2) cy += 51;
-    });
+      ctx.font = TDF(800, 11.5);
+      ctx.fillText(TD_TOWERS[m].n, px + 120, cy + 3);
+      ctx.fillStyle = TDUI.text;
+      ctx.font = TDF(600, 9.5);
+      tdWrap(TD_TOWERS[m].s, cw - 140).forEach((l, i) => ctx.fillText(l, px + 120, cy + 14 + 10.5 * i));
+      ctx.fillStyle = TDUI.violetD;
+      ctx.font = TDF(800, 9.5);
+      // liczby na kolorowych plakietkach, jak kafelki w Dokładnych danych
+      let gx = px + 120;
+      tdRangeTxt(m).split(" · ").forEach((g, i) => {
+        const gw = ctx.measureText(g).width + 12;
+        ctx.fillStyle = ["#FFE3EA", "#DDF3F6", "#E3F5E1"][i];
+        rr(gx, cy + 28.5, gw, 13, 6.5);
+        ctx.fill();
+        ctx.fillStyle = TDUI.title;
+        ctx.fillText(g, gx + 6, cy + 38.3);
+        gx += gw + 4;
+      });
+      cy += 55;
+    }
   } else if (pg.foes) {
     for (const [k, short] of Object.entries(pg.foes)) {
       const t = TD_EN[k];

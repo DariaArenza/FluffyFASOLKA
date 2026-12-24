@@ -8,7 +8,20 @@ function tdDrawRange() {
     // wieża: zasięg na bieżącym poziomie (przy wybranym ulepszeniu – na następnym)
     if (m.kind === "tower") range = TD_TOWERS[m.ref.k].rng[opt && opt.id === "up" ? opt.info.lv : m.ref.lv] * (m.ref.bR || 1) || 0;
     else if (opt && TD_TOWERS[opt.id]) range = TD_TOWERS[opt.id].rng[0];
-    if (range) {
+    if (range >= TD_ALL) {
+      // cała mapa: lekka mgiełka na całym widoku i świecące kręgi pod wieżami, którym altana pomaga
+      const V = tdView();
+      ctx.fillStyle = "rgba(160,140,235,.14)";
+      ctx.fillRect(V.x0, V.y0, V.x1 - V.x0, V.y1 - V.y0);
+      ctx.strokeStyle = "rgba(255,255,255,.95)";
+      ctx.lineWidth = 2.5;
+      for (const w of TD.towers) {
+        if (w === m.ref || TD_TOWERS[w.k].aura) continue;
+        ctx.beginPath();
+        ctx.ellipse(w.x, w.y, 23, 17, 0, 0, 6.283);
+        ctx.stroke();
+      }
+    } else if (range) {
       // miękkie koło: w środku prawie przezroczyste, gęstnieje ku brzegowi; jasna obwódka z cieniem (7.12.2026)
       const cx = m.x,
         cy = m.y - 12,

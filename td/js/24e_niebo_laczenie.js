@@ -5,14 +5,24 @@
 const TD_MERGE = 4, // koszt w ◆
   TD_MERGE_D = 175; // jak blisko muszą stać kręgi
 const TD_MIX = { "grom+kry": "bur", "grom+wia": "tra", "kry+wia": "lod", "pod+wia": "cyk", "alt+kry": "swi", "grom+pod": "mlo" };
-const TD_MIXORD = ["bur", "tra", "lod", "cyk", "swi", "mlo"];
+const TD_MIXORD = ["bur", "tra", "lod", "cyk", "swi", "mlo", "dal"];
+// Wieże z „Dalekim wzrokiem”: zwykłe połączenie → wieża, która powstaje zamiast niego, gdy altana ma wykupiony „Daleki wzrok” (lv 4).
+// Mają pole only4: istnieją tylko na 4. poziomie, bo łączą się wieże na tym samym poziomie.
+const TD_FARMIX = { swi: "dal" };
+const tdFar = (w) => w.k === "alt" && w.lv === 4;
+// Co powstanie z wież a i b (null – nie pasują)
+const tdMixRes = (a, b) => {
+  const m = tdMixOf(a.k, b.k);
+  return ((tdFar(a) || tdFar(b)) && TD_FARMIX[m]) || m;
+};
 const tdMixOf = (a, b) => TD_MIX[[a, b].sort().join("+")] || null;
 // Z czego jest wieża m: [klucz, klucz]
-const tdMixFrom = (m) => (Object.keys(TD_MIX).find((q) => TD_MIX[q] === m) || "").split("+");
+const tdMixFrom = (m) => (Object.keys(TD_MIX).find((q) => TD_MIX[q] === m || TD_FARMIX[TD_MIX[q]] === m) || "").split("+");
 Object.assign(TD_TOWERS, {
   bur: {
     n: "Burzowy kryształ",
-    d: "Mocny kryształowy strzał, z którego przy trafieniu wyskakuje piorun na stwory obok. Bossy rani o 40% mocniej.",
+    d: "Mocny kryształowy strzał, z którego przy trafieniu wyskakuje piorun na stwory obok. Przebija pancerz, a bossy rani o 40% mocniej.",
+    s: "Przebija pancerz, a przy trafieniu piorun skacze na stwory obok. Bossy rani o 40% mocniej.",
     up: [[95, 0], [150, 0], [230, TD_MASTER_EN]],
     dmg: [22, 33, 48, 68], rng: [122, 128, 134, 144], rate: [0.72, 0.66, 0.6, 0.55], chain: [3, 3, 3, 4], pierce: [1, 1, 1, 1],
     lv4: "piorun sięga jednego stwora więcej",
@@ -20,6 +30,7 @@ Object.assign(TD_TOWERS, {
   tra: {
     n: "Trąba powietrzna",
     d: "Wir z piorunami rani i spowalnia wszystkie stwory w zasięgu naraz.",
+    s: "Rani i spowalnia wszystkie stwory w zasięgu naraz. Dobra na duże stada.",
     up: [[95, 0], [155, 0], [240, TD_MASTER_EN]],
     dmg: [6, 9, 13, 18], rng: [110, 116, 122, 132], rate: [0.6, 0.57, 0.54, 0.5], slow: [0.65, 0.6, 0.55, 0.5],
     lv4: "jeszcze mocniejszy wir",
@@ -27,6 +38,7 @@ Object.assign(TD_TOWERS, {
   lod: {
     n: "Lodowy wiatrak",
     d: "Rzuca lodowym kryształem: trafiony stwór na chwilę zamarza w miejscu, a stwory obok też obrywają. Bossa tylko spowalnia.",
+    s: "Zamraża trafionego stwora w miejscu i rani też te obok. Bossa tylko spowalnia.",
     up: [[85, 0], [140, 0], [215, TD_MASTER_EN]],
     dmg: [24, 36, 52, 74], rng: [113, 119, 125, 135], rate: [1.6, 1.5, 1.4, 1.3], area: [30, 32, 34, 38], stop: [0.6, 0.7, 0.8, 1],
     lv4: "mróz trzyma całą sekundę",
@@ -34,6 +46,7 @@ Object.assign(TD_TOWERS, {
   cyk: {
     n: "Cyklon",
     d: "Co kilka sekund zdmuchuje do tyłu wszystkie stwory w zasięgu. Ciężkie cofa o połowę mniej, bossa tylko spowalnia.",
+    s: "Zdmuchuje do tyłu wszystkie stwory w zasięgu. Ciężkie cofa o połowę mniej, bossa spowalnia.",
     up: [[90, 0], [145, 0], [225, TD_MASTER_EN]],
     dmg: [14, 21, 30, 42], rng: [108, 114, 120, 130], rate: [3.2, 3, 2.8, 2.5], kb: [60, 68, 76, 88], heavy: [0.5, 0.5, 0.5, 0.5], hslow: [0.6, 0.55, 0.5, 0.45],
     lv4: "zdmuchuje najdalej",
@@ -41,26 +54,45 @@ Object.assign(TD_TOWERS, {
   swi: {
     n: "Świetlna altana",
     d: "Strzela promieniem światła, a wieże w zasięgu dalej strzelają szybciej – altana, która sama walczy.",
+    s: "Strzela promieniem światła, a wieże w jej zasięgu dalej strzelają szybciej.",
     up: [[95, 0], [150, 0], [235, TD_MASTER_EN]],
     dmg: [15, 23, 33, 47], rng: [140, 148, 156, 168], rate: [0.7, 0.66, 0.62, 0.56], haste: [0.2, 0.23, 0.26, 0.3], pierce: [0, 0, 0, 1],
     lv4: "promień przebija pancerz",
   },
   mlo: {
     n: "Gromowy młot",
-    d: "Uderza w ziemię piorunem: rani wszystkie stwory w kręgu i na mgnienie je zatrzymuje. Bossa nie zatrzyma.",
+    d: "Uderza w ziemię piorunem: rani wszystkie stwory w kręgu i na mgnienie je zatrzymuje. Bossa nie zatrzyma, tylko spowolni.",
+    s: "Rani wszystkie stwory w kręgu uderzenia i na mgnienie je zatrzymuje. Bossa tylko spowalnia.",
     up: [[100, 0], [160, 0], [245, TD_MASTER_EN]],
     dmg: [36, 54, 78, 112], rng: [115, 121, 127, 137], rate: [2.1, 1.95, 1.8, 1.65], area: [42, 45, 48, 54], stop: [0.35, 0.4, 0.45, 0.6],
     lv4: "większy krąg uderzenia",
   },
+  // z altany z „Dalekim wzrokiem” (TD_FARMIX); tablice mają cztery wartości, choć działa tylko ostatnia
+  dal: {
+    n: "Daleka latarnia",
+    d: "Jej promień sięga całej mapy i trafia najsilniejszego stwora. Wszystkie wieże na mapie strzelają szybciej i dalej.",
+    s: "Strzela w najsilniejszego stwora na całej mapie. Wszystkie wieże strzelają szybciej i o 15% dalej.",
+    only4: 1,
+    up: [],
+    dmg: Array(4).fill(95), rng: Array(4).fill(TD_ALL), rate: Array(4).fill(1.2), haste: Array(4).fill(0.3), reach: Array(4).fill(0.15), pierce: Array(4).fill(1),
+    lv4: "zasięg na całą mapę, promień przebija pancerz",
+  },
 });
 for (const k of TD_MIXORD) Object.assign(TD_TOWERS[k], { mut: 1, lvMax: 4, cost: tdMixFrom(k).reduce((s, q) => s + TD_TOWERS[q].cost, 0) });
-// Zatrzymanie w miejscu: ten sam stwór najwyżej co 3 s, żeby kilka wież nie trzymało go bez końca
+// Pole s – krótki opis do Zasad gry (28i), d – pełny opis (karta wieży, Dokładne dane).
+const TD_STOP_IM = 3, // ten sam stwór zatrzymuje się najwyżej co tyle s, żeby kilka wież nie trzymało go bez końca
+  TD_STOP_BOSS = 0.7, // bossa zatrzymanie tylko spowalnia (mnożnik szybkości)
+  TD_BUR_ARC = 0.6, // Burzowy kryształ: piorun rani stwory obok za tyle obrażeń strzału
+  TD_LOD_NEAR = 0.6; // Lodowy wiatrak: stwory obok trafionego dostają tyle obrażeń
+// Najważniejsze liczby połączonej wieży m na poziomie lv, na kartę „Połącz” (27); sen – senny krąg
+const tdMixShort = (m, lv, sen) => `obrażenia ${TD_TOWERS[m].dmg[lv]} co ${tdNum(TD_TOWERS[m].rate[lv] * tdSenK(sen))} s, zasięg ${tdRngTxt(TD_TOWERS[m].rng[lv])}`;
+// Zatrzymanie w miejscu
 function tdStop(e, s) {
-  if (TD_EN[e.t].boss) return tdSlow(e, 0.7, s + 0.6);
+  if (TD_EN[e.t].boss) return tdSlow(e, TD_STOP_BOSS, s + 0.6);
   if (e.stopIm > 0 || e.jmp > 0) return;
   e.freeze = Math.max(e.freeze || 0, s);
   e.ice = s;
-  e.stopIm = 3;
+  e.stopIm = TD_STOP_IM;
 }
 const tdNear = (x, y, r) => TD.enemies.filter((o) => o.hp > 0 && Math.hypot(o.x - x, o.y - y) < r);
 // Strzał połączonej wieży: w – wieża, e – cel, list – wszystkie stwory w zasięgu
@@ -75,7 +107,7 @@ const TD_MIX_FIRE = {
   },
   lod(w, e, tx, ty) {
     const r = tdStat(w, "area");
-    for (const o of tdNear(e.x, e.y, r)) tdHit(o, tdStat(w, "dmg") * (o === e ? 1 : 0.6), false, false, w);
+    for (const o of tdNear(e.x, e.y, r)) tdHit(o, tdStat(w, "dmg") * (o === e ? 1 : TD_LOD_NEAR), false, false, w);
     if (e.hp > 0) tdStop(e, tdStat(w, "stop"));
     TD.rings.push({ k: "ice", x0: tx, y0: ty - 14, x: e.x, y: e.y, r, t: 0, max: 0.55 });
     tdSfx("ice");
@@ -85,7 +117,7 @@ const TD_MIX_FIRE = {
       tdHit(o, tdStat(w, "dmg"), false, false, w);
       if (o.hp <= 0) continue;
       if (TD_EN[o.t].boss) tdSlow(o, tdStat(w, "hslow"), 1.5);
-      else tdKnock(o, tdStat(w, "kb") * (tdHeavy(o) ? 0.5 : 1));
+      else tdKnock(o, tdStat(w, "kb") * (tdHeavy(o) ? tdStat(w, "heavy") : 1));
     }
     TD.rings.push({ k: "cyk", x: w.x, y: w.y - 6, r: tdStat(w, "rng"), t: 0, max: 0.7 });
     tdSfx("pod");
@@ -93,6 +125,12 @@ const TD_MIX_FIRE = {
   swi(w, e, tx) {
     TD.rings.push({ k: "ray", x: tx, y: w.y - 40 * tdTopK(), x2: e.x, y2: e.y, t: 0, max: 0.25 });
     tdHit(e, tdStat(w, "dmg"), !!tdStat(w, "pierce"), false, w);
+    tdSfx("ray");
+  },
+  dal(w, e, tx, ty, list) {
+    const o = list.reduce((a, q) => (q.hp > a.hp ? q : a), e); // najsilniejszy stwór
+    TD.rings.push({ k: "ray", x: tx, y: w.y - 47 * tdTopK(), x2: o.x, y2: o.y, t: 0, max: 0.4 });
+    tdHit(o, tdStat(w, "dmg"), true, false, w);
     tdSfx("ray");
   },
   mlo(w, e, tx) {
@@ -133,7 +171,7 @@ function tdMergeStart(w) {
   tdSfx("tap");
 }
 function tdMerge(a, b) {
-  const m = tdMixOf(a.k, b.k);
+  const m = tdMixRes(a, b);
   TD.merge = null;
   if (!m || tdLvN(a) !== tdLvN(b) || !tdPay(0, TD_MERGE)) return;
   a.k = m;
@@ -173,7 +211,7 @@ function tdDrawMerge() {
     ctx.stroke();
     ctx.setLineDash([]);
     ring(b, `rgba(160,120,240,${0.6 + 0.4 * p})`);
-    const s = TD_TOWERS[tdMixOf(a.k, b.k)].n,
+    const s = TD_TOWERS[tdMixRes(a, b)].n,
       tw = ctx.measureText(s).width + 18;
     uiSlab(b.x - tw / 2, b.y + 14, tw, 20, 10, { th: 2 });
     ctx.fillStyle = TDUI.violetD;
