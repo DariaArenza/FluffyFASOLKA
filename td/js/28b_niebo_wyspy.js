@@ -104,7 +104,6 @@ function skyIsles() {
         w = xe - xs,
         c = Math.max(5, Math.round(w / (w > 150 ? 17 : 12))),
         o = Math.min(12 + 0.15 * w, 40);
-      G.depth = o;
       for (let i = 0; i <= c; i++) {
         const f = i / c,
           a = Math.pow(Math.sin(Math.PI * f), 0.75) * o,

@@ -1,6 +1,6 @@
 // 25b_podwodna_akcje.js — Little Bean Defense, logika cz. 2: koniec gry i nagrody (tdEnd), akcje gracza (budowa, ulepszanie, sprzedaż,
 // wymiana monet na energię, moc myszki), aura altany (tdAuras) i główna aktualizacja updateTD.
-// Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md). Stan TD i ruch/strzały – 25_podwodna_logika.js.
+// Stan TD i ruch/strzały – 25_podwodna_logika.js.
 
 // Gwiazdki za wygraną: 1 – mapa ukończona, 2 – stracone najwyżej TD_STAR2 żyć, 3 – żadne
 const TD_STAR2 = 5;

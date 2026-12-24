@@ -1,5 +1,4 @@
 // 26b_podwodna_wieze_hud.js — Little Bean Defense, część 2: wieże (tdTower – podstawa, poziom, ogłuszenie; rysunki w 28h) i stwory (tdEnemy; rysunki w 28k). Stałe wspólne (TDUI, TDF, TDui, tdTf) są w 26_podwodna_wyglad.js
-// Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 // Wieża: cień, poświata od altany, rysunek z 28h (SKY_TW), kropki poziomu albo koronka mistrza, ogłuszenie
 function tdTower(w) {
   const { x, y } = w,

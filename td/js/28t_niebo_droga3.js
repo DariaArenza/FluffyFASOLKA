@@ -1,4 +1,4 @@
-// 28t_niebo_droga3.js — Little Bean Defense, mapa 2 w widoku 3/4: nawierzchnia drogi, która mówi, co się dzieje, i kaskada.
+// 28t_niebo_droga3.js — Little Bean Defense, mapy w widoku 3/4: nawierzchnia drogi, która mówi, co się dzieje, i kaskada.
 // Zasada: zwykła droga jest kremowa; gdzie coś się dzieje, zmienia się kostka, a początek i koniec zaznacza próg (tpProg).
 //   błękitna z zawijasami = wiatr, lila placyk = zwrotnica (jak kręgi: „dotknij”), różowa mozaika = skrzyżowanie i złączenie dróg,
 //   lila = brama, lodowa = baza, biała z kłębami = gęsta chmura, chłodny kamień = nad wodospadem i pod nim. Woła tpRoad w 28r.

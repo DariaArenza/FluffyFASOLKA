@@ -1,4 +1,4 @@
-// 28r_niebo_zgory.js — Little Bean Defense, mapa 2 w widoku 3/4: teren z góry, budowle i rośliny lekko od przodu (próba, 23.12.2026): td/index.html?mapa2&gora.
+// 28r_niebo_zgory.js — Little Bean Defense, mapy w widoku 3/4 (wspólne dla wszystkich): teren z góry, budowle i rośliny lekko od przodu.
 // Pomysł użytkowniczki na wzór Bloons: jedna duża różowa platforma, duże ozdoby w rogach i przy brzegach, na środku tylko drobne kwiatki,
 // w rogach niebo i chmury. Trasa, kręgi i zasady te same co w widoku z boku (schody = zwykła droga, wodospad = strumień).
 // Włącza to pole sky.top mapy; dane platformy i ozdób: TP.

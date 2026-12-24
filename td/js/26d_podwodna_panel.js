@@ -1,7 +1,6 @@
 // 26d_podwodna_panel.js — Little Bean Defense, część 4: mała karta z opisem obok kręgu (tdInfoPanel, miejsce: tdPanelPos):
 // ikonki statystyk wieży (tdChips), porównanie przy ulepszaniu (stara → nowa wartość), złota ramka ⭐ z następną umiejętnością,
 // plakietka pokonanych stworów przy tytule i rozwijanie pełnego opisu dotknięciem chmurki (m.more)
-// Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 const tdNum = (x) => String(+(+x).toFixed(2)).replace(".", ",");
 // Statystyki wieży k na poziomie lv jako ikonki: {id, i (ikonka), v (tekst)} – tdSkyChips w 24c
 function tdChips(k, lv, sen) {

@@ -6,8 +6,8 @@ const DM = {
   core: "#EDB23F", coreL: "#FFD772", coreD: "#C98A2C",
   stem: "#6FA088", stemL: "#96C2A2", stemD: "#4F8070",
   // płatki i okucia: białe z lila cieniem – żółty jest jedynym akcentem (środki kwiatów i zwrotnica), decyzja 23.12.2026
-  gold: "#E8DDF6", goldL: "#F8F3FE", goldLL: "#FFFFFF", goldD: "#C7B4E4",
-  pam: "#F7E7CF", pamL: "#FFF8EA", pamD: "#E2CBB4", pamDD: "#C9AFA8",
+  gold: "#E8DDF6", goldL: "#F8F3FE",
+  pamD: "#E2CBB4",
   st: "#F5EDDF", stL: "#FFFBF2", stD: "#DDD0BC", stDD: "#C2B2A2",
   pink: "#F3ADCB", pinkL: "#FAC8DC", pinkD: "#D680AB",
 };

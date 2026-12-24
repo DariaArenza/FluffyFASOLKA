@@ -1,0 +1,96 @@
+# Mapa kodu – Little Bean Defense (`td/`)
+
+Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td/font/`. Pliki ładują się po kolei z `td/index.html`; nowy plik dopisz tam, w `FILES` w `sw.js` i tutaj. Silnik jest kopią Podwodnej twierdzy – plików Fasolki nie zmieniaj. Zapis w kluczach `lbd_…`.
+
+## Podstawa i start
+| Plik | Co zawiera |
+|---|---|
+| `00_baza.js` | płótno, skalowanie i zastępniki rzeczy, których silnik TD (skopiowany z Fasolki) używał z innych plików Fasolki. |
+| `01_pomocnicze.js` | funkcje skopiowane z Fasolki (bez zmian), których używa silnik TD (rng, rr, circ, ell i inne) |
+| `02_karty.js` | kopia js/52_karty_etapow.js z Fasolki (ekran wyboru mapy: stHeader, stCard, stLayout, ST_TD) |
+| `99_start.js` | start, pętla loop(), dotyk i klawisze (jak js/99 i js/08 Fasolki, tylko tryb TD) |
+
+## Dane: mapy, wieże, stwory, fale
+| Plik | Co zawiera |
+|---|---|
+| `24_podwodna_dane.js` | dane cz. 1: barwy pyłu (TDC), energia ◆, wrogowie (stwory); wieże – 24c_niebo_wieze.js, mapy i fale – 24b_podwodna_mapy.js Wymiar bieżącej mapy: pole w/h w TD_LEVELS (nowe mapy 960×540, stare z Fasolki 360×640) – ustawia tdStart. |
+| `24a_niebo_trasa.js` | budowa trasy z zaokrąglonymi rogami i zawijasami (pętlami). |
+| `24b_podwodna_mapy.js` | dane cz. 2: mapy (TD_LEVELS; stare podwodne mapy usunięte 6.12.2026 – są w historii gita), czapki-nagrody (TD_HATS), fale (tdWave, TD_THEMES, bossowie tdBossCount/tdCrowdBoss, premia tdWaveBonus) i zapis postępu TDS. Cz. 1 (paleta, wieże, wrogowie) – 24_podwodna_dane.js. |
+| `24c_niebo_wieze.js` | pięć wież lokacji (krok 5, 7.12.2026). |
+| `24d_niebo_mapa2.js` | mapa 2 „Ogród dmuchawców” (widok 3/4, mięta, zwrotnica): układ ozdób i brzegu (TP_M2), trasy, kręgi, fale. |
+| `24e_niebo_laczenie.js` | łączenie wież (24.12.2026, pomysł z Podwodnej twierdzy w Fasolce). |
+| `24f_niebo_mapa3.js` | mapa 3 „Wełniana Dolina” (widok 3/4, lawenda, owieczki i włóczka): trasa, układ ozdób (TP_M3), kręgi. |
+
+## Logika i sterowanie
+| Plik | Co zawiera |
+|---|---|
+| `25_podwodna_logika.js` | logika cz. 1: stan gry (TD), trasy, ruch wrogów, wieże i pociski, fale (tdSim). Dalej – 25b_podwodna_akcje.js TD.mode: "select" wybór mapy, "build" przerwa między falami, "wave" trwa fala, "win" / "lose" koniec. |
+| `25b_podwodna_akcje.js` | logika cz. 2: koniec gry i nagrody (tdEnd), akcje gracza (budowa, ulepszanie, sprzedaż, wymiana monet na energię, moc myszki), aura altany (tdAuras) i główna aktualizacja updateTD. |
+| `27_podwodna_sterowanie.js` | dotyk i klawiatura (tdTap, tdKey), menu budowy i ulepszeń, opis w menu gry. Dźwięki – 29, muzyka – 29b. |
+
+## Interfejs
+| Plik | Co zawiera |
+|---|---|
+| `26_podwodna_wyglad.js` | silnik TD (skopiowany z Podwodnej twierdzy Fasolki), wygląd cz. 1: stałe interfejsu (TDUI, TDF, tdTf), kamera (TDcam, tdCamClamp/To/Drag, tdView), tło (tdBG → tdSkyBG w 28). Podwodny wygląd usunięty 6.12.2026 (jest w historii gita). |
+| `26a_podwodna_dekoracje.js` | nieruchoma część mapy (tdStatic), brama i baza (tdGate, tdBase), myszka przy bazie (tdGuard). |
+| `26b_podwodna_wieze_hud.js` | część 2: wieże (tdTower – podstawa, poziom, ogłuszenie; rysunki w 28h) i stwory (tdEnemy; rysunki w 28k). Stałe wspólne (TDUI, TDF, TDui, tdTf) są w 26_podwodna_wyglad.js Wieża: cień, poświata od altany, rysunek z 28h (SKY_TW), kropki poziomu albo koronka mistrza, ogłuszenie |
+| `26c_podwodna_hud.js` | część 3: zasięg wieży, pociski, przygaszone boki, pierwszy plan, prądy i bąbelki (tdDynamic), menu budowy, główna funkcja drawTD (przyciski i ikony – 26f, paski i zapowiedź fali – 26g, ekrany – 26e) |
+| `26d_podwodna_panel.js` | część 4: mała karta z opisem obok kręgu (tdInfoPanel, miejsce: tdPanelPos) |
+| `26e_podwodna_ekrany.js` | ekran wyboru mapy (tdLevelEmblem, tdDrawSelect) i ekran końca gry (tdDrawEnd). Woła je drawTD (26c). |
+| `26f_niebo_ui.js` | wspólny wygląd interfejsu – tabliczki (uiSlab), okienka ze wstążką (uiWindow), przyciski (tdBtn), ikony (uiIco, tdIco). Wszystkie okienka i paski korzystają z tych funkcji – wygląd zmieniaj tutaj. |
+| `26g_niebo_pasek.js` | paski w grze (tdHUD) – licznik żyć, monet i energii, pasek bossa, licznik fali z zapowiedzią (tdWaveBtn, tdWavePreview), prędkość, przycisk fali i „fale ruszają same” (TD_AUTO). Wygląd tabliczek i przycisków – 26f, okienko Menu – 29d. |
+| `28i_niebo_zasady.js` | Zasady gry jako książeczka ze stronami (krok 5, 22.12.2026). |
+| `29c_niebo_dane_panel.js` | okienko „Dokładne dane” (odpowiednik js/45 z Fasolki), rysowane na płótnie. |
+| `29d_niebo_menu.js` | przycisk „Menu” w prawym górnym rogu (tdMenuBtn) i okienko menu (tdPauseDraw). |
+| `29e_niebo_album.js` | album stworów (24.12.2026). Pierwsze spotkanie stwora otwiera okienko z jego kartą i zatrzymuje grę, a cały album (poznane stwory w kolorze, reszta jako cienie) otwiera się z Menu (29d) i z ekranu map (26e). |
+| `29f_niebo_wejscie.js` | wejście bossa (24.12.2026). Przez mapę przesuwa się jego wielki cień, a na środku pojawia się wstążka z imieniem. TD.bossIn = {t, k} ustawia tdSpawn (25) dla pełnego bossa; czas liczy updateTD (25b). Przy CALM sama wstążka. |
+
+## Rysowanie map (wspólne i mapy 1–2)
+| Plik | Co zawiera |
+|---|---|
+| `28_niebo_tlo.js` | paleta SKY, niebo z chmurami w tle (tdSkyBG – obraz tła z paralaksą, wołane z tdBG w 26 zamiast podwodnego tła, także na ekranie wyboru mapy) i morze chmur u dołu mapy. |
+| `28b_niebo_wyspy.js` | pływające wyspy (widok 3/4, flat-lay jak we wzorze) |
+| `28c_niebo_droga.js` | warstwa stała mapy nieba (tdSkyStatic – woła ją tdDrawStatic w 26a zamiast podwodnej): morze chmur, wyspy (28b), skalne kolumny pod schodami, droga z kremowych płyt z zaokrąglonymi rogami, mostki tam, gdzie zawijas przecina drogę (późniejsza część trasy idzie górą), białe strzałki „>>>”, kręgi pod wieże. |
+| `28d_niebo_obiekty.js` | wodospad (odcinek „b”), wiatr „>>>” („+”), gęsta chmura („-”), portal wejścia (tdSkyGate) i łuk z kryształem – baza (tdSkyBase). |
+| `28e_niebo_ozdoby.js` | ozdoby, część 1. Same rysunki; rozstawienie w scenach – pole sky.deco mapy. |
+| `28f_niebo_ozdoby_b.js` | ozdoby, część 2 (dalszy ciąg 28e): ruiny, altana, kryształy, balon oraz rozstawienie z pola sky.deco mapy. |
+| `28g_niebo_zycie.js` | mapa nieba: życie na mapie i czytelność (7.12.2026) |
+| `28m_niebo_ozdoby2.js` | mapa 2 „Ogród dmuchawców”: dmuchawce (paleta DM, funkcje dm…), rodzaje „dm…” w SKY_DECO (28f), obrazki zapamiętane raz (dmSprite) i nasionka płynące z wiatrem (dmDrift). |
+| `28o_niebo_ozdoby3.js` | mapa 2: paleta roślin DN (barwy stylu podmienia tpUstaw, 28q) i kwiatek dnBlossom. |
+| `28q_niebo_uklad3.js` | mapy w widoku 3/4: barwy stylów (TP_ST) i ustawienie bieżącej mapy (TP – układ, TS – barwy; tpUstaw). |
+| `28r_niebo_zgory.js` | mapy w widoku 3/4 (wspólne dla wszystkich): teren z góry, budowle i rośliny lekko od przodu. |
+| `28s_niebo_ozdoby4.js` | mapa 2: ozdoby zaprojektowane pod widok 3/4 (podstawy i dachy to elipsy, światło z lewej u góry). |
+| `28t_niebo_droga3.js` | mapy w widoku 3/4: nawierzchnia drogi, która mówi, co się dzieje, i kaskada. |
+| `28u_niebo_ruch3.js` | mapy w widoku 3/4: ruch wody i ozdób (woła skyTopDyn w 28r, przed stworami). |
+| `28v_niebo_mapa1.js` | nowa mapa 1 „Wietrzna łąka” (stara nazywała się „Podniebne wyspy”) w widoku 3/4 (jedno duże pole, styl laka – zieleń pierwotnej mapy 1): układ, trasa, kręgi. |
+| `28w_niebo_ozdoby5.js` | nowa mapa 1: ozdoby pod widok 3/4 (jak 28s: elipsy w podstawach, światło z lewej u góry, barwy z OZ i TS). |
+| `28x_niebo_zwrotnica.js` | rysunek zwrotnicy (tdDrawFork, woła tdDynamic w 26c). Działanie – tdSwitch w 25. |
+| `28y_niebo_zwierzaki.js` | mapy 3/4: drobne życie na planszy – motyle (mapa 1) i ważka nad kaskadą (mapa 2). |
+
+## Rysunki wież i stworów
+| Plik | Co zawiera |
+|---|---|
+| `28h_niebo_wieze_rys.js` | rysunki wież lokacji (krok 5, część 2). Altana, Podmuch i mapa SKY_TW – 28j_niebo_wieze_rys_b.js. |
+| `28j_niebo_wieze_rys_b.js` | rysunki wież cz. 2 – Altana i Podmuch, powiększenie SKY_TW_K i mapa SKY_TW (klucz wieży → rysunek). Część 1 (pomocnicze, Kryształowa, Gromu, Wiatraczek) – 28h_niebo_wieze_rys.js. |
+| `28k_niebo_stwory.js` | rysunki stworów nieba (SKY_EN, wołane z tdEnemy w 26b po przesunięciu ctx do środka stwora; wszystkie patrzą w prawo) i znaki ich stanu: podmuch, spowolnienie, mgła, obłok myszki, grzmot. Dane stworów – TD_EN w 24. |
+| `28l_niebo_stwory2.js` | stwory z 24.12.2026 (dopisane do SKY_EN z 28k, POP_MAX i SKY_POP z 28z) |
+| `28p_niebo_laczenie_rys.js` | rysunki połączonych wież (SKY_TW: bur, tra, lod, cyk, swi, mlo – dane w 24e), ozdoba 4. poziomu (skyMasterGlow, skyCrown), nowe efekty na mapie (SKY_RING, woła tdDrawShots w 26c) i ikonka „Połącz” (uiMixIco). |
+| `28z_niebo_znikanie.js` | jak znika pokonany stwór (rings k: "pop", dodaje tdHit w 25, rysuje tdDrawShots w 26c). |
+
+## Dźwięk i przeloty
+| Plik | Co zawiera |
+|---|---|
+| `29_niebo_dzwiek.js` | silnik dźwięku (lbdAudio, noteAt, noiseHit) i odgłosy gry (tdSfx). |
+| `29b_niebo_muzyka.js` | podniebna muzyka z warstwami (menu, budowa, fala, boss) – melodie w LBD_SONGS, numer melodii ma mapa w polu „song” (bez pola gra nr 0, Wiatraczkowa karuzela – wybór użytkowniczki 23.12.2026), ekran wyboru map – LBD_MENU_SONG. |
+| `29g_niebo_przeloty.js` | mapy 3/4: od czasu do czasu coś przelatuje – cień chmury, klucz ptaków, chmurka przy brzegu. |
+
+## Mapa 3 „Wełniana Dolina”
+| Plik | Co zawiera |
+|---|---|
+| `30_welna_owce.js` | mapa 3 „Wełniana Dolina”: wspólne cegiełki (loczek, kwiatek, obłoczek), owce i oczko wodne. |
+| `30b_welna_domek.js` | mapa 3 „Wełniana Dolina”: Domek z wełny (SKY_DECO.chata) i jego części: kopuła z włóczki, mur, okna, dziergany brzeg dachu. |
+| `30c_welna_droga.js` | mapa 3 „Wełniana Dolina”: ziemia i nowe odcinki drogi (senne kafelki, dywanik z włóczki). |
+| `30d_welna_ruch.js` | mapa 3 „Wełniana Dolina”: ruch oczka, owiec i dymu z komina (woła skyTopDyn w 28u, przed stworami). |
+| `30e_welna_ozdoby.js` | mapa 3 „Wełniana Dolina”: mniejsze ozdoby (SKY_DECO): kłębek z nitką, grzybki, drzewka z loczków, dzwonki, latarnia na lasce, płotek z włóczki, kwiaty-pompony, krzewy z loczków i z jagódkami. Każda rysuje wokół (0,0) = środek podstawy. Ustawienie – TP_M3 (24f). |
+| `30f_welna_owczarnia.js` | mapa 3 „Wełniana Dolina”: owczarnia u góry, obok Domku (SKY_DECO.owczarnia, ok. 132 × 122). |
+| `30g_welna_sen.js` | mapa 3 „Wełniana Dolina”: rysunki działania nowych odcinków drogi – „z z z” przy sennych kręgach (weSenne, woła tdDynamic w 26c; weZzz też na karcie wieży, 26d) i kubraczek z włóczki na stworze (weKubraczek, woła tdEnemy w 26b). |

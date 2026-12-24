@@ -1,3 +1,4 @@
+// 26a_podwodna_dekoracje.js — Little Bean Defense: nieruchoma część mapy (tdStatic), brama i baza (tdGate, tdBase), myszka przy bazie (tdGuard).
 // Nieruchoma część mapy – rysowana raz do pamięci podręcznej
 function tdDrawStatic(f) {
   tdSkyStatic(f); // Podniebne Królestwo (28c)

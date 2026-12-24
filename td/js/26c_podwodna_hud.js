@@ -1,5 +1,4 @@
-// 26c_podwodna_hud.js — Podwodna twierdza, część 3: zasięg wieży, pociski, przygaszone boki, pierwszy plan, prądy i bąbelki (tdDynamic), menu budowy, główna funkcja drawTD (przyciski i ikony – 26f, paski i zapowiedź fali – 26g, ekrany – 26e)
-// Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
+// 26c_podwodna_hud.js — Little Bean Defense, część 3: zasięg wieży, pociski, przygaszone boki, pierwszy plan, prądy i bąbelki (tdDynamic), menu budowy, główna funkcja drawTD (przyciski i ikony – 26f, paski i zapowiedź fali – 26g, ekrany – 26e)
 // Zasięg wybranej wieży albo podpowiedź „tu postaw wieżę”
 function tdDrawRange() {
   const m = TD.menu;

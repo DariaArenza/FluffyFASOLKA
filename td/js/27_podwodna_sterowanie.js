@@ -1,5 +1,4 @@
 // 27_podwodna_sterowanie.js — Little Bean Defense: dotyk i klawiatura (tdTap, tdKey), menu budowy i ulepszeń, opis w menu gry. Dźwięki – 29, muzyka – 29b.
-// Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 // Statystyki wieży słowami (pełny opis po rozwinięciu chmurki)
 function tdTowerStats(k, lv, sen) {
   const t = TD_TOWERS[k],

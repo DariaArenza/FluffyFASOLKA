@@ -1,5 +1,4 @@
 // 25_podwodna_logika.js — Little Bean Defense, logika cz. 1: stan gry (TD), trasy, ruch wrogów, wieże i pociski, fale (tdSim). Dalej – 25b_podwodna_akcje.js
-// Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 // TD.mode: "select" wybór mapy, "build" przerwa między falami, "wave" trwa fala, "win" / "lose" koniec.
 let TD = { mode: "select" };
 
