@@ -95,7 +95,7 @@ const TD_LEVELS = [
         [560, 386, 66],
       ],
       // ozdoby (28e, 28f): t – rodzaj, x, y – punkt na ziemi, s – wariacja wielkości, v – wariant, m – lustro, L: 1 – przed drogą.
-      // Sceny wg planu kompozycji (docs/td/dziennik_1_mapa1_wieze.md, krok 3C). Kolejność = od tyłu do przodu.
+      // Sceny wg planu kompozycji (docs/ref_podniebne/plan_ozdob_3C.png). Kolejność = od tyłu do przodu.
       deco: [
         // A – brama wejścia: krzaki za łukiem, łubiny z lewej, stokrotki z prawej przed bramą
         { t: "bush", x: 16, y: 268, s: 0.8, v: 1 },

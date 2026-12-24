@@ -7,7 +7,8 @@ Ten plik czyta Claude na początku każdej sesji, więc jest krótki. Szczegół
 - Odpowiadaj po polsku.
 - Nie zmieniaj ustalonych rzeczy (wygląd, mechaniki, przezroczystości teł) bez pytania.
 - Grafika: flat-lay, ostra, bez konturu na myszce, bogate mapy z wyraźną hierarchią. Dekoracje nie mogą zasłaniać ścieżki gracza.
-- Grafika map w Little Bean Defense (`td/`): przed pracą przeczytaj `docs/zasady_grafiki_map.md` (widok 3/4, proporcje, kompozycja, szczegółowość, nakładanie, kolory) i sprawdź wynik listą na końcu tego pliku. Nowe ustalenia użytkowniczki o wyglądzie map dopisuj tam.
+- Grafika map w Little Bean Defense (`td/`): przed pracą przeczytaj `docs/zasady_grafiki_map.md` (widok 3/4, proporcje, kompozycja, szczegółowość, nakładanie, kolory) i sprawdź wynik listą na końcu tego pliku. Nowe ustalenia użytkowniczki o wyglądzie map wpisuj tam.
+- **Ustalenia o Little Bean Defense** (grafika, animacje, ozdoby, stwory, wieże, balans, dźwięk, interfejs, mapy, świat) są w kartotekach, spis: `docs/td_podniebne_krolestwo.md`. Przed zmianą przeczytaj właściwą kartotekę, a przed nową mapą wszystkie. Każde nowe ustalenie wpisz od razu **w miejsce** starego (z powodem i tym, co odrzucono), nieaktualne usuń; bez dziennika na końcu.
 - Po każdej zmianie podbij `VERSION` w `sw.js` (np. `fasolka-2.0.1`), żeby telefony pobrały nową wersję. Ten sam numer wpisz w `GAME_VERSION` w `js/00_podstawy.js` – pokazuje się małymi literami na dole menu.
 - Nowy plik JS dopisz w trzech miejscach: `<script>` w `index.html` (we właściwej kolejności), lista `FILES` w `sw.js` i tabela w odpowiednim pliku `docs/mapa/`.
 
@@ -26,7 +27,7 @@ Każdy plik ma tabelę „plik → co zawiera” i szybkie odnośniki (nazwy fun
 | Grzybna nieskończoność (BI=3) | `js/30`–`40`, `57` | `docs/mapa/grzyby.md` |
 | Kraina kawy (BI=4) | `js/47`–`50`, `53`, `54` | `docs/mapa/kawa.md` |
 | Serowy Księżyc (BI=5) | `js/59`–`66` | `docs/mapa/kosmos.md` |
-| Little Bean Defense (osobna gra, zakładka Beta) | `td/` | `docs/mapa/lbd.md`; stan i plan: `docs/td_podniebne_krolestwo.md` |
+| Little Bean Defense (osobna gra, zakładka Beta) | `td/` | `docs/mapa/lbd.md`; ustalenia: spis w `docs/td_podniebne_krolestwo.md` |
 
 ## Najważniejsze wspólne zasady
 - Tryby BI=2…5 są osobne: `update()`/`draw()` oddają sterowanie do `updateTD/GL/KW/KM` i `drawTD/GL/KW/KM`; nazwy funkcji z przedrostkiem (`td…`, `gl…`, `kw…`, `km…`) są globalne – nie powtarzaj istniejących.
@@ -38,7 +39,7 @@ Każdy plik ma tabelę „plik → co zawiera” i szybkie odnośniki (nazwy fun
 - Raport gry: gdy użytkowniczka wklei kod `FASOLKA-RAPORT:…`, zdekoduj base64 → JSON i na tej podstawie proponuj zmiany balansu (szczegóły w `docs/mapa/wspolne.md`).
 
 ## Zakładka „🧪 Beta testy” i RPG w archiwum
-- Zakładka Beta (`.mpan.mT`, `data-t="T"`, style `.mode.beta`/`.btn.beta` na końcu `style_c.css`) – miejsce na nowe gry w budowie; teraz karta „Little Bean Defense” z przyciskiem do `td/index.html` (osobna gra w folderze `td/`, stan i plan w `docs/td_podniebne_krolestwo.md`, dziennik prac w `docs/td/`). Nowy plik w `td/` dopisz też do `FILES` w `sw.js` i do `docs/mapa/lbd.md`, a po zmianie w `td/` podbij trzy miejsca: `lbd-…` w `td/js/00_baza.js` oraz `VERSION` w `sw.js` i `GAME_VERSION` w `js/00_podstawy.js`.
+- Zakładka Beta (`.mpan.mT`, `data-t="T"`, style `.mode.beta`/`.btn.beta` na końcu `style_c.css`) – miejsce na nowe gry w budowie; teraz karta „Little Bean Defense” z przyciskiem do `td/index.html` (osobna gra w folderze `td/`, stan i spis kartotek w `docs/td_podniebne_krolestwo.md`, kartoteki w `docs/td/`). Nowy plik w `td/` dopisz też do `FILES` w `sw.js` i do `docs/mapa/lbd.md`, a po zmianie w `td/` podbij trzy miejsca: `lbd-…` w `td/js/00_baza.js` oraz `VERSION` w `sw.js` i `GAME_VERSION` w `js/00_podstawy.js`.
 - RPG „Mysia Wyprawa” zostało spakowane do `Mysia_Wyprawa_RPG.zip` (6.12.2026) i usunięte z repo. Gdy użytkowniczka wrzuci ZIP – rozpakuj, przeczytaj `CZYTAJ.txt` i przywróć kartę w Beta oraz fragment CLAUDE.md z `CLAUDE_rpg_fragment.md`.
 
 ## Portfolio gier – tylko na gałęzi `claude/portfolio`

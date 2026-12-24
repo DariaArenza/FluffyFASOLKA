@@ -47,7 +47,7 @@ const tdFarFoe = (t) => TD_EN[t].far || 0;
 // ---------- zdrowie i szybkość ----------
 // Po fali 20: zdrowie × (1 + a·s + b·s²), s – ile fal po ostatniej fali mapy; po setnej fali każda dokłada jeszcze 6%.
 // Kształt wspólny dla map, a mapa może mieć własny mnożnik (pole farMul).
-let TD_FAR_HP = [0.08, 0.006]; // [0.05, 0.0012] przed kartami (34b); symulacja 24.12.2026: patrz dziennik
+let TD_FAR_HP = [0.08, 0.006]; // [0.05, 0.0012] przed kartami (34b); symulacja 24.12.2026: docs/td/balans.md
 function tdInfHp(L, n) {
   const s = Math.max(0, n + 1 - L.waves),
     q = Math.min(s, TD_FAR - L.waves);

@@ -128,6 +128,7 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | `34b_karty.js` | karty nagród: TD_KART (25 stałych i 3 „od razu”), kar(id) – czy gracz ma kartę, kartNal – po których falach, kartOferta (losowanie z ziarna TD.kartS), kartBierz, działanie (kartTraf, kartPop, kartSpawn, kartFala, kartPoFali, kartBaza, kartTick, kartAuras), okienka kartDraw i kartTwojeDraw. Czekający wybór zatrzymuje grę |
 | `34c_karty_ikony.js` | ikonki kart (DRZ_IKO, przedrostek `k_`) i ikonka przycisku UI_ICO.karty |
 | `34d_moc_myszki.js` | „Obłok”, celowana moc myszki: TD.obl – naładowanie (1 = gotowy, zapisywane w 33e), oblNa – ile stworów na jedno uderzenie, oblLad (woła tdHit), celowanie TD.cel: oblCeluj / oblWskaz / oblPusc / oblAnuluj / oblKey, oblUderz(x, y) → TD.spad → oblTraf. Rysunki: krąg, spadający obłok, SKY_RING.obl, pasek pod myszką (oblMysz), przycisk (oblBtn). Stałe na górze: OBL_R zasięg, OBL_S / OBL_SB postój stwora / bossa, OBL_D / OBL_DB zabrane zdrowie. Dotyk – 99_start (OBL_P) |
+| `35_zjawiska.js` | zjawiska map (pole mapy `zjaw`: "podmuch", "puch", "sen" albo null) i tło dźwiękowe. Stałe `ZJ`, stan `TD.zja`, zegar zjTick (woła tdSim, 25), wpływ na grę: zjSpeed, zjUnies (`e.pch` – stwór niesiony puchem), zjSenK; rysunki zjZiemia (28u) i zjGora (26c), ruch ozdób zjKat, zjPuchS, zjSpi, zjWdech, zjLatarnia. Dźwięk: tło `ZJ_TLO` według stylu mapy i zjTlo (woła loop, 99), grzmot z piorunem |
 
 - Prędkość gry: TD_SPD i tdSpeedNext (26g). Fale 1–20 liczy dalej stary kod w 24b; `TD.inf` włącza zasady z 33.
 

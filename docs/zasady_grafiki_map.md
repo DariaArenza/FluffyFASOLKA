@@ -1,6 +1,6 @@
 # Zasady grafiki map – Little Bean Defense
 
-Ustalone z użytkowniczką 23.12.2026 na mapach 2 („Ogród dmuchawców”, mięta) i 1 („Wietrzna łąka”, zielona łąka). **Przeczytaj przed każdą zmianą wyglądu mapy albo nową mapą i sprawdź wynik listą na końcu** – użytkowniczka nie powinna musieć tego powtarzać.
+Ustalone z użytkowniczką na czterech gotowych mapach. Konkretne ozdoby i odrzucone pomysły: `docs/td/ozdoby.md`, ruch i zjawiska: `docs/td/animacje.md`, mapy: `docs/td/mapy.md`. Nowe ustalenie wpisz **w miejsce** starego. **Przeczytaj przed każdą zmianą wyglądu mapy albo nową mapą i sprawdź wynik listą na końcu** – użytkowniczka nie powinna musieć tego powtarzać.
 
 ## 0. Kolejność pracy nad nową mapą
 1. **Najpierw sam tor do akceptacji** (24.12.2026, użytkowniczka: „pamiętaj, żeby dawać mi tor do akceptacji”): obrazek z drogą, bramą, bazą, kręgami i tym, co dzieje się na drodze, bez ozdób.
@@ -13,15 +13,16 @@ Ustalone z użytkowniczką 23.12.2026 na mapach 2 („Ogród dmuchawców”, mi�
 - **Perspektywa przy górnym brzegu** (24.12.2026, użytkowniczka przy owczarni na mapie 3: „może wystawać poza mapę delikatnie, bo perspektywa”): liczy się miejsce podstawy, nie czubka. Podstawa zawsze stoi na ziemi, a dach, korona drzewa czy komin mogą delikatnie wystawać ponad górny brzeg na tle nieba – to daje głębię.
   - Wystaje najwyżej ok. jedna czwarta–jedna trzecia wysokości, nigdy drzwi ani podest; czubek nie może być ucięty ekranem (najwyżej ok. 25 ponad y = 0).
   - Dlatego wysokie budowle przy górnym brzegu przesuwaj w górę, zamiast wciskać je tuż nad drogę: między podestem a drogą ma zostać widoczny pas ziemi.
-  - Dotyczy tylko górnego brzegu. Na dole nic nie zwisa poza ziemię, a po bokach wychodzą najwyżej krzewy.
+  - Na dole za brzeg mogą wystawać tylko krzewy i zwisające pędy, po bokach tylko krzewy.
   - Dalej (wyżej na mapie) = odrobinę mniejsze, bliżej (niżej) = większe; bliższe zasłania dalsze.
-- **Jedno duże pole** na chmurach, z grubym brzegiem widocznym od dołu. Bez osobnych wysp, schodów i mostków. Niebo tylko wąskim pasem wokół, malowane jedynie tam, gdzie je widać (`TP.kryte`).
+- **Jedno duże pole** na chmurach, z grubym brzegiem widocznym od dołu. Bez osobnych wysp, schodów i mostków. Niebo tylko wąskim pasem wokół, malowane jedynie tam, gdzie je widać (`TP.kryte`). Na mapie jeden styl ziemi (trzy rodzaje wysp naraz: „źle wygląda”).
+- **Brzeg i skała:** brzeg gładki i spokojny; odrzucone widoczne koła („mało naturalne”) i mocne falowanie („poszarpane”). Pod spodem ciemna, ciągła, miękka bryła ziemi, nie cienki dysk i nie długie sople („za długa w dół”). Na skale nic zielonego (mech i pnącza dawały oczopląs).
 - Światło z lewej u góry, wszystkie cienie w prawo i lekko w dół, miękkie, w ciemnym odcieniu barwy ziemi (`TS.sh`).
 - Nic nie lewituje: każda rzecz ma podstawę, cień i stoi na platformie. Balon stoi na podeście i ma liny.
 
 ## 2. Hierarchia (co widać najpierw)
 1. droga i stwory, 2. kręgi i wieże, 3. **jeden bohater mapy** (największa ozdoba), 4. trzy–cztery mniejsze sceny, 5. krzewy i kwiatki, 6. ziemia i niebo.
-Droga jest najjaśniejsza. Środek planszy jest spokojny i jaśniejszy, rogi ciemniejsze i gęstsze. Gdy coś walczy o uwagę z drogą – zmniejsz to albo przygaś.
+Droga jest najjaśniejsza, ziemia w średnim nasyconym tonie, spód ciemny, tło ma mało kontrastu, a obłoki nie są białe i nie zlewają się z chmurami w tle. **Sprawdź mapę w szarości obok Wietrznej łąki.** Środek planszy jest spokojny i jaśniejszy, rogi ciemniejsze i gęstsze. Gdy coś walczy o uwagę z drogą – zmniejsz to albo przygaś.
 
 ## 3. Proporcje (mapa 960×540)
 | Rzecz | Rozmiar | Skala w `big` |
@@ -118,18 +119,20 @@ Budynek musi wyglądać na budynek (drzwi wyższe od stwora), kwiat na kwiat. Oz
 Zwykła – kremowe kamienie; wiatr – błękitne płyty z zawijasami (na Burzowej przełęczy białe smugi w stronę, w którą akurat wieje); senne kafelki – granatowe z księżycami; dywanik – pasy z włóczki; gęsta chmura – białe kamienie z kłębami po bokach; skrzyżowanie i złączenie – różowa mozaika; zwrotnica – lila placyk; brama – lila; baza – lodowa; wodospad – kaskada trzech stopni z rozlewiskiem. Zmianę zaczyna i kończy próg z małych kamieni.
 
 ## 9. Ruch
-Jeden wolny wiatr (`tpWiatr`) i małe wychylenia. Najwięcej rusza się woda, stwory i bohater mapy; krzewy i piwonie stoją. Postacie (owce) spokojnie oddychają i mrugają, każda w innym rytmie. Przy „Mniej ruchu” (`CALM`) wszystko stoi.
+Każda mapa ma **własne zjawisko**, które widać po wielu ozdobach naraz, słychać i czuć w grze. Poza tym jeden wolny wiatr i małe wychylenia; najwięcej rusza się woda, stwory i bohater mapy. Przy „Mniej ruchu” (`CALM`) wszystko stoi. Szczegóły: `docs/td/animacje.md`.
 
 ## 10. Sprawdź przed pokazaniem
 - [ ] obejrzana cała mapa i widok z telefonu z wieżami i stworami
 - [ ] po zmrużeniu oczu widać najpierw drogę, potem kręgi, potem jednego bohatera
-- [ ] nic nie wystaje za brzeg (poza czubkami przy górnym brzegu, punkt 1), nie wisi, nie wchodzi na drogę ani krąg
+- [ ] za brzeg wystają tylko czubki u góry oraz krzewy i pędy (punkt 1), nie wisi, nie wchodzi na drogę ani krąg
 - [ ] każda scena ma swoje miejsce, jeden główny element i wolny pas wokół; budowle nie dotykają wody (punkt 4a)
 - [ ] `lbd_kompozycja.js` nie pokazuje ozdób na drodze ani na kręgach
 - [ ] duże ozdoby mają trzy plany i zasłoniętą część podstawy
 - [ ] kolor kręgów nie powtarza się na trawie
 - [ ] żadna duża ozdoba ani woda nie jest kopią z innej mapy; na tej mapie nic nie powtarza się identycznie
 - [ ] fale działają na każdej trasie, inne mapy bez zmian, płynność w normie
+- [ ] mapa ma własne zjawisko, zapowiedziane przez ozdoby, i własne tło dźwiękowe
+- [ ] nic nie powtarza ozdób ani odrzuconych pomysłów z `docs/td/ozdoby.md`
 
 ## Góry i skały (ustalenia z Burzowej przełęczy, 24.12.2026)
 - Jedna duża, miękko „ulepiona” góra zamiast kilku małych. Odrzucone: równe słupy („jak z Minecrafta”) i płaskie plamy koloru („jak tektura”).
