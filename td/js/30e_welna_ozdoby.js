@@ -1,6 +1,22 @@
-// 30e_welna_ozdoby.js — Little Bean Defense, mapa 3 „Wełniana Dolina”: mniejsze ozdoby (SKY_DECO): kładka, grzybki, drzewka z loczków, dzwonki,
+// 30e_welna_ozdoby.js — Little Bean Defense, mapa 3 „Wełniana Dolina”: mniejsze ozdoby (SKY_DECO): kłębek z nitką, grzybki, drzewka z loczków, dzwonki,
 // latarnia na lasce, płotek z włóczki, kwiaty-pompony, krzewy z loczków i z jagódkami. Każda rysuje wokół (0,0) = środek podstawy. Ustawienie – TP_M3 (24f).
-// kładka nad strumykiem
+// kłębek podkradziony przez owieczkę: nitka wije się po ziemi od kłębka przy progu domku (góra) do tego kłębka
+SKY_DECO.klebek = () => {
+  for (const [c, w, o] of [
+    ["rgba(58,40,130,.22)", 3, 1.6],
+    ["#C96F66", 2.8, 0.7],
+    ["#F8BC9C", 1.8, 0],
+  ])
+    ozLinia(c, w, () => {
+      ctx.moveTo(-2, -82 + o);
+      ctx.bezierCurveTo(4, -66 + o, 44, -70 + o, 40, -54 + o);
+      ctx.bezierCurveTo(37, -42 + o, 12, -54 + o, 14, -41 + o); // pętelka
+      ctx.bezierCurveTo(17, -28 + o, 44, -42 + o, 34, -28 + o);
+      ctx.bezierCurveTo(24, -18 + o, -22, -36 + o, -24, -14 + o);
+      ctx.bezierCurveTo(-25, 0 + o, -14, 2 + o, -4, -1 + o);
+    });
+  weKlebek(0, -9, 10, WE_KOR);
+};
 const weGrzyb = (x, y, s, C) => {
   ctx.save();
   ctx.translate(x, y);
@@ -331,5 +347,5 @@ SKY_DECO.krzJ = (v) => {
   }
 };
 // wielkość dodatkowego cienia (28r); 0.01 = ozdoba ma własny
-Object.assign(DM_SH, { chata: 44, grzybki: 0.01, drzewko: 20, drzewkoB: 20, dzwonki: 9, latarnia: 9, plotW: 0.01, pomp: 0.01, krzL: 0.01, krzJ: 0.01 });
+Object.assign(DM_SH, { chata: 44, klebek: 0.01, grzybki: 0.01, drzewko: 20, drzewkoB: 20, dzwonki: 9, latarnia: 9, plotW: 0.01, pomp: 0.01, krzL: 0.01, krzJ: 0.01 });
 Object.assign(DM_SH, { owca: 0.01, owA: 0.01, owB: 0.01, owC: 0.01, owD: 0.01, owE: 0.01, owL: 0.01, owR: 0.01, owPas: 0.01, oczko: 0.01 });

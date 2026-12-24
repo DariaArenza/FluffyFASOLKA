@@ -22,7 +22,8 @@ const TP_M3 = {
     [[900, 150, 72], [950, 110, 70], [846, 170, 44], [960, 190, 50], [806, 196, 26]], // owce przy oczku
     [[950, 314, 36], [920, 320, 20]], // krzewy przy prawym brzegu
     [[890, 500, 92], [960, 440, 80], [810, 490, 52], [960, 372, 40]], // wielka owca
-    [[24, 342, 42], [70, 356, 30], [0, 370, 40]], // pasąca się owca
+    [[104, 300, 34], [66, 306, 24], [82, 288, 24]], // owieczka z kłębkiem
+    [[0, 360, 38], [16, 372, 24]], // krzewy przy lewym brzegu
     [[238, 394, 24], [264, 399, 17], [214, 399, 16]], // śpiąca owieczka
     [[20, 520, 60], [80, 530, 46], [140, 536, 30]], // lewy dolny róg
     [[300, 520, 46], [366, 524, 40], [430, 530, 30], [244, 530, 32]], // kwiaty za płotkiem
@@ -33,18 +34,18 @@ const TP_M3 = {
     // 1. lewa góra: Domek z wełny
     ["krz", 0, 60, 1.6, 0], ["krz", 60, 36, 1.3, 0], ["krz", 0, 140, 1.5, 0], ["krzL", 124, 32, 0.9, 0], ["krz", 14, 192, 1.1, 1], ["chata", 90, 214, 1.06], ["krzL", 2, 234, 0.72, 1], ["pomp", 24, 242, 0.95, 0], ["dzwonki", 152, 226, 0.8],
     // 2. góra, po obu stronach środkowego garbu drogi: owczarnia i kremowe drzewko
-    ["krzL", 178, 48, 0.72, 2], ["krz", 292, 38, 0.8, 1], ["owczarnia", 238, 78, 0.84], ["dzwonki", 298, 82, 0.62],
+    ["krzL", 178, 48, 0.72, 2], ["krz", 292, 38, 0.8, 1], ["owczarnia", 238, 78, 0.84],
     ["krz", 812, 38, 1, 1], ["drzewkoB", 762, 80, 0.98], ["krzJ", 722, 66, 0.66, 1], ["dzwonki", 796, 82, 0.75],
     // 3. prawa góra: trzy owce przy dużym oczku wodnym, za nimi płotek pastwiska
     ["krz", 958, 50, 1.7, 0], ["krz", 896, 30, 1.2, 0], ["krz", 972, 128, 1.4, 0], ["plotW", 880, 86, 0.9, 4],
     ["oczko", 880, 180, 1.6], ["owA", 838, 138, 1.12], ["owC", 922, 146, 1.32], ["owB", 918, 228, 1.05],
-    ["pomp", 820, 217, 0.82, 1, , "r"], ["krzL", 958, 237, 0.7, 1, , "r"],
+    ["pomp", 820, 217, 0.82, 1, , "r"],
     // 4. prawa strona: spokojnie – tylko krzewy przy brzegu, żeby oczko i wielka owca miały wokół siebie miejsce
     ["krz", 976, 312, 1.1, 0], ["krzL", 944, 322, 0.62, 1], ["dzwonki", 918, 324, 0.7],
     // 5. prawy dół: wielka śpiąca owca – bohaterka mapy
     ["krz", 966, 392, 1.4, 0], ["krz", 962, 460, 1.5, 1], ["owca", 866, 506, 1.08], ["dzwonki", 748, 530, 0.7, 0, , "r"], ["krzL", 780, 536, 0.7, 2, , "r"], ["pomp", 926, 533, 1.1, 2, , "r"],
-    // 6. lewa strona: pasąca się owca
-    ["krz", 2, 350, 0.8, 1], ["owPas", 48, 356, 0.92], ["dzwonki", 14, 378, 0.85],
+    // 6. lewa strona: owieczka podkradła kłębek, nitka prowadzi do domku
+    ["klebek", 60, 306, 1], ["owPas", 108, 306, 0.95], ["krz", 2, 350, 0.8, 1], ["dzwonki", 14, 378, 0.85],
     // 7. środek: jedna śpiąca owieczka, echo bohaterki
     ["owD", 236, 400, 0.95], ["dzwonki", 268, 403, 0.6],
     // 8. dolny brzeg: niska rama – róg, kwiaty za płotkiem, grzybki
@@ -54,7 +55,7 @@ const TP_M3 = {
     // latarnie: para przy bramie (druga stoi w lewym dolnym rogu, pod drogą) i para po bokach bazy z myszką
     ["latarnia", 92, 410, 0.98], ["latarnia", 430, 278, 0.9], ["latarnia", 578, 281, 0.9],
   ],
-  small: [[446, 44, 9, 1], [128, 292, 8, 1], [640, 262, 7, 1], [506, 404, 7, 1], [474, 520, 9, 1], [818, 352, 9, 1], [318, 262, 7, 1]],
+  small: [[446, 44, 9, 1], [52, 344, 7, 1], [640, 262, 7, 1], [506, 404, 7, 1], [474, 520, 9, 1], [818, 352, 9, 1], [318, 262, 7, 1]],
   stones: [[214, 512, 0.8]],
 };
 // Trasa: brama z lewej na dole → wiatr „+” → zawijas → pionowo w górę przez gęstą chmurę „-” → trzy garby jak obłok → prosto w dół → dywanik → baza w środku mapy
@@ -73,7 +74,7 @@ const TD_MAPA3 = Object.assign({}, TD_LEVELS[0], {
   A: tpTrasa3(),
   gate: [30, 445],
   base: [494, 304],
-  mouse: [540, 308],
+  mouse: [525, 350],
   pads: [[480, 158], [688, 232], [276, 226], [626, 84], [334, 84], [394, 246], [330, 374], [450, 374], skyLoopHole([584, 445], [1, 0], 44, 42, 1), [826, 262], [140, 374]],
   senne: [[480, 158], [334, 84], [626, 84]], // kręgi przy sennych kafelkach: wieże strzelają o TD_SEN wolniej (każdy musi być też w pads)
   sky: { top: 1, deco: [], tp: TP_M3, styl: "hala", pal: {}, isles: [], small: [] },

@@ -47,6 +47,38 @@ const weKopula = (x, y, rx, ry, br, C) => {
   ctx.fillRect(x - rx, y - ry, 2 * rx, ry + br + 2);
   ctx.restore();
 };
+// kłębek włóczki ze środkiem w (x, y) i promieniem r; C jak w weKopula
+const weKlebek = (x, y, r, C) => {
+  ctx.fillStyle = "rgba(58,40,130,.25)";
+  ell(x + 2, y + r * 0.9, r * 1.1, r * 0.35);
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, 7);
+  ctx.fillStyle = C[1];
+  ctx.fill();
+  ctx.clip();
+  for (const [a, n, o] of [
+    [0.5, 7, 0],
+    [-0.8, 4, -0.35],
+  ]) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(a);
+    for (let k = 0; k < n; k++) {
+      const v = (k - (n - 1) / 2) * r * 0.3 + o * r;
+      ozLinia(C[0], r * 0.3, () => {
+        ctx.moveTo(-r, v + 2);
+        ctx.quadraticCurveTo(0, v - 2, r, v + 2);
+      });
+      ozLinia(o ? C[3] : C[2], r * 0.19, () => {
+        ctx.moveTo(-r, v + 2);
+        ctx.quadraticCurveTo(0, v - 2, r, v + 2);
+      });
+    }
+    ctx.restore();
+  }
+  ctx.restore();
+};
 const weMur = (x, y, rx, ry, h) => {
   ctx.save();
   ctx.beginPath();
@@ -237,38 +269,7 @@ SKY_DECO.chata = () => {
       ctx.bezierCurveTo(-60 + o, -34, -46 + o, -22, -52 + o, -6 + o);
       ctx.bezierCurveTo(-56, 3 + o, -46, 7 + o, -38, 3 + o);
     });
-  const kl = (x, y, r, C) => {
-    ctx.fillStyle = "rgba(58,40,130,.25)";
-    ell(x + 2, y + r * 0.9, r * 1.1, r * 0.35);
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, 7);
-    ctx.fillStyle = C[1];
-    ctx.fill();
-    ctx.clip();
-    for (const [a, n, o] of [
-      [0.5, 7, 0],
-      [-0.8, 4, -0.35],
-    ]) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(a);
-      for (let k = 0; k < n; k++) {
-        const v = (k - (n - 1) / 2) * r * 0.3 + o * r;
-        ozLinia(C[0], r * 0.3, () => {
-          ctx.moveTo(-r, v + 2);
-          ctx.quadraticCurveTo(0, v - 2, r, v + 2);
-        });
-        ozLinia(o ? C[3] : C[2], r * 0.19, () => {
-          ctx.moveTo(-r, v + 2);
-          ctx.quadraticCurveTo(0, v - 2, r, v + 2);
-        });
-      }
-      ctx.restore();
-    }
-    ctx.restore();
-  };
-  kl(-34, 0, 8.4, WE_KOR);
-  kl(34, 1, 7.4, ["#5F94D0", "#94C4F2", "#BFDEFA", "#E1F0FD"]);
-  kl(45, 4, 5.4, WE_LIL);
+  weKlebek(-34, 0, 8.4, WE_KOR);
+  weKlebek(34, 1, 7.4, ["#5F94D0", "#94C4F2", "#BFDEFA", "#E1F0FD"]);
+  weKlebek(45, 4, 5.4, WE_LIL);
 };
