@@ -146,7 +146,7 @@ Object.assign(SKY_EN, {
     }
   },
   // Meteorowy żuk: rogaty żuk z boku – sześć zgiętych nóżek, głowa z rozwidlonym rogiem i czułkami, przedplecze i błyszczące pokrywy ze szwem;
-  // na pokrywach żarzące się kratery. Po pęknięciu (e.pek) to ten sam żuk: pokrywy popękane i wyszczerbione, kratery zgasły, mina zawzięta.
+  // na pokrywach złote gwiazdki, szew się żarzy. Po pęknięciu (e.pek) to ten sam żuk: pokrywy popękane i wyszczerbione, mina zawzięta.
   zuk(e) {
     const t = CALM ? 0 : T,
       st = Math.sin((e.pek ? 16 : 8) * t + (e.ph || 0)),
@@ -169,14 +169,8 @@ Object.assign(SKY_EN, {
     legs("#2C2649", 3.4, 1.9, -1);
     // pokrywa: kropla zwężona z tyłu, (0,0) = zawias przy przedpleczu
     const lid = (c, k) => nsPath(c, () => (ctx.moveTo(1, 8), ctx.bezierCurveTo(3, -2 * k, -2, -13.6 * k, -10, -13.4 * k), ctx.bezierCurveTo(-19, -13 * k, -24.4, -1, -24, 6), ctx.quadraticCurveTo(-23.6, 8.4, -20, 8.4)));
-    const krater = (x, y, r) => {
-      ctx.fillStyle = "#3A3263";
-      ell(x, y, r * 1.35, r * 1.15);
-      ctx.fillStyle = `rgba(255,146,66,${g})`;
-      ell(x, y + 0.2, r, r * 0.84);
-      ctx.fillStyle = `rgba(255,228,140,${g})`;
-      ell(x - 0.1 * r, y + 0.35 * r, r * 0.55, r * 0.4);
-    };
+    // złota gwiazdka na pokrywie (płaska, bez obwódki – okrągłe kratery wyglądały jak krosty)
+    const gw = (x, y, r) => ((ctx.fillStyle = "#FFD978"), tdStar(x, y, r));
     lid("#3A3263", 1);
     ctx.save();
     ctx.translate(-0.2, -0.8);
@@ -185,12 +179,17 @@ Object.assign(SKY_EN, {
     nsPath("#8479C2", () => (ctx.moveTo(-0.6, -5.6), ctx.bezierCurveTo(-3, -11, -6, -13, -10, -13), ctx.bezierCurveTo(-17, -12.8, -21.6, -6.4, -23.2, 0), ctx.bezierCurveTo(-18, -7.6, -9, -9.6, -0.6, -5.6)));
     ctx.restore();
     ctx.strokeStyle = "#3A3263";
-    ctx.lineWidth = 1.1;
+    ctx.lineWidth = 2.2;
     ctx.lineCap = "round";
     ctx.beginPath();
     ctx.moveTo(-0.8, -6.4);
     ctx.bezierCurveTo(-9, -10.4, -18.2, -8.4, -23, -1.4);
     ctx.stroke();
+    // żarzący się szew
+    ctx.strokeStyle = `rgba(255,190,96,${g})`;
+    ctx.lineWidth = 0.9;
+    ctx.stroke();
+    gw(-19.2, 2.4, 2.2);
     skyEl("#C3BAEE", -8.6, -11, 3.6, 1.1, -0.06);
     if (e.pek) {
       // dziury po odłupanych kawałkach (widać jasny spód) i pęknięcia
@@ -200,14 +199,13 @@ Object.assign(SKY_EN, {
       ctx.lineWidth = 1.2;
       ctx.lineJoin = "round";
       ctx.beginPath();
-      for (const q of [[-7.8, -1.4, -5, -2.8, -4, -0.4, -1.8, -1.6], [-13.4, 2.4, -14.6, 4.6, -12.8, 6, -13.6, 7.6], [-15.4, -1.6, -18, -0.6, -19, 1.8, -22.4, 2.2], [-10, -5.4, -9, -8, -11, -9.8, -9.8, -12.4]])
+      for (const q of [[-7.8, -1.4, -5, -2.8, -4, -0.4, -1.8, -1.6], [-13.4, 2.4, -14.6, 4.6, -12.8, 6, -13.6, 7.6], [-15.4, -2.6, -17.4, -3.4, -18.6, -2, -21, -2.6], [-10, -5.4, -9, -8, -11, -9.8, -9.8, -12.4]])
         for (let i = 0; i < q.length; i += 2) i ? ctx.lineTo(q[i], q[i + 1]) : ctx.moveTo(q[i], q[i + 1]);
       ctx.stroke();
     } else {
-      krater(-6.6, -2.2, 2.7);
-      krater(-13.8, -2.4, 2.3);
-      krater(-19.4, 1.6, 1.8);
-      krater(-12.4, 3, 1.5);
+      gw(-13.2, -2.6, 3.4);
+      gw(-5.6, -1.6, 2.3);
+      gw(-9.4, 3.4, 1.7);
     }
     legs("#463D72", 0, 2.4, 1);
     // przedplecze z małym rogiem
