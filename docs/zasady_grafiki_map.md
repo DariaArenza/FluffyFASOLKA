@@ -138,4 +138,4 @@ Jeden wolny wiatr (`tpWiatr`) i małe wychylenia. Najwięcej rusza się woda, st
 - Krzewy na dole w 2–3 dużych kępach, nie w równym rządku.
 - Kałuże mają być **ledwo widoczne** (krycie ok. 0,2–0,25, bez ciemnego brzegu): sam połysk i kręgi od kropel. Wyraźne odrzucone 24.12.2026.
 - Woda ma mieć źródło w głębi: cienka w oddali, szersza z przodu, wtopiona w zbocze (pasek „naklejony” na skale odrzucony).
-- Nowe ozdoby rysuj w stylu reszty mapy: pulchny kształt, miękkie światło z lewej, kolory z palety; bez ciemnych drutów i kantów (stary parasol odrzucony: „jakby z innej beczki”).
+- Nowe ozdoby rysuj w stylu reszty mapy: pulchny kształt, miękkie światło z lewej, kolory z palety; bez ciemnych drutów i kantów (pierwszy parasol był „jakby z innej beczki”; kształt wywinięty przez wiatr zostaje, bo „był super”).
