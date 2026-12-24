@@ -15,11 +15,11 @@ function tdTowerStats(k, lv, sen) {
   // połączone wieże (24e): zdanie z tego, co mają
   return (
     `Obrażenia ${v("dmg")} co ${tdNum(v("rate"))} s` +
-    (t.area ? ` w kręgu ${v("area")}` : k === "tra" || k === "cyk" ? " wszystkim w zasięgu" : "") +
-    (t.chain ? ` · piorun na ${v("chain") - 1} stwory obok (60%)` : "") +
+    (t.area ? ` w kręgu ${v("area")}` + (k === "lod" ? ` (stwory obok ${Math.round(100 * TD_LOD_NEAR)}%)` : "") : k === "tra" || k === "cyk" ? " wszystkim w zasięgu" : "") +
+    (t.chain ? ` · piorun na ${v("chain") - 1} stwory obok (${Math.round(100 * TD_BUR_ARC)}% obrażeń)` : "") +
     (t.slow ? ` · spowalnia o ${pc(v("slow"))}%` : "") +
-    (t.stop ? ` · zatrzymuje na ${tdNum(v("stop"))} s` : "") +
-    (t.kb ? ` · cofa o ${v("kb")}` : "") +
+    (t.stop ? ` · zatrzymuje na ${tdNum(v("stop"))} s (bossa spowalnia o ${pc(TD_STOP_BOSS)}%)` : "") +
+    (t.kb ? ` · cofa o ${v("kb")} (ciężkie o ${Math.round(v("kb") * v("heavy"))}, bossa spowalnia o ${pc(v("hslow"))}%)` : "") +
     (t.haste ? ` · wieże obok mają o ${Math.round(100 * v("haste"))}% krótszą przerwę` : "") +
     (t.pierce && v("pierce") ? " · przebija pancerz" : "") +
     ` · zasięg ${v("rng")}`
@@ -89,7 +89,7 @@ function tdOpen(kind, x, y, ref, quiet) {
     // łączenie z sąsiednią wieżą (24e)
     if (mix.length) {
       const near = tdMergeNear(w),
-        res = [...new Set(near.map((o) => `${TD_TOWERS[o.k].n} → ${TD_TOWERS[tdMixOf(w.k, o.k)].n}`))];
+        res = [...new Set(near.map((o) => `${TD_TOWERS[o.k].n} → ${TD_TOWERS[tdMixOf(w.k, o.k)].n}: ${tdMixShort(tdMixOf(w.k, o.k), tdLvN(w), m.sen)}.`))];
       m.opts.push({
         id: "mix",
         ico: "mix",
@@ -102,7 +102,7 @@ function tdOpen(kind, x, y, ref, quiet) {
         info: {
           t: "Połącz z sąsiednią",
           x: near.length
-            ? `Dwie wieże zamienią się w jedną nową, a drugi krąg będzie wolny. ${res.join(" · ")}.`
+            ? `Dwie wieże zamienią się w jedną nową, a drugi krąg będzie wolny. ${res.join(" ")}`
             : `Obok stoi pasująca: ${TD_TOWERS[mix[0].k].n}. Obie muszą mieć ten sam poziom (ta ${tdLvN(w) + 1}, tamta ${tdLvN(mix[0]) + 1}).`,
         },
         fn: () => tdMergeStart(w),

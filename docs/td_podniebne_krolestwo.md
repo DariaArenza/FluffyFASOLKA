@@ -30,7 +30,7 @@ Opis referencji:
 - **Wrogowie (4):** latawiec (szybki, liczny), chmurak (wytrzymały), kryształowy ptak (odporny), duch chmur (elitarny, dużo HP).
 - **Assety:** wyspa z trawą, mała wysepka, krąg pod wieżę z rombem, łuk ruin, kolumna, altana z kopułą, portal z kryształem, fioletowe chorągwie, żółty wiatraczek, różowe drzewo, krzak ze stokrotkami, kwiaty, chmura, balon, kryształy na wysepce.
 
-## Stan teraz (lbd-0.9.63, 24.12.2026)
+## Stan teraz (lbd-0.9.64, 24.12.2026)
 | Mapa | Otwiera się | Czym się wyróżnia | Dane |
 |---|---|---|---|
 | 1 „Wietrzna łąka” | od razu | zawijasy, wodospad, wiatr; boss Burzowy wieloryb | `28v` (fale, monety i życia z `24b`) |
@@ -50,7 +50,7 @@ Opis referencji:
 
 ## Do decyzji i na później
 - Senne kręgi 25%, kubraczek 15% (boss 5%) – propozycja, żeby tak zostawić, czeka na decyzję użytkowniczki.
-- Boss mapy 3 (teraz Burzowy wieloryb).
+- Boss mapy 3 (teraz Burzowy wieloryb). Pomysły z 24.12.2026, czekają na wybór: 1) Kot Kłębuś – oplątuje wieżę włóczką, gracz rozplątuje ją dotknięciem (polecany); 2) Baran Kędzior – traci wełnę-pancerz w trzech etapach i przyspiesza; 3) Ćma Prządka – daje kubraczki stworom obok.
 - Propozycja biomu z pięciu wysp: łąka, dmuchawce, owieczki, burza, pałac.
 - Własny gość przelotów na każdej mapie: 1 – jaskółki i płatki, 2 – chmara nasionek i ptaszek, 3 – kłębki z komina.
 

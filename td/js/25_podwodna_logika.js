@@ -477,7 +477,7 @@ function tdArcHit(s, e) {
   near.sort((a, b) => Math.hypot(a.x - e.x, a.y - e.y) - Math.hypot(b.x - e.x, b.y - e.y));
   for (const o of near.slice(0, s.arc - 1)) {
     TD.rings.push({ k: "beam", x: e.x, y: e.y, x2: o.x, y2: o.y, t: 0, max: 0.25, c: "grom" });
-    tdHit(o, tdStat(s.src, "dmg") * 0.6, false, false, s.src);
+    tdHit(o, tdStat(s.src, "dmg") * TD_BUR_ARC, false, false, s.src);
   }
 }
 function tdUpdShots(dt) {

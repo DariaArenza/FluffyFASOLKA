@@ -19,8 +19,11 @@ const TD_FOE_TXT = {
   boss: "Boss z pancerzem. Jego grzmot na chwilę ogłusza pobliskie wieże.",
 };
 const tdDataL = () => TD.L || TD_LEVELS[0];
-function tdDataOpen(tab) {
+// tow – która wieża ma być wybrana (klucz); otwarte z Zasad gry wraca do nich po zamknięciu (back)
+function tdDataOpen(tab, tow) {
   const L = tdDataL();
+  TD_DATA.back = TD_RULES.open;
+  if (tow) TD_DATA.tow = tdDataTow().indexOf(tow);
   TD_RULES.open = false;
   TD.menu = null;
   TD_DATA.open = true;
@@ -31,6 +34,7 @@ function tdDataOpen(tab) {
 }
 function tdDataClose() {
   TD_DATA.open = false;
+  TD_RULES.open = !!TD_DATA.back;
   tdSfx("tap");
 }
 function tdDataKey(k) {
@@ -93,27 +97,29 @@ function tdTowerRows(k) {
     pc = (f) => "−" + Math.round(100 - 100 * f) + "%",
     dps = (i, m) => tdNum1((t.dmg[i] * (m || 1)) / t.rate[i]),
     row = (n, f) => [n, L4.map(f)],
-    out = [row("Cena poziomu", (i) => (i ? t.up[Math.min(i, 3) - 1][0] + (t.up[Math.min(i, 3) - 1][1] ? ` +${t.up[Math.min(i, 3) - 1][1]}◆` : "") : String(t.cost)))];
+    out = [row("Cena poziomu", (i) => (i ? t.up[Math.min(i, 3) - 1][0] + (t.up[Math.min(i, 3) - 1][1] ? ` +${t.up[Math.min(i, 3) - 1][1]}◆` : "") : t.cost + (t.mut ? ` +${TD_MERGE}◆` : "")))];
   if (t.dmg[0]) {
     out.push(row("Obrażenia", (i) => t.dmg[i]), row("Strzał co", (i) => tdNum(t.rate[i]) + " s"), row("Obrażenia na sekundę", (i) => dps(i)));
   }
   if (t.multi) out.push(row("Celów naraz", (i) => t.multi[i] || 1));
+  if (k === "bur") out.push(row("…w bossa (×" + tdNum(TD_KRY_BOSS) + ")", (i) => dps(i, TD_KRY_BOSS)));
   if (k === "kry") out.push(row("…w bossa (×" + tdNum(TD_KRY_BOSS) + ")", (i) => dps(i, TD_KRY_BOSS)), row("Przebija pancerz", (i) => (t.pierce[i] ? "tak" : "–")));
   if (k === "grom") {
     // suma obrażeń kolejnych przeskoków: 1 + 0,7 + 0,49 + …
     const sum = (n) => (1 - Math.pow(TD_GROM_JUMP, n)) / (1 - TD_GROM_JUMP);
-    out.push(row("Trafia stworów", (i) => t.chain[i]), row("…na sekundę w grupę", (i) => dps(i, sum(t.chain[i]))));
+    out.push(row("Trafia stworów", (i) => t.chain[i]), row("…na sekundę w grupę", (i) => dps(i, sum(t.chain[i]))), row("Przeskakuje najdalej o", () => TD_GROM_HOP));
   }
-  if (k === "pod") out.push(row("Cofa o", (i) => t.kb[i]), row("Spowalnia ciężkie", (i) => pc(t.hslow[i])));
-  if (k === "wia") out.push(row("Spowalnia", (i) => pc(t.slow[i])), row("Obrażenia innych wież", (i) => (t.weak[i] ? "+" + Math.round(100 * t.weak[i]) + "%" : "–")));
+  if (k === "pod") out.push(row("Cofa o", (i) => t.kb[i]), row("Spowalnia ciężkie", (i) => (t.heavy[i] ? "bossa " : "") + pc(t.hslow[i])), row("Cofa ciężkie o", (i) => (t.heavy[i] ? t.kb[i] * t.heavy[i] : "–")), row("Cofa też stwory obok", (i) => (i === 3 ? "do " + TD_POD_NEAR : "–")));
+  if (k === "wia") out.push(row("Spowalnia", (i) => pc(t.slow[i])), row("Działa jeszcze po wyjściu", () => tdNum(TD_WIA_LAST) + " s"), row("Obrażenia innych wież", (i) => (t.weak[i] ? "+" + Math.round(100 * t.weak[i]) + "%" : "–")));
   if (k === "alt") out.push(row("Przerwa między strzałami", (i) => pc(1 - t.haste[i])), row("Strzałów na sekundę", (i) => "+" + Math.round(100 / (1 - t.haste[i]) - 100) + "%"), row("Obrażenia innych wież", (i) => (t.amp[i] ? "+" + Math.round(100 * t.amp[i]) + "%" : "–")));
   if (t.reach) out.push(row("Zasięg innych wież", (i) => (t.reach[i] ? "+" + Math.round(100 * t.reach[i]) + "%" : "–")));
   if (t.mut) {
     if (t.area) out.push(row("Krąg rażenia", (i) => t.area[i]));
-    if (t.chain) out.push(row("Trafia stworów", (i) => t.chain[i]));
+    if (k === "lod") out.push(row("Stwory obok dostają", (i) => tdNum1(t.dmg[i] * TD_LOD_NEAR)));
+    if (t.chain) out.push(row("Piorun w stwory obok", (i) => `${t.chain[i] - 1} × ${tdNum1(t.dmg[i] * TD_BUR_ARC)}`));
     if (t.slow) out.push(row("Spowalnia", (i) => pc(t.slow[i])));
-    if (t.stop) out.push(row("Zatrzymuje na", (i) => tdNum(t.stop[i]) + " s"));
-    if (t.kb) out.push(row("Cofa o", (i) => t.kb[i]));
+    if (t.stop) out.push(row(`Zatrzymuje (raz na ${TD_STOP_IM} s) na`, (i) => tdNum(t.stop[i]) + " s"), row("Bossa spowalnia", () => pc(TD_STOP_BOSS)));
+    if (t.kb) out.push(row("Cofa o", (i) => t.kb[i]), row("Cofa ciężkie o", (i) => Math.round(t.kb[i] * t.heavy[i])), row("Bossa spowalnia", (i) => pc(t.hslow[i])));
     if (t.haste) out.push(row("Przerwa innych wież", (i) => pc(1 - t.haste[i])));
     if (t.pierce) out.push(row("Przebija pancerz", (i) => (t.pierce[i] ? "tak" : "–")));
   }
@@ -275,7 +281,10 @@ function tdDataTower(x, y, w) {
   let cy = y + 35;
   ctx.font = TDF(600, 11);
   for (const l of tdWrap(t.d, w)) tdDataText(l, x, cy, TDF(600, 11), TDUI.text), (cy += 14);
-  cy = tdDataTable(x, cy - 2, w, "", tdTowerRows(k), 21) + 8;
+  // wiersze ściskają się, żeby tabela i złota ramka zmieściły się w okienku (y = góra okienka + 50)
+  const rows = tdTowerRows(k),
+    bot = y - 50 + Math.min(VH - 16, 336) - 10;
+  cy = tdDataTable(x, cy - 2, w, "", rows, Math.min(21, (bot - 26 - cy + 2 - 18) / rows.length)) + 6;
   ctx.fillStyle = "#FFE79A";
   rr(x, cy, w, 20, 8);
   ctx.fill();
