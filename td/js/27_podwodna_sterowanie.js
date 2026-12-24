@@ -42,6 +42,7 @@ function tdArc(x, y, n) {
     shift = lo < V.x0 + 22 ? V.x0 + 22 - lo : hi > V.x1 - 22 ? V.x1 - 22 - hi : 0;
   return pos.map(([px, py]) => [px + shift, py]);
 }
+let TD_LASTK = "kry"; // ostatnio budowana wieża
 // Otwiera menu: kind = pad / tower / swap. Menu z jedną akcją ma ukrytą opcję wybraną od razu.
 // quiet – bez dźwięku
 function tdOpen(kind, x, y, ref, quiet) {
@@ -59,10 +60,10 @@ function tdOpen(kind, x, y, ref, quiet) {
         act: 1,
         btn: "Zbuduj · " + t.cost,
         info: { t: /owa$/.test(t.n) ? t.n + " wieża" : t.n, k: id, lv: 0 },
-        fn: () => tdBuild(x, y, id),
+        fn: () => ((TD_LASTK = id), tdBuild(x, y, id)),
       };
     });
-    m.info = { t: "Kamienny krąg", x: "Dotknij wieży, żeby zobaczyć opis." };
+    m.def = Math.max(0, TD_TORD.indexOf(TD_LASTK)); // karta od razu pokazuje ostatnio budowaną wieżę
   } else if (kind === "tower") {
     const w = ref,
       t = TD_TOWERS[w.k],

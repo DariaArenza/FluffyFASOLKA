@@ -101,7 +101,7 @@ function tdHUD() {
   const y = VH - 45,
     h = 36,
     bob = CALM ? 0 : 1;
-  tdWaveBtn(8, y, 146, h);
+  tdWaveBtn(8, y, 158, h);
   tdSpeedBtn(VW - 184, y, 58, h);
   const bx = VW - 118;
   if (TD.mode === "build") {
@@ -135,7 +135,7 @@ function tdSpeedBtn(x, y, w, h) {
   for (let i = 0; i < 3; i++) uiIco("play", x + w / 2 + 14 * (i - 1) - 0.5, y + h / 2 + 0.5, 0.72, i < n ? (n > 1 ? "#C9801F" : TDUI.violet) : n > 1 ? "#EBD9A2" : "#DDD2F0");
 }
 // Licznik fali = luneta: w przerwie dotknięcie pokazuje / chowa, kto nadejdzie (TD.prevOpen); w czasie fali – ilu wrogów zostało.
-// Plakietka = ile stworów w następnej fali, różowa z „!” przy fali specjalnej albo bossie. Pasek na dole = postęp na mapie.
+// Plakietka = ile stworów w następnej fali, różowa z gwiazdką przy fali specjalnej, z koroną przy bossie. Pasek na dole = postęp na mapie.
 function tdWaveBtn(x, y, w, h) {
   const build = TD.mode === "build" && (TD.inf || TD.wave < TD.L.waves),
     open = build && !!TD.prevOpen;
@@ -162,16 +162,20 @@ function tdWaveBtn(x, y, w, h) {
     ctx.fill();
   }
   if (!build) return;
-  const th = TD.preview.th,
-    s = (th ? "!" : "") + TD.preview.n;
+  const th = TD.preview.th, boss = TD.preview.list.some(([t]) => TD_EN[t].boss);
   ctx.font = TDF(900, 11);
-  const bw = Math.max(22, ctx.measureText(s).width + 12);
+  const nw = ctx.measureText(TD.preview.n).width, bw = Math.max(22, nw + (th ? 26 : 12)), bx = x + w - bw - 7, by = y + 13.5;
   ctx.fillStyle = th ? "#E0567C" : TDUI.acc;
-  rr(x + w - bw - 7, y + 5, bw, 17, 8.5);
+  rr(bx, y + 5, bw, 17, 8.5);
   ctx.fill();
+  if (th) {
+    // boss – korona, fala specjalna – gwiazdka
+    if (boss) skyEnPoly("#FFE79A", [bx + 6, by + 4, bx + 5, by - 3.5, bx + 8.4, by - 0.4, bx + 11, by - 5, bx + 13.6, by - 0.4, bx + 17, by - 3.5, bx + 16, by + 4]);
+    else (ctx.fillStyle = "#FFE79A"), tdStar(bx + 11, by + 0.4, 5.6);
+  }
   ctx.fillStyle = "#fff";
   ctx.textAlign = "center";
-  ctx.fillText(s, x + w - bw / 2 - 7, y + 17.5);
+  ctx.fillText(TD.preview.n, bx + bw - nw / 2 - (th ? 7 : (bw - nw) / 2), y + 17.5);
   if (open && !TD.menu) tdWavePreview(x, y - 8);
 }
 // Skład następnej fali, liczony raz na przerwę

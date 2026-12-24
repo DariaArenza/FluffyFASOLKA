@@ -173,19 +173,10 @@ function tdDynamic(f) {
   weWelna(); // lecące kłębki kota i znak dotknięcia nad oplątaną wieżą (30h)
   tdDrawShots();
   tdDrawMerge(); // tryb łączenia (24e)
-  for (const w of TD.towers) tdKillBadge(w);
   tdSkyFront(); // welon gęstej chmury nad stworami (28d)
   skyCloudShadows(); // cienie płynących chmur (28g)
   przGora(); // klucz ptaków, chmurka przy brzegu (29g)
 }
-// Mała plakietka pod wieżą: czaszka i liczba pokonanych stworów
-function tdKillBadge(w) {
-  const n = w.kills || 0;
-  if (!n || TD_TOWERS[w.k].aura) return;
-  ctx.font = TDF(800, 8);
-  tdSkullTag(w.x - (ctx.measureText("" + n).width + 17) / 2, w.y + (skyIsTop() ? 12 : 7), "" + n, 1);
-}
-
 // ---------- interfejs ----------
 // Przycisk w stylu okien gry: jasny, zaokrąglony, z miękkim cieniem. o: {primary, off, on, fs}
 // Menu budowy wokół kręgu / wieży i panel z opisem nad dolnym paskiem
@@ -198,15 +189,16 @@ function tdMenuDraw(f) {
     if (o.hidden) return;
     const x = f.mx + o.x * f.sc,
       y = f.my + o.y * f.sc,
-      picked = i === m.pick;
+      picked = i === m.pick,
+      last = m.pick < 0 && i === m.def; // jej opis jest na karcie – złota obwódka
     ctx.fillStyle = UI.drop;
     circ(x, y + 5, 20.5);
     ctx.fillStyle = picked ? "#D9962E" : UI.edge;
     circ(x, y + 3, 20);
     ctx.fillStyle = picked ? "#FFE79A" : o.ok ? UI.face : "#E4DEF2";
     circ(x, y, 20);
-    ctx.strokeStyle = picked ? "#F7B84A" : UI.line;
-    ctx.lineWidth = picked ? 2 : 1.4;
+    ctx.strokeStyle = picked || last ? "#F7B84A" : UI.line;
+    ctx.lineWidth = picked || last ? 2 : 1.4;
     ctx.beginPath();
     ctx.arc(x, y, 17.6, 0, 6.283);
     ctx.stroke();
@@ -238,7 +230,7 @@ function tdMenuDraw(f) {
     }
     TDui.push({ x: x - 21, y: y - 21, w: 42, h: 42, fn: () => tdPick(i) });
   });
-  tdInfoPanel(m, m.pick >= 0 ? m.opts[m.pick] : null);
+  tdInfoPanel(m, m.opts[m.pick >= 0 ? m.pick : m.def] || null);
 }
 function tdWrap(text, maxW) {
   const lines = [];
@@ -253,65 +245,52 @@ function tdWrap(text, maxW) {
   if (line) lines.push(line);
   return lines;
 }
-// Znaczniki stworów poza ekranem: fioletowa kropla z białą strzałką na krawędzi widoku, wskazuje kierunek (7.12.2026)
+// Znaczniki stworów poza ekranem: najwyżej jeden na każdy bok widoku, z łączną liczbą stworów (różowy, gdy jest wśród nich boss).
+// Stoi mniej więcej na wysokości grupy i przesuwa się płynnie (TD.mark).
 function tdOffMarks(f) {
-  if (TD.mode !== "wave") return;
-  const x0 = 14,
-    x1 = VW - 14,
-    y0 = 52,
-    y1 = VH - 56,
-    cx = VW / 2,
-    cy = (y0 + y1) / 2,
-    marks = [];
+  if (TD.mode !== "wave") return void (TD.mark = null);
+  // na szerokim ekranie strzałki z góry i z dołu stoją przy samej krawędzi, w przerwach między tabliczkami paska
+  const sz = VW > 600, pas = sz && !TD.enemies.some((e) => TD_EN[e.t].boss && e.hp > 0), // u góry pośrodku bywa pasek bossa
+    x0 = 20, x1 = VW - 20, y0 = pas ? 20 : 66, y1 = sz ? VH - 24 : VH - 68, cx = VW / 2, cy = VH / 2,
+    G = [null, null, null, null], // prawo, dół, lewo, góra
+    M = TD.mark || (TD.mark = []);
   for (const e of TD.enemies) {
     if (!(e.hp > 0) || e.x == null) continue;
-    const sx = e.x * f.sc + f.mx,
-      sy = (e.y - 8) * f.sc + f.my;
+    const sx = e.x * f.sc + f.mx, sy = (e.y - 8) * f.sc + f.my;
     if (sx > -6 && sx < VW + 6 && sy > 30 && sy < VH - 44) continue;
-    const dx = sx - cx,
-      dy = sy - cy,
-      k = Math.min((dx > 0 ? x1 - cx : x0 - cx) / (dx || 1e-6), (dy > 0 ? y1 - cy : y0 - cy) / (dy || 1e-6)),
-      mx = cx + dx * k,
-      my = cy + dy * k,
-      a = Math.atan2(dy, dx);
-    // bliskie znaczniki łączą się w jeden z liczbą stworów
-    const near = marks.find((q) => Math.hypot(q.x - mx, q.y - my) < 22);
-    if (near) near.n++;
-    else marks.push({ x: mx, y: my, a, n: 1 });
+    const dx = sx - cx, dy = sy - cy, bok = Math.abs(dx) / (x1 - cx) > Math.abs(dy) / (y1 - cy),
+      i = bok ? (dx > 0 ? 0 : 2) : dy > 0 ? 1 : 3, g = G[i] || (G[i] = { n: 0, s: 0, boss: 0 });
+    g.n++;
+    g.s += bok ? sy : sx;
+    if (TD_EN[e.t].boss) g.boss = 1;
   }
-  for (const { x: mx, y: my, a, n } of marks) {
+  G.forEach((g, i) => {
+    if (!g) return void (M[i] = undefined);
+    const bok = i % 2 === 0,
+      [lo, hi] = bok ? [92, VH - 92] : !sz ? [x0 + 40, x1 - 40] : i === 1 ? [180, VW - 250] : [270, VW - 125],
+      c = Math.max(lo, Math.min(hi, g.s / g.n)),
+      p = (M[i] = M[i] === undefined ? c : M[i] + (c - M[i]) * 0.08),
+      x = i === 0 ? x1 : i === 2 ? x0 : p, y = i === 1 ? y1 : i === 3 ? y0 : p;
     ctx.save();
-    ctx.translate(mx, my);
-    ctx.rotate(a);
-    ctx.globalAlpha = 0.9;
-    ctx.fillStyle = TDUI.violetD;
-    ctx.beginPath();
-    ctx.moveTo(11, 1.5);
-    ctx.lineTo(-3, -6.5);
-    ctx.lineTo(-3, 9.5);
-    ctx.fill();
-    ctx.fillStyle = TDUI.violet;
-    ctx.beginPath();
-    ctx.moveTo(11, 0);
-    ctx.lineTo(-3, -8);
-    ctx.lineTo(-3, 8);
-    ctx.fill();
-    ctx.fillStyle = "#fff";
-    circ(1, 0, 2.6);
-    ctx.restore();
-    if (n > 1) {
-      const tx = mx - Math.cos(a) * 14,
-        ty = my - Math.sin(a) * 14;
-      ctx.fillStyle = "#fff";
-      circ(tx, ty, 7);
-      ctx.fillStyle = TDUI.violetD;
-      ctx.font = TDF(800, 9);
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(n, tx, ty + 0.5);
-      ctx.textBaseline = "alphabetic";
+    ctx.translate(x, y);
+    for (const [col, d] of [["rgba(50,40,100,.25)", 2], ["#FFFFFF", 0], [g.boss ? "#D94F86" : TDUI.violet, 0]]) {
+      const r = col === "#FFFFFF" ? 14 : 12;
+      ctx.fillStyle = col;
+      ctx.save();
+      ctx.translate(0, d);
+      ctx.rotate((i * Math.PI) / 2);
+      circ(0, 0, r);
+      skyEnPoly(col, [r * 0.62, -r * 0.78, r + 6, 0, r * 0.62, r * 0.78]);
+      ctx.restore();
     }
-  }
+    ctx.fillStyle = "#fff";
+    ctx.font = TDF(900, g.n > 99 ? 9 : 12);
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(g.n, 0, 0.8);
+    ctx.textBaseline = "alphabetic";
+    ctx.restore();
+  });
 }
 function drawTD() {
   TDui = [];

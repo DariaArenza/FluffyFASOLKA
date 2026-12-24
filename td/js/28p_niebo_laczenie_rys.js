@@ -222,11 +222,17 @@ function skyMasterGlow(x, y, b) {
   const t = CALM ? 0 : T,
     c = b ? "190,150,255" : "255,214,94",
     cy = y - 26;
-  const g = ctx.createRadialGradient(x, cy, 4, x, cy, 34);
-  g.addColorStop(0, `rgba(${c},.5)`);
-  g.addColorStop(1, `rgba(${c},0)`);
-  ctx.fillStyle = g;
-  circ(x, cy, 34);
+  // poświata z pamięci (gradient liczony raz)
+  ctx.save();
+  ctx.translate(x, cy);
+  dmSprite("mistrz" + (b ? 1 : 0), 1, [-34, -34, 34, 34], () => {
+    const g = ctx.createRadialGradient(0, 0, 4, 0, 0, 34);
+    g.addColorStop(0, `rgba(${c},.5)`);
+    g.addColorStop(1, `rgba(${c},0)`);
+    ctx.fillStyle = g;
+    circ(0, 0, 34);
+  });
+  ctx.restore();
   ctx.fillStyle = `rgba(${c},.28)`;
   for (let i = 0; i < 6; i++) {
     const a = 0.25 * t + i * 1.047;

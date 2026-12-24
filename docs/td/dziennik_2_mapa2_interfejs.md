@@ -112,3 +112,12 @@ Dziennik prac przeniesiony bez zmian z `docs/td_podniebne_krolestwo.md` (24.12.2
 
 **Mapa 2 – decyzje użytkowniczki (23.12.2026):** trasa ze szkicu w wersji 2 zaakceptowana, można robić zwrotnicę. Mapa 2 ma się też **wyraźnie różnić graficznie od mapy 1, m.in. inne platformy**. Punkt wyjścia: trzy rodzaje wysp ze szkicu (lawendowa, wiśniowa, grzybowa – kolory trawy i skały, zdobione pasy, kształt spodu) i niebo o zachodzie słońca. Z uwag do mapy 1 zostaje tylko: skała płytka, bez mchu i pnączy na skale. Wygląd mapy 1 się nie zmienia.
 Kolejność: najpierw działanie zwrotnicy i symulacja (wygląd tymczasowy), potem próbka platform do oceny, dopiero potem cała mapa. Mapa 2 trafia do testerów dopiero, gdy będzie gotowa – do tego czasu nie może być widoczna na ekranie wyboru w main.
+
+- **✅ Przegląd interfejsu (lbd-0.9.70, 24.12.2026, zgoda użytkowniczki na całą listę):**
+  - Strzałki stworów poza ekranem (`tdOffMarks`, 26c): najwyżej jedna na bok ekranu, z łączną liczbą, różowa przy bossie; stoi przy samej krawędzi, między tabliczkami.
+  - Usunięte czaszki z liczbą pod wieżami na mapie – liczba pokonanych jest na karcie wieży.
+  - Ekran wyboru mapy: w poziomie wysokie karty obok siebie z dużym obrazkiem mapy (`stCardV`, 02), trudność w chmurkach, żółte gwiazdki tylko jako nagroda. W pionie dalej `stCard`.
+  - Plakietka następnej fali: korona przy bossie, gwiazdka przy fali specjalnej (zamiast „!”).
+  - Menu budowy od razu pokazuje kartę ostatnio budowanej wieży (`TD_LASTK`, 27) z przyciskiem „Zbuduj”.
+  - Okienko wygranej: kafelki „pokonany boss” i „najlepsza wieża” (`tdEndTiles`, 26e).
+  - Płynność: włóczka Kota Kłębusia i poświata mistrza z pamięci (`dmSprite`). Klatka mapy 3 z czterema kotami: z ok. 16 ms na 10 ms; mapy 1–3 bez kota bez zmian (8–11 ms). Pomijanie wież, stworów i ozdób poza ekranem sprawdzone – nic nie daje, wycofane.
