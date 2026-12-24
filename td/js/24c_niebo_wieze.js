@@ -239,6 +239,7 @@ function tdSkyChips(k, lv, sen) {
     if (v("slow")) add("slow", "🐌", "−" + pc(v("slow")) + "%");
     if (v("area")) add("area", "◉", "krąg " + v("area"));
     if (v("stop")) add("stop", "❄", tdNum(v("stop")) + " s");
+    if (v("reach")) add("reach", "↗", "zasięg +" + Math.round(100 * v("reach")) + "%");
     if (v("haste")) add("haste", "⏱", "wieże −" + Math.round(100 * v("haste")) + "%");
     if (k === "pod" && lv === 3) add("near", "↔", "także obok");
     if (v("pierce")) add("pierce", "🛡", "przebija");

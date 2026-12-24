@@ -20,9 +20,10 @@ function tdTowerStats(k, lv, sen) {
     (t.slow ? ` · spowalnia o ${pc(v("slow"))}%` : "") +
     (t.stop ? ` · zatrzymuje na ${tdNum(v("stop"))} s (bossa spowalnia o ${pc(TD_STOP_BOSS)}%)` : "") +
     (t.kb ? ` · cofa o ${v("kb")} (ciężkie o ${Math.round(v("kb") * v("heavy"))}, bossa spowalnia o ${pc(v("hslow"))}%)` : "") +
-    (t.haste ? ` · wieże obok mają o ${Math.round(100 * v("haste"))}% krótszą przerwę` : "") +
+    (t.haste ? ` · ${v("rng") >= TD_ALL ? "wszystkie wieże" : "wieże obok"} mają o ${Math.round(100 * v("haste"))}% krótszą przerwę` : "") +
+    (t.reach ? ` i o ${Math.round(100 * v("reach"))}% dalszy zasięg` : "") +
     (t.pierce && v("pierce") ? " · przebija pancerz" : "") +
-    ` · zasięg ${v("rng")}`
+    ` · zasięg ${tdRngTxt(v("rng"))}`
   );
 }
 // Pozycje n przycisków na łuku nad (albo pod, przy górnej krawędzi) kręgiem; cały łuk przesuwa się, żeby zmieścić się na ekranie
@@ -89,7 +90,7 @@ function tdOpen(kind, x, y, ref, quiet) {
     // łączenie z sąsiednią wieżą (24e)
     if (mix.length) {
       const near = tdMergeNear(w),
-        res = [...new Set(near.map((o) => `${TD_TOWERS[o.k].n} → ${TD_TOWERS[tdMixOf(w.k, o.k)].n}: ${tdMixShort(tdMixOf(w.k, o.k), tdLvN(w), m.sen)}.`))];
+        res = [...new Set(near.map((o) => `${TD_TOWERS[o.k].n} → ${TD_TOWERS[tdMixRes(w, o)].n}: ${tdMixShort(tdMixRes(w, o), tdLvN(w), m.sen)}.`))];
       m.opts.push({
         id: "mix",
         ico: "mix",

@@ -93,11 +93,11 @@ function tdFoeTags(t) {
 // Wiersze tabeli wieży k: [nazwa, [4 wartości]]
 function tdTowerRows(k) {
   const t = TD_TOWERS[k],
-    L4 = t.lv4b ? [0, 1, 2, 3, 4] : [0, 1, 2, 3], // z drugą drogą 4. poziomu
+    L4 = t.only4 ? [3] : t.lv4b ? [0, 1, 2, 3, 4] : [0, 1, 2, 3], // z drugą drogą 4. poziomu
     pc = (f) => "−" + Math.round(100 - 100 * f) + "%",
     dps = (i, m) => tdNum1((t.dmg[i] * (m || 1)) / t.rate[i]),
     row = (n, f) => [n, L4.map(f)],
-    out = [row("Cena poziomu", (i) => (i ? t.up[Math.min(i, 3) - 1][0] + (t.up[Math.min(i, 3) - 1][1] ? ` +${t.up[Math.min(i, 3) - 1][1]}◆` : "") : t.cost + (t.mut ? ` +${TD_MERGE}◆` : "")))];
+    out = [row("Cena poziomu", (i) => (t.only4 ? TD_MERGE + "◆" : i ? t.up[Math.min(i, 3) - 1][0] + (t.up[Math.min(i, 3) - 1][1] ? ` +${t.up[Math.min(i, 3) - 1][1]}◆` : "") : t.cost + (t.mut ? ` +${TD_MERGE}◆` : "")))];
   if (t.dmg[0]) {
     out.push(row("Obrażenia", (i) => t.dmg[i]), row("Strzał co", (i) => tdNum(t.rate[i]) + " s"), row("Obrażenia na sekundę", (i) => dps(i)));
   }
@@ -305,6 +305,7 @@ const tdTile = (n) => TD_TILE[n] || (n.startsWith("Zatrzymuje") ? ["❄", "zatrz
 function tdLvGain(k, i) {
   const t = TD_TOWERS[k],
     prev = Math.min(i, 3) - 1;
+  if (t.only4) return "Istnieje tylko na 4. poziomie. Najpierw wykup altanie „Daleki wzrok”, potem połącz ją z wieżą, która też ma 4. poziom. Altana z „Siłą” da zwykłą Świetlną altanę.";
   if (!i) return t.mut ? "Na 1. poziomie powstaje z dwóch wież na 1. poziomie. Połączenie wież na wyższym poziomie daje od razu ten wyższy poziom." : `Zaraz po zbudowaniu za ${t.cost} monet. Wyższe poziomy kupujesz, dotykając wieży.`;
   return tdTowerRows(k)
     .slice(1)
@@ -323,7 +324,7 @@ function tdDataTower(x, y, w) {
   tdDataText(t.n, x, y + 17, TDF(900, 17), TDUI.title);
   tdDataText(from ? `${from[0]} + ${from[1]} · ${TD_MERGE}◆` : `do 4. poziomu razem ${sum} monet i ${TD_MASTER_EN}◆`, x + w, y + 16, TDF(700, 11), TDUI.sub, "right");
   // przełącznik: karta jednego poziomu / tabela wszystkich (obok zakładek)
-  tdBtn(x + w - 156, y - 39, 112, 27, D.table ? "Karta wieży" : "Porównaj poziomy", () => ((D.table = !D.table), tdSfx("tap")), { soft: 1, fs: 10.5 });
+  if (!t.only4) tdBtn(x + w - 156, y - 39, 112, 27, D.table ? "Karta wieży" : "Porównaj poziomy", () => ((D.table = !D.table), tdSfx("tap")), { soft: 1, fs: 10.5 });
   let cy = y + 35;
   ctx.font = TDF(600, 11);
   for (const l of tdWrap(t.d, w)) tdDataText(l, x, cy, TDF(600, 11), TDUI.text), (cy += 14);
@@ -333,7 +334,7 @@ function tdDataTower(x, y, w) {
     ctx.fill();
     tdDataText(s, x + 8, gy + 14, TDF(700, 11), "#7A5410", "left", w - 16);
   };
-  if (D.table) {
+  if (D.table && !t.only4) {
     // wiersze ściskają się, żeby tabela i złota ramka zmieściły się w okienku
     cy = tdDataTable(x, cy - 2, w, "", rows, Math.min(21, (bot - 42 - cy) / rows.length)) + 6;
     return void gold(cy, "⭐ 4. poziom: " + (t.lv4b ? `1) ${t.lv4} · 2) ${t.lv4b}` : t.lv4));
@@ -343,7 +344,7 @@ function tdDataTower(x, y, w) {
     lv = Math.min(D.lv, N - 1),
     bw = (w - 5 * (N - 1)) / N;
   cy = y + 58;
-  for (let i = 0; i < N; i++) tdBtn(x + i * (bw + 5), cy, bw, 24, N === 5 && i > 2 ? `Poziom 4 ${t.wayI[i - 3]}` : "Poziom " + (i + 1), () => ((D.lv = i), tdSfx("tap")), { violet: i === lv, soft: 1, fs: 10.5 });
+  for (let i = 0; i < N; i++) tdBtn(x + i * (bw + 5), cy, bw, 24, N === 5 && i > 2 ? `Poziom 4 ${t.wayI[i - 3]}` : "Poziom " + (t.only4 ? 4 : i + 1), () => ((D.lv = i), tdSfx("tap")), { violet: i === lv, soft: 1, fs: 10.5 });
   // kafelki: ikonka z wartością i podpis
   cy += 34;
   const tw = (w - 20) / 5;
@@ -366,10 +367,10 @@ function tdDataTower(x, y, w) {
   ctx.fillStyle = "#E3F5E1";
   rr(x, cy, w, 56, 10);
   ctx.fill();
-  tdDataText(lv ? `Co daje poziom ${Math.min(lv, 3) + 1}` + (t.way && lv > 2 ? `: ${t.way[lv - 3]}` : "") : "Poziom 1", x + 10, cy + 15, TDF(800, 11), "#23855A");
+  tdDataText(lv ? `Co daje poziom ${Math.min(lv, 3) + 1}` + (t.way && lv > 2 ? `: ${t.way[lv - 3]}` : "") : t.only4 ? "Jak ją zdobyć" : "Poziom 1", x + 10, cy + 15, TDF(800, 11), "#23855A");
   ctx.font = TDF(600, 10.5);
   tdWrap(tdLvGain(k, lv), w - 20).slice(0, 3).forEach((l, i) => tdDataText(l, x + 10, cy + 28 + 12 * i, TDF(600, 10.5), TDUI.text));
-  gold(cy + 62, lv > 2 ? "✓ " + (lv === 4 ? t.lv4b : t.lv4) : "⭐ Na 4. poziomie: " + tdLv4Txt(t));
+  gold(cy + 62, lv > 2 || t.only4 ? "✓ " + (lv === 4 ? t.lv4b : t.lv4) : "⭐ Na 4. poziomie: " + tdLv4Txt(t));
 }
 function tdDataCalcDraw(x, y, w) {
   let cy = y + 62;

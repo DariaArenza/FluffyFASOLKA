@@ -5,10 +5,19 @@
 const TD_MERGE = 4, // koszt w ◆
   TD_MERGE_D = 175; // jak blisko muszą stać kręgi
 const TD_MIX = { "grom+kry": "bur", "grom+wia": "tra", "kry+wia": "lod", "pod+wia": "cyk", "alt+kry": "swi", "grom+pod": "mlo" };
-const TD_MIXORD = ["bur", "tra", "lod", "cyk", "swi", "mlo"];
+const TD_MIXORD = ["bur", "tra", "lod", "cyk", "swi", "mlo", "dal"];
+// Wieże z „Dalekim wzrokiem”: zwykłe połączenie → wieża, która powstaje zamiast niego, gdy altana ma wykupiony „Daleki wzrok” (lv 4).
+// Mają pole only4: istnieją tylko na 4. poziomie, bo łączą się wieże na tym samym poziomie.
+const TD_FARMIX = { swi: "dal" };
+const tdFar = (w) => w.k === "alt" && w.lv === 4;
+// Co powstanie z wież a i b (null – nie pasują)
+const tdMixRes = (a, b) => {
+  const m = tdMixOf(a.k, b.k);
+  return ((tdFar(a) || tdFar(b)) && TD_FARMIX[m]) || m;
+};
 const tdMixOf = (a, b) => TD_MIX[[a, b].sort().join("+")] || null;
 // Z czego jest wieża m: [klucz, klucz]
-const tdMixFrom = (m) => (Object.keys(TD_MIX).find((q) => TD_MIX[q] === m) || "").split("+");
+const tdMixFrom = (m) => (Object.keys(TD_MIX).find((q) => TD_MIX[q] === m || TD_FARMIX[TD_MIX[q]] === m) || "").split("+");
 Object.assign(TD_TOWERS, {
   bur: {
     n: "Burzowy kryształ",
@@ -58,6 +67,16 @@ Object.assign(TD_TOWERS, {
     dmg: [36, 54, 78, 112], rng: [115, 121, 127, 137], rate: [2.1, 1.95, 1.8, 1.65], area: [42, 45, 48, 54], stop: [0.35, 0.4, 0.45, 0.6],
     lv4: "większy krąg uderzenia",
   },
+  // z altany z „Dalekim wzrokiem” (TD_FARMIX); tablice mają cztery wartości, choć działa tylko ostatnia
+  dal: {
+    n: "Daleka latarnia",
+    d: "Jej promień sięga całej mapy i trafia najsilniejszego stwora. Wszystkie wieże na mapie strzelają szybciej i dalej.",
+    s: "Strzela w najsilniejszego stwora na całej mapie. Wszystkie wieże strzelają szybciej i o 15% dalej.",
+    only4: 1,
+    up: [],
+    dmg: Array(4).fill(95), rng: Array(4).fill(TD_ALL), rate: Array(4).fill(1.2), haste: Array(4).fill(0.3), reach: Array(4).fill(0.15), pierce: Array(4).fill(1),
+    lv4: "zasięg na całą mapę, promień przebija pancerz",
+  },
 });
 for (const k of TD_MIXORD) Object.assign(TD_TOWERS[k], { mut: 1, lvMax: 4, cost: tdMixFrom(k).reduce((s, q) => s + TD_TOWERS[q].cost, 0) });
 // Pole s – krótki opis do Zasad gry (28i), d – pełny opis (karta wieży, Dokładne dane).
@@ -66,7 +85,7 @@ const TD_STOP_IM = 3, // ten sam stwór zatrzymuje się najwyżej co tyle s, że
   TD_BUR_ARC = 0.6, // Burzowy kryształ: piorun rani stwory obok za tyle obrażeń strzału
   TD_LOD_NEAR = 0.6; // Lodowy wiatrak: stwory obok trafionego dostają tyle obrażeń
 // Najważniejsze liczby połączonej wieży m na poziomie lv, na kartę „Połącz” (27); sen – senny krąg
-const tdMixShort = (m, lv, sen) => `obrażenia ${TD_TOWERS[m].dmg[lv]} co ${tdNum(TD_TOWERS[m].rate[lv] * tdSenK(sen))} s, zasięg ${TD_TOWERS[m].rng[lv]}`;
+const tdMixShort = (m, lv, sen) => `obrażenia ${TD_TOWERS[m].dmg[lv]} co ${tdNum(TD_TOWERS[m].rate[lv] * tdSenK(sen))} s, zasięg ${tdRngTxt(TD_TOWERS[m].rng[lv])}`;
 // Zatrzymanie w miejscu
 function tdStop(e, s) {
   if (TD_EN[e.t].boss) return tdSlow(e, TD_STOP_BOSS, s + 0.6);
@@ -108,6 +127,12 @@ const TD_MIX_FIRE = {
     tdHit(e, tdStat(w, "dmg"), !!tdStat(w, "pierce"), false, w);
     tdSfx("ray");
   },
+  dal(w, e, tx, ty, list) {
+    const o = list.reduce((a, q) => (q.hp > a.hp ? q : a), e); // najsilniejszy stwór
+    TD.rings.push({ k: "ray", x: tx, y: w.y - 47 * tdTopK(), x2: o.x, y2: o.y, t: 0, max: 0.4 });
+    tdHit(o, tdStat(w, "dmg"), true, false, w);
+    tdSfx("ray");
+  },
   mlo(w, e, tx) {
     const r = tdStat(w, "area");
     for (const o of tdNear(e.x, e.y, r)) {
@@ -146,7 +171,7 @@ function tdMergeStart(w) {
   tdSfx("tap");
 }
 function tdMerge(a, b) {
-  const m = tdMixOf(a.k, b.k);
+  const m = tdMixRes(a, b);
   TD.merge = null;
   if (!m || tdLvN(a) !== tdLvN(b) || !tdPay(0, TD_MERGE)) return;
   a.k = m;
@@ -186,7 +211,7 @@ function tdDrawMerge() {
     ctx.stroke();
     ctx.setLineDash([]);
     ring(b, `rgba(160,120,240,${0.6 + 0.4 * p})`);
-    const s = TD_TOWERS[tdMixOf(a.k, b.k)].n,
+    const s = TD_TOWERS[tdMixRes(a, b)].n,
       tw = ctx.measureText(s).width + 18;
     uiSlab(b.x - tw / 2, b.y + 14, tw, 20, 10, { th: 2 });
     ctx.fillStyle = TDUI.violetD;

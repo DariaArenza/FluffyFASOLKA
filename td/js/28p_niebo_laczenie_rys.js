@@ -1,4 +1,4 @@
-// 28p_niebo_laczenie_rys.js — Little Bean Defense: rysunki połączonych wież (SKY_TW: bur, tra, lod, cyk, swi, mlo – dane w 24e),
+// 28p_niebo_laczenie_rys.js — Little Bean Defense: rysunki połączonych wież (SKY_TW: bur, tra, lod, cyk, swi, mlo, dal – dane w 24e),
 // ozdoba 4. poziomu (skyMasterGlow, skyCrown), nowe efekty na mapie (SKY_RING, woła tdDrawShots w 26c) i ikonka „Połącz” (uiMixIco).
 // Każda połączona wieża ma szerszy filar w barwach obu wież, z których powstała, i czubek złożony z ich części (28h, 28j).
 const SKY_MIX_P = {
@@ -7,6 +7,7 @@ const SKY_MIX_P = {
   lod: { sL: "#D8F3FF", s: "#A5DCF5", sD: "#78BCE0", sDD: "#5A9DC6", b: "#FFFFFF", bD: "#DCEBF6", c: "#8FDDF9", cD: "#4FA8E6", cDD: "#2F7FC8", cL: "#F2FDFF" },
   cyk: { sL: "#A9E8CF", s: "#63CBA5", sD: "#43A783", sDD: "#318768", b: "#F4C74F", bD: "#D9A531", c: "#FFFFFF", cD: "#D6EFE6", cDD: "#A9D6C6", cL: "#FFFFFF" },
   swi: { sL: "#FFF3D6", s: "#FBDDA0", sD: "#E6BC72", sDD: "#C99A52", b: "#F4C74F", bD: "#D9A531", c: "#FFE48A", cD: "#F6B93A", cDD: "#DB9220", cL: "#FFFBE2" },
+  dal: { sL: "#FFFFFF", s: "#F4EDF6", sD: "#D9CBE3", sDD: "#B9A6CB", b: "#F4C74F", bD: "#D9A531", c: "#FFE48A", cD: "#F6B93A", cDD: "#DB9220", cL: "#FFFBE2" },
   mlo: { sL: "#F5B3A0", s: "#E5836F", sD: "#C76252", sDD: "#A44B40", b: "#F4C74F", bD: "#D9A531", c: "#FFE48A", cD: "#F6B93A", cDD: "#DB9220", cL: "#FFFBE2" },
 };
 const SKY_MIX_PH = [13, 15, 16, 17]; // wysokość filara wg poziomu
@@ -142,6 +143,43 @@ Object.assign(SKY_TW, {
     for (let i = 0; i < 8; i++) ctx.rotate(0.7854), skyEnPoly(ctx.fillStyle, [-1.3, -8, 0, -13 - lv, 1.3, -8]);
     ctx.restore();
     skyTwGem(0, cy, 4.6 + 0.3 * lv, 13 + lv, anim);
+  }),
+  // latarnia: biała wieżyczka w malinowe pasy, galeryjka, oszklona latarnia z kryształem i obracający się snop światła
+  dal: skyMixTw("dal", (y, lv, anim, charge, t, sd) => {
+    const g = 0.5 + 0.25 * Math.sin(2 * t + sd) + 0.4 * Math.max(anim, charge),
+      top = y - 15, // galeryjka
+      cy = top - 7.5, // światło
+      c = Math.cos(0.9 * t + sd),
+      wd = (yy) => 5 + (2 * (yy - top)) / 15; // połowa szerokości wieżyczki
+    // snop światła w obie strony, skraca się przy obrocie
+    for (const s of [-1, 1]) skyEnPoly(`rgba(255,236,150,${0.2 + 0.25 * g})`, [0, cy - 1.4, s * 27 * c, cy - 7, s * 27 * c, cy + 7, 0, cy + 1.4]);
+    const seg = (a, b, col, dark) => {
+      skyEnPoly(col, [-wd(a), a, wd(a), a, wd(b), b, -wd(b), b]);
+      skyEnPoly(dark, [wd(a) * 0.35, a, wd(a), a, wd(b), b, wd(b) * 0.35, b]);
+    };
+    for (let i = 0; i < 4; i++) seg(top + 3.75 * i, top + 3.75 * (i + 1), i % 2 ? "#FFFDF8" : "#E8588F", i % 2 ? "#E9DDEB" : "#C73F76");
+    ctx.fillStyle = "#5B4A9E";
+    rr(-1.7, y - 5.6, 3.4, 5.6, 1.7);
+    ctx.fill();
+    // latarnia
+    ctx.fillStyle = "#FFF6CF";
+    ctx.fillRect(-5, top - 13, 10, 13);
+    ctx.fillStyle = `rgba(255,214,94,${0.35 + 0.4 * g})`;
+    circ(0, cy, 9 + 3 * g);
+    skyTwGem(0, cy, 3.6, 10, anim);
+    ctx.fillStyle = "#6E57B8";
+    for (const x of [-5.4, 5.4]) ctx.fillRect(x - 0.8, top - 13, 1.6, 13);
+    // galeryjka i daszek z gwiazdką
+    ctx.fillStyle = "#D9A531";
+    rr(-9, top - 1, 18, 3.2, 1.6);
+    ctx.fill();
+    ctx.fillStyle = "#FFD45E";
+    rr(-9, top - 1.6, 18, 2.2, 1.1);
+    ctx.fill();
+    skyEnPoly("#5B4A9E", [-8.4, top - 12.5, 8.4, top - 12.5, 0, top - 23]);
+    skyEnPoly("#8468D2", [-8.4, top - 12.5, 1.5, top - 12.5, 0, top - 23]);
+    ctx.fillStyle = "#FFD45E";
+    tdStar(0, top - 24.5, 3.4);
   }),
   // wielki złoty młot z chmurką w głowicy, przy ładowaniu się unosi, po strzale opada
   mlo: skyMixTw("mlo", (y, lv, anim, charge, t, sd) => {

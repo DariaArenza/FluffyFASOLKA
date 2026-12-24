@@ -40,7 +40,8 @@ const TD_RULES_PAGES = [
   },
   // łączenie wież (24e): po trzy na stronie, z opisem i liczbami; dotknięcie wieży otwiera jej Dokładne dane
   { t: "Łączenie wież", mix: `Dwie sąsiednie wieże na tym samym poziomie połączysz za ${TD_MERGE}◆: dotknij jednej, wybierz „Połącz”, potem dotknij drugiej.`, ord: TD_MIXORD.slice(0, 3) },
-  { t: "Łączenie wież", mix: "Strzałka pokazuje zmianę od 1. do 4. poziomu. Dotknij wieży, aby zobaczyć liczby dla każdego poziomu i wszystkie jej moce.", ord: TD_MIXORD.slice(3) },
+  { t: "Łączenie wież", mix: "Strzałka pokazuje zmianę od 1. do 4. poziomu. Dotknij wieży, aby zobaczyć liczby dla każdego poziomu i wszystkie jej moce.", ord: TD_MIXORD.slice(3, 6) },
+  { t: "Łączenie: Daleki wzrok", mix: "Najpierw wykup altanie „Daleki wzrok” na 4. poziomie, a dopiero potem połącz ją z wieżą, która też ma 4. poziom. Powstanie inna, wyjątkowa wieża:", ord: TD_MIXORD.slice(6) },
   // strona stworów (rysunek z 28k, nazwa i krótki opis)
   {
     t: "Stwory",
@@ -99,13 +100,13 @@ const TD_RULES_PAGES = [
 // Najważniejsze liczby wieży k od 1. do 4. poziomu (pierwsza droga), np. „obrażenia 8→26 · co 0,5→0,38 s · zasięg 110→127”
 function tdRangeTxt(k) {
   const t = TD_TOWERS[k],
-    r = (key, f) => ((f = f || tdNum), `${f(t[key][0])}→${f(t[key][3])}`),
+    r = (key, f) => ((f = f || tdNum), t.only4 ? f(t[key][3]) : `${f(t[key][0])}→${f(t[key][3])}`),
     pc = (g) => (v) => Math.round(100 * g(v)),
     a = [];
   if (t.dmg[0]) a.push("obrażenia " + r("dmg"), `co ${r("rate")} s`);
   if (k === "wia") a.push(`spowalnia o ${r("slow", pc((v) => 1 - v))}%`);
   if (k === "alt") a.push(`przerwa krótsza o ${r("haste", pc((v) => v))}%`);
-  return [...a, "zasięg " + r("rng")].join(" · ");
+  return [...a, "zasięg " + r("rng", tdRngTxt)].join(" · ");
 }
 // Stwór w kubraczku z dywanika jako ikonka (30g)
 function tdRulesKub(t, x, y) {
