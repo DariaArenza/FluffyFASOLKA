@@ -136,5 +136,5 @@ Jeden wolny wiatr (`tpWiatr`) i małe wychylenia. Najwięcej rusza się woda, st
 - Przestrzeń w planach: dalekie jasne szczyty za horyzontem → góry → ozdoby przy drodze → duże krzewy i głazy na dole. Ta sama ozdoba w głębi jest mniejsza (ok. 0,75), z przodu większa (ok. 1).
 - Ozdoby mogą wystawać poza brzeg mapy (u góry szczyty i korony, u dołu krzewy i zwisające pędy) i lekko wchodzić na brzeg drogi (zgoda użytkowniczki 24.12.2026), ale nigdy na kręgi ani na środek drogi.
 - Krzewy na dole w 2–3 dużych kępach, nie w równym rządku.
-- Kałuże są przezroczyste (widać trawę i kamienie), jaśniejsze i bledsze niż niebieskie płyty wiatru, żeby się z nimi nie myliły; na drodze małe.
+- Kałuże są lekko przezroczyste (krycie na trawie ok. 0,8, na drodze ok. 0,65), jaśniejsze i bledsze niż niebieskie płyty wiatru, żeby się z nimi nie myliły; na drodze małe.
 - Woda ma mieć źródło w głębi: cienka w oddali, szersza z przodu, wtopiona w zbocze (pasek „naklejony” na skale odrzucony).

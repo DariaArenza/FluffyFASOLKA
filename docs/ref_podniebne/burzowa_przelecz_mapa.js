@@ -224,9 +224,9 @@ function buZwis() {
 function buKaluza(x, y, q, n, d, zl) {
   const obrys = (k, oy) => { ctx.beginPath(); const P = []; for (let i = 0; i < 10; i++) { const a = i * 0.6283, m = q * k * (1 + 0.17 * Math.sin(2 * a + n * 1.9) + 0.1 * Math.sin(3 * a + n * 3.1)); P.push([x + m * Math.cos(a), y + oy + 0.42 * m * Math.sin(a)]); } const M = (i) => [(P[i % 10][0] + P[(i + 1) % 10][0]) / 2, (P[i % 10][1] + P[(i + 1) % 10][1]) / 2]; ctx.moveTo(...M(0)); for (let i = 1; i <= 10; i++) ctx.quadraticCurveTo(...P[i % 10], ...M(i)); ctx.closePath(); };
   ctx.fillStyle = d ? "rgba(84,78,140,.22)" : "rgba(20,70,96,.24)"; obrys(1.07, -0.6); ctx.fill(); // mokry brzeg
-  const g = ctx.createLinearGradient(0, y - q * 0.45, 0, y + q * 0.45); g.addColorStop(0, d ? "rgba(92,108,190,.46)" : "rgba(84,136,232,.55)"); g.addColorStop(1, d ? "rgba(168,196,246,.36)" : "rgba(190,226,255,.55)"); ctx.fillStyle = g; obrys(1, 0); ctx.fill();
+  const g = ctx.createLinearGradient(0, y - q * 0.45, 0, y + q * 0.45); g.addColorStop(0, d ? "rgba(104,128,212,.68)" : "rgba(84,136,232,.8)"); g.addColorStop(1, d ? "rgba(178,204,248,.62)" : "rgba(176,214,252,.8)"); ctx.fillStyle = g; obrys(1, 0); ctx.fill();
   ctx.save(); ctx.clip();
-  ctx.fillStyle = "rgba(226,234,255,.3)"; for (const [a, b, k] of [[-0.42, 0.1, 0.3], [-0.12, 0.02, 0.36], [0.2, 0.12, 0.26]]) ell(x + a * q, y + b * q, k * q, k * q * 0.36); // odbita chmura
+  ctx.fillStyle = "rgba(232,240,255,.42)"; for (const [a, b, k] of [[-0.42, 0.1, 0.3], [-0.12, 0.02, 0.36], [0.2, 0.12, 0.26]]) ell(x + a * q, y + b * q, k * q, k * q * 0.36); // odbita chmura
   if (zl) { ctx.fillStyle = "rgba(255,222,130,.55)"; ell(x + 0.42 * q, y - 0.08 * q, q * 0.2, q * 0.12); ctx.fillStyle = "rgba(255,246,206,.8)"; ell(x + 0.42 * q, y - 0.08 * q, q * 0.09, q * 0.05); }
   ctx.restore();
   ctx.strokeStyle = "rgba(255,255,255,.6)"; ctx.lineWidth = 1.1; ctx.lineCap = "round"; ctx.beginPath(); ctx.ellipse(x, y, q * 0.86, q * 0.33, 0, 0.5, 1.5); ctx.stroke();
