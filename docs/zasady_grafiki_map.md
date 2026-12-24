@@ -133,3 +133,4 @@ Jeden wolny wiatr (`tpWiatr`) i małe wychylenia. Najwięcej rusza się woda, st
 - Bryła powstaje z policzonej wysokości i światła z lewej (`buBryla` w `docs/ref_podniebne/burzowa_przelecz_mapa.js`), trawa wchodzi na podnóże, szczyt zostaje skalny.
 - Brama i kryształ bez niebieskich zawijasów.
 - Drzewo wygięte wiatrem („boskie, daje świetną immersję”) zostaje bez zmian i ma się ruszać na wietrze.
+- Przestrzeń w planach: dalekie jasne szczyty za horyzontem → góry → ozdoby przy drodze → duże krzewy i głazy na dole. Ta sama ozdoba w głębi jest mniejsza (ok. 0,75), z przodu większa (ok. 1).

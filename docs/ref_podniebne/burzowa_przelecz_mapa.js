@@ -148,7 +148,7 @@ const buKopa = (x, z, cx, cz, rx, rz, H, sd, f = 1) => {
 };
 const BU_BRYLY = [
   { x0: -42, x1: 350, z0: 20, z1: 222, h: (x, z) => { // lewa góra: szczyt, ramię w prawo, niższa kopa z wodospadem
-    let h = buKopa(x, z, 140, 84, 142, 46, 106, 0.6); h = buSmax(h, buKopa(x, z, 16, 112, 100, 58, 66, 2.1), 16); h = buSmax(h, buKopa(x, z, 246, 62, 88, 26, 34, 4.2, 0.6), 10); return buSmax(h, buKopa(x, z, 6, 172, 54, 36, 66, 5.2, 0.6), 9); } },
+    let h = buKopa(x, z, 140, 84, 142, 46, 106, 0.6); h = buSmax(h, buKopa(x, z, 16, 112, 100, 58, 66, 2.1), 16); h = buSmax(h, buKopa(x, z, 246, 62, 88, 26, 34, 4.2, 0.6), 10); return buSmax(h, buKopa(x, z, 2, 172, 50, 36, 66, 5.2, 0.6), 9); } },
   { x0: 632, x1: 1002, z0: 16, z1: 268, h: (x, z) => { // prawa góra, z niej wyrasta półka latarni
     let h = buKopa(x, z, 934, 104, 150, 62, 112, 3.3); h = buSmax(h, buKopa(x, z, 772, 66, 110, 30, 50, 1.2, 0.7), 14);
     const kr = 246 - 0.0052 * (x - 888) ** 2 + 2.4 * Math.sin(x * 0.09) + 1.4 * Math.sin(x * 0.21), b = Math.min(kr - z, (x - 822 - 2 * Math.sin(z * 0.12)) * 1.1, z - 84), t = Math.max(0, Math.min(1, b / 13)); // odległość od brzegu półki
@@ -185,10 +185,21 @@ function buBryla(n) {
 const buBrylaRys = (n) => { const b = buBryla(n); ctx.drawImage(b.C, b.x, b.y, b.w, b.h); };
 // zaokrąglony kamień w barwie gór
 const buKamien = (x, y, q) => { ctx.fillStyle = TS.sh; ell(x + q * 0.35, y + q * 0.45, q * 1.25, q * 0.55); ctx.fillStyle = "#5D66A6"; ctx.beginPath(); ctx.moveTo(x - q, y + q * 0.35); ctx.bezierCurveTo(x - q * 1.05, y - q * 0.4, x - q * 0.4, y - q * 0.85, x + q * 0.15, y - q * 0.75); ctx.bezierCurveTo(x + q * 0.85, y - q * 0.62, x + q * 1.1, y, x + q * 0.95, y + q * 0.38); ctx.quadraticCurveTo(x, y + q * 0.75, x - q, y + q * 0.35); ctx.fill(); ctx.fillStyle = "#838CC6"; ctx.beginPath(); ctx.moveTo(x - q * 0.92, y + q * 0.2); ctx.bezierCurveTo(x - q * 0.95, y - q * 0.4, x - q * 0.35, y - q * 0.8, x + q * 0.15, y - q * 0.72); ctx.quadraticCurveTo(x + q * 0.1, y - q * 0.1, x - q * 0.15, y + q * 0.45); ctx.quadraticCurveTo(x - q * 0.6, y + q * 0.45, x - q * 0.92, y + q * 0.2); ctx.fill(); ctx.fillStyle = "#AEB6E2"; ell(x - q * 0.32, y - q * 0.42, q * 0.34, q * 0.17, -0.4); };
+// dalekie szczyty za horyzontem: im dalej, tym jaśniejsze i niższe, u dołu giną we mgle
+function buDal() {
+  // widać je tylko nad linią horyzontu
+  ctx.save(); ctx.beginPath(); ctx.moveTo(165, -60); ctx.lineTo(165, 13); for (const [x, y] of [[300, 7.6], [340, 7.2], [400, 8.2], [460, 10], [560, 12], [660, 12], [760, 11], [840, 11]]) ctx.lineTo(x, y); ctx.lineTo(840, -60); ctx.clip();
+  for (const [c, m, P] of [["150,162,224", "188,200,244", [[318, -14, 70], [404, -24, 76], [206, -20, 84], [684, -27, 92], [770, -12, 60]]], ["118,130,200", "170,184,236", [[320, -7, 54], [448, -10, 60], [630, -9, 62], [728, -12, 60]]]]) for (const [x, y, w] of P) {
+    const kszt = (a) => { ctx.beginPath(); ctx.moveTo(x - w, 20); ctx.bezierCurveTo(x - w * 0.55, 16, x - w * 0.34, y + 6, x - w * 0.08, y); ctx.quadraticCurveTo(x, y - 3, x + w * 0.1, y + 2); if (a) { ctx.bezierCurveTo(x + w * 0.02, y + 16, x + w * 0.16, y + 20, x + w * 0.02, 20); } else { ctx.bezierCurveTo(x + w * 0.36, y + 10, x + w * 0.5, 15, x + w, 20); } ctx.closePath(); };
+    for (const [a, k] of [[0, c], [1, m]]) { const g = ctx.createLinearGradient(0, y, 0, 18); g.addColorStop(0, `rgba(${k},${a ? 0.75 : 1})`); g.addColorStop(0.55, `rgba(${k},${a ? 0.5 : 0.8})`); g.addColorStop(1, `rgba(${k},0)`); ctx.fillStyle = g; kszt(a); ctx.fill(); }
+  }
+  ctx.restore();
+}
 const BU_GORY = [
-  () => { ctx.fillStyle = TS.sh; ctx.beginPath(); ctx.ellipse(136, 124, 80, 8, -0.04, 0, 7); ctx.fill(); ell(24, 205, 52, 8); buBrylaRys(0); for (const a of [[196, 128, 7], [209, 122, 4.6]]) buKamien(...a); },
+  () => { buDal(); ctx.fillStyle = TS.sh; ctx.beginPath(); ctx.ellipse(136, 124, 80, 8, -0.04, 0, 7); ctx.fill(); ell(24, 205, 52, 8); buBrylaRys(0); for (const a of [[196, 128, 7], [209, 122, 4.6]]) buKamien(...a); },
   () => { ctx.fillStyle = TS.sh; ctx.beginPath(); ctx.ellipse(760, 90, 50, 5, 0.1, 0, 7); ctx.fill(); ctx.beginPath(); ctx.ellipse(906, 240, 92, 20, 0.05, 0, 7); ctx.fill(); buBrylaRys(1); for (const a of [[690, 84, 5], [806, 142, 6.4], [817, 148, 4.4], [832, 236, 6.4], [843, 243, 5], [946, 246, 6]]) buKamien(...a); },
-  () => { for (const a of [[-9, 1, 9], [11, 0, 12], [2, 6, 7], [-20, 7, 5.4], [25, 7, 5]]) buKamien(...a); }, // małe echo skał
+  () => { for (const a of [[-30, -10, 13], [22, -8, 15], [-6, -2, 20], [-26, 7, 9], [20, 8, 10], [42, 4, 7]]) buKamien(...a); }, // głazy na dole
+  () => { for (const a of [[-9, 1, 9], [11, 0, 12], [2, 6, 7], [-20, 7, 5.4], [25, 7, 5]]) buKamien(...a); }, // głazy na pierwszym planie, prawy dół
 ];
 function buGory(v) { BU_GORY[v](); }
 // strumyk deszczówki: spada ze skał, biegnie przy brzegu i wpada do kałuży – jeden kształt, barwa po barwie
@@ -347,11 +358,11 @@ const TP_BU = {
     [[985, 520, 70], [920, 545, 40]],
   ],
   laki: [
-    [[64, 180, 50], [112, 184, 42], [20, 190, 40], [92, 150, 56]], // skalne okno
+    [[84, 180, 34], [126, 182, 32], [108, 164, 40]], // skalne okno
     [[80, 504, 56], [36, 490, 46], [130, 516, 40], [170, 522, 28]], // łapacz piorunów i pień
     [[880, 526, 42], [924, 526, 40], [838, 532, 24]], // parasol
     [[462, 92, 26], [490, 90, 18], [434, 94, 16]], // drzewo
-    [[634, 292, 26], [660, 294, 18], [608, 295, 16]], // małe skałki
+    [[634, 292, 26], [660, 294, 18], [608, 295, 16]], // parasol
   ],
   big: [
     // 1. góra: dwie skalne granie, między nimi przełęcz z widokiem na burzę
@@ -360,19 +371,19 @@ const TP_BU = {
     ["krz", 960, 172, 0.8, 0], ["krz", 838, 186, 0.45, 1], ["buLatarnia", 884, 198, 1.1], ["krz", 948, 214, 0.62, 1], ["ozPiwonie", 926, 219, 0.85, 1], ["krz", 842, 211, 0.36, 2], ["buSchodki", 0, 0, 1],
     ["krz", 842, 250, 0.5, 1], ["krz", 934, 256, 0.66, 0], ["krz", 962, 262, 0.7, 2], ["krz", 914, 262, 0.36, 2],
     // 3. lewa góra: skalne okno z dzwonkami, z boku strumyk deszczówki spływa do kałuży
-    ["krz", 160, 124, 0.5, 1], ["krz", 92, 160, 0.66, 0], ["buOkno", 94, 186, 1], ["buStrumyk", 0, 0, 1], ["krz", 40, 206, 0.6, 1], ["ozPiwonie", 54, 212, 0.85, 0], ["krz", 146, 198, 0.46, 2], ["krz", 118, 392, 0.4, 2], ["krz", 14, 376, 0.7, 1],
+    ["buOkno", 109, 180, 0.8], ["buStrumyk", 0, 0, 1], ["krz", 148, 189, 0.4, 2], ["krz", 118, 392, 0.4, 2], ["krz", 14, 376, 0.7, 1],
     // 4. lewy dół: łapacz piorunów i rozłupany pień
-    ["krz", 0, 434, 1.2, 0], ["krz", 0, 486, 1.4, 0], ["buLapacz", 78, 506, 1.04], ["krz", 22, 524, 1, 1], ["krz", 54, 533, 0.55, 2], ["buPien", 164, 520, 0.92], ["krz", 122, 533, 0.5, 2], ["krz", 206, 535, 0.5, 1],
-    // 5. prawy dół: wywinięty parasol z chmurką
-    ["krz", 970, 506, 1.1, 0], ["buParasol", 890, 531, 0.7], ["krz", 956, 534, 0.8, 1], ["krz", 838, 535, 0.46, 2],
+    ["krz", 0, 434, 1.2, 0], ["krz", 0, 486, 1.4, 0], ["buLapacz", 78, 506, 1.04], ["krz", 22, 524, 1, 1], ["krz", 54, 533, 0.55, 2], ["buPien", 166, 524, 1.06], ["krz", 122, 533, 0.5, 2], ["krz", 206, 535, 0.5, 1],
+    // 5. prawy dół: duże głazy i krzewy na pierwszym planie
+    ["krz", 974, 506, 1.3, 0], ["buGory", 896, 528, 1.25, 2], ["krz", 958, 538, 1.15, 1], ["krz", 846, 538, 0.7, 2],
     // 6. przełęcz: wielkie drzewo wygięte przez wiatr
     ["krz", 366, 52, 0.55, 0], ["krz", 398, 56, 0.4, 1], ["buDrzewo", 456, 96, 1.3], ["krz", 432, 101, 0.4, 2], ["krz", 600, 50, 0.5, 0], ["krz", 628, 54, 0.38, 1],
-    // 7. środek: małe echo skał; dół: niska zieleń
-    ["buGory", 632, 288, 1, 2], ["krz", 660, 300, 0.34, 2],
-    ["krz", 330, 534, 0.7, 0], ["krz", 368, 537, 0.45, 2], ["buGory", 556, 520, 0.8, 2], ["krz", 584, 534, 0.42, 1], ["krz", 760, 536, 0.5, 1],
+    // 7. środek: parasol z chmurką; dół: niska zieleń
+    ["buParasol", 628, 303, 0.74], ["krz", 662, 308, 0.4, 2], ["krz", 594, 306, 0.34, 1],
+    ["krz", 322, 540, 1.05, 0], ["krz", 372, 541, 0.7, 2], ["buGory", 556, 522, 1, 3], ["krz", 594, 540, 0.66, 1], ["krz", 770, 541, 0.85, 1],
     // rękawy przy płytach wiatru, słoje przy bazie
-    ["buRekaw", 706, 84, 0.92], ["buRekaw", 556, 318, 0.86], ["buRekaw", 700, 536, 0.9],
-    ["buSloik", 394, 250, 0.74], ["buSloik", 402, 366, 0.8],
+    ["buRekaw", 706, 84, 0.76], ["buRekaw", 556, 318, 0.88], ["buRekaw", 700, 538, 1.02],
+    ["buSloik", 394, 250, 0.7], ["buSloik", 402, 366, 0.86],
   ],
   small: [[640, 178, 7, 1], [450, 520, 7, 1], [330, 410, 7, 1]],
   stones: [],
