@@ -46,6 +46,13 @@ Budynek musi wyglądać na budynek (drzwi wyższe od stwora), kwiat na kwiat. Oz
 - Każda bryła ma 3–4 tony: jasny bok z lewej, środek, cień z prawej, jasna krawędź u góry. Bez konturów, ostre kształty.
 - Bogactwo z warstw i drobnych elementów, a nie z wielu różnych kolorów. Bez kolczastych sylwetek, kulek zamiast liści i idealnie równych rządków; wielkości powtarzanych elementów się zmieniają.
 
+## 6a. Różnorodność (24.12.2026, słowa użytkowniczki: „nie chcę, żeby zawsze wszystko było takie samo”)
+- Ozdoby mają być dobrze zrobione, skomplikowane, dopracowane i proporcjonalne (rozmiary – punkt 3, budowa – punkt 6).
+- Nowa mapa nie powtarza ozdób z poprzednich bez zmian. Wspólne rzeczy (kaskada, drzewo, płotek, latarenki, krzewy) dostają na niej własną wersję pasującą do tematu.
+- Na jednej mapie też nic nie jest wszędzie takie samo: woda w różnych miejscach ma inny kolor i charakter, a powtarzane postacie różnią się barwą, pozą i wielkością.
+- Paleta: jedna główna barwa ziemi i co najmniej jedna druga rodzina barw (np. mapa 3 – lawenda i mięta), do tego drobne akcenty.
+- Bez zmian zostaje to, co gracz musi rozpoznać: kremowa droga, kształt kręgów i znaczenie nawierzchni (punkt 8).
+
 ## 7. Kolor
 - Ziemia i rośliny z jednej rodziny barw. Każda mapa ma swój styl w `TP_ST`: 1 – ciepła zieleń pierwotnej mapy 1 z błękitnym niebem i fioletową skałą (`laka`), 2 – mięta z niebieskofioletowym (`mieta`). Lawenda (`lawenda`) czeka na inną mapę. Gdy mapa ma starszą wersję, nowa zachowuje jej barwy trawy i nieba.
 - Budowle kremowe jak droga, dachy i kwiaty w jednym kolorze akcentu (mapa 1 – brzoskwinia, mapa 2 – róż).
@@ -64,4 +71,5 @@ Jeden wolny wiatr (`tpWiatr`) i małe wychylenia. Najwięcej rusza się woda, st
 - [ ] nic nie wystaje za brzeg, nie wisi, nie wchodzi na drogę ani krąg
 - [ ] duże ozdoby mają trzy plany i zasłoniętą część podstawy
 - [ ] kolor kręgów nie powtarza się na trawie
+- [ ] żadna duża ozdoba ani woda nie jest kopią z innej mapy; na tej mapie nic nie powtarza się identycznie
 - [ ] fale działają na każdej trasie, inne mapy bez zmian, płynność w normie
