@@ -102,6 +102,8 @@ function tdStart(levelIndex) {
     fog: [], // kłębki mgiełki ślimaka
     seeds: [], // spadające nasionka królowej
     back: [], // pokonane iskierki, które wrócą
+    welna: [], // lecące kłębki Kota Kłębusia
+    welN: 0, // ile razy w tej grze oplątał wieżę (podpowiedź na początku)
     inf: false, // gra bez końca po wygranej mapie (tdInfGo, 25b)
     bossIn: null, // wejście bossa: cień i wstążka (29f)
     queue: [],
@@ -195,7 +197,7 @@ function tdSpawn(type, mul) {
     // pełny boss wchodzi z cieniem i wstążką (29f), słabsi – tylko z napisem
     if (!e.gm) TD.bossIn = { t: 0, k: type };
     else tdMsg("Nadlatuje " + def.n + "!", 3);
-    tdSfx(type === "boss" ? "boss" : "boss2");
+    tdSfx(type === "boss" ? "boss" : type === "kot" ? "boss3" : "boss2");
   }
 }
 // Mały stwór z innego stwora (latawce z balonika, siewki z nasionek, wracająca iskierka): na trasie route w miejscu d
@@ -243,6 +245,7 @@ function tdFoeNew(type, mul) {
       jmp: 0, // ile s jeszcze trwa skok
       fogCd: 0,
       seedCd: def.seed ? def.seed[0] * 0.6 : 0,
+      welCd: def.weln ? def.weln[0] * 0.6 : 0,
       off: type === "lat" ? (Math.random() - 0.5) * 10 : 0, // stado nie leci gęsiego
     };
   tdPosAt(e);
@@ -414,6 +417,17 @@ function tdUpdEnemies(dt) {
       e.mist = def.mist[1];
       tdSfx("mist");
     }
+    // Kot Kłębuś co kilka sekund rzuca kłębkiem w najcenniejszą wieżę w zasięgu; bez celu czeka z rzutem
+    if (def.weln && awake && (e.welCd -= dt) < 1) {
+      const w = tdWelCel(e, def.weln[1]);
+      if (!w) e.welCd = 1;
+      else if (e.welCd <= 0) {
+        e.welCd = def.weln[0];
+        const [x, y] = weKotLapa(e);
+        TD.welna.push({ w, x, y, t: 0, max: 0.7, s: def.weln[2] });
+        tdSfx("wel");
+      }
+    }
     // Burzowy wieloryb co kilka sekund grzmi i ogłusza pobliskie wieże
     if (def.stun && awake && (e.stunCd -= dt) <= 0) {
       e.stunCd = def.stun[0];
@@ -437,8 +451,31 @@ function tdUpdEnemies(dt) {
   tdUpdMore(dt);
   TD.enemies = TD.enemies.filter((e) => e.hp > 0);
 }
-// Mgiełka ślimaka, nasionka królowej i wracające iskierki
+// ---------- włóczka Kota Kłębusia ----------
+// w.wel – ile s wieża jest jeszcze oplątana (nie strzela, altana nie wzmacnia); dotknięcie wieży (27) rozplątuje ją od razu
+function tdWelCel(e, r) {
+  let best = null;
+  for (const w of TD.towers) if (!(w.wel > 0) && !TD.welna.some((q) => q.w === w) && Math.hypot(w.x - e.x, w.y - e.y) < r && (!best || w.spent > best.spent)) best = w;
+  return best;
+}
+function tdUpdWelna(dt) {
+  for (const q of TD.welna) {
+    if ((q.t += dt) < q.max || !TD.towers.includes(q.w)) continue;
+    q.w.wel = q.w.welMax = q.s;
+    tdSfx("wel1");
+    if (TD.welN++ < 2) tdMsg("Dotknij oplątanej wieży, aby ją rozplątać!", 3);
+  }
+  TD.welna = TD.welna.filter((q) => q.t < q.max && TD.towers.includes(q.w));
+}
+function tdUntie(w) {
+  w.wel = 0;
+  w.cd = Math.min(w.cd, 0.1);
+  TD.rings.push({ k: "wel", x: w.x, y: w.y - 18 * tdTopK(), t: 0, max: 0.6 });
+  tdSfx("wel0");
+}
+// Mgiełka ślimaka, nasionka królowej, kłębki kota i wracające iskierki
 function tdUpdMore(dt) {
+  tdUpdWelna(dt);
   for (const f of TD.fog) f.t += dt;
   TD.fog = TD.fog.filter((f) => f.t < f.max);
   if (TD.fog.length)
@@ -523,6 +560,10 @@ function tdSim(dt) {
       w.stun -= dt;
       continue;
     }
+    if (w.wel > 0) {
+      w.wel -= dt;
+      continue;
+    }
     if (TD_TOWERS[w.k].aura) continue; // altana nie strzela
     if ((w.cd -= dt) <= 0) w.cd = tdFire(w) ? tdStat(w, "rate") * (w.bC || 1) * tdSenK(tdSen(w.x, w.y)) : 0.05;
   }
@@ -542,7 +583,8 @@ function tdSim(dt) {
   TD.joy = 1;
   TD.shine = 1; // kryształ w bazie rozbłyska (tdSkyBase, 28d)
   TD.wave === TD.vdW && tdVendCome(); // w tej przerwie podpływa borsuk (56)
-  for (const w of TD.towers) w.stun = 0;
+  TD.welna = [];
+  for (const w of TD.towers) w.stun = w.wel = 0;
   tdMsg(`Fala pokonana! +${bonus} monet` + ", " + (enGot ? "+1 energii" : `energia pełna (${TD_EN_MAX}◆)`), 2.6);
   tdSfx("clear");
 }

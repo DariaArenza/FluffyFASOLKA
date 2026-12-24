@@ -1,5 +1,5 @@
-// 30h_welna_kot.js — Little Bean Defense, mapa 3 „Wełniana Dolina”: rysunek bossa Kot Kłębuś (SKY_EN.kot).
-// PROPOZYCJA DO OCENY – plik nie jest jeszcze podłączony w index.html ani w sw.js.
+// 30h_welna_kot.js — Little Bean Defense, mapa 3 „Wełniana Dolina”: boss Kot Kłębuś (SKY_EN.kot).
+// Tu też: włóczka na wieży (weOplot, woła tdTower w 26b), lecące kłębki i znak dotknięcia (weWelna, 26c), rozplątanie i znikanie. Działanie – 25 (tdWelCel, tdUpdWelna, tdUntie).
 // Ciemny śliwkowy kot jedzie w prawo na wielkim złotym kłębku (barwy, których nie ma na mapie, żeby boss się odcinał), który toczy się pod nim.
 // e.welCd – sekundy do rzutu; w ostatniej sekundzie kot podnosi łapkę z małym świecącym kłębkiem i szerzej otwiera oczy.
 const WE_KOT = { dd: "#2A1B3D", d: "#33224A", s: "#513A6E", p: "#7A5C9C", k: "#FFF6E8", kd: "#E3CDD6", r: "#FF8FA3", o: "#B9F2A0" }; // p – prążki, o – oczy
@@ -52,8 +52,8 @@ SKY_EN.kot = (e) => {
     go = e.welCd !== undefined && e.welCd < 1 ? 1 - Math.max(0, e.welCd) : 0,
     lin = (c, w, f) => { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); f(); ctx.stroke(); };
   ctx.save();
-  ctx.translate(0, 17);
-  ctx.scale(WE_KOT_K, WE_KOT_K);
+  ctx.translate(0, e.icon ? 23 : 17);
+  if (!e.icon) ctx.scale(WE_KOT_K, WE_KOT_K); // na obrazkach w okienkach zwykły rozmiar
   ctx.translate(0, -17);
   ctx.lineCap = ctx.lineJoin = "round";
   // nitka ciągnie się za kłębkiem
@@ -74,7 +74,7 @@ SKY_EN.kot = (e) => {
   skyEl(K.k, -9, -18, 4.2, 5.6, 0.5);
   ctx.restore();
   // wielki kłębek toczy się w prawo
-  weMotek(0, 2, 15, N, 0.8 * t);
+  weMotek(0, 2, 15, N, (e.d || 0) / (15 * WE_KOT_K * 1.15)); // tyle obrotu, ile przebytej drogi
   ctx.translate(0, bu);
   // tułów leży na kłębku
   const tul = (c, d) => {
@@ -114,11 +114,11 @@ SKY_EN.kot = (e) => {
   if (!go) lapa(15, -1.6, -0.35);
   // przed rzutem: podniesiona łapka z małym kłębkiem
   if (go) {
-    const x = 28, y = -17 - 9 * go;
+    const q = Math.min(1, 3 * go), x = 16 + 12 * q, y = -6 - 11 * q - 9 * go;
     ctx.fillStyle = `rgba(255,250,220,${0.75 * go})`;
     circ(x + 1, y - 5, 9.6 + (CALM ? 0 : 0.6 * Math.sin(12 * T)));
-    lin(K.d, 7.6, () => { ctx.moveTo(9, -7); ctx.quadraticCurveTo(29, -6, x, y + 5); });
-    lin(K.s, 6.8, () => { ctx.moveTo(9, -7.8); ctx.quadraticCurveTo(28.6, -6.6, x - 0.3, y + 4.6); });
+    lin(K.d, 7.6, () => { ctx.moveTo(9, -7); ctx.quadraticCurveTo(17 + 12 * q, -6, x, y + 5); });
+    lin(K.s, 6.8, () => { ctx.moveTo(9, -7.8); ctx.quadraticCurveTo(16.6 + 12 * q, -6.6, x - 0.3, y + 4.6); });
     weMotek(x + 1, y - 5, 6.2, N, 0.6);
     skyEl(K.kd, x, y + 2, 4.2, 3.2);
     skyEl(K.k, x - 0.2, y + 1.5, 4, 3);
@@ -171,4 +171,88 @@ SKY_EN.kot = (e) => {
   for (const m of [-1, 1]) for (const q of [0, 1]) lin("#FFFFFF", 0.7, () => { ctx.moveTo(m * 11.6 + 0.4, 5.6 + 1.8 * q); ctx.lineTo(m * 16.4 + 0.4, 5 + 2.8 * q); });
   ctx.restore();
   ctx.restore();
+};
+// podniesiona łapka kota na mapie – stąd leci kłębek
+function weKotLapa(e) {
+  const k = tdEnK("kot") * (e.sm || 1), l = tdLift("kot");
+  return [e.x + (e.dir < 0 ? -1 : 1) * 29 * WE_KOT_K * k, e.y + l + k * (17 + WE_KOT_K * (-31 - 17) - l)];
+}
+// ---------- włóczka na wieży ----------
+// zwoje wokół wieży (rysowane na niej) i kółko odliczania u podstawy; na początku oplatają ją od dołu
+function weOplot(w) {
+  const { x, y } = w, N = WE_NIT, il = CALM ? 1 : Math.min(1, (w.welMax - w.wel) / 0.3), n = 7;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.beginPath();
+  ctx.rect(-30, 6 - 50 * il, 60, 50);
+  ctx.clip();
+  for (let i = 0; i < n; i++) {
+    const v = -1 - 5.4 * i, r = 11.6 - 0.5 * i + (i % 2), h = (i % 2 ? -1 : 1) * 3.4;
+    for (const [c, l, o] of [[N.dd, 4.2, 0.6], [N.s, 3, 0], [N.l, 0.9, -0.6]])
+      ozLinia(c, l, () => { ctx.moveTo(-r, v - h + o); ctx.bezierCurveTo(-r * 0.7, v + 4.6 - h * 0.4 + o, r * 0.7, v + 4.6 + h * 0.4 + o, r, v + h + o); });
+  }
+  ctx.restore();
+  // luźny koniec nitki
+  for (const [c, l] of [[N.dd, 3], [N.s, 1.9]]) ozLinia(c, l, () => { ctx.moveTo(x + 12, y - 2); ctx.bezierCurveTo(x + 22, y - 4, x + 16, y + 8, x + 26, y + 6); });
+  ozLinia("rgba(255,255,255,.6)", 3, () => ctx.arc(x, y + 6, 16, 0, 6.283));
+  ozLinia(N.d, 3, () => ctx.arc(x, y + 6, 16, -1.57, -1.57 + 6.283 * Math.max(0, w.wel / w.welMax)));
+}
+// nad stworami i wieżami: kłębek w locie z ciągnącą się nitką oraz znak „dotknij”
+function weWelna() {
+  const N = WE_NIT;
+  for (const q of TD.welna) {
+    const x1 = q.w.x, y1 = q.w.y - 20 * tdTopK(),
+      P = (p) => [q.x + (x1 - q.x) * p, q.y + (y1 - q.y) * p - 34 * Math.sin(Math.PI * p)],
+      p = Math.min(1, q.t / q.max), [x, y] = P(p);
+    for (const [c, l] of [[N.dd, 3], [N.s, 1.8]]) ozLinia(c, l, () => { for (let i = 0; i <= 8; i++) ctx.lineTo(...P(Math.max(0, p - 0.4) + (Math.min(0.4, p) * i) / 8)); });
+    weMotek(x, y, 9.5, N, 9 * p);
+  }
+  for (const w of TD.towers) {
+    if (!(w.wel > 0)) continue;
+    const b = CALM ? 0 : 2.4 * Math.abs(Math.sin(4 * T)), x = w.x, y = w.y - 50 * tdTopK() - b;
+    ctx.fillStyle = "rgba(60,40,120,.28)";
+    circ(x, y + 1.8, 13);
+    skyEnPoly("#FFFFFF", [x - 5, y + 10, x + 5, y + 10, x, y + 17]);
+    ctx.fillStyle = "#FFFFFF";
+    circ(x, y, 13);
+    ctx.fillStyle = "#D94F86";
+    circ(x, y, 11);
+    // dłoń z palcem w dół
+    ctx.fillStyle = "#FFFFFF";
+    rr(x - 5.2, y - 7, 10.4, 8, 3.4);
+    ctx.fill();
+    rr(x - 5, y - 3, 3.6, 10.6, 1.8);
+    ctx.fill();
+    for (const i of [0, 1]) rr(x - 1 + 3.1 * i, y - 2, 2.9, 5.2, 1.45), ctx.fill();
+  }
+}
+// rozplątana: zwoje rozskakują się na boki
+SKY_RING.wel = (g, p) => {
+  const o = popOut(p);
+  ctx.save();
+  ctx.translate(g.x, g.y);
+  ctx.globalAlpha = Math.min(1, 2 * (1 - p));
+  for (let i = 0; i < (CALM ? 0 : 6); i++) {
+    const a = i * 1.047 + 0.3, d = 10 + 24 * o;
+    ctx.save();
+    ctx.translate(Math.cos(a) * d, Math.sin(a) * d * 0.8 + 10 * p * p);
+    ctx.rotate(a + 3 * p);
+    for (const [c, l] of [[WE_NIT.dd, 3], [WE_NIT.s, 1.9]]) ozLinia(c, l, () => { ctx.moveTo(-7, 0); ctx.quadraticCurveTo(-3, -7, 0, 0); ctx.quadraticCurveTo(3, 7, 7, 0); });
+    ctx.restore();
+  }
+  ctx.restore();
+};
+// znikanie: kłębek rozwija się w długie nitki, wokół obłoczki i małe kłębki
+POP_MAX.kot = 1.4;
+SKY_POP.kot = (p, o, a) => {
+  ctx.globalAlpha = Math.min(1, 1.6 * a);
+  skyEnPuff(0, -18 - 8 * o, 26 + 10 * o, "#FFFFFF", "#D8CFF2");
+  for (const m of [-1, 1]) {
+    skyEnPuff(m * (22 + 12 * o), -4 - 6 * o, 14, "#FFFFFF", "#D8CFF2");
+    for (const [c, l] of [[WE_NIT.dd, 4], [WE_NIT.s, 2.6]]) ozLinia(c, l, () => { for (let i = 0; i <= 24; i++) ctx.lineTo(m * i * 2.7 * o, 14 - 7 * Math.sin(i * 0.8 - 5 * p) * (1 - i / 34)); });
+  }
+  for (let i = 0; i < 7; i++) {
+    const b = -0.2 - i * 0.46, d = 18 + 34 * o;
+    weMotek(Math.cos(b) * d, -14 + Math.sin(b) * d + 40 * p * p, 5.4 - (i % 3), WE_NIT, i + 5 * p);
+  }
 };

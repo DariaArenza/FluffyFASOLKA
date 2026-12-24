@@ -84,6 +84,7 @@ const TD_RULES_PAGES = [
             ["✿", "Wiatraczek i altana nie strzelają, więc na sennym kręgu nic nie tracą."],
             [(x, y) => tdRulesKub("chm", x, y), `Dywanik z włóczki przed bazą: stwór dostaje kubraczek, który pochłania obrażenia równe ${tdPct(TD_KUB)} jego zdrowia (u bossa ${tdPct(TD_KUB_BOSS)}).`],
             ["1×", "Każdy stwór dostaje kubraczek tylko raz. Zwisająca nitka znaczy, że zostało go mniej niż połowa."],
+            [(x, y) => tdFoeIcon("kot", x, y + 2, 0.42), "Boss Kot Kłębuś rzuca kłębkiem w wieżę. Oplątana nie działa – dotknij jej, aby ją rozplątać."],
           ],
         },
       ]

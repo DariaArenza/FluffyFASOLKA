@@ -30,6 +30,7 @@ module.exports = OPT=>{ window.OPT=OPT;
      while(TD.mode==='build'){ buy(); mix(); buy(); if(o.sw==='B'&&!TD.sw)tdSwitch(); tdStartWave(); let t=0; const l0=TD.lives;
        while(TD.mode==='wave'){ tdSim(1/60); TD.rings=[]; t+=1/60; if(t>400){stall=true;TD.mode='stall';break;}
          if(((t*60)|0)%15===0){ 
+           for(const w of TD.towers)if(w.wel>0&&w.welMax-w.wel>=[3,1.5,.8][o.skill])tdUntie(w); // rozplątuje wieżę po chwili (Kot Kłębuś)
            if(TD.power&&o.skill>0){const near=TD.enemies.reduce((s,e)=>s+(e.route.len-e.d<110?TD_EN[e.t].lives:0),0);if(near>=(o.skill===2?4:8))tdMousePower();}
            if(TD.routeB&&TD.swCd<=0){ if(o.sw==='t'&&t-tSw>8){tdSwitch();tSw=t;}
              if(o.sw==='smart'){const load=[0,0];for(const e of TD.enemies)if(e.d>TD.forkD)load[e.route===TD.routeB?1:0]+=e.hp; const cur=TD.sw,oth=1-cur;

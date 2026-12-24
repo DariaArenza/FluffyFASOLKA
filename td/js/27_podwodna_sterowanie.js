@@ -177,6 +177,9 @@ function tdTap(x, y) {
     TD.merge = null;
     return void (b ? tdMerge(a, b) : tdMsg("Łączenie anulowane", 1.2));
   }
+  // oplątana wieża (Kot Kłębuś): dotknięcie najpierw ją rozplątuje
+  const opl = TD.towers.find((w) => w.wel > 0 && towerHit(w));
+  if (opl) return (TD.menu = null), void tdUntie(opl);
   if (L.fork && near(L.fork.at[0], L.fork.at[1], 26)) return void tdSwitch(); // zwrotnica (25)
   if (TD.mode === "wave" && TD.power && near(L.mouse[0], L.mouse[1] - 10, 24)) return void tdMousePower();
   // wieża: cały prostokąt od kręgu do czubka; krąg: także znak „+” nad nim

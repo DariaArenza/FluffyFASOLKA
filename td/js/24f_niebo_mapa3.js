@@ -72,6 +72,8 @@ const TD_MAPA3 = Object.assign({}, TD_LEVELS[0], {
   sub: "Trudna · senne kafelki i kubraczki, 20 fal",
   cardDiff: 3, // gwiazdki trudności tylko na karcie wyboru (26e); pole diff zostaje z mapy 1, bo zależą od niego fale i liczba bossów (24b)
   thumb: [866, 440, 230], // wycinek mapy na karcie wyboru: wielka śpiąca owca
+  boss: "kot", // Kot Kłębuś (30h)
+  final: ["kot"],
   song: 3, // melodia „Skaczące krople” (LBD_SONGS w 29b)
   przeloty: ["ptaki", "cien", "owieczka"], // 29g: zamiast chmurki obłoczek-owieczka
   // Fale: co dwie–trzy fale nowy gość – Chmuraki 2, Iskierki 3, Ptaki 5, Ślimaki 7, Porywacze 9, Duchy 11

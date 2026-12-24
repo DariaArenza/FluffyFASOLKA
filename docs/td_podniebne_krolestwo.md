@@ -30,12 +30,12 @@ Opis referencji:
 - **Wrogowie (4):** latawiec (szybki, liczny), chmurak (wytrzymały), kryształowy ptak (odporny), duch chmur (elitarny, dużo HP).
 - **Assety:** wyspa z trawą, mała wysepka, krąg pod wieżę z rombem, łuk ruin, kolumna, altana z kopułą, portal z kryształem, fioletowe chorągwie, żółty wiatraczek, różowe drzewo, krzak ze stokrotkami, kwiaty, chmura, balon, kryształy na wysepce.
 
-## Stan teraz (lbd-0.9.68, 24.12.2026)
+## Stan teraz (lbd-0.9.69, 24.12.2026)
 | Mapa | Otwiera się | Czym się wyróżnia | Dane |
 |---|---|---|---|
 | 1 „Wietrzna łąka” | od razu | zawijasy, wodospad, wiatr; boss Burzowy wieloryb | `28v` (fale, monety i życia z `24b`) |
 | 2 „Ogród dmuchawców” | po wygraniu mapy 1 | zwrotnica i dwie drogi; boss Królowa dmuchawców | `24d` |
-| 3 „Wełniana Dolina” | po wygraniu mapy 2 | senne kafelki, dywanik z kubraczkami; boss na razie Burzowy wieloryb | `24f` |
+| 3 „Wełniana Dolina” | po wygraniu mapy 2 | senne kafelki, dywanik z kubraczkami; boss Kot Kłębuś | `24f` |
 
 - Każda mapa: 20 fal, potem gra bez końca; 5 wież z 4. poziomem w dwóch wersjach, łączenie wież, energia ◆, gwiazdki, album stworów, muzyka i dźwięki.
 - Stara mapa 1 „Podniebne wyspy” jest ukryta pod `td/index.html?stara1` – nie kasować (decyzja użytkowniczki).
@@ -50,7 +50,6 @@ Opis referencji:
 
 ## Do decyzji i na później
 - Senne kręgi 25%, kubraczek 15% (boss 5%) – propozycja, żeby tak zostawić, czeka na decyzję użytkowniczki.
-- Boss mapy 3 (teraz Burzowy wieloryb): **wybrany Kot Kłębuś** (24.12.2026) – oplątuje wieżę włóczką, gracz rozplątuje ją dotknięciem. Rysunek w wersji 3 czeka na ocenę: `td/js/30h_welna_kot.js` (`SKY_EN.kot`), jeszcze niepodłączony do gry. Wersja 1 (rudy kot z tułowiem-kłębkiem i groźnymi brwiami) odrzucona: „dziwny jest”. Wersja 2 (brzoskwiniowy kot na błękitnym kłębku) odrzucona: miesza się z mapą, za mały jak na bossa. Wersja 3: ciemny śliwkowy kot na wielkim złotym kłębku, 1,5 raza większy (`WE_KOT_K`). Po akceptacji: dane w `TD_EN`, działanie, kubraczek (`WE_KUB`), `TD_TOP_EN`, znikanie, dźwięk, album, Zasady, balans.
 - Propozycja biomu z pięciu wysp: łąka, dmuchawce, owieczki, burza, pałac.
 - Własny gość przelotów na każdej mapie: 1 – jaskółki i płatki, 2 – chmara nasionek i ptaszek, 3 – kłębki z komina.
 

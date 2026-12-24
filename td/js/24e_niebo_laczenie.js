@@ -180,7 +180,7 @@ function tdMerge(a, b) {
   a.kills = (a.kills || 0) + (b.kills || 0);
   a.fresh = a.freshEn = 0;
   a.cd = 0.4;
-  a.stun = 0;
+  a.stun = a.wel = 0;
   a.anim = 1;
   TD.towers = TD.towers.filter((t) => t !== b);
   TD.shots = TD.shots.filter((s) => s.src !== b);
