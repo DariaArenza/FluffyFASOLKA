@@ -47,6 +47,8 @@ Budynek musi wyglądać na budynek (drzwi wyższe od stwora), kwiat na kwiat. Oz
 
 **Jedna scena = jedna opowieść w jednym miejscu.** Rzeczy, które do siebie należą, stoją razem (owce piją przy oczku, kładka prowadzi do pasącej się owcy, dym leci z komina). Lepsza jedna większa scena niż dwie małe obok siebie z tym samym motywem.
 
+**Motyw nie w każdym kącie:** te same postacie najwyżej w trzech–czterech miejscach mapy, nie dwa razy przy tym samym brzegu. Pozostałe sceny niosą motyw inaczej – budynkiem, kwiatami, wzorem (uwaga użytkowniczki do mapy 3: „owce na dole to już za dużo”).
+
 **Budowa sceny:** jeden główny element (największy albo najjaśniejszy), dwa–trzy towarzyszące, wyraźnie mniejsze, i drobiazgi z przodu. Układ w trójkąt, nie w rządek. Postacie patrzą do środka sceny lub mapy. Ciemniejsza łączka obejmuje całą scenę i kończy się tuż za nią – nigdy nie jest większą, pustą plamą.
 
 **Odstępy:**

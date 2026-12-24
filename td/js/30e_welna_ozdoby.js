@@ -366,4 +366,4 @@ SKY_DECO.krzJ = (v) => {
 };
 // wielkość dodatkowego cienia (28r); 0.01 = ozdoba ma własny
 Object.assign(DM_SH, { chata: 44, kladka: 0.01, grzybki: 0.01, drzewko: 20, drzewkoB: 20, dzwonki: 9, latarnia: 9, plotW: 0.01, pomp: 0.01, krzL: 0.01, krzJ: 0.01 });
-Object.assign(DM_SH, { owca: 0.01, owA: 0.01, owB: 0.01, owC: 0.01, owD: 0.01, owE: 0.01, owR: 0.01, owPas: 0.01, oczko: 0.01 });
+Object.assign(DM_SH, { owca: 0.01, owA: 0.01, owB: 0.01, owC: 0.01, owD: 0.01, owE: 0.01, owL: 0.01, owR: 0.01, owPas: 0.01, oczko: 0.01 });

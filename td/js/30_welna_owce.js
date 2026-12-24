@@ -276,6 +276,7 @@ const WE_OWCE = {
   owC: { w: "gora", stoi: 1 },
   owD: { w: "sr", spi: 1 },
   owE: { w: "dol", stoi: 1 },
+  owL: { w: "gora", stoi: 1, lustro: 1 },
   owR: { w: "gora", spi: 1, lustro: 1 },
 };
 const weNogi = (X) => {
