@@ -138,6 +138,7 @@ function tdHUD() {
     ctx.fillStyle = boss.hp / boss.max > 0.35 ? TDUI.violet : TDUI.warn;
     rr(tx, by + 9, Math.max(9, (tw * boss.hp) / boss.max), 9, 4.5);
     ctx.fill();
+    if (TD_EN[boss.t].fazy) (ctx.fillStyle = "#FFFDF8"), ctx.fillRect(tx + tw / 3 - 1, by + 9, 2, 9), ctx.fillRect(tx + (2 * tw) / 3 - 1, by + 9, 2, 9); // etapy Nocnego Smoka
     ctx.textBaseline = "alphabetic";
   }
   // --- dolne rogi, środek mapy wolny ---
@@ -171,11 +172,14 @@ function tdHUD() {
     ctx.globalAlpha = 1;
   }
 }
-// Prędkość: jedna, dwie albo trzy zapalone strzałki = x1, x2, x4
+// Prędkość: jedna, dwie, trzy albo cztery zapalone strzałki = ×1, ×2, ×4, ×6 (×6 – prośba testerów, 24.12.2026)
+const TD_SPD = [1, 2, 4, 6];
+const tdSpeedNext = () => ((TD.speed = TD_SPD[(TD_SPD.indexOf(TD.speed) + 1) % TD_SPD.length]), tdSfx("fast"));
 function tdSpeedBtn(x, y, w, h) {
-  const n = TD.speed === 1 ? 1 : TD.speed === 2 ? 2 : 3;
-  tdBtn(x, y, w, h, "", () => ((TD.speed = TD.speed === 1 ? 2 : TD.speed === 2 ? 4 : 1), tdSfx("fast")), { on: n > 1 });
-  for (let i = 0; i < 3; i++) uiIco("play", x + w / 2 + 14 * (i - 1) - 0.5, y + h / 2 + 0.5, 0.72, i < n ? (n > 1 ? "#C9801F" : TDUI.violet) : n > 1 ? "#EBD9A2" : "#DDD2F0");
+  const n = TD_SPD.indexOf(TD.speed) + 1;
+  tdBtn(x, y, w, h, "", tdSpeedNext, { on: n > 1 });
+  tdDataText("×" + TD.speed, x + w / 2, y + 14.5, TDF(900, 12), n > 1 ? "#9A5F12" : TDUI.title, "center");
+  for (let i = 0; i < 4; i++) uiIco("play", x + w / 2 + 11.5 * (i - 1.5) - 0.5, y + h / 2 + 7, 0.56, i < n ? (n > 1 ? "#C9801F" : TDUI.violet) : n > 1 ? "#EBD9A2" : "#DDD2F0");
 }
 // Licznik fali = luneta: w przerwie dotknięcie pokazuje / chowa, kto nadejdzie (TD.prevOpen); w czasie fali – ilu wrogów zostało.
 // Plakietka = ile stworów w następnej fali, różowa z gwiazdką przy fali specjalnej, z koroną przy bossie. Pasek na dole = postęp na mapie.
@@ -190,7 +194,7 @@ function tdWaveBtn(x, y, w, h) {
   ctx.textAlign = "left";
   ctx.fillStyle = c1;
   ctx.font = TDF(900, 13);
-  ctx.fillText(TD.inf ? `Fala ${TD.wave} · ∞` : `Fala ${TD.wave}/${TD.L.waves}`, x + 37, y + 15.5);
+  ctx.fillText(tdFarMax() ? `Fala ${TD.wave}/${tdFarMax()}` : `Fala ${TD.wave} · ∞`, x + 37, y + 15.5);
   ctx.fillStyle = c2;
   ctx.font = TDF(700, 10);
   ctx.fillText(build ? "kto nadchodzi?" : TD.mode === "wave" ? `wrogów: ${TD.enemies.length + TD.queue.length}` : "koniec", x + 37, y + 26.5);
@@ -201,7 +205,7 @@ function tdWaveBtn(x, y, w, h) {
   ctx.fill();
   if (TD.wave) {
     ctx.fillStyle = open ? "#fff" : TDUI.acc;
-    rr(x + 12, y + h - 6, Math.max(3, Math.min(pw, (pw * TD.wave) / TD.L.waves)), 3, 1.5);
+    rr(x + 12, y + h - 6, Math.max(3, Math.min(pw, (pw * TD.wave) / (tdFarMax() || TD.wave))), 3, 1.5);
     ctx.fill();
   }
   if (!build) return;
@@ -233,9 +237,9 @@ function tdPreviewCalc() {
 // Zapowiedź następnej fali – mały dymek nad licznikiem fali: małe stworzenia i ich liczba (dotknięcie chowa)
 function tdWavePreview(x0, y) {
   tdPreviewCalc();
-  // najwyżej 3 stwory w rzędzie; kolejne rzędy rosną w górę
+  // 3 stwory w rzędzie (przy ponad dziewięciu 5); kolejne rzędy rosną w górę
   const list = TD.preview.list,
-    rows = Math.ceil(list.length / 3),
+    rows = Math.ceil(list.length / (list.length > 9 ? 5 : 3)), // późne fale mają nawet kilkanaście rodzajów
     inRow = Math.ceil(list.length / rows),
     step = 50;
   y -= 32 + 28 * (rows - 1); // y – dolny brzeg dymku
@@ -259,7 +263,7 @@ function tdWavePreview(x0, y) {
   list.forEach(([t, c], i) => {
     const x = x0 + 20 + (i % inRow) * step,
       ry = y + 28 * Math.floor(i / inRow),
-      sc = TD_EN[t].boss ? 0.36 : { duch: 0.6, sli: 0.62, bal: 0.62, par: 0.6 }[t] || 0.74;
+      sc = TD_EN[t].boss ? (t === "smo" ? 0.3 : 0.36) : { duch: 0.6, sli: 0.62, bal: 0.62, par: 0.6, zol: 0.6, cma: 0.6, zuk: 0.62 }[tdRodz(t)] || 0.74;
     ctx.save();
     ctx.translate(x, ry + 16);
     ctx.scale(sc, sc);

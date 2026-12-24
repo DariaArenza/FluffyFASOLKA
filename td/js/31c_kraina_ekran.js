@@ -9,7 +9,7 @@ const krSkala = () => Math.max(VH / KR_H, VW / KR_W),
   krOtwarta = (i) => KR_M[i].lv !== undefined && tdLvOpen(KR_M[i].lv),
   krWygrana = (i) => KR_M[i].lv !== undefined && !!TDS.won[KR_M[i].lv],
   // dotyk krainy działa, gdy nic jej nie zasłania
-  krWolny = () => KR.karta < 0 && !TD_PAUSE.open && !TD_RULES.open && !TD_ALBUM.open;
+  krWolny = () => KR.karta < 0 && !TD_PAUSE.open && !TD_RULES.open && !TD_ALBUM.open && !TD_DRZW.open;
 // następna mapa do przejścia (przy niej leży kłębek) i ostatnia otwarta (przy niej stoi myszka, póki następna jest zamknięta)
 function krCel() {
   const i = KR_M.findIndex((_, i) => !krWygrana(i));
@@ -205,6 +205,10 @@ function krRysuj() {
 function krPasek() {
   tdBtn(8, 9, 98, 34, "Fasolka", () => openMenu("start"), { ico: "back", fs: 14 }); // wyjście do menu Fasolki
   tdBtn(8, 50, 98, 32, "Poradnik", tdRulesOpen, { ico: "book", fs: 13, soft: 1 }); // 28i
+  // Ulepszenia za gwiazdki (33d); kółko z liczbą, gdy jest co wydać
+  const wolne = tdDrzFree();
+  tdBtn(8, 89, 98, 32, "Ulepszenia", tdDrzOpen, { fs: 13, soft: 1 });
+  if (wolne > 0 && TD_DRZ.some((d) => tdDrzLv(d.id) < 2 && wolne >= TD_DRZ_COST[tdDrzLv(d.id)])) (ctx.fillStyle = "#E0567C"), circ(103, 91, 9), tdDataText(String(wolne), 103, 95, TDF(900, 11), "#FFFFFF", "center");
   tdBtn(VW - 172, VH - 42, 116, 32, "Kraina Snu", () => krOtworz(KR_SEN), { ico: "cloud", fs: 13, soft: 1 });
   const w = 214, x = (VW - w) / 2, g = KR_M.reduce((s, m) => s + ((m.lv !== undefined && TDS.stars[m.lv]) || 0), 0);
   uiSlab(x, 9, w, 34, 17);
@@ -239,6 +243,8 @@ function krPasek() {
 // ---------- karta mapy ----------
 function krOtworz(i) {
   KR.karta = i;
+  KR.ask = 0;
+  tdGraCzyt();
   tdSfx("tap");
 }
 function krZamknij() {
@@ -249,11 +255,12 @@ function krZamknij() {
 const krNast = (lv) => { const i = KR_M.findIndex((m) => m.lv === lv); return i >= 0 && KR_M[i + 1] ? KR_M[i + 1].lv : undefined; };
 // numer mapy w TD_LEVELS na otwartej karcie (undefined – mapa jeszcze nie powstała)
 const krKartaLv = () => (KR.karta === KR_SEN ? TD_LEVELS.findIndex((L) => L.sky && L.sky.tp === TP_M3) : KR_M[KR.karta].lv);
-function krGraj() {
+// nowa = 1 – od pierwszej fali, w innym razie wraca do zapisanej gry, jeśli jest (33e)
+function krGraj(nowa) {
   const lv = krKartaLv();
   if (lv === undefined || !tdLvOpen(lv)) return krZamknij();
   KR.karta = -1;
-  tdStart(lv);
+  nowa === 1 ? tdStart(lv) : tdGraGo(lv);
   tdSfx("build");
 }
 // woła drawTD (26c) po przycisku Menu, żeby karta była nad nim
@@ -309,10 +316,16 @@ function krKarta() {
     ctx.font = TDF(800, 12.5);
     ctx.fillText(TD_EN[b].n, tx + 52, py + 87, tw - 58);
     const inf = TDS.inf[lv] || 0, best = TDS.best[lv] || 0;
-    napis(!open ? "Najpierw wygraj:" : TDS.won[lv] ? (inf ? `Bez końca: fala ${inf}` : `Wygrana · ${L.waves} fal`) : best ? `Najdalej: fala ${best} z ${L.waves}` : `${L.waves} fal`, py + 119, open ? TDUI.text : TDUI.sub, TDF(700, 12));
+    napis(!open ? "Najpierw wygraj:" : TDS.won[lv] ? (inf > TD_FAR ? `Bez końca: fala ${inf}` : TDS.w100[lv] ? "Setna fala pokonana!" : inf ? `Wyzwanie: fala ${inf} ze 100` : "Wygrana! Wyzwanie: 100 fal") : best ? `Najdalej: fala ${best} z ${L.waves}` : `${L.waves} fal`, py + 119, open ? TDUI.text : TDUI.sub, TDF(700, 12));
   }
   const bx = x + 16, by = y + h - 50, bw = w - 32;
-  if (open) tdBtn(bx, by, bw, 36, TDS.won[lv] ? "Zagraj jeszcze raz" : "Graj", krGraj, { primary: 1, ico: "play", fs: 15 });
+  const gra = open && tdGra(lv);
+  if (gra) {
+    // zapisana gra: wróć do niej albo zacznij od nowa (drugie dotknięcie potwierdza)
+    const b2 = 112;
+    tdBtn(bx, by, bw - b2 - 8, 36, `Graj dalej: fala ${gra.wave + 1}`, krGraj, { primary: 1, ico: "play", fs: 14 });
+    tdBtn(bx + bw - b2, by, b2, 36, KR.ask ? "Na pewno?" : "Od nowa", () => (KR.ask ? krGraj(1) : ((KR.ask = 1), tdSfx("tap"))), { soft: 1, violet: KR.ask, ico: "again", fs: 13 });
+  } else if (open) tdBtn(bx, by, bw, 36, TDS.won[lv] ? "Zagraj jeszcze raz" : "Graj", krGraj, { primary: 1, ico: "play", fs: 15 });
   else tdBtn(bx, by, bw, 36, L ? TD_LEVELS[L.req !== undefined ? L.req : lv - 1].name : "Wróć na mapę krainy", krZamknij, { soft: 1, ico: L ? "" : "back", fs: 14 });
 }
 // ---------- dotyk i klawisze ----------

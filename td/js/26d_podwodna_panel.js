@@ -3,20 +3,22 @@
 // plakietka pokonanych stworów przy tytule i rozwijanie pełnego opisu dotknięciem chmurki (m.more)
 const tdNum = (x) => String(+(+x).toFixed(2)).replace(".", ",");
 // Statystyki wieży k na poziomie lv jako ikonki: {id, i (ikonka), v (tekst)} – tdSkyChips w 24c
-function tdChips(k, lv, sen) {
-  return tdSkyChips(k, lv, sen);
+function tdChips(k, lv, sen, rk) {
+  return tdSkyChips(k, lv, sen, rk);
 }
 // Tekst złotej ramki: premia 4. poziomu – przy ulepszaniu ta, którą się odblokuje, wcześniej obie drogi (24c)
 const tdLv4Txt = (t) => (t.lv4b ? `${t.lv4} albo ${t.lv4b}` : t.lv4);
-function tdNextSkill(k, lv, up) {
+function tdNextSkill(k, lv, up, rk) {
   const t = TD_TOWERS[k];
+  if (rk) return "";
+  if (!up && lv >= 3 && TD.inf) return "Możesz ją ulepszać aż do 7. poziomu"; // po 20. fali (33)
   if (up && lv >= 3) return "Odblokujesz: " + (lv === 4 ? t.lv4b : t.lv4);
   return lv < 3 ? "Na 4. poziomie: " + tdLv4Txt(t) : "";
 }
 // Pełny opis wieży po rozwinięciu – akapity
-function tdTowerFull(k, lv, sen) {
+function tdTowerFull(k, lv, sen, rk) {
   const t = TD_TOWERS[k],
-    p = [t.d, tdTowerStats(k, lv, sen) + "."];
+    p = [t.d, tdTowerStats(k, lv, sen, rk) + "."];
   p.push(lv >= 3 ? `✓ ${lv === 4 ? t.lv4b : t.lv4}.` : `⭐ Na 4. poziomie: ${tdLv4Txt(t)}.`);
   return p;
 }
@@ -134,8 +136,8 @@ function tdInfoPanel(m, opt) {
   // wąski ekran, pełny opis: bez ikonek (te same liczby są w tekście), żeby karta zmieściła się nad dolnym paskiem
   if (tower && !(m.more && VW <= 740)) {
     // po trzy kafelki w rzędzie; przy ulepszaniu tylko to, co się zmienia
-    const old = info.up ? tdChips(info.k, Math.min(2, info.lv - 1), m.sen) : null,
-      list = tdChips(info.k, info.lv, m.sen)
+    const old = info.up ? (info.rk ? tdChips(info.k, info.lv, m.sen, info.rk - 1) : tdChips(info.k, Math.min(2, info.lv - 1), m.sen)) : null,
+      list = tdChips(info.k, info.lv, m.sen, info.rk)
         .filter((c) => c.id !== "leg")
         .map((c) => [c, old ? old.find((o) => o.id === c.id) || null : undefined])
         .filter(([c, prev]) => !prev || prev.v !== c.v);
@@ -144,8 +146,8 @@ function tdInfoPanel(m, opt) {
   const body = [];
   ctx.font = TDF(600, 10.5);
   if (tower && !m.more && !info.up) body.push(...tdWrap(tdShort(info.k), cw).map((l) => ({ l })));
-  if (!tower || m.more) (tower ? tdTowerFull(info.k, info.lv, m.sen) : [info.x]).forEach((p, i) => body.push(...tdWrap(p, cw).map((l, j) => ({ l, gap: i > 0 && j === 0 }))));
-  const skill = tower && !m.more ? tdNextSkill(info.k, info.lv, info.up) : "";
+  if (!tower || m.more) (tower ? tdTowerFull(info.k, info.lv, m.sen, info.rk) : [info.x]).forEach((p, i) => body.push(...tdWrap(p, cw).map((l, j) => ({ l, gap: i > 0 && j === 0 }))));
+  const skill = tower && !m.more ? tdNextSkill(info.k, info.lv, info.up, info.rk) : "";
   ctx.font = TDF(700, 9.5);
   const senT = m.sen && (tower || !act) ? tdSenTxt(info.k) : "", // senny krąg (mapa 3): granatowy pasek „z z z”
     senL = senT ? tdWrap(senT, cw - 38) : [],
@@ -180,8 +182,10 @@ function tdInfoPanel(m, opt) {
   ctx.fillText(title, x0, ty);
   if (tower) {
     // poziom: fioletowa plakietka i kropki (złote – zdobyte), po prawej pokonane stwory
-    const n = Math.min(3, info.lv) + 1,
-      txt = info.up ? `Poziom ${n - 1} → ${n}` : `Poziom ${n} z ${TD_TOWERS[info.k].lvMax}`;
+    const n = Math.min(3, info.lv) + 1 + (info.rk || 0),
+      max = TD_TOWERS[info.k].lvMax + (TD.inf ? TD_RKM : 0), // po 20. fali 7 poziomów (33)
+      dk = max > 4 ? 7.5 : 10,
+      txt = info.up ? `Poziom ${n - 1} → ${n}` : `Poziom ${n} z ${max}`;
     ctx.font = TDF(800, 10);
     const lw = ctx.measureText(txt).width + 14;
     ctx.fillStyle = TDUI.violet;
@@ -189,11 +193,11 @@ function tdInfoPanel(m, opt) {
     ctx.fill();
     ctx.fillStyle = "#fff";
     ctx.fillText(txt, x0 + 7, y + 36);
-    for (let i = 0; i < TD_TOWERS[info.k].lvMax; i++) {
+    for (let i = 0; i < max; i++) {
       ctx.fillStyle = i < n ? "#F0B341" : "#DCD3EE";
-      circ(x0 + lw + 10 + 10 * i, y + 32.5, 3.4);
+      circ(x0 + lw + 10 + dk * i, y + 32.5, max > 4 ? 2.8 : 3.4);
     }
-    if (hasKills) tdSkullTag(x0 + lw + 50, y + 25, killTxt, 1.3);
+    if (hasKills) tdSkullTag(x0 + lw + (max > 4 ? 61 : 50), y + 25, killTxt, 1.3);
   }
   if (tower) {
     const ix = x0 + cw - 9,

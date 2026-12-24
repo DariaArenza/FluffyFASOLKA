@@ -134,7 +134,7 @@ function tdPauseDraw() {
       ctx.fillStyle = TDUI.warn;
       ctx.font = TDF(800, 11);
       ctx.textAlign = "center";
-      ctx.fillText(ask === "reset" ? "Mapa zacznie się od 1. fali. Dotknij jeszcze raz." : "Postęp na tej mapie przepadnie. Dotknij jeszcze raz.", x + w / 2, cy + 51);
+      ctx.fillText(ask === "reset" ? "Mapa zacznie się od 1. fali. Dotknij jeszcze raz." : TD.mode === "wave" ? "Gra zapisana: wrócisz do początku tej fali. Dotknij jeszcze raz." : "Gra jest zapisana. Dotknij jeszcze raz.", x + w / 2, cy + 51);
     }
   } else leave(ix, w - 32, "exit", "home", "Wróć do Fasolki", () => openMenu("start"));
 }

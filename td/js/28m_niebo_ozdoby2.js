@@ -107,7 +107,7 @@ const DM_SH = { dmOne: 17 }; // ozdoby oz… dopisują swoje w 28s i 28w
 const DM_SPR = new Map();
 function dmSprite(key, s, box, draw) {
   const k = Math.round(S * dpr * s * 100) / 100,
-    id = key + "|" + k;
+    id = (MR_ON ? "mrok" : "") + key + "|" + k;
   let c = DM_SPR.get(id);
   if (!c) {
     if (DM_SPR.size > 90) DM_SPR.clear(); // po zmianach rozmiaru okna
@@ -116,6 +116,7 @@ function dmSprite(key, s, box, draw) {
     c.height = Math.ceil((box[3] - box[1]) * k);
     const main = ctx;
     ctx = c.getContext("2d");
+    if (MR_ON) mrCtx(ctx); // mroczny Kłębuś (33b)
     ctx.setTransform(k, 0, 0, k, -box[0] * k, -box[1] * k);
     try { draw(); } finally { ctx = main; }
     DM_SPR.set(id, c);

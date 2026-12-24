@@ -85,9 +85,10 @@ const TD_STOP_IM = 3, // ten sam stwór zatrzymuje się najwyżej co tyle s, że
   TD_BUR_ARC = 0.6, // Burzowy kryształ: piorun rani stwory obok za tyle obrażeń strzału
   TD_LOD_NEAR = 0.6; // Lodowy wiatrak: stwory obok trafionego dostają tyle obrażeń
 // Najważniejsze liczby połączonej wieży m na poziomie lv, na kartę „Połącz” (27); sen – senny krąg
-const tdMixShort = (m, lv, sen) => `obrażenia ${TD_TOWERS[m].dmg[lv]} co ${tdNum(TD_TOWERS[m].rate[lv] * tdSenK(sen))} s, zasięg ${tdRngTxt(TD_TOWERS[m].rng[lv])}`;
+const tdMixShort = (m, lv, sen, rk) => `obrażenia ${tdLvV(m, "dmg", lv, rk)} co ${tdNum(tdLvV(m, "rate", lv, rk) * tdSenK(sen))} s, zasięg ${tdRngTxt(tdLvV(m, "rng", lv, rk))}`;
 // Zatrzymanie w miejscu
 function tdStop(e, s) {
+  if (TD_EN[e.t].noSlow) return; // Kometka (33)
   if (TD_EN[e.t].boss) return tdSlow(e, TD_STOP_BOSS, s + 0.6);
   if (e.stopIm > 0 || e.jmp > 0) return;
   e.freeze = Math.max(e.freeze || 0, s);
@@ -176,6 +177,7 @@ function tdMerge(a, b) {
   if (!m || tdLvN(a) !== tdLvN(b) || !tdPay(0, TD_MERGE)) return;
   a.k = m;
   a.lv = tdLvN(a);
+  a.rk = Math.max(a.rk || 0, b.rk || 0); // poziomy 5–7 (33): zostaje wyższy
   a.spent += b.spent;
   a.kills = (a.kills || 0) + (b.kills || 0);
   a.fresh = a.freshEn = 0;

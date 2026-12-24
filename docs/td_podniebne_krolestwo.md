@@ -30,7 +30,7 @@ Opis referencji:
 - **Wrogowie (4):** latawiec (szybki, liczny), chmurak (wytrzymały), kryształowy ptak (odporny), duch chmur (elitarny, dużo HP).
 - **Assety:** wyspa z trawą, mała wysepka, krąg pod wieżę z rombem, łuk ruin, kolumna, altana z kopułą, portal z kryształem, fioletowe chorągwie, żółty wiatraczek, różowe drzewo, krzak ze stokrotkami, kwiaty, chmura, balon, kryształy na wysepce.
 
-## Stan teraz (lbd-0.9.74, 24.12.2026)
+## Stan teraz (lbd-0.9.81, 24.12.2026)
 | Mapa | Otwiera się | Czym się wyróżnia | Dane |
 |---|---|---|---|
 | 1 „Wietrzna łąka” | od razu | zawijasy, wodospad, wiatr; boss Burzowy wieloryb | `28v` (fale, monety i życia z `24b`) |
@@ -38,7 +38,7 @@ Opis referencji:
 | 3 „Burzowa przełęcz” | po wygraniu mapy 2 | zmienny wiatr na płytach, pioruny; boss Burzowy wieloryb | `32` |
 | dodatek „Wełniana Dolina” (Kraina Snu) | po wygraniu mapy 2 | senne kafelki, dywanik z kubraczkami; boss Kot Kłębuś | `24f` |
 
-- Każda mapa: 20 fal, potem gra bez końca; 5 wież z 4. poziomem w dwóch wersjach, łączenie wież, energia ◆, gwiazdki, album stworów, muzyka i dźwięki.
+- Każda mapa: 20 fal (wygrana), potem wyzwanie do setnej fali z Nocnym Smokiem, potem gra bez końca; 5 wież z 4. poziomem w dwóch wersjach i poziomami 5–7 po 20. fali, łączenie wież, stałe Ulepszenia za gwiazdki, przyspieszenie do ×6, energia ◆, gwiazdki, album stworów, muzyka i dźwięki.
 - Stara mapa 1 „Podniebne wyspy” jest ukryta pod `td/index.html?stara1` – nie kasować (decyzja użytkowniczki).
 - Mapa plików `td/`: `docs/mapa/lbd.md`. Zasady wyglądu map: `docs/zasady_grafiki_map.md`.
 - Testy: balans – `docs/narzedzia/lbd_symulacja.js`, układ ozdób – `docs/narzedzia/lbd_kompozycja.js`.

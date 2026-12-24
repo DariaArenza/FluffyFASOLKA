@@ -15,7 +15,7 @@ function tdTower(w) {
   if (master) skyMasterGlow(x, y, w.lv === 4);
   SKY_TW[w.k](x, y, lv, w.anim, charge, w);
   // kropki poziomu; mistrz (4. poziom) ma złotą koronkę
-  if (master) skyCrown(x, y, w.lv === 4, w);
+  if (master) skyCrown(x, y, w.lv === 4, w), w.rk && skyRanga(x, y, w.rk); // rk – poziomy 5–7 (33)
   else {
     ctx.fillStyle = "#FFE79A";
     for (let i = 0; i < lv; i++) circ(x - 3 * (lv - 1) + 6 * i, y + 5, 1.8);
@@ -101,6 +101,7 @@ function tdEnemy(e) {
   SKY_EN[type](e, wob);
   if (e.kubS > 0) weKubraczek(e); // kubraczek z dywanika (30g)
   ctx.restore();
+  if (e.tarS > 0) skyEnTar(e, x, y, r); // tarcza Tęczowego żółwia (33c)
   if (e.slow > 0) skyEnSlow(x, y, r, e.ph);
   if (e.heal) skyEnHeal(x, y, r, e.ph);
   if (e.mist > 0) skyEnMist(e, x, y, r);

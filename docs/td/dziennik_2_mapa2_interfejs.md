@@ -139,3 +139,25 @@ Kolejność: najpierw działanie zwrotnicy i symulacja (wygląd tymczasowy), pot
 - **Kręgi a myszka i baza:** `lbd_kompozycja.js` nie sprawdza myszki przy bazie ani budowli bazy – po przestawieniu kręgów obejrzyj okolicę bazy w grze (na Burzowej przełęczy krąg wypadł pod myszką, poprawione).
 - **Naprawiony błąd: fala, która się nie kończyła.** Bliźniaczki iskierki odradzały się z wyzerowanym limitem cofania (`TD_KB_MAX`), więc Podmuch z Wiatraczkiem mógł je trzymać w kółko. Teraz wracająca iskierka przejmuje licznik cofania (`kbSum`, 25).
 - **Burzowa przełęcz – nowa trawa (lbd-0.9.80, wybór użytkowniczki):** ciemna leśna zieleń z delikatnym przejściem (u góry chłodniejsza i ciemniejsza, ku dołowi cieplejsza), bo miętowa była za podobna do mapy 2. Barwy: `TP_ST.burzaM` (32), przejście: `ziemia` (32d), drzewo: 32c. Droga zostaje kremowa („droga jest ok”). Odrzucone: złota trawa, oliwkowy mech. Gdyby jakaś mapa miała dostać własny kolor drogi, służy do tego pole `kost` w stylu mapy (28r).
+
+## Sto fal, poziomy 5–7, Ulepszenia i ×6 (lbd-0.9.81, 24.12.2026)
+- **Uwagi testerów:** przyspieszenie do 6×, fale do 100, więcej ulepszeń, trudniejsze potwory na koniec gry.
+- **Decyzje użytkowniczki:** wygrana zostaje po 20. fali, a dalej jest wyzwanie do setnej; poziomy 5–7 wież oraz stałe ulepszenia za gwiazdki; mroczne wersje stworów i nowe stwory. **Rysunki nowych i mrocznych stworów czekają na ocenę użytkowniczki** – do tego czasu nie scalać z main.
+- **Prędkość:** ×1, ×2, ×4, ×6 (`TD_SPD`, 26g). Przycisk pokazuje liczbę i cztery strzałki.
+- **Fale 21–100** (`33_fale100.js`): mroczne stwory po kolei od 21. do 42. fali, nowe: Kometka 36, Tęczowy żółw 46, Księżycowa ćma 56, Meteorowy żuk 66, mroczni bossowie od 50., Nocny Smok (trzy etapy) w setnej. Pierwsze pokonanie setnej fali na mapie daje 3 gwiazdki do Ulepszeń. Po niej gra trwa bez końca. Przy przejściu z 20. do 21. fali życia wracają do pełna. Zapisy testerów działają dalej.
+- **Poziomy 5–7** (po 20. fali, tylko mistrzowie i wieże połączone): 400 monet + 1◆, 800 + 2◆, 1500 + 3◆; połączone ×1,5. Po 20. fali 2◆ za falę, co piątą 4◆ – inaczej brakowało diamentów, a monety leżały.
+- **Ulepszenia za gwiazdki** (`33d_gwiazdki.js`): sześć po dwa poziomy (1 i 2 gwiazdki, razem 18); można oddać i wybrać inaczej. Ułatwiają też fale 1–20.
+- **Balans** (`TD_FAR_HP` 0,03 i 0,0007; po 3 losowania, bot łączy wieże, bez Ulepszeń za gwiazdki). Ile razy bot pokonał setną falę; w nawiasie średnia fala porażki; mix – mieszana obrona, sup – z altaną i wiatraczkami; 1 – gracz przeciętny, 2 – dobry:
+
+| Mapa | mix1 | mix2 | sup1 | sup2 |
+|---|---|---|---|---|
+| Wietrzna łąka | 67% (71) | 100% | 0% (67) | 0% (73) |
+| Ogród dmuchawców | 100% | 0% (62) | (82) | (72) |
+| Wełniana Dolina | (84) | 100% | 33% (80) | 67% (100) |
+| Burzowa przełęcz | 67% (66) | 0% (52) | 33% (80) | 100% |
+
+  Tylko Gromu + Kryształowa odpada ok. 46.–50. fali. Dawna gra bez końca kończyła się botowi ok. 30.–41. fali. **Trzy losowania to mało, a Ulepszenia za gwiazdki nie były symulowane** – sprawdzić na uwagach testerów. Fale 1–20 bez zmian (porównane skład, zdrowie i premie).
+- **Płynność:** 60 stworów na mapie, czas rysowania: zwykłe 8,1 ms, mroczne 9,4 ms, nowe 8,6 ms (komputer, nie telefon).
+- **Naprawiony dawny błąd:** w okienku wygranej trzecia gwiazdka nigdy się nie zapalała, bo zegar okienka stawał po 1,2 s (`R.t`, 25b).
+- **Meteorowy żuk (lbd-0.9.84, kilka podejść z użytkowniczką):** gładkie pokrywy, przedplecze, rozwidlony róg, czułki, sześć zgiętych nóżek. Po pęknięciu pancerza otwiera pokrywy jak do startu i wystawia skrzydełka („idea otwartych skrzydeł jest fajna”). Odrzucone: głaz na grzbiecie, okrągłe kratery („krosty”), gwiazdki z paskiem na grzbiecie („dziwne”), pomarańczowy odwłok. W grze wersja 1 (gładka); do wyboru były też prążkowana i rozżarzona od spodu.
+- **Zapis trwającej gry (lbd-0.9.84, zgoda użytkowniczki):** `33e_zapis.js`, klucz `lbd_gra`, jeden zapis na mapę. Zapisuje się sam w przerwie, także przy zamknięciu gry; wyjście w środku fali wraca do przerwy przed nią. Porażka usuwa zapis. Po wygranej (20. i setna fala) można wyjść i później wrócić do wyzwania. Karta mapy: „Graj dalej: fala N” i „Od nowa” (z potwierdzeniem). Gdy po aktualizacji mapy krąg zniknie, monety za wieżę wracają. **Nowe pole stanu gry, które ma przetrwać wyjście, dopisz do `TD_GRA_POLA`** (pola wież zapisują się same).

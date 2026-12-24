@@ -17,6 +17,25 @@ const TD_FOE_TXT = {
   kro: "Boss. Co kilka sekund gubi nasionka, a z nich wyrastają siewki.",
   kot: "Boss. Jedzie na kłębku i oplątuje wieże włóczką. Oplątana wieża nie działa.",
   boss: "Boss z pancerzem. Jego grzmot na chwilę ogłusza pobliskie wieże.",
+  // fale 21–100 (33)
+  mlat: "Szybszy od zwykłego. Podmuch i Cyklon go nie cofają.",
+  mchm: "Po pokonaniu rozpada się na dwa zwykłe Chmuraki.",
+  mkpt: "Ma cztery razy grubszy pancerz niż Kryształowy ptak.",
+  mbal: "Wysypują się z niego cztery mroczne latawce.",
+  mpor: "Jego podmuch sięga dalej, a stwory niesie szybciej i dłużej.",
+  mzaj: "Skacze częściej i dalej niż zwykły zając.",
+  mpar: "Jego parasol wytrzyma 12 ciosów i osłania więcej stworów.",
+  mduch: "Osłania się mgłą częściej, a mgła chroni go mocniej.",
+  misk: "Wraca do siostry z pełnym zdrowiem.",
+  msli: "Zostawia większą mgiełkę, która leczy mocniej.",
+  mboss: "Boss. Grzmi częściej, dalej i ogłusza wieże na dłużej.",
+  mkro: "Boss. Gubi trzy nasionka naraz, i to częściej.",
+  mkot: "Boss. Rzuca kłębkiem częściej, dalej i na dłużej.",
+  kom: "Pędzi, a spowolnienie, mróz i podmuch na nią nie działają. Zatrzyma ją tylko obłok myszki.",
+  zol: "Co kilka sekund daje stworom obok tęczową tarczę, która zbiera obrażenia.",
+  cma: "Co kilka sekund leczy wszystkie stwory obok siebie.",
+  zuk: "Ma bardzo gruby pancerz. Gdy straci połowę zdrowia, pancerz pęka, a żuk otwiera skrzydła i przyspiesza.",
+  smo: "Boss setnej fali. Ma trzy etapy: grzmi, potem woła pomocników i rozdaje tarcze, a na końcu się rozpędza.",
 };
 const TD_FOE_RADA = {
   lat: "Postaw wieżę gromu, bo rani kilka stworów naraz.",
@@ -33,10 +52,30 @@ const TD_FOE_RADA = {
   kro: "Przyda się wieża, która rani wiele stworów naraz.",
   kot: "Dotknij oplątanej wieży, aby ją rozplątać.",
   boss: "Rozstaw wieże dalej od siebie, żeby nie ogłuszył wszystkich.",
+  mlat: "Zamiast Podmuchu użyj Wiatraczka i wieży gromu.",
+  mchm: "Przyda się wieża, która rani kilka stworów naraz.",
+  mkpt: "Użyj przebicia pancerza albo bardzo mocnych ciosów.",
+  mbal: "Pokonaj go daleko od bazy, żeby zdążyć z latawcami.",
+  mpor: "Pokonaj go najpierw, zanim rozpędzi całą grupę.",
+  mzaj: "Postaw mocne wieże także blisko bazy.",
+  mpar: "Trąba powietrzna i pioruny najszybciej zużyją parasol.",
+  mduch: "Bij go mocno w przerwach między mgłami.",
+  misk: "Pokonaj obie prawie jednocześnie, najlepiej piorunem.",
+  msli: "Pokonaj go pierwszego, bo inaczej wyleczy resztę.",
+  mboss: "Mocne wieże postaw daleko od siebie i od drogi.",
+  mkro: "Trąba powietrzna i Gromowy młot poradzą sobie z siewkami.",
+  mkot: "Szybko dotykaj oplątanych wież.",
+  kom: "Obłok myszki zostaw na nią. Pomogą szybkie strzały.",
+  zol: "Pokonaj go najpierw, bo wciąż odnawia tarcze.",
+  cma: "Bij ją najpierw albo rań wszystkie stwory naraz.",
+  zuk: "Zacznij od przebicia pancerza, a przy bazie zostaw zapas mocy.",
+  smo: "Wydaj wszystkie monety przed setną falą i zachowaj obłok na ostatni etap.",
 };
+// Ile fal pokazuje karta stwora: 100, gdy mapa jest wygrana albo stwór żyje tylko w późnych falach
+const tdDataMax = () => (TD.inf || TDS.won[TD_LEVELS.indexOf(tdDataL())] || (TD_EN[TD_RULES.card] && tdFarFoe(TD_RULES.card)) ? TD_FAR : tdDataL().waves);
 const tdDataL = () => TD.L || TD_LEVELS[0];
 function tdDataWave(d) {
-  TD_DATA.n = Math.max(0, Math.min(tdDataL().waves - 1, TD_DATA.n + d));
+  TD_DATA.n = Math.max(0, Math.min(tdDataMax() - 1, TD_DATA.n + d));
   tdSfx("tap");
 }
 // Skład wszystkich fal mapy: cnt[n][rodzaj] – ile sztuk, weak[n] – najmniejszy mnożnik zdrowia słabszych bossów
@@ -45,7 +84,7 @@ function tdDataWaves(L) {
   if (c[L.id]) return c[L.id];
   const cnt = [],
     weak = [];
-  for (let n = 0; n < L.waves; n++) {
+  for (let n = 0; n < TD_FAR; n++) {
     cnt[n] = {};
     for (const [t, , mul] of tdWave(L, n)) {
       cnt[n][t] = (cnt[n][t] || 0) + 1;
@@ -57,12 +96,12 @@ function tdDataWaves(L) {
 // Statystyki stwora t w fali o indeksie n – te same wzory co tdSpawn (25)
 function tdFoeStats(L, t, n) {
   const d = TD_EN[t];
-  return { hp: Math.round(d.hp * tdHpMul(L, t, n)), sp: Math.round(d.sp * (1 + 0.025 * n)) };
+  return { hp: Math.round(d.hp * tdHpMul(L, t, n)), sp: Math.round(d.sp * tdSpMul(L, n)) };
 }
 // Obrażenia jednego trafienia wieży k (poziom lv) w stwora t, po odjęciu pancerza; bez altany, wiatraczka i mgły
-function tdDataHit(k, lv, t) {
+function tdDataHit(k, lv, t, rk) {
   const w = TD_TOWERS[k];
-  return tdArmDmg(t, w.dmg[lv] * (k === "kry" && TD_EN[t].boss ? TD_KRY_BOSS : 1), !!(w.pierce && w.pierce[lv]));
+  return tdArmDmg(t, tdLvV(k, "dmg", lv, rk) * (k === "kry" && TD_EN[t].boss ? TD_KRY_BOSS : 1), !!(w.pierce && w.pierce[lv]));
 }
 const tdNum1 = (x) => String(Math.round(10 * x) / 10).replace(".", ",");
 function tdFoeTags(t) {
@@ -76,10 +115,15 @@ function tdFoeTags(t) {
   if (d.umb) a.push(`parasol przyjmuje ${d.umb[0]} ciosów · osłania ${d.umb[1]} za sobą`);
   if (d.jump) a.push(`skok co ${tdNum(d.jump[0])} s · o ${d.jump[1]} dalej`);
   if (d.fog) a.push(`mgiełka leczy ${Math.round(100 * d.fog[3])}% zdrowia na sekundę · znika po ${tdNum(d.fog[1])} s`);
-  if (d.twin) a.push(`wraca po ${tdNum(d.twin)} s z 60% zdrowia, dopóki leci siostra`);
+  if (d.twin) a.push(`wraca po ${tdNum(d.twin)} s z ${Math.round(100 * (d.twinHp || 0.6))}% zdrowia, dopóki leci siostra`);
   if (d.seed) a.push(`${d.seed[1]} nasionka co ${tdNum(d.seed[0])} s`);
+  if (d.tar) a.push(`tarcza co ${tdNum(d.tar[0])} s · zasięg ${d.tar[1]} · zbiera ${Math.round(100 * d.tar[2])}% zdrowia stwora`);
+  if (d.lecz) a.push(`leczy co ${tdNum(d.lecz[0])} s · zasięg ${d.lecz[1]} · ${Math.round(100 * d.lecz[2])}% zdrowia`);
+  if (d.pek) a.push(`pancerz pęka przy ${Math.round(100 * d.pek[0])}% zdrowia · potem szybkość ×${tdNum(d.pek[1])}`);
+  if (d.noSlow) a.push("nie da się spowolnić ani zatrzymać");
+  if (d.fazy) a.push("nowy etap przy 2/3 i 1/3 zdrowia");
   if (d.noCloud) a.push("gęsta chmura go nie spowalnia");
-  a.push(tdHeavy({ t }) ? "ciężki: Podmuch tylko spowalnia" : "Podmuch go cofa");
+  a.push(d.noKb ? "Podmuch go nie cofa" : tdHeavy({ t }) ? "ciężki: Podmuch tylko spowalnia" : "Podmuch go cofa");
   return a;
 }
 // Wiersze tabeli wieży k: [nazwa, [4 wartości]]
@@ -128,7 +172,7 @@ function tdDataCalc() {
     ["🐌", "Spowolnienia się nie sumują, działa najsilniejsze. Dwie altany też nie."],
     [">>>", "Droga: wiatr ×1,6 szybkości, gęsta chmura ×0,6, wodospad ×2."],
     ["↩", `Podmuch cofa jednego stwora najwyżej o ${TD_KB_MAX} łącznie, potem już tylko rani.`],
-    ["🌊", "Z każdą falą stwory mają więcej zdrowia i są szybsze o 2,5% wartości z 1. fali."],
+    ["🌊", "Z każdą falą stwory mają więcej zdrowia i są szybsze o 2,5% wartości z 1. fali, a po 20. fali o 0,3%."],
   ];
 }
 
@@ -142,12 +186,12 @@ function tdDataText(s, x, y, font, color, align, maxW) {
   ctx.fillText(s, x, y, maxW);
 }
 // Tabela: nagłówek „poziom 1–4” i wiersze [nazwa, 4 wartości]; zwraca dolną krawędź
-function tdDataTable(x, y, w, title, rows, rh, k0) {
+function tdDataTable(x, y, w, title, rows, rh, k0, od) {
   const N = rows[0][1].length; // 4 poziomy albo 5 kolumn, gdy 4. ma dwie drogi
   const c0 = w * (k0 || 0.4),
     cw = (w - c0) / N;
   tdDataText(title, x + 8, y + 12, TDF(800, 10), TDUI.sub);
-  for (let i = 0; i < N; i++) tdDataText(N === 5 ? (i < 3 ? "poz. " + (i + 1) : "4. droga " + (i - 2)) : "poziom " + (i + 1), x + c0 + cw * (i + 0.5), y + 12, TDF(800, 10), TDUI.sub, "center");
+  for (let i = 0; i < N; i++) tdDataText(N === 5 ? (i < 3 ? "poz. " + (i + 1) : "4. droga " + (i - 2)) : "poziom " + (i + 1 + (od || 0)), x + c0 + cw * (i + 0.5), y + 12, TDF(800, 10), TDUI.sub, "center");
   y += 18;
   rows.forEach(([name, vals], r) => {
     if (r % 2 === 0) {
@@ -171,14 +215,14 @@ function tdDataFoe(x, y, w, t) {
     s = tdFoeStats(L, t, D.n),
     first = W1.cnt.findIndex((c) => c[t]);
   // nazwa, liczba sztuk i wybór fali
-  tdFoeIcon(t, x + 112, y + 13, d.boss ? 0.4 : 0.85);
+  tdFoeIcon(t, x + 112, y + 13, t === "smo" ? 0.3 : d.boss ? 0.4 : 0.85);
   tdDataText(d.n, x + 132, y + 17, TDF(900, 16), TDUI.title);
   const nw = ctx.measureText(d.n).width + 132;
   tdDataText(cnt ? `×${cnt} w tej fali` : first > D.n ? `pojawi się w fali ${first + 1}` : d.child ? "wyrasta z nasionek królowej" : first < 0 ? "nie ma go na tej mapie" : "nie w tej fali", x + nw + 10, y + 16, TDF(800, 11), cnt ? TDUI.accD : TDUI.sub, "left", w - nw - 156);
   const sx = x + w - 138;
   tdBtn(sx, y - 1, 32, 26, "‹", () => tdDataWave(-1), D.n > 0 ? { fs: 15 } : { off: 1, fs: 15 });
-  tdDataText(`Fala ${D.n + 1}/${L.waves}`, sx + 69, y + 16, TDF(800, 12), TDUI.title, "center", 70);
-  tdBtn(sx + 106, y - 1, 32, 26, "›", () => tdDataWave(1), D.n < L.waves - 1 ? { fs: 15 } : { off: 1, fs: 15 });
+  tdDataText(`Fala ${D.n + 1}/${tdDataMax()}`, sx + 69, y + 16, TDF(800, 12), TDUI.title, "center", 70);
+  tdBtn(sx + 106, y - 1, 32, 26, "›", () => tdDataWave(1), D.n < tdDataMax() - 1 ? { fs: 15 } : { off: 1, fs: 15 });
   // kafelki statystyk
   const tiles = [
       [s.hp, "zdrowie", "#FFE3EA"],
@@ -218,11 +262,11 @@ function tdDataFoe(x, y, w, t) {
   const rows = ["kry", "grom", "pod"].map((k) => [
     TD_TOWERS[k].n,
     [0, 1, 2, 3].map((lv) => {
-      const hit = tdDataHit(k, lv, t);
+      const hit = d.far ? tdDataHit(k, 3, t, lv) : tdDataHit(k, lv, t); // stwory z późnych fal: poziomy 4–7
       return `${Math.ceil(s.hp / hit - 1e-9)}  (po ${tdNum1(hit)})`;
     }),
   ]);
-  cy = tdDataTable(x, cy + 24, w, "Ile trafień go pokona", rows, 20, 0.27);
+  cy = tdDataTable(x, cy + 24, w, "Ile trafień go pokona", rows, 20, 0.27, d.far ? 3 : 0);
   tdDataText("W nawiasie obrażenia jednego trafienia po odjęciu pancerza" + (d.mist ? ", bez mgły." : "."), x + 8, cy + 13, TDF(600, 10), TDUI.sub, "left", w - 16);
 }
 // Kafelki karty wieży (układ z okienka stworów w Fasolce): nazwa wiersza z tdTowerRows → [ikonka, krótki podpis, tło].

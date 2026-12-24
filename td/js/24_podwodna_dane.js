@@ -57,10 +57,9 @@ const TD_EORD = ["lat", "chm", "kpt", "por", "bal", "zaj", "par", "duch", "sli",
 // Boss: liczony od długości mapy, a w połowie mapy (boss środka) słabszy.
 // TD_HPQ – wzrost zdrowia po 9. fali; mapa może mieć własny (pole hpq w TD_LEVELS – długie mapy rosną szybciej)
 let TD_HPQ = 0.02;
-const TD_INF_HP = 0.05;
 function tdHpMul(L, t, n) {
-  // gra bez końca: zdrowie z ostatniej fali mapy, a każda następna dokłada TD_INF_HP
-  const inf = 1 + TD_INF_HP * Math.max(0, n + 1 - L.waves);
+  // po ostatniej fali mapy: zdrowie z niej razy tdInfHp (33)
+  const inf = tdInfHp(L, n);
   n = Math.min(n, L.waves - 1);
   if (TD_EN[t].boss) return inf * L.bossMul * L.hpMul * (1 + 0.06 * L.waves) * (0.35 + (0.65 * (n + 1)) / L.waves);
   const late = Math.max(0, n - 8);

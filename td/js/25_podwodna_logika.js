@@ -87,9 +87,9 @@ function tdStart(levelIndex) {
     lv: levelIndex,
     L,
     wave: 0,
-    lives: L.lives,
-    coins: Math.round(L.coins * (up("td_coin") ? 1.25 : 1)), // ulepszenia wiewiórki (UPGS_B w 14)
-    en: up("td_en") ? 4 : 2,
+    lives: L.lives + tdDrzV("life"), // stałe ulepszenia za gwiazdki (33d)
+    coins: L.coins + tdDrzV("coin"),
+    en: 2 + tdDrzV("en"),
     towers: [],
     enemies: [],
     shots: [],
@@ -101,7 +101,7 @@ function tdStart(levelIndex) {
     back: [], // pokonane iskierki, które wrócą
     welna: [], // lecące kłębki Kota Kłębusia
     welN: 0, // ile razy w tej grze oplątał wieżę (podpowiedź na początku)
-    inf: false, // gra bez końca po wygranej mapie (tdInfGo, 25b)
+    inf: false, // dalsza gra po wygranej mapie: fale 21–100 i bez końca (tdInfGo, 25b; 33)
     bossIn: null, // wejście bossa: cień i wstążka (29f)
     queue: [],
     queueT: 0,
@@ -140,6 +140,7 @@ function tdStart(levelIndex) {
 }
 function tdToSelect() {
   TD_ALBUM.q = [];
+  tdGraSave(); // zapis trwającej gry (33e)
   if (TD.mode === "build" || TD.mode === "wave") rapTd("quit");
   TD = { mode: "select" };
   skyPal(null);
@@ -155,8 +156,7 @@ function tdTowerAt(x, y) {
   return TD.towers.find((w) => w.x === x && w.y === y);
 }
 function tdStat(w, key) {
-  const a = TD_TOWERS[w.k][key];
-  return a ? a[w.lv] : 0;
+  return tdLvV(w.k, key, w.lv, w.rk);
 }
 function tdFx(x, y, color, count, bubble) {
   for (let i = 0; i < (count || 8); i++) {
@@ -194,7 +194,7 @@ function tdSpawn(type, mul) {
     // pełny boss wchodzi z cieniem i wstążką (29f), słabsi – tylko z napisem
     if (!e.gm) TD.bossIn = { t: 0, k: type };
     else tdMsg("Nadlatuje " + def.n + "!", 3);
-    tdSfx(type === "boss" ? "boss" : type === "kot" ? "boss3" : "boss2");
+    tdSfx({ boss: "boss", smo: "boss", kot: "boss3" }[tdRodz(type)] || "boss2");
   }
 }
 // Mały stwór z innego stwora (latawce z balonika, siewki z nasionek, wracająca iskierka): na trasie route w miejscu d
@@ -219,7 +219,7 @@ function tdFoeNew(type, mul) {
       hp,
       max: hp,
       gm: mul && mul < 1 ? mul : 0,
-      sp: def.sp * (1 + 0.025 * n),
+      sp: def.sp * tdSpMul(L, n),
       d: 0,
       seg: 0,
       route: tdCurRoute(),
@@ -243,13 +243,14 @@ function tdFoeNew(type, mul) {
       fogCd: 0,
       seedCd: def.seed ? def.seed[0] * 0.6 : 0,
       welCd: def.weln ? def.weln[0] * 0.6 : 0,
-      off: type === "lat" ? (Math.random() - 0.5) * 10 : 0, // stado nie leci gęsiego
+      off: tdRodz(type) === "lat" ? (Math.random() - 0.5) * 10 : 0, // stado nie leci gęsiego
     };
   tdPosAt(e);
   return e;
 }
 function tdStartWave() {
   if (TD.mode !== "build") return;
+  tdGraSave(); // wyjście w środku fali wraca do tej przerwy (33e)
   TD.wave += 1;
   TD.autoT = undefined;
   TD.queue = tdWave(TD.L, TD.wave - 1);
@@ -291,10 +292,13 @@ function tdHit(e, dmg, pierce, quiet, src) {
     return;
   }
   if (src && src.bD) dmg *= src.bD;
-  dmg = tdArmDmg(e.t, dmg, pierce);
-  if (e.wk > 0) dmg *= 1 + (e.wkF || 0);
   const def = TD_EN[e.t];
+  // Meteorowy żuk: poniżej połowy zdrowia pancerz pęka, a żuk przyspiesza
+  if (def.pek && !e.pek && e.hp < def.pek[0] * e.max) (e.pek = 1), (e.sp *= def.pek[1]), tdFx(e.x, e.y, "#8C7BB8", 10);
+  dmg = tdArmDmg(e.t, dmg, pierce || e.pek);
+  if (e.wk > 0) dmg *= 1 + (e.wkF || 0);
   if (e.mist > 0) dmg *= def.mist[2]; // Duch chmur w osłonie z mgły
+  if (e.tarS > 0) dmg = tdTarHit(e, dmg); // tarcza Tęczowego żółwia (33)
   // kubraczek z włóczki przyjmuje obrażenia pierwszy
   if (e.kubS > 0) {
     const k = Math.min(e.kubS, dmg);
@@ -307,9 +311,9 @@ function tdHit(e, dmg, pierce, quiet, src) {
   if (e.hp > 0) return;
   // iskierka z pary: gdy druga żyje, ta wróci – monety dopiero za obie (tdUpdMore)
   if (def.twin && e.tw && e.tw.hp > 0) {
-    TD.back.push({ t: 0, max: def.twin, tw: e.tw, b: e.twB, mx: e.max, kub: e.kub, kb: e.kbSum || 0 });
+    TD.back.push({ k: e.t, t: 0, max: def.twin, tw: e.tw, b: e.twB, mx: e.max, kub: e.kub, kb: e.kbSum || 0 });
     TD.rings.push({ k: "pop", t0: e.t, x: e.x, y: e.y - def.fly, s: tdEnK(e.t), t: 0, max: POP_MAX[e.t] });
-    tdSfx("x_" + e.t);
+    tdSfx("x_" + tdRodz(e.t));
     return;
   }
   if (def.split) for (let i = 0; i < def.split[1]; i++) tdFoeChild(def.split[0], e.route, e.d - 11 * i, def.split[2], { gold: 1, sm: 0.8, off: 7 * (i - 1) });
@@ -322,7 +326,7 @@ function tdHit(e, dmg, pierce, quiet, src) {
   qEvt("kill", 1);
   tdGoldText(e.x, e.y - 14, gold);
   TD.rings.push({ k: "pop", t0: e.t, x: e.x, y: e.y - (def.fly || 0), s: tdEnK(e.t), t: 0, max: POP_MAX[e.t] }); // znika po swojemu (28z)
-  tdSfx("x_" + e.t);
+  tdSfx("x_" + tdRodz(e.t));
   TD.joy = Math.max(TD.joy, boss ? 2.5 : 0.5);
   if (boss) tdMsg(def.n + " pokonany!", 2.5);
 }
@@ -345,6 +349,7 @@ function tdEnemySpeed(e) {
 }
 // Spowolnienie: liczy się najsilniejsze
 function tdSlow(e, f, time) {
+  if (TD_EN[e.t].noSlow) return; // Kometka (33)
   e.slow = Math.max(e.slow, time);
   e.slowF = Math.min(e.slowF, f);
 }
@@ -352,7 +357,7 @@ function tdSlow(e, f, time) {
 // najwyżej o TD_KB_MAX – inaczej mocny Wir/Gejzer ze spowolnieniem trzymał stwory w miejscu bez końca (fala się nie kończyła)
 const TD_KB_MAX = 160;
 function tdKnock(e, d) {
-  if (e.jmp > 0 || e.kbImm > 0 || (e.kbSum || 0) >= TD_KB_MAX) return;
+  if (TD_EN[e.t].noKb || e.jmp > 0 || e.kbImm > 0 || (e.kbSum || 0) >= TD_KB_MAX) return;
   d = Math.min(d, TD_KB_MAX - (e.kbSum || 0), e.d);
   e.kbSum = (e.kbSum || 0) + d;
   e.d -= d;
@@ -379,6 +384,7 @@ function tdUpdEnemies(dt) {
     tdPosAt(e);
     if (e.route.kubD && d0 < e.route.kubD && e.d >= e.route.kubD) tdKubGive(e); // zszedł z dywanika
     const awake = !(e.freeze > 0); // w obłoku myszki moce stworów czekają
+    if (awake && def.far) tdFarMoce(e, def, dt); // tarcza żółwia, leczenie ćmy, etapy Smoka (33)
     // Zając co kilka sekund robi długi skok (na wodospadzie i tuż przed bazą nie skacze)
     if (e.jmp > 0) e.jmp -= dt * (awake ? 1 : 0);
     else if (def.jump && awake && (e.jmpCd -= dt) <= 0 && e.k !== "b" && e.route.len - e.d > def.jump[1] + 40) {
@@ -428,7 +434,7 @@ function tdUpdEnemies(dt) {
     }
     // Burzowy wieloryb co kilka sekund grzmi i ogłusza pobliskie wieże
     if (def.stun && awake && (e.stunCd -= dt) <= 0) {
-      e.stunCd = def.stun[0];
+      e.stunCd = def.stun[0] * (e.faza === 2 ? 0.6 : 1);
       TD.rings.push({ k: "stun", x: e.x, y: e.y, r: def.stun[1], t: 0, max: 0.6 });
       tdSfx("stun");
       for (const w of TD.towers) if (Math.hypot(w.x - e.x, w.y - e.y) < def.stun[1]) (w.stun = def.stun[2]), (w.stunMax = def.stun[2]);
@@ -488,7 +494,7 @@ function tdUpdMore(dt) {
   for (const b of TD.back) {
     if (b.tw.hp <= 0) b.t = 99; // druga też pokonana albo doleciała do bazy – ta już nie wróci
     else if ((b.t += dt) >= b.max) {
-      const e = tdFoeChild("isk", b.tw.route, b.tw.d - 14, 1, { tw: b.tw, twB: b.b, kub: b.kub, max: b.mx, hp: Math.round(0.6 * b.mx) });
+      const e = tdFoeChild(b.k, b.tw.route, b.tw.d - 14, 1, { tw: b.tw, twB: b.b, kub: b.kub, max: b.mx, hp: Math.round((TD_EN[b.k].twinHp || 0.6) * b.mx) });
       e.kbSum = Math.max(b.kb, b.tw.kbSum || 0); // limit cofania przechodzi na wracającą – inaczej Podmuch cofał siostry w kółko i fala się nie kończyła
       b.tw.tw = e;
       TD.rings.push({ k: "twin", x: e.x, y: e.y - 6, t: 0, max: 0.5 });
@@ -570,10 +576,11 @@ function tdSim(dt) {
   if (TD.queue.length || TD.enemies.length || TD.seeds.length) return;
   qEvt("wave", 1);
   if (TD.wave === TD.L.waves && !TD.inf) return void tdEnd(true);
+  if (TD.inf && TD.wave === TD_FAR) return void tdFarWin(); // setna fala (33)
   if (TD.inf) tdInfSave();
   const bonus = tdWaveBonus(TD.L, TD.wave);
   TD.coins += bonus;
-  const enGot = tdAddEn(1);
+  const enGot = tdAddEn(TD.inf ? (TD.wave % 5 ? 2 : 4) : 1); // po 20. fali więcej ◆, bo kosztują nimi poziomy 5–7 (33)
   TD.mode = "build";
   tdForkTurn();
   TD.shots = [];
@@ -584,6 +591,7 @@ function tdSim(dt) {
   TD.wave === TD.vdW && tdVendCome(); // w tej przerwie podpływa borsuk (56)
   TD.welna = [];
   for (const w of TD.towers) w.stun = w.wel = 0;
-  tdMsg(`Fala pokonana! +${bonus} monet` + ", " + (enGot ? "+1 energii" : `energia pełna (${TD_EN_MAX}◆)`) + (TD.routeB ? `. Następna: ${TD.L.fork.names[TD.sw]}` : ""), TD.routeB ? 4 : 2.6);
+  tdGraSave(); // zapis trwającej gry (33e)
+  tdMsg(`Fala pokonana! +${bonus} monet` + ", " + (enGot ? `+${enGot}◆` : `energia pełna (${TD_EN_MAX}◆)`) + (TD.routeB ? `. Następna: ${TD.L.fork.names[TD.sw]}` : ""), TD.routeB ? 4 : 2.6);
   tdSfx("clear");
 }
