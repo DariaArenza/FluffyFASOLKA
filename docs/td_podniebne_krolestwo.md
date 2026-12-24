@@ -299,7 +299,35 @@ Mapa 1 (`24b`): trasa ok. 2830 px (wcześniej 2250) – balans fal do sprawdzeni
          - Strona jest widoczna tylko wtedy, gdy mapa 3 jest w `TD_LEVELS` – teraz pod `?mapa3`, a po kroku 7 pokaże się sama wszystkim (propozycja, do potwierdzenia przez użytkowniczkę).
          - Ślimak i Iskierki: w Zasadach „pokonana wraca” zamiast mylącego „trafiona”; w albumie i Dokładnych danych (wspólny tekst `TD_FOE_TXT`, 29c) dopisane, że mgiełka nie leczy bossów ani ślimaków, a monety za iskierki są dopiero za parę; w danych także, po ilu sekundach mgiełka znika i że iskierka wraca, dopóki leci siostra.
          - Test w kodzie (4 rozmiary okna): teksty mieszczą się w okienkach. Stara strona „Cel gry” jest pełna (ostatnia linijka sięga 4 px w pas przycisków) – nic do niej nie dopisywać.
-       - **Plan dodania mapy 3 do gry (kolejność):** (1)–(5) – gotowe; (6) balans symulacją – trudniejsza od mapy 2, ale do wygrania; (7) karta wyboru i otwieranie po wygraniu mapy 2, potem scalenie.
+       - **✅ Mapa 3, krok 6 – balans (lbd-0.9.61, 24.12.2026):**
+         - Zdrowie stworów `hpMul` 1,4 (było 1,6). Wygrane w symulacji, obrony: Kryształowa + Gromu / same Gromu / same Kryształowe / mieszana:
+
+           | Gracz | Mapa 2 ze zwrotnicą (10 losowań) | Mapa 3 (15 losowań) |
+           |---|---|---|
+           | początkujący | 100 / 100 / 70 / 10% | 47 / 100 / 13 / 47% |
+           | przeciętny | 100 / 100 / 100 / 80%, zostaje 19–20 żyć | 100% każdą obroną, zostaje 9–16 żyć |
+           | dobry | 100%, zostaje 16–20 żyć | 100%, zostaje 9–20 żyć |
+
+           Wyjątek: mieszana obrona początkującego i przeciętnego częściej wygrywa na mapie 3 (na mapie 2 trzeba nią obsadzić dwie drogi).
+         - Sprawdzone inne zdrowie: 1,6 za trudno (przeciętny samymi Kryształowymi 10%), 1,5 początkujący wygrywa tylko samymi Gromu, 1,35 Kryształowa + Gromu 67%, 1,3 za łatwo.
+         - Monety na start zostają 170: przy 220 straty żyć takie same. Liczba Iskierek i Ślimaków (`extra`) bez zmian – nie było potrzeby.
+         - Prawie wszystkie życia uciekają w 20. fali (bossowie); fale 1–19 automat zwykle przechodzi bez strat, na mapie 2 tak samo.
+         - Senne kręgi i kubraczek – średnio stracone życia w całej grze (15 losowań, 1000 żyć), początkujący / przeciętny:
+
+           | Ustawienie | Kryształowa + Gromu | Mieszana |
+           |---|---|---|
+           | obecne: kręgi 25%, kubraczek 15% (boss 5%) | 20,7 / 3,9 | 26,8 / 5,9 |
+           | bez sennych kręgów | 13,5 / 0,9 | 20,7 / 1,9 |
+           | bez kubraczka | 14,9 / 1,7 | 20,4 / 2,9 |
+           | kręgi 20% | 20,3 / 2,9 | 26,0 / 3,1 |
+           | kubraczek 20% | 22,2 / 5,3 | 27,7 / 5,5 |
+           | kręgi 20%, kubraczek 20% | 21,2 / 3,3 | 27,7 / 3,4 |
+
+           Wniosek: na nowych falach kubraczek jest już odczuwalny (2–6 żyć), a kręgi podobnie (3–7 żyć). **Propozycja: zostawić 25 / 15 / 5%. Czeka na decyzję użytkowniczki** – liczby `TD_SEN`, `TD_KUB`, `TD_KUB_BOSS` niezmienione.
+         - Mapy 1 i 2: wyniki symulacji takie same jak przed zmianą (12 i 36 zestawów po 10 losowań).
+         - Porządki: symulacja podzielona na `lbd_symulacja.js` (ustawienia i wyniki) i `lbd_automat.js` (gracz-automat), liczy na wszystkich rdzeniach (ok. 3 razy szybciej, te same wyniki); nowe opcje `loss`, `st`, `kubX`. Usunięte nieużywane resztki Fasolki (`HATN`, `ICO`, `ST_KW`). Pliki gry nie wymagały dzielenia.
+         - **Uwaga do kroku 7:** mapa 3 ma `diff: 1` z mapy 1, więc karta pokaże ją jako łatwą. Nie zmieniać samego `diff` – od niego zależą też fale (`li` w `tdWave`) i liczba bossów w finale (`TD_BOSS_FINAL`). Dodać osobne pole tylko dla karty, np. `cardDiff: 3` (26e), a `diff` zostawić.
+       - **Plan dodania mapy 3 do gry (kolejność):** (1)–(6) – gotowe; (7) karta wyboru i otwieranie po wygraniu mapy 2, potem scalenie.
        - Do decyzji: propozycja biomu z pięciu wysp (łąka, dmuchawce, owieczki, burza, pałac), boss mapy. Potem: balans symulacją, wejście do gry.
    **Tło mapy 2:** zrobione w kodzie (28n). Zapasowo, gdyby miało być z ChatGPT: prompt w `docs/ref_podniebne/prompt_tlo_mapy2.txt` (jako wzory dołączyć `td/img/tlo_niebo.webp` i `mapa2_podglad.png`; niebo lawendowo-brzoskwiniowe, bez różu, żeby nie zlewało się z trawą). Docelowo plik `td/img/tlo_zachod.webp`.
 

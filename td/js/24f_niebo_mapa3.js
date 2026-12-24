@@ -1,5 +1,5 @@
 // 24f_niebo_mapa3.js — Little Bean Defense, mapa 3 „Wełniana Dolina” (widok 3/4, lawenda, owieczki i włóczka): trasa, układ ozdób (TP_M3), kręgi.
-// Tu zmieniaj, co gdzie stoi. W budowie: mapa jest ukryta, widać ją tylko pod td/index.html?mapa3 (otwarta od razu). Fale własne (first, extra, themes), monety na razie z mapy 1, zdrowie wstępne – balans w kroku 6 planu.
+// Tu zmieniaj, co gdzie stoi. W budowie: mapa jest ukryta, widać ją tylko pod td/index.html?mapa3 (otwarta od razu). Fale własne (first, extra, themes), monety na start (170) z mapy 1, zdrowie własne (hpMul).
 // Rysunki: 30 (owce), 30b (domek), 30f (owczarnia), 30e (ozdoby), 30c (ziemia, woda, droga), 30d (ruch). Opis pól układu – w 24d (TP_M2); tu dochodzą: laki, sen, dywan.
 const TP_M3 = {
   rim: [[-70, 330], [-70, 200], [-20, 92], [10, 40], [56, 16], [150, 14], [290, 4], [430, 10], [580, 6], [720, 16], [830, 8], [930, 16], [986, 40], [1012, 100], [1032, 210], [1026, 330], [1010, 400], [1014, 470], [966, 530], [840, 538], [690, 532], [540, 542], [400, 536], [240, 546], [100, 542], [-70, 552]],
@@ -77,7 +77,7 @@ const TD_MAPA3 = Object.assign({}, TD_LEVELS[0], {
   first: [2, 5, 9, 11],
   extra: { isk: [3, 3], sli: [7, 4] }, // główne stwory tej mapy: z czasem coraz więcej par i ślimaków
   themes: [4, 1, 5, 0], // fala 5 iskierki, 10 kryształowa (z bossem), 15 ślimaki
-  hpMul: 1.6, // wstępnie: przy 2,0 nowych fal nie wygrywał żaden gracz-automat; dokładny balans – krok 6
+  hpMul: 1.4, // symulacja 24.12.2026 (15 losowań): przeciętny gracz wygrywa każdą obroną, początkujący – Kryształowa + Gromu ok. połowy gier; przy 1,5 wygrywa już tylko samymi Gromu, przy 1,3 prawie wszystkim
   // pole seed zostaje z mapy 1 – zależy od niego też rysunek tła (28)
   A: tpTrasa3(),
   gate: [30, 445],

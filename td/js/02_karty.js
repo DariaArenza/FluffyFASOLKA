@@ -234,24 +234,7 @@ function stCard(o) {
     cx += stChip(cx, cy, showName ? nm : "", th, F, ico, 20, left, lock) + 5;
   });
 }
-// kolory kart dla obu trybów
-const ST_KW = {
-  card: "#FFF8F0",
-  cardL: "#EFE2DA",
-  sh: "rgba(92,52,52,.25)",
-  title: "#6B3F3A",
-  text: "#6B3F3A",
-  sub: "#9C7468",
-  acc: "#D98A4E",
-  gold: "#F2AE3D",
-  goldL: "#E3BE8C",
-  ok: "#6DA85A",
-  track: "#EBDCD2",
-  chip: "#F6E8DC",
-  chipL: "#E6D5CB",
-  lockVeil: "rgba(120,90,90,.5)",
-};
-// Kraina kawy w trybie Podwójne espresso: ciemniejszy, kawowy akcent
+// kolory kart
 const ST_TD = {
   card: "#FFFDF8",
   cardL: "#E6E2F2",

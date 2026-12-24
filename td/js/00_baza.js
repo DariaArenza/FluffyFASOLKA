@@ -1,6 +1,6 @@
 // 00_baza.js — Little Bean Defense: płótno, skalowanie i zastępniki rzeczy, których silnik TD (skopiowany z Fasolki) używał z innych plików Fasolki.
 // Krok 2 planu (docs/td_podniebne_krolestwo.md): ekran poziomy 640×360, mapa przesuwana palcem (kamera TDcam w 26). Zapis w kluczach "lbd_…" – nigdy "fasolka_…".
-const GAME_VERSION = "lbd-0.9.60";
+const GAME_VERSION = "lbd-0.9.61";
 const $ = (id) => document.getElementById(id);
 var BI = 2,
   T = 0,
@@ -61,9 +61,7 @@ let menuOpen = false,
   popupOpen = false,
   won = false;
 const HS = { disc: {}, cnt: {}, traded: {} },
-  HD = {},
-  HATN = 0,
-  ICO = { hat: "🎩" };
+  HD = {};
 // stan myszki z platformówki – tdGuard podmienia go na chwilę
 const P = { x: 0, y: 0, w: 24, h: 22, face: 1, onG: true, vx: 0, vy: 0, sq: 0, joy: 0, climb: null, dead: 0, inv: 0, glide: false, shield: false };
 const up = () => 0; // ulepszenia wiewiórki – brak
