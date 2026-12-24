@@ -358,12 +358,14 @@ function tdSkyFront() {
   for (const run of skyKind("-")) {
     const b = skyBox(run),
       y = (b.y0 + b.y1) / 2,
-      n = Math.max(2, Math.round((b.x1 - b.x0) / 18));
+      pion = skyIsTop() && b.y1 - b.y0 > b.x1 - b.x0, // droga w górę lub w dół (mapa 3)
+      n = Math.max(2, Math.round((pion ? b.y1 - b.y0 : b.x1 - b.x0) / 18));
     ctx.fillStyle = "rgba(255,255,255,.28)"; // lekki welon – stwory zawsze widać (czytelność, 7.12.2026)
     ctx.beginPath();
     for (let i = 0; i <= n; i++) {
-      const x = b.x0 + ((b.x1 - b.x0) * i) / n + 3 * Math.sin(0.8 * t + i),
-        yy = y - 2 + (i % 2 ? 4 : -3) + 1.5 * Math.sin(1.1 * t + 2 * i),
+      const w = (i % 2 ? 4 : -3) + 1.5 * Math.sin(1.1 * t + 2 * i),
+        x = pion ? (b.x0 + b.x1) / 2 + w : b.x0 + ((b.x1 - b.x0) * i) / n + 3 * Math.sin(0.8 * t + i),
+        yy = pion ? b.y0 + ((b.y1 - b.y0) * i) / n + 3 * Math.sin(0.8 * t + i) : y - 2 + w,
         r = 9 + (i % 3) * 1.5;
       ctx.moveTo(x + r, yy);
       ctx.arc(x, yy, r, 0, 6.283);

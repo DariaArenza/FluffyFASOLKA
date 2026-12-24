@@ -1,4 +1,4 @@
-// 28t_niebo_droga3.js — Little Bean Defense, mapa 2 w widoku 3/4: nawierzchnia drogi, która mówi, co się dzieje, i kaskada.
+// 28t_niebo_droga3.js — Little Bean Defense, mapy w widoku 3/4: nawierzchnia drogi, która mówi, co się dzieje, i kaskada.
 // Zasada: zwykła droga jest kremowa; gdzie coś się dzieje, zmienia się kostka, a początek i koniec zaznacza próg (tpProg).
 //   błękitna z zawijasami = wiatr, lila placyk = zwrotnica (jak kręgi: „dotknij”), różowa mozaika = skrzyżowanie i złączenie dróg,
 //   lila = brama, lodowa = baza, biała z kłębami = gęsta chmura, chłodny kamień = nad wodospadem i pod nim. Woła tpRoad w 28r.
@@ -74,7 +74,7 @@ function tpDzieje(S) {
     tpKostka(run, TP_KOST.chmura);
     tpProg(run[0], TP_KOST.chmura); tpProg(run[run.length - 1], TP_KOST.chmura);
     const n = run.length - 1;
-    for (const sd of [-1, 1]) for (const [c, dy, m] of [["#C9C6EC", 2.5, 1], ["#FFFFFF", 0, 1], ["#F1EFFC", 2.2, 0.62]]) { ctx.fillStyle = c; for (let i = 0; i <= 8; i++) { const s = run[Math.round((n * (i + 0.2)) / 8.4)]; circ(s.x, s.y + sd * (TP.w / 2 + 2) + dy + (i % 2 ? 2 : -1) * sd, [6, 9, 7, 10.5, 8, 11, 7.5, 9, 5.5][i] * m); } }
+    for (const sd of [-1, 1]) for (const [c, dy, m] of [["#C9C6EC", 2.5, 1], ["#FFFFFF", 0, 1], ["#F1EFFC", 2.2, 0.62]]) { ctx.fillStyle = c; for (let i = 0; i <= 8; i++) { const s = run[Math.round((n * (i + 0.2)) / 8.4)]; const o = sd * (TP.w / 2 + 2 + (i % 2 ? 2 : -1)), pion = Math.abs(Math.sin(s.ang)) > 0.7; circ(s.x + (pion ? o : 0), s.y + (pion ? 0 : o) + dy, [6, 9, 7, 10.5, 8, 11, 7.5, 9, 5.5][i] * m); } } // pion – droga w górę lub w dół: kłęby po lewej i prawej
   }
   // skrzyżowania w zawijasach: środek grupy próbek „br”
   for (const run of skyRuns(S, (s) => s.br)) { const q = run.length, x = run.reduce((a, s) => a + s.x, 0) / q, y = run.reduce((a, s) => a + s.y, 0) / q; tpPlac(x, y, 27, TP_KOST.roz, 1); }

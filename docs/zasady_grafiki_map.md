@@ -4,6 +4,11 @@ Ustalone z użytkowniczką 23.12.2026 na mapach 2 („Ogród dmuchawców”, mi�
 
 ## 1. Widok i plansza
 - Widok 3/4: ziemia i droga z góry, budowle, rośliny i postacie lekko od przodu. Podstawy, dachy, misy i podesty to elipsy (wysokość ok. 0,37 szerokości), a bok przedmiotu widać pod wierzchem.
+- **Perspektywa przy górnym brzegu** (24.12.2026, użytkowniczka przy owczarni na mapie 3: „może wystawać poza mapę delikatnie, bo perspektywa”): liczy się miejsce podstawy, nie czubka. Podstawa zawsze stoi na ziemi, a dach, korona drzewa czy komin mogą delikatnie wystawać ponad górny brzeg na tle nieba – to daje głębię.
+  - Wystaje najwyżej ok. jedna czwarta–jedna trzecia wysokości, nigdy drzwi ani podest; czubek nie może być ucięty ekranem (najwyżej ok. 25 ponad y = 0).
+  - Dlatego wysokie budowle przy górnym brzegu przesuwaj w górę, zamiast wciskać je tuż nad drogę: między podestem a drogą ma zostać widoczny pas ziemi.
+  - Dotyczy tylko górnego brzegu. Na dole nic nie zwisa poza ziemię, a po bokach wychodzą najwyżej krzewy.
+  - Dalej (wyżej na mapie) = odrobinę mniejsze, bliżej (niżej) = większe; bliższe zasłania dalsze.
 - **Jedno duże pole** na chmurach, z grubym brzegiem widocznym od dołu. Bez osobnych wysp, schodów i mostków. Niebo tylko wąskim pasem wokół, malowane jedynie tam, gdzie je widać (`TP.kryte`).
 - Światło z lewej u góry, wszystkie cienie w prawo i lekko w dół, miękkie, w ciemnym odcieniu barwy ziemi (`TS.sh`).
 - Nic nie lewituje: każda rzecz ma podstawę, cień i stoi na platformie. Balon stoi na podeście i ma liny.
@@ -32,7 +37,38 @@ Budynek musi wyglądać na budynek (drzwi wyższe od stwora), kwiat na kwiat. Oz
 - Duże sceny w różnych rogach tworzą trójkąt albo czworokąt i mają różną wielkość; dwie duże nie stoją obok siebie.
 - W środku tylko jedna–dwie małe sceny, będące echem dużej (np. dmuchawce, kryształy), i pojedyncze kwiatki. Puste miejsce też jest potrzebne – inaczej jest oczopląs.
 - Każda mapa ma motyw przewodni powtórzony w kilku ozdobach (mapa 1 – wiatr: wiatrak, tulipany, wiatraczki, balon; mapa 2 – dmuchawce). Stokrotki w kilku większych kępkach, nie równo rozsypane.
+- Każda scena ma wokół siebie luz: nie wciskaj jej między dwa odcinki drogi. Gdy się nie mieści, przenieś ją w wolne miejsce, a tam zostaw kilka kwiatków. Ciemniejsza plama ziemi tylko pod ozdobą, a płotek nie zasłania pyszczków.
 - Latarenki parami przy bramie i przy bazie. Trasa ma zawijasy i zakręty, bywa „zwariowana”.
+
+## 4a. Porządek na mapie: gdzie co stoi (24.12.2026, prośba użytkowniczki przy mapie 3)
+**Miejsca – każde ma jedno zadanie:**
+| Miejsce | Co tam stoi |
+|---|---|
+| rogi | duże sceny: bohater mapy w jednym rogu, w pozostałych po jednej scenie o różnej wielkości |
+| górny brzeg | średnie ozdoby (drzewka) mniej więcej symetrycznie po bokach drogi |
+| dolny brzeg | tylko niskie rzeczy (płotek, grzybki, krzewy), bo wysokie zasłaniałyby drogę |
+| boki między rogami | przerwa: krzewy przy samym brzegu, kwiatki, woda. Dwie sceny nie stoją jedna tuż nad drugą |
+| środek | droga, kręgi, baza; najwyżej jedna mała scena i kwiatki |
+
+**Jedna scena = jedna opowieść w jednym miejscu.** Rzeczy, które do siebie należą, stoją razem (owce piją przy oczku, kładka prowadzi do pasącej się owcy, dym leci z komina). Lepsza jedna większa scena niż dwie małe obok siebie z tym samym motywem.
+
+**Motyw nie w każdym kącie:** te same postacie najwyżej w trzech–czterech miejscach mapy, nie dwa razy przy tym samym brzegu. Pozostałe sceny niosą motyw inaczej – budynkiem, kwiatami, wzorem (uwaga użytkowniczki do mapy 3: „owce na dole to już za dużo”).
+
+**Budowa sceny:** jeden główny element (największy albo najjaśniejszy), dwa–trzy towarzyszące, wyraźnie mniejsze, i drobiazgi z przodu. Układ w trójkąt, nie w rządek. Postacie patrzą do środka sceny lub mapy. Ciemniejsza łączka obejmuje całą scenę i kończy się tuż za nią – nigdy nie jest większą, pustą plamą.
+
+**Odstępy:**
+- budowla od wody i drogi: widoczny pas ziemi (co najmniej 15–20 jednostek od podestu), zwłaszcza między budowlą a strumieniem;
+- między sąsiednimi scenami: co najmniej jedna szerokość drogi (42) wolnego miejsca;
+- ozdoby jednej sceny mogą się nakładać, ale brzegiem: zasłonięta najwyżej jedna trzecia ważnej ozdoby, nigdy pyszczek, drzwi ani środek wody. Rogi dwóch owiec się nie stykają.
+
+**Czytelność:**
+- ozdoba stojąca pod drogą ma podstawę tak nisko, żeby jej czubek nie wchodził na kamienie (latarnia: ok. 50 poniżej dolnego brzegu drogi);
+- krąg i znak „+” nad nim zostają wolne; kółko z „+” ma barwę wyraźnie inną niż ziemia (`plus`, `plusD` w stylu mapy: na lawendzie malinowe, na zieleni i mięcie fioletowe);
+- latarnie stoją parami: przy bramie nad i pod drogą, przy bazie po obu stronach;
+- jasne i ciepłe barwy tylko w scenach i na drodze; krzewy ramy są ciemniejsze i spokojne. Znaki na ziemi (blade zawijasy) z dala od kwiatków i drogi, najwyżej 2–3;
+- ważna ozdoba nie jest ucięta krawędzią mapy; uciąć można tylko krzewy ramy.
+
+**W kodzie:** w `TP_….big` ozdoby są pogrupowane scenami z komentarzem (numer, miejsce, co to za scena), w scenie od tyłu do przodu; każda łączka w `laki` jest podpisana sceną. Po zmianie uruchom `node docs/narzedzia/lbd_kompozycja.js "?mapa3" 2` – pokaże ozdoby, które wchodzą na drogę lub krąg albo są ucięte.
 
 ## 5. Nakładanie i głębia
 - Scena ma trzy plany: ciemne wysokie krzewy z tyłu → budowla → jaśniejsze niskie krzewy i piwonie z przodu, **zachodzące na jej podstawę**. Podstawa nie może być cała odsłonięta ani cała zasłonięta.
@@ -41,10 +77,20 @@ Budynek musi wyglądać na budynek (drzwi wyższe od stwora), kwiat na kwiat. Oz
 - Trawa rzadko i delikatnie zachodzi na brzeg kamieni.
 - Duża budowla może częściowo zasłaniać niskie rośliny za sobą (np. tulipany za wiatrakiem) – to daje głębię.
 
+- **Woda jest jednym kształtem** (24.12.2026, użytkowniczka przy mapie 3: „wkradła się linia, powinno być połączone”): kaskada, rozlewisko i strumyk łączą się bez linii brzegu i szwów w poprzek. W kodzie rysuj je razem, barwa po barwie (najpierw brzeg wszystkich części, potem ciemna krawędź, woda, jasny nurt).
+
 ## 6. Szczegółowość ozdób
 - Każda duża ozdoba jest **wieloelementowa**: podest (2 stopnie), bryła, dach lub zwieńczenie, oraz co najmniej 3–4 detale (okna, drzwi, balustrada, pnącze, girlanda, misa z kwiatami, cegły).
 - Każda bryła ma 3–4 tony: jasny bok z lewej, środek, cień z prawej, jasna krawędź u góry. Bez konturów, ostre kształty.
 - Bogactwo z warstw i drobnych elementów, a nie z wielu różnych kolorów. Bez kolczastych sylwetek, kulek zamiast liści i idealnie równych rządków; wielkości powtarzanych elementów się zmieniają.
+
+## 6a. Różnorodność (24.12.2026, słowa użytkowniczki: „nie chcę, żeby zawsze wszystko było takie samo”)
+- Ozdoby mają być dobrze zrobione, skomplikowane, dopracowane i proporcjonalne (rozmiary – punkt 3, budowa – punkt 6).
+- Nowa mapa nie powtarza ozdób z poprzednich bez zmian. Wspólne rzeczy (kaskada, drzewo, płotek, latarenki, krzewy) dostają na niej własną wersję pasującą do tematu.
+- Wodospad na drodze mają mapy 1 i 2; z mapy 3 został usunięty jako powtarzalny (24.12.2026, użytkowniczka). Na nowej mapie nie dawaj go z przyzwyczajenia.
+- Na jednej mapie też nic nie jest wszędzie takie samo: woda w różnych miejscach ma inny kolor i charakter, a powtarzane postacie różnią się barwą, pozą i wielkością.
+- Paleta: **ziemia, trawa i krzewy na mapie są zawsze w jednym kolorze** (decyzja użytkowniczki; miętowe łąki na lawendzie odrzucone: „za dużo się dzieje”). Różne kolory mają tylko elementy ozdobne: budowle, zwierzęta, drzewka, kwiaty, woda.
+- Bez zmian zostaje to, co gracz musi rozpoznać: kremowa droga, kształt kręgów i znaczenie nawierzchni (punkt 8).
 
 ## 7. Kolor
 - Ziemia i rośliny z jednej rodziny barw. Każda mapa ma swój styl w `TP_ST`: 1 – ciepła zieleń pierwotnej mapy 1 z błękitnym niebem i fioletową skałą (`laka`), 2 – mięta z niebieskofioletowym (`mieta`). Lawenda (`lawenda`) czeka na inną mapę. Gdy mapa ma starszą wersję, nowa zachowuje jej barwy trawy i nieba.
@@ -52,16 +98,21 @@ Budynek musi wyglądać na budynek (drzwi wyższe od stwora), kwiat na kwiat. Oz
 - **Kolor kręgów jest zarezerwowany:** żadna ozdoba stojąca na trawie go nie ma, także w cieniach białych kwiatów (mapy 1 i 2 – fioletowe; na lawendzie byłyby różowe).
 - Żółty tylko w drobnych środkach kwiatów, gałkach i strzałce zwrotnicy.
 
+- **Drobna ozdoba ma inne barwy niż to, na czym stoi** (24.12.2026, użytkowniczka: „tulipany na grzbiecie owcy się zlewają”): kwiaty nie powtarzają kolorów budowli czy zwierzęcia pod nimi, a łodyżki są wyraźnie ciemniejsze od ziemi i krzewów. Lepiej trzy większe niż cztery małe.
+
 ## 8. Droga mówi, co się dzieje (`TP_KOST`, 28t)
 Zwykła – kremowe kamienie; wiatr – błękitne płyty z zawijasami; gęsta chmura – białe kamienie z kłębami po bokach; skrzyżowanie i złączenie – różowa mozaika; zwrotnica – lila placyk; brama – lila; baza – lodowa; wodospad – kaskada trzech stopni z rozlewiskiem. Zmianę zaczyna i kończy próg z małych kamieni.
 
 ## 9. Ruch
-Jeden wolny wiatr (`tpWiatr`) i małe wychylenia. Najwięcej rusza się woda, stwory i bohater mapy; krzewy i piwonie stoją. Przy „Mniej ruchu” (`CALM`) wszystko stoi.
+Jeden wolny wiatr (`tpWiatr`) i małe wychylenia. Najwięcej rusza się woda, stwory i bohater mapy; krzewy i piwonie stoją. Postacie (owce) spokojnie oddychają i mrugają, każda w innym rytmie. Przy „Mniej ruchu” (`CALM`) wszystko stoi.
 
 ## 10. Sprawdź przed pokazaniem
 - [ ] obejrzana cała mapa i widok z telefonu z wieżami i stworami
 - [ ] po zmrużeniu oczu widać najpierw drogę, potem kręgi, potem jednego bohatera
-- [ ] nic nie wystaje za brzeg, nie wisi, nie wchodzi na drogę ani krąg
+- [ ] nic nie wystaje za brzeg (poza czubkami przy górnym brzegu, punkt 1), nie wisi, nie wchodzi na drogę ani krąg
+- [ ] każda scena ma swoje miejsce, jeden główny element i wolny pas wokół; budowle nie dotykają wody (punkt 4a)
+- [ ] `lbd_kompozycja.js` nie pokazuje ozdób na drodze ani na kręgach
 - [ ] duże ozdoby mają trzy plany i zasłoniętą część podstawy
 - [ ] kolor kręgów nie powtarza się na trawie
+- [ ] żadna duża ozdoba ani woda nie jest kopią z innej mapy; na tej mapie nic nie powtarza się identycznie
 - [ ] fale działają na każdej trasie, inne mapy bez zmian, płynność w normie

@@ -36,11 +36,9 @@ const SKY = {
   grassL2T: "#C1D87B",
   grassM2T: "#A2BD62",
   grassD2T: "#90AC57",
-  vine: "#8FBE5E",
   clod: "rgba(196,202,246,.42)", // grudki ziemi w skale (28b)
   drip: "#8FD3F6", // strużki wody
   wet: "rgba(80,70,160,.22)", // mokry ślad na skale
-  vineL: "#ACD27A",
   road: "#F5EDDF",
   roadE: "#DDD0BC", // brzeg płyt
   roadL: "#FFFAF0",
@@ -55,6 +53,8 @@ const SKY = {
   pad: "#9D90D8",
   padD: "#7C6EC2",
   padIn: "#B5AAE8",
+  plus: "", // znak „+” nad wolnym kręgiem: [barwa plus, cień plusD]; puste = fiolet interfejsu
+  plusD: "",
   water: "#8FD3F6",
   seaEdge: "", // złota krawędź morza chmur (mapa 2, zachód słońca)
 };

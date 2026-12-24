@@ -1,5 +1,4 @@
 // 25_podwodna_logika.js — Little Bean Defense, logika cz. 1: stan gry (TD), trasy, ruch wrogów, wieże i pociski, fale (tdSim). Dalej – 25b_podwodna_akcje.js
-// Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 // TD.mode: "select" wybór mapy, "build" przerwa między falami, "wave" trwa fala, "win" / "lose" koniec.
 let TD = { mode: "select" };
 
@@ -39,6 +38,28 @@ function tdSwitch() {
   tdSfx("tap");
   return true;
 }
+// Dywanik z włóczki (mapa 3, pole dywan układu): droga od początku trasy r do jego końca, tam stwór dostaje kubraczek; bez dywanika – null
+function tdKubD(L, r) {
+  const w = L.sky && L.sky.tp && L.sky.tp.dywan;
+  if (!w || !r) return null;
+  for (let i = 1; i < r.pts.length; i++) {
+    const a = r.pts[i - 1],
+      b = r.pts[i];
+    if (Math.abs(a.y - w[2]) < 3 && Math.abs(b.y - w[2]) < 3 && a.x < w[1] && b.x >= w[1]) return a.d + w[1] - a.x;
+  }
+  return null;
+}
+// Kubraczek z włóczki: raz na stwora (e.kub), e.kubS – ile obrażeń jeszcze pochłonie, e.kubM – ile na początku
+function tdKubGive(e) {
+  if (e.kub) return;
+  e.kub = 1;
+  e.kubS = e.kubM = e.max * (TD_EN[e.t].boss ? TD_KUB_BOSS : TD_KUB);
+  tdFx(e.x, e.y, "#FFF6E8", 6);
+  tdSfx("tap");
+}
+// Senny krąg (mapa 3, pole senne): wieża na nim strzela o TD_SEN wolniej. tdSenK – mnożnik przerwy między strzałami.
+const tdSen = (x, y) => !!(TD.L && TD.L.senne && TD.L.senne.some((p) => p[0] === x && p[1] === y));
+const tdSenK = (sen) => (sen ? 1 / (1 - TD_SEN) : 1);
 // Stwory chodzące są tuż nad płytami trasy: środek uniesiony o tyle (latające podnosi rysunek – pole fly).
 function tdLift(type) {
   return TD_EN[type].fly ? 0 : Math.round(TD_EN[type].r * 0.4);
@@ -105,6 +126,7 @@ function tdStart(levelIndex) {
     hurt: 0, // błysk przy utracie życia (28g)
     flyC: [], // monetki lecące do licznika (28g)
   };
+  for (const r of [TD.routeA, TD.routeB]) if (r) r.kubD = tdKubD(L, r); // koniec dywanika na trasie
   TD.forkD = TD.routeB ? tdForkDist(TD.routeA, TD.routeB) : 0;
   let seenTip = false;
   try {
@@ -273,12 +295,19 @@ function tdHit(e, dmg, pierce, quiet, src) {
   if (e.wk > 0) dmg *= 1 + (e.wkF || 0);
   const def = TD_EN[e.t];
   if (e.mist > 0) dmg *= def.mist[2]; // Duch chmur w osłonie z mgły
+  // kubraczek z włóczki przyjmuje obrażenia pierwszy
+  if (e.kubS > 0) {
+    const k = Math.min(e.kubS, dmg);
+    e.kubS -= k;
+    dmg -= k;
+    if (e.kubS <= 0) tdFx(e.x, e.y, "#F5AE8E", 7), tdFx(e.x, e.y, "#FFF6E8", 5); // pruje się na kłaczki
+  }
   e.hp -= dmg;
   if (!quiet) e.hit = 0.12;
   if (e.hp > 0) return;
   // iskierka z pary: gdy druga żyje, ta wróci – monety dopiero za obie (tdUpdMore)
   if (def.twin && e.tw && e.tw.hp > 0) {
-    TD.back.push({ t: 0, max: def.twin, tw: e.tw, b: e.twB, mx: e.max });
+    TD.back.push({ t: 0, max: def.twin, tw: e.tw, b: e.twB, mx: e.max, kub: e.kub });
     TD.rings.push({ k: "pop", t0: e.t, x: e.x, y: e.y - def.fly, s: tdEnK(e.t), t: 0, max: POP_MAX[e.t] });
     tdSfx("x_" + e.t);
     return;
@@ -344,8 +373,10 @@ function tdUpdEnemies(dt) {
     if (e.freeze > 0) e.freeze -= dt;
     const def = TD_EN[e.t];
     if (TD.routeB && e.d < TD.forkD) e.route = tdCurRoute(); // przed rozwidleniem decyduje zwrotnica
+    const d0 = e.d;
     e.d += tdEnemySpeed(e) * dt;
     tdPosAt(e);
+    if (e.route.kubD && d0 < e.route.kubD && e.d >= e.route.kubD) tdKubGive(e); // zszedł z dywanika
     const awake = !(e.freeze > 0); // w obłoku myszki moce stworów czekają
     // Zając co kilka sekund robi długi skok (na wodospadzie i tuż przed bazą nie skacze)
     if (e.jmp > 0) e.jmp -= dt * (awake ? 1 : 0);
@@ -422,7 +453,7 @@ function tdUpdMore(dt) {
   for (const b of TD.back) {
     if (b.tw.hp <= 0) b.t = 99; // druga też pokonana albo doleciała do bazy – ta już nie wróci
     else if ((b.t += dt) >= b.max) {
-      const e = tdFoeChild("isk", b.tw.route, b.tw.d - 14, 1, { tw: b.tw, twB: b.b, max: b.mx, hp: Math.round(0.6 * b.mx) });
+      const e = tdFoeChild("isk", b.tw.route, b.tw.d - 14, 1, { tw: b.tw, twB: b.b, kub: b.kub, max: b.mx, hp: Math.round(0.6 * b.mx) });
       b.tw.tw = e;
       TD.rings.push({ k: "twin", x: e.x, y: e.y - 6, t: 0, max: 0.5 });
       tdSfx("twin");
@@ -493,7 +524,7 @@ function tdSim(dt) {
       continue;
     }
     if (TD_TOWERS[w.k].aura) continue; // altana nie strzela
-    if ((w.cd -= dt) <= 0) w.cd = tdFire(w) ? tdStat(w, "rate") * (w.bC || 1) : 0.05;
+    if ((w.cd -= dt) <= 0) w.cd = tdFire(w) ? tdStat(w, "rate") * (w.bC || 1) * tdSenK(tdSen(w.x, w.y)) : 0.05;
   }
   tdUpdShots(dt);
   if (TD.queue.length || TD.enemies.length || TD.seeds.length) return;

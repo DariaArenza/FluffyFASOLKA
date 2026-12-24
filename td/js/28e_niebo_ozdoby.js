@@ -1,4 +1,4 @@
-// Podniebne Królestwo – ozdoby (krok 3C). Same rysunki; rozstawienie w scenach – pole sky.deco mapy.
+// 28e_niebo_ozdoby.js — Little Bean Defense: ozdoby, część 1. Same rysunki; rozstawienie w scenach – pole sky.deco mapy.
 // Każda funkcja: x, y – punkt na ziemi (środek podstawy), s – skala (1 = rozmiar zwykły), v – drobna wariacja (liczba).
 // Styl: płasko, bez konturów, światło z lewej u góry: jasne plamy z lewej, ciemniejsze z prawej i od dołu.
 // Druga wersja (6.12.2026, „bardziej dopracowane”): więcej warstw cienia i światła, drobne szczegóły.
@@ -8,7 +8,6 @@ const SKY4 = {
   bush: "#7DB255",
   bushL: "#96C866",
   bushLL: "#B2DA80",
-  bushD: "#649A45",
   bushDD: "#517F38",
   pink: "#F3B2DC", // sakura
   pinkL: "#FAD0EC",

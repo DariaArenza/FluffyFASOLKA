@@ -12,8 +12,8 @@ const TD_FOE_TXT = {
   bal: "Po pęknięciu wysypują się z niego trzy małe latawce. Dobra na niego wieża gromu.",
   par: "Idzie z przodu i parasolem przyjmuje pierwsze 6 ciosów za stwory tuż za sobą. Najszybciej zużyją go częste strzały i piorun.",
   zaj: "Co kilka sekund robi długi skok i przelatuje nad kawałkiem drogi. W skoku nic go nie spowalnia.",
-  sli: "Bardzo wolny. Zostawia mgiełkę, w której inne stwory się leczą – pokonaj go, zanim nadejdzie reszta.",
-  isk: "Lecą parą. Gdy pokonasz tylko jedną, po chwili wraca przy siostrze – trzeba szybko trafić obie.",
+  sli: "Bardzo wolny. Zostawia mgiełkę, w której leczą się inne stwory (oprócz bossów i ślimaków). Pokonaj go, zanim nadejdzie reszta.",
+  isk: "Lecą parą. Gdy pokonasz jedną, po chwili wraca do siostry. Pokonaj obie szybko – monety dostaniesz dopiero za parę.",
   pus: "Mała i szybka. Wyrasta z nasionek, które gubi Królowa dmuchawców.",
   kro: "Boss. Co kilka sekund gubi nasionka, a z nich wyrastają siewki. Przyda się wieża, która rani wiele stworów.",
   boss: "Boss z pancerzem. Jego grzmot na chwilę ogłusza pobliskie wieże.",
@@ -79,8 +79,8 @@ function tdFoeTags(t) {
   if (d.split) a.push(`po pęknięciu ${d.split[1]} × ${TD_EN[d.split[0]].n}`);
   if (d.umb) a.push(`parasol przyjmuje ${d.umb[0]} ciosów · osłania ${d.umb[1]} za sobą`);
   if (d.jump) a.push(`skok co ${tdNum(d.jump[0])} s · o ${d.jump[1]} dalej`);
-  if (d.fog) a.push(`mgiełka leczy ${Math.round(100 * d.fog[3])}% zdrowia na sekundę`);
-  if (d.twin) a.push(`wraca po ${tdNum(d.twin)} s z 60% zdrowia`);
+  if (d.fog) a.push(`mgiełka leczy ${Math.round(100 * d.fog[3])}% zdrowia na sekundę · znika po ${tdNum(d.fog[1])} s`);
+  if (d.twin) a.push(`wraca po ${tdNum(d.twin)} s z 60% zdrowia, dopóki leci siostra`);
   if (d.seed) a.push(`${d.seed[1]} nasionka co ${tdNum(d.seed[0])} s`);
   if (d.noCloud) a.push("gęsta chmura go nie spowalnia");
   a.push(tdHeavy({ t }) ? "ciężki: Podmuch tylko spowalnia" : "Podmuch go cofa");

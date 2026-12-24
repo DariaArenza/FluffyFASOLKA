@@ -1,6 +1,5 @@
 // 26_podwodna_wyglad.js — silnik TD (skopiowany z Podwodnej twierdzy Fasolki), wygląd cz. 1: stałe interfejsu (TDUI, TDF, tdTf),
 // kamera (TDcam, tdCamClamp/To/Drag, tdView), tło (tdBG → tdSkyBG w 28). Podwodny wygląd usunięty 6.12.2026 (jest w historii gita).
-// Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 const TDST = { k: "", cv: null }; // nieruchoma część mapy narysowana raz
 let TDui = []; // przyciski narysowane w tej klatce: {x, y, w, h, fn}
 const TDF = (weight, size) => `${weight} ${size}px Nunito,Roboto,Helvetica,Arial,sans-serif`;
@@ -8,7 +7,6 @@ const TDF = (weight, size) => `${weight} ${size}px Nunito,Roboto,Helvetica,Arial
 const TDUI = {
   chip: "rgba(255,253,248,.88)",
   card: "rgba(255,253,248,.95)",
-  shadow: "rgba(67,63,122,.22)",
   title: "#4B3F78",
   text: "#5B4A8E",
   sub: "#8A7FB0",

@@ -1,11 +1,10 @@
 // 26d_podwodna_panel.js — Little Bean Defense, część 4: mała karta z opisem obok kręgu (tdInfoPanel, miejsce: tdPanelPos):
 // ikonki statystyk wieży (tdChips), porównanie przy ulepszaniu (stara → nowa wartość), złota ramka ⭐ z następną umiejętnością,
 // plakietka pokonanych stworów przy tytule i rozwijanie pełnego opisu dotknięciem chmurki (m.more)
-// Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 const tdNum = (x) => String(+(+x).toFixed(2)).replace(".", ",");
 // Statystyki wieży k na poziomie lv jako ikonki: {id, i (ikonka), v (tekst)} – tdSkyChips w 24c
-function tdChips(k, lv) {
-  return tdSkyChips(k, lv);
+function tdChips(k, lv, sen) {
+  return tdSkyChips(k, lv, sen);
 }
 // Tekst złotej ramki: premia 4. poziomu – przy ulepszaniu ta, którą się odblokuje, wcześniej obie drogi (24c)
 const tdLv4Txt = (t) => (t.lv4b ? `${t.lv4} albo ${t.lv4b}` : t.lv4);
@@ -15,11 +14,16 @@ function tdNextSkill(k, lv, up) {
   return lv < 3 ? "Na 4. poziomie: " + tdLv4Txt(t) : "";
 }
 // Pełny opis wieży po rozwinięciu – akapity
-function tdTowerFull(k, lv) {
+function tdTowerFull(k, lv, sen) {
   const t = TD_TOWERS[k],
-    p = [t.d, tdTowerStats(k, lv) + "."];
+    p = [t.d, tdTowerStats(k, lv, sen) + "."];
   p.push(lv >= 3 ? `✓ ${lv === 4 ? t.lv4b : t.lv4}.` : `⭐ Na 4. poziomie: ${tdLv4Txt(t)}.`);
   return p;
+}
+// Zdanie o sennym kręgu na karcie wieży k (bez k – karta pustego kręgu); Wiatraczek i altana nie strzelają, więc nic nie tracą
+function tdSenTxt(k) {
+  if (!k) return `Senny krąg: wieże strzelają tu o ${Math.round(100 * TD_SEN)}% wolniej.`;
+  return k === "wia" || TD_TOWERS[k].aura ? "Senny krąg nie osłabia tej wieży." : `Senny krąg: strzela o ${Math.round(100 * TD_SEN)}% wolniej.`;
 }
 // Czaszka z liczbą (jak plakietka pod wieżą), s – skala; zwraca szerokość
 function tdSkullTag(x, y, txt, s) {
@@ -123,10 +127,10 @@ function tdInfoPanel(m, opt) {
   const rows = [];
   // wąski ekran, pełny opis: bez ikonek (te same liczby są w tekście), żeby karta zmieściła się nad dolnym paskiem
   if (tower && !(m.more && VW <= 740)) {
-    const old = info.up ? tdChips(info.k, Math.min(2, info.lv - 1)) : null;
+    const old = info.up ? tdChips(info.k, Math.min(2, info.lv - 1), m.sen) : null;
     let row = [],
       rw = 0;
-    for (const c of tdChips(info.k, info.lv)) {
+    for (const c of tdChips(info.k, info.lv, m.sen)) {
       const prev = old ? old.find((o) => o.id === c.id) || null : undefined,
         cwid = tdChipW(c, prev);
       if (prev && prev.v === c.v) continue; // przy ulepszaniu tylko to, co się zmienia
@@ -142,12 +146,15 @@ function tdInfoPanel(m, opt) {
   }
   const body = [];
   ctx.font = TDF(600, 10.5);
-  if (!tower || m.more) (tower ? tdTowerFull(info.k, info.lv) : [info.x]).forEach((p, i) => body.push(...tdWrap(p, cw).map((l, j) => ({ l, gap: i > 0 && j === 0 }))));
+  if (!tower || m.more) (tower ? tdTowerFull(info.k, info.lv, m.sen) : [info.x]).forEach((p, i) => body.push(...tdWrap(p, cw).map((l, j) => ({ l, gap: i > 0 && j === 0 }))));
   const skill = tower && !m.more ? tdNextSkill(info.k, info.lv, info.up) : "";
   ctx.font = TDF(700, 9.5);
+  const senT = m.sen && (tower || !act) ? tdSenTxt(info.k) : "", // senny krąg (mapa 3): granatowy pasek „z z z”
+    senL = senT ? tdWrap(senT, cw - 38) : [],
+    senH = senT ? senL.length * 12 + 10 : 0;
   const skillL = skill ? tdWrap("⭐ " + skill, cw - 12) : [],
     bodyH = body.length ? body.length * 13 + body.filter((b) => b.gap).length * 4 + 4 : 0,
-    h = 24 + rows.length * 19 + bodyH + (skill ? skillL.length * 12 + 10 : 0) + (act ? 36 : 0) + 7,
+    h = 24 + rows.length * 19 + bodyH + (skill ? skillL.length * 12 + 10 : 0) + senH + (act ? 36 : 0) + 7,
     [x, y] = tdPanelPos(m, w, h),
     x0 = x + pad,
     ty = y + 18;
@@ -207,6 +214,18 @@ function tdInfoPanel(m, opt) {
     ly += 13;
   }
   cy += bodyH;
+  // senny krąg: granatowy pasek z małym „z z z” (30g)
+  if (senT) {
+    ctx.fillStyle = "#5A5BB0";
+    rr(x0, cy + 2, cw, senL.length * 12 + 5, 7);
+    ctx.fill();
+    weZzz(x0 + 7, cy + senH / 2 + 4, 0, 0.72);
+    ctx.fillStyle = "#FFF6E8";
+    ctx.font = TDF(700, 9.5);
+    ctx.textAlign = "left";
+    senL.forEach((l, i) => ctx.fillText(l, x0 + 32, cy + 13 + 12 * i));
+    cy += senH;
+  }
   // następna umiejętność – złota ramka
   if (skill) {
     ctx.fillStyle = "#FFE79A";

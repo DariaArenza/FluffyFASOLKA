@@ -1,4 +1,4 @@
-// Podniebne Królestwo – ozdoby, część 2 (dalszy ciąg 28e): ruiny, altana, kryształy, balon oraz rozstawienie z pola sky.deco mapy.
+// 28f_niebo_ozdoby_b.js — Little Bean Defense: ozdoby, część 2 (dalszy ciąg 28e): ruiny, altana, kryształy, balon oraz rozstawienie z pola sky.deco mapy.
 // Pomocnicze (skyDecShadow, skyDecIn, skyDecBlob…) i paleta SKY4 są w 28e.
 
 // ---------- ruiny: kolumny z bębnów z głowicą i bazą, łuki z osobnych bloków, pęknięcia, mech i bluszcz, gruz u stóp ----------

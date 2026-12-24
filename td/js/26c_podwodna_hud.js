@@ -1,5 +1,4 @@
-// 26c_podwodna_hud.js — Podwodna twierdza, część 3: zasięg wieży, pociski, przygaszone boki, pierwszy plan, prądy i bąbelki (tdDynamic), menu budowy, główna funkcja drawTD (przyciski i ikony – 26f, paski i zapowiedź fali – 26g, ekrany – 26e)
-// Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
+// 26c_podwodna_hud.js — Little Bean Defense, część 3: zasięg wieży, pociski, przygaszone boki, pierwszy plan, prądy i bąbelki (tdDynamic), menu budowy, główna funkcja drawTD (przyciski i ikony – 26f, paski i zapowiedź fali – 26g, ekrany – 26e)
 // Zasięg wybranej wieży albo podpowiedź „tu postaw wieżę”
 function tdDrawRange() {
   const m = TD.menu;
@@ -35,7 +34,8 @@ function tdDrawRange() {
     ctx.ellipse(m.x, m.y, 18, skyIsTop() ? 13.5 : 8, 0, 0, 6.283);
     ctx.stroke();
   }
-  // Wolne kręgi: świecący pierścień i duży „+” na fioletowym kółku, delikatnie pulsuje (przy CALM stoi) – 7.12.2026
+  // Wolne kręgi: świecący pierścień i duży „+” na kółku, delikatnie pulsuje (przy CALM stoi) – 7.12.2026.
+  // Kółko jest fioletowe, a na fioletowej ziemi (lawenda, mapa 3) malinowe: SKY.plus
   const p = CALM ? 0.5 : 0.5 + 0.5 * Math.sin(4 * T),
     strong = TD.mode === "build";
   for (const pad of tdPads()) {
@@ -47,12 +47,12 @@ function tdDrawRange() {
     ctx.stroke();
     const by = pad.y - 19 - 2 * p,
       pr = 8.5 + (strong ? 0.8 * p : 0);
-    ctx.globalAlpha = strong ? 1 : 0.65;
-    ctx.fillStyle = TDUI.violetD;
+    ctx.globalAlpha = strong ? 1 : SKY.plus ? 0.85 : 0.65;
+    ctx.fillStyle = SKY.plusD || TDUI.violetD;
     circ(pad.x, by + 1.6, pr);
     ctx.fillStyle = "#fff";
     circ(pad.x, by, pr + 1.5);
-    ctx.fillStyle = TDUI.violet;
+    ctx.fillStyle = SKY.plus || TDUI.violet;
     circ(pad.x, by, pr);
     ctx.fillStyle = "#fff";
     rr(pad.x - 4.5, by - 1.3, 9, 2.6, 1.3);
@@ -144,6 +144,7 @@ function tdDrawShots() {
 function tdDynamic(f) {
   const L = TD.L;
   tdSkyDyn(); // wodospad, wiatr, ruchome ozdoby (28d)
+  przZiemia(); // cień chmury i cienie ptaków (29g)
   tdGate(L.gate[0], L.gate[1]);
   tdBase(L.base[0], L.base[1]);
   if (L.fork) tdDrawFork(); // zwrotnica (24d)
@@ -155,11 +156,13 @@ function tdDynamic(f) {
   if (TD.vd) all.push({ y: TD.vd.y + 16.3, draw: tdVendDiver }); // borsuk-nurek (56)
   all.sort((a, b) => a.y - b.y);
   for (const o of all) o.draw();
+  weSenne(); // „z z z” przy sennych kręgach (30g)
   tdDrawShots();
   tdDrawMerge(); // tryb łączenia (24e)
   for (const w of TD.towers) tdKillBadge(w);
   tdSkyFront(); // welon gęstej chmury nad stworami (28d)
   skyCloudShadows(); // cienie płynących chmur (28g)
+  przGora(); // klucz ptaków, chmurka przy brzegu (29g)
 }
 // Mała plakietka pod wieżą: czaszka i liczba pokonanych stworów
 function tdKillBadge(w) {

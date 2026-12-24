@@ -96,6 +96,21 @@ function skyLoopHole(P, h, R, k, side) {
     v = k + R * Math.SQRT2;
   return [Math.round(P[0] + u * h[0] + v * nn[0]), Math.round(P[1] + u * h[1] + v * nn[1])];
 }
+// Swobodna droga z krzywych Béziera: P – punkt startu, segs – [[x1, y1, x2, y2, x, y], …]; zwraca punkty co 5 jednostek (bez startu)
+function skyLuki(P, segs) {
+  const out = [];
+  let [x0, y0] = P, d = 0, px = x0, py = y0;
+  for (const [x1, y1, x2, y2, x3, y3] of segs) {
+    for (let i = 1; i <= 400; i++) {
+      const u = i / 400, v = 1 - u, x = v * v * v * x0 + 3 * v * v * u * x1 + 3 * v * u * u * x2 + u * u * u * x3, y = v * v * v * y0 + 3 * v * v * u * y1 + 3 * v * u * u * y2 + u * u * u * y3;
+      d += Math.hypot(x - px, y - py);
+      if (d >= 5) (d -= 5), out.push([Math.round(10 * x) / 10, Math.round(10 * y) / 10, ""]);
+      px = x; py = y;
+    }
+    x0 = x3; y0 = y3;
+  }
+  return out;
+}
 // potok: zamiast prostego odcinka łagodny łuk w lewo i w prawo (prawie ta sama długość)
 function tpWygnij(P) {
   const i = P.findIndex((p, n) => n && p[2] === "b" && Math.abs(p[1] - P[n - 1][1]) > 60), [x0, y0] = P[i - 1], y1 = P[i][1], Q = [];

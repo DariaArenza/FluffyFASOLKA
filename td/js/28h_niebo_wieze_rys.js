@@ -4,10 +4,9 @@
 // Woła je tdTower (26b) przez SKY_TW; kropki poziomu, koronka mistrza i ogłuszenie rysuje dalej tdTower.
 
 // Kolory wież – mocniejsze niż mapa, żeby wieża nie znikała na tle (prośba użytkowniczki 7.12.2026: nie biało-fioletowe).
-// Trzy warianty do wyboru; SKY_TWC – wariant w użyciu
+// SKY_TWC – barwy właśnie rysowanej wieży; terakota – Kryształowa, malina – Gromu
 const SKY_TWP = {
   terakota: { sL: "#F7BFA4", s: "#EB9B7E", sD: "#CF7862", sDD: "#B5604F", b: "#F4C74F", bD: "#D9A531", c: "#6FC3F5", cD: "#3E95E0", cDD: "#2F7BC8", cL: "#E2F6FF" },
-  szafir: { sL: "#8C93E8", s: "#6A70D6", sD: "#5257BC", sDD: "#41459F", b: "#F4C74F", bD: "#D9A531", c: "#FF9FD0", cD: "#E76BB0", cDD: "#CC4F96", cL: "#FFE3F2" },
   malina: { sL: "#EC9BBB", s: "#D9709A", sD: "#BB557F", sDD: "#9C436A", b: "#F4C74F", bD: "#D9A531", c: "#6FC3F5", cD: "#3E95E0", cDD: "#2F7BC8", cL: "#E2F6FF" },
 };
 let SKY_TWC = SKY_TWP.terakota;
@@ -371,9 +370,7 @@ function skyTwGromIn(x, y, lv, anim, charge, seed) {
 // ---------- Wiatraczek ----------
 // Palety filara Wiatraczka (3 warianty do wyboru, jak przy Kryształowej) + kolory łopatek: w1/w2 – dwie barwy łopatek na zmianę
 const SKY_WIA_P = {
-  mieta: { sL: "#B4EBD3", s: "#7FD3B2", sD: "#5BB896", sDD: "#46997C", b: "#F4C74F", bD: "#D9A531", w1: "#FFD84F", w1D: "#EDB22E", w2: "#FF8F7A", w2D: "#E56A5A" },
   turkus: { sL: "#9EE3EE", s: "#5CC6D6", sD: "#3FA8BC", sDD: "#2F8A9E", b: "#F4C74F", bD: "#D9A531", w1: "#FFD84F", w1D: "#EDB22E", w2: "#FF8FB8", w2D: "#E5689A" },
-  miod: { sL: "#FBE3A0", s: "#F2C766", sD: "#DBA646", sDD: "#BF8A34", b: "#FFFFFF", bD: "#E9DCCB", w1: "#7FD3B2", w1D: "#55B591", w2: "#FF8F7A", w2D: "#E56A5A" },
 };
 let SKY_WIA_PAL = "turkus";
 // Wymiary wg poziomu: wysokość filara, wysokość osi, promień łopatek

@@ -1,6 +1,5 @@
 // 24b_podwodna_mapy.js — Little Bean Defense, dane cz. 2: mapy (TD_LEVELS; stare podwodne mapy usunięte 6.12.2026 – są w historii gita), czapki-nagrody (TD_HATS), fale (tdWave, TD_THEMES,
 // bossowie tdBossCount/tdCrowdBoss, premia tdWaveBonus) i zapis postępu TDS. Cz. 1 (paleta, wieże, wrogowie) – 24_podwodna_dane.js.
-// Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 // Trasy: punkty [x, y, rodzaj odcinka od poprzedniego punktu]
 // "" zwykła droga, "s" schody między piętrami, "b" wodospad (szybko), "+" prąd z biegiem (szybciej), "-" prąd pod prąd (wolniej)
 const TD_LEVELS = [
@@ -96,7 +95,7 @@ const TD_LEVELS = [
         [560, 386, 66],
       ],
       // ozdoby (28e, 28f): t – rodzaj, x, y – punkt na ziemi, s – wariacja wielkości, v – wariant, m – lustro, L: 1 – przed drogą.
-      // Sceny wg planu kompozycji (docs/td_podniebne_krolestwo.md, krok 3C). Kolejność = od tyłu do przodu.
+      // Sceny wg planu kompozycji (docs/td/dziennik_1_mapa1_wieze.md, krok 3C). Kolejność = od tyłu do przodu.
       deco: [
         // A – brama wejścia: krzaki za łukiem, łubiny z lewej, stokrotki z prawej przed bramą
         { t: "bush", x: 16, y: 268, s: 0.8, v: 1 },
@@ -192,7 +191,10 @@ function tdRng(t) {
 // first: [od której fali Chmuraki, Kryształowe ptaki, Porywacze, Duchy chmur] (Latawce są od 1. fali)
 // mid: [[fala, boss]] – bossowie w środku mapy; final: bossowie ostatniej fali.
 // Co 5. fala jest specjalna (TD_THEMES): więcej stworów jednego rodzaju.
-const TD_THEMES = ["Stado latawców!", "Kryształowa fala!", "Porywisty wiatr!", "Mgła!"];
+// Pole mapy themes – własna kolejność (numery z TD_THEMES); bez pola lecą po kolei cztery pierwsze.
+// extra: { stwór: od której fali } albo { stwór: [od której fali, co ile fal o jedną grupę więcej] }
+const TD_THEMES = ["Stado latawców!", "Kryształowa fala!", "Porywisty wiatr!", "Mgła!", "Taniec iskierek!", "Ślimaki w mgiełce!"],
+  TD_THEMES0 = [0, 1, 2, 3];
 // Fala n (0..N-1) poziomu L → lista [rodzaj, odstęp w s przed pojawieniem się]; out.theme – nazwa fali specjalnej
 // Ilu bossów leci w fali w (licząc od 1): od TD_BOSS_FROM co TD_BOSS_EVERY fal, za każdym razem o jednego więcej (do TD_BOSS_MAX).
 // Na końcu mapy (ostatnie TD_BOSS_END fal przed ostatnią) bossowie lecą w każdej fali: o jednego mniej niż w ostatniej fali z bossami.
@@ -236,11 +238,12 @@ function tdWave(L, n) {
     X = L.extra || {}, // nowe stwory: od której fali
     more1 = inf ? 1 + Math.floor((w - L.waves) / 8) : 0, // bez końca: co falę inny gość, z czasem w większej liczbie
     guest = inf ? ["sli", "isk", "par", "zaj", "bal"][(w - L.waves - 1) % 5] : "",
-    xn = (k, step) => cnt(X[k], step, 0) + (guest === k ? more1 : 0),
+    xn = (k, step) => (Array.isArray(X[k]) ? cnt(X[k][0], X[k][1], 0) : cnt(X[k], step, 0)) + (guest === k ? more1 : 0),
     // po 12. fali liczba stworów rośnie wolniej (za to mają więcej zdrowia – tdHpMul)
     ew = w <= 12 ? w : 12 + (w - 12) * 0.3,
     cnt = (from, step, extra) => (from && w >= from ? Math.max(1, Math.floor((ew - from) / step) + 1) + extra : 0),
-    theme = w % 5 === 0 && !last ? (w / 5 - 1) % TD_THEMES.length : -1,
+    TH = L.themes || TD_THEMES0,
+    theme = w % 5 === 0 && !last ? TH[(w / 5 - 1) % TH.length] : -1,
     latG = 1 + Math.floor(ew / 2),
     latN = 5 + (w > 4 ? li + 1 : 0),
     // stado: n sztuk rodzaju t, pierwsza po a s, następne co b s
@@ -267,6 +270,8 @@ function tdWave(L, n) {
   else if (theme === 1) more("kpt", 3 + li, () => flock("kpt", 3, 1.1, 0.5));
   else if (theme === 2) more("por", 3 + li, () => [["por", 1], ["kpt", 0.4], ["lat", 0.3], ["lat", 0.3], ["lat", 0.3], ["lat", 0.3]]);
   else if (theme === 3) more("duch", 2 + li, () => [["duch", 1.4], ["chm", 0.7]]);
+  else if (theme === 4) more("isk", 3 + li, () => flock("isk", 2, 1, 0.35));
+  else if (theme === 5) more("sli", 2 + li, () => [["sli", 1.5], ["lat", 0.5], ["lat", 0.3], ["lat", 0.3]]);
   const r = tdRng(97 * (n + 1) + L.seed);
   for (let t = groups.length - 1; t > 0; t--) {
     const l = Math.floor(r() * (t + 1));
@@ -304,11 +309,15 @@ try {
 } catch (t) {}
 TDS.won.forEach((w, i) => (TDS.stars[i] = Math.max(TDS.stars[i] || 0, w ? (TDS.perf[i] ? 3 : 1) : 0))); // wygrane sprzed gwiazdek
 // Wygrana mapa odblokowuje następną – także mapy dodane później (np. Las wodorostów po starej wygranej Głębinie)
-TDS.won.forEach((w, i) => w && (TDS.unl = Math.max(TDS.unl, Math.min(TD_LEVELS.length, i + 2))));
+// Mapa dopisana do TD_LEVELS w późniejszym pliku (24f) musi wywołać tdUnlFix() jeszcze raz.
+function tdUnlFix() {
+  TDS.won.forEach((w, i) => w && (TDS.unl = Math.max(TDS.unl, Math.min(TD_LEVELS.length, i + 2))));
+}
+tdUnlFix();
 // Czy mapa i jest odblokowana: kolejne po wygranej poprzedniej, a mapa z polem req – po wygranej mapy req
 function tdLvOpen(i) {
   const L = TD_LEVELS[i];
-  return i < TDS.unl || !!L.test || (L.req !== undefined && !!TDS.won[L.req]);
+  return i < TDS.unl || (L.req !== undefined && !!TDS.won[L.req]);
 }
 function tdSave() {
   try {
