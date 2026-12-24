@@ -187,6 +187,7 @@ function updateTD(dt) {
   if (TD_ALBUM.open) return; // karta stwora / album (29e)
   if (!TD.L) return;
   if (TD.bossIn && (TD.bossIn.t += dt) >= TD_BOSS_T) TD.bossIn = null; // wejście bossa (29f)
+  przUpd(dt); // przelatujące ptaki i chmury (29g)
   tdAlbumTick();
   tdVendUpd(dt); // borsuk-nurek (56)
   // przyspieszenie ×2/×4: kilka zwykłych kroków na klatkę (pociski nie przeskakują celów)

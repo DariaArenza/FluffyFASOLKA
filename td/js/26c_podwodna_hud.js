@@ -144,6 +144,7 @@ function tdDrawShots() {
 function tdDynamic(f) {
   const L = TD.L;
   tdSkyDyn(); // wodospad, wiatr, ruchome ozdoby (28d)
+  przZiemia(); // cień chmury i cienie ptaków (29g)
   tdGate(L.gate[0], L.gate[1]);
   tdBase(L.base[0], L.base[1]);
   if (L.fork) tdDrawFork(); // zwrotnica (24d)
@@ -160,6 +161,7 @@ function tdDynamic(f) {
   for (const w of TD.towers) tdKillBadge(w);
   tdSkyFront(); // welon gęstej chmury nad stworami (28d)
   skyCloudShadows(); // cienie płynących chmur (28g)
+  przGora(); // klucz ptaków, chmurka przy brzegu (29g)
 }
 // Mała plakietka pod wieżą: czaszka i liczba pokonanych stworów
 function tdKillBadge(w) {
