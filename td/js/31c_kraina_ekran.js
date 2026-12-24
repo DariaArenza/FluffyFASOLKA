@@ -208,7 +208,7 @@ function krPasek() {
   // Ulepszenia za gwiazdki (33d); kółko z liczbą, gdy jest co wydać
   const wolne = tdDrzFree();
   tdBtn(8, 89, 98, 32, "Ulepszenia", tdDrzOpen, { fs: 13, soft: 1 });
-  if (wolne > 0 && TD_DRZ.some((d) => tdDrzLv(d.id) < 2 && wolne >= TD_DRZ_COST[tdDrzLv(d.id)])) (ctx.fillStyle = "#E0567C"), circ(103, 91, 9), tdDataText(String(wolne), 103, 95, TDF(900, 11), "#FFFFFF", "center");
+  if (wolne > 0 && tdDrzMozna()) (ctx.fillStyle = "#E0567C"), circ(103, 91, 9), tdDataText(String(wolne), 103, 95, TDF(900, 11), "#FFFFFF", "center");
   tdBtn(VW - 172, VH - 42, 116, 32, "Kraina Snu", () => krOtworz(KR_SEN), { ico: "cloud", fs: 13, soft: 1 });
   const w = 214, x = (VW - w) / 2, g = KR_M.reduce((s, m) => s + ((m.lv !== undefined && TDS.stars[m.lv]) || 0), 0);
   uiSlab(x, 9, w, 34, 17);

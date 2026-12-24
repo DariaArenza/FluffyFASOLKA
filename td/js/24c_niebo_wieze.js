@@ -34,7 +34,7 @@ const TD_TOWERS = {
   // Gromu – piorun w stwora najbliżej bazy, przeskakuje na kolejne najbliższe (każdy przeskok słabszy)
   grom: {
     n: "Wieża gromu",
-    d: "Piorun trafia stwora i przeskakuje na kolejne obok – każdy następny dostaje 70% obrażeń poprzedniego.",
+    d: "Piorun trafia stwora i przeskakuje na kolejne obok – każdy następny dostaje mniej obrażeń.",
     lvMax: 4,
     cost: 85,
     up: [
@@ -148,10 +148,11 @@ function tdSkyFire(w) {
     const f = tdWiaSlow(w),
       wk = tdStat(w, "weak");
     for (const e of list) {
-      tdSlow(e, f, TD_WIA_LAST, tdMoc(w, "kol")); // wiatr trzyma jeszcze chwilę po wyjściu z zasięgu
+      tdSlow(e, f, tdWiaLast(), tdMoc(w, "kol")); // wiatr trzyma jeszcze chwilę po wyjściu z zasięgu
       if (wk) tdZnak(e, wk, 0.4);
     }
     tdMocWia(w, list);
+    drzWia(w, list, (w.strz || 0) + 1); // drzewko Ulepszeń (33d)
     w.anim = 1;
     tdSfx("wia");
     return true;
@@ -175,7 +176,7 @@ function tdSkyFire(w) {
     let cur = target;
     while (list.length < n) {
       let nx = null,
-        nd = TD_GROM_HOP;
+        nd = tdGromHop();
       for (const e of TD.enemies) {
         if (e.hp <= 0 || list.includes(e)) continue;
         const d = Math.hypot(e.x - cur.x, e.y - cur.y);
@@ -192,7 +193,7 @@ function tdSkyFire(w) {
       TD.rings.push({ k: "beam", x: px, y: py, x2: e.x, y2: e.y, t: 0, max: 0.3, c: "grom" });
       (px = e.x), (py = e.y);
       tdHit(e, d, false, false, w);
-      d *= TD_GROM_JUMP;
+      d *= tdGromJump();
     }
     const por = tdMoc(w, "por"); // „Porażenie” (24g)
     if (por && (w.strz || 0) % por[0] === por[0] - 1 && target.hp > 0) tdStop(target, por[1]);
@@ -206,9 +207,12 @@ function tdSkyFire(w) {
       tdHit(e, dmg, false, false, w);
       if (e.hp <= 0) continue;
       const d0 = e.d;
-      if (tdHeavy(e) && tdStat(w, "heavy") && !TD_EN[e.t].boss) tdKnock(e, kb * tdStat(w, "heavy"));
+      if (tdHeavy(e) && tdStat(w, "heavy") && !TD_EN[e.t].boss) {
+        if (tdStat(w, "heavy") < 0.5) tdSlow(e, tdStat(w, "hslow"), 1.5); // samo „Nikt za ciężki” (33d): cofa mniej, ale dalej spowalnia
+        tdKnock(e, kb * tdStat(w, "heavy"), w);
+      }
       else if (tdHeavy(e)) tdSlow(e, tdStat(w, "hslow"), 1.5);
-      else tdKnock(e, kb);
+      else tdKnock(e, kb, w);
       if (pr && e.d < d0) for (const o of TD.enemies) if (o !== e && o.hp > 0 && o.route === e.route && o.d >= e.d && o.d < d0) tdWtor(o, pr * dmg, w);
     }
     TD.rings.push({ k: "gej", x: target.x, y: target.y, r: master ? TD_POD_NEAR : 18, t: 0, max: 0.6 });
@@ -230,7 +234,7 @@ function tdSkyChips(k, lv, sen, rk) {
   if (k === "wia") {
     add("rng", "◎", tdRngTxt(v("rng")));
     add("slow", "🐌", "−" + pc(v("slow")) + "%");
-    add("last", "⌛", "+" + tdNum(TD_WIA_LAST) + " s");
+    add("last", "⌛", "+" + tdNum(tdWiaLast()) + " s");
     if (v("weak")) add("weak", "💢", "+" + Math.round(100 * v("weak")) + "%");
   } else if (k === "alt") {
     add("rng", "◎", tdRngTxt(v("rng")));

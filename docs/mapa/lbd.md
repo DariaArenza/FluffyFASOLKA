@@ -121,8 +121,9 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | `33_fale100.js` | zasady wyzwania „100 fal” (ładuje się przed 25): kto i od której fali dochodzi (TD_MROK, TD_NOWE, tdRodz, tdFarFoe), skład fali (tdWaveFar), zdrowie (TD_FAR_HP, tdInfHp) i prędkość (tdSpMul), moce nowych stworów (tdFarMoce, tdTarHit, tdFaza), poziomy wież 5–7 (`w.rk` 0–3, TD_RK, TD_RK_COST, tdRkUp, tdRkBuy; liczby wieży – tdLvV), wygrana w setnej fali (tdFarWin, zapis `TDS.w100`). |
 | `33b_mroczne.js` | mroczne wersje stworów: te same rysunki przebarwione na osobnym płótnie, wspólnym dla rodzaju (mrKol, mrRys). |
 | `33c_nowe_stwory.js` | rysunki: kom Kometka, zol Tęczowy żółw, cma Księżycowa ćma, zuk Meteorowy żuk, smo Nocny Smok; tęczowa tarcza (skyEnTar) i wstęga z gwiazdkami pod wieżą poziomu 5–7 (skyRanga). |
-| `33d_gwiazdki.js` | okienko „Ulepszenia” na ekranie krainy i zakładka Poradnika (wspólna treść `tdDrzTresc`; w trakcie mapy można kupować, nie oddawać): sześć stałych ulepszeń za gwiazdki (TD_DRZ, tdDrzV – wartość używana w 25, 25b, 26c), zapis `TDS.drz`. |
+| `33d_gwiazdki.js` | drzewko stałych Ulepszeń za gwiazdki: TD_DRZ (6 gałęzi po 4: pięć wież i myszka), TD_DRZ_COST, tdDrz(id) – czy kupione (np. „kry2”), okienko tdDrzDraw i zakładka Poradnika (wspólna treść tdDrzTresc; w trakcie mapy można kupować, nie oddawać). Na dole działanie: drzTraf, drzStrzal, drzWia, drzTick, drzNapiwek, tdCena/tdGratis (cena budowy), tdGromHop/tdGromJump/tdWiaLast/tdKbMax. Reszta użyć: 25 (tdStart, tdKnock, tdArmDmg, tarcza), 25b (tdBuild, tdAuras, tdMousePower), 33 (tdLvV) |
 | `33e_zapis.js` | zapis trwającej gry, jeden na mapę (`lbd_gra`): tdGraSave, tdGraTick (woła updateTD), tdGraGo – wczytanie, tdGraDel – po porażce, tdGra(lv) – zapis mapy. Pola stanu: TD_GRA_POLA. |
+| `33f_ulepszenia_ikony.js` | 24 ikonki drzewka: DRZ_IKO, drzIko(id, x, y, skala, kolor, tło) |
 
 - Prędkość gry: TD_SPD i tdSpeedNext (26g). Fale 1–20 liczy dalej stary kod w 24b; `TD.inf` włącza zasady z 33.
 

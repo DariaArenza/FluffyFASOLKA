@@ -8,7 +8,7 @@ function tdDrawRange() {
       k = m.kind === "tower" ? m.ref.k : opt && TD_TOWERS[opt.id] ? opt.id : null; // wieża, której koło widać
     // wieża: zasięg na bieżącym poziomie (przy wybranym ulepszeniu – na następnym)
     if (m.kind === "tower") range = (opt && opt.id === "up" ? tdLvV(k, "rng", opt.info.lv, opt.info.rk) : tdStat(m.ref, "rng")) * (m.ref.bR || 1) || 0;
-    else if (k) range = TD_TOWERS[k].rng[0] * (TD_TOWERS[k].aura ? 1 : 1 + Math.max(0, ...TD.towers.map((s) => (TD_TOWERS[s.k].reach && tdAuraIn(s.k, s.x, s.y, tdStat(s, "rng"), m) ? tdStat(s, "reach") : 0)))) * (TD_TOWERS[k].aura ? 1 : 1 + tdDrzV("rng"));
+    else if (k) range = TD_TOWERS[k].rng[0] * (TD_TOWERS[k].aura ? 1 : 1 + Math.max(0, ...TD.towers.map((s) => (TD_TOWERS[s.k].reach && tdAuraIn(s.k, s.x, s.y, tdStat(s, "rng"), m) ? tdStat(s, "reach") : 0))));
     if (range >= TD_ALL) {
       // cała mapa: lekka mgiełka na całym widoku i świecące kręgi pod wieżami, którym altana pomaga
       const V = tdView();

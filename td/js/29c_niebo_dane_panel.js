@@ -142,11 +142,11 @@ function tdTowerRows(k) {
   if (k === "kry") out.push(row("…w bossa (×" + tdNum(TD_KRY_BOSS) + ")", (i) => dps(i, TD_KRY_BOSS)), row("Przebija pancerz", (i) => (t.pierce[i] ? "tak" : "–")));
   if (k === "grom") {
     // suma obrażeń kolejnych przeskoków: 1 + 0,7 + 0,49 + …
-    const sum = (n) => (1 - Math.pow(TD_GROM_JUMP, n)) / (1 - TD_GROM_JUMP);
-    out.push(row("Trafia stworów", (i) => t.chain[i]), row("…na sekundę w grupę", (i) => dps(i, sum(t.chain[i]))), row("Przeskakuje najdalej o", () => TD_GROM_HOP));
+    const sum = (n) => (1 - Math.pow(tdGromJump(), n)) / (1 - tdGromJump());
+    out.push(row("Trafia stworów", (i) => t.chain[i]), row("…na sekundę w grupę", (i) => dps(i, sum(t.chain[i]))), row("Przeskakuje najdalej o", () => tdGromHop()));
   }
   if (k === "pod") out.push(row("Cofa o", (i) => t.kb[i]), row("Spowalnia ciężkie", (i) => (t.heavy[i] ? "bossa " : "") + pc(t.hslow[i])), row("Cofa ciężkie o", (i) => (t.heavy[i] ? t.kb[i] * t.heavy[i] : "–")), row("Cofa też stwory obok", (i) => (i === 3 ? "do " + TD_POD_NEAR : "–")));
-  if (k === "wia") out.push(row("Spowalnia", (i) => pc(t.slow[i])), row("Działa jeszcze po wyjściu", () => tdNum(TD_WIA_LAST) + " s"), row("Obrażenia innych wież", (i) => (t.weak[i] ? "+" + Math.round(100 * t.weak[i]) + "%" : "–")));
+  if (k === "wia") out.push(row("Spowalnia", (i) => pc(t.slow[i])), row("Działa jeszcze po wyjściu", () => tdNum(tdWiaLast()) + " s"), row("Obrażenia innych wież", (i) => (t.weak[i] ? "+" + Math.round(100 * t.weak[i]) + "%" : "–")));
   if (k === "alt") out.push(row("Przerwa między strzałami", (i) => pc(1 - t.haste[i])), row("Strzałów na sekundę", (i) => "+" + Math.round(100 / (1 - t.haste[i]) - 100) + "%"), row("Obrażenia innych wież", (i) => (t.amp[i] ? "+" + Math.round(100 * t.amp[i]) + "%" : "–")));
   if (t.reach) out.push(row("Zasięg innych wież", (i) => (t.reach[i] ? "+" + Math.round(100 * t.reach[i]) + "%" : "–")));
   if (t.mut) {
@@ -171,7 +171,7 @@ function tdDataCalc() {
     ["◎", "Zasięg i szybkość mają tę samą miarę: stwór o szybkości 30 przechodzi 60 w 2 s."],
     ["🐌", "Spowolnienia się nie sumują, działa najsilniejsze. Dwie altany też nie."],
     [">>>", "Droga: wiatr ×1,6 szybkości, wodospad ×2, gęsta chmura ×0,6 (dopóki jej nie rozwiejesz)."],
-    ["↩", `Podmuch cofa jednego stwora najwyżej o ${TD_KB_MAX} łącznie, potem już tylko rani.`],
+    ["↩", `Podmuch cofa jednego stwora najwyżej o ${tdKbMax()} łącznie, potem już tylko rani.`],
     ["🌊", "Z każdą falą stwory mają więcej zdrowia i są szybsze o 2,5% wartości z 1. fali, a po 20. fali o 0,3%."],
   ];
 }

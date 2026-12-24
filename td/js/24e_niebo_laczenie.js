@@ -119,7 +119,7 @@ const TD_MIX_FIRE = {
       tdHit(o, tdStat(w, "dmg"), false, false, w);
       if (o.hp <= 0) continue;
       if (TD_EN[o.t].boss) tdSlow(o, tdStat(w, "hslow"), 1.5);
-      else tdKnock(o, tdStat(w, "kb") * (tdHeavy(o) ? tdStat(w, "heavy") : 1));
+      else tdKnock(o, tdStat(w, "kb") * (tdHeavy(o) ? tdStat(w, "heavy") : 1), w);
     }
     TD.rings.push({ k: "cyk", x: w.x, y: w.y - 6, r: tdStat(w, "rng") * (w.bR || 1), t: 0, max: 0.7 });
     tdSfx("pod");

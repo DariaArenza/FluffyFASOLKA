@@ -188,6 +188,8 @@ const TD_RK_MIX = 1.5;
 function tdLvV(k, key, lv, rk) {
   const a = TD_TOWERS[k][key];
   let v = a ? tdObie(k, key, a, lv, rk) : 0; // 7. poziom łączy obie drogi (24g)
+  if (key === "chain" && v && tdDrz("grom2")) v += 1; // drzewko Ulepszeń (33d)
+  if (key === "heavy" && k === "pod" && tdDrz("pod3")) v = Math.max(v, 0.25);
   if (!rk || !v) return v || 0;
   if (key === "rate" && k === "wia") return v;
   if (TD_RK[key]) v = v >= TD_ALL ? v : v * TD_RK[key][rk];

@@ -87,9 +87,9 @@ function tdStart(levelIndex) {
     lv: levelIndex,
     L,
     wave: 0,
-    lives: L.lives + tdDrzV("life"), // stałe ulepszenia za gwiazdki (33d)
-    coins: L.coins + tdDrzV("coin"),
-    en: 2 + tdDrzV("en"),
+    lives: L.lives,
+    coins: L.coins + (tdDrz("mysz1") ? 50 : 0), // drzewko Ulepszeń (33d)
+    en: 2 + (tdDrz("mysz1") ? 1 : 0),
     towers: [],
     enemies: [],
     shots: [],
@@ -259,7 +259,9 @@ function tdStartWave() {
   TD.queueT = TD.queue.length ? TD.queue[0][1] : 0;
   TD.mode = "wave";
   TD.menu = null;
-  TD.power = 1;
+  TD.power = tdDrz("mysz2") ? 2 : 1; // „Drugi obłok” (33d)
+  TD.falT = 0; // ile trwa fala
+  TD.tarcza = tdDrz("mysz3") ? 1 : 0;
   tdVendBye(0); // borsuk odpływa, gdy zaczyna się fala (56)
   TD.gateFx = 1;
   for (const w of TD.towers) w.fresh = w.freshEn = 0;
@@ -277,8 +279,9 @@ function tdStartWave() {
 }
 // Obrażenia po pancerzu stwora t: od trafienia odejmuje się pancerz, ale zostaje co najmniej TD_ARM_MIN ciosu
 const TD_ARM_MIN = 0.3;
-function tdArmDmg(t, dmg, pierce) {
-  const arm = TD_EN[t].armor || 0;
+// krusz – ile pancerza już zdjęto (33d)
+function tdArmDmg(t, dmg, pierce, krusz) {
+  const arm = Math.max(0, (TD_EN[t].armor || 0) - (krusz || 0));
   return arm && !pierce ? Math.max(TD_ARM_MIN * dmg, dmg - arm) : dmg;
 }
 // pierce – ignoruje pancerz (Kryształowa-mistrz); quiet – bez białego błysku
@@ -295,10 +298,11 @@ function tdHit(e, dmg, pierce, quiet, src) {
     return;
   }
   if (src && src.bD) dmg *= src.bD;
+  dmg *= drzTraf(e, src); // „Pierwszy błysk”, „Kruszenie” (33d)
   const def = TD_EN[e.t];
   // Meteorowy żuk: poniżej połowy zdrowia pancerz pęka, a żuk przyspiesza
   if (def.pek && !e.pek && e.hp < def.pek[0] * e.max) (e.pek = 1), (e.sp *= def.pek[1]), tdFx(e.x, e.y, "#8C7BB8", 10);
-  dmg = tdArmDmg(e.t, dmg, pierce || lam || e.pek);
+  dmg = tdArmDmg(e.t, dmg, pierce || lam || e.pek, e.krusz);
   if (e.wk > 0) dmg *= 1 + (e.wkF || 0);
   if (e.mist > 0) dmg *= def.mist[2]; // Duch chmur w osłonie z mgły
   if (e.tarS > 0) dmg = tdTarHit(e, dmg); // tarcza Tęczowego żółwia (33)
@@ -325,7 +329,7 @@ function tdHit(e, dmg, pierce, quiet, src) {
   if (src) src.kills = (src.kills || 0) + 1;
   const boss = !!def.boss;
   // słabsi bossowie (mniej zdrowia) dają proporcjonalnie mniej monet
-  const gold = boss && e.gm ? Math.round(def.gold * e.gm) : e.gold || def.gold * (def.twin && e.tw ? 2 : 1);
+  const gold = boss && e.gm ? Math.round(def.gold * e.gm) : e.gold || def.gold * (def.twin && e.tw ? 2 : 1) + drzNapiwek(e);
   TD.coins += gold;
   tdCoinFly(e.x, e.y, gold);
   qEvt("kill", 1);
@@ -364,14 +368,16 @@ function tdSlow(e, f, time, sila) {
 // Odrzucenie do tyłu trasy (Gejzer, mistrz Wiru): po każdym chwila odporności, a łącznie stwór może się cofnąć
 // najwyżej o TD_KB_MAX – inaczej mocny Wir/Gejzer ze spowolnieniem trzymał stwory w miejscu bez końca (fala się nie kończyła)
 const TD_KB_MAX = 160;
-function tdKnock(e, d) {
-  if (TD_EN[e.t].noKb || e.jmp > 0 || e.kbImm > 0 || (e.kbSum || 0) >= TD_KB_MAX) return;
-  d = Math.min(d, TD_KB_MAX - (e.kbSum || 0), e.d);
+// w – wieża, która cofa („Oszołomienie”, 33d)
+function tdKnock(e, d, w) {
+  if (TD_EN[e.t].noKb || e.jmp > 0 || e.kbImm > 0 || (e.kbSum || 0) >= tdKbMax()) return;
+  d = Math.min(d, tdKbMax() - (e.kbSum || 0), e.d);
   e.kbSum = (e.kbSum || 0) + d;
   e.d -= d;
   e.seg = 0;
   tdPosAt(e);
   e.kbImm = 1.5;
+  if (drzW(w, "pod2")) tdStop(e, 0.5);
 }
 function tdUpdEnemies(dt) {
   for (const e of TD.enemies) {
@@ -450,6 +456,14 @@ function tdUpdEnemies(dt) {
     }
     if (e.d >= e.route.len) {
       e.hp = 0;
+      if (TD.tarcza && !def.boss) {
+        // „Tarcza kryształu” (33d): pierwszy w fali nic nie zabiera
+        TD.tarcza = 0;
+        TD.rings.push({ k: "tarcza", x: TD.L.base[0], y: TD.L.base[1] - 24, r: 46, t: 0, max: 0.8 });
+        tdMsg("Tarcza kryształu!", 1.6);
+        tdSfx("tarcza");
+        continue;
+      }
       TD.lives = Math.max(0, TD.lives - def.lives);
       TD.lost += def.lives;
       rapTd("leak", e.t);
@@ -520,6 +534,7 @@ function tdFire(w) {
   const ok = tdSkyFire(w);
   if (ok) w.strz = (w.strz || 0) + 1;
   w.krM = 1;
+  if (ok) drzStrzal(w); // „Kryształowy deszcz” (33d)
   return ok;
 }
 function tdShot(s) {
@@ -528,7 +543,7 @@ function tdShot(s) {
 }
 // Burzowy kryształ: z trafionego stwora piorun skacze na najbliższe (60% obrażeń)
 function tdArcHit(s, e) {
-  const near = tdNear(e.x, e.y, TD_GROM_HOP).filter((o) => o !== e);
+  const near = tdNear(e.x, e.y, tdGromHop()).filter((o) => o !== e);
   near.sort((a, b) => Math.hypot(a.x - e.x, a.y - e.y) - Math.hypot(b.x - e.x, b.y - e.y));
   for (const o of near.slice(0, s.arc - 1)) {
     TD.rings.push({ k: "beam", x: e.x, y: e.y, x2: o.x, y2: o.y, t: 0, max: 0.25, c: "grom" });
@@ -571,6 +586,7 @@ function tdSim(dt) {
     tdSpawn(q[0], q[2]);
     TD.queueT = TD.queue.length ? TD.queue[0][1] : 0;
   }
+  drzTick(dt); // „Grom z nieba”, „Huragan” (33d)
   buWiatrUpd(dt); // Burzowa przełęcz (32)
   tdUpdEnemies(dt);
   if (TD.mode !== "wave") return;
