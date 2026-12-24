@@ -1,5 +1,5 @@
 // Fasolka – działanie offline. Zmień numer wersji przy każdej aktualizacji gry.
-const VERSION = 'fasolka-2.34.39';
+const VERSION = 'fasolka-2.34.41';
 const FILES = [
   './',
   './index.html',
@@ -137,6 +137,7 @@ const FILES = [
   './td/js/24_podwodna_dane.js',
   './td/js/24a_niebo_trasa.js',
   './td/js/24c_niebo_wieze.js',
+  './td/js/24e_niebo_laczenie.js',
   './td/js/24d_niebo_mapa2.js',
   './td/js/24b_podwodna_mapy.js',
   './td/js/25_podwodna_logika.js',
@@ -169,12 +170,16 @@ const FILES = [
   './td/js/28g_niebo_zycie.js',
   './td/js/28h_niebo_wieze_rys.js',
   './td/js/28j_niebo_wieze_rys_b.js',
+  './td/js/28p_niebo_laczenie_rys.js',
   './td/js/28k_niebo_stwory.js',
+  './td/js/28l_niebo_stwory2.js',
   './td/js/28i_niebo_zasady.js',
   './td/js/29_niebo_dzwiek.js',
   './td/js/29b_niebo_muzyka.js',
   './td/js/29c_niebo_dane_panel.js',
   './td/js/29d_niebo_menu.js',
+  './td/js/29e_niebo_album.js',
+  './td/js/29f_niebo_wejscie.js',
   './td/js/26f_niebo_ui.js',
   './td/js/26g_niebo_pasek.js',
   './td/font/nunito-latin.woff2',

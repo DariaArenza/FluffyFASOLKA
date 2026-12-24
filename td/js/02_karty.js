@@ -114,7 +114,14 @@ function stCard(o) {
   // znaczek stanu w prawym górnym rogu
   let badgeW = 0;
   const by = y + 18;
-  if (o.won) {
+  if (o.stars) {
+    // trzy gwiazdki za mapę (Little Bean Defense)
+    for (let i = 0; i < 3; i++) {
+      ctx.fillStyle = i < o.stars ? th.gold : th.track;
+      stStar(x + w - 20 - 19 * (2 - i), by, 9);
+    }
+    badgeW = 66;
+  } else if (o.won) {
     const bx = x + w - 20;
     ctx.fillStyle = o.perf ? th.gold : th.ok;
     circ(bx, by, 10);
@@ -172,7 +179,7 @@ function stCard(o) {
     ctx.fillText(stEllip(o.lockTxt, x + w - 12 - px), px, r3 + 3);
   } else {
     ctx.font = F(800, 10);
-    const lab = `${o.best}/${o.total} fal`,
+    const lab = o.inf ? `bez końca: ${o.inf}` : `${o.best}/${o.total} fal`,
       lw = ctx.measureText(lab).width,
       bw = Math.max(30, x + w - 14 - px - lw - 8),
       f = Math.max(0, Math.min(1, o.best / o.total));

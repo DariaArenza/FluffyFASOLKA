@@ -17,7 +17,7 @@ function tdAutoSet() {
   } catch (err) {}
   tdSfx("tap");
 }
-const tdAutoOn = () => TD_AUTO && TD.mode === "build" && TD.wave > 0 && TD.wave < TD.L.waves;
+const tdAutoOn = () => TD_AUTO && TD.mode === "build" && TD.wave > 0 && (TD.inf || TD.wave < TD.L.waves);
 function tdAutoTick(dt) {
   if (!tdAutoOn()) return void (TD.autoT = TD_AUTO_S);
   if (TD.menu) return;
@@ -123,7 +123,7 @@ function tdSpeedBtn(x, y, w, h) {
 // Licznik fali = luneta: w przerwie dotknięcie pokazuje / chowa, kto nadejdzie (TD.prevOpen); w czasie fali – ilu wrogów zostało.
 // Plakietka = ile stworów w następnej fali, różowa z „!” przy fali specjalnej albo bossie. Pasek na dole = postęp na mapie.
 function tdWaveBtn(x, y, w, h) {
-  const build = TD.mode === "build" && TD.wave < TD.L.waves,
+  const build = TD.mode === "build" && (TD.inf || TD.wave < TD.L.waves),
     open = build && !!TD.prevOpen;
   if (build) tdPreviewCalc();
   tdBtn(x, y, w, h, "", build ? () => ((TD.menu = null), (TD.prevOpen = !open), tdSfx("ready")) : null, { violet: open });
@@ -133,7 +133,7 @@ function tdWaveBtn(x, y, w, h) {
   ctx.textAlign = "left";
   ctx.fillStyle = c1;
   ctx.font = TDF(900, 13);
-  ctx.fillText(`Fala ${TD.wave}/${TD.L.waves}`, x + 37, y + 15.5);
+  ctx.fillText(TD.inf ? `Fala ${TD.wave} · ∞` : `Fala ${TD.wave}/${TD.L.waves}`, x + 37, y + 15.5);
   ctx.fillStyle = c2;
   ctx.font = TDF(700, 10);
   ctx.fillText(build ? "kto nadchodzi?" : TD.mode === "wave" ? `wrogów: ${TD.enemies.length + TD.queue.length}` : "koniec", x + 37, y + 26.5);
@@ -144,7 +144,7 @@ function tdWaveBtn(x, y, w, h) {
   ctx.fill();
   if (TD.wave) {
     ctx.fillStyle = open ? "#fff" : TDUI.acc;
-    rr(x + 12, y + h - 6, Math.max(3, (pw * TD.wave) / TD.L.waves), 3, 1.5);
+    rr(x + 12, y + h - 6, Math.max(3, Math.min(pw, (pw * TD.wave) / TD.L.waves)), 3, 1.5);
     ctx.fill();
   }
   if (!build) return;
@@ -198,7 +198,7 @@ function tdWavePreview(x0, y) {
   list.forEach(([t, c], i) => {
     const x = x0 + 20 + (i % inRow) * step,
       ry = y + 28 * Math.floor(i / inRow),
-      sc = TD_EN[t].boss ? 0.36 : t === "duch" ? 0.6 : 0.74;
+      sc = TD_EN[t].boss ? 0.36 : { duch: 0.6, sli: 0.62, bal: 0.62, par: 0.6 }[t] || 0.74;
     ctx.save();
     ctx.translate(x, ry + 16);
     ctx.scale(sc, sc);

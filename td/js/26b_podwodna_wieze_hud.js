@@ -3,7 +3,7 @@
 // Wieża: cień, poświata od altany, rysunek z 28h (SKY_TW), kropki poziomu albo koronka mistrza, ogłuszenie
 function tdTower(w) {
   const { x, y } = w,
-    lv = w.lv,
+    lv = Math.min(3, w.lv), // rysunek: obie drogi 4. poziomu mają ten sam kształt, różni je korona
     master = tdMaster(w),
     charge = TD.mode === "wave" && w.cd < 0.3 && !w.stun ? 1 - w.cd / 0.3 : 0;
   ctx.fillStyle = "rgba(40,30,90,.25)";
@@ -13,21 +13,11 @@ function tdTower(w) {
     ctx.fillStyle = `rgba(247,170,225,${0.18 + 0.08 * Math.sin(3 * T + x)})`;
     ell(x, y, 17, 7);
   }
+  if (master) skyMasterGlow(x, y, w.lv === 4);
   SKY_TW[w.k](x, y, lv, w.anim, charge, w);
   // kropki poziomu; mistrz (4. poziom) ma złotą koronkę
-  if (master) {
-    ctx.fillStyle = "#FFD45E";
-    ctx.beginPath();
-    ctx.moveTo(x - 7, y + 8);
-    ctx.lineTo(x - 7, y + 2);
-    ctx.lineTo(x - 3.5, y + 5);
-    ctx.lineTo(x, y + 0.5);
-    ctx.lineTo(x + 3.5, y + 5);
-    ctx.lineTo(x + 7, y + 2);
-    ctx.lineTo(x + 7, y + 8);
-    ctx.closePath();
-    ctx.fill();
-  } else {
+  if (master) skyCrown(x, y, w.lv === 4, w);
+  else {
     ctx.fillStyle = "#FFE79A";
     for (let i = 0; i < lv; i++) circ(x - 3 * (lv - 1) + 6 * i, y + 5, 1.8);
   }
@@ -79,10 +69,10 @@ function tdStar(x, y, r) {
 }
 // Stwór na mapie: w widoku 3/4 większy (droga jest szersza), Kryształowy ptak najbardziej – ma pancerz i nie może się mylić z latawcem.
 // Skaluje się od punktu na drodze; tylko rysunek, prędkość i trafienia bez zmian.
-const TD_TOP_EN = { lat: 1.15, chm: 1.15, kpt: 1.38, por: 1.15, duch: 1.15, boss: 1.15 };
+const TD_TOP_EN = { lat: 1.15, chm: 1.15, kpt: 1.38, por: 1.15, duch: 1.15, boss: 1.15, bal: 1.2, par: 1.2, zaj: 1.25, sli: 1.2, isk: 1.25, pus: 1.15, kro: 1.15 };
 const tdEnK = (t) => (skyIsTop() ? TD_TOP_EN[t] : 1);
 function tdEnemyMap(e) {
-  const k = tdEnK(e.t), y = e.y + tdLift(e.t);
+  const k = tdEnK(e.t) * (e.sm || 1), y = e.y + tdLift(e.t);
   ctx.save();
   ctx.translate(e.x, y);
   ctx.scale(k, k);
@@ -99,7 +89,7 @@ function tdEnemy(e) {
     wob = Math.sin(6 * T + e.ph),
     icon = !!e.icon, // obrazek w zapowiedzi fali i w Zasadach
     x = e.x + (e.k === "b" ? 2 * Math.sin(7 * T + e.ph) : 0),
-    y = e.y + e.off - (def.fly && !icon ? def.fly + 1.5 * Math.sin(2.5 * T + e.ph) : 0);
+    y = e.y + e.off - (def.fly && !icon ? def.fly + 1.5 * Math.sin(2.5 * T + e.ph) : 0) - (e.jmp > 0 ? skyJump(e) : 0);
   if (!icon && e.k !== "b") {
     ctx.fillStyle = "rgba(30,26,90,.2)";
     ell(x, e.y + e.off + tdLift(type) + r * 0.35, r * 0.8, r * 0.24);
@@ -111,8 +101,10 @@ function tdEnemy(e) {
   SKY_EN[type](e, wob);
   ctx.restore();
   if (e.slow > 0) skyEnSlow(x, y, r, e.ph);
+  if (e.heal) skyEnHeal(x, y, r, e.ph);
   if (e.mist > 0) skyEnMist(e, x, y, r);
-  if (e.freeze > 0) skyEnFreeze(e, x, y, r);
+  if (e.ice > 0) skyEnIce(e, x, y, r);
+  else if (e.freeze > 0) skyEnFreeze(e, x, y, r);
   if (e.hit > 0) {
     ctx.fillStyle = `rgba(255,255,255,${3 * e.hit})`;
     circ(x, y, r);

@@ -78,10 +78,16 @@ function tdStart(levelIndex) {
     fx: [],
     txt: [],
     rings: [],
+    fog: [], // kłębki mgiełki ślimaka
+    seeds: [], // spadające nasionka królowej
+    back: [], // pokonane iskierki, które wrócą
+    inf: false, // gra bez końca po wygranej mapie (tdInfGo, 25b)
+    bossIn: null, // wejście bossa: cień i wstążka (29f)
     queue: [],
     queueT: 0,
     speed: 1,
     menu: null,
+    merge: null, // wieża wybrana do łączenia (24e)
     msg: null,
     lost: 0,
     swapN: 0, // ile razy wymieniono monety na energię (tdSwapCost)
@@ -112,6 +118,7 @@ function tdStart(levelIndex) {
   tdMsg(seenTip ? L.name + " – postaw wieże i zacznij falę!" : "Dotknij kamiennego kręgu, aby postawić wieżę", 4);
 }
 function tdToSelect() {
+  TD_ALBUM.q = [];
   if (TD.mode === "build" || TD.mode === "wave") rapTd("quit");
   TD = { mode: "select" };
   skyPal(null);
@@ -127,7 +134,8 @@ function tdTowerAt(x, y) {
   return TD.towers.find((w) => w.x === x && w.y === y);
 }
 function tdStat(w, key) {
-  return TD_TOWERS[w.k][key][w.lv];
+  const a = TD_TOWERS[w.k][key];
+  return a ? a[w.lv] : 0;
 }
 function tdFx(x, y, color, count, bubble) {
   for (let i = 0; i < (count || 8); i++) {
@@ -152,6 +160,35 @@ function tdGoldText(x, y, n) {
 // ---------- fale i wrogowie ----------
 // mul – mnożnik zdrowia (słabsi dodatkowi bossowie, TD_BOSS_WEAK)
 function tdSpawn(type, mul) {
+  const e = tdFoeNew(type, mul),
+    def = TD_EN[type];
+  // iskierki lecą parą: druga dostaje partnerkę
+  if (def.twin) {
+    const o = TD.enemies.find((q) => q.t === type && q.hp > 0 && !q.tw);
+    if (o) (o.tw = e), (e.tw = o), (e.twB = 1);
+  }
+  TD.enemies.push(e);
+  tdAlbumMeet(type); // pierwsze spotkanie – okienko z albumu (29e)
+  if (def.boss) {
+    // pełny boss wchodzi z cieniem i wstążką (29f), słabsi – tylko z napisem
+    if (!e.gm) TD.bossIn = { t: 0, k: type };
+    else tdMsg("Nadlatuje " + def.n + "!", 3);
+    tdSfx(type === "boss" ? "boss" : "boss2");
+  }
+}
+// Mały stwór z innego stwora (latawce z balonika, siewki z nasionek, wracająca iskierka): na trasie route w miejscu d
+function tdFoeChild(type, route, d, mul, o) {
+  const e = tdFoeNew(type, mul);
+  e.gm = 0;
+  e.route = route;
+  e.d = Math.max(0, Math.min(route.len - 1, d));
+  Object.assign(e, o);
+  tdPosAt(e);
+  TD.enemies.push(e);
+  return e;
+}
+// Nowy stwór na początku trasy (jeszcze nie na mapie)
+function tdFoeNew(type, mul) {
   const L = TD.L,
     def = TD_EN[type],
     n = TD.wave - 1,
@@ -179,14 +216,15 @@ function tdSpawn(type, mul) {
       stunCd: def.stun ? def.stun[0] * 0.6 : 0,
       ph: 6.28 * Math.random(),
       hit: 0,
+      umb: def.umb ? def.umb[0] : 0, // ile ciosów przyjmie jeszcze parasol
+      jmpCd: def.jump ? def.jump[0] * (0.4 + 0.4 * Math.random()) : 0,
+      jmp: 0, // ile s jeszcze trwa skok
+      fogCd: 0,
+      seedCd: def.seed ? def.seed[0] * 0.6 : 0,
       off: type === "lat" ? (Math.random() - 0.5) * 10 : 0, // stado nie leci gęsiego
     };
   tdPosAt(e);
-  TD.enemies.push(e);
-  if (def.boss) {
-    tdMsg("Nadlatuje " + def.n + "!", 3);
-    tdSfx("boss");
-  }
+  return e;
 }
 function tdStartWave() {
   if (TD.mode !== "build") return;
@@ -223,6 +261,13 @@ function tdArmDmg(t, dmg, pierce) {
 // Wzmocnienie z altany (tdAuras): src.bD – mnożnik obrażeń.
 function tdHit(e, dmg, pierce, quiet, src) {
   if (e.hp <= 0) return;
+  const p = tdUmbrella(e);
+  if (p) {
+    p.umb -= 1;
+    TD.rings.push({ k: "umb", x: p.x, y: p.y - 12, x2: e.x, y2: e.y, t: 0, max: 0.35 });
+    tdSfx(p.umb ? "umb" : "umb0");
+    return;
+  }
   if (src && src.bD) dmg *= src.bD;
   dmg = tdArmDmg(e.t, dmg, pierce);
   if (e.wk > 0) dmg *= 1 + (e.wkF || 0);
@@ -231,10 +276,18 @@ function tdHit(e, dmg, pierce, quiet, src) {
   e.hp -= dmg;
   if (!quiet) e.hit = 0.12;
   if (e.hp > 0) return;
+  // iskierka z pary: gdy druga żyje, ta wróci – monety dopiero za obie (tdUpdMore)
+  if (def.twin && e.tw && e.tw.hp > 0) {
+    TD.back.push({ t: 0, max: def.twin, tw: e.tw, b: e.twB, mx: e.max });
+    TD.rings.push({ k: "pop", t0: e.t, x: e.x, y: e.y - def.fly, s: tdEnK(e.t), t: 0, max: POP_MAX[e.t] });
+    tdSfx("x_" + e.t);
+    return;
+  }
+  if (def.split) for (let i = 0; i < def.split[1]; i++) tdFoeChild(def.split[0], e.route, e.d - 11 * i, def.split[2], { gold: 1, sm: 0.8, off: 7 * (i - 1) });
   if (src) src.kills = (src.kills || 0) + 1;
   const boss = !!def.boss;
   // słabsi bossowie (mniej zdrowia) dają proporcjonalnie mniej monet
-  const gold = boss && e.gm ? Math.round(def.gold * e.gm) : def.gold;
+  const gold = boss && e.gm ? Math.round(def.gold * e.gm) : e.gold || def.gold * (def.twin && e.tw ? 2 : 1);
   TD.coins += gold;
   tdCoinFly(e.x, e.y, gold);
   qEvt("kill", 1);
@@ -244,8 +297,15 @@ function tdHit(e, dmg, pierce, quiet, src) {
   TD.joy = Math.max(TD.joy, boss ? 2.5 : 0.5);
   if (boss) tdMsg(def.n + " pokonany!", 2.5);
 }
+// Parasolnik osłania stwory idące za nim tą samą drogą (nie innych Parasolników i nie bossów); zwraca tego, który przyjmie cios
+function tdUmbrella(e) {
+  const d = TD_EN[e.t];
+  if (d.umb || d.boss) return null;
+  return TD.enemies.find((p) => p.umb > 0 && p.hp > 0 && p.route === e.route && p.d > e.d && p.d - e.d < TD_EN[p.t].umb[1]) || null;
+}
 function tdEnemySpeed(e) {
   if (e.freeze > 0) return 0;
+  if (e.jmp > 0) return TD_EN[e.t].jump[1] / TD_EN[e.t].jump[2]; // w skoku nic go nie spowalnia
   let sp = e.sp;
   if (e.slow > 0) sp *= e.slowF;
   if (e.gust > 0) sp *= e.gustF;
@@ -262,7 +322,7 @@ function tdSlow(e, f, time) {
 // najwyżej o TD_KB_MAX – inaczej mocny Wir/Gejzer ze spowolnieniem trzymał stwory w miejscu bez końca (fala się nie kończyła)
 const TD_KB_MAX = 160;
 function tdKnock(e, d) {
-  if (e.kbImm > 0 || (e.kbSum || 0) >= TD_KB_MAX) return;
+  if (e.jmp > 0 || e.kbImm > 0 || (e.kbSum || 0) >= TD_KB_MAX) return;
   d = Math.min(d, TD_KB_MAX - (e.kbSum || 0), e.d);
   e.kbSum = (e.kbSum || 0) + d;
   e.d -= d;
@@ -275,6 +335,8 @@ function tdUpdEnemies(dt) {
     if (e.hp <= 0) continue;
     e.hit = Math.max(0, e.hit - dt);
     if (e.kbImm > 0) e.kbImm -= dt;
+    if (e.stopIm > 0) e.stopIm -= dt;
+    if (e.ice > 0) e.ice -= dt;
     if (e.slow > 0 && (e.slow -= dt) <= 0) e.slowF = 1;
     if (e.wk > 0) e.wk -= dt;
     if (e.gust > 0) e.gust -= dt;
@@ -285,6 +347,28 @@ function tdUpdEnemies(dt) {
     e.d += tdEnemySpeed(e) * dt;
     tdPosAt(e);
     const awake = !(e.freeze > 0); // w obłoku myszki moce stworów czekają
+    // Zając co kilka sekund robi długi skok (na wodospadzie i tuż przed bazą nie skacze)
+    if (e.jmp > 0) e.jmp -= dt * (awake ? 1 : 0);
+    else if (def.jump && awake && (e.jmpCd -= dt) <= 0 && e.k !== "b" && e.route.len - e.d > def.jump[1] + 40) {
+      e.jmpCd = def.jump[0];
+      e.jmp = def.jump[2];
+      tdSfx("jump");
+    }
+    // Ślimak zostawia za sobą kłębki leczącej mgiełki
+    if (def.fog && awake && (e.fogCd -= dt) <= 0) {
+      e.fogCd = def.fog[0];
+      TD.fog.push({ x: e.x, y: e.y + 3, t: 0, max: def.fog[1], r: def.fog[2], h: def.fog[3], ph: e.d });
+    }
+    // Królowa dmuchawców gubi nasionka, z których wyrastają siewki
+    if (def.seed && awake && (e.seedCd -= dt) <= 0) {
+      e.seedCd = def.seed[0];
+      for (let i = 0; i < def.seed[1]; i++) {
+        const q = { route: e.route, d: Math.max(0, e.d - 34 - 26 * i), seg: 0, t: def.seed[2] };
+        tdPosAt(q);
+        TD.seeds.push({ k: def.seed[2], route: e.route, d: q.d, x0: e.x, y0: e.y - 22, x: q.x, y: q.y, t: -0.15 * i, max: 1.7 });
+      }
+      tdSfx("seed");
+    }
     // Porywacz co kilka sekund podmuchem przyspiesza stwory obok (nie siebie, nie innych Porywaczy i nie bossa)
     if (def.gust && awake && (e.gustCd -= dt) <= 0) {
       e.gustCd = def.gust[0];
@@ -319,7 +403,32 @@ function tdUpdEnemies(dt) {
       if (TD.lives <= 0) tdEnd(false);
     }
   }
+  tdUpdMore(dt);
   TD.enemies = TD.enemies.filter((e) => e.hp > 0);
+}
+// Mgiełka ślimaka, nasionka królowej i wracające iskierki
+function tdUpdMore(dt) {
+  for (const f of TD.fog) f.t += dt;
+  TD.fog = TD.fog.filter((f) => f.t < f.max);
+  if (TD.fog.length)
+    for (const e of TD.enemies) {
+      e.heal = 0;
+      if (e.hp <= 0 || e.hp >= e.max || TD_EN[e.t].fog || TD_EN[e.t].boss) continue;
+      const f = TD.fog.find((q) => Math.hypot(q.x - e.x, q.y - e.y) < q.r);
+      if (f) (e.hp = Math.min(e.max, e.hp + e.max * f.h * dt)), (e.heal = 1);
+    }
+  for (const s of TD.seeds) if ((s.t += dt) >= s.max) tdFoeChild(s.k, s.route, s.d), tdAlbumMeet(s.k);
+  TD.seeds = TD.seeds.filter((s) => s.t < s.max);
+  for (const b of TD.back) {
+    if (b.tw.hp <= 0) b.t = 99; // druga też pokonana albo doleciała do bazy – ta już nie wróci
+    else if ((b.t += dt) >= b.max) {
+      const e = tdFoeChild("isk", b.tw.route, b.tw.d - 14, 1, { tw: b.tw, twB: b.b, max: b.mx, hp: Math.round(0.6 * b.mx) });
+      b.tw.tw = e;
+      TD.rings.push({ k: "twin", x: e.x, y: e.y - 6, t: 0, max: 0.5 });
+      tdSfx("twin");
+    }
+  }
+  TD.back = TD.back.filter((b) => b.t < b.max);
 }
 
 // ---------- wieże i pociski ----------
@@ -330,6 +439,15 @@ function tdFire(w) {
 function tdShot(s) {
   s.tgt.pend = (s.tgt.pend || 0) + s.dmg;
   TD.shots.push(s);
+}
+// Burzowy kryształ: z trafionego stwora piorun skacze na najbliższe (60% obrażeń)
+function tdArcHit(s, e) {
+  const near = tdNear(e.x, e.y, TD_GROM_HOP).filter((o) => o !== e);
+  near.sort((a, b) => Math.hypot(a.x - e.x, a.y - e.y) - Math.hypot(b.x - e.x, b.y - e.y));
+  for (const o of near.slice(0, s.arc - 1)) {
+    TD.rings.push({ k: "beam", x: e.x, y: e.y, x2: o.x, y2: o.y, t: 0, max: 0.25, c: "grom" });
+    tdHit(o, tdStat(s.src, "dmg") * 0.6, false, false, s.src);
+  }
 }
 function tdUpdShots(dt) {
   // Kryształowe strzały lecą za celem; po trafieniu znikają
@@ -346,6 +464,7 @@ function tdUpdShots(dt) {
       s.done = true;
       e.pend = Math.max(0, (e.pend || 0) - s.dmg);
       tdHit(e, s.dmg, !!s.pc, false, s.src);
+      if (s.arc) tdArcHit(s, e);
       tdFx(e.x, e.y, TDC.crysL, 4);
       continue;
     }
@@ -377,15 +496,18 @@ function tdSim(dt) {
     if ((w.cd -= dt) <= 0) w.cd = tdFire(w) ? tdStat(w, "rate") * (w.bC || 1) : 0.05;
   }
   tdUpdShots(dt);
-  if (TD.queue.length || TD.enemies.length) return;
+  if (TD.queue.length || TD.enemies.length || TD.seeds.length) return;
   qEvt("wave", 1);
-  if (TD.wave >= TD.L.waves) return void tdEnd(true);
+  if (TD.wave === TD.L.waves && !TD.inf) return void tdEnd(true);
+  if (TD.inf) tdInfSave();
   const bonus = tdWaveBonus(TD.L, TD.wave);
   TD.coins += bonus;
   const enGot = tdAddEn(1);
   TD.mode = "build";
   TD.swCd = 0;
   TD.shots = [];
+  TD.fog = [];
+  TD.back = [];
   TD.joy = 1;
   TD.shine = 1; // kryształ w bazie rozbłyska (tdSkyBase, 28d)
   TD.wave === TD.vdW && tdVendCome(); // w tej przerwie podpływa borsuk (56)

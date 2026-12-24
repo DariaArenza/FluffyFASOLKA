@@ -59,7 +59,7 @@ const TD_MAPA2 = (() => {
     thumb: [112, 140, 232], // wycinek mapy na karcie wyboru: szklarnia [środek x, y, bok]
     diff: 2,
     waves: 20,
-    hpMul: 1.4, // symulacja 23.12.2026 (po zmianie wież z 0.9.32; było 1,5): sama jedna droga zwykle przegrywa, przestawianie zwrotnicy wygrywa
+    hpMul: 1.15, // 1,4 przed nowymi stworami i Królową dmuchawców; symulacja 24.12.2026: sama jedna droga zwykle przegrywa, przestawianie zwrotnicy wygrywa
     hpq: 0.035,
     bossMul: 0.6,
     coins: 280, // dwie drogi do obsadzenia; przy 200 zdarzały się porażki już w 5. fali
@@ -67,7 +67,9 @@ const TD_MAPA2 = (() => {
     perWave: 1,
     winBonus: 5,
     mid: [],
-    final: ["boss"],
+    boss: "kro", // Królowa dmuchawców
+    final: ["kro"],
+    extra: { par: 5, bal: 8, zaj: 10 },
     first: [2, 4, 6, 9],
     A: tpWygnij(skyPath([...start, [800, 80, ""], [690, 80, ""], [690, 215, ""], [520, 215, "+"], ["loop", 44, 46, -1, ""], [300, 215, ""], [300, 300, ""], ...end])),
     B: tpWygnij(skyPath([...start, [800, 445, ""], [690, 445, ""], ["loop", 44, 46, -1, ""], [530, 445, ""], [530, 310, ""], [410, 310, ""], [410, 445, ""], [300, 445, ""], [300, 300, ""], ...end])),

@@ -9,6 +9,13 @@ const TD_FOE_TXT = {
   kpt: "Pancerz odejmuje się od każdego trafienia, więc lepsze są rzadsze, mocne ciosy albo przebicie pancerza.",
   por: "Podmuchem przyspiesza stwory obok (nie siebie, innych Porywaczy ani bossa). Pokonaj go najpierw.",
   duch: "Co chwilę osłania się mgłą i wtedy dostaje mniej obrażeń.",
+  bal: "Po pęknięciu wysypują się z niego trzy małe latawce. Dobra na niego wieża gromu.",
+  par: "Idzie z przodu i parasolem przyjmuje pierwsze 6 ciosów za stwory tuż za sobą. Najszybciej zużyją go częste strzały i piorun.",
+  zaj: "Co kilka sekund robi długi skok i przelatuje nad kawałkiem drogi. W skoku nic go nie spowalnia.",
+  sli: "Bardzo wolny. Zostawia mgiełkę, w której inne stwory się leczą – pokonaj go, zanim nadejdzie reszta.",
+  isk: "Lecą parą. Gdy pokonasz tylko jedną, po chwili wraca przy siostrze – trzeba szybko trafić obie.",
+  pus: "Mała i szybka. Wyrasta z nasionek, które gubi Królowa dmuchawców.",
+  kro: "Boss. Co kilka sekund gubi nasionka, a z nich wyrastają siewki. Przyda się wieża, która rani wiele stworów.",
   boss: "Boss z pancerzem. Jego grzmot na chwilę ogłusza pobliskie wieże.",
 };
 const tdDataL = () => TD.L || TD_LEVELS[0];
@@ -31,7 +38,7 @@ function tdDataKey(k) {
     d = k === "ArrowLeft" ? -1 : k === "ArrowRight" ? 1 : 0;
   if (k === "Escape" || k === "KeyP") tdDataClose();
   else if (d && D.tab === 0) tdDataWave(d);
-  else if (d && D.tab === 1) D.tow = (D.tow + d + TD_TORD.length) % TD_TORD.length;
+  else if (d && D.tab === 1) D.tow = (D.tow + d + tdDataTow().length) % tdDataTow().length;
 }
 function tdDataWave(d) {
   TD_DATA.n = Math.max(0, Math.min(tdDataL().waves - 1, TD_DATA.n + d));
@@ -69,6 +76,12 @@ function tdFoeTags(t) {
   if (d.gust) a.push(`podmuch co ${tdNum(d.gust[0])} s · zasięg ${d.gust[1]} · szybkość ×${tdNum(d.gust[2])} przez ${tdNum(d.gust[3])} s`);
   if (d.mist) a.push(`mgła co ${tdNum(d.mist[0])} s na ${tdNum(d.mist[1])} s · −${Math.round(100 - 100 * d.mist[2])}% obrażeń`);
   if (d.stun) a.push(`grzmot co ${tdNum(d.stun[0])} s · zasięg ${d.stun[1]} · ogłusza na ${tdNum(d.stun[2])} s`);
+  if (d.split) a.push(`po pęknięciu ${d.split[1]} × ${TD_EN[d.split[0]].n}`);
+  if (d.umb) a.push(`parasol przyjmuje ${d.umb[0]} ciosów · osłania ${d.umb[1]} za sobą`);
+  if (d.jump) a.push(`skok co ${tdNum(d.jump[0])} s · o ${d.jump[1]} dalej`);
+  if (d.fog) a.push(`mgiełka leczy ${Math.round(100 * d.fog[3])}% zdrowia na sekundę`);
+  if (d.twin) a.push(`wraca po ${tdNum(d.twin)} s z 60% zdrowia`);
+  if (d.seed) a.push(`${d.seed[1]} nasionka co ${tdNum(d.seed[0])} s`);
   if (d.noCloud) a.push("gęsta chmura go nie spowalnia");
   a.push(tdHeavy({ t }) ? "ciężki: Podmuch tylko spowalnia" : "Podmuch go cofa");
   return a;
@@ -76,14 +89,15 @@ function tdFoeTags(t) {
 // Wiersze tabeli wieży k: [nazwa, [4 wartości]]
 function tdTowerRows(k) {
   const t = TD_TOWERS[k],
-    L4 = [0, 1, 2, 3],
+    L4 = t.lv4b ? [0, 1, 2, 3, 4] : [0, 1, 2, 3], // z drugą drogą 4. poziomu
     pc = (f) => "−" + Math.round(100 - 100 * f) + "%",
     dps = (i, m) => tdNum1((t.dmg[i] * (m || 1)) / t.rate[i]),
     row = (n, f) => [n, L4.map(f)],
-    out = [row("Cena poziomu", (i) => (i ? t.up[i - 1][0] + (t.up[i - 1][1] ? ` +${t.up[i - 1][1]}◆` : "") : String(t.cost)))];
+    out = [row("Cena poziomu", (i) => (i ? t.up[Math.min(i, 3) - 1][0] + (t.up[Math.min(i, 3) - 1][1] ? ` +${t.up[Math.min(i, 3) - 1][1]}◆` : "") : String(t.cost)))];
   if (t.dmg[0]) {
     out.push(row("Obrażenia", (i) => t.dmg[i]), row("Strzał co", (i) => tdNum(t.rate[i]) + " s"), row("Obrażenia na sekundę", (i) => dps(i)));
   }
+  if (t.multi) out.push(row("Celów naraz", (i) => t.multi[i] || 1));
   if (k === "kry") out.push(row("…w bossa (×" + tdNum(TD_KRY_BOSS) + ")", (i) => dps(i, TD_KRY_BOSS)), row("Przebija pancerz", (i) => (t.pierce[i] ? "tak" : "–")));
   if (k === "grom") {
     // suma obrażeń kolejnych przeskoków: 1 + 0,7 + 0,49 + …
@@ -93,6 +107,16 @@ function tdTowerRows(k) {
   if (k === "pod") out.push(row("Cofa o", (i) => t.kb[i]), row("Spowalnia ciężkie", (i) => pc(t.hslow[i])));
   if (k === "wia") out.push(row("Spowalnia", (i) => pc(t.slow[i])), row("Obrażenia innych wież", (i) => (t.weak[i] ? "+" + Math.round(100 * t.weak[i]) + "%" : "–")));
   if (k === "alt") out.push(row("Przerwa między strzałami", (i) => pc(1 - t.haste[i])), row("Strzałów na sekundę", (i) => "+" + Math.round(100 / (1 - t.haste[i]) - 100) + "%"), row("Obrażenia innych wież", (i) => (t.amp[i] ? "+" + Math.round(100 * t.amp[i]) + "%" : "–")));
+  if (t.reach) out.push(row("Zasięg innych wież", (i) => (t.reach[i] ? "+" + Math.round(100 * t.reach[i]) + "%" : "–")));
+  if (t.mut) {
+    if (t.area) out.push(row("Krąg rażenia", (i) => t.area[i]));
+    if (t.chain) out.push(row("Trafia stworów", (i) => t.chain[i]));
+    if (t.slow) out.push(row("Spowalnia", (i) => pc(t.slow[i])));
+    if (t.stop) out.push(row("Zatrzymuje na", (i) => tdNum(t.stop[i]) + " s"));
+    if (t.kb) out.push(row("Cofa o", (i) => t.kb[i]));
+    if (t.haste) out.push(row("Przerwa innych wież", (i) => pc(1 - t.haste[i])));
+    if (t.pierce) out.push(row("Przebija pancerz", (i) => (t.pierce[i] ? "tak" : "–")));
+  }
   out.push(row("Zasięg", (i) => t.rng[i]));
   return out;
 }
@@ -126,31 +150,32 @@ function tdDataDraw() {
   ["Stwory", "Wieże", "Jak liczyć"].forEach((s, i) => tdBtn(x + 14 + 94 * i, y + 11, 88, 27, s, () => ((D.tab = i), tdSfx("tap")), { violet: D.tab === i, soft: 1, fs: 12 }));
   if (D.tab === 2) return void tdDataCalcDraw(x, y, w);
   // lewa kolumna: obrazki do wyboru
-  const list = D.tab ? TD_TORD : TD_EORD,
+  const list = D.tab ? tdDataTow() : TD_EORD,
     sel = D.tab ? D.tow : D.foe,
-    st = 46;
+    st = D.tab ? 45 : 38.5; // dwie kolumny obrazków
   list.forEach((k, i) => {
-    const cx = x + 34,
-      cy = y + 71 + st * i;
-    ctx.fillStyle = i === sel ? "#E2D7F8" : "#F4EFFA";
-    rr(cx - 22, cy - 21, 44, 42, 12);
+    const cx = x + 32 + 45 * (i % 2),
+      cy = y + 68 + st * Math.floor(i / 2);
+    ctx.fillStyle = i === sel ? "#D6C6F5" : "#F4EFFA";
+    rr(cx - 20.5, cy - st / 2 + 2, 41, st - 4, 11);
     ctx.fill();
     ctx.save();
     if (D.tab) {
-      ctx.translate(cx, cy + 5);
-      ctx.scale(0.62, 0.62);
+      const s = TD_TOWERS[k].mut ? 0.42 : 0.56; // połączone wieże są wyższe
+      ctx.translate(cx, cy + 5 + (s < 0.5 ? 4 : 0));
+      ctx.scale(s, s);
       tdTower({ k, x: 0, y: 14, lv: 0, anim: 0, cd: 1, stun: 0 });
     } else {
-      const s = TD_EN[k].boss ? 0.52 : 1.05;
-      ctx.translate(cx, cy + 1);
-      ctx.scale(s, s);
-      tdEnemy({ t: k, x: 0, y: 0, off: 0, dir: 1, ph: 0, k: "", hp: 1, max: 1, slow: 0, hit: 0, icon: 1 });
+      const b = TD_EN[k].boss;
+      tdFoeIcon(k, cx, cy + (k === "kro" ? 4 : k === "par" || k === "bal" ? 2 : 1), b ? 0.42 : k === "par" || k === "bal" ? 0.8 : 0.88);
     }
     ctx.restore();
-    TDui.push({ x: cx - 23, y: cy - st / 2, w: 46, h: st, fn: () => (D.tab ? (D.tow = i) : (D.foe = i), tdSfx("tap")) });
+    TDui.push({ x: cx - 22, y: cy - st / 2, w: 44, h: st, fn: () => (D.tab ? (D.tow = i) : (D.foe = i), tdSfx("tap")) });
   });
-  (D.tab ? tdDataTower : tdDataFoe)(x + 70, y + 50, w - 86);
+  (D.tab ? tdDataTower : tdDataFoe)(x + 112, y + 50, w - 128);
 }
+// Wieże do zbudowania, a za nimi połączone (24e)
+const tdDataTow = () => [...TD_TORD, ...TD_MIXORD];
 function tdDataText(s, x, y, font, color, align, maxW) {
   ctx.font = font;
   ctx.fillStyle = color;
@@ -159,10 +184,11 @@ function tdDataText(s, x, y, font, color, align, maxW) {
 }
 // Tabela: nagłówek „poziom 1–4” i wiersze [nazwa, 4 wartości]; zwraca dolną krawędź
 function tdDataTable(x, y, w, title, rows, rh, k0) {
+  const N = rows[0][1].length; // 4 poziomy albo 5 kolumn, gdy 4. ma dwie drogi
   const c0 = w * (k0 || 0.4),
-    cw = (w - c0) / 4;
+    cw = (w - c0) / N;
   tdDataText(title, x + 8, y + 12, TDF(800, 10), TDUI.sub);
-  for (let i = 0; i < 4; i++) tdDataText("poziom " + (i + 1), x + c0 + cw * (i + 0.5), y + 12, TDF(800, 10), TDUI.sub, "center");
+  for (let i = 0; i < N; i++) tdDataText(N === 5 ? (i < 3 ? "poz. " + (i + 1) : "4. droga " + (i - 2)) : "poziom " + (i + 1), x + c0 + cw * (i + 0.5), y + 12, TDF(800, 10), TDUI.sub, "center");
   y += 18;
   rows.forEach(([name, vals], r) => {
     if (r % 2 === 0) {
@@ -189,7 +215,7 @@ function tdDataFoe(x, y, w) {
   // nazwa, liczba sztuk i wybór fali
   tdDataText(d.n, x, y + 17, TDF(900, 17), TDUI.title);
   const nw = ctx.measureText(d.n).width;
-  tdDataText(cnt ? `×${cnt} w tej fali` : first > D.n ? `pojawi się w fali ${first + 1}` : first < 0 ? "nie ma go na tej mapie" : "nie w tej fali", x + nw + 10, y + 16, TDF(800, 11), cnt ? TDUI.accD : TDUI.sub, "left", w - nw - 156);
+  tdDataText(cnt ? `×${cnt} w tej fali` : first > D.n ? `pojawi się w fali ${first + 1}` : d.child ? "wyrasta z nasionek królowej" : first < 0 ? "nie ma go na tej mapie" : "nie w tej fali", x + nw + 10, y + 16, TDF(800, 11), cnt ? TDUI.accD : TDUI.sub, "left", w - nw - 156);
   const sx = x + w - 138;
   tdBtn(sx, y - 1, 32, 26, "‹", () => tdDataWave(-1), D.n > 0 ? { fs: 15 } : { off: 1, fs: 15 });
   tdDataText(`Fala ${D.n + 1}/${L.waves}`, sx + 69, y + 16, TDF(800, 12), TDUI.title, "center", 70);
@@ -240,11 +266,12 @@ function tdDataFoe(x, y, w) {
   tdDataText("W nawiasie obrażenia jednego trafienia po odjęciu pancerza" + (d.mist ? ", bez mgły." : "."), x + 8, cy + 13, TDF(600, 10), TDUI.sub, "left", w - 16);
 }
 function tdDataTower(x, y, w) {
-  const k = TD_TORD[TD_DATA.tow],
+  const k = tdDataTow()[TD_DATA.tow],
     t = TD_TOWERS[k],
+    from = t.mut ? tdMixFrom(k).map((q) => TD_TOWERS[q].n) : null,
     sum = t.cost + t.up.reduce((a, u) => a + u[0], 0);
   tdDataText(t.n, x, y + 17, TDF(900, 17), TDUI.title);
-  tdDataText(`do 4. poziomu razem ${sum} monet i ${TD_MASTER_EN}◆`, x + w, y + 16, TDF(700, 11), TDUI.sub, "right");
+  tdDataText(from ? `${from[0]} + ${from[1]} · ${TD_MERGE}◆` : `do 4. poziomu razem ${sum} monet i ${TD_MASTER_EN}◆`, x + w, y + 16, TDF(700, 11), TDUI.sub, "right");
   let cy = y + 35;
   ctx.font = TDF(600, 11);
   for (const l of tdWrap(t.d, w)) tdDataText(l, x, cy, TDF(600, 11), TDUI.text), (cy += 14);
@@ -252,7 +279,7 @@ function tdDataTower(x, y, w) {
   ctx.fillStyle = "#FFE79A";
   rr(x, cy, w, 20, 8);
   ctx.fill();
-  tdDataText("⭐ Na 4. poziomie: " + t.lv4, x + 8, cy + 14, TDF(700, 11), "#7A5410", "left", w - 16);
+  tdDataText("⭐ 4. poziom: " + (t.lv4b ? `1) ${t.lv4} · 2) ${t.lv4b}` : t.lv4), x + 8, cy + 14, TDF(700, 11), "#7A5410", "left", w - 16);
 }
 function tdDataCalcDraw(x, y, w) {
   let cy = y + 62;

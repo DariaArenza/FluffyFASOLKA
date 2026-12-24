@@ -11,15 +11,15 @@ const TD_RULES_PAGES = [
       ["🌀", "Stwory wychodzą z portalu i idą drogą do kryształowej bazy."],
       ["❤", "Każdy stwór, który dojdzie do bazy, zabiera życie. Gdy skończą się życia – przegrana."],
       ["▶", "W przerwie budujesz wieże. Gdy jesteś gotowa, dotknij „Fala” – przyjdzie kolejna fala."],
-      ["🏆", "Przetrwaj wszystkie fale, a mapa jest wygrana i otwiera się następna."],
-      ["☰", "„Menu” u góry zatrzymuje grę: włączysz tam muzykę i dźwięki, zobaczysz dokładne dane i wrócisz do wyboru mapy. Możesz też włączyć, żeby fale ruszały same."],
+      ["🏆", `Przetrwaj wszystkie fale, a mapa jest wygrana. Gwiazdki: 1 za wygraną, 2 za najwyżej ${TD_STAR2} straconych żyć, 3 za żadne. Potem możesz grać bez końca.`],
+      ["☰", "„Menu” u góry zatrzymuje grę: włączysz tam muzykę i dźwięki, zobaczysz album stworów i dokładne dane, wrócisz do wyboru mapy. Możesz też włączyć, żeby fale ruszały same."],
     ],
   },
   {
     t: "Budowa",
     rows: [
       ["+", "Dotknij kręgu z plusem, wybierz wieżę i dotknij jej jeszcze raz (albo przycisku), aby zbudować."],
-      ["⬆", `Dotknij wieży, aby ją ulepszyć – 4 poziomy za monety, ostatni też za ${TD_MASTER_EN}◆.`],
+      ["⬆", `Dotknij wieży, aby ją ulepszyć – 4 poziomy za monety, ostatni też za ${TD_MASTER_EN}◆. Na 4. poziomie wybierasz jedną z dwóch premii.`],
       ["✕", "Sprzedaż oddaje 70% monet. Wieża postawiona w tej przerwie oddaje wszystko."],
       ["✋", "Mapę przesuwasz palcem. Strzałki przyspieszają grę, a licznik fali po lewej pokazuje, kto nadchodzi."],
       ["☁", "Obłok: raz na falę myszka zatrzymuje wszystkie stwory na chwilę."],
@@ -36,6 +36,8 @@ const TD_RULES_PAGES = [
       pod: "Cofa stwora do tyłu, ciężkie tylko spowalnia.",
     },
   },
+  // łączenie wież (24e)
+  { t: "Łączenie wież", mix: `Dwie sąsiednie wieże na tym samym poziomie połączysz za ${TD_MERGE}◆: dotknij jednej, wybierz „Połącz”, potem dotknij drugiej.` },
   // strona stworów (rysunek z 28k, nazwa i krótki opis)
   {
     t: "Stwory",
@@ -44,8 +46,19 @@ const TD_RULES_PAGES = [
       chm: "Wolny, ale dużo wytrzyma i zasłania innych.",
       kpt: "Ma pancerz. Gęsta chmura go nie spowalnia.",
       por: "Podmuchem przyspiesza stwory obok siebie.",
+      bal: "Po pęknięciu wysypują się z niego trzy małe latawce.",
+      zaj: "Co kilka sekund przeskakuje kawałek drogi.",
+    },
+  },
+  {
+    t: "Stwory",
+    foes: {
+      par: "Parasolem przyjmuje pierwsze ciosy za stwory, które idą za nim.",
       duch: "Co chwilę osłania się mgłą – wtedy dostaje mniej obrażeń.",
-      boss: "Boss: ma pancerz, a jego grzmot na chwilę ogłusza wieże.",
+      sli: "Zostawia mgiełkę, w której inne stwory się leczą.",
+      isk: "Lecą parą. Trafiona wraca, dopóki lata jej siostra.",
+      kro: "Boss mapy 2: z jej nasionek wyrastają siewki.",
+      boss: "Boss mapy 1: ma pancerz, a jego grzmot na chwilę ogłusza wieże.",
     },
   },
   {
@@ -101,7 +114,7 @@ function tdRulesDraw() {
   // dotknięcie poza kartą zamyka, na karcie – nic
   TDui.push({ x: 0, y: 0, w: VW, h: VH, fn: tdRulesClose });
   TDui.push({ x, y, w, h, fn: null });
-  uiWindow(x, y, w, h, pg.t, pg.towers || pg.foes ? "" : "Zasady gry", tdRulesClose);
+  uiWindow(x, y, w, h, pg.t, pg.towers || pg.foes || pg.mix ? "" : "Zasady gry", tdRulesClose);
   // strony wież i stworów: przejście do dokładnych liczb (29c)
   if (pg.towers || pg.foes) tdBtn(x + 16, y + 11, 116, 27, "Dokładne dane", () => tdDataOpen(pg.towers ? 1 : 0), { soft: 1, ico: "chart", fs: 11 });
   // treść
@@ -122,16 +135,44 @@ function tdRulesDraw() {
       ctx.fillText(t.n + " · " + t.cost + " monet", tx, cy + 6);
       ctx.fillStyle = TDUI.text;
       ctx.font = TDF(600, 10);
-      const lines = tdWrap(short + " Na 4. poziomie: " + t.lv4 + ".", tw);
+      const lines = tdWrap(short + " Na 4. poziomie: " + tdLv4Txt(t) + ".", tw);
       lines.slice(0, 2).forEach((l, i) => ctx.fillText(l, tx, cy + 18 + 11 * i));
       cy += 38;
     }
+  } else if (pg.mix) {
+    ctx.textAlign = "left";
+    ctx.fillStyle = TDUI.text;
+    ctx.font = TDF(600, 11.5);
+    tdWrap(pg.mix, w - 44).forEach((l, i) => ctx.fillText(l, x + 22, cy - 4 + 14 * i));
+    cy += 28;
+    const pic = (k, px, s) => (ctx.save(), ctx.translate(px, cy + (TD_TOWERS[k].mut ? 24 : 20)), ctx.scale(s, s), tdTower({ k, x: 0, y: 14, lv: 0, anim: 0, cd: 1, stun: 0 }), ctx.restore());
+    TD_MIXORD.forEach((m, i) => {
+      const cw = (w - 36) / 2,
+        px = x + 18 + (i % 2) * cw,
+        [a, b] = tdMixFrom(m);
+      ctx.fillStyle = "#F4EFFA";
+      rr(px + 2, cy - 8, cw - 4, 47, 12);
+      ctx.fill();
+      pic(a, px + 22, 0.5);
+      pic(b, px + 58, 0.5);
+      pic(m, px + 98, 0.5);
+      ctx.fillStyle = TDUI.violet;
+      ctx.font = TDF(900, 13);
+      ctx.textAlign = "center";
+      ctx.fillText("+", px + 40, cy + 20);
+      ctx.fillText("=", px + 77, cy + 20);
+      ctx.textAlign = "left";
+      ctx.fillStyle = TDUI.title;
+      ctx.font = TDF(800, 10.5);
+      tdWrap(TD_TOWERS[m].n, cw - 124).forEach((l, j, q) => ctx.fillText(l, px + 120, cy + 20 - 6 * (q.length - 1) + 12 * j));
+      if (i % 2) cy += 51;
+    });
   } else if (pg.foes) {
     for (const [k, short] of Object.entries(pg.foes)) {
       const t = TD_EN[k];
       ctx.save();
       ctx.translate(x + 32, cy + 6);
-      const sc = t.boss ? 0.55 : 0.95;
+      const sc = t.boss ? 0.5 : k === "par" || k === "bal" ? 0.82 : 0.95;
       ctx.scale(sc, sc);
       tdEnemy({ t: k, x: 0, y: 0, off: 0, dir: 1, ph: 0, k: "", hp: 1, max: 1, slow: 0, hit: 0, icon: 1 });
       ctx.restore();

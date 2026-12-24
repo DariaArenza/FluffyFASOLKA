@@ -109,17 +109,31 @@ const TD_EN = {
   kpt: { n: "Kryształowy ptak", hp: 40, sp: 34, gold: 8, r: 9, lives: 2, armor: 4, fly: 6, top: 13, noCloud: 1 },
   por: { n: "Porywacz", hp: 30, sp: 30, gold: 9, r: 9, lives: 1, fly: 3, top: 12, gust: [5, 56, 1.5, 2] },
   duch: { n: "Duch chmur", hp: 150, sp: 19, gold: 18, r: 13, lives: 4, fly: 5, top: 10, mist: [10, 3, 0.6] },
+  // nowe stwory (24.12.2026): split – [rodzaj, ile sztuk, część zdrowia] wysypuje po pęknięciu; umb – [ile ciosów przyjmie parasol, jak daleko za sobą osłania];
+  // jump – [co ile s, o ile dalej, na ile s] skok; fog – [co ile s kłębek, ile s zostaje, promień, leczenie na s jako część zdrowia]; twin – po ilu s wraca pokonana z pary;
+  // seed – [co ile s, ile nasionek, rodzaj stwora]; child – nie ma go w falach, pojawia się tylko z innego stwora
+  bal: { n: "Balonik", hp: 45, sp: 25, gold: 5, r: 11, lives: 2, fly: 8, top: 13, split: ["lat", 3, 0.8] },
+  par: { n: "Parasolnik", hp: 65, sp: 23, gold: 10, r: 10, lives: 2, top: 17, umb: [6, 75] },
+  zaj: { n: "Zając wietrzny", hp: 38, sp: 27, gold: 8, r: 9, lives: 1, top: 14, jump: [5, 85, 0.75] },
+  sli: { n: "Ślimak obłoczny", hp: 170, sp: 13, gold: 16, r: 12, lives: 3, top: 11, fog: [0.8, 5, 22, 0.05] },
+  isk: { n: "Bliźniaczka iskierka", hp: 28, sp: 34, gold: 5, r: 8, lives: 1, fly: 6, top: 9, twin: 2.5 },
+  pus: { n: "Siewka", hp: 14, sp: 38, gold: 1, r: 7, lives: 1, top: 10, child: 1 },
   boss: { n: "Burzowy wieloryb", hp: 620, sp: 16, gold: 90, r: 24, lives: 10, armor: 3, fly: 6, top: 20, stun: [6, 85, 1.6], boss: 1 },
+  kro: { n: "Królowa dmuchawców", hp: 640, sp: 16, gold: 90, r: 24, lives: 10, armor: 2, fly: 4, top: 26, seed: [5, 2, "pus"], boss: 1 },
 };
 // Kolejność w zapowiedzi fali
-const TD_EORD = ["lat", "chm", "kpt", "por", "duch", "boss"];
+const TD_EORD = ["lat", "chm", "kpt", "por", "bal", "zaj", "par", "duch", "sli", "isk", "pus", "boss", "kro"];
 // Mnożnik zdrowia stwora t w fali o indeksie n: rośnie z falami (na długich mapach coraz szybciej).
 // Boss: liczony od długości mapy, a w połowie mapy (boss środka) słabszy.
 // TD_HPQ – wzrost zdrowia po 9. fali; mapa może mieć własny (pole hpq w TD_LEVELS – długie mapy rosną szybciej)
 let TD_HPQ = 0.02;
+const TD_INF_HP = 0.05;
 function tdHpMul(L, t, n) {
-  if (TD_EN[t].boss) return L.bossMul * L.hpMul * (1 + 0.06 * L.waves) * (0.35 + (0.65 * (n + 1)) / L.waves);
+  // gra bez końca: zdrowie z ostatniej fali mapy, a każda następna dokłada TD_INF_HP
+  const inf = 1 + TD_INF_HP * Math.max(0, n + 1 - L.waves);
+  n = Math.min(n, L.waves - 1);
+  if (TD_EN[t].boss) return inf * L.bossMul * L.hpMul * (1 + 0.06 * L.waves) * (0.35 + (0.65 * (n + 1)) / L.waves);
   const late = Math.max(0, n - 8);
-  return L.hpMul * (1 + 0.17 * n + (L.hpq || TD_HPQ) * late * late);
+  return inf * L.hpMul * (1 + 0.17 * n + (L.hpq || TD_HPQ) * late * late);
 }
 

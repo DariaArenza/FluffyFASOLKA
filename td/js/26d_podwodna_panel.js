@@ -7,22 +7,18 @@ const tdNum = (x) => String(+(+x).toFixed(2)).replace(".", ",");
 function tdChips(k, lv) {
   return tdSkyChips(k, lv);
 }
-// Tekst wstążki: następna umiejętność (przy ulepszaniu – ta, którą się odblokuje)
-// Progi umiejętności: [indeks poziomu, pole z opisem, numer poziomu]
-const TD_SKILLS = [
-  [3, "lv4", 4], // premia mistrza (pole lv4 w 24c)
-];
+// Tekst złotej ramki: premia 4. poziomu – przy ulepszaniu ta, którą się odblokuje, wcześniej obie drogi (24c)
+const tdLv4Txt = (t) => (t.lv4b ? `${t.lv4} albo ${t.lv4b}` : t.lv4);
 function tdNextSkill(k, lv, up) {
   const t = TD_TOWERS[k];
-  for (const [i, key] of TD_SKILLS) if (up && lv === i && t[key]) return "Odblokujesz: " + t[key];
-  for (const [i, key, n] of TD_SKILLS) if (t[key] && lv < i) return `Na ${n}. poziomie: ` + t[key];
-  return "";
+  if (up && lv >= 3) return "Odblokujesz: " + (lv === 4 ? t.lv4b : t.lv4);
+  return lv < 3 ? "Na 4. poziomie: " + tdLv4Txt(t) : "";
 }
 // Pełny opis wieży po rozwinięciu – akapity
 function tdTowerFull(k, lv) {
   const t = TD_TOWERS[k],
     p = [t.d, tdTowerStats(k, lv) + "."];
-  for (const [i, key, n] of TD_SKILLS) if (t[key]) p.push((lv >= i ? "✓ " : "⭐ ") + `Na ${n}. poziomie: ` + t[key] + ".");
+  p.push(lv >= 3 ? `✓ ${lv === 4 ? t.lv4b : t.lv4}.` : `⭐ Na 4. poziomie: ${tdLv4Txt(t)}.`);
   return p;
 }
 // Czaszka z liczbą (jak plakietka pod wieżą), s – skala; zwraca szerokość
@@ -127,7 +123,7 @@ function tdInfoPanel(m, opt) {
   const rows = [];
   // wąski ekran, pełny opis: bez ikonek (te same liczby są w tekście), żeby karta zmieściła się nad dolnym paskiem
   if (tower && !(m.more && VW <= 740)) {
-    const old = info.up ? tdChips(info.k, info.lv - 1) : null;
+    const old = info.up ? tdChips(info.k, Math.min(2, info.lv - 1)) : null;
     let row = [],
       rw = 0;
     for (const c of tdChips(info.k, info.lv)) {

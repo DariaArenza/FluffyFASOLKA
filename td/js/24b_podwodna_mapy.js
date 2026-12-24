@@ -28,6 +28,7 @@ const TD_LEVELS = [
     winBonus: 5,
     mid: [],
     final: ["boss"],
+    extra: { bal: 7, zaj: 11 }, // nowe stwory (24.12.2026)
     first: [2, 4, 6, 9],
     A: skyPath([
       [30, 290],
@@ -209,6 +210,7 @@ const TD_BOSS_FROM = 10,
   TD_CROWD_MAX = 3,
   TD_CROWD_HP = 0.45;
 function tdCrowdBoss(L, w) {
+  if (w > L.waves) return Math.min(TD_CROWD_MAX, Math.floor((w - L.waves) / 10));
   return w >= TD_CROWD_FROM && w < L.waves ? Math.min(TD_CROWD_MAX, 1 + Math.floor((w - TD_CROWD_FROM) / TD_CROWD_EVERY)) : 0;
 }
 // Premia za falę: do połowy mapy +6 za każdą falę, potem tylko +2
@@ -217,10 +219,11 @@ function tdWaveBonus(L, w) {
   return 25 + 6 * Math.min(w, h) + 2 * Math.max(0, w - h);
 }
 function tdBossCount(L, w) {
-  if (w < TD_BOSS_FROM || w >= L.waves) return 0;
+  if (w < TD_BOSS_FROM || w === L.waves) return 0;
+  if (w > L.waves) return (w - L.waves) % 3 ? 0 : Math.min(TD_BOSS_MAX, 1 + Math.floor((w - L.waves) / 7)); // bez końca: co 3 fale, z czasem więcej
   const n = Math.floor((w - TD_BOSS_FROM) / TD_BOSS_EVERY) + 1; // bossowie ostatniej (lub tej) fali z bossami
   if ((w - TD_BOSS_FROM) % TD_BOSS_EVERY === 0) return Math.min(TD_BOSS_MAX, n);
-  return w >= L.waves - TD_BOSS_END ? Math.max(1, Math.min(TD_BOSS_MAX, n) - 1) : 0;
+  return w >= L.waves - TD_BOSS_END && w < L.waves ? Math.max(1, Math.min(TD_BOSS_MAX, n) - 1) : 0;
 }
 function tdWave(L, n) {
   const w = n + 1,
@@ -228,6 +231,12 @@ function tdWave(L, n) {
     last = w === L.waves,
     groups = [],
     F = L.first,
+    inf = w > L.waves, // gra bez końca: wszystkie stwory, także z innych map
+    B = L.boss || "boss", // boss tej mapy
+    X = L.extra || {}, // nowe stwory: od której fali
+    more1 = inf ? 1 + Math.floor((w - L.waves) / 8) : 0, // bez końca: co falę inny gość, z czasem w większej liczbie
+    guest = inf ? ["sli", "isk", "par", "zaj", "bal"][(w - L.waves - 1) % 5] : "",
+    xn = (k, step) => cnt(X[k], step, 0) + (guest === k ? more1 : 0),
     // po 12. fali liczba stworów rośnie wolniej (za to mają więcej zdrowia – tdHpMul)
     ew = w <= 12 ? w : 12 + (w - 12) * 0.3,
     cnt = (from, step, extra) => (from && w >= from ? Math.max(1, Math.floor((ew - from) / step) + 1) + extra : 0),
@@ -242,8 +251,14 @@ function tdWave(L, n) {
   // Porywacz leci w środku grupy, którą przyspiesza
   for (let t = cnt(F[2], 3, 0); t > 0; t--) groups.push([["chm", 1.2], ["por", 0.5], ["lat", 0.4], ["lat", 0.3], ["lat", 0.3]]);
   for (let t = cnt(F[3], 3, li); t > 0; t--) groups.push([["duch", 1.7]]);
+  for (let t = xn("bal", 4); t > 0; t--) groups.push([["bal", 1.4]]);
+  for (let t = xn("zaj", 4); t > 0; t--) groups.push(flock("zaj", 2, 1.2, 0.6));
+  // Parasolnik idzie przed owieczkami, które osłania
+  for (let t = xn("par", 5); t > 0; t--) groups.push([["par", 1.2], ["chm", 0.5], ["chm", 0.8]]);
+  for (let t = xn("sli", 6); t > 0; t--) groups.push([["sli", 1.6], ["chm", 0.9]]);
+  for (let t = xn("isk", 4); t > 0; t--) groups.push(flock("isk", 2, 1.2, 0.35));
   // od 20. fali słabsi bossowie lecą w tłumie (tasowani razem z grupami)
-  for (let t = tdCrowdBoss(L, w); t > 0; t--) groups.push([["boss", 1.6, TD_CROWD_HP]]);
+  for (let t = tdCrowdBoss(L, w); t > 0; t--) groups.push([[B, 1.6, TD_CROWD_HP]]);
   // fala specjalna: dodatkowe grupy jednego rodzaju
   const more = (k, n, f) => {
     for (let t = 0; t < n; t++) groups.push(f());
@@ -266,11 +281,11 @@ function tdWave(L, n) {
   const bossN = tdBossCount(L, w),
     bossAdd = bossN - (mid ? 1 : 0);
   // pierwszy boss fali jest pełny, każdy kolejny słabszy (TD_BOSS_WEAK zdrowia)
-  for (let i = 0; i < bossAdd; i++) out.push(i || mid ? ["boss", 3.2, TD_BOSS_WEAK] : ["boss", 2.5], ["por", 0.6]);
+  for (let i = 0; i < bossAdd; i++) out.push(i || mid ? [inf && i % 2 ? (B === "boss" ? "kro" : "boss") : B, 3.2, TD_BOSS_WEAK] : [B, 2.5], ["por", 0.6]);
   if (last) {
-    (L.final || ["boss"]).forEach((b, i) => out.push([b, i ? 4 : 2.5], ["por", 0.6]));
+    (L.final || [B]).forEach((b, i) => out.push([b, i ? 4 : 2.5], ["por", 0.6]));
     // finał: dodatkowi, słabsi bossowie lecą jeszcze za głównymi
-    for (let i = 0; i < (TD_BOSS_FINAL[L.diff - 1] || 1); i++) out.push(["boss", 3.2, TD_BOSS_WEAK], ["por", 0.6]);
+    for (let i = 0; i < (TD_BOSS_FINAL[L.diff - 1] || 1); i++) out.push([B, 3.2, TD_BOSS_WEAK], ["por", 0.6]);
     if (li > 0) out.push(["duch", 1.5], ["kpt", 1], ["chm", 1]);
   }
   // na późnych falach stwory idą gęściej (fala nie ciągnie się w nieskończoność)
@@ -278,15 +293,16 @@ function tdWave(L, n) {
   for (const e of out) e[1] *= tight;
   out.length && (out[0][1] = 0.6);
   const crowd = tdCrowdBoss(L, w);
-  out.theme = !bossN && !mid && crowd && theme < 0 ? (crowd > 1 ? `Bossowie w tłumie: ${crowd}!` : "Boss w tłumie!") : bossN > 1 ? `Bossowie: ${bossN + crowd}!` : mid ? "Boss: " + TD_EN[mid[1]].n + "!" : bossN ? "Boss: " + TD_EN.boss.n + "!" : theme >= 0 ? TD_THEMES[theme] : "";
+  out.theme = !bossN && !mid && crowd && theme < 0 ? (crowd > 1 ? `Bossowie w tłumie: ${crowd}!` : "Boss w tłumie!") : bossN > 1 ? `Bossowie: ${bossN + crowd}!` : mid ? "Boss: " + TD_EN[mid[1]].n + "!" : bossN ? "Boss: " + TD_EN[B].n + "!" : theme >= 0 ? TD_THEMES[theme] : "";
   return out;
 }
-// Zapis postępu: unl – ile map odblokowanych, best – najwięcej pokonanych fal, won/perf – wygrane / bez straty życia
-let TDS = { unl: 1, best: [0, 0, 0, 0, 0, 0], won: [0, 0, 0, 0, 0, 0], perf: [0, 0, 0, 0, 0, 0] };
+// Zapis postępu: unl – ile map odblokowanych, best – najwięcej pokonanych fal, won/perf – wygrane / bez straty życia, stars – gwiazdki (1–3), inf – najdalsza fala w grze bez końca
+let TDS = { unl: 1, best: [0, 0, 0, 0, 0, 0], won: [0, 0, 0, 0, 0, 0], perf: [0, 0, 0, 0, 0, 0], stars: [0, 0, 0, 0, 0, 0], inf: [0, 0, 0, 0, 0, 0] };
 try {
   const t = JSON.parse(localStorage.getItem("lbd_td") || "null");
   t && t.best && (TDS = Object.assign(TDS, t));
 } catch (t) {}
+TDS.won.forEach((w, i) => (TDS.stars[i] = Math.max(TDS.stars[i] || 0, w ? (TDS.perf[i] ? 3 : 1) : 0))); // wygrane sprzed gwiazdek
 // Wygrana mapa odblokowuje następną – także mapy dodane później (np. Las wodorostów po starej wygranej Głębinie)
 TDS.won.forEach((w, i) => w && (TDS.unl = Math.max(TDS.unl, Math.min(TD_LEVELS.length, i + 2))));
 // Czy mapa i jest odblokowana: kolejne po wygranej poprzedniej, a mapa z polem req – po wygranej mapy req
