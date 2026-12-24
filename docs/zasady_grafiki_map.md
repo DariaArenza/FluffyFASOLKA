@@ -84,6 +84,9 @@ Budynek musi wyglądać na budynek (drzwi wyższe od stwora), kwiat na kwiat. Oz
 - Każda bryła ma 3–4 tony: jasny bok z lewej, środek, cień z prawej, jasna krawędź u góry. Bez konturów, ostre kształty.
 - Bogactwo z warstw i drobnych elementów, a nie z wielu różnych kolorów. Bez kolczastych sylwetek, kulek zamiast liści i idealnie równych rządków; wielkości powtarzanych elementów się zmieniają.
 
+- **Budowle nie przypominają znanych miejsc na świecie** (24.12.2026, użytkowniczka o pałacu z cebulastymi kopułami: „wygląda jak Tadż Mahal, nie chcę podobieństw”). Kształt wymyślamy z motywu krainy, np. dachy wygięte przez wiatr; bez cebulastych kopuł i pełnej symetrii.
+- **Ramka krainy:** każda mapa ma dookoła ramkę swojej krainy (Kraina Wiatru – chmury, które półprzezroczyście wchodzą na mapę). Lista: `docs/td/swiat_i_historia.md`.
+
 ## 6a. Różnorodność (24.12.2026, słowa użytkowniczki: „nie chcę, żeby zawsze wszystko było takie samo”)
 - Ozdoby mają być dobrze zrobione, skomplikowane, dopracowane i proporcjonalne (rozmiary – punkt 3, budowa – punkt 6).
 - Nowa mapa nie powtarza ozdób z poprzednich bez zmian. Wspólne rzeczy (kaskada, drzewo, płotek, latarenki, krzewy) dostają na niej własną wersję pasującą do tematu.

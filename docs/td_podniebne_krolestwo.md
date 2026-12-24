@@ -50,7 +50,7 @@ Opis referencji:
 
 ## Do decyzji i na później
 - Senne kręgi 25%, kubraczek 15% (boss 5%) – propozycja, żeby tak zostawić, czeka na decyzję użytkowniczki.
-- Podział na krainy, kolejność map i historia: `docs/td/swiat_i_historia.md` (część ustalona, część czeka na decyzję).
+- Podział na krainy, kolejność map i historia: `docs/td/swiat_i_historia.md` (zatwierdzone; szkic ekranu Krainy Wiatru czeka na ocenę).
 - Własny gość przelotów na każdej mapie: 1 – jaskółki i płatki, 2 – chmara nasionek i ptaszek, 3 – kłębki z komina.
 
 ## Dziennik prac (szczegóły decyzji)

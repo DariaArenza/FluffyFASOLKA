@@ -2,16 +2,25 @@
 
 Ustalenia z 24.12.2026. Świat → kraina (biom) → 5 map. Każda kraina: jeden temat, jedna rodzina kolorów, jedna zasada wracająca na wszystkich mapach.
 
-## Ustalone przez użytkowniczkę
-- 1. Kraina Wiatru; 3. kraina kosmosu; 4. kraina wodospadów (jeszcze ze znakiem zapytania); 2. do ustalenia.
-- **Kraina Snu to dodatek (extras)**, odblokowany po przejściu wszystkich krain. Jej pierwsza mapa to Wełniana Dolina z Kotem Kłębusiem.
-- Kraina Wiatru, 5 map: Wietrzna łąka ✅, Ogród dmuchawców ✅, Burzowa przełęcz (następna do zrobienia), Podniebna przystań, Pałac Wiatrów.
-- Burzowy wieloryb przechodzi z Wietrznej łąki na Burzową przełęcz; łąka dostaje nowego, lżejszego bossa.
-- Obecne wieże zostają na razie we wszystkich krainach; do osobnych zestawów wracamy po skończeniu Krainy Wiatru.
-- Ekran krainy zamiast kart: jeden szeroki obraz przesuwany palcem, mniejsze miejsca (mapy) połączone ścieżką. Do czasu nowego ekranu wybór map w grze bez zmian.
+## Krainy (zatwierdzone 24.12.2026)
+| | Kraina | Zasada na drodze | Ramka dookoła mapy |
+|---|---|---|---|
+| 1 | Kraina Wiatru | wiatr popycha | chmury, zawijasy wiatru (szkic gotowy) |
+| 2 | Kraina Zorzy | lód, stwory się ślizgają | śnieżne zaspy, sople (propozycja) |
+| 3 | Kraina Gwiazd | grawitacja zakręca i zwalnia | gwiezdny pył, mgławica (propozycja) |
+| 4 | Kraina Wodospadów | nurt przenosi na inną drogę | spadająca woda, piana i mgiełka (propozycja) |
+| ★ | Kraina Snu (dodatek) | sen spowalnia wieże | poduszki i wełna (propozycja) |
 
-## Propozycja – czeka na decyzję
-- **Historia:** Kot Kłębuś strąca Kryształowe Serce nieba, które pęka na cztery części. Little Bean zbiera je, idąc za nitką włóczki. Każda mapa = jeden okruch, kraina = jedna część serca. Stwory nie są złe: ciągnie je blask kryształu. Boss połknął okruch i po wygranej się uspokaja.
-- **Kolejność:** Wiatr → Zorza (śnieżne szczyty) → Gwiazdy → Wodospady → dom i sen (dodatek).
+- **Ramka (decyzja użytkowniczki):** każda mapa ma dookoła ramkę swojej krainy, żeby od razu było wiadomo, gdzie jesteśmy. W Krainie Wiatru chmury mają być dobrze widoczne i delikatnie, półprzezroczyście wchodzić na mapę. Mgła nie zasłania drogi, kręgów, bramy, bazy ani myszki.
+- **Historia:** Kot Kłębuś strąca Kryształowe Serce nieba (myślał, że to kłębek), które pęka na cztery części. Little Bean zbiera je, idąc za nitką włóczki. Mapa = okruch, kraina = część serca. Stwory nie są złe, ciągnie je blask; boss połknął okruch i po wygranej się uspokaja. Finał: we śnie nitka prowadzi do Kota Kłębusia w Wełnianej Dolinie.
 - **Opowiadanie:** jeden obrazek i 1–2 zdania na początku i końcu krainy.
-- **Dodatek** otwiera się po przejściu wszystkich krain, które są w danej chwili w grze; kto już otworzył Wełnianą Dolinę, nie traci jej.
+- **Kraina Wiatru, 5 map:** Wietrzna łąka ✅, Ogród dmuchawców ✅, Burzowa przełęcz (następna), Podniebna przystań, Pałac Wiatrów.
+- **Kraina Snu:** otwiera się po przejściu wszystkich krain, które są w danej chwili w grze; kto już otworzył Wełnianą Dolinę, nie traci jej.
+- Burzowy wieloryb przechodzi z łąki na Burzową przełęcz; łąka dostaje nowego, lżejszego bossa.
+- Obecne wieże zostają na razie we wszystkich krainach; do osobnych zestawów wracamy po skończeniu Krainy Wiatru.
+
+## Ekran krainy – szkic (czeka na ocenę)
+- Pliki w `docs/ref_podniebne/`: `kraina_wiatru.webp` (całość 1920×540), `kraina_wiatru_telefon.webp` (widok na telefonie), `kraina_wiatru_ramka_mapy.webp` (ramka na Wietrznej łące), rysunek: `kraina_wiatru_rysunek.js`.
+- Trzy tarasy, coraz wyżej: łąka z ogrodem, przełęcz, przystań z pałacem. Włóczka leży na przebytej drodze, kłębek przy następnej mapie.
+- **Budowle nie mogą przypominać znanych miejsc** (użytkowniczka o pierwszej wersji pałacu: „wygląda jak Tadż Mahal, nie chcę podobieństw”). Bez cebulastych kopuł i pełnej symetrii. Pałac: dachy wygięte przez wiatr z zawiniętym czubkiem, każda wieża inna, wielki wiatraczek, obłoki u podstawy.
+- Do czasu nowego ekranu wybór map w grze bez zmian.
