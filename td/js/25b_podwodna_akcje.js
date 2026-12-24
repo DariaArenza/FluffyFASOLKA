@@ -75,7 +75,7 @@ function tdEnd(win) {
 // ---------- akcje gracza ----------
 function tdPay(coins, energy) {
   if (TD.coins < coins) return void (tdMsg("Za mało monet", 1.4), tdSfx("nope")), false;
-  if (TD.en < energy) return void tdSfx("nope"), void tdMsg(`Potrzeba ${energy}◆ – dokup energię: dotknij licznika ◆`, 2.4), false;
+  if (TD.en < energy) return void tdSfx("nope"), void tdMsg(`Potrzeba ${energy}◆ – kup je za monety: dotknij „+” u góry`, 3), false;
   TD.coins -= coins;
   TD.en -= energy;
   TD.menu = null;

@@ -125,7 +125,7 @@ function tdOpen(kind, x, y, ref, quiet) {
   } else {
     const [title, text, btn, okf, fn] = {
       swap: [
-        "Wymiana monet na energię",
+        "Kup diamenty za monety",
         `Kup 1◆ za ${tdSwapCost()} monet. Każda kolejna wymiana w tej grze kosztuje o ${TD_SWAP_UP} więcej.` + (TD.en >= TD_EN_MAX ? ` Energia pełna (${TD_EN_MAX}◆).` : ""),
         `Kup 1◆ · ${tdSwapCost()}`,
         () => TD.coins >= tdSwapCost() && TD.en < TD_EN_MAX,

@@ -38,6 +38,48 @@ function tdAutoTick(dt) {
   TD.autoT = (TD.autoT === undefined ? TD_AUTO_S : TD.autoT) - dt;
   if (TD.autoT <= 0) tdStartWave();
 }
+// Jednorazowy dymek pod licznikiem ◆ (zapis lbd_en_tip): diamenty kupuje się za monety – testerzy sami na to nie wpadali.
+// Pokazuje się w przerwie po co najmniej 1. fali, gdy gracza stać na wymianę; znika po otwarciu wymiany albo po TD_SWAP_TIP sekundach.
+const TD_SWAP_TIP = 12;
+let tdSwapTipOk = false;
+try {
+  tdSwapTipOk = !!localStorage.getItem("lbd_en_tip");
+} catch (err) {}
+function tdSwapTipEnd() {
+  tdSwapTipOk = true;
+  try {
+    localStorage.setItem("lbd_en_tip", "1");
+  } catch (err) {}
+}
+function tdSwapTip() {
+  if (tdSwapTipOk) return;
+  if (TD.menu && TD.menu.kind === "swap") return tdSwapTipEnd(); // gracz sam znalazł wymianę
+  if (!TD_TIPS || TD.mode !== "build" || TD.wave < 1 || TD.menu || TD.merge || TD.msg || TD.en >= TD_EN_MAX || TD.coins < tdSwapCost()) return void (TD.swTip = 0);
+  if (!TD.swTip) TD.swTip = T;
+  const u = T - TD.swTip;
+  if (u > TD_SWAP_TIP) return tdSwapTipEnd();
+  const B = UI_BAR, w = 216, h = 46, x = B.x + B.w - w + 8, y = B.y + B.h + 8 + (CALM ? 0 : 1.2 * Math.sin(3 * u)) /* tuż pod licznikiem: zasłania „+” kręgu, żeby nie mylił się z tym od diamentów */;
+  ctx.save();
+  ctx.globalAlpha = Math.min(1, u / 0.25, (TD_SWAP_TIP - u) / 0.4);
+  uiSlab(x, y, w, h, 14);
+  // dzióbek w stronę plusa
+  ctx.fillStyle = "#FFFDF8";
+  ctx.beginPath();
+  ctx.moveTo(B.plus - 8, y + 2);
+  ctx.lineTo(B.plus, y - 9);
+  ctx.lineTo(B.plus + 8, y + 2);
+  ctx.fill();
+  tdIco("en", x + 20, y + h / 2, 1.1);
+  ctx.textAlign = "left";
+  ctx.fillStyle = TDUI.title;
+  ctx.font = TDF(900, 13);
+  ctx.fillText("Diamenty kupisz za monety!", x + 36, y + 20, w - 46);
+  ctx.fillStyle = TDUI.text;
+  ctx.font = TDF(700, 11.5);
+  ctx.fillText(`Dotknij „+”: 1 diament za ${tdSwapCost()} monet`, x + 36, y + 35, w - 46);
+  ctx.restore();
+  TDui.push({ x, y, w, h, fn: () => tdOpen("swap", 0, 0, null) });
+}
 function tdHUD() {
   // --- górny pasek: życia, monety i energia na jednej tabliczce ---
   const B = UI_BAR,
@@ -74,6 +116,7 @@ function tdHUD() {
     ctx.fillRect(B.plus - 1.4, my - 5, 2.8, 10);
     TDui.push({ x: B.en - 14, y: 4, w: B.x + B.w - B.en + 16, h: 42, fn: () => (TD.menu && TD.menu.kind === "swap" ? (TD.menu = null) : tdOpen("swap", 0, 0, null)) });
   }
+  tdSwapTip(); // „Diamenty kupisz za monety”
   tdMenuBtn(); // „Menu”: dźwięk, zasady, dane, wyjście (29d)
   // --- pasek zdrowia bossa (Burzowy wieloryb), w wolnym miejscu między licznikami a „Menu” ---
   const boss = TD.enemies.find((e) => TD_EN[e.t].boss && e.hp > 0);
