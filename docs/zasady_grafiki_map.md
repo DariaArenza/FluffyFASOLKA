@@ -86,7 +86,7 @@ Budynek musi wyglądać na budynek (drzwi wyższe od stwora), kwiat na kwiat. Oz
 
 - **Schody są przestrzenne** (24.12.2026, użytkowniczka: „płaskie, wygląda jak coś z kreskami”): każdy stopień ma jasny wierzch i ciemniejszy front, całość rozszerza się ku dołowi, po bokach murki ze słupkami i cień. Ścieżka dochodzi do nich od przodu, nie z boku.
 - **Budowle nie przypominają znanych miejsc na świecie** (24.12.2026, użytkowniczka o pałacu z cebulastymi kopułami: „wygląda jak Tadż Mahal, nie chcę podobieństw”). Kształt wymyślamy z motywu krainy, np. dachy wygięte przez wiatr; bez cebulastych kopuł i pełnej symetrii.
-- **Ramka krainy:** każda mapa ma dookoła ramkę swojej krainy (Kraina Wiatru – chmury, które półprzezroczyście wchodzą na mapę). Lista: `docs/td/swiat_i_historia.md`.
+- **Ramka krainy:** każda mapa ma dookoła ramkę swojej krainy (Kraina Wiatru – chmury, które półprzezroczyście wchodzą na mapę). Ramka leży prawie cała za krawędzią mapy: wyraźna tylko w rogach, po bokach niska, a mgła to jeden blady, wąski pasek. Nie bieli krzewów i nie zasłania ozdób (24.12.2026, użytkowniczka: „za bardzo chmury nachodzą na mapy, zrównoważmy to”). Lista: `docs/td/swiat_i_historia.md`.
 
 ## 6a. Różnorodność (24.12.2026, słowa użytkowniczki: „nie chcę, żeby zawsze wszystko było takie samo”)
 - Ozdoby mają być dobrze zrobione, skomplikowane, dopracowane i proporcjonalne (rozmiary – punkt 3, budowa – punkt 6).

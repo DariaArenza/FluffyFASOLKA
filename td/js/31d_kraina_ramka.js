@@ -1,9 +1,11 @@
 // 31d_kraina_ramka.js — Little Bean Defense: ramka krainy z chmur (krRamka) – na ekranie krainy (31b) i dookoła map z polem sky.ramka (krRamkaMapy, woła tdDynamic w 26c).
 // Pełne chmury leżą przy samym brzegu, dwie przezroczyste warstwy wchodzą na mapę. Ramka jest nad ozdobami, a pod wieżami i stworami.
 // Nigdy nie zasłania drogi, kręgów, bramy, bazy ani myszki: kłąb, który by na nie wszedł, sam się zmniejsza, a mgła znika (krPrzeszkody).
-// krRamka(x0, y0, x1, y1, q, o): q – wielkość kłębów; o.luz – tu ramka cieńsza [x, y, promień, ile razy]; o.bezMgly – tu bez mgły; o.wolne(x0, y0, x1, y1) – czy w prostokącie nic nie stoi
+// Na mapach chmury leżą prawie całe za krawędzią: wyraźne są tylko rogi, boki są niskie, a mgła to jeden blady pasek (użytkowniczka, 24.12.2026: „za bardzo chmury nachodzą na mapy”).
+// krRamka(x0, y0, x1, y1, q, o): q – wielkość kłębów; o.luz – tu ramka cieńsza [x, y, promień, ile razy]; o.bezMgly – tu bez mgły; o.wolne(x0, y0, x1, y1) – czy w prostokącie nic nie stoi;
+// o.ile – wielkość kłębów [góra, dół, boki, rogi]; o.mgla – warstwy mgły [krycie, wielkość, jak daleko w głąb]
 function krRamka(x0, y0, x1, y1, q, o) {
-  const L = [], M = [1, 0.7, 1.2, 0.82, 0.6, 1.1, 0.76], w = x1 - x0, h = y1 - y0, luz = o.luz || [], bez = o.bezMgly || [], wolne = o.wolne || (() => true),
+  const L = [], M = [1, 0.7, 1.2, 0.82, 0.6, 1.1, 0.76], w = x1 - x0, h = y1 - y0, luz = o.luz || [], bez = o.bezMgly || [], [kG, kD, kB, kR] = o.ile || [1, 1, 1, 1], wolne = o.wolne || (() => true),
     // zmniejsza kłąb, aż się zmieści; 0 – nie zmieści się wcale
     zmiesc = (r, min, box) => { for (let k = 1; k >= min; k -= 0.08) if (wolne(...box(r * k))) return r * k; return 0; },
     dod = (x, y, m) => {
@@ -12,12 +14,12 @@ function krRamka(x0, y0, x1, y1, q, o) {
       if (r) L.push([x, y, r]);
     };
   // duże, nierówne kłęby zamiast równej falbanki; największe w rogach
-  for (let i = 0, n = Math.round(w / (q * 1.9)); i < n; i++) { const k = (i + 0.5) / n; dod(x0 + w * k + 10 * Math.sin(i * 2.3), y0 + q * 0.1, M[i % 7]); dod(x0 + w * k + 14 * Math.sin(i * 1.7 + 1), y1 + q * 0.3, M[(i + 3) % 7] * 1.08); }
-  for (let i = 0, n = Math.round(h / (q * 1.7)); i < n; i++) { const k = (i + 0.5) / n; dod(x0 - q * 0.45, y0 + h * k, M[(i + 1) % 7]); dod(x1 + q * 0.45, y0 + h * k + 12, M[(i + 4) % 7]); }
-  for (const [x, y] of [[x0, y0], [x1, y0], [x0, y1], [x1, y1]]) dod(x, y + (y > y0 ? 6 : -4), 1.75);
+  for (let i = 0, n = Math.round(w / (q * 1.9)); i < n; i++) { const k = (i + 0.5) / n; dod(x0 + w * k + 10 * Math.sin(i * 2.3), y0 + q * 0.1, M[i % 7] * kG); dod(x0 + w * k + 14 * Math.sin(i * 1.7 + 1), y1 + q * 0.3, M[(i + 3) % 7] * 1.08 * kD); }
+  for (let i = 0, n = Math.round(h / (q * 1.7)); i < n; i++) { const k = (i + 0.5) / n; dod(x0 - q * 0.45, y0 + h * k, M[(i + 1) % 7] * kB); dod(x1 + q * 0.45, y0 + h * k + 12, M[(i + 4) % 7] * kB); }
+  for (const [x, y] of [[x0, y0], [x1, y0], [x0, y1], [x1, y1]]) dod(x, y + (y > y0 ? 6 : -4), 1.75 * kR);
   L.sort((a, b) => a[1] - b[1]);
   const doSrodka = (x, y, d) => [x + (x < x0 + 60 ? d : x > x1 - 60 ? -d : 0), y + (y < y0 + 60 ? d : y > y1 - 60 ? -d : 0)];
-  for (const [al, k, d] of [[0.24, 1.3, q * 0.56], [0.36, 1.12, q * 0.3]]) krZwiewna(al, () => {
+  for (const [al, k, d] of o.mgla || [[0.24, 1.3, q * 0.56], [0.36, 1.12, q * 0.3]]) krZwiewna(al, () => {
     ctx.fillStyle = "#FFFFFF";
     L.forEach(([x, y, r], i) => {
       if (bez.some(([a, b, c]) => Math.hypot(x - a, y - b) < c)) return;
@@ -58,7 +60,7 @@ function krRamkaMapy() {
     try {
       ctx = c.getContext("2d");
       ctx.setTransform(k, 0, 0, k, KR_RP * k, KR_RP * k);
-      krRamka(-KR_RM, -KR_RM, TD_W + KR_RM, TD_H + KR_RM, 46, { wolne, luz: TD.L.sky.ramka });
+      krRamka(-KR_RM, -KR_RM, TD_W + KR_RM, TD_H + KR_RM, 46, { wolne, luz: TD.L.sky.ramka, ile: [0.72, 0.72, 0.6, 0.72], mgla: [[0.3, 1.1, 10]] });
     } finally {
       ctx = main;
     }
