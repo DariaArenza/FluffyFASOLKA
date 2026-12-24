@@ -43,6 +43,7 @@ Każdy plik ma tabelę „plik → co zawiera” i szybkie odnośniki (nazwy fun
 
 ## Portfolio gry – `portfolio/`
 - Osobna strona www (szkic, 24.12.2026, pomysł użytkowniczki): cały folder `portfolio/` można wgrać na dowolny serwer; przycisk „Zagraj” prowadzi do `../td/index.html` – przy przeniesieniu wpisz pełny adres gry.
+- Dwie zakładki: Little Bean Defense i Fasolka (adres `#fasolka`). Obrazki Fasolki (krainy, skórki, czapki, stwory) robi `node docs/narzedzia/portfolio_fasolka.js`; lista czapek do pokazania – `CZAPKI` w tym pliku. Cała strona w jednym pliku do podglądu: `python3 docs/narzedzia/portfolio_jeden_plik.py wynik.html`.
 - Po zmianie rysunku stwora, wieży albo mapy w `td/` uruchom `node docs/narzedzia/portfolio_grafiki.js` – obrazki, nazwy i opisy odświeżą się same (`grafiki/`, `dane_gry.js`).
 - Gdy postać przechodzi kilka podejść, zachowaj obrazki kolejnych wersji jako `grafiki/proces_…webp` i dopisz etapy w `portfolio/proces.js`.
 - Strona nie jest w `sw.js` i nie wymaga podbijania wersji. Ma `noindex` i miejsca „[Tu wpisz…]” do uzupełnienia przez użytkowniczkę.

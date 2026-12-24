@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><!-- szkic: usuń tę linię, gdy strona ma być widoczna w wyszukiwarkach -->
-<title>Little Bean Defense – portfolio gry</title>
-<meta name="description" content="Postacie, wieże i mapy z gry Little Bean Defense.">
+<title>Fasolka i Little Bean Defense – portfolio gier</title>
+<meta name="description" content="Dwie gry o białej myszce: Fasolka i Little Bean Defense. Mapy, postacie i wieże.">
 <link rel="icon" href="grafiki/stwor_chm.webp">
 <style>
 @font-face{font-family:Nunito;src:url(font/nunito-latin-ext.woff2) format("woff2");font-weight:200 1000;unicode-range:U+0100-02FF,U+1E00-1EFF,U+20A0-20CF}
@@ -31,6 +31,19 @@ h1{font-size:clamp(38px,7.4vw,76px);letter-spacing:-.03em}
 .graj:hover{background:#573E99}
 nav{display:inline-flex;flex-wrap:wrap;gap:6px 20px;margin-left:20px;vertical-align:middle}
 nav a{color:var(--fiolet);font-weight:800;padding:8px 0}
+/* zakładki gier */
+.gry{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:6px;padding:10px var(--bok);background:var(--noc)}
+.gry button{color:#DCD3F5;font-weight:900;padding:10px 20px;border-radius:14px;text-align:center}
+.gry button[aria-selected=true]{background:var(--kartka);color:var(--tusz)}
+section{scroll-margin-top:20px}
+[hidden]{display:none!important}
+/* Fasolka: kadry z telefonu */
+.kadry{display:flex;gap:18px;overflow-x:auto;background:#B9A6E0;padding:32px max(var(--bok),calc((100vw - 1520px)/2)) 118px;scroll-snap-type:x proximity}
+.kadry button{flex:1 0 214px;max-width:260px;padding:0;scroll-snap-align:center;text-align:center;color:var(--tusz);font-weight:900;line-height:1.25}
+.kadry img{border-radius:24px;width:100%;aspect-ratio:1/2;object-fit:cover;margin-bottom:12px;background:var(--noc)}
+.kadry small{display:block;font-weight:700;font-size:15px}
+.duzy{font-size:clamp(38px,7.4vw,76px);letter-spacing:-.03em}
+.okaz.mysz{background:#CDBFE9}.okaz.morze{background:#A9D6EE}.okaz.kawa{background:#F1CFA8}
 /* mapy */
 #mapy .siatka{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
 #mapy button{display:block;width:100%;padding:0}
@@ -71,14 +84,19 @@ dialog::backdrop{background:rgba(46,42,86,.72)}
 dialog .pole{display:flex;gap:10px;border-radius:18px;justify-content:center;align-items:center;margin-bottom:16px}
 dialog .pole.kolor{background:var(--trawa);padding:24px}
 dialog .pole img{max-height:min(48vh,360px);min-width:0;flex:0 1 auto;object-fit:contain}
-dialog.szeroki .pole img{max-height:74vh;border-radius:14px}
+dialog.szeroki .pole img{max-height:70vh;border-radius:14px}
 dialog h3{font-size:26px}dialog p{color:var(--szary);margin-top:6px}
 dialog .zamknij{margin-top:16px;background:var(--fiolet);color:#fff;font-weight:900;padding:11px 24px;border-radius:14px}
-@media(max-width:560px){nav{margin:14px 0 0;display:flex}.okaz img{height:92px}.rzad .okaz{flex-basis:156px}.rzad img{height:160px}}
+@media(max-width:560px){.gry button{flex:1;padding:10px 8px;font-size:16px}.kadry button{flex-basis:200px}nav{margin:14px 0 0;display:flex}.okaz img{height:92px}.rzad .okaz{flex-basis:156px}.rzad img{height:160px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<div class="gry" role="tablist" aria-label="Gra">
+  <button role="tab" id="t-lbd" aria-controls="lbd">Little Bean Defense</button>
+  <button role="tab" id="t-fasolka" aria-controls="fasolka">Fasolka</button>
+</div>
+<div id="lbd" role="tabpanel" aria-labelledby="t-lbd">
 <header>
   <img src="grafiki/mapa_laka.webp" alt="Mapa Wietrzna łąka: kręta droga, wiatrak, kwitnące drzewa i wieże" width="1600" height="900">
   <div class="tytul">
@@ -88,17 +106,30 @@ dialog .zamknij{margin-top:16px;background:var(--fiolet);color:#fff;font-weight:
     <nav aria-label="Części strony"><a href="#mapy">Mapy</a><a href="#stwory">Stwory</a><a href="#wieze">Wieże</a><a href="#proces">Jak powstają</a></nav>
   </div>
 </header>
-<main>
   <section id="mapy"><h2>Mapy</h2><p>Każda ma własną porę dnia, kolory i rośliny. Dotknij mapy, żeby ją powiększyć.</p><div class="siatka"></div></section>
   <section id="stwory"><h2>Stwory</h2><p>Lecą, skaczą i pełzną do kryształu. Po dwudziestej fali wracają w mrocznych wersjach.</p><div class="filtry" role="group" aria-label="Pokaż"></div><div class="gablota"></div></section>
   <section id="wieze"><h2>Wieże</h2><p>Pięć podstawowych, a siedem kolejnych powstaje z ich łączenia.</p><div class="rzad" tabindex="0" role="group" aria-label="Wieże, przewijane w bok"></div></section>
   <section id="proces"><h2>Jak powstaje postać</h2><div id="etapy"></div></section>
+</div>
+<div id="fasolka" role="tabpanel" aria-labelledby="t-fasolka" hidden>
+  <div class="kadry" tabindex="0" role="group" aria-label="Krainy, przewijane w bok"></div>
+  <div class="tytul bez">
+    <h2 class="duzy">Fasolka</h2>
+    <p>Biała myszka zbiera ser, przymierza czapki i zwiedza sześć krain. W każdej gra się inaczej: od wspinaczki przed mgłą po lot między planetami.</p>
+    <a class="graj" href="../index.html">Zagraj</a>
+    <nav aria-label="Części strony"><a href="#myszka">Myszka</a><a href="#mieszkancy">Mieszkańcy krain</a></nav>
+  </div>
+  <section id="myszka"><h2>Myszka w przebraniach</h2><p>Ta sama sylwetka, a za każdym razem inny charakter.</p><div class="filtry" role="group" aria-label="Pokaż"></div><div class="gablota"></div></section>
+  <section id="mieszkancy"><h2>Mieszkańcy krain</h2><p>Stwory z Podwodnej twierdzy i z Krainy kawy.</p><div class="filtry" role="group" aria-label="Pokaż"></div><div class="gablota"></div></section>
+</div>
+<div>
   <!-- DO UZUPEŁNIENIA: imię, kilka zdań, kontakt -->
   <section id="o-mnie"><div><h2>O autorce</h2><p>[Tu wpisz kilka zdań o sobie i o tym, skąd wzięła się Fasolka.]</p><p>[Tu wpisz kontakt albo link.]</p></div></section>
-</main>
-<footer>Little Bean Defense</footer>
+</div>
+<footer>Fasolka i Little Bean Defense</footer>
 <dialog id="okno"><div class="pole"></div><h3></h3><p></p><button class="zamknij">Zamknij</button></dialog>
 <script src="dane_gry.js"></script>
+<script src="dane_fasolka.js"></script>
 <script src="proces.js"></script>
 <script>
 const $ = (s) => document.querySelector(s), G = (n) => "grafiki/" + n + ".webp";
@@ -127,16 +158,44 @@ for (const m of GRA.mapy) {
   b.onclick = () => pokaz([m.plik], m.n);
   $("#mapy .siatka").append(b);
 }
-const FILTRY = [["Wszystkie", () => 1], ["Zwykłe", (s) => s.grupa === "zwykly"], ["Mroczne", (s) => s.n.startsWith("Mrocz")], ["Bossowie", (s) => s.grupa === "boss"]];
-FILTRY.forEach(([n, f], i) => {
-  const b = el("button", "", { textContent: n });
-  b.onclick = () => {
-    document.querySelectorAll(".filtry button").forEach((q) => q.setAttribute("aria-pressed", q === b));
-    $(".gablota").replaceChildren(...GRA.stwory.filter(f).map((s) => okaz("stwor_" + s.id, s.n, s.grupa + (s.n.startsWith("Mrocz") ? " ciemny" : ""), (k) => pokaz(["stwor_" + s.id].concat(s.dwa ? "stwor_" + s.id + "_2" : []), s.n, s.o, k))));
-  };
-  $(".filtry").append(b);
-  i || b.click();
-});
+// przyciski filtrów nad gablotą: opcje = [[napis, () => lista kart]]
+function gablota(id, opcje) {
+  const F = $(id + " .filtry"), G2 = $(id + " .gablota");
+  opcje.forEach(([n, lista], i) => {
+    const b = el("button", "", { textContent: n });
+    b.onclick = () => {
+      F.querySelectorAll("button").forEach((q) => q.setAttribute("aria-pressed", q === b));
+      G2.replaceChildren(...lista());
+    };
+    F.append(b);
+    i || b.click();
+  });
+}
+const mrok = (s) => s.n.startsWith("Mrocz"),
+  stwory = (f) => () => GRA.stwory.filter(f).map((s) => okaz("stwor_" + s.id, s.n, s.grupa + (mrok(s) ? " ciemny" : ""), (k) => pokaz(["stwor_" + s.id].concat(s.dwa ? "stwor_" + s.id + "_2" : []), s.n, s.o, k))),
+  karty = (lista, pre, klasa) => () => lista.map((s) => okaz(pre + s.id, s.n, klasa, (k) => pokaz([pre + s.id], s.n, s.o, k)));
+gablota("#stwory", [["Wszystkie", stwory(() => 1)], ["Zwykłe", stwory((s) => s.grupa === "zwykly")], ["Mroczne", stwory(mrok)], ["Bossowie", stwory((s) => s.grupa === "boss")]]);
+gablota("#myszka", [["Skórki", karty(FASOLKA.skorki, "f_mysz_", "mysz")], ["Czapki", karty(FASOLKA.czapki, "f_czapka_", "mysz")]]);
+gablota("#mieszkancy", [["Podwodna twierdza", karty(FASOLKA.morze, "f_morze_", "morze")], ["Kraina kawy", karty(FASOLKA.kawa, "f_kawa_", "kawa")]]);
+for (const k of FASOLKA.krainy) {
+  const b = el("button");
+  b.append(el("img", "", { src: G(k.plik), alt: "", loading: "lazy" }), k.n, el("small", "", { textContent: k.o }));
+  b.onclick = () => pokaz([k.plik], k.n, k.o);
+  $(".kadry").append(b);
+}
+// zakładki gier: adres #fasolka (albo kotwica w środku) otwiera właściwą
+function gra(id) {
+  for (const g of ["lbd", "fasolka"]) ($("#" + g).hidden = g !== id), $("#t-" + g).setAttribute("aria-selected", g === id);
+}
+for (const g of ["lbd", "fasolka"]) $("#t-" + g).onclick = () => { gra(g); history.replaceState(null, "", "#" + g); scrollTo(0, 0); };
+document.querySelector(".gry").onkeydown = (e) => { if (/^Arrow(Left|Right)$/.test(e.key)) { const q = $('.gry [aria-selected=false]'); q.click(); q.focus(); } };
+function zAdresu() {
+  const c = /^#[\w-]+$/.test(location.hash) && $(location.hash), w = c && c.closest("[role=tabpanel]");
+  if (w) { gra(w.id); c === w ? scrollTo(0, 0) : c.scrollIntoView(); }
+}
+gra("lbd");
+zAdresu();
+addEventListener("hashchange", zAdresu);
 for (const w of GRA.wieze) $(".rzad").append(okaz("wieza_" + w.id, w.n, "", (k) => pokaz(["wieza_" + w.id], w.n, w.o, k)));
 for (const p of PROCES) {
   const ol = el("ol", "etapy");
