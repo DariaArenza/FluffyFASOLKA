@@ -4,7 +4,7 @@
 const tpWiatr = (t, x) => Math.sin(0.9 * t - x * 0.006) + 0.35 * Math.sin(2.1 * t - x * 0.01);
 function skyTopDyn() {
   const t = CALM ? 0 : T;
-  tpKaskadaDyn(t);
+  tpWlasne("woda", t) || tpKaskadaDyn(t);
   TP.big.forEach((it, i) => {
     const f = it[0] === "krz" && it[6] !== "r" ? null : TP_RUCH[it[0]];
     if (!f) return;

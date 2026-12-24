@@ -84,6 +84,7 @@ function tpGround() {
   tpRim(0, 0);
   ctx.stroke();
   ctx.restore();
+  tpWlasne("ziemia");
 }
 // Kamienne bloki jak na brukowanej ścieżce: dwa rzędy na mijankę, każdy blok trochę innej długości, z jasnym wierzchem i cieniem u dołu
 function tpStones(run, K) {
@@ -136,6 +137,7 @@ function tpRoad() {
   // skrzyżowanie w zawijasie: późniejsza droga na wierzchu, płasko
   for (const run of skyRuns(S, (s) => s.br)) skyStroke(run, TP.w, "#C3B4B4", 0, "butt"), tpStones(run);
   tpDzieje(S); // inna kostka tam, gdzie coś się dzieje (28t)
+  tpWlasne("droga", S);
   let next = 60;
   for (let i = 0; i < S.length - 12; i++) {
     const s = S[i];
@@ -146,7 +148,7 @@ function tpRoad() {
     skyChevrons(s);
     next = s.d + 330;
   }
-  tpKaskada(S);
+  tpWlasne("kaskada", S) || tpKaskada(S);
   tpTrawa(S);
 }
 function tpPad(x, y) {
@@ -203,7 +205,7 @@ function skyTopStatic() {
   for (const p of tdPads()) tpPad(p.x, p.y);
   TP.big.forEach(([t, x, y, s, v, , ruch], i) => {
     if (t !== "krz") { ctx.fillStyle = TS.sh; const q = (DM_SH[t] || 26) * s; ctx.save(); ctx.translate(x + q * 0.45, y + q * 0.12); ctx.rotate(0.16); ell(0, 0, q * 1.35, q * 0.34); ctx.restore(); }
-    if (ruch || t === "dmOne") return; // całe rysuje warstwa ruchoma (28u)
+    if (ruch || TP_ZYWE.has(t)) return; // całe rysuje warstwa ruchoma (28u)
     dmIn(x, y, s, 0, t === "krz" ? () => tpKrz(v, i * 1.3) : () => SKY_DECO[t](v || 0));
   });
 }

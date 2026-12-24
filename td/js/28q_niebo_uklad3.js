@@ -38,6 +38,15 @@ const TP_ST = {
 // Bieżąca mapa: TP – układ, TS – barwy; ustawia tpUstaw (woła skyPal w 28 przy starcie mapy)
 let TS = TP_ST.mieta, TP = null;
 const TP_STYL = TP_ST[(/[?&]styl=(\w+)/.exec(location.search) || [])[1]]; // podgląd innych barw
+// Własne rysunki stylu mapy: TP_WLASNE[styl] = { ziemia, droga, kaskada, woda } – ziemia i droga dorysowują się po wspólnych, kaskada i woda (ruch) je zastępują
+const TP_WLASNE = {};
+function tpWlasne(co, a) {
+  const f = (TP_WLASNE[TD.L.sky.styl] || {})[co];
+  if (f) f(a);
+  return !!f;
+}
+// rodzaje ozdób, które w całości rysuje warstwa ruchoma (28u, 30d)
+const TP_ZYWE = new Set(["dmOne"]);
 function tpUstaw(L) {
   if (!L || !L.sky || !L.sky.top) return;
   TP = L.sky.tp;

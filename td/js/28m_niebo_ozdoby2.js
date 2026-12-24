@@ -110,7 +110,7 @@ function dmSprite(key, s, box, draw) {
     id = key + "|" + k;
   let c = DM_SPR.get(id);
   if (!c) {
-    if (DM_SPR.size > 40) DM_SPR.clear(); // po zmianach rozmiaru okna
+    if (DM_SPR.size > 90) DM_SPR.clear(); // po zmianach rozmiaru okna
     c = document.createElement("canvas");
     c.width = Math.ceil((box[2] - box[0]) * k);
     c.height = Math.ceil((box[3] - box[1]) * k);

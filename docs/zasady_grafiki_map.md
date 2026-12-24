@@ -35,6 +35,34 @@ Budynek musi wyglądać na budynek (drzwi wyższe od stwora), kwiat na kwiat. Oz
 - Każda scena ma wokół siebie luz: nie wciskaj jej między dwa odcinki drogi. Gdy się nie mieści, przenieś ją w wolne miejsce, a tam zostaw kilka kwiatków. Ciemniejsza plama ziemi tylko pod ozdobą, a płotek nie zasłania pyszczków.
 - Latarenki parami przy bramie i przy bazie. Trasa ma zawijasy i zakręty, bywa „zwariowana”.
 
+## 4a. Porządek na mapie: gdzie co stoi (24.12.2026, prośba użytkowniczki przy mapie 3)
+**Miejsca – każde ma jedno zadanie:**
+| Miejsce | Co tam stoi |
+|---|---|
+| rogi | duże sceny: bohater mapy w jednym rogu, w pozostałych po jednej scenie o różnej wielkości |
+| górny brzeg | średnie ozdoby (drzewka) mniej więcej symetrycznie po bokach drogi |
+| dolny brzeg | tylko niskie rzeczy (płotek, grzybki, krzewy), bo wysokie zasłaniałyby drogę |
+| boki między rogami | przerwa: krzewy przy samym brzegu, kwiatki, woda. Dwie sceny nie stoją jedna tuż nad drugą |
+| środek | droga, kręgi, baza; najwyżej jedna mała scena i kwiatki |
+
+**Jedna scena = jedna opowieść w jednym miejscu.** Rzeczy, które do siebie należą, stoją razem (owce piją przy oczku, kładka prowadzi do pasącej się owcy, dym leci z komina). Lepsza jedna większa scena niż dwie małe obok siebie z tym samym motywem.
+
+**Budowa sceny:** jeden główny element (największy albo najjaśniejszy), dwa–trzy towarzyszące, wyraźnie mniejsze, i drobiazgi z przodu. Układ w trójkąt, nie w rządek. Postacie patrzą do środka sceny lub mapy. Ciemniejsza łączka obejmuje całą scenę i kończy się tuż za nią – nigdy nie jest większą, pustą plamą.
+
+**Odstępy:**
+- budowla od wody i drogi: widoczny pas ziemi (co najmniej 15–20 jednostek od podestu), zwłaszcza między budowlą a strumieniem;
+- między sąsiednimi scenami: co najmniej jedna szerokość drogi (42) wolnego miejsca;
+- ozdoby jednej sceny mogą się nakładać, ale brzegiem: zasłonięta najwyżej jedna trzecia ważnej ozdoby, nigdy pyszczek, drzwi ani środek wody. Rogi dwóch owiec się nie stykają.
+
+**Czytelność:**
+- ozdoba stojąca pod drogą ma podstawę tak nisko, żeby jej czubek nie wchodził na kamienie (latarnia: ok. 50 poniżej dolnego brzegu drogi);
+- krąg i znak „+” nad nim zostają wolne;
+- latarnie stoją parami: przy bramie nad i pod drogą, przy bazie po obu stronach;
+- jasne i ciepłe barwy tylko w scenach i na drodze; krzewy ramy są ciemniejsze i spokojne. Znaki na ziemi (blade zawijasy) z dala od kwiatków i drogi, najwyżej 2–3;
+- ważna ozdoba nie jest ucięta krawędzią mapy; uciąć można tylko krzewy ramy.
+
+**W kodzie:** w `TP_….big` ozdoby są pogrupowane scenami z komentarzem (numer, miejsce, co to za scena), w scenie od tyłu do przodu; każda łączka w `laki` jest podpisana sceną. Po zmianie uruchom `node docs/narzedzia/lbd_kompozycja.js "?mapa3" 2` – pokaże ozdoby, które wchodzą na drogę lub krąg albo są ucięte.
+
 ## 5. Nakładanie i głębia
 - Scena ma trzy plany: ciemne wysokie krzewy z tyłu → budowla → jaśniejsze niskie krzewy i piwonie z przodu, **zachodzące na jej podstawę**. Podstawa nie może być cała odsłonięta ani cała zasłonięta.
 - Kolejność rysowania = od tyłu do przodu (mniejsze y wcześniej). Rośliny rosną z ciemniejszych rabat (`TP.bed`) o falistym brzegu, nie z gołej ziemi.
@@ -64,12 +92,14 @@ Budynek musi wyglądać na budynek (drzwi wyższe od stwora), kwiat na kwiat. Oz
 Zwykła – kremowe kamienie; wiatr – błękitne płyty z zawijasami; gęsta chmura – białe kamienie z kłębami po bokach; skrzyżowanie i złączenie – różowa mozaika; zwrotnica – lila placyk; brama – lila; baza – lodowa; wodospad – kaskada trzech stopni z rozlewiskiem. Zmianę zaczyna i kończy próg z małych kamieni.
 
 ## 9. Ruch
-Jeden wolny wiatr (`tpWiatr`) i małe wychylenia. Najwięcej rusza się woda, stwory i bohater mapy; krzewy i piwonie stoją. Przy „Mniej ruchu” (`CALM`) wszystko stoi.
+Jeden wolny wiatr (`tpWiatr`) i małe wychylenia. Najwięcej rusza się woda, stwory i bohater mapy; krzewy i piwonie stoją. Postacie (owce) spokojnie oddychają i mrugają, każda w innym rytmie. Przy „Mniej ruchu” (`CALM`) wszystko stoi.
 
 ## 10. Sprawdź przed pokazaniem
 - [ ] obejrzana cała mapa i widok z telefonu z wieżami i stworami
 - [ ] po zmrużeniu oczu widać najpierw drogę, potem kręgi, potem jednego bohatera
 - [ ] nic nie wystaje za brzeg, nie wisi, nie wchodzi na drogę ani krąg
+- [ ] każda scena ma swoje miejsce, jeden główny element i wolny pas wokół; budowle nie dotykają wody (punkt 4a)
+- [ ] `lbd_kompozycja.js` nie pokazuje ozdób na drodze ani na kręgach
 - [ ] duże ozdoby mają trzy plany i zasłoniętą część podstawy
 - [ ] kolor kręgów nie powtarza się na trawie
 - [ ] żadna duża ozdoba ani woda nie jest kopią z innej mapy; na tej mapie nic nie powtarza się identycznie
