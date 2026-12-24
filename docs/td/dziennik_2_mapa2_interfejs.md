@@ -160,3 +160,4 @@ Kolejność: najpierw działanie zwrotnicy i symulacja (wygląd tymczasowy), pot
 - **Płynność:** 60 stworów na mapie, czas rysowania: zwykłe 8,1 ms, mroczne 9,4 ms, nowe 8,6 ms (komputer, nie telefon).
 - **Naprawiony dawny błąd:** w okienku wygranej trzecia gwiazdka nigdy się nie zapalała, bo zegar okienka stawał po 1,2 s (`R.t`, 25b).
 - **Na później:** wyjście w trakcie wyzwania traci postęp – do rozważenia zapis między falami.
+- **Meteorowy żuk przerysowany (lbd-0.9.82, uwagi użytkowniczki: „nie wygląda jak żuk”, o drugiej formie „nie wiem o co chodzi”):** pokrywy ze szwem i żarzącymi się kraterami, przedplecze, rozwidlony róg, czułki, sześć zgiętych nóżek. Po pęknięciu pancerza to ten sam żuk, tylko popękany i z zawziętą miną (dawniej zmieniał kolor na pomarańczowy). **Zasada: druga forma stwora ma ten sam kształt i kolory, zmienia się jedna czytelna rzecz.**

@@ -145,64 +145,106 @@ Object.assign(SKY_EN, {
       ctx.restore();
     }
   },
-  // Meteorowy żuk: pancerz z kosmicznej skały z żarzącymi się szczelinami; po pęknięciu (e.pek) spod niego widać miękki grzbiet i skrzydełka
+  // Meteorowy żuk: rogaty żuk z boku – sześć zgiętych nóżek, głowa z rozwidlonym rogiem i czułkami, przedplecze i błyszczące pokrywy ze szwem;
+  // na pokrywach żarzące się kratery. Po pęknięciu (e.pek) to ten sam żuk: pokrywy popękane i wyszczerbione, kratery zgasły, mina zawzięta.
   zuk(e) {
     const t = CALM ? 0 : T,
       st = Math.sin((e.pek ? 16 : 8) * t + (e.ph || 0)),
       g = CALM ? 0.8 : 0.75 + 0.25 * Math.sin(3 * t);
-    ctx.strokeStyle = "#3C3560";
-    ctx.lineCap = "round";
-    ctx.lineWidth = 2.6;
-    ctx.beginPath();
-    for (const [x, s] of [[-8, 1], [0, -1], [8, 1]]) ctx.moveTo(x, 5), ctx.lineTo(x + 2.4 * s * st - 1.5, 11);
-    ctx.stroke();
-    // głowa z rogiem
-    nsPath("#4A4378", () => (ctx.moveTo(15, -2), ctx.quadraticCurveTo(24, -3, 24.6, -13), ctx.quadraticCurveTo(18.6, -9, 12, -8)));
-    nsPath("#F2A65A", () => (ctx.moveTo(22.6, -6.4), ctx.quadraticCurveTo(24.6, -9, 24.6, -13), ctx.quadraticCurveTo(22, -11, 20.2, -10)));
-    skyEl("#3C3560", 14, 2.6, 6.8, 6);
-    skyEl("#5F5796", 14, 1.4, 6.6, 5.8);
-    ctx.fillStyle = "#FFF6E3";
-    circ(16.4, 0.4, 3);
-    skyEnEye(17, 0.6, 1.9);
-    skyEl("#F28CA8", 13.4, 4.4, 1.8, 1);
-    const dome = (c, r, h, dy) => nsPath(c, () => (ctx.moveTo(-3 - r, 6 + dy), ctx.ellipse(-3, 6 + dy, r, h, 0, Math.PI, 0)));
-    if (e.pek) {
-      // miękki grzbiet i drżące skrzydełka
-      for (const [a, c] of [[-0.5, "rgba(214,232,255,.75)"], [-0.15, "rgba(236,246,255,.9)"]]) {
-        ctx.save();
-        ctx.translate(2, -4);
-        ctx.rotate(a + 0.16 * st);
-        skyEl(c, -11, -3, 12, 4.4);
-        ctx.restore();
+    // nóżki: udo w górę do kolana, goleń w dół, stopka
+    const legs = (c, dx, w, s0) => {
+      ctx.strokeStyle = c;
+      ctx.lineCap = ctx.lineJoin = "round";
+      ctx.lineWidth = w;
+      ctx.beginPath();
+      for (const [x, k, s] of [[-13, -3.4, 1], [-4, -2.6, -1], [6, 3, 1]]) {
+        const m = 1.5 * s * s0 * st, X = x + dx;
+        ctx.moveTo(X, 7.4);
+        ctx.lineTo(X + k + m * 0.5, 6.6 - 0.5 * Math.abs(m));
+        ctx.lineTo(X + k * 1.45 + m, 11);
+        ctx.lineTo(X + k * 1.45 + m + 2.2, 11.4);
       }
-      dome("#B85A4B", 14, 11, 1);
-      dome("#EE8A6A", 13.6, 10.6, 0);
-      skyEl("#FFC2A0", -6, -1, 5, 2, -0.3);
-      for (const [x, y, r] of [[-15, 4, 0.4], [-10, -5, -0.4]]) (ctx.save(), ctx.translate(x, y), ctx.rotate(r), skyEnPoly("#4A4378", [-3, 3, -2, -3, 2, -2, 3, 3]), ctx.restore());
-      return;
-    }
-    // skała
-    skyEnPoly("#37305A", [-20, 7, -19, -3, -13, -12, -3, -15, 7, -12, 13, -4, 14, 7]);
-    skyEnPoly("#574E86", [-19, 5, -18, -4, -12.4, -12, -3, -15, 6.4, -12, 12, -4, 13, 5]);
-    skyEnPoly("#7A70B0", [-18, -4, -12.4, -12, -3, -15, 1, -9, -8, -5]);
-    skyEnPoly("#9C93CF", [-12.4, -12, -3, -15, -3.6, -11.4, -9.6, -9]);
-    skyEnPoly("#453D6F", [1, -9, 6.4, -12, 12, -4, 13, 5, 4, 3]);
-    // żarzące się szczeliny
-    ctx.strokeStyle = `rgba(255,150,70,${g})`;
-    ctx.lineWidth = 2.2;
-    ctx.lineJoin = "round";
+      ctx.stroke();
+    };
+    legs("#2C2649", 3.4, 1.9, -1);
+    // pokrywa: kropla zwężona z tyłu, (0,0) = zawias przy przedpleczu
+    const lid = (c, k) => nsPath(c, () => (ctx.moveTo(1, 8), ctx.bezierCurveTo(3, -2 * k, -2, -13.6 * k, -10, -13.4 * k), ctx.bezierCurveTo(-19, -13 * k, -24.4, -1, -24, 6), ctx.quadraticCurveTo(-23.6, 8.4, -20, 8.4)));
+    const krater = (x, y, r) => {
+      ctx.fillStyle = "#3A3263";
+      ell(x, y, r * 1.35, r * 1.15);
+      ctx.fillStyle = `rgba(255,146,66,${g})`;
+      ell(x, y + 0.2, r, r * 0.84);
+      ctx.fillStyle = `rgba(255,228,140,${g})`;
+      ell(x - 0.1 * r, y + 0.35 * r, r * 0.55, r * 0.4);
+    };
+    lid("#3A3263", 1);
+    ctx.save();
+    ctx.translate(-0.2, -0.8);
+    lid("#6A5FA6", 0.97);
+    // dalsza pokrywa za szwem
+    nsPath("#8479C2", () => (ctx.moveTo(-0.6, -5.6), ctx.bezierCurveTo(-3, -11, -6, -13, -10, -13), ctx.bezierCurveTo(-17, -12.8, -21.6, -6.4, -23.2, 0), ctx.bezierCurveTo(-18, -7.6, -9, -9.6, -0.6, -5.6)));
+    ctx.restore();
+    ctx.strokeStyle = "#3A3263";
+    ctx.lineWidth = 1.1;
+    ctx.lineCap = "round";
     ctx.beginPath();
-    ctx.moveTo(1, -9);
-    ctx.lineTo(-3, -4);
-    ctx.lineTo(0, 0);
-    ctx.lineTo(-3, 4.6);
-    ctx.moveTo(-3, -4);
-    ctx.lineTo(-10, -2);
-    ctx.lineTo(-13, 3);
+    ctx.moveTo(-0.8, -6.4);
+    ctx.bezierCurveTo(-9, -10.4, -18.2, -8.4, -23, -1.4);
     ctx.stroke();
-    ctx.strokeStyle = `rgba(255,232,150,${g})`;
+    skyEl("#C3BAEE", -8.6, -11, 3.6, 1.1, -0.06);
+    if (e.pek) {
+      // dziury po odłupanych kawałkach (widać jasny spód) i pęknięcia
+      const dziura = (q) => (skyEnPoly("#2C2649", q), ctx.save(), ctx.translate(0.5, 0.8), skyEnPoly("#F6D9C4", q.map((v, i) => (i % 2 ? -0.4 + (v + 0.4) * 0.8 : -11.6 + (v + 11.6) * 0.86))), ctx.restore());
+      dziura([-15.6, -4.4, -12.4, -3, -10, -5.6, -7.6, -2.4, -8.6, 0.6, -11.4, 0, -13.4, 2.8, -15.4, 0.4]);
+      ctx.strokeStyle = "#2C2649";
+      ctx.lineWidth = 1.2;
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      for (const q of [[-7.8, -1.4, -5, -2.8, -4, -0.4, -1.8, -1.6], [-13.4, 2.4, -14.6, 4.6, -12.8, 6, -13.6, 7.6], [-15.4, -1.6, -18, -0.6, -19, 1.8, -22.4, 2.2], [-10, -5.4, -9, -8, -11, -9.8, -9.8, -12.4]])
+        for (let i = 0; i < q.length; i += 2) i ? ctx.lineTo(q[i], q[i + 1]) : ctx.moveTo(q[i], q[i + 1]);
+      ctx.stroke();
+    } else {
+      krater(-6.6, -2.2, 2.7);
+      krater(-13.8, -2.4, 2.3);
+      krater(-19.4, 1.6, 1.8);
+      krater(-12.4, 3, 1.5);
+    }
+    legs("#463D72", 0, 2.4, 1);
+    // przedplecze z małym rogiem
+    nsPath("#3A3263", () => (ctx.moveTo(-1.6, 7.6), ctx.bezierCurveTo(-3, -4, -0.6, -10.6, 5, -10.4), ctx.bezierCurveTo(11, -10, 13.4, -2, 12, 7), ctx.quadraticCurveTo(5, 9.6, -1.6, 7.6)));
+    nsPath("#544A8A", () => (ctx.moveTo(-0.8, 6), ctx.bezierCurveTo(-2, -4, 0, -10, 5, -9.9), ctx.bezierCurveTo(10.4, -9.4, 12.6, -2, 11.4, 5.4), ctx.quadraticCurveTo(5, 7.6, -0.8, 6)));
+    nsPath("#544A8A", () => (ctx.moveTo(3.4, -9), ctx.quadraticCurveTo(8, -11, 9.8, -15), ctx.quadraticCurveTo(11.4, -10, 9, -6.6)));
+    skyEl("#9A8FD4", 3.4, -6.8, 2.8, 1.1, -0.45);
+    // długi róg: zwęża się ku górze i kończy dwoma szpicami, końce jaśniejsze
+    nsPath("#3A3263", () => (ctx.moveTo(14, 0), ctx.quadraticCurveTo(20.4, -3, 20.6, -9), ctx.quadraticCurveTo(19.6, -11.6, 16.8, -13), ctx.quadraticCurveTo(20.6, -13.6, 22.6, -11.6), ctx.quadraticCurveTo(24.6, -13.4, 25, -17), ctx.quadraticCurveTo(27.6, -12, 25, -7.6), ctx.quadraticCurveTo(23.6, -1.6, 18.6, 1.6)));
+    nsPath("#F7B267", () => (ctx.moveTo(20.3, -11), ctx.quadraticCurveTo(19, -12.4, 16.8, -13), ctx.quadraticCurveTo(20.6, -13.6, 22.6, -11.6), ctx.quadraticCurveTo(24.6, -13.4, 25, -17), ctx.quadraticCurveTo(27.3, -12.6, 25.4, -8.6), ctx.quadraticCurveTo(22.6, -8.4, 20.3, -11)));
+    // dwa cienkie czułki z buławkami
+    ctx.strokeStyle = "#3A3263";
     ctx.lineWidth = 0.9;
-    ctx.stroke();
+    for (const [x, y] of [[26.4, -2.6], [27, 1.2]]) {
+      ctx.beginPath();
+      ctx.moveTo(18.6, 0.6);
+      ctx.quadraticCurveTo(23, y - 2, x, y + 0.4 * st);
+      ctx.stroke();
+      ctx.fillStyle = "#F7B267";
+      circ(x, y + 0.4 * st, 1.1);
+    }
+    // głowa
+    skyEl("#3A3263", 15, 3.8, 6, 5.4);
+    skyEl("#6A5FA6", 15, 2.9, 5.8, 5.1);
+    ctx.fillStyle = "#FFF6E3";
+    circ(16.8, 1.8, 2.9);
+    skyEnEye(17.3, 2, 1.9);
+    skyEl("#F28CA8", 13.6, 5.4, 1.7, 1);
+    if (e.pek) {
+      // zawzięta brew
+      ctx.strokeStyle = "#2C2649";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(13.8, -1.6);
+      ctx.lineTo(19.4, 0.4);
+      ctx.stroke();
+    }
   },
   // Nocny Smok: długi smok z nocnych obłoków, gwiazdy na grzbiecie, skrzydła jak niebo o zmierzchu, księżyc między rogami
   smo(e) {
