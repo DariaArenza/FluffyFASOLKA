@@ -98,6 +98,11 @@ function tdAddEn(n) {
 const TD_SWAP = 150,
   TD_SWAP_UP = 50;
 const tdSwapCost = () => TD_SWAP + TD_SWAP_UP * (TD.swapN || 0);
+// Odcinki drogi, które przeszkadzają graczowi (mapa 3): TD_SEN – o tyle wolniej strzela wieża na sennym kręgu (pole senne mapy),
+// TD_KUB – kubraczek z dywanika pochłania obrażenia równe tej części zdrowia stwora, TD_KUB_BOSS – u bossa
+const TD_SEN = 0.25,
+  TD_KUB = 0.15,
+  TD_KUB_BOSS = 0.05;
 // Stwory nieba: hp, sp – prędkość (px/s), gold – nagroda, r – promień, lives – ile żyć zabiera (3+ = ciężki, Podmuch go nie cofa),
 // fly – o ile px leci nad drogą (tylko rysunek), top – o ile px nad stworem jest pasek zdrowia (bez pola: 8), armor – pancerz (odejmowany od każdego trafienia),
 // noCloud – gęsta chmura na drodze go nie spowalnia, gust – [co ile s, zasięg, mnożnik prędkości, na ile s] przyspiesza stwory obok

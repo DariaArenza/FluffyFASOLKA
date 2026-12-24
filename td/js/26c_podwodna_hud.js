@@ -157,6 +157,7 @@ function tdDynamic(f) {
   if (TD.vd) all.push({ y: TD.vd.y + 16.3, draw: tdVendDiver }); // borsuk-nurek (56)
   all.sort((a, b) => a.y - b.y);
   for (const o of all) o.draw();
+  weSenne(); // „z z z” przy sennych kręgach (30g)
   tdDrawShots();
   tdDrawMerge(); // tryb łączenia (24e)
   for (const w of TD.towers) tdKillBadge(w);

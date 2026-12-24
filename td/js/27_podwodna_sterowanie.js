@@ -1,9 +1,9 @@
 // 27_podwodna_sterowanie.js — Little Bean Defense: dotyk i klawiatura (tdTap, tdKey), menu budowy i ulepszeń, opis w menu gry. Dźwięki – 29, muzyka – 29b.
 // Część gry Fasolka. Pliki ładują się po kolei (zob. index.html i CLAUDE.md).
 // Statystyki wieży słowami (pełny opis po rozwinięciu chmurki)
-function tdTowerStats(k, lv) {
+function tdTowerStats(k, lv, sen) {
   const t = TD_TOWERS[k],
-    v = (key) => t[key][lv],
+    v = (key) => t[key][lv] * (key === "rate" ? tdSenK(sen) : 1), // sen – wieża na sennym kręgu
     pc = (f) => Math.round(100 - 100 * f),
     stats = {
       kry: () => (v("multi") ? "Dwa strzały naraz. " : "") + `Obrażenia ${v("dmg")} co ${tdNum(v("rate"))} s w jeden cel · zasięg ${v("rng")}` + (v("pierce") ? " · przebija pancerz" : ""),
@@ -45,7 +45,7 @@ function tdArc(x, y, n) {
 // Otwiera menu: kind = pad / tower / swap. Menu z jedną akcją ma ukrytą opcję wybraną od razu.
 // quiet – bez dźwięku
 function tdOpen(kind, x, y, ref, quiet) {
-  const m = { kind, x, y, ref, opts: [], pick: -1, info: ["", ""] };
+  const m = { kind, x, y, ref, opts: [], pick: -1, info: ["", ""], sen: (kind === "pad" || kind === "tower") && tdSen(x, y) };
   if (kind === "pad") {
     const pos = tdArc(x, y, TD_TORD.length);
     m.opts = TD_TORD.map((id, i) => {

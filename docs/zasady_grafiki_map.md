@@ -77,6 +77,8 @@ Budynek musi wyglądać na budynek (drzwi wyższe od stwora), kwiat na kwiat. Oz
 - Trawa rzadko i delikatnie zachodzi na brzeg kamieni.
 - Duża budowla może częściowo zasłaniać niskie rośliny za sobą (np. tulipany za wiatrakiem) – to daje głębię.
 
+- **Woda jest jednym kształtem** (24.12.2026, użytkowniczka przy mapie 3: „wkradła się linia, powinno być połączone”): kaskada, rozlewisko i strumyk łączą się bez linii brzegu i szwów w poprzek. W kodzie rysuj je razem, barwa po barwie (najpierw brzeg wszystkich części, potem ciemna krawędź, woda, jasny nurt).
+
 ## 6. Szczegółowość ozdób
 - Każda duża ozdoba jest **wieloelementowa**: podest (2 stopnie), bryła, dach lub zwieńczenie, oraz co najmniej 3–4 detale (okna, drzwi, balustrada, pnącze, girlanda, misa z kwiatami, cegły).
 - Każda bryła ma 3–4 tony: jasny bok z lewej, środek, cień z prawej, jasna krawędź u góry. Bez konturów, ostre kształty.

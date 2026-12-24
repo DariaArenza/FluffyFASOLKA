@@ -7,7 +7,7 @@ const TP_M3 = {
   kryte: [0, 100, 960, 505],
   w: 42,
   sen: [412, 548, 150], // senne kafelki: droga między x1 a x2, powyżej y
-  dywan: [262, 402, 304], // dywanik z włóczki: od x1 do x2 na wysokości y
+  dywan: [262, 402, 304], // dywanik z włóczki: od x1 do x2 na wysokości y; na końcu (x2) stwór dostaje kubraczek (tdKubD, 25)
   zycie: [["motyl", 640, 252, 16, 8, 0], ["motyl", 446, 34, 18, 8, 2]],
   bed: [
     [[0, 30, 84], [60, 10, 62], [130, 0, 40], [-4, 120, 74], [40, 180, 50]],
@@ -79,6 +79,7 @@ const TD_MAPA3 = Object.assign({}, TD_LEVELS[0], {
   base: [494, 304],
   mouse: [540, 308],
   pads: [[480, 158], [688, 232], [276, 226], [626, 84], [334, 84], [394, 246], [330, 374], [450, 374], skyLoopHole([584, 445], [1, 0], 44, 42, 1), [826, 262], [140, 374]],
+  senne: [[480, 158], [334, 84], [626, 84]], // kręgi przy sennych kafelkach: wieże strzelają o TD_SEN wolniej (każdy musi być też w pads)
   sky: { top: 1, deco: [], tp: TP_M3, styl: "hala", pal: {}, isles: [], small: [] },
   test: 1, // otwarta bez wygrywania poprzednich – usunąć przy dodawaniu do gry (krok 7)
 });

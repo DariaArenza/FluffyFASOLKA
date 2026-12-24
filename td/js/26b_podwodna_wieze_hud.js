@@ -99,6 +99,7 @@ function tdEnemy(e) {
   ctx.translate(x, y);
   ctx.scale(e.dir < 0 ? -1 : 1, 1);
   SKY_EN[type](e, wob);
+  if (e.kubS > 0) weKubraczek(e); // kubraczek z dywanika (30g)
   ctx.restore();
   if (e.slow > 0) skyEnSlow(x, y, r, e.ph);
   if (e.heal) skyEnHeal(x, y, r, e.ph);

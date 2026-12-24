@@ -12,6 +12,23 @@ const weLaka = (L, k, c) => {
     }
   }
 };
+// strumyk: warstwy [szerokość, barwa, przesunięcie w dół] – brzeg, ciemna krawędź wody, woda, jasny nurt
+const WE_STRUMYK = [
+  [31, "#907DCF", 1],
+  [25, "#3C95CC", 0],
+  [21, "#69C6EA", 1.5],
+  [9, "#A2E1F5", 2.5],
+];
+function weStrumyk(w, c, o) {
+  ctx.strokeStyle = c;
+  ctx.lineWidth = w;
+  ctx.lineCap = "butt";
+  ctx.beginPath();
+  ctx.moveTo(146, 266 + o);
+  ctx.bezierCurveTo(100, 262 + o, 96, 300 + o, 56, 298 + o);
+  ctx.bezierCurveTo(20, 296 + o, 10, 316 + o, -90, 312 + o);
+  ctx.stroke();
+}
 // ziemia: blade zawijasy, ciemniejsze łączki pod scenami i strumyk (po tpGround, 28r)
 function weZiemia() {
   ctx.save();
@@ -41,23 +58,8 @@ function weZiemia() {
   ctx.stroke();
   ctx.lineCap = "butt";
   // strumyk z rozlewiska kaskady do brzegu
-  const st = (w, c, o) => {
-    ctx.strokeStyle = c;
-    ctx.lineWidth = w;
-    ctx.beginPath();
-    ctx.moveTo(146, 266 + o);
-    ctx.bezierCurveTo(100, 262 + o, 96, 300 + o, 56, 298 + o);
-    ctx.bezierCurveTo(20, 296 + o, 10, 316 + o, -90, 312 + o);
-    ctx.stroke();
-  };
-  st(31, "#907DCF", 1);
-  st(25, "#3C95CC", 0);
-  st(21, "#69C6EA", 1.5);
-  st(9, "#A2E1F5", 2.5);
+  for (const q of WE_STRUMYK) weStrumyk(...q);
   for (const [x, y, w, h] of [
-    [122, 248, 6, 4],
-    [104, 280, 7, 5],
-    [90, 266, 5, 3.4],
     [64, 315, 7, 4.6],
     [40, 283, 7, 4.6],
     [22, 316, 5, 3.4],
@@ -82,15 +84,6 @@ function weKaskada(S) {
     [, , px, py] = TP.kask,
     W = 25,
     bw = (2 * W) / 7;
-  ctx.fillStyle = "#907DCF";
-  ell(px, py, 35, 23);
-  ell(px + 16, py + 6, 27, 20);
-  ctx.fillStyle = "#3C95CC";
-  ell(px, py, 28, 17);
-  ell(px + 18, py + 6, 24, 14);
-  ctx.fillStyle = "#69C6EA";
-  ell(px, py + 2, 26, 14.5);
-  ell(px + 18, py + 7, 22, 12);
   // ujście: woda z ostatniego stopnia skręca w lewo do rozlewiska i dalej w strumyk
   const uj = (c, e) => {
     ctx.fillStyle = c;
@@ -102,8 +95,28 @@ function weKaskada(S) {
     ctx.closePath();
     ctx.fill();
   };
+  // rozlewisko i strumyk rysowane razem, barwa po barwie – dzięki temu brzeg jednego nie przecina wody drugiego
+  const wart = (i) => {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(70, 200, 300, 150); // tylko okolica połączenia; dalszy strumyk jest w weZiemia
+    ctx.clip();
+    weStrumyk(...WE_STRUMYK[i]);
+    ctx.restore();
+  };
+  ctx.fillStyle = "#907DCF";
+  ell(px, py, 35, 23);
+  ell(px + 16, py + 6, 27, 20);
+  wart(0);
   uj("#3C95CC", 0);
+  ell(px, py, 28, 17);
+  ell(px + 18, py + 6, 24, 14);
+  wart(1);
   uj("#69C6EA", -2);
+  ell(px, py + 2, 26, 14.5);
+  ell(px + 18, py + 7, 22, 12);
+  wart(2);
+  wart(3);
   ctx.fillStyle = "#A2E1F5";
   ctx.beginPath();
   ctx.moveTo(182, py - 4);
@@ -157,7 +170,10 @@ function weKaskada(S) {
   for (const [a, b, q] of [
     [-29, 2, 5],
     [-22, 12, 4],
-    [-14, -13, 4],
+    [-10, -15, 4.6],
+    [-24, -14, 5],
+    [-42, 18, 6],
+    [-56, 4, 5],
   ]) {
     dmPebble(px + a, py + b, q, q * 0.78);
   }
@@ -200,7 +216,7 @@ const weKsiezyc = (x, y, r) => {
   ctx.fillStyle = "#FFFBEB";
   ell(x - r * 0.62, y - r * 0.1, r * 0.13, r * 0.4, 0.15);
 };
-// nowe odcinki drogi (po tpDzieje, 28t); na razie sam wygląd, działanie dopisze krok 3 planu
+// nowe odcinki drogi (po tpDzieje, 28t); sam wygląd; działanie – 25 (tdSen, tdKubGive), „z z z” i kubraczek – 30g
 function weDroga(S) {
   const { sen, dywan } = TP;
   // 1. senne kafelki: granatowe płytki z księżycami i gwiazdkami

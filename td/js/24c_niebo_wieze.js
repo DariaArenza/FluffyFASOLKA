@@ -151,7 +151,7 @@ function tdSkyFire(w) {
     return true;
   }
   // Pozostałe celują w stwora najbliżej bazy; stwory, które i tak zginą od pocisków w locie (e.pend), na końcu
-  const cand = TD.enemies.filter((e) => inR(e)).map((e) => [e.d - e.route.len - ((e.pend || 0) >= e.hp ? 1e6 : 0), e]);
+  const cand = TD.enemies.filter((e) => inR(e)).map((e) => [e.d - e.route.len - ((e.pend || 0) >= e.hp + (e.kubS || 0) ? 1e6 : 0), e]);
   if (!cand.length) return false;
   cand.sort((a, b) => b[0] - a[0]);
   const target = cand[0][1],
@@ -208,7 +208,8 @@ function tdSkyFire(w) {
 }
 // Ikonki statystyk w menu budowy dla wież lokacji (woła je tdChips w 26d). Pola id takie same na każdym poziomie,
 // żeby przy ulepszaniu było widać „stara → nowa”. Na 4. poziomie korona „mistrz”.
-function tdSkyChips(k, lv) {
+// sen – wieża na sennym kręgu (dłuższa przerwa między strzałami)
+function tdSkyChips(k, lv, sen) {
   const t = TD_TOWERS[k],
     v = (key) => (t[key] ? t[key][lv] : 0),
     out = [],
@@ -227,7 +228,7 @@ function tdSkyChips(k, lv) {
     if (v("amp")) add("amp", "⚔", "+" + Math.round(100 * v("amp")) + "%");
   } else {
     add("dmg", "⚔", v("dmg"));
-    add("rate", "⏱", tdNum(v("rate")) + " s");
+    add("rate", "⏱", tdNum(v("rate") * tdSenK(sen)) + " s");
     add("rng", "◎", v("rng"));
     if (v("chain")) add("chain", "⚡", "×" + v("chain"));
     if (v("kb")) add("kb", "↩", v("kb"));
