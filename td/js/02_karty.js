@@ -169,8 +169,8 @@ function stCard(o) {
   // trudność + pasek rekordu albo informacja o blokadzie
   const r3 = ry + 16;
   for (let s = 0; s < 5; s++) {
-    ctx.fillStyle = s < o.diff ? (lock ? th.goldL : th.gold) : th.track;
-    stStar(tx + 5 + 11 * s, r3 - 1, 5.2);
+    // chmurki, nie gwiazdki – gwiazdki są nagrodą za wygraną
+    uiIco("cloud", tx + 5 + 11 * s, r3 - 1, 0.58, s < o.diff ? (lock ? th.sub : TDUI.violet) : th.track);
   }
   const px = tx + 62;
   if (lock) {
@@ -234,6 +234,91 @@ function stCard(o) {
     cx += stChip(cx, cy, showName ? nm : "", th, F, ico, 20, left, lock) + 5;
   });
 }
+// Karta pionowa: obrazek mapy u góry z numerem i gwiazdkami za wygraną, pod nim nazwa, opis, trudność w chmurkach i postęp.
+// Te same pola co stCard; pic(x, y, w, h) – rysuje obrazek
+function stCardV(o) {
+  const { x, y, w, h, th, F, lock } = o, ph = Math.round(h - 116), pad = 12;
+  uiSlab(x, y, w, h, 18, { th: 4, fill: lock ? th.cardL : th.card, line: lock ? "#D9D1EC" : UI.line });
+  ctx.save();
+  rr(x + 6, y + 6, w - 12, ph, 13);
+  ctx.clip();
+  o.pic(x + 6, y + 6, w - 12, ph);
+  if (lock) (ctx.fillStyle = th.lockVeil), ctx.fillRect(x, y, w, h);
+  ctx.restore();
+  if (o.next) {
+    ctx.strokeStyle = th.acc;
+    ctx.globalAlpha = CALM ? 0.8 : 0.75 + 0.25 * Math.sin(T * 3);
+    ctx.lineWidth = 2.5;
+    rr(x + 1.25, y + 1.25, w - 2.5, h - 2.5, 17);
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
+  // numer
+  ctx.fillStyle = lock ? th.cardL : th.card;
+  circ(x + 21, y + 21, 13);
+  ctx.fillStyle = lock ? th.sub : th.acc;
+  circ(x + 21, y + 21, 11);
+  ctx.fillStyle = "#fff";
+  ctx.font = F(900, 12.5);
+  ctx.textAlign = "center";
+  ctx.fillText(String(o.i + 1), x + 21, y + 25.4);
+  const cx = x + w / 2, by = y + 6 + ph;
+  if (lock) {
+    // kłódka na środku obrazka
+    const ey = y + 6 + ph / 2;
+    ctx.fillStyle = th.card;
+    circ(cx, ey, 19);
+    ctx.strokeStyle = th.sub;
+    ctx.lineWidth = 3.2;
+    ctx.beginPath();
+    ctx.arc(cx, ey - 3, 5.8, Math.PI, 0);
+    ctx.stroke();
+    ctx.fillStyle = th.sub;
+    rr(cx - 8.5, ey - 3, 17, 12.5, 3.5);
+    ctx.fill();
+  } else {
+    // trzy miejsca na gwiazdki na dolnym brzegu obrazka
+    ctx.fillStyle = th.card;
+    rr(cx - 37, by - 13, 74, 26, 13);
+    ctx.fill();
+    for (let i = 0; i < 3; i++) (ctx.fillStyle = i < o.stars ? th.gold : th.track), stStar(cx + 21 * (i - 1), by + 0.6, 9.4);
+  }
+  // nazwa i opis
+  const tw = w - 2 * pad;
+  ctx.fillStyle = lock ? th.sub : th.title;
+  ctx.fillText(tdFitLine(o.name, tw, 15.5, 11, 900), cx, by + 30);
+  ctx.fillStyle = th.sub;
+  ctx.font = F(600, 10.5);
+  const L = tdWrap(lock ? o.lockTxt : o.sub.replace(/, \d+ fal$/, ""), tw).slice(0, 2);
+  L.forEach((l, i) => ctx.fillText(l, cx, by + (L.length > 1 ? 45 : 51) + 12.5 * i));
+  // trudność
+  for (let s = 0; s < 5; s++) uiIco("cloud", cx + 17 * (s - 2), by + 72, 0.86, s < o.diff ? (lock ? th.sub : TDUI.violet) : th.track);
+  if (lock) return;
+  if (o.next && !o.best) {
+    // zaproszenie do gry
+    ctx.fillStyle = th.acc;
+    rr(x + pad, by + 83, tw, 20, 10);
+    ctx.fill();
+    ctx.fillStyle = "#fff";
+    ctx.font = F(900, 12.5);
+    ctx.fillText("Graj", cx + 7, by + 97.4);
+    uiIco("play", cx - 16, by + 93, 0.65, "#fff");
+    return;
+  }
+  ctx.font = F(800, 10.5);
+  const lab = o.inf ? `bez końca: ${o.inf}` : `${o.best}/${o.total} fal`, lw = ctx.measureText(lab).width, bw = tw - lw - 8;
+  ctx.fillStyle = th.track;
+  rr(x + pad, by + 89, bw, 8, 4);
+  ctx.fill();
+  if (o.best) {
+    ctx.fillStyle = o.won ? th.ok : th.acc;
+    rr(x + pad, by + 89, Math.max(8, bw * Math.min(1, o.best / o.total)), 8, 4);
+    ctx.fill();
+  }
+  ctx.fillStyle = th.text;
+  ctx.textAlign = "left";
+  ctx.fillText(lab, x + pad + bw + 8, by + 97);
+}
 // kolory kart
 const ST_TD = {
   card: "#FFFDF8",
@@ -253,19 +338,17 @@ const ST_TD = {
 };
 // układ kart w kolumnie pod tabliczką (od y=136 – wyżej po prawej są okrągłe przyciski menu/pauzy); zwraca { x, w, h, gap, top }
 function stLayout(n) {
-  // ekran poziomy (Little Bean Defense): karty w dwóch kolumnach pod nagłówkiem
+  // ekran poziomy (Little Bean Defense): karty w jednym rzędzie pod nagłówkiem
   if (VW > VH * 1.2) {
-    const cols = 2,
-      rows = Math.ceil(n / cols),
-      gap = 8,
-      w = Math.min((VW - 24 - gap) / cols, 300),
-      t0 = 98,
-      avail = VH - t0 - 10,
-      h = Math.max(62, Math.min(96, (avail - (rows - 1) * gap) / rows)),
-      total = rows * h + (rows - 1) * gap,
-      x0 = (VW - cols * w - gap) / 2,
-      top = t0 + Math.max(0, (avail - total) / 2);
-    return { x: x0, w, h, gap, top, pos: (i) => [x0 + (i % cols) * (w + gap), top + Math.floor(i / cols) * (h + gap)] };
+    // wszystkie mapy obok siebie, wysokie karty z dużym obrazkiem (stCardV); przy 5 mapach karty są węższe
+    const gap = n > 4 ? 8 : 14,
+      w = Math.min((VW - 24 - gap * (n - 1)) / n, 236),
+      t0 = 96,
+      avail = VH - t0 - 24,
+      h = Math.min(avail, 262),
+      x0 = (VW - n * w - gap * (n - 1)) / 2,
+      top = t0 + (avail - h) / 2;
+    return { v: 1, x: x0, w, h, gap, top, pos: (i) => [x0 + i * (w + gap), top] };
   }
   const w = Math.min(VW - 24, 340),
     gap = n > 5 ? 6 : 9,

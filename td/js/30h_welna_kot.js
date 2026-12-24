@@ -5,11 +5,30 @@
 const WE_KOT = { dd: "#2A1B3D", d: "#33224A", s: "#513A6E", p: "#7A5C9C", k: "#FFF6E8", kd: "#E3CDD6", r: "#FF8FA3", o: "#B9F2A0" }; // p – prążki, o – oczy
 const WE_KOT_K = 1.5; // powiększenie bossa; kłębek zawsze stoi na y = 17
 const WE_NIT = { dd: "#C4781A", d: "#E09A22", s: "#FFC93C", l: "#FFE88F" };
-// kłębek: kula z trzema pasmami nitek; C – barwy {dd, d, s, l}
+// kłębek: kula z trzema pasmami nitek; C – barwy {dd, d, s, l}, a – obrót. Nitki i cień to dwa zapamiętane obrazki (dmSprite, 28m),
+// bo rysowanie kilkudziesięciu nitek w każdej klatce kosztowało więcej niż cały wieloryb.
 function weMotek(x, y, r, C, a) {
-  const g = Math.max(3, Math.round(r / 2.1));
+  const m = ctx.getTransform(), s = Math.ceil((4 * Math.hypot(m.a, m.b)) / (S * dpr)) / 4 || 1, B = [-r - 1, -r - 1, r + 1, r + 1], id = C.s + r;
   ctx.save();
   ctx.translate(x, y);
+  ctx.save();
+  ctx.rotate(a);
+  dmSprite("mot" + id, s, B, () => weMotekNitki(r, C));
+  ctx.restore();
+  dmSprite("motC" + id, s, B, () => {
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, 6.283);
+    ctx.clip();
+    ctx.fillStyle = "rgba(150,60,20,.24)";
+    ctx.beginPath();
+    ctx.rect(-r, -r, 2 * r, 2 * r);
+    ctx.arc(-0.14 * r, -0.2 * r, r, 0, 6.283);
+    ctx.fill("evenodd");
+  });
+  ctx.restore();
+}
+function weMotekNitki(r, C) {
+  const g = Math.max(3, Math.round(r / 2.1));
   ctx.beginPath();
   ctx.arc(0, 0, r, 0, 6.283);
   ctx.clip();
@@ -19,31 +38,18 @@ function weMotek(x, y, r, C, a) {
   // pasmo: g nitek obok siebie; u – kąt pasma, od…do – miejsce w poprzek kuli (−1…1), b – wygięcie
   const pas = (u, od, doo, b) => {
     ctx.save();
-    ctx.rotate(u + a);
+    ctx.rotate(u);
     const st = ((doo - od) * r) / g;
-    for (const [c, w, o] of [[C.dd, st * 1.25, 0.12], [C.s, st * 0.8, 0], [C.l, st * 0.26, -0.18]]) {
-      ctx.strokeStyle = c;
-      ctx.lineWidth = w;
+    for (const [c, w, o] of [[C.dd, st * 1.25, 0.12], [C.s, st * 0.8, 0], [C.l, st * 0.26, -0.18]])
       for (let i = 0; i < g; i++) {
         const v = od * r + (i + 0.5 + o) * st;
-        ctx.beginPath();
-        ctx.moveTo(-1.1 * r, v - b * r);
-        ctx.quadraticCurveTo(0, v + b * r, 1.1 * r, v - b * r);
-        ctx.stroke();
+        ozLinia(c, w, () => { ctx.moveTo(-1.1 * r, v - b * r); ctx.quadraticCurveTo(0, v + b * r, 1.1 * r, v - b * r); });
       }
-    }
     ctx.restore();
   };
   pas(1.25, -1.05, 1.05, 0.12);
   pas(-0.55, -0.15, 1.15, 0.3);
   pas(0.42, -1.1, -0.2, -0.22);
-  // cień od spodu
-  ctx.fillStyle = "rgba(150,60,20,.24)";
-  ctx.beginPath();
-  ctx.rect(-r, -r, 2 * r, 2 * r);
-  ctx.arc(-0.14 * r, -0.2 * r, r, 0, 6.283);
-  ctx.fill("evenodd");
-  ctx.restore();
 }
 SKY_EN.kot = (e) => {
   const K = WE_KOT, N = WE_NIT, t = CALM ? 0 : T, ph = e.ph || 0,

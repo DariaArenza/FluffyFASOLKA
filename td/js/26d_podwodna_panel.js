@@ -25,7 +25,7 @@ function tdSenTxt(k) {
   if (!k) return `Senny krąg: wieże strzelają tu o ${Math.round(100 * TD_SEN)}% wolniej.`;
   return k === "wia" || TD_TOWERS[k].aura ? "Senny krąg nie osłabia tej wieży." : `Senny krąg: strzela o ${Math.round(100 * TD_SEN)}% wolniej.`;
 }
-// Czaszka z liczbą (jak plakietka pod wieżą), s – skala; zwraca szerokość
+// Czaszka z liczbą pokonanych stworów na karcie wieży, s – skala; zwraca szerokość
 function tdSkullTag(x, y, txt, s) {
   ctx.save();
   ctx.translate(x, y);
@@ -126,8 +126,7 @@ function tdInfoPanel(m, opt) {
   const info = opt ? opt.info : m.info,
     tower = info.k !== undefined,
     act = opt && opt.act,
-    hint = !tower && !act, // sama podpowiedź – węższa
-    w = tower && m.more && VW > 740 ? 256 : hint ? 164 : 206,
+    w = tower && m.more && VW > 740 ? 256 : 206,
     pad = 11,
     cw = w - 2 * pad;
   // --- układ treści (najpierw liczymy wysokość) ---
@@ -251,7 +250,7 @@ function tdInfoPanel(m, opt) {
   if (act) {
     ctx.font = TDF(800, 12);
     const fs = ctx.measureText(opt.btn).width > cw - 14 ? 10.5 : 12;
-    tdBtn(x0, y + h - 39, cw, 30, opt.btn, tdDoPick, opt.ok ? { primary: 1, fs } : { off: 1, fs });
+    tdBtn(x0, y + h - 39, cw, 30, opt.btn, () => ((m.pick = m.opts.indexOf(opt)), tdDoPick()), opt.ok ? { primary: 1, fs } : { off: 1, fs });
   }
 }
 

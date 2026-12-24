@@ -7,7 +7,7 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 |---|---|
 | `00_baza.js` | płótno, skalowanie i zastępniki rzeczy, których silnik TD (skopiowany z Fasolki) używał z innych plików Fasolki. |
 | `01_pomocnicze.js` | funkcje skopiowane z Fasolki (bez zmian), których używa silnik TD (rng, rr, circ, ell i inne) |
-| `02_karty.js` | kopia js/52_karty_etapow.js z Fasolki (ekran wyboru mapy: stHeader, stCard, stLayout, ST_TD) |
+| `02_karty.js` | kopia js/52_karty_etapow.js z Fasolki (ekran wyboru mapy: stHeader, stCard – pion, stCardV – poziom, duży obrazek, stLayout, ST_TD) |
 | `99_start.js` | start, pętla loop(), dotyk i klawisze (jak js/99 i js/08 Fasolki, tylko tryb TD) |
 
 ## Dane: mapy, wieże, stwory, fale
@@ -34,9 +34,9 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | `26_podwodna_wyglad.js` | silnik TD (skopiowany z Podwodnej twierdzy Fasolki), wygląd cz. 1: stałe interfejsu (TDUI, TDF, tdTf), kamera (TDcam, tdCamClamp/To/Drag, tdView), tło (tdBG → tdSkyBG w 28). Podwodny wygląd usunięty 6.12.2026 (jest w historii gita). |
 | `26a_podwodna_dekoracje.js` | nieruchoma część mapy (tdStatic), brama i baza (tdGate, tdBase), myszka przy bazie (tdGuard). |
 | `26b_podwodna_wieze_hud.js` | część 2: wieże (tdTower – podstawa, poziom, ogłuszenie; rysunki w 28h) i stwory (tdEnemy; rysunki w 28k). Stałe wspólne (TDUI, TDF, TDui, tdTf) są w 26_podwodna_wyglad.js Wieża: cień, poświata od altany, rysunek z 28h (SKY_TW), kropki poziomu albo koronka mistrza, ogłuszenie |
-| `26c_podwodna_hud.js` | część 3: zasięg wieży, pociski, przygaszone boki, pierwszy plan, prądy i bąbelki (tdDynamic), menu budowy, główna funkcja drawTD (przyciski i ikony – 26f, paski i zapowiedź fali – 26g, ekrany – 26e) |
+| `26c_podwodna_hud.js` | część 3: zasięg wieży, pociski, przygaszone boki, pierwszy plan, prądy i bąbelki (tdDynamic), strzałki stworów poza ekranem (tdOffMarks), menu budowy, główna funkcja drawTD (przyciski i ikony – 26f, paski i zapowiedź fali – 26g, ekrany – 26e) |
 | `26d_podwodna_panel.js` | część 4: mała karta z opisem obok kręgu (tdInfoPanel, miejsce: tdPanelPos) |
-| `26e_podwodna_ekrany.js` | ekran wyboru mapy (tdLevelEmblem, tdDrawSelect) i ekran końca gry (tdDrawEnd). Woła je drawTD (26c). |
+| `26e_podwodna_ekrany.js` | ekran wyboru mapy (tdMini, tdLevelPic, tdDrawSelect) i ekran końca gry (tdDrawEnd, kafelki tdEndTiles). Woła je drawTD (26c). |
 | `26f_niebo_ui.js` | wspólny wygląd interfejsu – tabliczki (uiSlab), okienka ze wstążką (uiWindow), przyciski (tdBtn), ikony (uiIco, tdIco). Wszystkie okienka i paski korzystają z tych funkcji – wygląd zmieniaj tutaj. |
 | `26g_niebo_pasek.js` | paski w grze (tdHUD) – licznik żyć, monet i energii, pasek bossa, licznik fali z zapowiedzią (tdWaveBtn, tdWavePreview), prędkość, przycisk fali i „fale ruszają same” (TD_AUTO). Wygląd tabliczek i przycisków – 26f, okienko Menu – 29d. |
 | `28i_niebo_zasady.js` | Zasady gry jako książeczka ze stronami. Wieże i „Łączenie wież” (dwie strony po 3, pole `ord`) mają liczby od 1. do 4. poziomu (`tdRangeTxt`), a dotknięcie wieży otwiera jej Dokładne dane. |
