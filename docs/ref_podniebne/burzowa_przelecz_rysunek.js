@@ -1,5 +1,5 @@
 // Szkic mapy „Burzowa przełęcz” (nie jest częścią gry). Uruchomienie: node docs/ref_podniebne/burzowa_przelecz_rysunek.js [folder wyniku]
-// Wynik: burzowa_przelecz.webp (mapa) burzowa_przelecz_gra.webp (z wieżami, wiatr w lewo), burzowa_przelecz_wrzos/miod.webp (inny kolor ziemi), brama_i_okruch.webp
+// Wynik: burzowa_przelecz.webp (mapa) burzowa_przelecz_gra.webp (z wieżami, wiatr w lewo), brama_i_okruch.webp
 const { chromium } = require("playwright"), path = require("path"), fs = require("fs");
 function rysuj({ wiatr, gra, war }) {
   buWariant(war || "zielen");
@@ -13,7 +13,7 @@ function rysuj({ wiatr, gra, war }) {
   TP.big.forEach((it, i) => { const f = TP_RUCH[it[0]]; if (f && it[0] !== "krz") dmIn(it[1], it[2], it[3], 0, () => f(0, 0, it, i)); });
   buWiatrNaDrodze();
   const [gx, gy] = TD.L.gate, [bx, by] = TD.L.base; buBrama(gx, gy); buBaza(bx, by, 3); tdGuard(); 
-  for (const [x, y, s] of [[316, 58, 0.36], [44, 250, 0.4]]) buZaw(x, y, s, "rgba(255,255,255,.75)", 4);
+  for (const [x, y, s] of [[560, 200, 0.36]]) buZaw(x, y, s, "rgba(255,255,255,.75)", 4);
   buDeszcz();
   krRamkaMapy();
   buBurza();
@@ -39,7 +39,6 @@ function porownaj() {
   await p.waitForTimeout(400);
   for (const [n, o] of [["burzowa_przelecz", { wiatr: 1 }], ["burzowa_przelecz_gra", { wiatr: -1, gra: 1 }]]) fs.writeFileSync(path.join(out, n + ".webp"), Buffer.from((await p.evaluate(rysuj, o)).split(",")[1], "base64"));
   fs.writeFileSync(path.join(out, "brama_i_okruch.webp"), Buffer.from((await p.evaluate(porownaj)).split(",")[1], "base64"));
-  for (const war of ["wrzos", "miod"]) fs.writeFileSync(path.join(out, "burzowa_przelecz_" + war + ".webp"), Buffer.from((await p.evaluate(rysuj, { wiatr: 1, war })).split(",")[1], "base64"));
   await p.evaluate(() => buWariant("zielen"));
   await b.close();
 })();

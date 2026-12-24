@@ -33,9 +33,10 @@ Ustalenia z 24.12.2026. Świat → kraina (biom) → 5 map. Każda kraina: jeden
 
 ## Burzowa przełęcz – szkic (24.12.2026), nie ma jej jeszcze w grze
 - **Tor zatwierdzony: C „Wstęga”** (dwie pętle ze skrzyżowaniem, brama z prawej na dole, baza w lewej pętli). Porównanie torów: `docs/ref_podniebne/burzowa_przelecz_tory.webp`.
-- **Wiatr (propozycja):** jeden wiatr na całą mapę, co kilkanaście sekund zmienia kierunek (prawo/lewo). Na płytach wiatru stwory idące z wiatrem biegną (× 1,6), pod wiatr zwalniają (× 0,6). Kierunek pokazują strzałki na płytach, rękawy, strzałka na latarni, dzwonki i deszcz.
-- **Uwagi użytkowniczki:** niebieska ziemia odrzucona („zbyt zlewa się z tłem”), paleta ok. 5 wyraźnych kolorów, więcej burzy; podobają się dzwonki i latarnia.
-- **Do decyzji:** kolor ziemi (zieleń – polecana, wrzosowisko, miodowa trawa: `burzowa_przelecz.webp`, `…_wrzos.webp`, `…_miod.webp`), zasada wiatru, ozdoby, nowa brama i baza (`brama_i_okruch.webp`).
-- **Brama i baza (propozycja pod fabułę, dla wszystkich map krainy):** brama – wir w chmurach między kamieniami z zawiniętym zwieńczeniem; baza – okruch Kryształowego Serca z nitką włóczki, na stopniu 5 lampek = 5 map krainy.
+- **Zatwierdzone (24.12.2026):** ziemia zielona (niebieska „zbyt zlewa się z tłem”), zasada wiatru, nowa brama i okruch serca na wszystkich mapach krainy (powiększone, bo „znikają na tle innych rzeczy”: skala 1,26 i 1,32), wymiana ozdób na burzowe.
+- **Wiatr:** jeden na całą mapę, co kilkanaście sekund zmienia kierunek (prawo/lewo). Na płytach wiatru stwory idące z wiatrem biegną (× 1,6), pod wiatr zwalniają (× 0,6). Na płytach białe smugi, nie strzałki (strzałki pokazują tylko drogę). Kierunek widać też po rękawach, strzałce na latarni, dzwonkach i deszczu.
+- **Wersja 2, czeka na ocenę:** dwie bazaltowe granie, latarnia na urwisku (bohaterka), skalne okno z dzwonkami, strumyk deszczówki, drzewo wygięte przez wiatr, łapacz piorunów i rozłupany pień, wywinięty parasol z chmurką.
+- **Paleta:** morska zieleń – ziemia, granat – skały i chmury, krem – droga i mury, koral – latarnia, rękawy, parasol, złoto – światło i pioruny.
+- **Brama i baza:** brama – wir w chmurach; baza – okruch Kryształowego Serca z nitką włóczki, 5 lampek na stopniu = 5 map krainy.
 - Pliki: `burzowa_przelecz_mapa.js` (układ, ozdoby, warianty kolorów `buWariant`), `burzowa_przelecz_rysunek.js` (tworzy obrazki). Sprawdzenie układu: `node docs/narzedzia/lbd_kompozycja.js "" 3 docs/ref_podniebne/burzowa_przelecz_mapa.js`.
 - Ekran krainy, lbd-0.9.73: pomost przystani i balony odsunięte od schodów (użytkowniczka: „tu jest ciasno”).

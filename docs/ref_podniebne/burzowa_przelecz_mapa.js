@@ -6,7 +6,7 @@ TP_ST.burzaM = Object.assign({}, TP_ST.burza, {
   edge: ["#4E60A8", "#677CC2"], earth: ["#625CA6", "#7C76BE", "#968FD2"], road: "#768CCD",
   leaf: ["#5C72B4", "#839BD4", "#ADC3EC", "#46589C"], stem: ["#4F66AE", "#7F98D6", "#3C4E8E"], bark: ["#77628F", "#9A84AE", "#5C4A74"], bell: ["#F7B48F", "#FDD0B0", "#E08F74"], fl: "#FFFFFF",
   pal: { sky1: "#444A98", sky2: "#7C89D2", sky3: "#B3C1F2", pad: "#E0588F", padD: "#A33468", padIn: "#F7A9C6", plus: "#D94F8C", plusD: "#9C3468" }, cl: ["#5D66B2", "#7580C8", "#98A5DF", "#C0CDF4"],
-  oz: { rf: "#F4825F", rfL: "#FBA582", rfLL: "#FFD3B8", rfD: "#D9634B", rfDD: "#A8484A", piw: [["#D9634B", "#F4825F", "#FBAA88", "#FFDCC6"], ["#E3B25A", "#FBD98A", "#FFEDBE", "#FFFBEC"]] },
+  oz: { rf: "#F4825F", rfL: "#FBA582", rfLL: "#FFD3B8", rfD: "#D9634B", rfDD: "#A8484A", piw: [["#CDBEDC", "#EADFF0", "#FBF6FC", "#FFFFFF"], ["#D9CBB8", "#F4E9D8", "#FFF9EE", "#FFFFFF"]] },
 });
 // Paleta mapy (użytkowniczka, 24.12.2026: „nie chcę wszystkiego w jednym kolorze, miejmy 5-kolorową paletę”): 1 błękit – ziemia i krzewy, 2 krem – droga i mury,
 // 3 koral – dachy, rękawy, kwiaty, 4 turkus – wiatr, woda, drzewo, 5 miód – światło i drewno. Poza nią: malinowe kręgi (tylko „tu stawiasz wieżę”) i granatowe burzowe chmury.
@@ -41,21 +41,21 @@ function buLatarnia() {
 // strzałka na piorunochronie pokazuje, dokąd wieje
 const buStrzalka = () => { ctx.save(); ctx.translate(0, -164); ctx.scale(BU_W, 1); ozLinia("#8A6480", 2.4, () => { ctx.moveTo(-14, 0); ctx.lineTo(13, 0); }); dmPoly([[21, 0], [11, -6], [11, 6]], DM.core); dmPoly([[-20, -6], [-11, -6], [-7, 0], [-11, 6], [-20, 6], [-15, 0]], "#F7B48F"); ctx.restore(); };
 // 2. Skalne okno: łuk wyrzeźbiony przez wiatr, warstwy skały, dzwonki wiatrowe w środku
-const BU_SK = ["#EFC79C", "#FBE6C8", "#F2B48E", "#FFF2DD", "#F6D3AA", "#FBDDBB"];
+const BU_SK = ["#E6D6C2", "#F9F0E0", "#DCCAB9", "#FFF9EE", "#EEE1CF", "#F4E9D8"];
 const buLuk = () => {
   ctx.moveTo(-66, 2); ctx.bezierCurveTo(-68, -18, -55, -28, -55, -44); ctx.bezierCurveTo(-55, -58, -70, -62, -68, -80); ctx.bezierCurveTo(-66, -100, -40, -104, -24, -116); ctx.bezierCurveTo(-4, -130, 22, -124, 36, -112); ctx.bezierCurveTo(50, -102, 74, -104, 74, -84); ctx.bezierCurveTo(74, -68, 55, -64, 54, -48); ctx.bezierCurveTo(53, -30, 68, -22, 68, 2); ctx.quadraticCurveTo(50, 9, 28, 5);
   ctx.bezierCurveTo(24, -14, 33, -30, 30, -50); ctx.bezierCurveTo(27, -72, 10, -82, -4, -80); ctx.bezierCurveTo(-24, -78, -32, -58, -30, -42); ctx.bezierCurveTo(-28, -26, -22, -16, -26, 5); ctx.quadraticCurveTo(-48, 9, -66, 2); ctx.closePath();
 };
 function buOkno() {
   // grubość skały widoczna w otworze
-  ctx.save(); ctx.beginPath(); ctx.rect(-32, -84, 66, 92); ctx.clip(); ctx.translate(9, -4); ctx.fillStyle = "#B5757A"; ctx.beginPath(); buLuk(); ctx.fill(); ctx.restore();
+  ctx.save(); ctx.beginPath(); ctx.rect(-32, -84, 66, 92); ctx.clip(); ctx.translate(9, -4); ctx.fillStyle = "#7C709E"; ctx.beginPath(); buLuk(); ctx.fill(); ctx.restore();
   ctx.save(); ctx.beginPath(); buLuk(); ctx.clip();
   ctx.fillStyle = BU_SK[0]; ctx.fillRect(-90, -140, 180, 160);
   const H = [15, 9, 13, 7, 14, 10, 8, 12, 9, 14, 8, 12]; let y = -134;
-  H.forEach((h, i) => { ctx.fillStyle = BU_SK[(i * 5 + 1) % 6]; ctx.beginPath(); const f = (x, o) => o + 3.2 * Math.sin(x * 0.055 + i * 0.9) + 1.6 * Math.sin(x * 0.13 + i); for (let x = -80; x <= 80; x += 5) ctx.lineTo(x, f(x, y)); for (let x = 80; x >= -80; x -= 5) ctx.lineTo(x, f(x, y + h)); ctx.fill(); ozLinia("rgba(186,112,98,.5)", 1.3, () => { for (let x = -80; x <= 80; x += 5) ctx.lineTo(x, f(x, y + h)); }); ozLinia("rgba(255,255,255,.55)", 1.2, () => { for (let x = -80; x <= 80; x += 5) ctx.lineTo(x, f(x, y + h) + 1.6); }); y += h; });
+  H.forEach((h, i) => { ctx.fillStyle = BU_SK[(i * 5 + 1) % 6]; ctx.beginPath(); const f = (x, o) => o + 3.2 * Math.sin(x * 0.055 + i * 0.9) + 1.6 * Math.sin(x * 0.13 + i); for (let x = -80; x <= 80; x += 5) ctx.lineTo(x, f(x, y)); for (let x = 80; x >= -80; x -= 5) ctx.lineTo(x, f(x, y + h)); ctx.fill(); ozLinia("rgba(142,118,150,.5)", 1.3, () => { for (let x = -80; x <= 80; x += 5) ctx.lineTo(x, f(x, y + h)); }); ozLinia("rgba(255,255,255,.55)", 1.2, () => { for (let x = -80; x <= 80; x += 5) ctx.lineTo(x, f(x, y + h) + 1.6); }); y += h; });
   // światło z lewej, cień z prawej na każdej nodze i pod sklepieniem
-  for (const [x0, x1] of [[-68, -24], [26, 70]]) { const g = ctx.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, "rgba(255,255,255,.42)"); g.addColorStop(0.4, "rgba(255,255,255,0)"); g.addColorStop(1, "rgba(150,72,100,.45)"); ctx.fillStyle = g; ctx.fillRect(x0 - 8, -76, x1 - x0 + 16, 90); }
-  const g = ctx.createLinearGradient(-50, -120, 60, -60); g.addColorStop(0, "rgba(255,255,255,.4)"); g.addColorStop(0.45, "rgba(255,255,255,0)"); g.addColorStop(1, "rgba(150,72,100,.36)"); ctx.fillStyle = g; ctx.fillRect(-90, -140, 180, 64.5);
+  for (const [x0, x1] of [[-68, -24], [26, 70]]) { const g = ctx.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, "rgba(255,255,255,.42)"); g.addColorStop(0.4, "rgba(255,255,255,0)"); g.addColorStop(1, "rgba(84,70,140,.5)"); ctx.fillStyle = g; ctx.fillRect(x0 - 8, -76, x1 - x0 + 16, 90); }
+  const g = ctx.createLinearGradient(-50, -120, 60, -60); g.addColorStop(0, "rgba(255,255,255,.4)"); g.addColorStop(0.45, "rgba(255,255,255,0)"); g.addColorStop(1, "rgba(84,70,140,.42)"); ctx.fillStyle = g; ctx.fillRect(-90, -140, 180, 64.5);
   ctx.restore();
   // mech na półkach i porosty
   for (const [x, y, q, t] of [[-24, -112, 0.5, 1], [2, -119, 0.34, 2], [38, -108, 0.38, 1], [-58, -88, 0.3, 2], [62, -94, 0.3, 2]]) dmIn(x, y, q, 0, () => { const z = TS.sh; TS.sh = "rgba(60,52,130,.3)"; tpKrz(t, x); TS.sh = z; });
@@ -70,7 +70,8 @@ function buOkno() {
 // zygzak błyskawicy z rozgałęzieniami: P – punkty, w – grubość na początku
 const buPiorun = (P, w, G = []) => { const D = (Q, z, c, k) => { for (let i = 1; i < Q.length; i++) ozLinia(c, Math.max(0.8, z * k * (1 - (0.6 * i) / Q.length)), () => { ctx.moveTo(...Q[i - 1]); ctx.lineTo(...Q[i]); }); }; for (const [c, k] of [["rgba(255,226,130,.35)", 3], [BU_Z.d, 1.5], [BU_Z.c, 1.15], ["#FFFDF0", 0.5]]) { ctx.lineJoin = "round"; D(P, w, c, k); G.forEach((g) => D(g, w * 0.55, c, k)); } };
 // 3. Łapacz piorunów: szklana kula z uwięzioną błyskawicą między dwiema cewkami
-function buLapacz() {
+function buLapacz() { const oz = Object.assign({}, OZ); Object.assign(OZ, { rf: "#5F69B8", rfL: "#8F99DC", rfD: "#4B5299", rfDD: "#383D7D" }); buLapaczR(); Object.assign(OZ, oz); }
+function buLapaczR() {
   buSwiatlo(0, -62, 78, 0.6);
   ozWalec(5, 52, 18, 6, OZ.stD, OZ.stDD, OZ.st); ozWalec(-2, 43, 14.6, 6, OZ.st, OZ.stD, OZ.stL);
   // cewki: słup z miodowym drutem, koralowy talerz, złota gałka
@@ -88,31 +89,90 @@ function buLapacz() {
   // iskry przeskakują z cewek na kulę
   buPiorun([[-31, -66], [-27, -72], [-25, -67], [-19, -72]], 2.2); buPiorun([[32, -66], [27, -60], [29, -56], [22, -54]], 2.2);
 }
-// 4. Burzowa chmurka na sznurku podlewa kwiaty w skrzynce
-function buChmurka() {
-  // skrzynka z desek
-  ctx.fillStyle = "#7E5E72"; rr(-36, -11, 74, 17, 3); ctx.fill(); ctx.fillStyle = "#4F4A7E"; ell(0, -11, 35, 6.5);
-  for (const [x, h, k] of [[-27, 15, 0], [-17, 21, 1], [-7, 16, 0], [4, 22, 0], [14, 16, 1], [25, 19, 0]]) { ozLinia(TS.stem[2], 2, () => { ctx.moveTo(x, -9); ctx.quadraticCurveTo(x + 2, -9 - h / 2, x + 1, -9 - h); }); ozLisc(x - 3, -14, 3.6, x); ozLisc(x + 4, -16, 3.2, x + 2); const P = OZ.piw[k]; ctx.fillStyle = P[0]; circ(x + 1.4, -9 - h, 5.6); for (let i = 0; i < 6; i++) { ctx.fillStyle = P[i < 3 ? 1 : 2]; circ(x + 1 + Math.cos(i * 1.047 + 0.4) * 3.6, -10 - h + Math.sin(i * 1.047 + 0.4) * 3.2, 2.5); } ctx.fillStyle = DM.core; circ(x + 1, -10 - h, 1.8); }
-  for (const [y, c] of [[-10, "#E3B08E"], [-2.4, "#D39C7E"]]) { ctx.fillStyle = c; rr(-36, y, 72, 7, 2); ctx.fill(); ctx.fillStyle = "rgba(255,240,220,.6)"; rr(-34, y + 0.8, 68, 1.5, 0.7); ctx.fill(); }
-  for (const x of [-32, 28]) { ctx.fillStyle = "#A87060"; rr(x, -12, 5, 19, 1.5); ctx.fill(); ctx.fillStyle = "#EFC6A6"; rr(x, -12, 2.4, 19, 1.2); ctx.fill(); }
-  // deszczyk
-  for (const [x, y] of [[-21, -47], [-9, -43], [3, -46], [15, -42], [25, -47], [-14, -36], [9, -35], [21, -33], [-25, -36]]) ozLinia("#E4F3FF", 1.7, () => { ctx.moveTo(x, y); ctx.lineTo(x + 1.6 * BU_W, y + 5.6); });
-  // sznurek i słupek
-  ctx.save(); ctx.translate(48, 0); ozWalec(4, 5, 2, 14, OZ.st, OZ.stDD, OZ.stL); ctx.restore();
-  ozLinia("#FFF1DC", 1.5, () => { ctx.moveTo(48, -9); ctx.bezierCurveTo(56, -24, 40, -36, 30, -54); });
-  krChmura(0, -62, 21, KR_BTON);
-  // śpiąca buzia
-  for (const m of [-1, 1]) { ozLinia("#3E427E", 1.7, () => ctx.arc(m * 7.4 - 1, -66, 3, 0.25, Math.PI - 0.25)); ctx.fillStyle = "#F2A9C4"; ell(m * 13 - 1, -61, 3.2, 1.9); }
-  ozLinia("#3E427E", 1.4, () => ctx.arc(-1, -62.6, 2, 0.3, Math.PI - 0.3));
+// 4. Parasol wywinięty przez wiatr, pod nim skulona chmurka
+function buParasol() {
+  dmIn(6, 2, 1, 0.2, () => {
+    ozLinia("#6C4C68", 4, () => { ctx.moveTo(0, 0); ctx.lineTo(0, -62); }); ozLinia("#B79AB2", 1.4, () => { ctx.moveTo(-0.9, 0); ctx.lineTo(-0.9, -62); });
+    // czasza jak kielich: wnętrze z tyłu, kliny z przodu, druty wystają z materiału
+    const n = 7, X = (i) => -44 + (88 * i) / n, Y = (i) => -86 - 5 * Math.sin(i * 2.1) - 9 * Math.abs(i / n - 0.5);
+    ctx.fillStyle = "#8E3B48"; ctx.beginPath(); ctx.moveTo(-44, Y(0)); for (let i = 0; i < n; i++) ctx.quadraticCurveTo((X(i) + X(i + 1)) / 2, -104 + 3 * (i % 2), X(i + 1), Y(i + 1)); ctx.quadraticCurveTo(0, -62, -44, Y(0)); ctx.fill();
+    for (let i = 1; i < n; i++) ozLinia("rgba(255,214,190,.5)", 1.1, () => { ctx.moveTo(X(i) * 0.95, -96); ctx.lineTo(0, -60); });
+    for (let i = 0; i < n; i++) { const a = X(i), b = X(i + 1), c = i % 2 ? ["#E9DCCB", "#FFF9EE"] : ["#D9634B", "#F98F6B"]; ctx.fillStyle = c[i > 3 ? 0 : 1]; ctx.beginPath(); ctx.moveTo(0, -46); ctx.quadraticCurveTo(a * 0.95, -52, a, Y(i)); ctx.quadraticCurveTo((a + b) / 2, (Y(i) + Y(i + 1)) / 2 + 9, b, Y(i + 1)); ctx.quadraticCurveTo(b * 0.95, -52, 0, -46); ctx.fill(); }
+    for (let i = 0; i <= n; i++) { ozLinia("#6C4C68", 1.3, () => { ctx.moveTo(0, -47); ctx.quadraticCurveTo(X(i) * 0.95, -52, X(i) * 1.06, Y(i) - 5); }); ctx.fillStyle = "#FFF3C2"; circ(X(i) * 1.06, Y(i) - 5, 1.7); }
+    ozWalec(-44, 4.4, 1.8, 4, "#F4825F", "#A8484A", "#FBA582");
+    ozLinia("#FFFAF0", 1.4, () => { ctx.moveTo(-32, -82); ctx.quadraticCurveTo(-29, -66, -17, -56); });
+  });
+  // chmurka tuli się do trzonka
+  ctx.fillStyle = TS.sh; ell(-16, 5, 34, 7); krChmura(-20, -9, 18, KR_BTON);
+  for (const m of [-1, 1]) { ozLinia("#3E427E", 1.6, () => ctx.arc(m * 6.4 - 20, -13, 2.7, 0.25, Math.PI - 0.25)); ctx.fillStyle = "#F2A9C4"; ell(m * 11 - 20, -8.6, 2.8, 1.7); }
+  ozLinia("#3E427E", 1.3, () => ctx.arc(-20, -8.4, 1.9, Math.PI + 0.3, -0.3));
 }
-// 5. Drzewo wygięte przez wiatr; v – odmiana
-const BU_KOR = [[["#3FA5A8", "#63C6C1", "#A5E8DD", "#E6FCF6"], ["#E58A55", "#F9B473", "#FFD9A0", "#FFF3D6"]], [[-9, -58, 13], [31, -47, 12], [6, -68, 15], [23, -64, 14], [40, -57, 10], [14, -53, 13]]];
-function buDrzewo(v) {
-  ctx.fillStyle = TS.bark[2]; ctx.beginPath(); ctx.moveTo(-13, 3); ctx.quadraticCurveTo(-5, -2, -8, -20); ctx.bezierCurveTo(-11, -36, 4, -42, 12, -56); ctx.lineTo(19, -52); ctx.bezierCurveTo(10, -36, 1, -33, 2, -18); ctx.quadraticCurveTo(3, -2, 13, 4); ctx.quadraticCurveTo(0, 7, -13, 3); ctx.fill();
-  ctx.fillStyle = TS.bark[1]; ctx.beginPath(); ctx.moveTo(-13, 3); ctx.quadraticCurveTo(-5, -2, -8, -20); ctx.bezierCurveTo(-11, -36, 4, -42, 12, -56); ctx.bezierCurveTo(6, -40, -5, -34, -4, -20); ctx.quadraticCurveTo(-3, -3, -13, 3); ctx.fill();
-  ozLinia(TS.bark[0], 4, () => { ctx.moveTo(-2, -32); ctx.quadraticCurveTo(-8, -42, -8, -54); }); ozLinia(TS.bark[0], 3.4, () => { ctx.moveTo(6, -42); ctx.quadraticCurveTo(18, -44, 28, -48); });
-  for (const [x, y, r] of BU_KOR[1]) ozPuch(x, y, r, BU_KOR[0][v || 0], x);
-  for (const [x, y, a] of [[56, -48, 0.4], [64, -58, -0.3], [72, -44, 0.6]]) { ctx.fillStyle = BU_KOR[0][v || 0][2]; ell(x, y, 3.2, 1.6, a); }
+// 5. Wielkie drzewo wygięte przez wiatr: korona ułożona w pasma jak chorągiew
+const buPasmo = (x, y, l, h, c, sd) => { for (const [k, m, d] of [[0, 1, 0], [1, 0.84, -2], [2, 0.56, -4.4], [3, 0.24, -6.4]]) { ctx.fillStyle = c[k]; for (let i = 0; i < 9; i++) { const u = i / 8, q = h * (0.62 + 0.5 * Math.sin(Math.PI * Math.min(1, u * 1.25 + 0.12))) * (1 - 0.55 * u) * m, X = x + l * u, Y = y - 7 * Math.sin(u * 2.6) + d + 1.8 * Math.sin(i * 2.3 + sd); ell(X, Y, q * 1.25, q * 0.82, -0.1); if (k < 3) for (const a of [-0.55, 0.15, 0.7]) { ctx.save(); ctx.translate(X + q * 0.9, Y + a * q * 0.8); ctx.rotate(a * 0.35); ctx.beginPath(); ctx.moveTo(-4, -2.4); ctx.quadraticCurveTo(5, -2.4, 10 * m + 3, 0.4); ctx.quadraticCurveTo(4, 2.8, -4, 2.4); ctx.fill(); ctx.restore(); } } } };
+function buDrzewo() {
+  const K = ["#2C7D6E", "#4FAE90", "#8AD7B2", "#D2F6DF"], D = ["#1F6260", "#358A7A", "#5DB595", "#97DDB9"];
+  buPasmo(-2, -57, 62, 14, D, 1); buPasmo(14, -36, 44, 9, D, 4);
+  // pień i korzenie
+  for (const [c, o, w] of [[TS.bark[2], 0, 1], [TS.bark[0], -1.6, 0.68], [TS.bark[1], -3, 0.3]]) { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(-8 * w + o - (w > 0.9 ? 9 : 0), 3); ctx.bezierCurveTo(-8 * w + o, -4, -13 * w + o, -16, -11 * w + o, -28); ctx.bezierCurveTo(-9 * w + o, -44, 2, -52, 15, -62); ctx.lineTo(18, -57); ctx.bezierCurveTo(8 * w, -47, 3 * w + o, -38, 4 * w + o, -26); ctx.bezierCurveTo(5 * w + o, -12, 8 * w + o, -4, 10 * w + o + (w > 0.9 ? 10 : 0), 4); ctx.quadraticCurveTo(0, 7, -8 * w + o, 3); ctx.fill(); }
+  for (const P of [[0, -36, 14, -36, 30, -38], [-6, -30, -12, -46, -4, -60], [6, -49, 22, -55, 36, -58]]) { dmLine(P, TS.bark[2], 4.4); dmLine(P.map((v, i) => (i % 2 ? v - 0.8 : v - 0.5)), TS.bark[1], 1.5); }
+  ctx.fillStyle = "#4C3650"; ell(-3, -21, 2.6, 4.2); 
+  buPasmo(-8, -73, 58, 15, K, 2); buPasmo(8, -52, 46, 9, K, 6);
+  for (const [x, y, a] of [[84, -72, 0.3], [96, -58, -0.2], [78, -46, 0.5], [106, -74, 0.1], [92, -40, -0.3]]) { ctx.fillStyle = K[2]; ell(x, y, 3.6, 1.6, a); }
+}
+// 5b. Pień rozłupany piorunem, w szczelinie jeszcze żar
+function buPien() {
+  buSwiatlo(1, -22, 34, 0.7);
+  const pol = (m) => { ctx.moveTo(m * 1.5, 2); ctx.bezierCurveTo(m * 4, -14, m * 3, -22, m * 8, -34); ctx.lineTo(m * 11, -52 - (m > 0 ? 7 : 0)); ctx.lineTo(m * 15, -44); ctx.lineTo(m * 19, -50); ctx.lineTo(m * 20, -34); ctx.bezierCurveTo(m * 17, -20, m * 15, -10, m * 25, 3); ctx.quadraticCurveTo(m * 12, 8, m * 1.5, 5); ctx.closePath(); };
+  dmPoly([[-9, -36], [9, -36], [6, 5], [-6, 5]], "#4C3650"); dmPoly([[-6, -33], [0, -24], [6, -35], [3.4, -8], [3, 4], [-3, 4], [-3, -10]], BU_Z.d); dmPoly([[-3.6, -28], [0, -20], [3.8, -29], [1.8, -8], [1, 2], [-1.6, 2], [-1.6, -10]], BU_Z.l);
+  for (const m of [-1, 1]) { ctx.fillStyle = m < 0 ? "#A9839B" : "#7A5874"; ctx.beginPath(); pol(m); ctx.fill(); ctx.save(); ctx.clip(); for (const [a, c] of [[m < 0 ? -21 : 17, m < 0 ? "#C9A9BC" : "#5C4058"], [m < 0 ? -7 : 5, m < 0 ? "#8A6480" : "#94708C"]]) ozLinia(c, 4.4, () => { ctx.moveTo(a - m * 0, -54); ctx.quadraticCurveTo(a - m * 4, -20, a + m * 2, 8); }); for (const [a, b] of [[12, -36], [10, -22], [13, -9]]) ozLinia("rgba(60,38,66,.5)", 1.1, () => { ctx.moveTo(m * a, b); ctx.quadraticCurveTo(m * (a + 2), b + 5, m * (a - 1), b + 10); }); ctx.restore(); }
+  for (const [x, y, q] of [[4, -66, 3.4], [9, -74, 4.4], [17, -80, 3.6]]) { ctx.fillStyle = "rgba(214,218,240,.7)"; circ(x, y, q); }
+  for (const [x, y] of [[-3, -44], [7, -54], [-8, -56], [3, -39]]) { ctx.fillStyle = BU_Z.c; circ(x, y, 1.2); }
+  dmPoly([[26, 4], [47, -3], [49, 1], [30, 8]], "#6C4C68"); dmPoly([[26, 4], [47, -3], [47.6, -1], [28, 6]], "#A9839B"); // odłamek
+}
+// 5c. Bazaltowe skały: sześciokątne słupy, jasny wierzch, trzy ściany w różnym świetle; część wierzchów porasta trawa
+function buSlup(x, y, h, q, g) {
+  const t = y - h, a = q * 0.52, b = q * 0.36, sd = Math.abs(Math.sin(x * 12.9 + y * 7.3)), C = ["#7B84CE", "#5C65B2", "#414889"];
+  [[-q, 0, -a, b], [-a, b, a, b], [a, b, q, 0]].forEach(([x0, y0, x1, y1], i) => {
+    const G = ctx.createLinearGradient(0, t, 0, y + b); G.addColorStop(0, C[i]); G.addColorStop(1, ["#5E68B4", "#474F98", "#333975"][i]);
+    dmPoly([[x + x0, t + y0], [x + x1, t + y1], [x + x1, y + y1], [x + x0, y + y0]], G);
+    for (let k = 1; k * 17 < h - 4; k++) { const Y = t + k * 17 + 9 * ((sd * (k + 3) * 7 + i * 0.37) % 1); if (Y < y - 4) { ozLinia("rgba(36,38,96,.45)", 1, () => { ctx.moveTo(x + x0 + 1, Y + y0); ctx.lineTo(x + x1 - 1, Y + y1); }); ozLinia("rgba(170,180,240,.4)", 0.8, () => { ctx.moveTo(x + x0 + 1, Y + y0 + 1.3); ctx.lineTo(x + x1 - 1, Y + y1 + 1.3); }); } }
+  });
+  ozLinia("rgba(178,188,246,.75)", 0.9, () => { ctx.moveTo(x - a, t + b); ctx.lineTo(x - a, y + b - 3); });
+  const top = (k, c, d = 0) => dmPoly([[-q, 0], [-a, b], [a, b], [q, 0], [a, -b], [-a, -b]].map(([u, v]) => [x + u * k, t + v * k + d]), c);
+  top(1, "#9FA8E6"); top(0.8, g ? TS.fol[1][2] : "#8D97DA", -0.4);
+  if (g) { top(0.62, TS.fol[2][2], -1); for (const [u, l] of [[-0.55, 5], [-0.1, 6.5], [0.4, 5]]) { ctx.fillStyle = TS.fol[2][1]; ctx.beginPath(); ctx.moveTo(x + u * q - 2.4, t + b * 0.7); ctx.quadraticCurveTo(x + u * q, t + b + l, x + u * q + 2.4, t + b * 0.7); ctx.fill(); } }
+}
+// rzędy słupów: R – [y podstawy, x od, x do], H – profil wysokości [[x, h], …]
+function buSkaly(R, H, q) {
+  const h = (x) => { let i = 0; while (i < H.length - 2 && x > H[i + 1][0]) i++; const [a, b] = H[i], [c, d] = H[i + 1]; return b + (d - b) * Math.max(0, Math.min(1, (x - a) / (c - a))); };
+  R.forEach(([y, x0, x1], j) => { ctx.fillStyle = TS.sh; for (let x = x0; x <= x1; x += q) ell(x + 9, y + 5, q * 1.3, q * 0.5); });
+  R.forEach(([y, x0, x1], j) => { for (const o of [0, 1]) for (let x = x0 + o * 1.52 * q, i = 0; x <= x1; x += 3.04 * q, i++) { const z = Math.abs(Math.sin(x * 3.7 + j * 5.1 + o)) , w = h(x) * (0.72 + 0.42 * z) - j * 4; if (w > 5) buSlup(x, y + o * 0.52 * q, w, q, z > 0.52); } });
+}
+const BU_GORY = [
+  () => buSkaly([[62, -40, 330], [78, -44, 250], [94, -40, 200], [112, -44, 172]], [[-40, 124], [30, 112], [90, 92], [140, 84], [185, 62], [230, 46], [280, 30], [330, 14]], 12.5), // lewa grań
+  () => buSkaly([[56, 636, 1000], [70, 694, 1000], [86, 760, 1000], [106, 812, 1000], [130, 836, 1000]], [[636, 12], [690, 30], [740, 50], [790, 74], [850, 96], [920, 120], [1000, 130]], 12.5), // prawa grań
+  () => buSkaly([[0, -18, 12], [9, -26, 22]], [[-30, 12], [0, 26], [30, 10]], 8.5), // małe echo skał
+];
+function buGory(v) { BU_GORY[v](); }
+// skalne urwisko pod latarnią: słupy z przodu, na nich płaska trawa
+function buUrwisko() {
+  const kr = (x) => 214 - 0.0052 * (x - 888) ** 2; // przedni brzeg
+  ctx.fillStyle = TS.sh; ctx.beginPath(); ctx.ellipse(904, 240, 92, 20, 0.05, 0, 7); ctx.fill();
+  const X = []; for (let x = 834; x <= 1000; x += 14.4) X.push(x); X.sort((a, b) => kr(a) - kr(b)).forEach((x, i) => buSlup(x, kr(x) + 32, 32 + 3 * Math.sin(x * 1.7), 9.6, 0));
+  const L = (c, d, m) => { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(826 + m, 188); for (let x = 826 + m; x <= 1000; x += 7) ctx.lineTo(x, kr(x) + d + 1.8 * Math.sin(x * 0.55)); ctx.lineTo(1000, 146); ctx.bezierCurveTo(930, 134, 850, 140, 826 + m, 188); ctx.fill(); };
+  L(TS.edge[0], 6, 0); L(TS.edge[1], 3.4, 0); L(TS.g, 0, 0); L(TS.laka, -7, 8);
+  for (let x = 834; x < 960; x += 19) { if (Math.abs(x - 884) < 27) continue; ctx.fillStyle = TS.edge[1]; ctx.beginPath(); ctx.moveTo(x - 4, kr(x) + 4); ctx.quadraticCurveTo(x, kr(x) + 15, x + 4, kr(x) + 4); ctx.fill(); }
+}
+// strumyk deszczówki: spada ze skał, biegnie przy brzegu i wpada do kałuży – jeden kształt, barwa po barwie
+function buStrumyk() {
+  buSlup(-16, 190, 104, 14, 1); buSlup(32, 184, 52, 11, 1); buSlup(9, 200, 88, 16, 0); buSlup(-14, 206, 50, 11, 1);
+  const B = () => { ctx.moveTo(10, 202); ctx.bezierCurveTo(12, 236, 44, 250, 38, 282); ctx.bezierCurveTo(33, 312, 28, 326, 58, 352); }, P = (k, d) => { ell(74, 362 + d, 46 * k, 17 * k); ell(104, 368 + d, 32 * k, 12 * k); ell(48, 356 + d, 30 * k, 12 * k); };
+  for (const [c, w, k, d] of [[TS.bed[1], 21, 1.07, 1], [BU_NIEB.dd, 16, 1, 0], [BU_NIEB.c, 12.5, 0.93, 1.2], [BU_NIEB.l, 4.5, 0.62, 2]]) { ozLinia(c, w, B); ctx.fillStyle = c; P(k, d); }
+  const g = ctx.createLinearGradient(0, 112, 0, 206); g.addColorStop(0, "#DDEDFF"); g.addColorStop(0.5, "#8FBAF4"); g.addColorStop(1, "#5C8DDE"); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-1, 118); ctx.lineTo(1, 109); ctx.quadraticCurveTo(9, 105, 17, 109); ctx.lineTo(19, 118); ctx.lineTo(20, 206); ctx.lineTo(0, 206); ctx.fill();
+  for (const [x, a, b, w] of [[4, 118, 160, 1.8], [9, 124, 190, 2.4], [14, 116, 150, 1.6], [5, 172, 200, 2], [15, 164, 198, 1.8]]) ozLinia("rgba(255,255,255,.85)", w, () => { ctx.moveTo(x, a); ctx.lineTo(x, b); });
+  for (const [x, y, q] of [[-2, 206, 5], [5, 210, 6.4], [13, 211, 5.6], [21, 207, 5]]) { ctx.fillStyle = "#FFFFFF"; circ(x, y, q); }
+  for (const [x, y, q] of [[62, 360, 11], [98, 367, 8], [82, 371, 6]]) for (const z of [1, 0.5]) { ctx.strokeStyle = "rgba(255,255,255,.8)"; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.ellipse(x, y, q * z, q * z * 0.38, 0, 0, 6.284); ctx.stroke(); }
+  for (const [x, y, q] of [[24, 250, 6], [52, 268, 5], [22, 300, 5.4], [54, 318, 5], [22, 340, 7], [124, 380, 6.4], [116, 354, 5], [44, 378, 5.4]]) { ctx.fillStyle = TS.sh; ell(x + 2, y + 3, q * 1.2, q * 0.6); buSlup(x, y, q * 0.9, q, 0); }
 }
 // 6. Słój z błyskawicą – latarnia
 function buSloik() {
@@ -131,24 +191,10 @@ function buRekaw() {
   ctx.fillStyle = "#B96C68"; ell(1.4, 0, 2.3, 7.4); ctx.restore();
   ctx.fillStyle = DM.core; circ(0, -53, 3); ctx.fillStyle = DM.coreL; circ(-0.9, -54, 1.2);
 }
-// 8. Kałuża po burzy z papierową łódeczką
-function buKaluza(v) { // v: 1 – sama kałuża z kręgami od deszczu
-  const pl = (k, dy) => { ell(-14, dy, 34 * k, 11 * k); ell(20, 2 + dy, 28 * k, 9.4 * k); ell(2, -4 + dy, 26 * k, 8.6 * k); };
-  ctx.fillStyle = TS.bed[1]; pl(1.09, 0.4); ctx.fillStyle = BU_TUR.dd; pl(1, 0); ctx.fillStyle = BU_TUR.c; pl(0.95, 1.5); ctx.fillStyle = BU_TUR.l; pl(0.7, 2.2);
-  ctx.fillStyle = "rgba(255,255,255,.4)"; for (const [x, y, r] of [[-27, 1, 6], [-20, -1, 8], [-11, 1, 6]]) ell(x, y, r, r * 0.42);
-  for (const [x, y, r] of [[30, 3, 9], [30, 3, 4.5], [-32, 5, 5]]) { ctx.strokeStyle = "rgba(240,248,255,.85)"; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.ellipse(x, y, r, r * 0.38, 0, 0, 6.283); ctx.stroke(); }
-  if (v) return;
-  ctx.fillStyle = "rgba(50,70,150,.3)"; ell(6, 4, 14, 3); dmPoly([[-9, -5], [19, -5], [13, 3.4], [-3, 3.4]], "#D9CBD8"); dmPoly([[-9, -5], [5, -3], [5, 3.4], [-3, 3.4]], "#FFFAF0"); dmPoly([[5, -21], [-4, -4.4], [5, -3]], "#FFFFFF"); dmPoly([[5, -21], [14, -4.4], [5, -3]], "#E6DAE4"); dmPoly([[5, -21], [5, -26], [12, -23.4]], "#F4825F");
-}
-// 9. Niski murek z suchych kamieni; n – ile odcinków po 22
-function buMurek(n) {
-  const x0 = -n * 11; ctx.fillStyle = TS.sh; rr(x0 - 1, 0, n * 22 + 9, 6, 3); ctx.fill();
-  ctx.fillStyle = "#B08E8E"; rr(x0, -17, n * 22 - 5, 19, 3); ctx.fill();
-  for (const [y, o, h] of [[-8, 0, 10.5], [-18, 5, 9.5]]) for (let x = x0 + o * 0.6, i = 0; x < -x0 - 6; i++) { const w = Math.min([21, 15, 24, 18][(i + o) % 4], -x0 - o * 0.6 - x); ctx.fillStyle = "#D9B99C"; rr(x, y, w - 1.2, h, 2.4); ctx.fill(); ctx.fillStyle = ["#FBEBD2", "#F3D9B8", "#FFF6E6"][(i * 2 + o) % 3]; rr(x, y, w - 1.2, h - 2.2, 2.4); ctx.fill(); ctx.fillStyle = "rgba(255,255,255,.65)"; rr(x + 2, y + 1, Math.max(2, w * 0.55), 1.7, 0.8); ctx.fill(); x += w; }
-  dmIn(x0 + 8, -13, 0.36, 0, () => tpKrz(2, 2)); dmIn(-x0 - 16, 2, 0.34, 0, () => tpKrz(1, 4));
-}
-Object.assign(SKY_DECO, { buLatarnia, buOkno, buLapacz, buChmurka, buDrzewo, buSloik, buRekaw, buKaluza, buMurek });
-Object.assign(DM_SH, { buLatarnia: 52, buOkno: 44, buLapacz: 52, buChmurka: 36, buDrzewo: 15, buSloik: 8, buRekaw: 8, buKaluza: 0.01, buMurek: 0.01 });
+// schody na urwisko
+function buSchodki() { krSchody(884, 250, 212, 36, 29, 5); krSlupki(884, 250, 212, 36, 29); }
+Object.assign(SKY_DECO, { buLatarnia, buOkno, buLapacz, buParasol, buDrzewo, buPien, buSloik, buRekaw, buGory, buUrwisko, buStrumyk, buSchodki });
+Object.assign(DM_SH, { buLatarnia: 52, buOkno: 44, buLapacz: 52, buParasol: 10, buDrzewo: 20, buPien: 20, buGory: 0.01, buUrwisko: 0.01, buStrumyk: 0.01, buSchodki: 0.01, buSloik: 8, buRekaw: 8 });
 TP_RUCH.buLatarnia = () => buStrzalka();
 // ---------- ziemia, droga, wiatr ----------
 const BU_WIATR = { fuga: "#3FA5A8", d: "#6CC6C4", c: ["#B4EDE3", "#CDF6EE", "#9FE3DA", "#BFF1E8"] };
@@ -158,7 +204,7 @@ TP_WLASNE.burzaM = {
   ziemia: () => { ctx.save(); tpRim(0, 0); ctx.clip(); const z = ctx.createLinearGradient(0, 0, 0, 260); z.addColorStop(0, `rgba(${TS.cien},.4)`); z.addColorStop(1, `rgba(${TS.cien},0)`); ctx.fillStyle = z; ctx.fillRect(-80, 0, 1120, 260);
     for (const L of TP.laki) weLaka(L, 1, TS.laka);
     // cienie płynących chmur
-    ctx.fillStyle = `rgba(${TS.cien},.12)`; for (const [x, y, q] of [[250, 60, 44], [640, 210, 40], [420, 500, 46], [70, 330, 48], [900, 330, 40]]) { ctx.beginPath(); for (const [a, b, c] of [[-1.5, 0.1, 0.5], [-0.8, -0.1, 0.72], [0, -0.2, 0.9], [0.85, -0.05, 0.7], [1.5, 0.14, 0.46]]) { ctx.moveTo(x + a * q + c * q, y + b * q * 0.5); ctx.ellipse(x + a * q, y + b * q * 0.5, c * q, c * q * 0.5, 0, 0, 6.284); } ctx.fill(); } ctx.strokeStyle = TS.rim; ctx.lineWidth = 5; tpRim(0, 0); ctx.stroke(); ctx.restore(); },
+    ctx.fillStyle = `rgba(${TS.cien},.12)`; for (const [x, y, q] of [[250, 60, 44], [640, 210, 40], [420, 500, 46], [900, 330, 36]]) { ctx.beginPath(); for (const [a, b, c] of [[-1.5, 0.1, 0.5], [-0.8, -0.1, 0.72], [0, -0.2, 0.9], [0.85, -0.05, 0.7], [1.5, 0.14, 0.46]]) { ctx.moveTo(x + a * q + c * q, y + b * q * 0.5); ctx.ellipse(x + a * q, y + b * q * 0.5, c * q, c * q * 0.5, 0, 0, 6.284); } ctx.fill(); } ctx.strokeStyle = TS.rim; ctx.lineWidth = 5; tpRim(0, 0); ctx.stroke(); ctx.restore(); },
   droga: (S) => {
     for (const run of skyRuns(S, (s) => s.br)) { const q = run.length; tpPlac(run.reduce((a, s) => a + s.x, 0) / q, run.reduce((a, s) => a + s.y, 0) / q, 33, TP_KOST.roz, 1); }
     for (const run of skyRuns(S, (s) => s.k === "w")) {
@@ -166,12 +212,18 @@ TP_WLASNE.burzaM = {
     }
   },
 };
-// znaki na płytach: strzałki i zawijasy zawsze w stronę wiatru (nie drogi)
+// znaki na płytach: białe smugi z zawijasem zawsze w stronę wiatru; strzałki zostają tylko dla kierunku drogi
 function buWiatrNaDrodze() {
   for (const run of skyRuns(skyRoad(), (s) => s.k === "w")) {
     const n = run.length - 1, x0 = Math.min(run[0].x, run[n].x), x1 = Math.max(run[0].x, run[n].x), y = run[0].y;
-    for (const u of x1 - x0 > 170 ? [0.2, 0.5, 0.8] : [0.18, 0.82]) for (const [c, d] of [[BU_TUR.dd, 1.6], ["#FFFFFF", 0]]) for (const o of [-6, 5]) ozLinia(c, 4, () => { const x = x0 + (x1 - x0) * u + o * BU_W; ctx.moveTo(x - 4 * BU_W, y - 8 + d); ctx.lineTo(x + 4 * BU_W, y + d); ctx.lineTo(x - 4 * BU_W, y + 8 + d); });
-    for (const [u, o] of x1 - x0 > 170 ? [[0.35, -10], [0.65, 11]] : [[0.5, -8], [0.5, 12]]) { buZaw(x0 + (x1 - x0) * u, y + o + 3, 0.26, BU_TUR.dd, 5.4); buZaw(x0 + (x1 - x0) * u, y + o + 2.2, 0.26, "#F4FCFF", 5); }
+    ctx.save(); ctx.beginPath(); ctx.rect(x0 + 7, y - TP.w / 2, x1 - x0 - 14, TP.w); ctx.clip();
+    // smuga: cienki ogon, szeroka głowa zakończona zawijasem
+    const dl = x1 - x0 > 170 ? [[0.36, -10, 62, 1], [0.86, -7, 66, 1], [0.62, 8, 74, -1], [0.17, 11, 34, -1]] : [[0.5, -9, 46, 1], [0.9, 8, 62, -1]];
+    for (const [u, o, l, m] of dl) for (const [c, d] of [["rgba(62,96,176,.55)", 1.7], ["#FFFFFF", 0]]) {
+      const hx = BU_W > 0 ? x0 + (x1 - x0) * u : x1 - (x1 - x0) * u, Y = y + o + d, W = BU_W; ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(hx - l * W, Y); ctx.quadraticCurveTo(hx - l * 0.4 * W, Y - 2.6, hx, Y - 1.5); ctx.lineTo(hx, Y + 1.5); ctx.quadraticCurveTo(hx - l * 0.4 * W, Y + 1.4, hx - l * W, Y); ctx.fill();
+      ozLinia(c, 3, () => { ctx.moveTo(hx, Y); ctx.bezierCurveTo(hx + 9 * W, Y, hx + 10 * W, Y - 9 * m, hx + 3 * W, Y - 9 * m); ctx.bezierCurveTo(hx - 1.5 * W, Y - 9 * m, hx - 1 * W, Y - 4 * m, hx + 2.4 * W, Y - 4.6 * m); });
+    }
+    ctx.restore();
   }
 }
 // ---------- nowa brama i Okruch Serca (propozycja dla wszystkich map krainy) ----------
@@ -179,7 +231,7 @@ function buWiatrNaDrodze() {
 const buZwoj = (x, y, s, m) => { ctx.save(); ctx.translate(x, y); ctx.scale(m * s, s); for (const [c, w, d] of [[OZ_ROZ.stDD, 7, 0.8], [BU_TUR.d, 5.8, 0], [BU_TUR.l, 2, -1.2]]) ozLinia(c, w, () => { ctx.moveTo(0, 2 + d); ctx.bezierCurveTo(-1, -10 + d, 6, -18 + d, 14, -17 + d); ctx.bezierCurveTo(22, -16 + d, 22, -5 + d, 14, -5.4 + d); ctx.bezierCurveTo(9, -6 + d, 10, -12 + d, 14, -11 + d); }); ctx.restore(); };
 const buKrople = (x, y, r, c) => { for (const [a, b, q] of [[-1.5, 0.2, 0.45], [-0.7, -0.05, 0.62], [0.15, -0.25, 0.72], [0.95, 0, 0.58], [1.6, 0.25, 0.4]]) { ctx.fillStyle = c; circ(x + a * r, y + b * r, q * r); } };
 // Brama: rozdarcie w chmurach między dwoma kamiennymi łukami; z wiru wychodzą stwory, które ciągnie blask okrucha
-function buBrama(x, y) { dmIn(x, y + 12, 1, 0, () => {
+function buBrama(x, y) { dmIn(x, y + 13, 1.26, 0, () => {
   ctx.fillStyle = "rgba(38,44,112,.27)"; ell(8, 3, 42, 9);
   const otw = () => { ctx.moveTo(-20, 0); ctx.lineTo(-20, -36); ctx.bezierCurveTo(-20, -62, 20, -62, 20, -36); ctx.lineTo(20, 0); ctx.closePath(); };
   ctx.save(); ctx.beginPath(); otw(); ctx.clip();
@@ -215,7 +267,7 @@ function buOkruch(hp) {
   ozLinia("rgba(255,255,255,.95)", 1.2, () => { ctx.moveTo(-18, -39); ctx.lineTo(-16, -48.4); ctx.lineTo(-9, -52.6); ctx.lineTo(-2, -49.4); });
   ozLinia("#FFD9F0", 1.3, () => O.slice(6).forEach((p, i) => (i ? ctx.lineTo(...p) : ctx.moveTo(...p)))); // świecący brzeg pęknięcia
 }
-function buBaza(x, y, ile) { dmIn(x, y + 10, 1, 0, () => {
+function buBaza(x, y, ile) { dmIn(x, y + 13, 1.32, 0, () => {
   ctx.fillStyle = "rgba(38,44,112,.27)"; ell(9, 5, 46, 12);
   const g = ctx.createRadialGradient(0, -36, 4, 0, -36, 48); g.addColorStop(0, "rgba(236,250,255,.95)"); g.addColorStop(0.5, "rgba(206,232,255,.5)"); g.addColorStop(1, "rgba(206,232,255,0)"); 
   ozWalec(5, 39, 13, 6, OZ_ROZ.stD, OZ_ROZ.stDD, OZ_ROZ.st); ozWalec(-2, 31, 10.4, 6, OZ_ROZ.st, OZ_ROZ.stD, OZ_ROZ.stL);
@@ -238,11 +290,10 @@ function buBaza(x, y, ile) { dmIn(x, y + 10, 1, 0, () => {
 function buDeszcz() { for (let i = 1; i < 420; i++) { const x = ((i * 0.7548777) % 1) * 960, y = 16 + ((i * 0.5698403) % 1) * 506, brzeg = x < 170 || x > 790 || y < 80 || y > 484; if (!brzeg || !tpFree(x, y) || !tpFree(x - 4 * BU_W, y - 14)) continue; ozLinia(i % 3 ? "rgba(236,246,255,.62)" : "rgba(255,255,255,.85)", i % 3 ? 1.1 : 1.5, () => { ctx.moveTo(x - 4.4 * BU_W, y - 13); ctx.lineTo(x, y); }); } }
 // czarne chmury nad całym górnym brzegiem i pioruny
 function buBurza() {
-  for (const [x, y, q] of [[30, -26, 34], [190, -34, 30], [536, -34, 32], [700, -34, 28]]) krChmura(x, y, q, KR_BTON);
-  buPiorun([[522, -14], [511, 8], [526, 13], [512, 36], [522, 40], [512, 66]], 5, [[[526, 13], [540, 26], [536, 38]]]);
-  buSwiatlo(512, 66, 20, 0.8);
-  buPiorun([[816, -6], [834, 11], [831, 19], [855, 21], [854, 30], [881, 36]], 5, [[[831, 19], [822, 31], [824, 42]]]); buSwiatlo(884, 38, 34, 0.9);
-  krChmura(812, -26, 30, KR_BTON); krChmura(922, -18, 42, KR_BTON);
+  krZwiewna(0.34, () => { ctx.fillStyle = "#C9D0F4"; for (const [x, y, q] of [[60, 22, 30], [190, 12, 22], [800, 12, 24], [960, 30, 22]]) krOblok(x, y, q); }); // strzępy chmur na szczytach
+  for (const [x, y, q] of [[20, -28, 36], [150, -34, 30], [330, -36, 28], [600, -34, 32], [752, -36, 32], [990, -30, 34]]) krChmura(x, y, q, KR_BTON);
+  buPiorun([[612, -14], [594, 6], [612, 12], [590, 32], [603, 36], [586, 62]], 6.5, [[[612, 12], [630, 26], [625, 40]], [[594, 6], [576, 15], [572, 28]]]); buSwiatlo(586, 62, 30, 0.9);
+  buPiorun([[790, -18], [818, -8], [812, 3], [848, -6], [845, 6], [882, 0]], 6, [[[812, 3], [800, 13], [805, 24]]]); buSwiatlo(884, 0, 26, 0.95);
 }
 // ---------- kolor ziemi: warianty (niebieska ziemia odrzucona 24.12.2026: „mapa zbyt zlewa się z tłem”) ----------
 const BU_NIEB = { dd: "#3E68BC", d: "#5284D8", c: "#7DAEF0", l: "#BCD9FC", ll: "#E6F2FF" }, BU_TUR0 = Object.assign({}, BU_TUR),
@@ -262,62 +313,57 @@ function buWariant(n) {
   const w = BU_WAR[n], st = TP_ST.burzaM, [a, b, c] = w.pad || ["#E0588F", "#A33468", "#F7A9C6"];
   Object.assign(st, w, { pal: Object.assign({}, st.pal, { pad: a, padD: b, padIn: c }) });
   Object.assign(BU_TUR, w.akc); Object.assign(BU_WIATR, w.plyty); 
-  Object.assign(BU_KOR[0][0], [w.akc.d, w.akc.c, w.akc.l, w.akc.ll]);
 }
 buWariant("zielen");
 // ---------- układ ----------
 const TP_BU = {
   rim: TP_M1.rim, kryte: [0, 100, 960, 505], w: 42, zycie: [],
   bed: [
-    [[0, 30, 84], [60, 12, 62], [130, 2, 40], [-4, 120, 66]],
-    [[968, 30, 84], [905, 8, 60], [842, 4, 38], [985, 130, 60]],
-    [[-10, 430, 56], [-10, 510, 74], [60, 540, 50], [130, 548, 34]],
-    [[985, 520, 70], [920, 542, 44], [985, 470, 30]],
+    [[-10, 440, 56], [-10, 510, 74], [60, 540, 50]],
+    [[985, 520, 70], [920, 545, 40]],
   ],
   laki: [
-    [[60, 176, 56], [110, 178, 48], [16, 190, 44], [86, 140, 60]], // skalne okno
-    [[884, 204, 46], [928, 194, 46], [846, 214, 20], [962, 220, 28]], // latarnia
-    [[84, 500, 60], [36, 486, 50], [128, 514, 38]], // łapacz
-    [[872, 522, 46], [920, 524, 40], [826, 530, 26]], // chmurka
-    [[452, 80, 20], [474, 80, 15], [428, 82, 14]], [[250, 58, 16], [269, 58, 12], [230, 60, 12]], // drzewa
-    [[636, 288, 30], [672, 290, 22], [602, 290, 20]], // kałuża
-    [[300, 526, 26], [340, 530, 24], [262, 530, 20]], [[716, 528, 24], [750, 532, 18], [686, 532, 18]], // murki
+    [[64, 180, 50], [112, 184, 42], [20, 190, 40], [92, 150, 56]], // skalne okno
+    [[80, 504, 56], [36, 490, 46], [130, 516, 40], [170, 522, 28]], // łapacz piorunów i pień
+    [[880, 526, 42], [924, 526, 40], [838, 532, 24]], // parasol
+    [[462, 92, 26], [490, 90, 18], [434, 94, 16]], // drzewo
+    [[634, 292, 26], [660, 294, 18], [608, 295, 16]], // małe skałki
   ],
   big: [
-    // 1. prawa góra: Burzowa latarnia – bohaterka mapy
-    ["krz", 962, 60, 1.7, 0], ["krz", 806, 48, 0.8, 1], ["krz", 966, 128, 1.4, 0], ["krz", 848, 178, 0.6, 0], ["krz", 960, 186, 1, 0],
-    ["buLatarnia", 884, 216, 0.96], ["krz", 960, 226, 0.7, 1], ["krz", 842, 230, 0.5, 2], ["ozPiwonie", 924, 236, 1, 0], ["krz", 966, 238, 0.65, 2],
-    // 2. lewa góra: skalne okno z dzwonkami
-    ["krz", 2, 70, 1.7, 0], ["krz", 66, 44, 1.4, 0], ["krz", 132, 40, 0.9, 1], ["krz", 2, 140, 1.4, 0], ["krz", 88, 160, 0.7, 1], ["buOkno", 84, 178, 0.98], ["krz", 12, 194, 0.9, 1], ["ozPiwonie", 40, 200, 0.95, 1], ["krz", 138, 192, 0.5, 2],
-    // 3. lewy dół: łapacz piorunów
-    ["krz", 0, 430, 1.3, 0], ["krz", 0, 484, 1.4, 0], ["krz", 126, 492, 0.75, 0], ["buLapacz", 80, 506, 0.98], ["krz", 24, 524, 1, 1], ["ozPiwonie", 54, 530, 1.1, 0], ["krz", 128, 530, 0.75, 2], ["krz", 172, 537, 0.5, 2],
-    // 4. prawy dół: chmurka na sznurku
-    ["krz", 966, 500, 1.1, 0], ["buChmurka", 904, 526, 0.84], ["krz", 964, 534, 0.9, 1], ["krz", 862, 534, 0.5, 2],
-    // 5. górny brzeg: dwa różne drzewa wygięte w jedną stronę
-    ["krz", 196, 42, 0.5, 1], ["buDrzewo", 246, 60, 0.84, 1], ["krz", 224, 64, 0.36, 2], ["krz", 352, 44, 0.55, 1], ["krz", 388, 46, 0.4, 2], ["buDrzewo", 446, 88, 1.12, 0], ["krz", 422, 92, 0.42, 2], ["krz", 612, 44, 0.6, 1], ["krz", 650, 46, 0.4, 2], ["krz", 742, 46, 0.55, 1],
-    // 6. duża kałuża z łódeczką w prawej pętli; dolny brzeg: mała kałuża, po bokach murki
-    ["krz", 254, 532, 0.6, 1], ["buMurek", 310, 534, 1, 4], ["krz", 366, 537, 0.42, 2],
-    ["buKaluza", 636, 286, 0.95, 0], ["krz", 682, 296, 0.34, 2], ["buKaluza", 540, 512, 0.62, 1], ["buKaluza", 126, 372, 0.5, 1], ["buKaluza", 912, 312, 0.6, 1], ["krz", 590, 530, 0.4, 2],
-    ["buMurek", 716, 536, 1, 3], ["krz", 758, 537, 0.5, 1],
-    // rękawy przy płytach wiatru
-    ["buRekaw", 706, 84, 0.92], ["buRekaw", 556, 318, 0.86], ["buRekaw", 626, 434, 0.92],
-    // słoje parami: przy bramie i przy bazie
-    ["buSloik", 860, 388, 0.95], ["buSloik", 838, 502, 0.95], ["buSloik", 384, 264, 0.8], ["buSloik", 384, 362, 0.8],
+    // 1. góra: dwie skalne granie, między nimi przełęcz z widokiem na burzę
+    ["buGory", 0, 0, 1, 0], ["buGory", 0, 0, 1, 1],
+    // 2. prawa góra: Burzowa latarnia na urwisku – bohaterka mapy
+    ["buUrwisko", 0, 0, 1], ["krz", 960, 172, 0.8, 0], ["krz", 838, 186, 0.45, 1], ["buLatarnia", 884, 198, 1.1], ["krz", 948, 214, 0.62, 1], ["ozPiwonie", 926, 219, 0.85, 1], ["krz", 842, 211, 0.36, 2], ["buSchodki", 0, 0, 1],
+    ["krz", 842, 250, 0.5, 1], ["krz", 934, 256, 0.66, 0], ["krz", 962, 262, 0.7, 2], ["krz", 914, 262, 0.36, 2],
+    // 3. lewa góra: skalne okno z dzwonkami, z boku strumyk deszczówki spływa do kałuży
+    ["krz", 160, 124, 0.5, 1], ["krz", 92, 160, 0.66, 0], ["buOkno", 94, 186, 1], ["buStrumyk", 0, 0, 1], ["krz", 40, 206, 0.6, 1], ["ozPiwonie", 54, 212, 0.85, 0], ["krz", 146, 198, 0.46, 2], ["krz", 118, 392, 0.4, 2], ["krz", 14, 376, 0.7, 1],
+    // 4. lewy dół: łapacz piorunów i rozłupany pień
+    ["krz", 0, 434, 1.2, 0], ["krz", 0, 486, 1.4, 0], ["buLapacz", 78, 506, 1.04], ["krz", 22, 524, 1, 1], ["krz", 54, 533, 0.55, 2], ["buPien", 164, 520, 0.92], ["krz", 122, 533, 0.5, 2], ["krz", 206, 535, 0.5, 1],
+    // 5. prawy dół: wywinięty parasol z chmurką
+    ["krz", 970, 506, 1.1, 0], ["buParasol", 890, 531, 0.7], ["krz", 956, 534, 0.8, 1], ["krz", 838, 535, 0.46, 2],
+    // 6. przełęcz: wielkie drzewo wygięte przez wiatr
+    ["krz", 366, 52, 0.55, 0], ["krz", 398, 56, 0.4, 1], ["buDrzewo", 456, 96, 1.3], ["krz", 432, 101, 0.4, 2], ["krz", 600, 50, 0.5, 0], ["krz", 628, 54, 0.38, 1],
+    // 7. środek: małe echo skał; dół: niska zieleń
+    ["buGory", 632, 288, 1, 2], ["krz", 660, 300, 0.34, 2],
+    ["krz", 330, 534, 0.7, 0], ["krz", 368, 537, 0.45, 2], ["buGory", 556, 520, 0.8, 2], ["krz", 584, 534, 0.42, 1], ["krz", 760, 536, 0.5, 1],
+    // rękawy przy płytach wiatru, słoje przy bazie
+    ["buRekaw", 706, 84, 0.92], ["buRekaw", 556, 318, 0.86], ["buRekaw", 700, 536, 0.9],
+    ["buSloik", 394, 250, 0.74], ["buSloik", 402, 366, 0.8],
   ],
-  small: [[636, 176, 9, 1], [446, 520, 7, 1], [320, 408, 7, 1]],
-  stones: [[60, 340, 0.9]],
+  small: [[640, 178, 7, 1], [450, 520, 7, 1], [330, 410, 7, 1]],
+  stones: [],
 };
 // Tor C „Wstęga” (wybrany przez użytkowniczkę 24.12.2026): lewa pętla, skrzyżowanie, prawa pętla, skrzyżowanie, baza w środku lewej pętli. Płyty wiatru „w”.
 const buTrasa = () => {
-  const L = (p, s) => skyLuki(p, s), A = [[930, 420], [850, 420, ""]];
+  const L = (p, s) => skyLuki(p, s), A = [[914, 420], [850, 420, ""]];
   A.push(...L([850, 420], [[806, 420, 800, 458, 750, 458]]), [690, 458, ""], [460, 458, "w"], [330, 458, ""]);
   A.push(...L([330, 458], [[232, 458, 180, 390, 180, 285], [180, 170, 230, 104, 320, 104], [440, 104, 430, 345, 570, 345]]), [690, 345, "w"]);
   A.push(...L([690, 345], [[830, 345, 830, 112, 690, 112]]), [570, 112, "w"], ...L([570, 112], [[470, 112, 470, 290, 370, 290]]), [330, 290, ""]);
   return A;
 };
 TD_LEVELS.push(Object.assign({}, TD_LEVELS[0], {
-  id: "burza3", name: "Burzowa przełęcz", A: buTrasa(), gate: [930, 420], base: [330, 290], mouse: [272, 296],
-  pads: [[110, 290], [260, 190], [350, 180], [262, 376], [444, 402], [570, 402], [696, 402], [792, 372], [580, 226], [692, 226], [838, 304]],
+  id: "burza3", name: "Burzowa przełęcz", A: buTrasa(), gate: [914, 420], base: [330, 290], mouse: [250, 302],
+  pads: [[112, 292], [252, 200], [352, 166], [262, 380], [444, 402], [570, 402], [696, 402], [792, 372], [580, 226], [692, 226], [836, 306]],
   sky: { top: 1, ramka: [[1010, 160, 110, 0.6], [-40, 150, 90, 0.65], [-30, 480, 80, 0.7]], deco: [], tp: TP_BU, styl: "burzaM", pal: {}, isles: [], small: [] },
 }));
 // ramka krainy: u góry chmury ciemnieją jak przed burzą, po bokach i na dole zostają jasne
