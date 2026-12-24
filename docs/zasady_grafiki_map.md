@@ -87,6 +87,7 @@ Budynek musi wyglądać na budynek (drzwi wyższe od stwora), kwiat na kwiat. Oz
 ## 6a. Różnorodność (24.12.2026, słowa użytkowniczki: „nie chcę, żeby zawsze wszystko było takie samo”)
 - Ozdoby mają być dobrze zrobione, skomplikowane, dopracowane i proporcjonalne (rozmiary – punkt 3, budowa – punkt 6).
 - Nowa mapa nie powtarza ozdób z poprzednich bez zmian. Wspólne rzeczy (kaskada, drzewo, płotek, latarenki, krzewy) dostają na niej własną wersję pasującą do tematu.
+- Wodospad na drodze mają mapy 1 i 2; z mapy 3 został usunięty jako powtarzalny (24.12.2026, użytkowniczka). Na nowej mapie nie dawaj go z przyzwyczajenia.
 - Na jednej mapie też nic nie jest wszędzie takie samo: woda w różnych miejscach ma inny kolor i charakter, a powtarzane postacie różnią się barwą, pozą i wielkością.
 - Paleta: **ziemia, trawa i krzewy na mapie są zawsze w jednym kolorze** (decyzja użytkowniczki; miętowe łąki na lawendzie odrzucone: „za dużo się dzieje”). Różne kolory mają tylko elementy ozdobne: budowle, zwierzęta, drzewka, kwiaty, woda.
 - Bez zmian zostaje to, co gracz musi rozpoznać: kremowa droga, kształt kręgów i znaczenie nawierzchni (punkt 8).

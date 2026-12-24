@@ -1,5 +1,5 @@
-// 30c_welna_droga.js — Little Bean Defense, mapa 3 „Wełniana Dolina”: ziemia ze strumykiem, kaskada z wodnych wstążek i nowe odcinki drogi (senne kafelki, dywanik z włóczki).
-// Podłączone przez TP_WLASNE.hala (28q): ziemia, droga, kaskada, woda (ruch wody – 30d).
+// 30c_welna_droga.js — Little Bean Defense, mapa 3 „Wełniana Dolina”: ziemia ze strumykiem i źródełkiem oraz nowe odcinki drogi (senne kafelki, dywanik z włóczki).
+// Podłączone przez TP_WLASNE.hala (28q): ziemia, droga, źródełko (w miejscu „kaskada”), woda (ruch wody – 30d).
 TP_ST.hala = TP_ST.lawenda; // barwy ziemi, roślin i kręgów: lawenda z 28q
 const weLaka = (L, k, c) => {
   ctx.fillStyle = c;
@@ -57,7 +57,7 @@ function weZiemia() {
   tpRim(0, 0);
   ctx.stroke();
   ctx.lineCap = "butt";
-  // strumyk z rozlewiska kaskady do brzegu
+  // strumyk ze źródełka do brzegu
   for (const q of WE_STRUMYK) weStrumyk(...q);
   for (const [x, y, w, h] of [
     [64, 315, 7, 4.6],
@@ -68,127 +68,56 @@ function weZiemia() {
     dmPebble(x, y, w, h);
   ctx.restore();
 }
-const WE_WODA = [
-  ["#3E98CF", "#7FD0EE"],
-  ["#58B4E0", "#A2E1F5"],
-  ["#4AA6D8", "#86D4F0"],
-  ["#6CC4E8", "#B8EAF8"],
-  ["#4AA6D8", "#8AD6F1"],
-  ["#58B4E0", "#9ADDF4"],
-  ["#3A92CA", "#78CBEC"],
-];
-// kaskada z wodnych wstążek (zamiast tpKaskada, 28t)
-function weKaskada(S) {
-  const run = S.filter((q) => q.k === "b" && q.y > TP.kask[0] && q.y < TP.kask[1]),
-    n = run.length - 1,
-    [, , px, py] = TP.kask,
-    W = 25,
-    bw = (2 * W) / 7;
-  // ujście: woda z ostatniego stopnia skręca w lewo do rozlewiska i dalej w strumyk
-  const uj = (c, e) => {
-    ctx.fillStyle = c;
-    ctx.beginPath();
-    ctx.moveTo(196 + e, 232);
-    ctx.lineTo(px - 8, py - 16 - e);
-    ctx.lineTo(px - 10, py + 16 + e);
-    ctx.quadraticCurveTo(186, py + 22 + e, 206 + e, py + 8);
-    ctx.closePath();
-    ctx.fill();
-  };
-  // rozlewisko i strumyk rysowane razem, barwa po barwie – dzięki temu brzeg jednego nie przecina wody drugiego
-  const wart = (i) => {
+// Źródełko przy drodze: okrągłe oczko, z którego wypływa strumyk (dawniej była tu kaskada; usunięta 24.12.2026, bo wodospad mają już mapy 1 i 2).
+// Oczko i początek strumyka rysowane razem, barwa po barwie – dzięki temu brzeg jednego nie przecina wody drugiego.
+const WE_ZRODLO = [132, 262];
+function weZrodlo() {
+  const [px, py] = WE_ZRODLO;
+  [
+    [31, 21.5, 1],
+    [25, 16, 0],
+    [23, 13.6, 1.6],
+  ].forEach(([rx, ry, o], i) => {
+    ctx.fillStyle = WE_STRUMYK[i][1];
+    ell(px, py + o, rx, ry);
     ctx.save();
     ctx.beginPath();
-    ctx.rect(70, 200, 300, 150); // tylko okolica połączenia; dalszy strumyk jest w weZiemia
+    ctx.rect(70, 200, 100, 150); // tylko okolica połączenia; dalszy strumyk jest w weZiemia
     ctx.clip();
     weStrumyk(...WE_STRUMYK[i]);
     ctx.restore();
-  };
-  ctx.fillStyle = "#907DCF";
-  ell(px, py, 35, 23);
-  ell(px + 16, py + 6, 27, 20);
-  wart(0);
-  uj("#3C95CC", 0);
-  ell(px, py, 28, 17);
-  ell(px + 18, py + 6, 24, 14);
-  wart(1);
-  uj("#69C6EA", -2);
-  ell(px, py + 2, 26, 14.5);
-  ell(px + 18, py + 7, 22, 12);
-  wart(2);
-  wart(3);
-  ctx.fillStyle = "#A2E1F5";
-  ctx.beginPath();
-  ctx.moveTo(182, py - 4);
-  ctx.bezierCurveTo(162, py + 9, 150, py + 11, 118, py + 7);
-  ctx.bezierCurveTo(146, py + 2, 160, py - 1, 178, py - 13);
-  ctx.fill();
-  // wstęgi: poziomy wody jasne, ścianki stopni w pełnej barwie
-  const at = (i) => run[Math.max(0, Math.min(n, Math.round(i)))];
-  WE_WODA.forEach(([c, l], b) => {
-    ctx.fillStyle = l;
-    ctx.beginPath();
-    for (let i = 0; i <= n; i++) ctx.lineTo(run[i].x - W + b * bw - 0.3, run[i].y);
-    for (let i = n; i >= 0; i--) ctx.lineTo(run[i].x - W + (b + 1) * bw + 0.3, run[i].y);
-    ctx.fill();
   });
-  for (const [u, h] of TP_STOP) {
-    const q = at(n * u);
-    WE_WODA.forEach(([c, l], b) => {
-      const x = q.x - W + b * bw,
-        d = 3 * Math.sin(((b + 0.5) / 7) * Math.PI);
-      ctx.fillStyle = c;
-      rr(x - 0.2, q.y + d - 1, bw + 0.4, h + 3, 1.5);
-      ctx.fill();
-      ctx.fillStyle = l;
-      rr(x + 1.4, q.y + d + 1, 2.2, h * (0.55 + 0.3 * (b % 2)), 1);
-      ctx.fill();
-    });
-    ozLinia("#FFFFFF", 2, () => {
-      ctx.moveTo(q.x - W + 1, q.y);
-      ctx.quadraticCurveTo(q.x, q.y + 5, q.x + W - 1, q.y);
-    });
-    for (const [c, d] of [
-      ["#C9EAF8", 2],
-      ["#FFFFFF", 0],
-    ]) {
-      ctx.fillStyle = c;
-      for (const [a, b, r] of [
-        [-21, 0, 3.4],
-        [-14, 1.8, 4.4],
-        [-7, 2.8, 3.4],
-        [0, 3.2, 4.6],
-        [7, 2.8, 3.6],
-        [14, 1.8, 4.4],
-        [21, 0, 3.4],
-      ])
-        circ(q.x + a, q.y + h + b + d, r * 0.86);
-    }
-    // zamiast skałek: obłoczki po bokach
-    for (const m of [-1, 1]) weObloczek(q.x + m * (W + 6), q.y + h * 0.7, 0.42, ["#B9A6E2", "#E6DDFB", "#FFFFFF"]);
-  }
+  // jasny nurt: zaczyna się zaokrągloną plamą w oczku i wpływa w strumyk
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(70, 200, 66, 150);
+  ctx.clip();
+  weStrumyk(...WE_STRUMYK[3]);
+  ctx.restore();
+  ctx.fillStyle = WE_STRUMYK[3][1];
+  ell(px + 4, py + 6.1, 11, 4.6);
+  // kamyki na brzegu, z jednej strony większe
   for (const [a, b, q] of [
-    [-29, 2, 5],
-    [-22, 12, 4],
-    [-10, -15, 4.6],
-    [-24, -14, 5],
-    [-42, 18, 6],
-    [-56, 4, 5],
-  ]) {
+    [-20, -16, 5],
+    [-7, -19, 4.2],
+    [27, -7, 5.4],
+    [30, 4, 4],
+    [20, 16, 6],
+    [-28, 18, 6],
+    [-42, 4, 5],
+  ])
     dmPebble(px + a, py + b, q, q * 0.78);
-  }
-  for (const [x, y, q, f] of [
-    [px - 10, py + 1, 6.4, 1],
-    [px + 3, py + 10, 4.8, 0],
+  // liście wodne, jeden z kwiatkiem
+  for (const [x, y, q, k] of [
+    [px + 10, py - 5, 6, 1],
+    [px - 6, py - 6, 4.2, 0],
   ]) {
     ctx.fillStyle = "#6A5CB8";
     ell(x, y + 1, q, q * 0.62);
     ctx.fillStyle = "#9A8ADB";
     ell(x, y, q * 0.9, q * 0.55);
-    if (f) weKwiat(x + 1, y - 2, 3.2);
+    if (k) weKwiat(x + 1, y - 2, 3.2);
   }
-  tpProg({ x: run[0].x, y: run[0].y - 3, ang: Math.PI / 2 }, TP_KOST.woda);
-  tpProg({ x: run[n].x, y: run[n].y + 6, ang: Math.PI / 2 }, TP_KOST.woda);
 }
 const WE_SEN = { fuga: "#5A5BB0", d: "#6C6DC2", c: ["#8F92DE", "#9DA1E8", "#8388D4", "#979AE3"] };
 const weGwiazdka = (x, y, r, c) => {

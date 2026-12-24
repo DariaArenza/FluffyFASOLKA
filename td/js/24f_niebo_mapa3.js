@@ -3,7 +3,6 @@
 // Rysunki: 30 (owce), 30b (domek), 30f (owczarnia), 30e (ozdoby), 30c (ziemia, woda, droga), 30d (ruch). Opis pól układu – w 24d (TP_M2); tu dochodzą: laki, sen, dywan.
 const TP_M3 = {
   rim: [[-70, 330], [-70, 200], [-20, 92], [10, 40], [56, 16], [150, 14], [290, 4], [430, 10], [580, 6], [720, 16], [830, 8], [930, 16], [986, 40], [1012, 100], [1032, 210], [1026, 330], [1010, 400], [1014, 470], [966, 530], [840, 538], [690, 532], [540, 542], [400, 536], [240, 546], [100, 542], [-70, 552]],
-  kask: [203, 272, 146, 262],
   kryte: [0, 100, 960, 505],
   w: 42,
   sen: [412, 548, 150], // senne kafelki: droga między x1 a x2, powyżej y
@@ -58,21 +57,18 @@ const TP_M3 = {
   small: [[446, 44, 9, 1], [640, 262, 7, 1], [506, 404, 7, 1], [474, 520, 9, 1], [818, 352, 9, 1], [318, 262, 7, 1]],
   stones: [[214, 512, 0.8]],
 };
-// Trasa: brama z lewej na dole → wiatr „+” → zawijas → pionowo w górę przez gęstą chmurę „-” → trzy garby jak obłok → kaskada → dywanik → baza w środku mapy
+// Trasa: brama z lewej na dole → wiatr „+” → zawijas → pionowo w górę przez gęstą chmurę „-” → trzy garby jak obłok → prosto w dół → dywanik → baza w środku mapy
 function tpTrasa3() {
   const A = skyPath([[30, 445], [320, 445, ""], [470, 445, "+"], [584, 445, ""], ["loop", 44, 42, 1, ""], [755, 445, ""], [755, 385, ""], [755, 275, "-"], [755, 230, ""]]);
   A.push(...skyLuki([755, 230], [[755, 118, 655, 122, 634, 168], [616, 207, 582, 202, 574, 164], [552, 60, 408, 60, 386, 164], [378, 202, 344, 207, 326, 168], [305, 122, 200, 118, 200, 206]]));
-  for (let i = 1; i <= 14; i++) {
-    const u = i / 14;
-    A.push([Math.round(10 * (200 - 7 * Math.sin(2 * Math.PI * u) * Math.sin(Math.PI * u))) / 10, Math.round(10 * (206 + 64 * u)) / 10, "b"]);
-  }
+  A.push([200, 270, ""]);
   A.push(...skyLuki([200, 270], [[200, 292.7, 212, 304, 236, 304]]), [236, 304, ""], [494, 304, ""]);
   return A;
 }
 const TD_MAPA3 = Object.assign({}, TD_LEVELS[0], {
   id: "welna3",
   name: "Wełniana Dolina",
-  sub: "W budowie · owieczki i kaskada",
+  sub: "W budowie · owieczki i włóczka",
   thumb: [866, 440, 230], // wycinek mapy na karcie wyboru: wielka śpiąca owca
   A: tpTrasa3(),
   gate: [30, 445],

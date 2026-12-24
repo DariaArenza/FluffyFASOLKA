@@ -88,30 +88,20 @@ Object.assign(TP_RUCH, {
 });
 
 // ---------- woda ----------
-// Bieg wody: z ostatniego stopnia przez rozlewisko i strumyk do brzegu, próbki co 5 (ten sam łuk co w weZiemia, 30c)
-const WE_NURT = [[178, 258], [170, 262], [161, 265], ...skyLuki([152, 266], [[100, 264, 96, 302, 56, 300], [20, 298, 10, 318, -90, 314]])];
+// Bieg wody: ze źródełka strumykiem do brzegu, próbki co 5 (ten sam łuk co w weZiemia, 30c)
+const WE_NURT = [...skyLuki([140, 266], [[100, 264, 96, 302, 56, 300], [20, 298, 10, 318, -90, 314]])];
 const WE_KLADKA = [22, 62]; // tu woda płynie pod kładką
 function weWodaRuch(t) {
   ctx.lineCap = "round";
-  // kaskada: błyski spływają wstążkami, na ściankach stopni wydłużają się
-  for (const all of skyKind("b")) {
-    const run = all.filter((s) => s.y > TP.kask[0] && s.y < TP.kask[1]), n = run.length - 1;
-    if (n < 5) continue;
-    for (let i = 0; i < 14; i++) {
-      const p = (0.62 * t + i * 0.381) % 1, s = run[Math.round(n * p)], x = s.x - 25 + (i % 7) * 7.14 + 3.6,
-        spada = TP_STOP.some(([u, h]) => s.y >= run[Math.round(n * u)].y && s.y < run[Math.round(n * u)].y + h);
-      ctx.strokeStyle = `rgba(255,255,255,${0.9 * Math.sin(Math.PI * p)})`;
-      ctx.lineWidth = 1.8;
-      ctx.beginPath(); ctx.moveTo(x, s.y); ctx.lineTo(x, s.y + (spada ? 8 : 3)); ctx.stroke();
-    }
-    // piana pod stopniami faluje
-    ctx.fillStyle = "#FFFFFF";
-    TP_STOP.forEach(([u, h], j) => {
-      const s = run[Math.round(n * u)];
-      for (let i = 0; i < 6; i++) circ(s.x - 17.5 + i * 7, s.y + h + 3.4 - Math.abs(i - 2.5) * 0.9 + 0.8 * Math.sin(3.8 * t + i * 1.9 + j), 2.6 + 0.8 * Math.sin(3.2 * t + i * 2.3 + j));
-    });
+  // źródełko: woda wybija od spodu – rozchodzą się kręgi
+  const [px, py] = WE_ZRODLO;
+  for (let k = 0; k < 2; k++) {
+    const p = (0.22 * t + 0.3 + k / 2) % 1;
+    ctx.strokeStyle = `rgba(255,255,255,${0.85 * (1 - p)})`;
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.ellipse(px + 4, py + 5, 2 + 10 * p, 0.8 + 4.4 * p, 0, 0, 6.283); ctx.stroke();
   }
-  // strumyk: jasne wstążki prądu płyną z rozlewiska do brzegu i chowają się pod kładką
+  // strumyk: jasne wstążki prądu płyną ze źródełka do brzegu i chowają się pod kładką
   const N = WE_NURT.length - 1, ile = 9;
   for (let i = 0; i < ile; i++) {
     const p = (0.075 * t + i / ile) % 1, a = Math.floor(p * (N - 4)), o = [-5, 4, -1, 6, -4, 2, -6, 5, 0][i], x = WE_NURT[a + 2][0],
@@ -124,4 +114,4 @@ function weWodaRuch(t) {
     ctx.stroke();
   }
 }
-TP_WLASNE.hala = { ziemia: weZiemia, droga: weDroga, kaskada: weKaskada, woda: weWodaRuch };
+TP_WLASNE.hala = { ziemia: weZiemia, droga: weDroga, kaskada: weZrodlo, woda: weWodaRuch };
