@@ -93,6 +93,14 @@ SKY_DECO.chata=()=>{ // Domek z welny
  const kl=(x,y,r,C)=>{ctx.fillStyle="rgba(58,40,130,.25)";ell(x+2,y+r*.9,r*1.1,r*.35);ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=C[1];ctx.fill();ctx.clip();for(const[a,n,o]of[[.5,7,0],[-.8,4,-.35]]){ctx.save();ctx.translate(x,y);ctx.rotate(a);for(let k=0;k<n;k++){const v=(k-(n-1)/2)*r*.3+o*r;ozLinia(C[0],r*.3,()=>{ctx.moveTo(-r,v+2);ctx.quadraticCurveTo(0,v-2,r,v+2)});ozLinia(o?C[3]:C[2],r*.19,()=>{ctx.moveTo(-r,v+2);ctx.quadraticCurveTo(0,v-2,r,v+2)})}ctx.restore()}ctx.restore()};
  kl(-34,0,8.4,KOR);kl(34,1,7.4,["#5F94D0","#94C4F2","#BFDEFA","#E1F0FD"]);kl(45,4,5.4,LIL);
 };
+SKY_DECO.jagnie=()=>{ // oczko i jagnie
+ ctx.fillStyle="#9C88C8";ell(2,3,43,14);for(let i=0;i<16;i++){const a=i/16*6.283;ctx.fillStyle=i%2?"#CFC3EE":"#E9E1FB";ell(Math.cos(a)*38,Math.sin(a)*11.5,8.4,4.8)}
+ ctx.fillStyle="#A47FC4";ell(0,0,33,9.4);const G=ctx.createLinearGradient(-30,0,30,0);G.addColorStop(0,"#C3AAF0");G.addColorStop(.5,"#F6BFC4");G.addColorStop(1,"#FFD9B0");ctx.fillStyle=G;ell(0,1.2,31.5,8);
+ ctx.fillStyle="rgba(255,255,255,.75)";for(const[a,b,r]of[[-14,3,3],[-9,2,3.8],[-4,3.2,3]])ell(a,b,r*1.3,r*.62);ctx.strokeStyle="#FFF6EA";ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(16,3,8,2.3,0,0,6.283);ctx.stroke();
+ for(const[a,b,q]of[[5,5,1.6],[24,0,1.4],[-23,0,1.5]]){ctx.fillStyle="#fff";ctx.beginPath();for(let k=0;k<8;k++){const an=k*.785,z=k%2?q*.35:q*1.7;ctx.lineTo(a+Math.cos(an)*z,b+Math.sin(an)*z)}ctx.fill()}
+ ctx.save();ctx.translate(12,-10);ctx.scale(.92,.92);mala(W.gora,0,1)();ctx.restore();kw(-36,5,3.8);kw(-30,9,3,"#F7A98C");kw(37,6,3.6);kw(41,0,2.8,"#F7A98C");
+};
+
 // ---------- wersja 2: laki, strumyk, wiecej scen, druga rodzina barw (mieta) ----------
 const ST=TP_ST.hala=JSON.parse(JSON.stringify(TP_ST.lawenda));
 const falista=(L,k,c)=>{ctx.fillStyle=c;for(const[x,y,q]of L){circ(x,y,q*k);const n=Math.max(12,Math.round(q/3.2));for(let i=0;i<n;i++){const a=i/n*6.283;circ(x+Math.cos(a)*q*k*.95,y+Math.sin(a)*q*k*.95,q*.09+2.6)}}};
@@ -118,19 +126,22 @@ const g0=tpGround;tpGround=function(){g0();if(TD.L.id!=="m3")return;ctx.save();t
  for(const[o,a,b]of[[-5,.12,.3],[4,.3,.48],[-3,.5,.62],[6,.02,.16]]){ctx.strokeStyle="#E2F8FF";ctx.lineWidth=1.8;ctx.beginPath();const B=(u,p)=>{const v=1-u;return v*v*v*p[0]+3*v*v*u*p[1]+3*v*u*u*p[2]+u*u*u*p[3]};const L=[];for(let i=0;i<=20;i++){const u=i/20;L.push(u<.6?[B(u/.6,[146,100,96,56]),B(u/.6,[266,262,300,298])]:[B((u-.6)/.4,[56,20,10,-90]),B((u-.6)/.4,[298,296,316,312])])}for(let i=0;i<=20;i++)if(i/20>=a&&i/20<=b+.05)ctx.lineTo(L[i][0],L[i][1]+o);ctx.stroke()}
  ctx.restore();
  ctx.save();tpRim(0,0);ctx.clip();for(const[x,y,w,h]of[[122,248,6,4],[104,280,7,5],[90,266,5,3.4],[64,315,7,4.6],[40,283,7,4.6],[22,316,5,3.4],[52,281,4,3]])dmPebble(x,y,w,h);ctx.restore()};
-const TK=[["#F29A8E","#FBC0B4"],["#F9BE93","#FDDBBE"],["#F6DD94","#FDF0C4"],["#93D6B6","#C6EFD9"],["#83BDF0","#BFDFFA"],["#AD99E6","#D6C9F7"]];
+const TK=[["#3E98CF","#7FD0EE"],["#58B4E0","#A2E1F5"],["#4AA6D8","#86D4F0"],["#6CC4E8","#B8EAF8"],["#4AA6D8","#8AD6F1"],["#58B4E0","#9ADDF4"],["#3A92CA","#78CBEC"]];
 const k0=tpKaskada;tpKaskada=function(S){if(TD.L.id!=="m3")return k0(S);
- const run=S.filter(q=>q.k==="b"&&q.y>TP.kask[0]&&q.y<TP.kask[1]),n=run.length-1,[,,px,py]=TP.kask,W=25,bw=2*W/6;
+ const run=S.filter(q=>q.k==="b"&&q.y>TP.kask[0]&&q.y<TP.kask[1]),n=run.length-1,[,,px,py]=TP.kask,W=25,bw=2*W/7;
  ctx.fillStyle="#907DCF";ell(px,py,35,23);ell(px+16,py+6,27,20);
  ctx.fillStyle="#3C95CC";ell(px,py,28,17);ell(px+18,py+6,24,14);ctx.fillStyle="#69C6EA";ell(px,py+2,26,14.5);ell(px+18,py+7,22,12);
- // barwy teczy rozplywaja sie w rozlewisku
- ctx.save();ctx.beginPath();ctx.ellipse(px,py+2,26,14.5,0,0,6.283);ctx.ellipse(px+18,py+7,22,12,0,0,6.283);ctx.clip();TK.forEach(([a,b],i)=>{ctx.strokeStyle=b;ctx.globalAlpha=.8;ctx.lineWidth=2.6;ctx.beginPath();ctx.ellipse(px+22,py+4,46-i*6.4,22-i*3,0,1.7,4.5);ctx.stroke()});ctx.restore();
+ // ujscie: woda z ostatniego stopnia skreca w lewo do rozlewiska i dalej w strumyk
+ const uj=(c,e)=>{ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(196+e,232);ctx.lineTo(px-8,py-16-e);ctx.lineTo(px-10,py+16+e);ctx.quadraticCurveTo(186,py+22+e,206+e,py+8);ctx.closePath();ctx.fill()};
+ uj("#3C95CC",0);uj("#69C6EA",-2);
+ ctx.fillStyle="#A2E1F5";ctx.beginPath();ctx.moveTo(182,py-4);ctx.bezierCurveTo(162,py+9,150,py+11,118,py+7);ctx.bezierCurveTo(146,py+2,160,py-1,178,py-13);ctx.fill();
+ for(const[a,b,c,d]of[[172,-10,140,-7],[176,9,150,13],[150,2,122,2]])ozLinia("#E2F8FF",1.8,()=>{ctx.moveTo(a,py+b);ctx.quadraticCurveTo((a+c)/2,(py+(b+d)/2)+3,c,py+d)});
  // wstegi: poziomy wody jasne, scianki stopni w pelnej barwie
  const at=i=>run[Math.max(0,Math.min(n,Math.round(i)))];
  TK.forEach(([c,l],b)=>{ctx.fillStyle=l;ctx.beginPath();for(let i=0;i<=n;i++)ctx.lineTo(run[i].x-W+b*bw-.3,run[i].y);for(let i=n;i>=0;i--)ctx.lineTo(run[i].x-W+(b+1)*bw+.3,run[i].y);ctx.fill()});
- for(const[u,h]of TP_STOP){const q=at(n*u);TK.forEach(([c,l],b)=>{const x=q.x-W+b*bw,d=3*Math.sin((b+.5)/6*PI);ctx.fillStyle=c;rr(x-.2,q.y+d-1,bw+.4,h+3,1.5);ctx.fill();ctx.fillStyle=l;rr(x+1.4,q.y+d+1,2.2,h*(.55+.3*(b%2)),1);ctx.fill()});
+ for(const[u,h]of TP_STOP){const q=at(n*u);TK.forEach(([c,l],b)=>{const x=q.x-W+b*bw,d=3*Math.sin((b+.5)/7*PI);ctx.fillStyle=c;rr(x-.2,q.y+d-1,bw+.4,h+3,1.5);ctx.fill();ctx.fillStyle=l;rr(x+1.4,q.y+d+1,2.2,h*(.55+.3*(b%2)),1);ctx.fill()});
   ozLinia("#FFFFFF",2,()=>{ctx.moveTo(q.x-W+1,q.y);ctx.quadraticCurveTo(q.x,q.y+5,q.x+W-1,q.y)});
-  for(const[c,d]of[["#DCD3F6",2],["#FFFFFF",0]]){ctx.fillStyle=c;for(const[a,b,r]of[[-21,0,3.4],[-14,1.8,4.4],[-7,2.8,3.4],[0,3.2,4.6],[7,2.8,3.6],[14,1.8,4.4],[21,0,3.4]])circ(q.x+a,q.y+h+b+d,r*.86)}
+  for(const[c,d]of[["#C9EAF8",2],["#FFFFFF",0]]){ctx.fillStyle=c;for(const[a,b,r]of[[-21,0,3.4],[-14,1.8,4.4],[-7,2.8,3.4],[0,3.2,4.6],[7,2.8,3.6],[14,1.8,4.4],[21,0,3.4]])circ(q.x+a,q.y+h+b+d,r*.86)}
   // zamiast skalek: obloczki po bokach
   for(const m of[-1,1])klab(q.x+m*(W+6),q.y+h*.7,.42,["#B9A6E2","#E6DDFB","#FFFFFF"])}
  for(const[a,b,q]of[[-29,2,5],[-22,12,4],[-14,-13,4]]){dmPebble(px+a,py+b,q,q*.78)}
