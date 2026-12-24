@@ -124,7 +124,28 @@ function rysuj(odkryta) { // odkryta: wszystkie mapy otwarte
     for (const [x, y] of [[1423, 372], [1477, 372], [1423, 404], [1477, 404], [1359, 418], [1585, 418]]) dmIn(x, y, 1, 0, () => { ozWalec(2, 4, 1.8, 15, "#C99474", "#8C5C58", "#F0CDA8"); });
     for (const x of [1423, 1477]) ozLinia("#FFF1DC", 2, () => { ctx.moveTo(x, 362); ctx.quadraticCurveTo(x, 386, x, 392); });
   };
-  const schody = (x0, y0, x1, y1, w, n) => { for (let i = 0; i <= n; i++) { const k = i / n, x = x1 + (x0 - x1) * k, y = y1 + (y0 - y1) * k; ctx.fillStyle = "#9C88AE"; rr(x - w / 2, y + 1, w, 9, 2.5); ctx.fill(); ctx.fillStyle = "#D5C7B3"; rr(x - w / 2, y, w, 7, 2.5); ctx.fill(); ctx.fillStyle = i % 2 ? "#F8F1E4" : "#F0E6D6"; rr(x - w / 2, y, w, 5, 2.5); ctx.fill(); } };
+  // schody z przodu: szersze u dołu, każdy stopień ma jasny wierzch i ciemny front, po bokach murki ze słupkami
+  const slupki = (x, y0, y1, w0, w1) => { for (const m of [-1, 1]) { const xa = x + m * (w1 / 2), xb = x + m * (w0 / 2), b = 7;
+      for (const [px, py, k] of [[xa + (m * b) / 2, y1 + 1, 0.86], [xb + (m * b) / 2, y0 + 5, 1]]) dmIn(px, py, k, 0, () => { ozWalec(0, 6, 2.4, 17, "#F6EEDF", "#B9A8BC", "#FFFAF0"); ozWalec(-15, 7.4, 2.9, 3.4, "#F1E7D8", "#B9A8BC", "#FFFCF5"); ctx.fillStyle = "#6556B0"; circ(0.5, -22, 4.4); ctx.fillStyle = "#9A86E2"; circ(0, -22.6, 4.1); ctx.fillStyle = "#DDD5FA"; circ(-1.3, -24, 1.5); }); } };
+  const schody = (x, y0, y1, w0, w1, n) => {
+    const h = (y0 - y1) / n, W = (k) => w1 + (w0 - w1) * k, b = 7;
+    dmPoly([[x + w1 / 2 + b, y1 + 8], [x + w1 / 2 + b + 3, y1 + 14], [x + w0 / 2 + b + 11, y0 + 8], [x - w0 / 2 - b + 6, y0 + 10]], "rgba(46,44,110,.28)");
+    for (let i = 0; i < n; i++) {
+      const y = y1 + i * h, a = W(i / n), c = W((i + 1) / n), t = h * 0.52, g = ctx.createLinearGradient(x - c / 2, 0, x + c / 2, 0), f = ctx.createLinearGradient(0, y + t, 0, y + h + 1);
+      g.addColorStop(0, "#FFFCF5"); g.addColorStop(0.6, "#F7EFE1"); g.addColorStop(1, "#E9DDCB"); f.addColorStop(0, "#A08CAF"); f.addColorStop(0.35, "#BCA9BC"); f.addColorStop(1, "#CFBFC4");
+      dmPoly([[x - c / 2, y + t], [x + c / 2, y + t], [x + c / 2, y + h + 1], [x - c / 2, y + h + 1]], f); // front stopnia, u góry w cieniu krawędzi
+      dmPoly([[x - a / 2, y], [x + a / 2, y], [x + c / 2, y + t], [x - c / 2, y + t]], g); // wierzch
+      dmPoly([[x - a / 2, y], [x + a / 2, y], [x + a / 2, y + 1.5], [x - a / 2, y + 1.5]], "rgba(120,100,140,.22)");
+      ozLinia("#FFFFFF", 1.3, () => { ctx.moveTo(x - c / 2 + 1, y + t); ctx.lineTo(x + c / 2 - 1, y + t); });
+      const q = x + c * [-0.18, 0.16, -0.06, 0.24, -0.26][i % 5]; ozLinia("rgba(150,130,150,.45)", 1, () => { ctx.moveTo(q * 0.985 + x * 0.015, y + 1); ctx.lineTo(q, y + t - 1); ctx.moveTo(q, y + t + 1.5); ctx.lineTo(q, y + h); });
+    }
+    for (const m of [-1, 1]) { // murki: skośny jasny wierzch, bok i front
+      const xa = x + m * (w1 / 2), xb = x + m * (w0 / 2), z = 9;
+      dmPoly([[xa, y1 - z + 2], [xa + m * b, y1 - z + 2], [xb + m * b, y0 - z + 3], [xb + m * b, y0 + 4], [xb, y0 + 4], [xa, y1 + 4]], m < 0 ? "#D9CBD0" : "#A896B4");
+      dmPoly([[xa, y1 - z], [xa + m * b, y1 - z], [xb + m * b, y0 - z], [xb, y0 - z]], m < 0 ? "#FFFCF5" : "#F1E7D8");
+      if (m < 0) dmPoly([[xa, y1 - z], [xb, y0 - z], [xb, y0 + 4], [xb + 1.5, y0 + 2], [xa + 2, y1 + 3]], "#BBA9BE");
+    }
+  };
   // ---- ścieżka i włóczka ----
   const linia = (P) => { const Q = []; for (let i = 0; i < P.length - 1; i++) { const p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(P.length - 1, i + 2)]; for (let t = 0; t < 1; t += 0.02) { const f = (j) => 0.5 * (2 * p1[j] + (p2[j] - p0[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t * t + (3 * p1[j] - p0[j] - 3 * p2[j] + p3[j]) * t * t * t); Q.push([f(0), f(1)]); } } Q.push(P[P.length - 1]); return Q; };
   const sciezka = (P) => {
@@ -155,16 +176,16 @@ function rysuj(odkryta) { // odkryta: wszystkie mapy otwarte
   for (const [x0, y0, dl, fz, c] of [[1500, 128, 400, 0.4, "120,240,200"], [1570, 100, 330, 2.1, "250,170,215"], [1540, 150, 370, 3.6, "150,225,240"]]) for (let i = 0; i < dl; i += 2) { const k = i / dl, a = 0.62 * Math.sin(Math.PI * k) ** 0.8 * (0.72 + 0.28 * Math.sin(i * 0.11 + fz)), y = y0 + 16 * Math.sin(i * 0.021 + fz), h = 84 + 18 * Math.sin(i * 0.05 + fz), q = ctx.createLinearGradient(0, y - h, 0, y + 14); q.addColorStop(0, `rgba(${c},0)`); q.addColorStop(0.75, `rgba(${c},${a})`); q.addColorStop(1, `rgba(${c},0)`); ctx.fillStyle = q; ctx.fillRect(x0 + i, y - h, 2.1, h + 14); }
   // morze chmur pod tarasami
   for (const [x, y, r] of [[120, 470, 60], [330, 492, 56], [560, 486, 60], [800, 490, 62], [1010, 478, 66], [1250, 470, 70], [1420, 500, 60], [1650, 440, 74], [1800, 420, 74], [1540, 505, 70], [1860, 380, 60]]) chmura(x, y, r, TON);
-  const TR1 = [[64, 250], [104, 186], [200, 160], [330, 170], [460, 152], [600, 140], [740, 152], [860, 150], [1000, 170], [1040, 300], [1010, 440], [870, 462], [700, 456], [540, 464], [380, 456], [220, 466], [100, 446], [58, 360]],
-    TR2 = [[846, 262], [868, 214], [846, 176], [890, 134], [960, 138], [1040, 112], [1160, 110], [1290, 112], [1390, 160], [1420, 290], [1380, 380], [1290, 410], [1200, 392], [1110, 408], [1020, 384], [950, 396], [876, 366], [884, 316]],
-    TR3 = [[1282, 218], [1308, 176], [1294, 134], [1350, 104], [1430, 108], [1520, 104], [1620, 142], [1760, 150], [1856, 186], [1876, 280], [1826, 360], [1730, 388], [1640, 376], [1550, 378], [1450, 346], [1370, 354], [1300, 322], [1314, 270]];
+  const TR1 = [[64, 250], [104, 186], [200, 160], [330, 170], [460, 152], [600, 140], [740, 152], [860, 150], [1000, 170], [1040, 300], [1030, 476], [880, 488], [700, 456], [540, 464], [380, 456], [220, 466], [100, 446], [58, 360]],
+    TR2 = [[846, 262], [868, 214], [846, 176], [890, 134], [960, 138], [1040, 112], [1160, 110], [1290, 112], [1390, 160], [1420, 290], [1410, 424], [1290, 442], [1200, 392], [1110, 408], [1020, 384], [950, 396], [876, 366], [884, 316]],
+    TR3 = [[1282, 226], [1306, 192], [1300, 160], [1354, 138], [1440, 146], [1530, 140], [1630, 158], [1760, 160], [1856, 190], [1876, 280], [1826, 360], [1730, 388], [1640, 376], [1550, 378], [1450, 346], [1370, 354], [1300, 322], [1314, 270]];
   // taras 1: łąka i ogród (zieleń przechodzi w miętę)
   lad(TR1, 34, { e0: "#5F9358", e1: "#7DB46C", g: [[0, "#AED07B"], [0.38, "#ABD28A"], [0.62, "#A4D8B4"], [1, "#A5DAC3"]] }, [[330, 300, 190, "rgba(222,240,176,.6)"], [620, 300, 180, "rgba(214,245,226,.55)"], [90, 400, 130, "rgba(106,154,62,.25)"]]);
   rabata("#8DB752", [[120, 200, 62], [200, 190, 40], [90, 300, 34], [160, 372, 92], [262, 366, 42]]);
   rabata("#83C6AE", [[560, 190, 60], [650, 186, 60], [745, 190, 52], [690, 322, 92], [600, 326, 34]]);
   styl(0);
-  deco([["krz", 110, 206, 1.2, 0], ["krz", 178, 190, 1, 0], ["krz", 238, 186, 0.7, 1], ["krz", 90, 262, 1, 0], ["ozTulipany", 236, 316, 0.92], ["krz", 96, 326, 1.15, 0], ["ozWiatrak", 172, 366, 1.36], ["krz", 112, 374, 0.95, 1], ["krz", 232, 382, 0.8, 1], ["ozPiwonie", 126, 390, 1.1, 1], ["krz", 90, 396, 0.7, 2], ["ozPiwonie", 214, 394, 1.05, 0], ["krz", 262, 386, 0.55, 2], ["ozDrzewo", 392, 252, 0.95], ["krz", 432, 256, 0.6, 2]]);
-  ctx.fillStyle = TS.fl; for (const [x, y, k] of [[330, 214, 1], [306, 232, -1], [470, 326, 1]]) for (const [a, b, r] of [[0, 0, 3.4], [10, -5, 2.6], [-9, 5, 2.8], [6, 8, 2.2], [18, 3, 2]]) dnBlossom(x + a * k, y + b, r, TS.fl, DM.core);
+  deco([["krz", 110, 206, 1.2, 0], ["krz", 178, 190, 1, 0], ["krz", 238, 186, 0.7, 1], ["krz", 90, 262, 1, 0], ["ozTulipany", 236, 316, 0.92], ["krz", 96, 326, 1.15, 0], ["ozWiatrak", 172, 366, 1.36], ["krz", 112, 374, 0.95, 1], ["krz", 232, 382, 0.8, 1], ["ozPiwonie", 126, 390, 1.1, 1], ["krz", 90, 396, 0.7, 2], ["ozPiwonie", 214, 394, 1.05, 0], ["krz", 262, 386, 0.55, 2], ["ozDrzewo", 396, 218, 0.95], ["krz", 436, 222, 0.6, 2], ["krz", 350, 188, 0.7, 0]]);
+  ctx.fillStyle = TS.fl; for (const [x, y, k] of [[400, 290, 1], [470, 326, 1]]) for (const [a, b, r] of [[0, 0, 3.4], [10, -5, 2.6], [-9, 5, 2.8], [6, 8, 2.2], [18, 3, 2]]) dnBlossom(x + a * k, y + b, r, TS.fl, DM.core);
   styl(1);
   deco([["krz", 560, 184, 1.1, 0], ["krz", 632, 176, 1.25, 0], ["krz", 716, 182, 1.1, 0], ["krz", 786, 196, 0.8, 1], ["krz", 772, 280, 0.95, 0], ["krz", 612, 288, 0.95, 0], ["ozSzklarnia", 694, 318, 1.36], ["krz", 768, 330, 0.8, 1], ["ozPiwonie", 632, 336, 1.1, 0], ["krz", 598, 336, 0.6, 2], ["ozPiwonie", 750, 340, 1.05, 1], ["dmOne", 540, 268, 1.02], ["dmOne", 568, 282, 0.74], ["dmOne", 512, 284, 0.62], ["krz", 546, 288, 0.5, 2]]);
   // taras 2: burza
@@ -183,38 +204,42 @@ function rysuj(odkryta) { // odkryta: wszystkie mapy otwarte
   // taras 3: przystań i pałac
   lad(TR3, 48, { e0: "#6FA6CC", e1: "#93C6E4", g: [[0, "#A9CFEF"], [0.4, "#B5DFF2"], [1, "#C6EAF3"]] }, [[1500, 260, 190, "rgba(238,250,255,.6)"], [1720, 340, 170, "rgba(240,252,255,.7)"], [1800, 130, 130, "rgba(120,180,220,.3)"]]);
   styl(1, BLEKIT); TS = TP_ST.pogodne;
-  rabata("#93CBE0", [[1398, 212, 60], [1330, 180, 36], [1606, 196, 46], [1716, 296, 122]]);
-  latawiec(1500, 128, 0.95, 0.35, ["#F7B48F", "#F09C7C", "#E08F74", "#FDD0B0"], 1476, 232); latawiec(1532, 178, 0.68, -0.25, ["#F9B7C5", "#F095AC", "#D9738F", "#FFD9DF"], 1484, 234);
-  deco([["krz", 1336, 178, 0.9, 0], ["krz", 1350, 216, 0.8, 1], ["krz", 1592, 200, 0.95, 0]]);
-  pret(1480, 252, 0.8); domek(1402, 236, 0.98);
-  deco([["krz", 1356, 246, 0.5, 2], ["krz", 1446, 246, 0.5, 2], ["krz", 1580, 286, 0.8, 0], ["krz", 1846, 276, 0.8, 0]]);
-  palac(1712, 310, 1.15);
-  deco([["krz", 1594, 326, 0.7, 1], ["krz", 1836, 330, 0.7, 1], ["ozPiwonie", 1628, 336, 1, 1], ["ozPiwonie", 1790, 340, 1, 1]]);
+  rabata("#93CBE0", [[1398, 190, 60], [1606, 192, 40], [1716, 262, 122], [1822, 206, 34]]);
+  latawiec(1512, 94, 0.95, 0.35, ["#F7B48F", "#F09C7C", "#E08F74", "#FDD0B0"], 1476, 208); latawiec(1560, 134, 0.68, -0.25, ["#F9B7C5", "#F095AC", "#D9738F", "#FFD9DF"], 1484, 210);
+  deco([["krz", 1338, 178, 0.9, 0], ["krz", 1350, 206, 0.75, 1], ["krz", 1462, 168, 0.7, 0], ["krz", 1586, 180, 0.95, 0], ["krz", 1638, 176, 0.9, 0], ["krz", 1770, 180, 1, 0], ["krz", 1828, 206, 1.05, 0], ["krz", 1552, 192, 0.6, 1]]);
+  pret(1480, 228, 0.8); domek(1402, 208, 0.98);
+  deco([["krz", 1356, 218, 0.5, 2], ["krz", 1446, 218, 0.5, 2], ["krz", 1574, 258, 0.85, 0], ["krz", 1850, 250, 0.8, 0]]);
   pomost();
-  styl(0); const bal = (x, y, s) => dmIn(x, y, s, 0, ozBalonGora); bal(1390, 436, 0.6); Object.assign(OZ, BLEKIT); bal(1556, 436, 0.7);
+  styl(0); const bal = (x, y, s) => dmIn(x, y, s, 0, ozBalonGora); bal(1400, 436, 0.56); Object.assign(OZ, BLEKIT); bal(1556, 436, 0.7);
   // ścieżka: łąka → ogród → schody → burza → schody → przystań → pałac
-  const D = [sciezka([[70, 430], [150, 424], [240, 422], [322, 392], [410, 372], [500, 402], [588, 398], [680, 384], [780, 402], [880, 424], [930, 420]]), null, null];
-  D[1] = sciezka([[934, 362], [980, 332], [1060, 338], [1130, 326], [1220, 318], [1300, 350], [1338, 366]]);
-  D[2] = sciezka([[1340, 322], [1390, 292], [1450, 296], [1540, 318], [1620, 350], [1684, 362]]);
-  schody(934, 424, 934, 360, 38, 9);  schody(1340, 376, 1340, 318, 38, 8);
-  { const sch = (x, a, b) => Array.from({ length: 28 }, (_, i) => [x, a + ((b - a) * i) / 28]), N = [...D[0].slice(12), ...sch(934, 420, 362), ...(odkryta ? [...D[1], ...sch(1340, 366, 322), ...D[2]] : D[1].slice(0, 150))],
-      G = N.map((_, i) => { let a = 0, b = 0, n = 0; for (let k = Math.max(0, i - 9); k <= Math.min(N.length - 1, i + 9); k++) { a += N[k][0]; b += N[k][1]; n++; } return [a / n, b / n]; });
-    wloczka(G, 0, G.length); }
+  const D = [sciezka([[70, 430], [150, 424], [240, 422], [322, 392], [410, 372], [500, 402], [588, 398], [680, 384], [770, 404], [840, 428], [896, 450], [930, 450], [935, 432]]), null, null];
+  D[1] = sciezka([[934, 356], [946, 336], [986, 328], [1060, 338], [1130, 326], [1200, 328], [1258, 366], [1304, 406], [1336, 411], [1341, 394]]);
+  D[2] = sciezka([[1340, 322], [1390, 292], [1450, 296], [1540, 318], [1620, 342], [1684, 348]]);
+  schody(934, 430, 358, 44, 34, 7);  schody(1340, 392, 320, 42, 33, 7);
+  { const sch = (x, a, b) => Array.from({ length: 28 }, (_, i) => [x, a + ((b - a) * i) / 28]), N = [...D[0].slice(12), ...sch(934, 432, 356), ...(odkryta ? [...D[1], ...sch(1340, 394, 322), ...D[2]] : D[1].slice(0, 170))],
+      R = N.reduce((a, q) => { let p = a[a.length - 1]; for (let d; (d = Math.hypot(q[0] - p[0], q[1] - p[1])) >= 2; ) { p = [p[0] + ((q[0] - p[0]) * 2) / d, p[1] + ((q[1] - p[1]) * 2) / d]; a.push(p); } return a; }, [N[0]]), // punkty co 2 jednostki, żeby fala nitki była wszędzie taka sama
+      G = R.map((_, i) => { let a = 0, b = 0, n = 0; for (let k = Math.max(0, i - 7); k <= Math.min(R.length - 1, i + 7); k++) { a += R[k][0]; b += R[k][1]; n++; } return [a / n, b / n]; });
+    wloczka(G, 0, G.length); slupki(934, 430, 358, 44, 34); slupki(1340, 392, 320, 42, 33); }
   for (const [x, y, q] of [[1392, 500, 30], [1470, 510, 34], [1556, 500, 32]]) chmura(x, y, q, TON);
   // wieloryb krąży nad przełęczą
   ctx.fillStyle = "rgba(40,48,110,.2)"; ell(1240, 288, 56, 10);
   dmIn(1228, 214, 1.6, -0.08, () => SKY_EN.boss({ k: "boss", t: 1, id: 1, hp: 1, max: 1, ph: 0 }, 0));
-  zwiewna(0.5, () => { ctx.fillStyle = "#FFFFFF"; [[486, 452, 26], [1010, 436, 30], [1250, 432, 32], [1660, 408, 30], [70, 330, 24]].forEach(([x, y, r]) => oblok(x, y, r)); });
+  zwiewna(0.5, () => { ctx.fillStyle = "#FFFFFF"; [[486, 452, 26], [1076, 448, 28], [1250, 432, 32], [1660, 408, 30], [70, 330, 24]].forEach(([x, y, r]) => oblok(x, y, r)); });
   ramka(0, 0, W, H, 50, [[1700, 0, 200], [1460, 540, 130], [1920, 200, 130]], [[1070, 0, 270], [1700, 0, 260], [1920, 200, 190]]);
+  // pałac stoi przed górną ramką, więc jego dachy wystają ponad chmury
+  styl(1, BLEKIT); TS = TP_ST.pogodne;
+  palac(1712, 278, 1.12);
+  deco([["krz", 1592, 292, 0.75, 1], ["krz", 1842, 296, 0.75, 1], ["ozPiwonie", 1626, 304, 1, 1], ["ozPiwonie", 1796, 308, 1.05, 1], ["krz", 1760, 312, 0.45, 2], ["krz", 1828, 312, 0.5, 2]]);
+  for (const [x, y, k] of [[1512, 262, 1], [1780, 344, -1]]) for (const [a, b, q] of [[0, 0, 3.2], [10, -4, 2.5], [-9, 4, 2.7], [5, 7, 2.1], [17, 3, 2]]) dnBlossom(x + a * k, y + b, q, "#FFFFFF", DM.core);
   styl(0);
   if (!odkryta) { // zamknięte mapy: obłoki zasłaniają dół, widać zarys i czubki wież
-    zwiewna(0.5, () => { ctx.fillStyle = "#FFFFFF"; [[1400, 210, 34], [1490, 190, 30], [1640, 236, 38], [1750, 226, 44], [1830, 250, 30], [1400, 392, 26], [1560, 398, 28]].forEach(([x, y, q]) => oblok(x, y, q)); });
-    zwiewna(0.93, () => { for (const [x, y, q] of [[1362, 256, 28], [1500, 258, 30], [1428, 266, 36], [1572, 300, 30], [1640, 312, 36], [1840, 312, 30], [1766, 322, 42], [1690, 330, 32]]) chmura(x, y, q, TON); });
+    zwiewna(0.5, () => { ctx.fillStyle = "#FFFFFF"; [[1400, 182, 34], [1490, 170, 30], [1640, 206, 38], [1750, 198, 44], [1830, 222, 30], [1400, 392, 26], [1560, 398, 28]].forEach(([x, y, q]) => oblok(x, y, q)); });
+    zwiewna(0.93, () => { for (const [x, y, q] of [[1362, 230, 28], [1500, 236, 30], [1428, 240, 36], [1572, 272, 30], [1640, 284, 36], [1840, 286, 30], [1766, 294, 42], [1700, 300, 32]]) chmura(x, y, q, TON); });
   }
   punkt(322, 390, 1, "Wietrzna łąka", "o", 3); punkt(560, 402, 2, "Ogród dmuchawców", "o", 2); punkt(1130, 328, 3, "Burzowa przełęcz", odkryta ? "o" : "t", odkryta ? 3 : 0);
-  if (odkryta) { punkt(1450, 298, 4, "Podniebna przystań", "o", 2); punkt(1684, 367, 5, "Pałac Wiatrów", "t", 0); klebek(1640, 355, 13); }
-  else { punkt(1450, 298, 4, "Podniebna przystań", "z"); punkt(1684, 367, 5, "Pałac Wiatrów", "z"); klebek(1084, 326, 13); }
-  { const L = TD.L, m = L.mouse, b = L.base; L.mouse = odkryta ? [1742, 368] : [1186, 336]; L.base = [0, 0]; tdGuard(); L.mouse = m; L.base = b; }
+  if (odkryta) { punkt(1450, 298, 4, "Podniebna przystań", "o", 2); punkt(1684, 354, 5, "Pałac Wiatrów", "t", 0); klebek(1640, 341, 13); }
+  else { punkt(1450, 298, 4, "Podniebna przystań", "z"); punkt(1684, 354, 5, "Pałac Wiatrów", "z"); klebek(1084, 326, 13); }
+  { const L = TD.L, m = L.mouse, b = L.base; L.mouse = odkryta ? [1740, 356] : [1186, 336]; L.base = [0, 0]; tdGuard(); L.mouse = m; L.base = b; }
   for (const [x, y, z, m] of [[330, 116, 0.62, 1], [740, 108, 0.6, -1]]) wiatr(x, y, z, m, "rgba(255,255,255,.95)");
   const pelny = C.toDataURL("image/webp", 0.93);
   // widok z telefonu: lewa połowa z przyciskami
