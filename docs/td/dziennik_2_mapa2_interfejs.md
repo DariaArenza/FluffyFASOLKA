@@ -138,4 +138,7 @@ Kolejność: najpierw działanie zwrotnicy i symulacja (wygląd tymczasowy), pot
 - **Balans:** `hpMul` mapa 1 1,8 → 1,9, mapa 2 1,05 → 1,15, Burzowa przełęcz 1,6 → 1,7, Wełniana Dolina 1,4 → 1,35. Obrona ze wsparciem (z altaną i wiatraczkami) traci teraz wyraźnie mniej żyć niż przedtem.
 - **Kręgi a myszka i baza:** `lbd_kompozycja.js` nie sprawdza myszki przy bazie ani budowli bazy – po przestawieniu kręgów obejrzyj okolicę bazy w grze (na Burzowej przełęczy krąg wypadł pod myszką, poprawione).
 - **Naprawiony błąd: fala, która się nie kończyła.** Bliźniaczki iskierki odradzały się z wyzerowanym limitem cofania (`TD_KB_MAX`), więc Podmuch z Wiatraczkiem mógł je trzymać w kółko. Teraz wracająca iskierka przejmuje licznik cofania (`kbSum`, 25).
-- **Do zrobienia:** kolor drogi na Burzowej przełęczy jest za podobny do miętowej mapy 2 (uwaga użytkowniczki).
+- **W trakcie – kolor drogi na Burzowej przełęczy** (uwaga użytkowniczki: za podobny do miętowej mapy 2). Kod gotowy: pole `kost` w `TP_ST.burzaM` (32), domyślnie `TP_DROGA` (28r). Trzy warianty pokazane, czekają na wybór:
+  1. miodowy piaskowiec (polecany): `{ bok: "#9A6A5E", fuga: "#C99B62", d: "#D9AE6C", c: ["#F3CF8C", "#F8DA9E", "#EDC47E", "#F6D594"] }`
+  2. mokry fioletowy kamień: `{ bok: "#5E5688", fuga: "#8C84AC", d: "#A098BE", c: ["#C2BAD8", "#CEC7E1", "#B7AED0", "#C9C1DD"] }`
+  3. brzoskwiniowa cegła: `{ bok: "#8E5A72", fuga: "#C4877A", d: "#D69C88", c: ["#F0BDA4", "#F5CAB3", "#E9B097", "#F3C4AC"] }`
