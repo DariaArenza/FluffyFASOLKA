@@ -307,7 +307,7 @@ function tdHit(e, dmg, pierce, quiet, src) {
   if (e.hp > 0) return;
   // iskierka z pary: gdy druga żyje, ta wróci – monety dopiero za obie (tdUpdMore)
   if (def.twin && e.tw && e.tw.hp > 0) {
-    TD.back.push({ t: 0, max: def.twin, tw: e.tw, b: e.twB, mx: e.max, kub: e.kub });
+    TD.back.push({ t: 0, max: def.twin, tw: e.tw, b: e.twB, mx: e.max, kub: e.kub, kb: e.kbSum || 0 });
     TD.rings.push({ k: "pop", t0: e.t, x: e.x, y: e.y - def.fly, s: tdEnK(e.t), t: 0, max: POP_MAX[e.t] });
     tdSfx("x_" + e.t);
     return;
@@ -489,6 +489,7 @@ function tdUpdMore(dt) {
     if (b.tw.hp <= 0) b.t = 99; // druga też pokonana albo doleciała do bazy – ta już nie wróci
     else if ((b.t += dt) >= b.max) {
       const e = tdFoeChild("isk", b.tw.route, b.tw.d - 14, 1, { tw: b.tw, twB: b.b, kub: b.kub, max: b.mx, hp: Math.round(0.6 * b.mx) });
+      e.kbSum = Math.max(b.kb, b.tw.kbSum || 0); // limit cofania przechodzi na wracającą – inaczej Podmuch cofał siostry w kółko i fala się nie kończyła
       b.tw.tw = e;
       TD.rings.push({ k: "twin", x: e.x, y: e.y - 6, t: 0, max: 0.5 });
       tdSfx("twin");

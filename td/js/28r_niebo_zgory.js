@@ -88,6 +88,7 @@ function tpGround() {
 }
 // Kamienne bloki jak na brukowanej ścieżce: dwa rzędy na mijankę, każdy blok trochę innej długości, z jasnym wierzchem i cieniem u dołu
 function tpStones(run, K) {
+  K = K || TS.kost || TP_DROGA;
   const hw = TP.w / 2 - 2.5, n = run.length - 1;
   for (const lane of [-1, 1]) {
     let i = lane < 0 ? 0 : 3, t = lane < 0 ? 0 : 3;
@@ -109,8 +110,8 @@ function tpStones(run, K) {
             ctx.fill();
             ctx.stroke();
           };
-        draw(K ? K.d : "#D5C7B3", 1.5, 0.76);
-        draw((K ? K.c : ["#F3EADB", "#F8F1E4", "#EEE4D3", "#F5EDDF"])[(t * 3 + (lane > 0 ? 1 : 0)) % 4], -0.3, 0.75);
+        draw(K.d, 1.5, 0.76);
+        draw(K.c[(t * 3 + (lane > 0 ? 1 : 0)) % 4], -0.3, 0.75);
       }
       i = e;
     }
@@ -118,7 +119,10 @@ function tpStones(run, K) {
 }
 // czy próbka drogi leży bliżej niż r od punktu P (P może nie być na danej mapie)
 const tpPrzy = (s, P, r) => !!P && Math.hypot(s.x - P[0], s.y - P[1]) < r;
+// zwykła droga: bok płyt, spoina, cień i barwy płyt; mapa może mieć własną – pole kost w jej stylu (TP_ST)
+const TP_DROGA = { bok: "#9C88AE", fuga: "#C3B4B4", d: "#D5C7B3", c: ["#F3EADB", "#F8F1E4", "#EEE4D3", "#F5EDDF"] };
 function tpRoad() {
+  const D = TS.kost || TP_DROGA;
   const S = skyRoad().map((s) => Object.assign({}, s, { k: s.k === "s" ? "" : s.k })),
     road = skyRuns(S, () => true); // droga także pod strumieniem – woda leży na niej
   // kierunek wygładzony, żeby bloki na zakrętach nie nachodziły na siebie
@@ -131,11 +135,11 @@ function tpRoad() {
   for (const run of road) skyStroke(run, TP.w + 7, TS.road, 2);
   // grubość drogi od przodu (widok 3/4): cień na trawie, ciemny bok płyt
   for (const run of road) skyStroke(run, TP.w + 1, TS.sh, 8);
-  for (const run of road) skyStroke(run, TP.w, "#9C88AE", 5);
-  for (const run of road) skyStroke(run, TP.w, "#C3B4B4", 0);
+  for (const run of road) skyStroke(run, TP.w, D.bok, 5);
+  for (const run of road) skyStroke(run, TP.w, D.fuga, 0);
   for (const run of road) tpStones(run);
   // skrzyżowanie w zawijasie: późniejsza droga na wierzchu, płasko
-  for (const run of skyRuns(S, (s) => s.br)) skyStroke(run, TP.w, "#C3B4B4", 0, "butt"), tpStones(run);
+  for (const run of skyRuns(S, (s) => s.br)) skyStroke(run, TP.w, D.fuga, 0, "butt"), tpStones(run);
   tpDzieje(S); // inna kostka tam, gdzie coś się dzieje (28t)
   tpWlasne("droga", S);
   let next = 60;

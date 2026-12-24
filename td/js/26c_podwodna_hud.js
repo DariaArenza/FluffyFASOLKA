@@ -4,27 +4,20 @@ function tdDrawRange() {
   const m = TD.menu;
   if (m && (m.kind === "pad" || m.kind === "tower")) {
     const opt = m.pick >= 0 && m.opts[m.pick];
-    let range = 0;
+    let range = 0,
+      k = m.kind === "tower" ? m.ref.k : opt && TD_TOWERS[opt.id] ? opt.id : null; // wieża, której koło widać
     // wieża: zasięg na bieżącym poziomie (przy wybranym ulepszeniu – na następnym)
-    if (m.kind === "tower") range = TD_TOWERS[m.ref.k].rng[opt && opt.id === "up" ? opt.info.lv : m.ref.lv] * (m.ref.bR || 1) || 0;
-    else if (opt && TD_TOWERS[opt.id]) range = TD_TOWERS[opt.id].rng[0];
+    if (m.kind === "tower") range = TD_TOWERS[k].rng[opt && opt.id === "up" ? opt.info.lv : m.ref.lv] * (m.ref.bR || 1) || 0;
+    else if (k) range = TD_TOWERS[k].rng[0] * (TD_TOWERS[k].aura ? 1 : 1 + Math.max(0, ...TD.towers.map((s) => (TD_TOWERS[s.k].reach && tdAuraIn(s.k, s.x, s.y, tdStat(s, "rng"), m) ? tdStat(s, "reach") : 0))));
     if (range >= TD_ALL) {
       // cała mapa: lekka mgiełka na całym widoku i świecące kręgi pod wieżami, którym altana pomaga
       const V = tdView();
       ctx.fillStyle = "rgba(160,140,235,.14)";
       ctx.fillRect(V.x0, V.y0, V.x1 - V.x0, V.y1 - V.y0);
-      ctx.strokeStyle = "rgba(255,255,255,.95)";
-      ctx.lineWidth = 2.5;
-      for (const w of TD.towers) {
-        if (w === m.ref || TD_TOWERS[w.k].aura) continue;
-        ctx.beginPath();
-        ctx.ellipse(w.x, w.y, 23, 17, 0, 0, 6.283);
-        ctx.stroke();
-      }
     } else if (range) {
       // miękkie koło: w środku prawie przezroczyste, gęstnieje ku brzegowi; jasna obwódka z cieniem (7.12.2026)
       const cx = m.x,
-        cy = m.y - 12,
+        cy = tdRngY(k, m.y),
         g = ctx.createRadialGradient(cx, cy, range * 0.3, cx, cy, range);
       g.addColorStop(0, "rgba(160,140,235,.06)");
       g.addColorStop(0.8, "rgba(160,140,235,.16)");
@@ -40,6 +33,17 @@ function tdDrawRange() {
       ctx.beginPath();
       ctx.arc(cx, cy, range, 0, 6.283);
       ctx.stroke();
+    }
+    // altana: świecące kręgi pod wieżami, którym pomaga
+    if (range && TD_TOWERS[k].haste) {
+      ctx.strokeStyle = "rgba(255,255,255,.95)";
+      ctx.lineWidth = 2.5;
+      for (const w of TD.towers) {
+        if (w === m.ref || TD_TOWERS[w.k].aura || !tdAuraIn(k, m.x, m.y, range, w)) continue;
+        ctx.beginPath();
+        ctx.ellipse(w.x, w.y, 23, 17, 0, 0, 6.283);
+        ctx.stroke();
+      }
     }
     ctx.strokeStyle = "rgba(255,255,255,.85)";
     ctx.lineWidth = 2;

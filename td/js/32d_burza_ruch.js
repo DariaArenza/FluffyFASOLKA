@@ -8,6 +8,8 @@ TP_WLASNE.burzaM = {
   powietrze: (t) => { buZaw(560 + 16 * Math.sin(0.5 * t) * BU_W, 236, 0.36, `rgba(255,255,255,${0.75 * Math.abs(BU_W)})`, 4); buDeszcz(t); },
   nad: (t) => buPioruny(t),
   ziemia: () => { ctx.save(); tpRim(0, 0); ctx.clip(); const z = ctx.createLinearGradient(0, 0, 0, 260); z.addColorStop(0, `rgba(${TS.cien},.4)`); z.addColorStop(1, `rgba(${TS.cien},0)`); ctx.fillStyle = z; ctx.fillRect(-80, 0, 1120, 260);
+    // delikatne przejście: ku dołowi trawa robi się trochę jaśniejsza i cieplejsza
+    const c = ctx.createLinearGradient(0, 200, 0, 540); c.addColorStop(0, "rgba(150,190,96,0)"); c.addColorStop(1, "rgba(150,190,96,.2)"); ctx.fillStyle = c; ctx.fillRect(-80, 200, 1120, 360);
     for (const L of TP.laki) weLaka(L, 1, TS.laka);
     // cienie płynących chmur
     ctx.fillStyle = `rgba(${TS.cien},.12)`; for (const [x, y, q] of [[250, 60, 44], [640, 210, 40], [420, 500, 46], [900, 330, 36]]) { ctx.beginPath(); for (const [a, b, c] of [[-1.5, 0.1, 0.5], [-0.8, -0.1, 0.72], [0, -0.2, 0.9], [0.85, -0.05, 0.7], [1.5, 0.14, 0.46]]) { ctx.moveTo(x + a * q + c * q, y + b * q * 0.5); ctx.ellipse(x + a * q, y + b * q * 0.5, c * q, c * q * 0.5, 0, 0, 6.284); } ctx.fill(); } ctx.strokeStyle = TS.rim; ctx.lineWidth = 5; tpRim(0, 0); ctx.stroke(); ctx.restore(); },

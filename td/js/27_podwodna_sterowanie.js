@@ -8,7 +8,7 @@ function tdTowerStats(k, lv, sen) {
       kry: () => (v("multi") ? "Dwa strzały naraz. " : "") + `Obrażenia ${v("dmg")} co ${tdNum(v("rate"))} s w jeden cel · zasięg ${v("rng")}` + (v("pierce") ? " · przebija pancerz" : ""),
       grom: () => `Piorun ${v("dmg")} obrażeń, przeskakuje na ${v("chain")} stwory (każdy następny 70%) co ${tdNum(v("rate"))} s · zasięg ${v("rng")}`,
       wia: () => `Spowalnia wszystkie stwory w zasięgu ${v("rng")} o ${pc(v("slow"))}%, jeszcze ${tdNum(TD_WIA_LAST)} s po wyjściu z zasięgu` + (v("weak") ? ` · +${Math.round(100 * v("weak"))}% obrażeń od wszystkich wież` : ""),
-      alt: () => `Wieże ${v("rng") >= TD_ALL ? "na całej mapie" : "w zasięgu " + v("rng")} mają o ${Math.round(100 * v("haste"))}% krótszą przerwę między strzałami` + (v("amp") ? ` · +${Math.round(100 * v("amp"))}% obrażeń` : "") + (v("reach") ? ` · +${Math.round(100 * v("reach"))}% zasięgu` : ""),
+      alt: () => `Wieże ${v("rng") >= TD_ALL ? "na całej mapie" : "w zasięgu " + v("rng")} mają o ${Math.round(100 * v("haste"))}% krótszą przerwę między strzałami, a Wiatraczek o tyle mocniej spowalnia` + (v("amp") ? ` · +${Math.round(100 * v("amp"))}% obrażeń` : "") + (v("reach") ? ` · +${Math.round(100 * v("reach"))}% zasięgu` : ""),
       pod: () => `Obrażenia ${v("dmg")} co ${tdNum(v("rate"))} s · cofa stwora o ${v("kb")} (ciężkie ${v("heavy") ? "cofa o połowę mniej" : `spowalnia o ${pc(v("hslow"))}%`})` + (lv === 3 ? " · także stwory obok" : "") + ` · zasięg ${v("rng")}`,
     }[k];
   if (stats) return stats();

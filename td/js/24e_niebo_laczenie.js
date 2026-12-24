@@ -56,7 +56,7 @@ Object.assign(TD_TOWERS, {
     d: "Strzela promieniem światła, a wieże w zasięgu dalej strzelają szybciej – altana, która sama walczy.",
     s: "Strzela promieniem światła, a wieże w jej zasięgu dalej strzelają szybciej.",
     up: [[95, 0], [150, 0], [235, TD_MASTER_EN]],
-    dmg: [15, 23, 33, 47], rng: [140, 148, 156, 168], rate: [0.7, 0.66, 0.62, 0.56], haste: [0.2, 0.23, 0.26, 0.3], pierce: [0, 0, 0, 1],
+    dmg: [15, 23, 33, 47], rng: [155, 164, 173, 186], rate: [0.7, 0.66, 0.62, 0.56], haste: [0.2, 0.23, 0.26, 0.3], pierce: [0, 0, 0, 1],
     lv4: "promień przebija pancerz",
   },
   mlo: {
@@ -119,7 +119,7 @@ const TD_MIX_FIRE = {
       if (TD_EN[o.t].boss) tdSlow(o, tdStat(w, "hslow"), 1.5);
       else tdKnock(o, tdStat(w, "kb") * (tdHeavy(o) ? tdStat(w, "heavy") : 1));
     }
-    TD.rings.push({ k: "cyk", x: w.x, y: w.y - 6, r: tdStat(w, "rng"), t: 0, max: 0.7 });
+    TD.rings.push({ k: "cyk", x: w.x, y: w.y - 6, r: tdStat(w, "rng") * (w.bR || 1), t: 0, max: 0.7 });
     tdSfx("pod");
   },
   swi(w, e, tx) {

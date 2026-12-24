@@ -80,14 +80,14 @@ const TD_MAPA3 = Object.assign({}, TD_LEVELS[0], {
   first: [2, 5, 9, 11],
   extra: { isk: [3, 3], sli: [7, 4] }, // główne stwory tej mapy: z czasem coraz więcej par i ślimaków
   themes: [4, 1, 5, 0], // fala 5 iskierki, 10 kryształowa (z bossem), 15 ślimaki
-  hpMul: 1.4, // symulacja 24.12.2026 (15 losowań): przeciętny gracz wygrywa każdą obroną, początkujący – Kryształowa + Gromu ok. połowy gier; przy 1,5 wygrywa już tylko samymi Gromu, przy 1,3 prawie wszystkim
+  hpMul: 1.35, // 1,4 przed nowymi kręgami (0.9.78); symulacja 24.12.2026 (15 losowań): przeciętny gracz wygrywa każdą obroną, początkujący – Kryształowa + Gromu ok. połowy gier; przy 1,5 wygrywa już tylko samymi Gromu, przy 1,3 prawie wszystkim
   // pole seed zostaje z mapy 1 – zależy od niego też rysunek tła (28)
   A: tpTrasa3(),
   gate: [30, 445],
   base: [494, 304],
   mouse: [525, 350],
-  pads: [[480, 158], [688, 232], [276, 226], [626, 84], [334, 84], [394, 246], [330, 374], [450, 374], skyLoopHole([584, 445], [1, 0], 44, 42, 1), [826, 262], [140, 374]],
-  senne: [[480, 158], [334, 84], [626, 84]], // kręgi przy sennych kafelkach: wieże strzelają o TD_SEN wolniej (każdy musi być też w pads)
+  pads: [[480, 150], [684, 246], [268, 232], [612, 108], [341, 108], [384, 248], [330, 382], [440, 382], skyLoopHole([584, 445], [1, 0], 44, 42, 1), [542, 394], [704, 396]],
+  senne: [[480, 150], [341, 108], [612, 108]], // kręgi przy sennych kafelkach: wieże strzelają o TD_SEN wolniej (każdy musi być też w pads)
   sky: { top: 1, deco: [], tp: TP_M3, styl: "hala", pal: {}, isles: [], small: [] },
 });
 TD_LEVELS.push(TD_MAPA3);
