@@ -41,10 +41,5 @@ Każdy plik ma tabelę „plik → co zawiera” i szybkie odnośniki (nazwy fun
 - Zakładka Beta (`.mpan.mT`, `data-t="T"`, style `.mode.beta`/`.btn.beta` na końcu `style_c.css`) – miejsce na nowe gry w budowie; teraz karta „Little Bean Defense” z przyciskiem do `td/index.html` (osobna gra w folderze `td/`, stan i plan w `docs/td_podniebne_krolestwo.md`, dziennik prac w `docs/td/`). Nowy plik w `td/` dopisz też do `FILES` w `sw.js` i do `docs/mapa/lbd.md`, a po zmianie w `td/` podbij trzy miejsca: `lbd-…` w `td/js/00_baza.js` oraz `VERSION` w `sw.js` i `GAME_VERSION` w `js/00_podstawy.js`.
 - RPG „Mysia Wyprawa” zostało spakowane do `Mysia_Wyprawa_RPG.zip` (6.12.2026) i usunięte z repo. Gdy użytkowniczka wrzuci ZIP – rozpakuj, przeczytaj `CZYTAJ.txt` i przywróć kartę w Beta oraz fragment CLAUDE.md z `CLAUDE_rpg_fragment.md`.
 
-## Portfolio gry – `portfolio/`
-- **UKRYTE (decyzja użytkowniczki, 24.12.2026): strona portfolio ma być niepubliczna, dopóki użytkowniczka nie powie inaczej.** Folder `portfolio/` nie może trafić do main, bo Render wystawia w internecie całe repo. Podgląd tylko jako prywatny artefakt.
-- Osobna strona www (szkic, 24.12.2026, pomysł użytkowniczki): cały folder `portfolio/` można wgrać na dowolny serwer; przycisk „Zagraj” prowadzi do `../td/index.html` – przy przeniesieniu wpisz pełny adres gry.
-- Dwie zakładki: Little Bean Defense i Fasolka (adres `#fasolka`). Obrazki Fasolki (krainy, skórki, czapki, stwory) robi `node docs/narzedzia/portfolio_fasolka.js`; lista czapek do pokazania – `CZAPKI` w tym pliku. Cała strona w jednym pliku do podglądu: `python3 docs/narzedzia/portfolio_jeden_plik.py wynik.html`.
-- Po zmianie rysunku stwora, wieży albo mapy w `td/` uruchom `node docs/narzedzia/portfolio_grafiki.js` – obrazki, nazwy i opisy odświeżą się same (`grafiki/`, `dane_gry.js`).
-- Gdy postać przechodzi kilka podejść, zachowaj obrazki kolejnych wersji jako `grafiki/proces_…webp` i dopisz etapy w `portfolio/proces.js`.
-- Strona nie jest w `sw.js` i nie wymaga podbijania wersji. Ma `noindex` i miejsca „[Tu wpisz…]” do uzupełnienia przez użytkowniczkę.
+## Portfolio gier – tylko na gałęzi `claude/portfolio`
+- Strona portfolio (zakładki Little Bean Defense i Fasolka) jest **ukryta, dopóki użytkowniczka nie powie inaczej** (24.12.2026). Nie scalaj jej z main, bo Render wystawia w internecie całe repo. Do pracy nad nią przejdź na `claude/portfolio`; instrukcja jest na końcu tamtejszego `CLAUDE.md`.
