@@ -200,23 +200,6 @@ function weOlbrzymTulow() {
   R.forEach(([x, y, r, k], i) => weLok(x, y, r, [WELNA.gora, WELNA.sr, WELNA.dol][k - 1], i % 2 ? 1 : -1, i * 1.7));
 }
 function weOlbrzymLaka() {
-  ctx.fillStyle = "#8B78CC";
-  for (const [x, y, r] of [
-    [-14, -95, 8],
-    [0, -99, 10],
-    [16, -101, 11],
-    [32, -96, 9],
-    [42, -89, 6],
-  ])
-    circ(x, y, r);
-  ctx.fillStyle = "#A793E0";
-  for (const [x, y, r] of [
-    [-15, -97, 6],
-    [-1, -102, 8],
-    [15, -104, 9],
-    [31, -99, 7],
-  ])
-    circ(x, y, r);
   // trzy tulipany w barwach, których nie ma wełna ani ziemia – inaczej zlewają się z owcą
   const KO = ["#C9554F", "#EE7F6C", "#FFA88F"],
     BL = ["#3F7FC4", "#6FB2EE", "#B4DBFB"];
@@ -246,14 +229,26 @@ function weOlbrzymLaka() {
       ell(-4.8, -h + 1, 1.2, 4, -0.14);
     });
   }
-  for (const [x, y, r] of [
-    [-16, -101, 4],
-    [14, -104, 4.2],
-    [27, -101, 3.6],
-    [41, -92, 3.6],
-    [-3, -103, 3.2],
+  // wianek na wełnie zasłania podstawy łodyżek; bez fioletowej kępki – zlewała się z ziemią i krzewami
+  for (const [x, y, a] of [
+    [-19, -89, 2.7],
+    [3, -98, -2.2],
+    [24, -98, -0.9],
+    [45, -88, 0.5],
+  ]) {
+    ctx.fillStyle = "#6658B4";
+    ell(x, y, 5.4, 2.2, a);
+  }
+  for (const [x, y, r, c] of [
+    [-15, -91, 4.6, 0],
+    [-5, -96, 5, 1],
+    [6, -99, 4.4, 0],
+    [15, -99, 5.2, 1],
+    [25, -98, 4.4, 0],
+    [34, -95, 5, 1],
+    [42, -90, 4.4, 0],
   ])
-    weKwiat(x, y, r);
+    weKwiat(x, y, r, c ? "#F7A488" : undefined);
 }
 function weOlbrzymGlowa() {
   for (const x of [-66, -40]) {
