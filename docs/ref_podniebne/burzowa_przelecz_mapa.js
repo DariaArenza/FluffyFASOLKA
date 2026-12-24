@@ -417,14 +417,14 @@ const TP_BU = {
     ["buOkno", 109, 180, 0.8], ["buStrumyk", 0, 0, 1], ["krz", 148, 189, 0.4, 2], ["krz", 118, 392, 0.4, 2], ["krz", 14, 376, 0.7, 1],
     // 4. lewy dół: łapacz piorunów i rozłupany pień
     ["krz", 0, 434, 1.2, 0], ["krz", 0, 486, 1.4, 0], ["buLapacz", 78, 506, 1.04], ["krz", 22, 524, 1, 1], ["krz", 54, 533, 0.55, 2], ["buGory", 158, 530, 0.9, 2], ["krz", 126, 537, 0.62, 2], ["krz", 204, 541, 0.85, 1],
-    // 5. prawy dół: duże głazy i krzewy na pierwszym planie
-    ["krz", 974, 506, 1.3, 0], ["buGory", 896, 528, 1.25, 2], ["krz", 958, 546, 1.3, 1], ["krz", 856, 545, 0.8, 2],
+    // 5. prawy dół: parasol z chmurką, głazy i krzewy na pierwszym planie
+    ["krz", 974, 506, 1.3, 0], ["buGory", 938, 520, 0.9, 2], ["buParasol", 884, 537, 0.82], ["krz", 962, 548, 1.25, 1], ["krz", 908, 548, 0.5, 2],
     // 6. przełęcz: wielkie drzewo wygięte przez wiatr
     ["krz", 366, 52, 0.55, 0], ["krz", 398, 56, 0.4, 1], ["buDrzewo", 456, 96, 1.3], ["krz", 432, 101, 0.4, 2],
     // pień, w który trafia piorun
     ["krz", 638, 74, 0.52, 0], ["buPien", 610, 84, 0.74], ["krz", 588, 87, 0.34, 1],
-    // 7. środek: parasol z chmurką; dół: niska zieleń
-    ["buParasol", 622, 304, 0.7], ["krz", 656, 308, 0.4, 2], ["krz", 594, 306, 0.34, 1],
+    // 7. środek: niskie kamienie; dół: niska zieleń
+    ["buGory", 632, 300, 0.95, 5], ["krz", 656, 308, 0.4, 2], ["krz", 594, 306, 0.34, 1],
 // dół: dwie duże kępy zamiast równego rządka, wystają poza brzeg
     ["krz", 330, 541, 1.3, 0], ["krz", 288, 549, 0.9, 1], ["krz", 378, 550, 0.95, 2], ["buGory", 338, 546, 1, 3],
     ["krz", 772, 542, 1.2, 0], ["buGory", 736, 546, 0.9, 4], ["krz", 812, 550, 1, 1], ["buGory", 782, 547, 1, 3], ["buGory", 566, 543, 0.8, 3],
