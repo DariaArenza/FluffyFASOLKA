@@ -158,12 +158,11 @@ const grz=(x,y,s,C)=>{ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle
 const BRZ=["#E08F74","#F7B48F","#FDD0B0","#C9786A"],BLE=["#6FA6DE","#94C4F2","#BFDEFA","#5A8CC8"];
 SKY_DECO.grzybki=()=>{grz(-20,-3,.78,BLE);grz(20,-2,.66,BRZ);grz(1,1,1.25,BRZ);kw(-32,3,3.2);kw(33,3,3,"#94C4F2");kw(12,6,2.8)};
 SKY_DECO.grzybM=()=>{grz(-7,0,.8,BLE);grz(9,2,.55,BRZ);kw(-19,3,2.8,"#F7B48F")};
-SKY_DECO.tecza=()=>{ctx.lineCap="butt";["#F29A8E","#F9BE93","#FBE3A6","#A9DDBF","#93C6F2","#B9A6EC"].forEach((c,i)=>{ctx.strokeStyle=c;ctx.lineWidth=5.4;ctx.beginPath();ctx.ellipse(0,0,50-i*5,52-i*5,0,PI,2*PI);ctx.stroke()});ctx.strokeStyle="rgba(255,255,255,.45)";ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,0,51,53,0,PI*1.06,PI*1.55);ctx.stroke();const B=["#CDBDEB","#F1EAFF","#FFFFFF"];klab(-37,0,.78,B);klab(38,1,.88,B)};
 SKY_DECO.drzewko=()=>{ctx.fillStyle="#84658F";ctx.beginPath();ctx.moveTo(-6,1);ctx.quadraticCurveTo(-2,-14,-5,-36);ctx.lineTo(6,-36);ctx.quadraticCurveTo(3,-14,8,1);ctx.fill();ctx.fillStyle="#A586AE";ctx.beginPath();ctx.moveTo(-6,1);ctx.quadraticCurveTo(-2,-14,-5,-36);ctx.lineTo(0,-36);ctx.quadraticCurveTo(-1,-14,0,1);ctx.fill();
  [[-19,-44,14],[19,-43,14],[0,-42,15],[-12,-60,15],[13,-60,15],[0,-74,13]].forEach(([x,y,r],i)=>lok(x,y,r,["#6C9FD8","#9CC8F3","#C6E2FB","#7DB0E4"],i%2?1:-1,i*2));for(const[x,y,c]of[[-22,-50,"#fff"],[8,-68,"#F7B48F"],[22,-40,"#fff"],[-6,-54,"#F7B48F"],[-2,-36,"#fff"],[16,-56,"#fff"]])kw(x,y,3.3,c)};
 SKY_DECO.dzwonki=()=>{for(const[x,h,a]of[[-9,20,-.22],[-3,27,-.06],[4,24,.1],[10,17,.28]])dmIn(x,0,1,a,()=>{ctx.strokeStyle="#6C62B4";ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-h);ctx.stroke();for(let i=0;i<4;i++){const q=5-i*.8,y=-h*.42-i*h*.17,m=i%2?1:-1;ctx.fillStyle="#6FA6DE";ell(m*2.4+.4,y+.7,q*.72,q*.7);ctx.fillStyle="#A6D0F6";ell(m*2.4,y,q*.6,q*.6)}});for(const a of[-2.6,-2,-1.1,-.5])tpLeaf(a,13,3.2,"#6C5FB8","#988ADA",0)};
 SKY_DECO.owD=mala(W.sr,1,0);SKY_DECO.owE=mala(W.dol,0,1);SKY_DECO.owR=()=>{ctx.scale(-1,1);mala(W.gora,1,0)()};
-Object.assign(DM_SH,{grzybki:.01,grzybM:.01,tecza:.01,drzewko:20,dzwonki:9,owD:.01,owE:.01,owR:.01});
+Object.assign(DM_SH,{grzybki:.01,grzybM:.01,drzewko:20,dzwonki:9,owD:.01,owE:.01,owR:.01});
 Object.assign(DM_SH,{owca:.01,owA:.01,owB:.01,owC:.01,kleb:14,klebC:16,chata:44,jagnie:.01});
 const TP3={rim:[[-70,330],[-70,200],[-20,92],[10,40],[56,16],[150,14],[290,4],[430,10],[580,6],[720,16],[830,8],[930,16],[986,40],[1012,100],[1032,210],[1026,330],[1010,400],[1014,470],[966,530],[840,538],[690,532],[540,542],[400,536],[240,546],[100,542],[-70,552]],
  kask:[203,272,146,262],zycie:[["motyl",690,226,16,9,0],["motyl",300,110,18,9,2]],kryte:[0,100,960,505],w:42,
@@ -173,7 +172,7 @@ const TP3={rim:[[-70,330],[-70,200],[-20,92],[10,40],[56,16],[150,14],[290,4],[4
   ["krz",0,60,1.6,0],["krz",60,36,1.3,0],["krz",0,130,1.4,0],["krz",120,30,.9,1],["krz",16,176,1.1,1],["chata",90,198,1.06],["krz",12,214,1,2],["ozPiwonie",22,222,.95,0],["dzwonki",158,212,.8],
   // gora: drzewko nad lewym garbem, tecza nad prawym
   ["krz",196,42,.7,1],["drzewko",232,72,.9],["owD",274,80,.72],["dzwonki",206,72,.75],
-  ["krz",700,42,.65,2],["tecza",744,84,.98],["krz",806,40,.85,1],
+  ["krz",800,40,1,1],["krz",752,44,.75,2],["dzwonki",716,50,.8],
   // 2. zagroda
   ["krz",958,50,1.7,0],["krz",896,30,1.2,0],["krz",966,120,1.4,0],["owC",926,120,1.05],["owA",862,126,1.12],["owB",900,174,1.15],["ozPlotek",886,196,1,5],["krz",958,212,.95,2],["ozPiwonie",820,204,.9,1],
   // 3. spiaca olbrzymka; drzewko za nia
@@ -189,7 +188,7 @@ const TP3={rim:[[-70,330],[-70,200],[-20,92],[10,40],[56,16],[150,14],[290,4],[4
   ["krz",566,532,.75,1],["grzybki",614,530,.92],["krz",668,536,.7,2],
   ["ozLatarnia",84,400,.92],["ozLatarnia",84,500,.92],["ozLatarnia",452,276,.8],
  ],
- small:[[446,44,9,1],[506,404,7,1],[474,520,9,1],[808,340,9,1],[318,262,7,1]],stones:[[214,512,.8]]};
+ small:[[446,44,9,1],[770,76,9,-1],[506,404,7,1],[474,520,9,1],[808,340,9,1],[318,262,7,1]],stones:[[214,512,.8]]};
 window.M3=Object.assign({},TD_LEVELS[0],{id:"m3",name:"Obłoczna hala",A,gate:[30,445],base:[494,304],mouse:[540,308],boss:"boss",
  pads:[[480,158],[688,232],[276,226],[626,84],[334,84],[416,250],[330,374],[450,374],skyLoopHole([584,445],[1,0],44,42,1),[826,262],[140,374]],
  sky:{top:1,deco:[],tp:TP3,styl:"hala",pal:{},isles:[],small:[]}});
