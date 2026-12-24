@@ -163,33 +163,73 @@ SKY_DECO.drzewko=()=>{ctx.fillStyle="#84658F";ctx.beginPath();ctx.moveTo(-6,1);c
 SKY_DECO.dzwonki=()=>{for(const[x,h,a]of[[-9,20,-.22],[-3,27,-.06],[4,24,.1],[10,17,.28]])dmIn(x,0,1,a,()=>{ctx.strokeStyle="#6C62B4";ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-h);ctx.stroke();for(let i=0;i<4;i++){const q=5-i*.8,y=-h*.42-i*h*.17,m=i%2?1:-1;ctx.fillStyle="#6FA6DE";ell(m*2.4+.4,y+.7,q*.72,q*.7);ctx.fillStyle="#A6D0F6";ell(m*2.4,y,q*.6,q*.6)}});for(const a of[-2.6,-2,-1.1,-.5])tpLeaf(a,13,3.2,"#6C5FB8","#988ADA",0)};
 SKY_DECO.owD=mala(W.sr,1,0);SKY_DECO.owE=mala(W.dol,0,1);SKY_DECO.owR=()=>{ctx.scale(-1,1);mala(W.gora,1,0)()};
 Object.assign(DM_SH,{grzybki:.01,grzybM:.01,drzewko:20,dzwonki:9,owD:.01,owE:.01,owR:.01});
+
+// ---------- wersja 5: Welniana Dolina – nowe odcinki drogi i wlasne wersje latarni, plotka, kwiatow, krzewow ----------
+const KSEN={fuga:"#5A5BB0",d:"#6C6DC2",c:["#8F92DE","#9DA1E8","#8388D4","#979AE3"]};
+const gwiazdka=(x,y,r,c)=>{ctx.fillStyle=c;ctx.beginPath();for(let k=0;k<10;k++){const a=k*.6283-1.571,q=k%2?r*.48:r;ctx.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}ctx.closePath();ctx.fill()};
+const ksiezyc=(x,y,r)=>{for(const[c,o]of[["#4F50A2",1.4],["#FFF0C4",0]]){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y+o,r,.75,5.0);ctx.quadraticCurveTo(x-r*.62,y+o-r*.05,x+r*Math.cos(.75),y+o+r*Math.sin(.75));ctx.fill()}ctx.fillStyle="#FFFBEB";ell(x-r*.62,y-r*.1,r*.13,r*.4,.15)};
+const d0=tpDzieje;tpDzieje=function(S){d0(S);if(TD.L.id!=="m3")return;
+ // 1. senne kafelki: granatowe plytki z ksiezycami i gwiazdkami
+ for(const run of skyRuns(S,q=>!q.k&&q.x>412&&q.x<548&&q.y<150)){tpKostka(run,KSEN);tpProg(run[0],KSEN);tpProg(run[run.length-1],KSEN);const n=run.length-1,at=(u,o)=>{const q=run[Math.round(n*u)];return[q.x-Math.sin(q.ang)*o,q.y+Math.cos(q.ang)*o]};
+  for(const[u,o,r]of[[.17,2,8],[.5,-1,10],[.83,2,8]])ksiezyc(...at(u,o),r);
+  for(const[u,o,r]of[[.09,-11,3],[.3,-10,3.8],[.33,10,3],[.4,12,2.2],[.63,11,3.4],[.68,-9,3.4],[.75,-13,2.2],[.92,-10,3]]){const[x,y]=at(u,o);gwiazdka(x,y+1,r,"#4F50A2");gwiazdka(x,y,r,"#FFE9A8")}}
+ // 2. dywanik z wloczki: oczka na drutach w paski, fredzle na koncach
+ for(const run of skyRuns(S,q=>!q.k&&Math.abs(q.y-304)<3&&q.x>262&&q.x<402)){const n=run.length-1,a=run[0].x,b=run[n].x,y=304,h=TP.w/2;
+  ctx.fillStyle="#A98AB4";rr(a-1,y-h+2,b-a+2,2*h+3,5);ctx.fill();
+  for(const[X,m]of[[a,-1],[b,1]])for(let j=0;j<8;j++){const Y=y-h+3+j*5.1;ozLinia("#C98A80",3.4,()=>{ctx.moveTo(X,Y+1);ctx.quadraticCurveTo(X+m*5,Y+2.4,X+m*9,Y+(j%2?.4:2))});ozLinia(j%2?"#FFF6E8":"#F8BC9C",2.4,()=>{ctx.moveTo(X,Y);ctx.quadraticCurveTo(X+m*5,Y+1.4,X+m*9,Y+(j%2?-.6:1))})}
+  const PAS=[["#D9BFA8","#FFF6E8"],["#D9BFA8","#FFF6E8"],["#CE7F6E","#F5AE8E"],["#CE7F6E","#F5AE8E"],["#CE7F6E","#F5AE8E"],["#D9BFA8","#FFF6E8"],["#6F9FD6","#A9D2F6"],["#6F9FD6","#A9D2F6"],["#D9BFA8","#FFF6E8"]];
+  ctx.save();rr(a,y-h,b-a,2*h,5);ctx.clip();ctx.fillStyle="#E8D3BE";ctx.fillRect(a,y-h,b-a,2*h);
+  let r=0;for(let x=a-2;x<b+5;x+=5.6,r++){const[D,C]=PAS[r%9];ctx.fillStyle=D;ctx.fillRect(x-.2,y-h,5.8,2*h);for(let j=0;j<6;j++){const Y=y-h+3.5+j*7;for(const m of[-1,1]){ctx.save();ctx.translate(x+3,Y+m*1.75);ctx.rotate(m*.52);ctx.fillStyle=C;ell(0,0,3.5,1.55);ctx.fillStyle="rgba(255,255,255,.4)";ell(-.4,-.5,2,.5);ctx.restore()}}}
+  ctx.restore();
+  ctx.strokeStyle="#E59A80";ctx.lineWidth=2.6;rr(a+.6,y-h+.6,b-a-1.2,2*h-1.2,5);ctx.stroke();ctx.strokeStyle="#FFE3CF";ctx.lineWidth=1;ctx.setLineDash([3,2.6]);ctx.stroke();ctx.setLineDash([])}
+};
+// latarnia na pasterskiej lasce
+SKY_DECO.latarnia=()=>{ozWalec(1,8,3.2,4,"#F6EEDF","#DFD1BC","#FFFAF0");
+ for(const[c,w,o]of[["#8A5F6E",4.6,.8],["#D9A67C",3.2,0],["#F3CFA4",1.1,-.8]])ozLinia(c,w,()=>{ctx.moveTo(-3+o,-2);ctx.lineTo(-4+o,-44);ctx.arc(3+o,-45,7,PI,PI*2.12)});
+ for(let i=0;i<3;i++)ozLinia(i%2?"#FFF6E8":"#EC9A80",2.2,()=>{ctx.moveTo(-6,-20-i*2.4);ctx.lineTo(-1,-21-i*2.4)});kw(-3.4,-25.6,2.4);
+ ctx.fillStyle="rgba(255,236,176,.32)";circ(10,-28,14);ozLinia("#C98A5E",1.2,()=>{ctx.moveTo(10,-43);ctx.lineTo(10,-38)});
+ ctx.fillStyle="#C96F66";ctx.beginPath();ctx.moveTo(3,-35);ctx.quadraticCurveTo(10,-43,17,-35);ctx.fill();ctx.fillStyle="#F8BC9C";ctx.beginPath();ctx.moveTo(3,-35.4);ctx.quadraticCurveTo(8,-42,12,-38);ctx.lineTo(11,-35.4);ctx.fill();
+ ctx.fillStyle="#FFF1C2";circ(10,-28,7.6);ctx.fillStyle="#FFFBEA";for(const[a,b,r]of[[7,-26.6,2.7],[10.6,-28.6,3.5],[13.6,-26.8,2.4]])circ(a,b,r);ctx.strokeStyle="rgba(255,255,255,.9)";ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(10,-28,7.6,2.6,4.2);ctx.stroke();ctx.fillStyle="#C96F66";rr(5.4,-21.6,9.6,3,1.4);ctx.fill();
+ ctx.fillStyle="#D99A3E";circ(10.3,-15.8,2.6);ctx.fillStyle="#F2C25A";circ(10,-16.4,2.4)};
+// plotek z kolkow oplecionych wloczka, z pomponami; v = [przesla, barwa]
+const NIC=[["#C96F66","#F5AE8E"],["#C9AE9A","#FFF6E8"],["#5F94D0","#A9D2F6"],["#8E6FB8","#CDB9EF"]];
+const pompon=(x,y,r,C)=>{ctx.fillStyle=C[0];circ(x+.5,y+.9,r*1.02);const n=Math.round(10+r);for(const[k,c]of[[1,C[0]],[.86,C[1]],[.6,C[2]],[.32,C[3]]]){ctx.strokeStyle=c;ctx.lineWidth=r*.3;ctx.lineCap="round";for(let i=0;i<n;i++){const a=i/n*6.283+k*3;ctx.beginPath();ctx.moveTo(x-r*.1*(1-k),y-r*.2*(1-k));ctx.lineTo(x-r*.16*(1-k)+Math.cos(a)*r*k,y-r*.25*(1-k)+Math.sin(a)*r*k*.96);ctx.stroke()}}};
+const POM={k:["#D8BFAE","#F6E6D4","#FFF6EA","#FFFFFF"],b:["#D07C68","#F0A080","#FAC5A6","#FFE6D2"],n:["#5F94D0","#8FC0F0","#BFDEFA","#EAF5FF"],l:["#8E6FB8","#B79BDD","#D2BFF0","#F0E8FD"]};
+SKY_DECO.plotW=(v)=>{const n=v%10,u=v>9,W=26,x0=-n*W/2;ctx.fillStyle="rgba(58,40,130,.24)";rr(x0-2,-1,n*W+10,5.5,2.5);ctx.fill();
+ for(let k=0;k<4;k++){const C=NIC[u?[2,1,3,1][k]:[0,1,2,1][k]];for(let i=0;i<n;i++)for(const[c,w,o]of[[C[0],4,.8],[C[1],2.8,0]])ozLinia(c,w,()=>{const y=-4.6-k*4.1+o,m=(i+k)%2?1:-1;ctx.moveTo(x0+i*W,y);ctx.bezierCurveTo(x0+(i+.3)*W,y+m*2.2,x0+(i+.7)*W,y-m*2.2,x0+(i+1)*W,y)})}
+ for(let i=0;i<=n;i++){const x=x0+i*W,h=[25,22,27,23,26,22][i%6];ctx.fillStyle="#9A6E70";rr(x-2.6,-h,6.8,h+2,2.6);ctx.fill();ctx.fillStyle="#E3B58C";rr(x-3.2,-h,6,h+1.6,2.6);ctx.fill();ctx.fillStyle="#F8DBB4";rr(x-2.6,-h+1,2.2,h-1,1);ctx.fill();const C=NIC[u?2+i%2:i%3];for(let k=0;k<4;k++){ozLinia(C[0],2.6,()=>{ctx.moveTo(x-3.4,-8-k*2.5);ctx.lineTo(x+3.6,-8.8-k*2.5)});ozLinia(C[1],1.7,()=>{ctx.moveTo(x-3.4,-8.4-k*2.5);ctx.lineTo(x+3.2,-9.2-k*2.5)})}pompon(x,-h-2.4,4.6,[POM.k,u?POM.n:POM.b,u?POM.l:POM.n][i%3])}};
+// kwiaty-pompony zamiast piwonii
+SKY_DECO.pomp=(v)=>{ctx.fillStyle="rgba(58,40,130,.24)";ell(4,3,24,6);const L=v===1?["k","n","k"]:v===2?["n","k","b"]:["b","k","b"];
+ for(const[a,l]of[[-3.05,24],[-2.6,20],[-.5,21],[-.08,25],[.5,14],[2.6,14]])dmIn(0,-3,1,a,()=>{tpLeaf(0,l,5.6,"#6A5CB8","#8E7FD2",0)});
+ for(const[x,y]of[[-13,-13],[1,-23],[14,-12]])ozLinia("#6A5CB8",2,()=>{ctx.moveTo(0,0);ctx.quadraticCurveTo(x*.3,y*.6,x,y)});
+ pompon(1,-23,9.4,POM[L[1]]);pompon(-13,-11,8.4,POM[L[0]]);pompon(14,-10,8.8,POM[L[2]])};
+// krzew z loczkow i krzew z jagodkami (lawendowe, jak ziemia)
+SKY_DECO.krzL=(v)=>{ctx.fillStyle="rgba(58,40,130,.26)";ell(5,3,36,8.5);const A=["#5F55AE","#7A6DC6","#9385D8","#675BB6"],B=["#7164BE","#9184D6","#AFA2E8","#7C6FC8"],C=["#8878D0","#A99CE6","#C9BEF5","#9384D8"];const R=[[-22,-8,12,A],[22,-7,12,A],[-10,-20,14,B],[10,-19,14,B],[0,-29,10,C],[-14,-6,10,B],[14,-5,10,B],[0,-9,13,C]];for(const[x,y,r]of R){ctx.fillStyle="#564DA2";circ(x+.8,y+2,r+1)}R.forEach(([x,y,r,c],i)=>lok(x,y,r,c,i%2?1:-1,i*1.9+(v||0)))};
+SKY_DECO.krzJ=(v)=>{tpKrz(1,2.1+(v||0));for(const[x,y]of[[-20,-10],[-11,-20],[-3,-12],[6,-23],[13,-13],[22,-8],[1,-4],[-12,-5]]){for(const[a,b]of[[0,0],[4,1.6],[1,4.2]]){ctx.fillStyle="#C9705E";circ(x+a+.4,y+b+.6,2.3);ctx.fillStyle="#F5A685";circ(x+a,y+b,2.1);ctx.fillStyle="#FFE3D0";circ(x+a-.6,y+b-.7,.8)}}};
+SKY_DECO.owPas=()=>{ // pasie sie: glowa przy ziemi
+ ctx.fillStyle="rgba(58,40,130,.25)";ell(2,1,27,6);for(const x of[-6,1,12,18]){ctx.fillStyle="#C79AA0";rr(x-2.3,-10,4.8,11,2);ctx.fill();ctx.fillStyle="#8C6088";rr(x-2.3,-2,4.8,3.4,1.4);ctx.fill()}
+ const R=[[-7,-22,9],[6,-28,10.5],[19,-23,9],[-7,-12,8],[8,-15,10],[21,-12,8]];for(const[x,y,r]of R){ctx.fillStyle=W.dol[0];circ(x+.6,y+1.8,r+1)}R.forEach(([x,y,r],i)=>lok(x,y,r,W.dol,i%2?1:-1,i*2));ctx.save();ctx.translate(-20,-8);ctx.rotate(-.32);buzia(.66,1,0);kw(4,-14,3,"#fff");ctx.restore();for(const[x,h]of[[-37,8],[-34,6],[-6,6]])ozLinia("#7466C2",1.8,()=>{ctx.moveTo(x,3);ctx.quadraticCurveTo(x,-h*.5,x-2,3-h)})};
+Object.assign(DM_SH,{latarnia:9,plotW:.01,pomp:.01,krzL:.01,krzJ:.01,owPas:.01});
 Object.assign(DM_SH,{owca:.01,owA:.01,owB:.01,owC:.01,kleb:14,klebC:16,chata:44,jagnie:.01});
 const TP3={rim:[[-70,330],[-70,200],[-20,92],[10,40],[56,16],[150,14],[290,4],[430,10],[580,6],[720,16],[830,8],[930,16],[986,40],[1012,100],[1032,210],[1026,330],[1010,400],[1014,470],[966,530],[840,538],[690,532],[540,542],[400,536],[240,546],[100,542],[-70,552]],
  kask:[203,272,146,262],zycie:[["motyl",690,226,16,9,0],["motyl",300,110,18,9,2]],kryte:[0,100,960,505],w:42,
  bed:[[[0,30,84],[60,10,62],[130,0,40],[-4,120,74],[40,180,50]],[[968,30,84],[900,10,60],[840,10,36],[980,130,66],[950,190,46]],[[-10,510,60],[70,535,50],[160,545,40],[250,550,34]],[[985,520,96],[900,530,80],[815,535,64],[740,548,40]],[[610,262,34]]],
  big:[
-  // 1. altanka pasterska
-  ["krz",0,60,1.6,0],["krz",60,36,1.3,0],["krz",0,130,1.4,0],["krz",120,30,.9,1],["krz",16,176,1.1,1],["chata",90,198,1.06],["krz",12,214,1,2],["ozPiwonie",22,222,.95,0],["dzwonki",158,212,.8],
-  // gora: drzewko nad lewym garbem, tecza nad prawym
-  ["krz",196,42,.7,1],["drzewko",232,72,.9],["owD",274,80,.72],["dzwonki",206,72,.75],
-  ["krz",800,40,1,1],["krz",752,44,.75,2],["dzwonki",716,50,.8],
-  // 2. zagroda
-  ["krz",958,50,1.7,0],["krz",896,30,1.2,0],["krz",966,120,1.4,0],["owC",926,120,1.05],["owA",862,126,1.12],["owB",900,174,1.15],["ozPlotek",886,196,1,5],["krz",958,212,.95,2],["ozPiwonie",820,204,.9,1],
-  // 3. spiaca olbrzymka; drzewko za nia
-  ["krz",966,330,1.2,0],["drzewko",916,352,1.08],["krz",962,392,1.5,0],["krz",884,360,.75,1],["krz",962,460,1.5,1],["owca",866,506,1.08],["ozPiwonie",944,530,1.15,1],["krz",782,536,.8,2],["dzwonki",770,520,.8],
-  // 4. wodopoj przy strumyku
-  ["kladka",42,302,.9],["krz",2,350,.8,1],["owE",58,358,.92],["dzwonki",18,374,.85],["grzybM",96,336,.8],
-  // 5. srodek: jagnie w dolinie drogi, para na dole
+  ["krz",0,60,1.6,0],["krz",60,36,1.3,0],["krz",0,130,1.4,0],["krzL",124,32,.9,0],["krz",16,176,1.1,1],["chata",90,198,1.06],["krzL",2,216,.72,1],["pomp",24,224,.95,0],["dzwonki",158,212,.8],
+  ["krzL",196,46,.62,2],["drzewko",232,72,.9],["owD",274,80,.72],["dzwonki",206,72,.75],
+  ["krz",806,38,1,1],["krzJ",752,46,.72,1],["dzwonki",716,50,.8],
+  ["krz",958,50,1.7,0],["krz",896,30,1.2,0],["krz",966,120,1.4,0],["owC",926,120,1.05],["owA",862,126,1.12],["owB",900,174,1.15],["plotW",886,196,1,5],["krzL",958,212,.8,1],["pomp",820,204,.88,1],
+  ["krz",966,330,1.2,0],["drzewko",916,352,1.08],["krz",962,392,1.5,0],["krzJ",884,360,.75,0],["krz",962,460,1.5,1],["owca",866,506,1.08],["pomp",942,532,1.12,2],["krzL",776,536,.66,2],["dzwonki",806,526,.75],
+  ["kladka",42,302,.9],["krz",2,350,.8,1],["owPas",56,354,.92],["dzwonki",18,374,.85],["grzybM",102,336,.8],
   ["jagnie",614,260,.92],["dzwonki",660,256,.7],
   ["owD",240,400,.95],
-  // dolny brzeg: drzemka przy plotku i grzybki
-  ["krz",4,520,1.3,0],["krz",58,534,1,1],["ozPiwonie",112,536,1,0],["krz",160,538,.6,2],
-  ["krz",244,520,.75,1],["owR",282,524,1],["owB",362,526,.92],["ozPlotek",322,538,.9,5],["krz",410,536,.7,2],
-  ["krz",566,532,.75,1],["grzybki",614,530,.92],["krz",668,536,.7,2],
-  ["ozLatarnia",84,400,.92],["ozLatarnia",84,500,.92],["ozLatarnia",452,276,.8],
+  ["krz",4,520,1.3,0],["krzJ",58,534,1,2],["pomp",112,537,1,0],["krzL",160,539,.6,0],
+  ["krz",244,520,.75,1],["owR",282,524,1],["owB",362,526,.92],["plotW",322,538,.9,15],["krzL",412,537,.66,1],
+  ["krzJ",566,532,.75,3],["grzybki",614,530,.92],["krzL",668,537,.66,2],
+  ["latarnia",82,400,.98],["latarnia",82,500,.98],["latarnia",441,276,.8],
  ],
  small:[[446,44,9,1],[770,76,9,-1],[506,404,7,1],[474,520,9,1],[808,340,9,1],[318,262,7,1]],stones:[[214,512,.8]]};
-window.M3=Object.assign({},TD_LEVELS[0],{id:"m3",name:"Obłoczna hala",A,gate:[30,445],base:[494,304],mouse:[540,308],boss:"boss",
+window.M3=Object.assign({},TD_LEVELS[0],{id:"m3",name:"Wełniana Dolina",A,gate:[30,445],base:[494,304],mouse:[540,308],boss:"boss",
  pads:[[480,158],[688,232],[276,226],[626,84],[334,84],[416,250],[330,374],[450,374],skyLoopHole([584,445],[1,0],44,42,1),[826,262],[140,374]],
  sky:{top:1,deco:[],tp:TP3,styl:"hala",pal:{},isles:[],small:[]}});
 TD_LEVELS[0]=M3;
