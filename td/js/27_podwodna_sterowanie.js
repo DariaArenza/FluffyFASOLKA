@@ -204,7 +204,7 @@ function tdTap(x, y) {
   const opl = TD.towers.find((w) => w.wel > 0 && towerHit(w));
   if (opl) return (TD.menu = null), void tdUntie(opl);
   if (L.fork && near(L.fork.at[0], L.fork.at[1], 26)) return void tdForkSay(); // zwrotnica (25)
-  if (TD.mode === "wave" && TD.power && near(L.mouse[0], L.mouse[1] - 10, 24)) return void tdMousePower();
+  if (TD.mode === "wave" && near(L.mouse[0], L.mouse[1] - 10, 26)) return void oblCeluj(); // obłok (34d)
   // wieża: cały prostokąt od kręgu do czubka; krąg: także znak „+” nad nim
   for (const w of TD.towers) if (towerHit(w)) return void tdOpen("tower", w.x, w.y, w);
   if (TD.chm && ((Math.abs(mx - L.chmura[0]) < 28 && my > L.chmura[1] - 24 && my < L.chmura[1] + 32) || (!TD.menu && tdDrogaAt(mx, my) === "chmura"))) return void tdOpen("chm", L.chmura[0], L.chmura[1], null);
@@ -222,6 +222,7 @@ function tdKey(e) {
   if (TD_PAUSE.open && k !== "Escape" && k !== "KeyP") return; // Menu (29d)
   if (tdInfoPaused()) return void (k === "Escape" && (e.preventDefault(), tdInfoClose()));
   if (!TD.L && !TD_PAUSE.open && krKey(k)) return void e.preventDefault(); // ekran krainy (31c)
+  if (TD.cel && !TD_PAUSE.open && oblKey(k)) return void e.preventDefault(); // celowanie obłokiem (34d)
   if (k === "Escape" || k === "KeyP") {
     e.preventDefault();
     if (TD.merge) TD.merge = null;
@@ -236,7 +237,7 @@ function tdKey(e) {
     if (TD.menu && TD.menu.pick >= 0) tdDoPick();
     else tdStartWave();
   }
-  if (k === "KeyM") tdMousePower();
+  if (k === "KeyM") oblCeluj();
   if (k === "KeyN") tdWezwij();
   if (k === "KeyF") tdSpeedNext();
 }

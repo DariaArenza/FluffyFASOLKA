@@ -26,7 +26,7 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | Plik | Co zawiera |
 |---|---|
 | `25_podwodna_logika.js` | logika cz. 1: stan gry (TD), trasy, ruch wrogów, wieże i pociski, fale (tdSim). Dalej – 25b_podwodna_akcje.js TD.mode: "select" wybór mapy, "build" przerwa między falami, "wave" trwa fala, "win" / "lose" koniec. |
-| `25b_podwodna_akcje.js` | logika cz. 2: koniec gry i nagrody (tdEnd), akcje gracza (budowa, ulepszanie, sprzedaż, wymiana monet na energię, moc myszki), aura altany (tdAuras; wspólne z rysowaniem koła: `tdRngY`, `tdAuraIn`) i główna aktualizacja updateTD. |
+| `25b_podwodna_akcje.js` | logika cz. 2: koniec gry i nagrody (tdEnd), akcje gracza (budowa, ulepszanie, sprzedaż, wymiana monet na energię), aura altany (tdAuras; wspólne z rysowaniem koła: `tdRngY`, `tdAuraIn`) i główna aktualizacja updateTD. |
 | `27_podwodna_sterowanie.js` | dotyk i klawiatura (tdTap, tdKey), menu budowy i ulepszeń, opis w menu gry. Dźwięki – 29, muzyka – 29b. |
 
 ## Interfejs
@@ -38,7 +38,7 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | `26c_podwodna_hud.js` | część 3: zasięg wieży, pociski, przygaszone boki, pierwszy plan, prądy i bąbelki (tdDynamic), strzałki stworów poza ekranem (tdOffMarks), menu budowy, główna funkcja drawTD (przyciski i ikony – 26f, paski i zapowiedź fali – 26g, ekrany – 26e) |
 | `26d_podwodna_panel.js` | część 4: mała karta z opisem obok kręgu (tdInfoPanel, miejsce: tdPanelPos) |
 | `26e_podwodna_ekrany.js` | obrazek mapy na karcie (tdMini, tdLevelPic; karta – 31c) i ekran końca gry (tdDrawEnd, kafelki tdEndTiles). Woła je drawTD (26c). |
-| `26f_niebo_ui.js` | wspólny wygląd interfejsu – tabliczki (uiSlab), okienka ze wstążką (uiWindow), przyciski (tdBtn), ikony (uiIco, tdIco). Wszystkie okienka i paski korzystają z tych funkcji – wygląd zmieniaj tutaj. |
+| `26f_niebo_ui.js` | wspólny wygląd interfejsu – tabliczki (uiSlab), okrągły medalion z obwódką postępu (uiMedal: licznik fali, przycisk fali, obłok, portret bossa), okienka ze wstążką (uiWindow), przyciski (tdBtn), ikony (uiIco, tdIco). Wszystkie okienka i paski korzystają z tych funkcji – wygląd zmieniaj tutaj. |
 | `26g_niebo_pasek.js` | paski w grze (tdHUD) – licznik żyć, monet i energii, pasek bossa, licznik fali z zapowiedzią (tdWaveBtn, tdWavePreview), prędkość, przycisk fali i „fale ruszają same” (TD_AUTO). Jednorazowy dymek „Diamenty kupisz za monety!” – tdSwapTip (zapis lbd_en_tip). Wygląd tabliczek i przycisków – 26f, okienko Menu – 29d. |
 | `28i_niebo_zasady.js` | Poradnik (24.12.2026) – jedno miejsce na informacje, zamiast osobnych Zasad, Albumu i Danych. Zakładki: Jak grać (`TD_RULES_PAGES`), Wieże i Stwory (obrazki → karta, 29c), Droga (29h), Ulepszenia (`tdDrzTresc`, 33d). `tdRulesOpen(zakładka)`, otwarta karta – `TD_RULES.card`. Krótkie opisy wież – `TD_TSHORT`. |
 | `29c_niebo_dane_panel.js` | karty z liczbami w Poradniku: wieża z wyborem poziomu (`tdDataTower`, kafelki `TD_TILE`, zmiany poziomu `tdLvGain`), stwór w wybranej fali (`tdDataFoe`), „Jak liczą się obrażenia” (`tdDataCalc`). Opisy stworów `TD_FOE_TXT` i rady `TD_FOE_RADA`. |
@@ -127,6 +127,7 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | `34_tempo.js` | krótsze fale: szybkość i zdrowie stworów przeliczone przy starcie (powolne przyspieszone najbardziej; **liczby w 24 i 33 to wartości sprzed przeliczenia**), tdOkno/tdScisk – kolejka ściśnięta do ok. 18–24 s i bossowie w środku fali, tdSpiesz – ostatnie stwory przyspieszają, tdWezwij – następna fala przed czasem (klawisz N), tdPoFali – premia za falę |
 | `34b_karty.js` | karty nagród: TD_KART (25 stałych i 3 „od razu”), kar(id) – czy gracz ma kartę, kartNal – po których falach, kartOferta (losowanie z ziarna TD.kartS), kartBierz, działanie (kartTraf, kartPop, kartSpawn, kartFala, kartPoFali, kartBaza, kartTick, kartAuras), okienka kartDraw i kartTwojeDraw. Czekający wybór zatrzymuje grę |
 | `34c_karty_ikony.js` | ikonki kart (DRZ_IKO, przedrostek `k_`) i ikonka przycisku UI_ICO.karty |
+| `34d_moc_myszki.js` | „Obłok”, celowana moc myszki: TD.obl – naładowanie (1 = gotowy, zapisywane w 33e), oblNa – ile stworów na jedno uderzenie, oblLad (woła tdHit), celowanie TD.cel: oblCeluj / oblWskaz / oblPusc / oblAnuluj / oblKey, oblUderz(x, y) → TD.spad → oblTraf. Rysunki: krąg, spadający obłok, SKY_RING.obl, pasek pod myszką (oblMysz), przycisk (oblBtn). Stałe na górze: OBL_R zasięg, OBL_S / OBL_SB postój stwora / bossa, OBL_D / OBL_DB zabrane zdrowie. Dotyk – 99_start (OBL_P) |
 
 - Prędkość gry: TD_SPD i tdSpeedNext (26g). Fale 1–20 liczy dalej stary kod w 24b; `TD.inf` włącza zasady z 33.
 

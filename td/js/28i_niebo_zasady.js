@@ -32,7 +32,7 @@ const TD_RULES_PAGES = [
       ["⬆", `Dotknij wieży, aby ją ulepszyć. Ma 4 poziomy, a ostatni kosztuje też ${TD_MASTER_EN}◆. Każdy poziom daje nową moc, a na 4. wybierasz jedną z dwóch.`],
       ["✕", "Sprzedaż oddaje 70% monet, a wieża postawiona w tej przerwie – wszystko. Budować i ulepszać możesz też w czasie fali."],
       ["=", `Łączenie: dwie sąsiednie wieże na tym samym poziomie zamienisz w jedną nową za ${TD_MERGE}◆. Co z czego powstaje, zobaczysz w zakładce „Wieże”.`],
-      ["☁", "Obłok: raz na falę dotknij myszki, a zatrzyma wszystkie stwory na 3 s. Ulepszenie „Drugi obłok” daje dwa na falę."],
+      ["☁", "Obłok: ładuje się za pokonane stwory. Gdy jest gotowy, dotknij myszki, przesuń krąg i puść. Trafione stwory stoją 3 s (bossowie 2 s) i tracą trochę zdrowia."],
     ],
   },
   {

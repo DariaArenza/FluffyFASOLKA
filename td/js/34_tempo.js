@@ -59,7 +59,7 @@ function tdPoFali() {
   return { zl, en };
 }
 function tdWezwijBtn(y, h) {
-  if (!tdWezwijOk()) return;
+  if (!tdWezwijOk() || TD.cel) return; // w czasie celowania jest tu podpowiedź (34d)
   const w = 126,
     x = VW - 192 - w;
   tdBtn(x, y, w, h, `Fala ${TD.wave + 1}  +${tdWezwijZl()}`, tdWezwij, { primary: 1, ico: "play", fs: 13 });

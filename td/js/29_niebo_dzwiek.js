@@ -343,8 +343,8 @@ const SFX = {
   crys: (n) => [880, 1109, 1319, 1760].forEach((f, i) => n(f, 0.35, 0.03, "sine", 0, 0.05 * i)),
   nope: (n) => (n(262, 0.12, 0.045, "triangle", 233), n(208, 0.18, 0.045, "triangle", 185, 0.1)),
   // --- przebieg gry ---
-  // obłok myszki: miękkie „wsss” i wznoszące się dzwoneczki
-  power: (n, z) => (z(0.7, 700, 0.06, 2200, 0, 0.15), [784, 988, 1175, 1568].forEach((f, i) => n(f, 0.4, 0.028, "sine", 0, 0.1 + 0.07 * i))),
+  // obłok myszki: spada z „wsss”, po 0,3 s miękko uderza, potem dzwoneczki
+  power: (n, z) => (z(0.32, 2200, 0.05, 600, 0, 0.1), n(150, 0.35, 0.11, "sine", 62, 0.3), z(0.45, 900, 0.07, 260, 0.3), [784, 988, 1175, 1568].forEach((f, i) => n(f, 0.4, 0.028, "sine", 0, 0.36 + 0.06 * i))),
   start: (n) => [392, 523, 659].forEach((f, i) => n(f, 0.5, 0.04, "triangle", 0, 0.09 * i)),
   // początek fali: róg z daleka
   wave: (n) => (n(294, 0.5, 0.055, "triangle", 0, 0, 0.05), n(440, 0.8, 0.05, "triangle", 0, 0.24, 0.05)),

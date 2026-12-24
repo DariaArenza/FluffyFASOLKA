@@ -125,7 +125,7 @@ function tdDrawEnd() {
       "Rada: parasol Parasolnika zużyje się najszybciej od wieży gromu.",
       "Rada: dwie sąsiednie wieże na tym samym poziomie można połączyć.",
       "Rada: dobieraj karty do wież, które już masz.",
-      "Rada: obłok myszki zostaw na chwilę, gdy stwory są tuż przy bazie.",
+      "Rada: obłok myszki rzucaj tam, gdzie stwory idą w tłoku i blisko wież.",
       "Rada: nie wzywaj fali przed czasem, gdy tracisz życia.",
     ],
       tip = tips[TD.wave % tips.length];

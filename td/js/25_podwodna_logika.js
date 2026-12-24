@@ -121,7 +121,9 @@ function tdStart(levelIndex) {
     res: null,
     kartN: 0, // karty nagród (34b)
     kartS: Math.floor(1e9 * Math.random()),
-    power: 1, // moc myszki: obłok dla wszystkich wrogów, raz na falę
+    obl: 0.5, // moc myszki (34d): 1 = naładowany obłok
+    cel: null, // trwa celowanie
+    spad: null, // obłok w locie
     gateFx: 0,
     shine: 0, // rozbłysk kryształu po przetrwanej fali (28d)
     hurt: 0, // błysk przy utracie życia (28g)
@@ -263,20 +265,16 @@ function tdStartWave() {
   TD.queueT = TD.queue.length ? TD.queue[0][1] : 0;
   TD.mode = "wave";
   TD.menu = null;
-  TD.power = tdDrz("mysz2") ? 2 : 1; // „Drugi obłok” (33d)
   TD.falT = 0; // ile trwa fala
   TD.tarcza = tdDrz("mysz3") ? 1 : 0;
   tdVendBye(0); // borsuk odpływa, gdy zaczyna się fala (56)
   TD.gateFx = 1;
   for (const w of TD.towers) w.fresh = w.freshEn = 0;
   tdFx(TD.L.gate[0], TD.L.gate[1] - 16, "#BDEFFF", 14, true);
-  let tip = true;
-  try {
-    tip = TD_TIPS && !localStorage.getItem("lbd_td_pow");
-  } catch (err) {}
+  const tip = oblRada(); // o obłoku myszki, do pierwszego uderzenia (34d)
   const th = TD.queue.theme;
   tdMsg(
-    tip ? "Dotknij myszki, gdy zrobi się groźnie – obłok zatrzyma wrogów!" : TD.wave === TD.L.waves ? "Ostatnia fala!" : th ? `Fala ${TD.wave}: ${th}` : "Fala " + TD.wave,
+    tip ? oblGotowa() ? "Obłok gotowy! Dotknij myszki i wskaż, gdzie ma spaść" : "Pokonane stwory ładują obłok myszki. Pasek jest pod nią" : TD.wave === TD.L.waves ? "Ostatnia fala!" : th ? `Fala ${TD.wave}: ${th}` : "Fala " + TD.wave,
     tip ? 3.5 : th ? 2.4 : 1.6,
   );
   tdSfx("wave");
@@ -339,6 +337,7 @@ function tdHit(e, dmg, pierce, quiet, src) {
   TD.coins += gold;
   tdCoinFly(e.x, e.y, gold);
   qEvt("kill", 1);
+  oblLad(e); // moc myszki (34d)
   tdGoldText(e.x, e.y - 14, gold);
   TD.rings.push({ k: "pop", t0: e.t, x: e.x, y: e.y - (def.fly || 0), s: tdEnK(e.t), t: 0, max: POP_MAX[e.t] }); // znika po swojemu (28z)
   tdSfx("x_" + tdRodz(e.t));
@@ -589,6 +588,7 @@ function tdUpdShots(dt) {
 function tdSim(dt) {
   for (const w of TD.towers) w.anim = Math.max(0, w.anim - 3 * dt);
   tdAuras();
+  oblSpadTick(dt); // spadający obłok myszki (34d)
   if (TD.mode !== "wave") return;
   if (TD.queue.length && (TD.queueT -= dt) <= 0) {
     const q = TD.queue.shift();

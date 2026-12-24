@@ -25,7 +25,7 @@ const TD_KART = {
   miod: ["o", "Miodowa droga", "Ostatnia ćwiartka drogi jest lepka: stwory idą po niej o 30% wolniej."],
   wiatr: ["o", "Raz, dwa, trzy", "Co 10 s wszystkie stwory zatrzymują się na sekundę, a bossowie zwalniają."],
   prysz: ["o", "Zimny prysznic", "Pierwsze 8 stworów każdej fali wychodzi z połową zdrowia."],
-  serce: ["o", "Miękki obłok", "Obłok myszki przywraca też 1 życie.", () => TD.lives < TD.L.lives],
+  serce: ["o", "Miękki obłok", "Pierwszy celny obłok w każdej fali przywraca 1 życie.", () => TD.lives < TD.L.lives],
   umowa: ["r", "Umowa z burzą", "Stwory mają o 20% więcej zdrowia, ale dają o połowę więcej monet."],
   krucha: ["r", "Wszystko na atak", "Wieże zadają o 40% więcej obrażeń, ale każda strata żyć jest podwójna."],
   sakwa: ["n", "Skrzynia monet", ""],
@@ -104,7 +104,7 @@ function kartSpawn(e) {
 }
 // Początek fali (tdStartWave, 25)
 function kartFala() {
-  TD.spN = TD.zlF = TD.pusta = TD.odw = 0;
+  TD.spN = TD.zlF = TD.pusta = TD.odw = TD.serF = 0;
   TD.powr = kar("powr") ? 1 : 0;
   TD.zyF = TD.lives;
 }

@@ -36,9 +36,9 @@ const TD_DRZ = [
   ] },
   { k: "mysz", n: "Myszka", c: "#C95FB4", cl: "#F8E1F3", u: [
     ["Pełny koszyk", "Każdą mapę zaczynasz z 50 monetami i 1◆ więcej."],
-    ["Drugi obłok", "Obłoku myszki możesz użyć dwa razy w każdej fali."],
+    ["Drugi obłok", "Gotowy obłok ładuje się dalej: w zapasie możesz mieć dwa."],
     ["Tarcza kryształu", "W każdej fali pierwszy stwór, który dojdzie do bazy, nie zabiera żyć (oprócz bossa)."],
-    ["Deszcz gwiazd", "Obłok zabiera też wszystkim stworom 15% zdrowia, a bossom 4%."],
+    ["Deszcz gwiazd", "Tam, gdzie spadnie obłok, spadają też gwiazdy: zabierają stworom jeszcze 15% zdrowia, a bossom 4%."],
   ] },
 ];
 const TD_DRZ_COST = [1, 1, 2, 3]; // cena kolejnych ulepszeń w gałęzi (gałąź 7, całość 42)

@@ -103,12 +103,6 @@ function tdDrawShots() {
       skyBolt(g.x, g.y, g.x2, g.y2, 2.6 * (1 - p) + 1, 1 - p, g.x2 * 0.13);
       ctx.fillStyle = `rgba(255,246,190,${0.8 * (1 - p)})`;
       circ(g.x2, g.y2, 5);
-    } else if (g.k === "power") {
-      ctx.strokeStyle = `rgba(200,245,255,${0.7 * (1 - p)})`;
-      ctx.lineWidth = 6 * (1 - p) + 1;
-      ctx.beginPath();
-      ctx.arc(g.x, g.y, 20 + g.r * p, 0, 6.283);
-      ctx.stroke();
     } else if (g.k === "gej") {
       // Podmuch: słup powietrza spod stwora
       const hh = 46 * Math.sin(Math.PI * Math.min(1, p * 1.4)),
@@ -169,6 +163,7 @@ function tdDynamic(f) {
   if (skyIsTop()) tpWlasne("nad", CALM ? 0 : T); // pioruny nad ramką (32d)
   if (L.fork) tdDrawFork(); // zwrotnica (24d)
   tdDrawRange();
+  oblRysPod(); // krąg celowania myszki (34d)
   tdDrawMore(); // mgiełka ślimaka, nasionka, nitka iskierek (28l)
   tdRoutePreview(); // kropki trasy w przerwie (28g)
   // wieże, stworzenia i myszka – od tyłu do przodu
@@ -180,6 +175,7 @@ function tdDynamic(f) {
   weWelna(); // lecące kłębki kota i znak dotknięcia nad oplątaną wieżą (30h)
   tdDrawShots();
   tdDrawMerge(); // tryb łączenia (24e)
+  oblRysNad(); // spadający obłok (34d)
   tdSkyFront(); // welon gęstej chmury nad stworami (28d)
   skyCloudShadows(); // cienie płynących chmur (28g)
   przGora(); // klucz ptaków, chmurka przy brzegu (29g)
@@ -306,7 +302,7 @@ function drawTD() {
   tdBG();
   tdStatic(f);
   ctx.save();
-  ctx.translate(f.mx, f.my);
+  ctx.translate(f.mx, f.my + oblWstrz());
   ctx.scale(f.sc, f.sc);
   tdDynamic(f);
   ctx.restore();

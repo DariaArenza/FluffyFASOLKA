@@ -144,26 +144,6 @@ function tdSwapEn() {
   rapTd("swap", cost);
   tdOpen("swap", 0, 0, null); // okienko zostaje otwarte – można kupić kolejną
 }
-// Moc myszki-strażniczki: wszyscy wrogowie na 3 s zatrzymani w obłokach
-function tdMousePower() {
-  if (TD.mode !== "wave" || !TD.power) return;
-  TD.power -= 1;
-  TD.joy = 1.5;
-  if (kar("serce") && TD.lives < TD.L.lives) TD.lives += 1; // karta „Miękki obłok”
-  const [x, y] = TD.L.mouse;
-  TD.rings.push({ k: "power", x, y: y - 12, r: 420, t: 0, max: 0.8 });
-  for (const e of TD.enemies) if (e.hp > 0) {
-    e.freeze = 3;
-    if (tdDrz("mysz4")) TD_WTOR++, tdHit(e, (TD_EN[e.t].boss ? 0.04 : 0.15) * e.max, true), TD_WTOR--; // „Deszcz gwiazd” (33d)
-    tdFx(e.x, e.y, "#DFF6FF", 5, true);
-  }
-  try {
-    localStorage.setItem("lbd_td_pow", "1");
-  } catch (err) {}
-  tdMsg("Obłok ochronny!", 1.4);
-  rapTd("power");
-  tdSfx("power");
-}
 // ---------- altana (aura) ----------
 // Liczy wzmocnienia każdej wieży od altan w zasięgu: bC – mnożnik czasu między strzałami, bD – obrażeń.
 // Altany się nie sumują – działa najsilniejsza.
@@ -212,7 +192,11 @@ function updateTD(dt) {
   tdAlbumTick();
   tdVendUpd(dt); // borsuk-nurek (56)
   // przyspieszenie ×2/×4/×6: kilka zwykłych kroków na klatkę (pociski nie przeskakują celów)
-  if (TD.mode === "wave") {
+  oblCelTick(dt);
+  TD.wstrz = Math.max(0, (TD.wstrz || 0) - dt);
+  if (TD.wstrz > 0.22) dt *= 0.15; // mgnienie zatrzymania przy uderzeniu obłoku (34d)
+  if (TD.cel) tdSim(OBL_WOLNO * dt); // w czasie celowania gra zwalnia
+  else if (TD.mode === "wave") {
     if (TD.speed > 1) rapTd("fast", dt);
     for (let i = 0; i < TD.speed && TD.mode === "wave"; i++) tdSim(dt);
   }

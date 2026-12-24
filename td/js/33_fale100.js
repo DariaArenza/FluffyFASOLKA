@@ -9,7 +9,7 @@ const tdFarMax = () => (TD.inf ? (tdFarOn() ? TD_FAR : 0) : TD.L.waves);
 
 // ---------- stwory ----------
 // Pola nowych mocy: base – z którego stwora jest wersja mroczna (rysunek, dźwięk), far – od której fali, noKb – nie da się go cofnąć,
-// noSlow – nie da się go spowolnić ani zatrzymać (działa tylko obłok myszki), tar – [co ile s, zasięg, część zdrowia sąsiada] tarcza dla innych,
+// noSlow – nie da się go spowolnić ani zatrzymać (działa tylko obłok myszki, 34d), tar – [co ile s, zasięg, część zdrowia sąsiada] tarcza dla innych,
 // lecz – [co ile s, zasięg, część zdrowia] leczenie innych, pek – [poniżej jakiej części zdrowia, mnożnik szybkości] pancerz pęka,
 // fazy – boss w trzech etapach (tdFaza), twinHp – z jaką częścią zdrowia wraca iskierka
 const TD_MROK = {

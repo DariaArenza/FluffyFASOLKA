@@ -417,7 +417,7 @@ function skyEnMist(e, x, y, r) {
     circ(x + (r + 4) * Math.cos(g), y - 2 + (r + 3) * Math.sin(g), 3.4 + (i % 3) * 0.8);
   }
 }
-// moc myszki „Obłok!”: stwór siedzi w puchatym obłoczku
+// moc myszki „Obłok” (34d): stwór siedzi w puchatym obłoczku
 function skyEnFreeze(e, x, y, r) {
   ctx.save();
   ctx.globalAlpha *= 0.92 * Math.min(1, e.freeze / 0.4);
