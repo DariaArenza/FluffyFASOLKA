@@ -207,13 +207,23 @@ function tdRulesDraw() {
       ctx.textAlign = "left";
       ctx.fillStyle = TDUI.title;
       ctx.font = TDF(800, 11.5);
-      ctx.fillText(TD_TOWERS[m].n, px + 120, cy + 4);
+      ctx.fillText(TD_TOWERS[m].n, px + 120, cy + 3);
       ctx.fillStyle = TDUI.text;
       ctx.font = TDF(600, 9.5);
-      tdWrap(TD_TOWERS[m].s, cw - 140).forEach((l, i) => ctx.fillText(l, px + 120, cy + 15.5 + 10.5 * i));
+      tdWrap(TD_TOWERS[m].s, cw - 140).forEach((l, i) => ctx.fillText(l, px + 120, cy + 14 + 10.5 * i));
       ctx.fillStyle = TDUI.violetD;
       ctx.font = TDF(800, 9.5);
-      ctx.fillText(tdRangeTxt(m), px + 120, cy + 38, cw - 140);
+      // liczby na kolorowych plakietkach, jak kafelki w Dokładnych danych
+      let gx = px + 120;
+      tdRangeTxt(m).split(" · ").forEach((g, i) => {
+        const gw = ctx.measureText(g).width + 12;
+        ctx.fillStyle = ["#FFE3EA", "#DDF3F6", "#E3F5E1"][i];
+        rr(gx, cy + 28.5, gw, 13, 6.5);
+        ctx.fill();
+        ctx.fillStyle = TDUI.title;
+        ctx.fillText(g, gx + 6, cy + 38.3);
+        gx += gw + 4;
+      });
       cy += 55;
     }
   } else if (pg.foes) {

@@ -1,5 +1,5 @@
 // 26d_podwodna_panel.js — Little Bean Defense, część 4: mała karta z opisem obok kręgu (tdInfoPanel, miejsce: tdPanelPos):
-// ikonki statystyk wieży (tdChips), porównanie przy ulepszaniu (stara → nowa wartość), złota ramka ⭐ z następną umiejętnością,
+// plakietka „Poziom 3 z 4” z kropkami, podpisane kafelki statystyk (tdChips, TD_CHIP), krótki opis (tdShort), porównanie przy ulepszaniu (stara → nowa wartość), złota ramka ⭐ z następną umiejętnością,
 // plakietka pokonanych stworów przy tytule i rozwijanie pełnego opisu dotknięciem chmurki (m.more)
 const tdNum = (x) => String(+(+x).toFixed(2)).replace(".", ",");
 // Statystyki wieży k na poziomie lv jako ikonki: {id, i (ikonka), v (tekst)} – tdSkyChips w 24c
@@ -49,38 +49,45 @@ function tdSkullTag(x, y, txt, s) {
   ctx.restore();
   return bw * s;
 }
-// Jedna ikonka; prev – ta sama statystyka przed ulepszeniem (null = nowa umiejętność, undefined = bez porównania)
-function tdChipW(c, prev) {
-  ctx.font = TDF(800, 9.5);
-  let w = 19 + ctx.measureText(c.v).width;
-  if (prev && prev.v !== c.v) w += ctx.measureText(prev.v + "→").width;
-  return w;
-}
-function tdChipDraw(x, y, c, prev) {
-  const w = tdChipW(c, prev),
-    isNew = prev === null,
-    changed = isNew || (prev && prev.v !== c.v);
-  ctx.fillStyle = isNew ? "rgba(70,190,120,.18)" : "rgba(143,115,214,.13)";
-  rr(x, y, w, 16, 8);
+// Kafelki na karcie wieży (układ z Fasolki, jak w Dokładnych danych – 29c): id z tdSkyChips → [podpis, tło]
+const TD_CHIP = {
+  dmg: ["obrażenia", "#FFE3EA"],
+  rate: ["strzał co", "#DDF3F6"],
+  rng: ["zasięg", "#E3F5E1"],
+  multi: ["cele naraz", "#E4E6FA"],
+  slow: ["szybkość", "#DDF3F6"],
+  last: ["po wyjściu", "#E4E6FA"],
+  weak: ["obrażenia wież", "#FFE3EA"],
+  haste: ["przerwa wież", "#DDF3F6"],
+  reach: ["zasięg wież", "#E3F5E1"],
+  amp: ["obrażenia wież", "#FFE3EA"],
+  chain: ["trafia stworów", "#E4E6FA"],
+  kb: ["cofa o", "#E4E6FA"],
+  hslow: ["ciężkie", "#FFE9DC"],
+  heavy: ["cofa ciężkie", "#FFE9DC"],
+  area: ["krąg rażenia", "#E4E6FA"],
+  stop: ["zatrzymuje na", "#FFE9DC"],
+  near: ["cofa też obok", "#FFE9DC"],
+  pierce: ["przebija pancerz", "#E4E6FA"],
+};
+// Sama wartość, bez słów, które są już w podpisie
+const tdChipVal = (c) => (/^(heavy|near|pierce)$/.test(c.id) ? "tak" : c.v.replace(/^(wieże|przerwa|zasięg|krąg|ciężkie) | cele$/g, ""));
+// Kafelek w×31; prev – ta sama statystyka przed ulepszeniem (null = nowa umiejętność, undefined = bez porównania)
+function tdChipDraw(x, y, w, c, prev) {
+  const [lbl, col] = TD_CHIP[c.id] || [c.id, "#EFE8FA"],
+    v = tdChipVal(c);
+  ctx.fillStyle = col;
+  rr(x, y, w, 31, 8);
   ctx.fill();
-  ctx.textAlign = "left";
-  ctx.textBaseline = "middle";
-  ctx.font = TDF(800, 9);
+  ctx.textAlign = "center";
+  ctx.fillStyle = prev === undefined ? TDUI.title : "#23855A";
+  ctx.fillText(tdFitLine(prev ? tdChipVal(prev).replace(/( s|%)$/, "") + "→" + v : c.i + " " + v, w - 4, 11.5, 7.5, 900), x + w / 2, y + 14.5);
   ctx.fillStyle = TDUI.text;
-  ctx.fillText(c.i, x + 4, y + 8.5);
-  ctx.font = TDF(800, 9.5);
-  let tx = x + 16;
-  if (prev && prev.v !== c.v) {
-    ctx.fillStyle = TDUI.sub;
-    const a = prev.v + "→";
-    ctx.fillText(a, tx, y + 8.5);
-    tx += ctx.measureText(a).width;
-  }
-  ctx.fillStyle = changed ? "#2E9F6B" : TDUI.text;
-  ctx.fillText(c.v, tx, y + 8.5);
-  ctx.textBaseline = "alphabetic";
-  return w;
+  ctx.fillText(tdFitLine(lbl, w - 4, 8.5, 6.5, 700), x + w / 2, y + 25.5);
+  ctx.textAlign = "left";
 }
+// Krótki opis wieży na kartę: połączone mają go w polu s (24e), pozostałe – na stronie „Wieże” w Zasadach (28i)
+const tdShort = (k) => TD_TOWERS[k].s || TD_RULES_PAGES.find((p) => p.towers).towers[k];
 // Tekst w jednej linii: zmniejsza czcionkę od fs do min, a potem ucina wielokropkiem
 function tdFitLine(text, maxW, fs, min, weight) {
   for (; fs > min; fs -= 0.5) {
@@ -127,25 +134,17 @@ function tdInfoPanel(m, opt) {
   const rows = [];
   // wąski ekran, pełny opis: bez ikonek (te same liczby są w tekście), żeby karta zmieściła się nad dolnym paskiem
   if (tower && !(m.more && VW <= 740)) {
-    const old = info.up ? tdChips(info.k, Math.min(2, info.lv - 1), m.sen) : null;
-    let row = [],
-      rw = 0;
-    for (const c of tdChips(info.k, info.lv, m.sen)) {
-      const prev = old ? old.find((o) => o.id === c.id) || null : undefined,
-        cwid = tdChipW(c, prev);
-      if (prev && prev.v === c.v) continue; // przy ulepszaniu tylko to, co się zmienia
-      if (row.length && rw + cwid > cw) {
-        rows.push(row);
-        row = [];
-        rw = 0;
-      }
-      row.push([c, prev]);
-      rw += cwid + 4;
-    }
-    if (row.length) rows.push(row);
+    // po trzy kafelki w rzędzie; przy ulepszaniu tylko to, co się zmienia
+    const old = info.up ? tdChips(info.k, Math.min(2, info.lv - 1), m.sen) : null,
+      list = tdChips(info.k, info.lv, m.sen)
+        .filter((c) => c.id !== "leg")
+        .map((c) => [c, old ? old.find((o) => o.id === c.id) || null : undefined])
+        .filter(([c, prev]) => !prev || prev.v !== c.v);
+    for (let i = 0; i < list.length; i += 3) rows.push(list.slice(i, i + 3));
   }
   const body = [];
   ctx.font = TDF(600, 10.5);
+  if (tower && !m.more && !info.up) body.push(...tdWrap(tdShort(info.k), cw).map((l) => ({ l })));
   if (!tower || m.more) (tower ? tdTowerFull(info.k, info.lv, m.sen) : [info.x]).forEach((p, i) => body.push(...tdWrap(p, cw).map((l, j) => ({ l, gap: i > 0 && j === 0 }))));
   const skill = tower && !m.more ? tdNextSkill(info.k, info.lv, info.up) : "";
   ctx.font = TDF(700, 9.5);
@@ -154,7 +153,8 @@ function tdInfoPanel(m, opt) {
     senH = senT ? senL.length * 12 + 10 : 0;
   const skillL = skill ? tdWrap("⭐ " + skill, cw - 12) : [],
     bodyH = body.length ? body.length * 13 + body.filter((b) => b.gap).length * 4 + 4 : 0,
-    h = 24 + rows.length * 19 + bodyH + (skill ? skillL.length * 12 + 10 : 0) + senH + (act ? 36 : 0) + 7,
+    lvH = tower ? 20 : 0, // rząd z poziomem
+    h = 24 + lvH + rows.length * 34 + bodyH + (skill ? skillL.length * 12 + 10 : 0) + senH + (act ? 36 : 0) + 7,
     [x, y] = tdPanelPos(m, w, h),
     x0 = x + pad,
     ty = y + 18;
@@ -175,14 +175,27 @@ function tdInfoPanel(m, opt) {
   // tytuł, plakietka pokonanych, znaczek rozwijania
   const hasKills = tower && info.kills !== undefined,
     killTxt = hasKills ? "" + info.kills : "";
-  ctx.font = TDF(800, 8);
-  const kw = hasKills ? (ctx.measureText(killTxt).width + 17) * 1.3 + 8 : 0;
-  const title = tdFitLine(info.t, cw - kw - (tower ? 22 : 0), 13, 10, 800);
+  const title = tdFitLine(info.t, cw - (tower ? 22 : 0), 13, 10, 800);
   ctx.textAlign = "left";
   ctx.fillStyle = TDUI.title;
   ctx.fillText(title, x0, ty);
-  const tw = ctx.measureText(title).width;
-  if (hasKills) tdSkullTag(x0 + tw + 8, ty - 11.5, killTxt, 1.3);
+  if (tower) {
+    // poziom: fioletowa plakietka i kropki (złote – zdobyte), po prawej pokonane stwory
+    const n = Math.min(3, info.lv) + 1,
+      txt = info.up ? `Poziom ${n - 1} → ${n}` : `Poziom ${n} z ${TD_TOWERS[info.k].lvMax}`;
+    ctx.font = TDF(800, 10);
+    const lw = ctx.measureText(txt).width + 14;
+    ctx.fillStyle = TDUI.violet;
+    rr(x0, y + 25, lw, 15, 7.5);
+    ctx.fill();
+    ctx.fillStyle = "#fff";
+    ctx.fillText(txt, x0 + 7, y + 36);
+    for (let i = 0; i < TD_TOWERS[info.k].lvMax; i++) {
+      ctx.fillStyle = i < n ? "#F0B341" : "#DCD3EE";
+      circ(x0 + lw + 10 + 10 * i, y + 32.5, 3.4);
+    }
+    if (hasKills) tdSkullTag(x0 + lw + 50, y + 25, killTxt, 1.3);
+  }
   if (tower) {
     const ix = x0 + cw - 9,
       iy = ty - 4;
@@ -197,11 +210,11 @@ function tdInfoPanel(m, opt) {
     ctx.textAlign = "left";
   }
   // ikonki statystyk
-  let cy = y + 25;
+  let cy = y + 25 + lvH;
   for (const row of rows) {
-    let cx = x0;
-    for (const [c, prev] of row) cx += tdChipDraw(cx, cy, c, prev) + 4;
-    cy += 19;
+    const tw = (cw - 8) / 3;
+    row.forEach(([c, prev], i) => tdChipDraw(x0 + i * (tw + 4), cy, tw, c, prev));
+    cy += 34;
   }
   // opis
   ctx.textAlign = "left";

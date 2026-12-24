@@ -72,7 +72,7 @@ function tdOpen(kind, x, y, ref, quiet) {
       back = tdRefund(w),
       backEn = tdRefundEn(w);
     let slot = 0;
-    m.info = { t: `${t.n} · poziom ${tdLvN(w) + 1}/${t.lvMax}`, k: w.k, lv: w.lv, kills: t.aura ? undefined : w.kills || 0 };
+    m.info = { t: t.n, k: w.k, lv: w.lv, kills: t.aura ? undefined : w.kills || 0 };
     for (const i of ways)
       m.opts.push({
         id: "up",
@@ -83,7 +83,7 @@ function tdOpen(kind, x, y, ref, quiet) {
         okf: () => TD.coins >= up[0] && TD.en >= up[1],
         act: 1,
         btn: "Ulepsz · " + up[0] + (up[1] ? " +" + up[1] + "◆" : ""),
-        info: { t: ways.length > 1 ? "Poziom 4: " + t.way[i] : `Ulepsz do poziomu ${w.lv + 2}/${t.lvMax}`, k: w.k, lv: w.lv + 1 + i, up: 1 },
+        info: { t: ways.length > 1 ? "Poziom 4: " + t.way[i] : `Ulepsz: ${t.n}`, k: w.k, lv: w.lv + 1 + i, up: 1 },
         fn: () => tdUpgrade(w, i),
       });
     // łączenie z sąsiednią wieżą (24e)

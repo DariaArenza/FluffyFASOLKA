@@ -30,7 +30,7 @@ Opis referencji:
 - **Wrogowie (4):** latawiec (szybki, liczny), chmurak (wytrzymały), kryształowy ptak (odporny), duch chmur (elitarny, dużo HP).
 - **Assety:** wyspa z trawą, mała wysepka, krąg pod wieżę z rombem, łuk ruin, kolumna, altana z kopułą, portal z kryształem, fioletowe chorągwie, żółty wiatraczek, różowe drzewo, krzak ze stokrotkami, kwiaty, chmura, balon, kryształy na wysepce.
 
-## Stan teraz (lbd-0.9.64, 24.12.2026)
+## Stan teraz (lbd-0.9.65, 24.12.2026)
 | Mapa | Otwiera się | Czym się wyróżnia | Dane |
 |---|---|---|---|
 | 1 „Wietrzna łąka” | od razu | zawijasy, wodospad, wiatr; boss Burzowy wieloryb | `28v` (fale, monety i życia z `24b`) |
