@@ -94,3 +94,4 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | `30e_welna_ozdoby.js` | mapa 3 „Wełniana Dolina”: mniejsze ozdoby (SKY_DECO): kłębek z nitką, grzybki, drzewka z loczków, dzwonki, latarnia na lasce, płotek z włóczki, kwiaty-pompony, krzewy z loczków i z jagódkami. Każda rysuje wokół (0,0) = środek podstawy. Ustawienie – TP_M3 (24f). |
 | `30f_welna_owczarnia.js` | mapa 3 „Wełniana Dolina”: owczarnia u góry, obok Domku (SKY_DECO.owczarnia, ok. 132 × 122). |
 | `30g_welna_sen.js` | mapa 3 „Wełniana Dolina”: rysunki działania nowych odcinków drogi – „z z z” przy sennych kręgach (weSenne, woła tdDynamic w 26c; weZzz też na karcie wieży, 26d) i kubraczek z włóczki na stworze (weKubraczek, woła tdEnemy w 26b). |
+| `30h_welna_kot.js` | rysunek bossa mapy 3, Kot Kłębuś (SKY_EN.kot, weMotek – kłębek z nitek). **Propozycja do oceny – niepodłączony** w index.html i sw.js. |
