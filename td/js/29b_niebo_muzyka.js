@@ -165,7 +165,7 @@ function musTick(ph, boss, song) {
   }
   if (!MUS.next) musFadeIn(now);
   if (MUS.next < now) MUS.next = now + 0.08; // start albo powrót po przerwie – bez nadrabiania nut
-  while (MUS.next < now + 0.4) musStep(ph, boss);
+  while (MUS.next < now + 0.6) musStep(ph, boss); // zapas na chwilę, gdy telefon rysuje dużo stworów
 }
 function musStep(ph, boss) {
   const S = musParse(LBD_SONGS[MUS.song]),

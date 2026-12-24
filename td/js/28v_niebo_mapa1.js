@@ -40,13 +40,14 @@ const TD_MAPA1N = Object.assign({}, TD_LEVELS[0], {
   id: "laka1",
   name: "Wietrzna łąka",
   thumb: [196, 420, 236], // wycinek mapy na karcie wyboru: wiatrak i tulipany [środek x, y, bok]
-  hpMul: 1.9, // 1,8 przed nowymi kręgami (0.9.78), 1,55 przed większym zasięgiem wież (0.9.45), 1,75 przed Balonikami i Zającami; symulacja 24.12.2026: przeciętny gracz wygrywa każdą obroną z wieżami strzelającymi, początkujący zwykle też
+  hpMul: 2.8, // 1,9 przed mocami wież (0.9.85), 1,8 przed nowymi kręgami (0.9.78), 1,55 przed większym zasięgiem wież (0.9.45), 1,75 przed Balonikami i Zającami; symulacja 24.12.2026: przeciętny gracz wygrywa każdą obroną z wieżami strzelającymi, początkujący zwykle też
   // Ten sam przebieg co w starej mapie: wejście z lewej, zawijas, wodospad, wiatr, gęsta chmura, drugi zawijas, baza po prawej.
   A: tpWygnij(skyPath([[30, 280], [130, 280, ""], [130, 88, ""], [230, 88, ""], ["loop", 44, 46, -1, ""], [830, 88, ""], [830, 205, "b"], [830, 240, ""], [780, 240, ""], [610, 240, "+"], [560, 240, ""], [450, 240, "-"], [400, 240, ""], [400, 468, ""], [520, 468, ""], ["loop", 44, 46, 1, ""], [700, 468, ""], [700, 392, ""], [880, 392, ""]])),
   gate: [30, 280],
   base: [896, 392],
   mouse: [940, 430],
   pads: [skyLoopHole([230, 88], [1, 0], 44, 46, -1), skyLoopHole([520, 468], [1, 0], 44, 46, 1), [181, 172], [382, 174], [572, 168], [674, 166], [762, 180], [466, 306], [480, 398], [656, 322], [784, 322]],
+  chmura: [466, 306], // krąg pod gęstą chmurą (24g)
   sky: { top: 1, ramka: [[1010, 130, 80, 0.7], [-40, 140, 60, 0.75]], deco: [], tp: TP_M1, styl: "laka", pal: {}, isles: [], small: [] },
 });
 if (!/[?&]stara1\b/.test(location.search)) TD_LEVELS[0] = TD_MAPA1N;

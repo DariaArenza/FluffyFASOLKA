@@ -13,7 +13,7 @@ function tdStatic(f) {
     k = Math.min(S * dpr, 2.2, 4096 / cw, 4096 / ch),
     W2 = Math.round(cw * k),
     H2 = Math.round(ch * k),
-    key = [W2, H2, TD.lv].join("|");
+    key = [W2, H2, TD.lv, TD.chm].join("|");
   if (TDST.k !== key) {
     TDST.cv = TDST.cv || document.createElement("canvas");
     TDST.cv.width = W2;

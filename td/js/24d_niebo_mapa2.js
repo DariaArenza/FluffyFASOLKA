@@ -59,7 +59,7 @@ const TD_MAPA2 = (() => {
     thumb: [112, 140, 232], // wycinek mapy na karcie wyboru: szklarnia [środek x, y, bok]
     diff: 2,
     waves: 20,
-    hpMul: 1.15, // 1,05 przed nowymi kręgami (0.9.78), 1,18 przed zwrotnicą, która obraca się sama; 1,15 przed większym zasięgiem wież (0.9.45), 1,4 przed nowymi stworami i Królową dmuchawców; symulacja 24.12.2026: przy 1,05 i 310 monetach przeciętny gracz wygrywa, same Kryształowe tylko z wprawą
+    hpMul: 1.65, // 1,15 przed mocami wież (0.9.85); 1,05 przed nowymi kręgami (0.9.78), 1,18 przed zwrotnicą, która obraca się sama; 1,15 przed większym zasięgiem wież (0.9.45), 1,4 przed nowymi stworami i Królową dmuchawców; symulacja 24.12.2026: przy 1,05 i 310 monetach przeciętny gracz wygrywa, same Kryształowe tylko z wprawą
     hpq: 0.035,
     bossMul: 0.6,
     coins: 310, // dwie drogi do obsadzenia; przy 200 zdarzały się porażki już w 5. fali

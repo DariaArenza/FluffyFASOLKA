@@ -29,7 +29,7 @@ const TD_RULES_PAGES = [
     t: "Budowa i ulepszanie",
     rows: [
       ["+", "Dotknij kręgu z plusem, wybierz wieżę i dotknij jej jeszcze raz, aby zbudować."],
-      ["⬆", `Dotknij wieży, aby ją ulepszyć. Ma 4 poziomy, a ostatni kosztuje też ${TD_MASTER_EN}◆. Na 4. poziomie wybierasz jedną z dwóch premii.`],
+      ["⬆", `Dotknij wieży, aby ją ulepszyć. Ma 4 poziomy, a ostatni kosztuje też ${TD_MASTER_EN}◆. Każdy poziom daje nową moc, a na 4. wybierasz jedną z dwóch.`],
       ["✕", "Sprzedaż oddaje 70% monet. Wieża postawiona w tej przerwie oddaje wszystko."],
       ["=", `Łączenie: dwie sąsiednie wieże na tym samym poziomie zamienisz w jedną nową za ${TD_MERGE}◆. Co z czego powstaje, zobaczysz w zakładce „Wieże”.`],
       ["☁", "Obłok: raz na falę dotknij myszki, a zatrzyma na chwilę wszystkie stwory."],
@@ -49,7 +49,7 @@ const TD_RULES_PAGES = [
     t: "Fale 21–100 i ulepszenia",
     rows: [
       ["100", "Po wygranej możesz grać dalej, aż do setnej fali, z tymi samymi wieżami i odnowionymi życiami. Gra zapisuje się w każdej przerwie."],
-      ["⬆", "Od 21. fali wieże z 4. poziomu ulepszysz do 7. Diamentów dostajesz więcej: 2 za falę, a 4 za co piątą."],
+      ["⬆", "Od 21. fali wieże z 4. poziomu ulepszysz do 7., a każdy poziom to nowa moc. Diamentów dostajesz więcej: 2 za falę, a 4 za co piątą."],
       ["☾", "Przychodzą mroczne stwory: mają więcej zdrowia i mocniejsze sztuczki. Od 36. fali dochodzą zupełnie nowe."],
       ["👑", "W setnej fali czeka Nocny Smok. Ma trzy etapy, a każdy jest groźniejszy."],
       ["★", `Gwiazdki wydasz na ekranie krainy w „Ulepszeniach”, które działają na każdej mapie. Pierwsza pokonana setna fala na mapie daje ${TD_FAR_STARS} gwiazdki.`],

@@ -20,6 +20,7 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | `24d_niebo_mapa2.js` | mapa 2 „Ogród dmuchawców” (widok 3/4, mięta, zwrotnica): układ ozdób i brzegu (TP_M2), trasy, kręgi, fale. |
 | `24e_niebo_laczenie.js` | łączenie wież (24.12.2026, pomysł z Podwodnej twierdzy w Fasolce). Wieże z altany z „Dalekim wzrokiem”: `TD_FARMIX`, `tdMixRes`, pole `only4`. |
 | `24f_niebo_mapa3.js` | mapa 3 „Wełniana Dolina” (widok 3/4, lawenda, owieczki i włóczka): trasa, układ ozdób (TP_M3), kręgi. |
+| `24g_niebo_moce.js` | moce wież na poziomach 2–7 (`TD_MOCE`, `tdMoc(w, rodzaj)`), „Obie drogi naraz” na 7. poziomie (`tdObie`, woła tdLvV w 33), działanie (tdMocPrzed/Po/Pop – woła tdHit w 25; tdMocRyk, tdMocWia), gęsta chmura na kręgu (`L.chmura`, `TD.chm`, `tdChmGo`, `TD_CHM`). |
 
 ## Logika i sterowanie
 | Plik | Co zawiera |
@@ -89,7 +90,7 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 ## Dźwięk i przeloty
 | Plik | Co zawiera |
 |---|---|
-| `29_niebo_dzwiek.js` | silnik dźwięku (lbdAudio, noteAt, noiseHit) i odgłosy gry (tdSfx). |
+| `29_niebo_dzwiek.js` | silnik dźwięku (lbdAudio, noteAt, noiseHit) i odgłosy gry (tdSfx). Każda nuta i szum są liczone raz (`LBD_BUF`, lbdBuf) i odtwarzane; nie wracaj do generatorów na żywo, bo telefon trzeszczy. Pomiar: `node docs/narzedzia/lbd_dzwiek.js`. |
 | `29b_niebo_muzyka.js` | podniebna muzyka z warstwami (menu, budowa, fala, boss) – melodie w LBD_SONGS, numer melodii ma mapa w polu „song” (bez pola gra nr 0, Wiatraczkowa karuzela – wybór użytkowniczki 23.12.2026), ekran wyboru map – LBD_MENU_SONG. |
 | `29g_niebo_przeloty.js` | mapy 3/4: od czasu do czasu coś przelatuje – cień chmury, klucz ptaków, chmurka przy brzegu. |
 

@@ -1,7 +1,6 @@
 // 26d_podwodna_panel.js — Little Bean Defense, część 4: mała karta z opisem obok kręgu (tdInfoPanel, miejsce: tdPanelPos):
 // plakietka „Poziom 3 z 4” z kropkami, podpisane kafelki statystyk (tdChips, TD_CHIP), krótki opis (tdShort), porównanie przy ulepszaniu (stara → nowa wartość), złota ramka ⭐ z następną umiejętnością,
 // plakietka pokonanych stworów przy tytule i rozwijanie pełnego opisu dotknięciem chmurki (m.more)
-const tdNum = (x) => String(+(+x).toFixed(2)).replace(".", ",");
 // Statystyki wieży k na poziomie lv jako ikonki: {id, i (ikonka), v (tekst)} – tdSkyChips w 24c
 function tdChips(k, lv, sen, rk) {
   return tdSkyChips(k, lv, sen, rk);
@@ -10,15 +9,19 @@ function tdChips(k, lv, sen, rk) {
 const tdLv4Txt = (t) => (t.lv4b ? `${t.lv4} albo ${t.lv4b}` : t.lv4);
 function tdNextSkill(k, lv, up, rk) {
   const t = TD_TOWERS[k];
-  if (rk) return "";
-  if (!up && lv >= 3 && TD.inf) return "Możesz ją ulepszać aż do 7. poziomu"; // po 20. fali (33)
+  const n = Math.min(3, lv) + 1 + (rk || 0), // poziom 1–7
+    moc = tdMocTxt(k, up ? n : n + 1, lv); // moce poziomów 2, 3 i 5–7 (24g)
+  if (up && moc) return "Nowa moc! " + moc;
+  if (!up && lv >= 3) return TD.inf && moc ? `Na ${n + 1}. poziomie: ${moc}` : "";
+  if (!up && lv < 2 && moc) return `Na ${n + 1}. poziomie: ${moc}`;
   if (up && lv >= 3) return "Odblokujesz: " + (lv === 4 ? t.lv4b : t.lv4);
   return lv < 3 ? "Na 4. poziomie: " + tdLv4Txt(t) : "";
 }
 // Pełny opis wieży po rozwinięciu – akapity
 function tdTowerFull(k, lv, sen, rk) {
   const t = TD_TOWERS[k],
-    p = [t.d, tdTowerStats(k, lv, sen, rk) + "."];
+    p = rk ? [] : [t.d, tdTowerStats(k, lv, sen, rk) + "."]; // poziomy 5–7: same moce (liczby są w kafelkach), inaczej karta nie mieści się na telefonie
+  for (let i = 2; i <= Math.min(3, lv) + 1 + (rk || 0); i++) if (tdMocLv(k, i)) p.push(`✓ ${tdMocTxt(k, i, lv)}.`); // zdobyte moce (24g)
   p.push(lv >= 3 ? `✓ ${lv === 4 ? t.lv4b : t.lv4}.` : `⭐ Na 4. poziomie: ${tdLv4Txt(t)}.`);
   return p;
 }
@@ -128,7 +131,7 @@ function tdInfoPanel(m, opt) {
   const info = opt ? opt.info : m.info,
     tower = info.k !== undefined,
     act = opt && opt.act,
-    w = tower && m.more && VW > 740 ? 256 : 206,
+    w = tower && m.more && VW > 740 ? (info.rk || info.lv > 0 ? 330 : 256) : 206,
     pad = 11,
     cw = w - 2 * pad;
   // --- układ treści (najpierw liczymy wysokość) ---
@@ -145,7 +148,11 @@ function tdInfoPanel(m, opt) {
   }
   const body = [];
   ctx.font = TDF(600, 10.5);
-  if (tower && !m.more && !info.up) body.push(...tdWrap(tdShort(info.k), cw).map((l) => ({ l })));
+  if (tower && !m.more && !info.up) {
+    body.push(...tdWrap(tdShort(info.k), cw).map((l) => ({ l })));
+    const M = tdMoceDo(info.k, Math.min(3, info.lv) + 1 + (info.rk || 0)); // nazwy zdobytych mocy (24g)
+    if (M.length) body.push(...tdWrap("Moce: " + M.map((q) => q[2]).join(", "), cw).map((l, j) => ({ l, gap: j === 0 })));
+  }
   if (!tower || m.more) (tower ? tdTowerFull(info.k, info.lv, m.sen, info.rk) : [info.x]).forEach((p, i) => body.push(...tdWrap(p, cw).map((l, j) => ({ l, gap: i > 0 && j === 0 }))));
   const skill = tower && !m.more ? tdNextSkill(info.k, info.lv, info.up, info.rk) : "";
   ctx.font = TDF(700, 9.5);

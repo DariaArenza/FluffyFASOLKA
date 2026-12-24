@@ -145,6 +145,13 @@ function tdOpen(kind, x, y, ref, quiet) {
         () => TD.coins >= tdSwapCost() && TD.en < TD_EN_MAX,
         tdSwapEn,
       ],
+      chm: [
+        "Gęsta chmura",
+        "Spowalnia stwory na drodze, ale zasłania krąg. Gdy ją rozwiejesz, postawisz tu wieżę, a chmura zniknie też z drogi.",
+        `Rozwiej · ${TD_CHM}`,
+        () => TD.coins >= TD_CHM,
+        tdChmGo,
+      ],
     }[kind];
     m.info = { t: title, x: text };
     m.opts.push({ hidden: 1, x, y, act: 1, btn, okf, info: m.info, fn });
@@ -200,6 +207,7 @@ function tdTap(x, y) {
   if (TD.mode === "wave" && TD.power && near(L.mouse[0], L.mouse[1] - 10, 24)) return void tdMousePower();
   // wieża: cały prostokąt od kręgu do czubka; krąg: także znak „+” nad nim
   for (const w of TD.towers) if (towerHit(w)) return void tdOpen("tower", w.x, w.y, w);
+  if (TD.chm && ((Math.abs(mx - L.chmura[0]) < 28 && my > L.chmura[1] - 24 && my < L.chmura[1] + 32) || (!TD.menu && tdDrogaAt(mx, my) === "chmura"))) return void tdOpen("chm", L.chmura[0], L.chmura[1], null);
   for (const p of tdPads()) if (!tdTowerAt(p.x, p.y) && Math.abs(mx - p.x) < 24 && my > p.y - 28 && my < p.y + 12) return void tdOpen("pad", p.x, p.y, p);
   // samo dotknięcie odcinka drogi mówi, co on robi (29h)
   if (!TD.menu) tdDrogaSay(mx, my);

@@ -55,8 +55,9 @@ function tdDrawRange() {
   // Kółko jest fioletowe, a na fioletowej ziemi (lawenda, mapa 3) malinowe: SKY.plus
   const p = CALM ? 0.5 : 0.5 + 0.5 * Math.sin(4 * T),
     strong = TD.mode === "build";
+  tdDrawChm(); // krąg pod gęstą chmurą (24g)
   for (const pad of tdPads()) {
-    if (tdTowerAt(pad.x, pad.y) || (m && m.x === pad.x && m.y === pad.y)) continue;
+    if (tdChmPad(pad.x, pad.y) || tdTowerAt(pad.x, pad.y) || (m && m.x === pad.x && m.y === pad.y)) continue;
     ctx.strokeStyle = `rgba(255,255,255,${(strong ? 0.5 : 0.3) + 0.35 * p})`;
     ctx.lineWidth = 1.8;
     ctx.beginPath();

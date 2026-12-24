@@ -14,8 +14,8 @@ const BU_NIEB = { dd: "#3E68BC", d: "#5284D8", c: "#7DAEF0", l: "#BCD9FC", ll: "
   BU_WIATR = { fuga: "#6C93D6", d: "#8FB2EA", c: ["#C6DEFB", "#DAEAFD", "#B6D2F8", "#CFE3FC"] }; // płyty wiatru
 // ---------- zmienny wiatr ----------
 // Jeden na całą mapę: co L.wiatr sekund fali zmienia kierunek. TD.wiatr = { k – 1 w prawo albo -1 w lewo, t – ile s do zmiany, a – ile s od zmiany, n – ile razy się zmienił }.
-// Na płytach „w” stwór idący z wiatrem biegnie jak na „+”, a pod wiatr zwalnia jak w chmurze „-”.
-const BU_ZWIATREM = 1.6, BU_PODWIATR = 0.6, BU_OBROT = 1.2; // BU_OBROT – tyle s obracają się rękawy i strzałka
+// Na płytach „w” stwór idący z wiatrem biegnie jak na „+”, a pod wiatr idzie normalnie (testerzy, 24.12.2026: droga ma przeszkadzać graczowi, a nie pomagać; wcześniej zwalniał ×0,6).
+const BU_ZWIATREM = 1.6, BU_PODWIATR = 1, BU_OBROT = 1.2; // BU_OBROT – tyle s obracają się rękawy i strzałka
 let BU_W = 1; // do rysowania: od -1 do 1, płynnie (ustawia buWiatrRys)
 const buWiatr = () => TD.wiatr || (TD.wiatr = { k: 1, t: TD.L.wiatr, a: 9, n: 0 });
 // woła tdSim (25) tylko w czasie fali
@@ -102,7 +102,7 @@ TD_LEVELS.push(Object.assign({}, TD_LEVELS[0], {
   first: [2, 5, 3, 10],
   extra: { isk: 6, par: 8, zaj: 12 },
   themes: [2, 4, 1, 3], // fala 5 porywisty wiatr, 10 iskierki (z bossem), 15 kryształowa
-  hpMul: 1.7, // 1,6 przed nowymi kręgami (0.9.78); symulacja 24.12.2026: przy 1,5 wygrywa prawie każdy, przy 1,75 same Kryształowe nigdy; 1,6 – przeciętny gracz wygrywa, początkujący zależnie od obrony
+  hpMul: 2.45, // 1,7 przed mocami wież (0.9.85), 1,6 przed nowymi kręgami (0.9.78); symulacja 24.12.2026: przy 1,5 wygrywa prawie każdy, przy 1,75 same Kryształowe nigdy; 1,6 – przeciętny gracz wygrywa, początkujący zależnie od obrony
   A: buTrasa(),
   gate: [914, 420],
   base: [330, 290],

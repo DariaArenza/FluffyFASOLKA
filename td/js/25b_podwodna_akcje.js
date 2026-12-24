@@ -105,6 +105,7 @@ function tdUpgrade(w, b) {
   }
   w.lv += b && w.lv === 2 ? 2 : 1;
   tdFx(w.x, w.y - 14, TDC.crys, 12, true);
+  tdMocMsg(w);
   if (tdMaster(w)) TD.rings.push({ k: "up4", x: w.x, y: w.y, b: w.lv === 4, t: 0, max: 1.1 }); // rozbłysk mistrza (28p)
   tdSfx(tdMaster(w) ? "master" : "upg");
   rapTd("up", w.k);
@@ -169,16 +170,19 @@ function tdAuras() {
   const al = TD.towers.filter((s) => TD_TOWERS[s.k].haste && !(s.stun > 0) && !(s.wel > 0));
   for (const w of TD.towers) {
     let h = 0,
+      o = 0, // osłona przed grzmotem i włóczką (24g)
       a = 0,
       r = 0;
     if (!TD_TOWERS[w.k].aura)
       for (const s of al)
         if (s !== w && tdAuraIn(s.k, s.x, s.y, tdStat(s, "rng"), w)) {
           h = Math.max(h, tdStat(s, "haste"));
+          o = Math.max(o, tdMoc(s, "osl") || 0);
           a = Math.max(a, tdStat(s, "amp"));
           r = Math.max(r, tdStat(s, "reach"));
         }
     w.bC = 1 - h;
+    w.bO = o;
     w.bD = (1 + a) * (1 + tdDrzV("dmg")); // z ulepszeniami za gwiazdki (33d)
     w.bR = (1 + r) * (1 + tdDrzV("rng"));
     w.bH = h; // Wiatraczek: o tyle mocniej spowalnia (tdWiaSlow, 24c)

@@ -170,7 +170,7 @@ function tdDataCalc() {
     ["=", "Kolejność: obrażenia → premia altany → minus pancerz → premia wiatraczka → mgła."],
     ["◎", "Zasięg i szybkość mają tę samą miarę: stwór o szybkości 30 przechodzi 60 w 2 s."],
     ["🐌", "Spowolnienia się nie sumują, działa najsilniejsze. Dwie altany też nie."],
-    [">>>", "Droga: wiatr ×1,6 szybkości, gęsta chmura ×0,6, wodospad ×2."],
+    [">>>", "Droga: wiatr ×1,6 szybkości, wodospad ×2, gęsta chmura ×0,6 (dopóki jej nie rozwiejesz)."],
     ["↩", `Podmuch cofa jednego stwora najwyżej o ${TD_KB_MAX} łącznie, potem już tylko rani.`],
     ["🌊", "Z każdą falą stwory mają więcej zdrowia i są szybsze o 2,5% wartości z 1. fali, a po 20. fali o 0,3%."],
   ];
@@ -311,6 +311,11 @@ function tdLvGain(k, i) {
     .map(([n, v]) => `${tdTile(n)[1]} ${v[prev]}→${v[i]}`)
     .join(" · ");
 }
+// Moc na poziomie i oraz (dla 4.) nazwy mocy z poziomów 5–7 (24g)
+function tdMocGain(k, i) {
+  if (i < 3) return tdMocTxt(k, i + 1);
+  return "Poziomy 5–7 (po 20. fali): " + [5, 6, 7].map((n) => tdMocLv(k, n)[2]).join(", ");
+}
 function tdDataTower(x, y, w, k) {
   const D = TD_DATA,
     t = TD_TOWERS[k],
@@ -367,6 +372,6 @@ function tdDataTower(x, y, w, k) {
   ctx.fill();
   tdDataText(lv ? `Co daje poziom ${Math.min(lv, 3) + 1}` + (t.way && lv > 2 ? `: ${t.way[lv - 3]}` : "") : t.only4 ? "Jak ją zdobyć" : "Poziom 1", x + 10, cy + 15, TDF(800, 11), "#23855A");
   ctx.font = TDF(600, 10.5);
-  tdWrap(tdLvGain(k, lv), w - 20).slice(0, 3).forEach((l, i) => tdDataText(l, x + 10, cy + 28 + 12 * i, TDF(600, 10.5), TDUI.text));
-  gold(cy + 62, lv > 2 || t.only4 ? "✓ " + (lv === 4 ? t.lv4b : t.lv4) : "⭐ Na 4. poziomie: " + tdLv4Txt(t));
+  tdWrap((lv || t.only4 ? (lv > 2 || t.only4 ? "" : "★ " + tdMocGain(k, lv) + ". ") : "") + tdLvGain(k, lv), w - 20).slice(0, 3).forEach((l, i) => tdDataText(l, x + 10, cy + 28 + 12 * i, TDF(600, 10.5), TDUI.text));
+  gold(cy + 62, lv > 2 || t.only4 ? "✓ " + (lv === 4 ? t.lv4b : t.lv4) + " · " + tdMocGain(k, 3) : "⭐ Na 4. poziomie: " + tdLv4Txt(t));
 }

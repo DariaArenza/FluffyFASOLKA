@@ -161,3 +161,20 @@ Kolejność: najpierw działanie zwrotnicy i symulacja (wygląd tymczasowy), pot
 - **Naprawiony dawny błąd:** w okienku wygranej trzecia gwiazdka nigdy się nie zapalała, bo zegar okienka stawał po 1,2 s (`R.t`, 25b).
 - **Meteorowy żuk (lbd-0.9.84, kilka podejść z użytkowniczką):** gładkie pokrywy, przedplecze, rozwidlony róg, czułki, sześć zgiętych nóżek. Po pęknięciu pancerza otwiera pokrywy jak do startu i wystawia skrzydełka („idea otwartych skrzydeł jest fajna”). Odrzucone: głaz na grzbiecie, okrągłe kratery („krosty”), gwiazdki z paskiem na grzbiecie („dziwne”), pomarańczowy odwłok. W grze wersja 1 (gładka); do wyboru były też prążkowana i rozżarzona od spodu.
 - **Zapis trwającej gry (lbd-0.9.84, zgoda użytkowniczki):** `33e_zapis.js`, klucz `lbd_gra`, jeden zapis na mapę. Zapisuje się sam w przerwie, także przy zamknięciu gry; wyjście w środku fali wraca do przerwy przed nią. Porażka usuwa zapis. Po wygranej (20. i setna fala) można wyjść i później wrócić do wyzwania. Karta mapy: „Graj dalej: fala N” i „Od nowa” (z potwierdzeniem). Gdy po aktualizacji mapy krąg zniknie, monety za wieżę wracają. **Nowe pole stanu gry, które ma przetrwać wyjście, dopisz do `TD_GRA_POLA`** (pola wież zapisują się same).
+
+## Dźwięk, droga i moce wież (lbd-0.9.85, 24.12.2026) – NIE SCALAĆ, dopóki użytkowniczka nie powie, że można (testerzy testują wersję z main)
+- **Uwagi testerów:** muzyka trzeszczy; odcinki drogi pomagają graczowi, a mają przeszkadzać; ulepszenia zmieniają tylko liczby.
+- **Trzeszczenie:** dźwięk nie był za głośny (szczyt najwyżej 0,77 przy 100% głośności), tylko za ciężki: w walce 79 źródeł naraz i ok. 44% rdzenia mocnego komputera. Po zmianie 38 źródeł i ok. 13%: każdy dźwięk liczony raz, najwyżej 16 odgłosów naraz, krótszy pogłos, miękkie początki nut, większy zapas muzyki (0,6 s). Na prawdziwym telefonie **niesprawdzone** – zapytać testerów.
+- **Droga:** na Burzowej przełęczy stwory pod wiatr idą normalnie (było ×0,6), z wiatrem dalej ×1,6. Gęsta chmura (Wietrzna łąka, Wełniana Dolina) zasłania teraz jeden krąg; rozwianie kosztuje 25 monet, odsłania krąg i przywraca zwykłą szybkość na drodze. Okienko „Nowe na drodze!” pokaże się o nich jeszcze raz (pole `w` w TD_DROGA).
+- **Moce wież** (`24g_niebo_moce.js`): każdy poziom daje coś nowego. Wzór: Bloons TD 6 (ulepszenie zmienia zachowanie wieży) i Kingdom Rush (specjalne umiejętności na wysokich poziomach).
+
+| Wieża | 2 | 3 | 5 | 6 | 7 |
+|---|---|---|---|---|---|
+| Kryształowa | Mocny strzał | Rykoszet | Dobicie | Łamacz osłon | Obie drogi naraz |
+| Gromu | Naelektryzowanie | Porażenie | Wybuch | Łamacz osłon | Obie drogi naraz |
+| Wiatraczek | Pod wiatr | Ostre płatki | Silny ciąg | Zamieć | Obie drogi naraz |
+| Altana | Skarbonka | Osłona | Skarbiec | Pełna osłona | Obie drogi naraz |
+| Podmuch | Zdarcie osłon | Przelot | Dobicie | Zadyszka | Obie drogi naraz |
+
+  Poziom 4 to nadal wybór jednej z dwóch dróg. Połączone wieże mają własne zestawy.
+- **Balans:** `hpMul` 1,9 → 2,8; 1,15 → 1,65; 1,35 → 2,1; Burzowa 1,7 → 2,45, ale pierwsze fale prawie jak dawniej (`TD_MOC_HP`, 24). `TD_FAR_HP` 0,03/0,0007 → 0,05/0,0012. Fale 1–20 (5 losowań): przeciętny gracz wygrywa 80–100%, początkujący 40–100%, czyli podobnie jak przed zmianą. Fale 21–100 (tylko 2 losowania): bot dochodzi do setnej w ok. 60% gier.

@@ -117,6 +117,7 @@ function tdStart(levelIndex) {
     routeB: tdBuildRoute(L.B), // druga trasa (mapa ze zwrotnicą) albo null
     sw: 0, // zwrotnica: 0 – trasa A, 1 – trasa B
     st: {},
+    chm: L.chmura ? 1 : 0, // gęsta chmura na drodze i kręgu (24g)
     res: null,
     power: 1, // moc myszki: obłok dla wszystkich wrogów, raz na falę
     gateFx: 0,
@@ -156,7 +157,8 @@ function tdTowerAt(x, y) {
   return TD.towers.find((w) => w.x === x && w.y === y);
 }
 function tdStat(w, key) {
-  return tdLvV(w.k, key, w.lv, w.rk);
+  const v = tdLvV(w.k, key, w.lv, w.rk);
+  return key === "dmg" && w.krM > 1 ? v * w.krM : v;
 }
 function tdFx(x, y, color, count, bubble) {
   for (let i = 0; i < (count || 8); i++) {
@@ -284,9 +286,10 @@ function tdArmDmg(t, dmg, pierce) {
 // Wzmocnienie z altany (tdAuras): src.bD – mnożnik obrażeń.
 function tdHit(e, dmg, pierce, quiet, src) {
   if (e.hp <= 0) return;
-  const p = tdUmbrella(e);
+  const lam = tdMocPrzed(e, src), // moce wież (24g)
+    p = tdUmbrella(e);
   if (p) {
-    p.umb -= 1;
+    p.umb = Math.max(0, p.umb - (!TD_WTOR && src && (lam || tdMoc(src, "zdz")) ? 3 : 1));
     TD.rings.push({ k: "umb", x: p.x, y: p.y - 12, x2: e.x, y2: e.y, t: 0, max: 0.35 });
     tdSfx(p.umb ? "umb" : "umb0");
     return;
@@ -295,7 +298,7 @@ function tdHit(e, dmg, pierce, quiet, src) {
   const def = TD_EN[e.t];
   // Meteorowy żuk: poniżej połowy zdrowia pancerz pęka, a żuk przyspiesza
   if (def.pek && !e.pek && e.hp < def.pek[0] * e.max) (e.pek = 1), (e.sp *= def.pek[1]), tdFx(e.x, e.y, "#8C7BB8", 10);
-  dmg = tdArmDmg(e.t, dmg, pierce || e.pek);
+  dmg = tdArmDmg(e.t, dmg, pierce || lam || e.pek);
   if (e.wk > 0) dmg *= 1 + (e.wkF || 0);
   if (e.mist > 0) dmg *= def.mist[2]; // Duch chmur w osłonie z mgły
   if (e.tarS > 0) dmg = tdTarHit(e, dmg); // tarcza Tęczowego żółwia (33)
@@ -308,6 +311,7 @@ function tdHit(e, dmg, pierce, quiet, src) {
   }
   e.hp -= dmg;
   if (!quiet) e.hit = 0.12;
+  if (e.hp > 0) tdMocPo(e, src);
   if (e.hp > 0) return;
   // iskierka z pary: gdy druga żyje, ta wróci – monety dopiero za obie (tdUpdMore)
   if (def.twin && e.tw && e.tw.hp > 0) {
@@ -316,6 +320,7 @@ function tdHit(e, dmg, pierce, quiet, src) {
     tdSfx("x_" + tdRodz(e.t));
     return;
   }
+  tdMocPop(e, src);
   if (def.split) for (let i = 0; i < def.split[1]; i++) tdFoeChild(def.split[0], e.route, e.d - 11 * i, def.split[2], { gold: 1, sm: 0.8, off: 7 * (i - 1) });
   if (src) src.kills = (src.kills || 0) + 1;
   const boss = !!def.boss;
@@ -341,15 +346,18 @@ function tdEnemySpeed(e) {
   if (e.jmp > 0) return TD_EN[e.t].jump[1] / TD_EN[e.t].jump[2]; // w skoku nic go nie spowalnia
   let sp = e.sp;
   if (e.slow > 0) sp *= e.slowF;
-  if (e.gust > 0) sp *= e.gustF;
-  if (e.k === "-" && TD_EN[e.t].noCloud) return sp; // Kryształowy ptak przelatuje nad chmurą
+  const cis = e.cis > 0; // „Pod wiatr” (24g): nic nie przyspiesza
+  if (e.gust > 0 && !cis) sp *= e.gustF;
+  if (cis && (e.k === "+" || e.k === "w")) return sp;
+  if (e.k === "-" && (!TD.chm || TD_EN[e.t].noCloud)) return sp; // Kryształowy ptak przelatuje nad chmurą
   if (e.k === "w") return sp * buWiatrK(e); // zmienny wiatr (32)
   sp *= { "+": 1.6, "-": 0.6, b: 2, s: 0.85 }[e.k] || 1;
   return sp;
 }
 // Spowolnienie: liczy się najsilniejsze
-function tdSlow(e, f, time) {
-  if (TD_EN[e.t].noSlow) return; // Kometka (33)
+// sila – moc „Silny ciąg” Wiatraczka działa też na Kometkę (33)
+function tdSlow(e, f, time, sila) {
+  if (TD_EN[e.t].noSlow && !sila) return;
   e.slow = Math.max(e.slow, time);
   e.slowF = Math.min(e.slowF, f);
 }
@@ -374,6 +382,7 @@ function tdUpdEnemies(dt) {
     if (e.ice > 0) e.ice -= dt;
     if (e.slow > 0 && (e.slow -= dt) <= 0) e.slowF = 1;
     if (e.wk > 0) e.wk -= dt;
+    if (e.cis > 0) e.cis -= dt;
     if (e.gust > 0) e.gust -= dt;
     if (e.mist > 0) e.mist -= dt;
     if (e.freeze > 0) e.freeze -= dt;
@@ -437,7 +446,7 @@ function tdUpdEnemies(dt) {
       e.stunCd = def.stun[0] * (e.faza === 2 ? 0.6 : 1);
       TD.rings.push({ k: "stun", x: e.x, y: e.y, r: def.stun[1], t: 0, max: 0.6 });
       tdSfx("stun");
-      for (const w of TD.towers) if (Math.hypot(w.x - e.x, w.y - e.y) < def.stun[1]) (w.stun = def.stun[2]), (w.stunMax = def.stun[2]);
+      for (const w of TD.towers) if (Math.hypot(w.x - e.x, w.y - e.y) < def.stun[1]) (w.stun = w.stunMax = tdOslona(w, def.stun[2]));
     }
     if (e.d >= e.route.len) {
       e.hp = 0;
@@ -465,7 +474,7 @@ function tdWelCel(e, r) {
 function tdUpdWelna(dt) {
   for (const q of TD.welna) {
     if ((q.t += dt) < q.max || !TD.towers.includes(q.w)) continue;
-    q.w.wel = q.w.welMax = q.s;
+    if (!((q.w.wel = q.w.welMax = tdOslona(q.w, q.s)) > 0)) continue; // „Pełna osłona” altany
     tdSfx("wel1");
     if (TD.welN++ < 2) tdMsg("Dotknij oplątanej wieży, aby ją rozplątać!", 3);
   }
@@ -507,7 +516,11 @@ function tdUpdMore(dt) {
 // ---------- wieże i pociski ----------
 // Strzał wieży – działanie każdej wieży jest w tdSkyFire (24c); zwraca true, gdy wieża zadziałała
 function tdFire(w) {
-  return tdSkyFire(w);
+  w.krM = tdKrytTeraz(w); // „Mocny strzał” (24g)
+  const ok = tdSkyFire(w);
+  if (ok) w.strz = (w.strz || 0) + 1;
+  w.krM = 1;
+  return ok;
 }
 function tdShot(s) {
   s.tgt.pend = (s.tgt.pend || 0) + s.dmg;
@@ -538,6 +551,7 @@ function tdUpdShots(dt) {
       e.pend = Math.max(0, (e.pend || 0) - s.dmg);
       tdHit(e, s.dmg, !!s.pc, false, s.src);
       if (s.arc) tdArcHit(s, e);
+      tdMocRyk(s, e);
       tdFx(e.x, e.y, TDC.crysL, 4);
       continue;
     }
@@ -579,7 +593,8 @@ function tdSim(dt) {
   if (TD.inf && TD.wave === TD_FAR) return void tdFarWin(); // setna fala (33)
   if (TD.inf) tdInfSave();
   const bonus = tdWaveBonus(TD.L, TD.wave);
-  TD.coins += bonus;
+  const mon = tdMocMonety(); // „Skarbonka” altany (24g)
+  TD.coins += bonus + mon;
   const enGot = tdAddEn(TD.inf ? (TD.wave % 5 ? 2 : 4) : 1); // po 20. fali więcej ◆, bo kosztują nimi poziomy 5–7 (33)
   TD.mode = "build";
   tdForkTurn();
@@ -592,6 +607,6 @@ function tdSim(dt) {
   TD.welna = [];
   for (const w of TD.towers) w.stun = w.wel = 0;
   tdGraSave(); // zapis trwającej gry (33e)
-  tdMsg(`Fala pokonana! +${bonus} monet` + ", " + (enGot ? `+${enGot}◆` : `energia pełna (${TD_EN_MAX}◆)`) + (TD.routeB ? `. Następna: ${TD.L.fork.names[TD.sw]}` : ""), TD.routeB ? 4 : 2.6);
+  tdMsg(`Fala pokonana! +${bonus + mon} monet` + ", " + (enGot ? `+${enGot}◆` : `energia pełna (${TD_EN_MAX}◆)`) + (TD.routeB ? `. Następna: ${TD.L.fork.names[TD.sw]}` : ""), TD.routeB ? 4 : 2.6);
   tdSfx("clear");
 }

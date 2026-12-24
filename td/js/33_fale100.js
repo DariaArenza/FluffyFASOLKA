@@ -47,7 +47,7 @@ const tdFarFoe = (t) => TD_EN[t].far || 0;
 // ---------- zdrowie i szybkość ----------
 // Po fali 20: zdrowie × (1 + a·s + b·s²), s – ile fal po ostatniej fali mapy; po setnej fali każda dokłada jeszcze 6%.
 // Kształt wspólny dla map, a mapa może mieć własny mnożnik (pole farMul).
-let TD_FAR_HP = [0.03, 0.0007]; // symulacja 24.12.2026: patrz dziennik
+let TD_FAR_HP = [0.05, 0.0012]; // [0.03, 0.0007] przed mocami wież (24g); // symulacja 24.12.2026: patrz dziennik
 function tdInfHp(L, n) {
   const s = Math.max(0, n + 1 - L.waves),
     q = Math.min(s, TD_FAR - L.waves);
@@ -187,7 +187,7 @@ const TD_RK_MIX = 1.5;
 // Wartość statystyki key wieży k na poziomie lv i randze rk
 function tdLvV(k, key, lv, rk) {
   const a = TD_TOWERS[k][key];
-  let v = a ? a[lv] : 0;
+  let v = a ? tdObie(k, key, a, lv, rk) : 0; // 7. poziom łączy obie drogi (24g)
   if (!rk || !v) return v || 0;
   if (key === "rate" && k === "wia") return v;
   if (TD_RK[key]) v = v >= TD_ALL ? v : v * TD_RK[key][rk];
@@ -209,6 +209,7 @@ function tdRkBuy(w) {
     w.freshEn = (w.freshEn || 0) + up[1];
   }
   w.rk = (w.rk || 0) + 1;
+  tdMocMsg(w);
   tdFx(w.x, w.y - 14, "#E7C9FF", 14, true);
   TD.rings.push({ k: "up4", x: w.x, y: w.y, b: 1, t: 0, max: 1.1 });
   tdSfx("master");
