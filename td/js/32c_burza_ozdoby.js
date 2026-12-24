@@ -114,10 +114,10 @@ function buParasolCh() {
 // Ruch na wietrze: BU_R.t – czas, BU_R.s – siła (0 = stoi, także przy CALM). Pętla co 4,2 s: pień ugina się, przez koronę biegnie fala, liście odlatują
 const BU_R = { t: 0, s: 0 }, BU_OB = 6.2832 / 4.2, buFala = (n, f) => BU_R.s * Math.sin(n * BU_OB * BU_R.t + f);
 const buPasmo = (x, y, l, h, c, sd) => { for (const [k, m, d] of [[0, 1, 0], [1, 0.84, -2], [2, 0.56, -4.4], [3, 0.24, -6.4]]) { ctx.fillStyle = c[k]; for (let i = 0; i < 9; i++) { const u = i / 8, q = h * (0.62 + 0.5 * Math.sin(Math.PI * Math.min(1, u * 1.25 + 0.12))) * (1 - 0.55 * u) * m, X = x + l * u + 2.6 * u * buFala(1, sd), Y = y - 7 * Math.sin(u * 2.6) + d + 1.8 * Math.sin(i * 2.3 + sd) + 4.2 * u * buFala(2, sd - 3.4 * u); ell(X, Y, q * 1.25, q * 0.82, -0.1); if (k < 3) for (const a of [-0.55, 0.15, 0.7]) { ctx.save(); ctx.translate(X + q * 0.9, Y + a * q * 0.8); ctx.rotate(a * 0.35 + 0.2 * u * buFala(3, sd - 4 * u + a)); ctx.beginPath(); ctx.moveTo(-4, -2.4); ctx.quadraticCurveTo(5, -2.4, 10 * m + 3, 0.4); ctx.quadraticCurveTo(4, 2.8, -4, 2.4); ctx.fill(); ctx.restore(); } } } };
-const BU_DRZ_K = ["#2C7D6E", "#4FAE90", "#8AD7B2", "#D2F6DF"];
+const BU_DRZ_K = ["#2B6447", "#478A5C", "#74B27A", "#B9DDA6"];
 // pień i korona w chwili BU_R.t
 function buDrzewoKor() {
-  const K = BU_DRZ_K, D = ["#1F6260", "#358A7A", "#5DB595", "#97DDB9"];
+  const K = BU_DRZ_K, D = ["#1B4838", "#347050", "#559867", "#86BF86"];
   buPasmo(-2, -57, 62, 14, D, 1); buPasmo(14, -36, 44, 9, D, 4);
   // pień i korzenie
   for (const [c, o, w] of [[TS.bark[2], 0, 1], [TS.bark[0], -1.6, 0.68], [TS.bark[1], -3, 0.3]]) { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(-8 * w + o - (w > 0.9 ? 9 : 0), 3); ctx.bezierCurveTo(-8 * w + o, -4, -13 * w + o, -16, -11 * w + o, -28); ctx.bezierCurveTo(-9 * w + o, -44, 2, -52, 15, -62); ctx.lineTo(18, -57); ctx.bezierCurveTo(8 * w, -47, 3 * w + o, -38, 4 * w + o, -26); ctx.bezierCurveTo(5 * w + o, -12, 8 * w + o, -4, 10 * w + o + (w > 0.9 ? 10 : 0), 4); ctx.quadraticCurveTo(0, 7, -8 * w + o, 3); ctx.fill(); }

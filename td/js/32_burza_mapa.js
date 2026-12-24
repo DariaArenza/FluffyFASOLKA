@@ -1,12 +1,12 @@
 // 32_burza_mapa.js — Little Bean Defense, mapa 3 Krainy Wiatru „Burzowa przełęcz” (widok 3/4): barwy, układ ozdób (TP_BU), trasa, kręgi, fale i zmienny wiatr.
 // Tu zmieniaj, co gdzie stoi. Rysunki: 32b (góry, woda), 32c (ozdoby), 32d (ruch, deszcz, pioruny), brama i baza – 32e. Opis pól układu – 24d (TP_M2).
 // Numer w TD_LEVELS to 3 (po Wełnianej Dolinie), bo zapis gracza trzyma wyniki według numerów; kolejność w krainie ustala KR_M (31b).
-// Paleta (użytkowniczka, 24.12.2026: ziemia zielona, bo niebieska „zlewa się z tłem”): zieleń – ziemia, granat – skały i chmury, krem – droga i mury, koral – dachy, rękawy, parasol, złoto – światło.
+// Paleta (użytkowniczka, 24.12.2026: ziemia zielona, bo niebieska „zlewa się z tłem”): ciemna leśna zieleń z delikatnym przejściem (miętowa była za podobna do mapy 2) – ziemia, granat – skały i chmury, krem – droga i mury, koral – dachy, rękawy, parasol, złoto – światło.
 TP_ST.burzaM = Object.assign({}, TP_ST.mieta, {
-  near: ["#86CDB1", "#78C2A6"], g: "#80C9AE", gL: "190,236,212", gD: "26,102,104", rim: "#CDF5E2", bed: ["#55A48F", "#428F80"], sh: "rgba(12,62,72,.3)", laka: "#66B49A", cien: "16,62,92",
-  edge: ["#2B716C", "#429285"], earth: ["#625CA6", "#7C76BE", "#968FD2"], road: "#52A08D",
-  fol: [["#1E5A63", "#26696D", "#317A78", "#408E86"], ["#2E7D72", "#3D9180", "#55A991", "#75C3A6"], ["#4FA388", "#6ABB9A", "#8DD2B0", "#BAEBCE"]],
-  leaf: ["#2E7D72", "#55A991", "#8DD2B0", "#1E5A63"], stem: ["#2E7D72", "#6ABB9A", "#1E5A63"], bark: ["#77628F", "#9A84AE", "#5C4A74"], bell: ["#F7B48F", "#FDD0B0", "#E08F74"], fl: "#FFFFFF",
+  near: ["#3E6E52", "#37664A"], g: "#3B6A4D", gL: "128,186,122", gD: "8,40,44", rim: "#7DB687", bed: ["#26523A", "#204732"], sh: "rgba(5,26,32,.4)", laka: "#305D42", cien: "12,40,72",
+  edge: ["#193D2D", "#26513A"], earth: ["#625CA6", "#7C76BE", "#968FD2"], road: "#26523A",
+  fol: [["#14372D", "#1A4133", "#214D3A", "#295C43"], ["#234D37", "#2D5D41", "#3B704C", "#4D835A"], ["#366A46", "#467D53", "#5E9564", "#81B17D"]],
+  leaf: ["#234D37", "#3B704C", "#5E9564", "#14372D"], stem: ["#234D37", "#467D53", "#14372D"], bark: ["#77628F", "#9A84AE", "#5C4A74"], bell: ["#F7B48F", "#FDD0B0", "#E08F74"], fl: "#FFFFFF",
   pal: { sky1: "#444A98", sky2: "#7C89D2", sky3: "#B3C1F2", pad: "#E0588F", padD: "#A33468", padIn: "#F7A9C6", plus: "#D94F8C", plusD: "#9C3468" }, cl: ["#5D66B2", "#7580C8", "#98A5DF", "#C0CDF4"],
   oz: { rf: "#F4825F", rfL: "#FBA582", rfLL: "#FFD3B8", rfD: "#D9634B", rfDD: "#A8484A", piw: [["#CDBEDC", "#EADFF0", "#FBF6FC", "#FFFFFF"], ["#D9CBB8", "#F4E9D8", "#FFF9EE", "#FFFFFF"]] },
 });
