@@ -1,9 +1,9 @@
-// Szkic mapy „Burzowa przełęcz” (nie jest częścią gry). Uruchomienie: node docs/ref_podniebne/burzowa_przelecz_rysunek.js [folder wyniku]
+// Szkic mapy „Burzowa przełęcz” (nie jest częścią gry). Uruchomienie: node docs/ref_podniebne/burzowa_przelecz_rysunek.js [folder wyniku] [folder klatek drzewa]
 // Wynik: burzowa_przelecz.webp (mapa) burzowa_przelecz_gra.webp (z wieżami, wiatr w lewo), brama_i_okruch.webp
 const { chromium } = require("playwright"), path = require("path"), fs = require("fs");
-function rysuj({ wiatr, gra, war }) {
+function rysuj({ wiatr, gra, war, ruch }) {
   buWariant(war || "zielen");
-  CALM = 1; T = 0.6; BU_W = wiatr;
+  CALM = 1; T = 0.6; BU_W = wiatr; BU_R.s = ruch === undefined ? 0 : 1; BU_R.t = ruch || 0;
   tdStart(TD_LEVELS.length - 1);
   const M = 40, K = 2, C = document.createElement("canvas");
   C.width = (960 + 2 * M) * K; C.height = (540 + 2 * M) * K;
@@ -14,12 +14,13 @@ function rysuj({ wiatr, gra, war }) {
   buWiatrNaDrodze();
   const [gx, gy] = TD.L.gate, [bx, by] = TD.L.base; buBrama(gx, gy); buBaza(bx, by, 3); tdGuard(); 
   for (const [x, y, s] of [[560, 200, 0.36]]) buZaw(x, y, s, "rgba(255,255,255,.75)", 4);
-  buDeszcz();
+  if (!BU_R.s) buDeszcz();
   krRamkaMapy();
   buBurza();
   if (gra) { // wieże i stwory, żeby sprawdzić czytelność
     [["kry", 1], ["gro", 4], ["wia", 7], ["alt", 9]].forEach(([k, p]) => tdTowerMap({ k: Object.keys(TD_TOWERS).find((z) => z.startsWith(k)) || Object.keys(TD_TOWERS)[p % 5], x: TD.L.pads[p][0], y: TD.L.pads[p][1], lv: 1, cd: 0, stun: 0, aim: -1.57, anim: 0, spent: 0, fresh: 0 }));
   }
+  if (BU_R.s) { const D = document.createElement("canvas"); D.width = 480; D.height = 360; D.getContext("2d").drawImage(C, 860, 20, 480, 360, 0, 0, 480, 360); return D.toDataURL(); }
   return C.toDataURL("image/webp", 0.92);
 }
 // obok siebie: obecna brama i baza oraz nowe
@@ -39,6 +40,8 @@ function porownaj() {
   await p.waitForTimeout(400);
   for (const [n, o] of [["burzowa_przelecz", { wiatr: 1 }], ["burzowa_przelecz_gra", { wiatr: -1, gra: 1 }]]) fs.writeFileSync(path.join(out, n + ".webp"), Buffer.from((await p.evaluate(rysuj, o)).split(",")[1], "base64"));
   fs.writeFileSync(path.join(out, "brama_i_okruch.webp"), Buffer.from((await p.evaluate(porownaj)).split(",")[1], "base64"));
-  await p.evaluate(() => buWariant("zielen"));
+  // klatki ruchu drzewa: trzeci argument = folder na 60 klatek PNG (pętla 4,2 s)
+  if (process.argv[3]) for (let i = 0; i < 60; i++) fs.writeFileSync(path.join(process.argv[3], String(i).padStart(2, "0") + ".png"), Buffer.from((await p.evaluate(rysuj, { wiatr: 1, ruch: i * 0.07 })).split(",")[1], "base64"));
+  await p.evaluate(() => { BU_R.s = 0; buWariant("zielen"); });
   await b.close();
 })();

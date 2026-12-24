@@ -127,3 +127,9 @@ Jeden wolny wiatr (`tpWiatr`) i małe wychylenia. Najwięcej rusza się woda, st
 - [ ] kolor kręgów nie powtarza się na trawie
 - [ ] żadna duża ozdoba ani woda nie jest kopią z innej mapy; na tej mapie nic nie powtarza się identycznie
 - [ ] fale działają na każdej trasie, inne mapy bez zmian, płynność w normie
+
+## Góry i skały (ustalenia z Burzowej przełęczy, 24.12.2026)
+- Jedna duża, miękko „ulepiona” góra zamiast kilku małych. Odrzucone: równe słupy („jak z Minecrafta”) i płaskie plamy koloru („jak tektura”).
+- Bryła powstaje z policzonej wysokości i światła z lewej (`buBryla` w `docs/ref_podniebne/burzowa_przelecz_mapa.js`), trawa wchodzi na podnóże, szczyt zostaje skalny.
+- Brama i kryształ bez niebieskich zawijasów.
+- Drzewo wygięte wiatrem („boskie, daje świetną immersję”) zostaje bez zmian i ma się ruszać na wietrze.
