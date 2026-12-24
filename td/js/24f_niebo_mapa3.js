@@ -18,7 +18,7 @@ const TP_M3 = {
   // ciemniejsze łączki: każda pod jedną sceną, żeby jej części trzymały się razem
   laki: [
     [[40, 172, 76], [104, 172, 58], [0, 120, 80]], // domek
-    [[236, 62, 46], [186, 74, 34], [284, 74, 28]], // owczarnia
+    [[236, 44, 46], [186, 56, 34], [284, 56, 28]], // owczarnia
     [[764, 52, 46], [806, 40, 40], [722, 50, 28]], // kremowe drzewko
     [[900, 150, 72], [950, 110, 70], [846, 170, 44], [960, 190, 50], [806, 196, 26]], // owce przy oczku
     [[950, 314, 36], [920, 320, 20]], // krzewy przy prawym brzegu
@@ -34,7 +34,7 @@ const TP_M3 = {
     // 1. lewa góra: Domek z wełny
     ["krz", 0, 60, 1.6, 0], ["krz", 60, 36, 1.3, 0], ["krz", 0, 130, 1.4, 0], ["krzL", 124, 32, 0.9, 0], ["krz", 16, 160, 1.1, 1], ["chata", 90, 180, 1.06], ["krzL", 2, 200, 0.72, 1], ["pomp", 24, 208, 0.95, 0], ["dzwonki", 152, 192, 0.8],
     // 2. góra, po obu stronach środkowego garbu drogi: owczarnia i kremowe drzewko
-    ["krzL", 178, 58, 0.72, 2], ["krz", 292, 48, 0.8, 1], ["owczarnia", 238, 98, 0.84], ["dzwonki", 298, 102, 0.62],
+    ["krzL", 178, 48, 0.72, 2], ["krz", 292, 38, 0.8, 1], ["owczarnia", 238, 78, 0.84], ["dzwonki", 298, 82, 0.62],
     ["krz", 812, 38, 1, 1], ["drzewkoB", 762, 80, 0.98], ["krzJ", 722, 66, 0.66, 1], ["dzwonki", 796, 82, 0.75],
     // 3. prawa góra: trzy owce przy dużym oczku wodnym, za nimi płotek pastwiska
     ["krz", 958, 50, 1.7, 0], ["krz", 896, 30, 1.2, 0], ["krz", 972, 128, 1.4, 0], ["plotW", 880, 86, 0.9, 4],

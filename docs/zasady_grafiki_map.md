@@ -4,6 +4,11 @@ Ustalone z użytkowniczką 23.12.2026 na mapach 2 („Ogród dmuchawców”, mi�
 
 ## 1. Widok i plansza
 - Widok 3/4: ziemia i droga z góry, budowle, rośliny i postacie lekko od przodu. Podstawy, dachy, misy i podesty to elipsy (wysokość ok. 0,37 szerokości), a bok przedmiotu widać pod wierzchem.
+- **Perspektywa przy górnym brzegu** (24.12.2026, użytkowniczka przy owczarni na mapie 3: „może wystawać poza mapę delikatnie, bo perspektywa”): liczy się miejsce podstawy, nie czubka. Podstawa zawsze stoi na ziemi, a dach, korona drzewa czy komin mogą delikatnie wystawać ponad górny brzeg na tle nieba – to daje głębię.
+  - Wystaje najwyżej ok. jedna czwarta–jedna trzecia wysokości, nigdy drzwi ani podest; czubek nie może być ucięty ekranem (najwyżej ok. 25 ponad y = 0).
+  - Dlatego wysokie budowle przy górnym brzegu przesuwaj w górę, zamiast wciskać je tuż nad drogę: między podestem a drogą ma zostać widoczny pas ziemi.
+  - Dotyczy tylko górnego brzegu. Na dole nic nie zwisa poza ziemię, a po bokach wychodzą najwyżej krzewy.
+  - Dalej (wyżej na mapie) = odrobinę mniejsze, bliżej (niżej) = większe; bliższe zasłania dalsze.
 - **Jedno duże pole** na chmurach, z grubym brzegiem widocznym od dołu. Bez osobnych wysp, schodów i mostków. Niebo tylko wąskim pasem wokół, malowane jedynie tam, gdzie je widać (`TP.kryte`).
 - Światło z lewej u góry, wszystkie cienie w prawo i lekko w dół, miękkie, w ciemnym odcieniu barwy ziemi (`TS.sh`).
 - Nic nie lewituje: każda rzecz ma podstawę, cień i stoi na platformie. Balon stoi na podeście i ma liny.
@@ -99,7 +104,7 @@ Jeden wolny wiatr (`tpWiatr`) i małe wychylenia. Najwięcej rusza się woda, st
 ## 10. Sprawdź przed pokazaniem
 - [ ] obejrzana cała mapa i widok z telefonu z wieżami i stworami
 - [ ] po zmrużeniu oczu widać najpierw drogę, potem kręgi, potem jednego bohatera
-- [ ] nic nie wystaje za brzeg, nie wisi, nie wchodzi na drogę ani krąg
+- [ ] nic nie wystaje za brzeg (poza czubkami przy górnym brzegu, punkt 1), nie wisi, nie wchodzi na drogę ani krąg
 - [ ] każda scena ma swoje miejsce, jeden główny element i wolny pas wokół; budowle nie dotykają wody (punkt 4a)
 - [ ] `lbd_kompozycja.js` nie pokazuje ozdób na drodze ani na kręgach
 - [ ] duże ozdoby mają trzy plany i zasłoniętą część podstawy
