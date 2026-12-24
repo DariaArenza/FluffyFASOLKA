@@ -197,3 +197,13 @@ Kolejność: najpierw działanie zwrotnicy i symulacja (wygląd tymczasowy), pot
 - **Symulacja fal 1–20** (20 losowań, bot bez gwiazdek; początkujący bot obłoku nie używa). Przeciętny gracz, mieszana obrona, wygrane przed → po: Wietrzna łąka 85 → 95%, Ogród dmuchawców 70 → 70%, Wełniana Dolina 50 → 75%, Burzowa przełęcz 55 → 60%; przy 20 losowaniach różnice do ok. 25 punktów mogą być przypadkiem. Fale 15–20 trwają 45–58 s (przed zmianą 46–60 s), z drugim zestawem wież 43–65 s (przed 47–63 s). Obłok pada ok. 3–4 razy w późnej fali. `hpMul` bez zmian.
 - **Do setnej fali** (Ogród dmuchawców, 30 losowań): 33 → 23%, w granicach przypadku; przegrane średnio później (fala 30 → 43).
 - **Niesprawdzone:** celowanie palcem na prawdziwym telefonie – zapytać testerów.
+
+## Uwagi testerów do lbd-0.9.90: klimat map (24.12.2026) – propozycja, czeka na decyzję
+- **Uwaga:** „mapa burzowa jest najciekawsza, duża immersja – czy pozostałe też uda nam się tak zrobić ciekawie?” Trwają testy: **bez PR i scalania, dopóki użytkowniczka nie powie, że można.**
+- **Dlaczego Burzowa przełęcz działa (porównanie kodu i obrazu):** jedno zjawisko (wiatr) obejmuje całą mapę, zmienia się w czasie, widać je po wielu ozdobach naraz i wpływa na stwory; do tego wydarzenia (pioruny) i nastrój (ciemna trawa, deszcz, światło latarni). Na pozostałych mapach każda ozdoba rusza się osobno, a pogoda i pora dnia się nie zmieniają. Żadna mapa nie ma dźwięku otoczenia, także burzowa: deszcz i pioruny są nieme.
+- **Propozycja, każda mapa z własnym zjawiskiem (nie kopie burzy):**
+  - Wietrzna łąka – wielki podmuch: wiatrak przyspiesza, przez trawę i tulipany idzie fala, lecą płatki; stwory w podmuchu przez chwilę biegną.
+  - Ogród dmuchawców – wielkie dmuchanie: dmuchawce pęcznieją przez falę, potem chmara puchu leci przez mapę; puch przenosi pojedyncze stwory kawałek dalej.
+  - Wełniana Dolina – zapada noc: z falami ciemniej, zapalają się latarnie i okna, wychodzą gwiazdy; nocą senne kręgi usypiają mocniej.
+  - Wszystkie – cichy dźwięk otoczenia (na burzowej deszcz i grzmot); pilnować obciążenia dźwięku na telefonie.
+- **Kolejność:** najpierw sam obraz i dźwięk jednej mapy do oceny, potem wpływ na stwory z symulacją balansu. Przy `CALM` bez nagłego ruchu.
