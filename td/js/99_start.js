@@ -40,7 +40,17 @@ cv.addEventListener("pointerdown", (t) => {
   t.preventDefault();
   const [x, y] = lbdPoint(t);
   tdTapAdd(x, y);
-  if (!lbdCanDrag() || TD.menu || lbdOnUi(x, y)) return void tdTap(x, y);
+  if (!lbdCanDrag() || TD.menu || lbdOnUi(x, y)) {
+    tdTap(x, y);
+    // suwak głośności w Menu (29d): palec ciągnie go dalej, także poza okienkiem
+    if (VOL_DRAG.kind) {
+      VOL_DRAG.id = t.pointerId;
+      try {
+        cv.setPointerCapture(t.pointerId);
+      } catch (err) {}
+    }
+    return;
+  }
   DRAG.id = t.pointerId;
   DRAG.x = x;
   DRAG.y = y;
@@ -52,6 +62,7 @@ cv.addEventListener("pointerdown", (t) => {
   } catch (err) {}
 });
 cv.addEventListener("pointermove", (t) => {
+  if (VOL_DRAG.kind && t.pointerId === VOL_DRAG.id) return void tdVolMove(lbdPoint(t)[0]);
   if (t.pointerId !== DRAG.id) return;
   const [x, y] = lbdPoint(t);
   if (!DRAG.moved && Math.hypot(x - DRAG.sx, y - DRAG.sy) > 8) DRAG.moved = true;
@@ -60,6 +71,7 @@ cv.addEventListener("pointermove", (t) => {
   DRAG.y = y;
 });
 function lbdUp(t, cancel) {
+  if (VOL_DRAG.kind && t.pointerId === VOL_DRAG.id) return void tdVolUp();
   if (t.pointerId !== DRAG.id) return;
   DRAG.id = null;
   if (!cancel && !DRAG.moved) tdTap(DRAG.sx, DRAG.sy);

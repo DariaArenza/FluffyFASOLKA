@@ -13,6 +13,42 @@ try {
   sfxOff = localStorage.getItem("lbd_sfx") === "0";
   musOff = localStorage.getItem("lbd_mus") === "0";
 } catch (err) {}
+// Suwaki głośności w Menu (29d): 0…1, zapis "lbd_musv" i "lbd_sfxv" w procentach. VOL_DEF = głośność sprzed suwaków; kwadrat, bo ucho
+// słyszy głośność nieliniowo. Zero wyłącza, a przełącznik (ikonka) zapamiętuje ustawioną głośność.
+const VOL_DEF = 0.7,
+  LBD_VOL = { mus: VOL_DEF, sfx: VOL_DEF };
+try {
+  for (const k of ["mus", "sfx"]) {
+    const v = parseInt(localStorage.getItem("lbd_" + k + "v"), 10);
+    if (v > 0 && v <= 100) LBD_VOL[k] = v / 100;
+  }
+} catch (err) {}
+const lbdGain = (kind) => (kind === "mus" ? MUS_VOL : SFX_VOL) * Math.pow(LBD_VOL[kind] / VOL_DEF, 2);
+// v – nowa głośność 0…1
+function lbdVolSet(kind, v) {
+  v = Math.round(20 * Math.max(0, Math.min(1, v))) / 20; // co 5%
+  const off = v === 0,
+    was = kind === "mus" ? musOff : sfxOff;
+  if (off === was && (off || v === LBD_VOL[kind])) return;
+  if (!off) LBD_VOL[kind] = v;
+  if (kind === "mus") musOff = off;
+  else sfxOff = off;
+  lbdVolApply(kind, was);
+}
+function lbdVolApply(kind, was) {
+  const off = kind === "mus" ? musOff : sfxOff;
+  try {
+    localStorage.setItem("lbd_" + kind, off ? "0" : "1");
+    localStorage.setItem("lbd_" + kind + "v", String(Math.round(100 * LBD_VOL[kind])));
+  } catch (err) {}
+  lbdAudioWake();
+  if (!AC) return;
+  // włączana na nowo muzyka narasta sama (musFadeIn, 29b)
+  if (kind === "mus" && was && !off) return;
+  const g = (kind === "mus" ? musBus : sfxBus).gain;
+  g.cancelScheduledValues(AC.currentTime);
+  g.setTargetAtTime(off ? 0 : lbdGain(kind), AC.currentTime, 0.05);
+}
 function lbdAudioInit() {
   try {
     AC = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: "playback" }) /* większy bufor – bez trzasków, gdy telefon ma dużo pracy */;
@@ -76,7 +112,7 @@ function lbdAudioGraph() {
     s.connect(to);
     return g;
   };
-  sfxBus = bus(sfxOff ? 0 : SFX_VOL, 0.12, rev);
+  sfxBus = bus(sfxOff ? 0 : lbdGain("sfx"), 0.12, rev);
   musBus = bus(0, // głośność podnosi łagodnie musFadeIn (29b)
     0.2, echo);
   noiseW = AC.createBuffer(1, 2 * sr, sr);
@@ -97,16 +133,10 @@ document.addEventListener("visibilitychange", () => {
   else lbdAudioWake();
 });
 function lbdAudioSet(kind) {
+  const was = kind === "mus" ? musOff : sfxOff;
   if (kind === "mus") musOff = !musOff;
   else sfxOff = !sfxOff;
-  try {
-    localStorage.setItem("lbd_" + kind, (kind === "mus" ? musOff : sfxOff) ? "0" : "1");
-  } catch (err) {}
-  lbdAudioWake();
-  if (AC) {
-    sfxBus.gain.setTargetAtTime(sfxOff ? 0 : SFX_VOL, AC.currentTime, 0.04);
-    if (musOff) musBus.gain.cancelScheduledValues(AC.currentTime), musBus.gain.setTargetAtTime(0, AC.currentTime, 0.1);
-  }
+  lbdVolApply(kind, was);
   tdSfx("tap");
 }
 // Nuta: f – wysokość (Hz), t – kiedy, d – jak długo, v – głośność, f2 – dokąd zjeżdża wysokość, atk – czas narastania

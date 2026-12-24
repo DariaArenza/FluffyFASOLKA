@@ -12,7 +12,7 @@ const TD_RULES_PAGES = [
       ["❤", "Każdy stwór, który dojdzie do bazy, zabiera życie. Gdy skończą się życia – przegrana."],
       ["▶", "W przerwie budujesz wieże. Gdy jesteś gotowa, dotknij „Fala” – przyjdzie kolejna fala."],
       ["🏆", `Przetrwaj wszystkie fale, a mapa jest wygrana. Gwiazdki: 1 za wygraną, 2 za najwyżej ${TD_STAR2} straconych żyć, 3 za żadne. Potem możesz grać bez końca.`],
-      ["☰", "„Menu” u góry zatrzymuje grę: włączysz tam muzykę i dźwięki, zobaczysz album stworów i dokładne dane, wrócisz do wyboru mapy. Możesz też włączyć, żeby fale ruszały same."],
+      ["☰", "„Menu” u góry zatrzymuje grę: ustawisz tam głośność muzyki i dźwięków, zobaczysz album stworów i dokładne dane, wrócisz do wyboru mapy. Możesz też włączyć, żeby fale ruszały same."],
     ],
   },
   {
