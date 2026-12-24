@@ -108,8 +108,8 @@ function tdStart(levelIndex) {
   TD.forkD = TD.routeB ? tdForkDist(TD.routeA, TD.routeB) : 0;
   let seenTip = false;
   try {
-    seenTip = !!localStorage.getItem("lbd_td_tip");
-    localStorage.setItem("lbd_td_tip", "1");
+    seenTip = !TD_TIPS || !!localStorage.getItem("lbd_td_tip");
+    if (TD_TIPS) localStorage.setItem("lbd_td_tip", "1");
   } catch (err) {}
   tdCamTo(L.gate[0], L.gate[1]); // widok zaczyna się przy wejściu wrogów
   tdVendPlan(); // borsuk-nurek w jednej z przerw (56)
@@ -241,7 +241,7 @@ function tdStartWave() {
   tdFx(TD.L.gate[0], TD.L.gate[1] - 16, "#BDEFFF", 14, true);
   let tip = true;
   try {
-    tip = !localStorage.getItem("lbd_td_pow");
+    tip = TD_TIPS && !localStorage.getItem("lbd_td_pow");
   } catch (err) {}
   const th = TD.queue.theme;
   tdMsg(

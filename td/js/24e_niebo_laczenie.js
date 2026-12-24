@@ -114,7 +114,7 @@ const tdMergeNear = (w) => tdMergeAround(w).filter((o) => tdLvN(o) === tdLvN(w))
 // Jednorazowa podpowiedź (zapis lbd_mix_tip): pierwszy raz stoją obok siebie dwie wieże, które można połączyć
 function tdMergeTip(w) {
   const o = tdMergeNear(w)[0];
-  if (!o) return;
+  if (!o || !TD_TIPS) return;
   try {
     if (localStorage.getItem("lbd_mix_tip")) return;
     localStorage.setItem("lbd_mix_tip", "1");

@@ -17,6 +17,20 @@ function tdAutoSet() {
   } catch (err) {}
   tdSfx("tap");
 }
+// Podpowiedzi w grze (przełącznik w Menu, zapis lbd_tips): karta nowego stwora, która zatrzymuje grę (29e), i dymki z radami dla nowych
+// (kamienny krąg, obłok myszki, łączenie wież). Wyłączone: stwory i tak trafiają do albumu, a rady nie są odhaczane jako pokazane.
+let TD_TIPS = true;
+try {
+  TD_TIPS = localStorage.getItem("lbd_tips") !== "0";
+} catch (err) {}
+function tdTipsSet() {
+  TD_TIPS = !TD_TIPS;
+  if (!TD_TIPS) TD_ALBUM.q = [];
+  try {
+    localStorage.setItem("lbd_tips", TD_TIPS ? "1" : "0");
+  } catch (err) {}
+  tdSfx("tap");
+}
 const tdAutoOn = () => TD_AUTO && TD.mode === "build" && TD.wave > 0 && (TD.inf || TD.wave < TD.L.waves);
 function tdAutoTick(dt) {
   if (!tdAutoOn()) return void (TD.autoT = TD_AUTO_S);
