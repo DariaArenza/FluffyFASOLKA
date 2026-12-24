@@ -86,8 +86,8 @@ function tdChipDraw(x, y, w, c, prev) {
   ctx.fillText(tdFitLine(lbl, w - 4, 8.5, 6.5, 700), x + w / 2, y + 25.5);
   ctx.textAlign = "left";
 }
-// Krótki opis wieży na kartę: połączone mają go w polu s (24e), pozostałe – na stronie „Wieże” w Zasadach (28i)
-const tdShort = (k) => TD_TOWERS[k].s || TD_RULES_PAGES.find((p) => p.towers).towers[k];
+// Krótki opis wieży na kartę: połączone mają go w polu s (24e), pozostałe – w TD_TSHORT (28i)
+const tdShort = (k) => TD_TOWERS[k].s || TD_TSHORT[k];
 // Tekst w jednej linii: zmniejsza czcionkę od fs do min, a potem ucina wielokropkiem
 function tdFitLine(text, maxW, fs, min, weight) {
   for (; fs > min; fs -= 0.5) {

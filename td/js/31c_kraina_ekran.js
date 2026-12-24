@@ -9,7 +9,7 @@ const krSkala = () => Math.max(VH / KR_H, VW / KR_W),
   krOtwarta = (i) => KR_M[i].lv !== undefined && tdLvOpen(KR_M[i].lv),
   krWygrana = (i) => KR_M[i].lv !== undefined && !!TDS.won[KR_M[i].lv],
   // dotyk krainy działa, gdy nic jej nie zasłania
-  krWolny = () => KR.karta < 0 && !TD_PAUSE.open && !TD_RULES.open && !TD_DATA.open && !TD_ALBUM.open;
+  krWolny = () => KR.karta < 0 && !TD_PAUSE.open && !TD_RULES.open && !TD_ALBUM.open;
 // następna mapa do przejścia (przy niej leży kłębek) i ostatnia otwarta (przy niej stoi myszka, póki następna jest zamknięta)
 function krCel() {
   const i = KR_M.findIndex((_, i) => !krWygrana(i));
@@ -204,7 +204,7 @@ function krRysuj() {
 }
 function krPasek() {
   tdBtn(8, 9, 98, 34, "Fasolka", () => openMenu("start"), { ico: "back", fs: 14 }); // wyjście do menu Fasolki
-  tdBtn(8, 50, 98, 32, "Album", tdAlbumOpen, { ico: "book", fs: 13, soft: 1 }); // album stworów (29e)
+  tdBtn(8, 50, 98, 32, "Poradnik", tdRulesOpen, { ico: "book", fs: 13, soft: 1 }); // 28i
   tdBtn(VW - 172, VH - 42, 116, 32, "Kraina Snu", () => krOtworz(KR_SEN), { ico: "cloud", fs: 13, soft: 1 });
   const w = 214, x = (VW - w) / 2, g = KR_M.reduce((s, m) => s + ((m.lv !== undefined && TDS.stars[m.lv]) || 0), 0);
   uiSlab(x, 9, w, 34, 17);

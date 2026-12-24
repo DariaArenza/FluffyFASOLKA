@@ -24,19 +24,15 @@ module.exports = OPT=>{ window.OPT=OPT;
         if(TD.coins<u[0])return; if(TD.en<u[1]){ if(o.skill>0&&TD.coins>=tdSwapCost()+u[0]&&n===P.length){TD.coins-=tdSwapCost();TD.swapN++;tdAddEn(1);continue;} 
            const u2=TD.towers.filter(w=>TD_TOWERS[w.k].up[w.lv]&&!TD_TOWERS[w.k].up[w.lv][1]&&TD.coins>=TD_TOWERS[w.k].up[w.lv][0])[0]; if(u2){tdUpgrade(u2);continue;} if(n<P.length){const k=PLAN[o.plan](NB),p=P.find(q=>!tdTowerAt(q.x,q.y));if(TD.coins>=TD_TOWERS[k].cost){NB++;tdBuild(p.x,p.y,k);continue;}} return;}
         tdUpgrade(up,OPT.br); } };
-     const hist=[]; let tSw=0,tot=0,stall=false;
+     const hist=[]; let tot=0,stall=false;
      const ix=w=>P.findIndex(p=>p.x===w.x&&p.y===w.y);
      const mix=()=>{ if(OPT.merge)for(const w of TD.towers.slice()) if(TD.towers.includes(w)&&w.lv>=1&&TD.en>=TD_MERGE){const q=tdMergeNear(w)[0]; if(q){ix(w)<ix(q)?tdMerge(w,q):tdMerge(q,w);window.NM=(window.NM||0)+1;}} };
-     while(TD.mode==='build'){ buy(); mix(); buy(); if(o.sw==='B'&&!TD.sw)tdSwitch(); tdStartWave(); let t=0; const l0=TD.lives;
+     while(TD.mode==='build'){ buy(); mix(); buy(); tdStartWave(); let t=0; const l0=TD.lives;
        while(TD.mode==='wave'){ tdSim(1/60); TD.rings=[]; t+=1/60; if(t>400){stall=true;TD.mode='stall';break;}
          if(((t*60)|0)%15===0){ 
            for(const w of TD.towers)if(w.wel>0&&w.welMax-w.wel>=[3,1.5,.8][o.skill])tdUntie(w); // rozplątuje wieżę po chwili (Kot Kłębuś)
-           if(TD.power&&o.skill>0){const near=TD.enemies.reduce((s,e)=>s+(e.route.len-e.d<110?TD_EN[e.t].lives:0),0);if(near>=(o.skill===2?4:8))tdMousePower();}
-           if(TD.routeB&&TD.swCd<=0){ if(o.sw==='t'&&t-tSw>8){tdSwitch();tSw=t;}
-             if(o.sw==='smart'){const load=[0,0];for(const e of TD.enemies)if(e.d>TD.forkD)load[e.route===TD.routeB?1:0]+=e.hp; const cur=TD.sw,oth=1-cur;
-               const near=TD.enemies.some(e=>e.d<TD.forkD); if(near&&load[cur]>load[oth]*1.3+20)tdSwitch();}
-             tSw=TD.sw===undefined?0:tSw; } } }
-       tSw=0; tot+=t; hist.push(l0-TD.lives); if(OPT.inf&&TD.mode==='win')tdInfGo(); if(TD.wave>70)break; }
+           if(TD.power&&o.skill>0){const near=TD.enemies.reduce((s,e)=>s+(e.route.len-e.d<110?TD_EN[e.t].lives:0),0);if(near>=(o.skill===2?4:8))tdMousePower();} } }
+       tot+=t; hist.push(l0-TD.lives); if(OPT.inf&&TD.mode==='win')tdInfGo(); if(TD.wave>70)break; }
      const r={win:TD.mode==='win',w:TD.wave,lives:TD.lives,hist,tot:Math.round(tot),coins:TD.coins,stall};
      Object.assign(L,sav); for(const k in sav) if(sav[k]===undefined) delete L[k]; TD={mode:'select'}; return r; };
 };

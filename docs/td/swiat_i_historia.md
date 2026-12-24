@@ -42,8 +42,7 @@ Ustalenia z 24.12.2026. Świat → kraina (biom) → 5 map. Każda kraina: jeden
 - Pliki gry: `td/js/32`–`32e` (mapa kodu `docs/mapa/lbd.md`). Szkic, z którego powstała: `docs/ref_podniebne/burzowa_przelecz*.webp`. Dwa kręgi w prawej pętli przesunięte bliżej drogi, bo wieże na 1. poziomie jej nie sięgały.
 - Ekran krainy, lbd-0.9.73: pomost przystani i balony odsunięte od schodów (użytkowniczka: „tu jest ciasno”).
 
-## Podniebna przystań (mapa 4) – w trakcie, czeka na wybór toru (24.12.2026)
-- Trzy tory do wyboru: `docs/ref_podniebne/podniebna_przystan_tory.webp` (rysunek: `podniebna_przystan_tory.js`, dokładany do strony gry spoza niej). A – jeden kurs promu, B – dwa kursy, C – laguna z długim rejsem.
-- **Propozycja, niezatwierdzona:** prom z żaglem. Stwory zbierają się na pomoście, prom zabiera grupę (do 6 albo po 5 s) i wiatr szybko przenosi ją przez zatokę chmur; wieże mogą strzelać przez cały czas, boss płynie sam.
-- **Propozycja palety:** jasna słoneczna zieleń – ziemia, miodowe drewno – pomosty i łodzie, krem – droga i mury, błękit – żagle i dachy, koral – balony i chorągiewki; kręgi fioletowe.
-- **Propozycja scen:** bohater – wielki żaglowiec z balonem przy nabrzeżu; dom kapitana, żuraw ze skrzyniami, stragan z latawcami. Bez latarni (jest na mapie 3).
+## Podniebna przystań (mapa 4) – wstrzymana do końca etapu „poprawki od testerów” (24.12.2026)
+- **Prom odrzucony na tej mapie** (użytkowniczka: „kojarzy mi się bardziej z wodospadami, zostawmy to na wodospady”). Przechodzi do Krainy Wodospadów: stwory zbierają się na pomoście i płyną grupą; wieże strzelają cały czas. Trzy tory z promem do użycia tam: `docs/ref_podniebne/podniebna_przystan_tory.webp` (rysunek: `podniebna_przystan_tory.js`).
+- Do wymyślenia: atrakcja drogi, która kojarzy się z podniebną przystanią (balony, wiatr), i nowe 3 tory.
+- Propozycja, niezatwierdzona: jasna słoneczna zieleń, miodowe drewno, krem, błękit, koral; bohater – wielki żaglowiec z balonem; dom kapitana, żuraw ze skrzyniami, stragan z latawcami. Bez latarni (jest na mapie 3).

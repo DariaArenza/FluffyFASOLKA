@@ -121,3 +121,10 @@ Kolejność: najpierw działanie zwrotnicy i symulacja (wygląd tymczasowy), pot
   - Menu budowy od razu pokazuje kartę ostatnio budowanej wieży (`TD_LASTK`, 27) z przyciskiem „Zbuduj”.
   - Okienko wygranej: kafelki „pokonany boss” i „najlepsza wieża” (`tdEndTiles`, 26e).
   - Płynność: włóczka Kota Kłębusia i poświata mistrza z pamięci (`dmSprite`). Klatka mapy 3 z czterema kotami: z ok. 16 ms na 10 ms; mapy 1–3 bez kota bez zmian (8–11 ms). Pomijanie wież, stworów i ozdób poza ekranem sprawdzone – nic nie daje, wycofane.
+
+## Poprawki od testerów (lbd-0.9.77, 24.12.2026)
+- **Uwaga:** „nie wiadomo, gdzie szukać informacji o obrażeniach wież, a gdzie o stworach”; nowości pojawiają się bez wyjaśnienia.
+- **Poradnik** zamiast Zasad, Albumu i Danych (`28i`, `29c`, `29e`, `29h`); jeden przycisk w Menu i na ekranie krainy.
+- **Zwrotnica obraca się sama po każdej fali**, gracz jej nie przestawia: fale nieparzyste górą, parzyste dołem. Komunikat po fali mówi, którędy pójdzie następna. Dotknięcie tylko wyjaśnia. Balans mapy 2 (symulacja): `hpMul` 1,18 → 1,05, monety na start 280 → 310.
+- **Zasada na przyszłość:** każda nowość (stwór, odcinek drogi, mechanika) ma okienko: co to jest i „Co robić”, czyli co to znaczy dla gracza.
+- „Resetuj” w Menu zaczyna mapę od nowa (lbd-0.9.76).

@@ -182,18 +182,19 @@ function tdTap(x, y) {
   // oplątana wieża (Kot Kłębuś): dotknięcie najpierw ją rozplątuje
   const opl = TD.towers.find((w) => w.wel > 0 && towerHit(w));
   if (opl) return (TD.menu = null), void tdUntie(opl);
-  if (L.fork && near(L.fork.at[0], L.fork.at[1], 26)) return void tdSwitch(); // zwrotnica (25)
+  if (L.fork && near(L.fork.at[0], L.fork.at[1], 26)) return void tdForkSay(); // zwrotnica (25)
   if (TD.mode === "wave" && TD.power && near(L.mouse[0], L.mouse[1] - 10, 24)) return void tdMousePower();
   // wieża: cały prostokąt od kręgu do czubka; krąg: także znak „+” nad nim
   for (const w of TD.towers) if (towerHit(w)) return void tdOpen("tower", w.x, w.y, w);
   for (const p of tdPads()) if (!tdTowerAt(p.x, p.y) && Math.abs(mx - p.x) < 24 && my > p.y - 28 && my < p.y + 12) return void tdOpen("pad", p.x, p.y, p);
+  // samo dotknięcie odcinka drogi mówi, co on robi (29h)
+  if (!TD.menu) tdDrogaSay(mx, my);
   TD.menu = null;
 }
 function tdKey(e) {
   const k = e.code;
-  if (TD_RULES.open) return void (e.preventDefault(), tdRulesKey(k)); // Zasady gry (28i)
-  if (TD_DATA.open) return void (e.preventDefault(), tdDataKey(k)); // Dokładne dane (29c)
-  if (TD_ALBUM.open) return void (/^(Escape|KeyP|Enter|Space)$/.test(k) && (e.preventDefault(), tdAlbumClose())); // album (29e)
+  if (TD_RULES.open) return void (e.preventDefault(), tdRulesKey(k)); // Poradnik (28i)
+  if (TD_ALBUM.open) return void (/^(Escape|KeyP|Enter|Space)$/.test(k) && (e.preventDefault(), tdAlbumClose())); // nowości (29e)
   if (TD_PAUSE.open && k !== "Escape" && k !== "KeyP") return; // Menu (29d)
   if (tdInfoPaused()) return void (k === "Escape" && (e.preventDefault(), tdInfoClose()));
   if (!TD.L && !TD_PAUSE.open && krKey(k)) return void e.preventDefault(); // ekran krainy (31c)
@@ -212,6 +213,5 @@ function tdKey(e) {
     else tdStartWave();
   }
   if (k === "KeyM") tdMousePower();
-  if (k === "KeyZ") tdSwitch();
   if (k === "KeyF") (TD.speed = TD.speed === 1 ? 2 : TD.speed === 2 ? 4 : 1), tdSfx("fast");
 }

@@ -1,7 +1,7 @@
-// 29e_niebo_album.js — Little Bean Defense: album stworów (24.12.2026). Pierwsze spotkanie stwora otwiera okienko z jego kartą i zatrzymuje grę,
-// a cały album (poznane stwory w kolorze, reszta jako cienie) otwiera się z Menu (29d) i z ekranu map (26e).
-// Zapis: lbd_album = {rodzaj: 1}. TD_ALBUM: open – "" / "all" / "foe", foe – pokazywany stwór, back – karta otwarta z albumu, q – kolejka nowych.
-const TD_ALBUM = { open: "", foe: "", back: false, q: [], seen: {} };
+// 29e_niebo_album.js — Little Bean Defense: okienka „Nowy stwór!” i „Nowe na drodze!” (zatrzymują grę) oraz lista stworów w Poradniku (tdAlbumAll, woła 28i):
+// poznane w kolorze, reszta jako cienie. Zapis: lbd_album = {rodzaj: 1}.
+// TD_ALBUM: open – "" / "foe" / "droga", foe – pokazywany stwór, q – kolejka (rodzaj stwora albo "droga" – nowe odcinki trasy, 29h).
+const TD_ALBUM = { open: "", foe: "", q: [], seen: {} };
 try {
   const s = JSON.parse(localStorage.getItem("lbd_album") || "null");
   if (s) TD_ALBUM.seen = s;
@@ -25,19 +25,12 @@ function tdAlbumTick() {
   const A = TD_ALBUM;
   if (A.open || !A.q.length || TD.bossIn || TD.menu || TD.merge) return;
   A.foe = A.q.shift();
-  A.open = "foe";
-  A.back = false;
+  A.open = A.foe === "droga" ? "droga" : "foe";
   tdSfx("crys");
 }
-function tdAlbumOpen() {
-  TD_ALBUM.open = "all";
-  TD_ALBUM.back = false;
-  TD.menu = null;
-  tdSfx("tap");
-}
 function tdAlbumClose() {
-  TD_ALBUM.open = TD_ALBUM.back ? "all" : "";
-  TD_ALBUM.back = false;
+  if (TD_ALBUM.open === "droga") tdDrogaOk(); // odcinki poznane (29h)
+  TD_ALBUM.open = "";
   tdSfx("tap");
 }
 // „Nie pokazuj więcej” na karcie nowego stwora = wyłączenie podpowiedzi (z powrotem: Menu)
@@ -45,6 +38,17 @@ function tdAlbumMute() {
   tdAlbumClose();
   if (TD_TIPS) tdTipsSet();
   tdMsg("Podpowiedzi wyłączone. Włączysz je w Menu", 3);
+}
+// „Co robić” na zielonej ramce; zwraca wysokość
+function tdRada(s, x, y, w) {
+  ctx.font = TDF(700, 11.5);
+  const L = tdWrap("Co robić: " + s, w - 16),
+    h = 10 + 14 * L.length;
+  ctx.fillStyle = "#E3F5E1";
+  rr(x, y, w, h, 9);
+  ctx.fill();
+  L.forEach((l, i) => tdDataText(l, x + 8, y + 15.5 + 14 * i, TDF(700, 11.5), "#1F7650"));
+  return h;
 }
 // Stwór jako obrazek w punkcie x, y; s – skala
 function tdFoeIcon(t, x, y, s) {
@@ -82,58 +86,52 @@ function tdAlbumDraw() {
   TDui = []; // pod okienkiem nic nie reaguje
   ctx.fillStyle = "rgba(46,42,85,.45)";
   ctx.fillRect(0, 0, VW, VH);
-  (A.open === "all" ? tdAlbumAll : tdAlbumFoe)(A);
+  (A.open === "droga" ? tdDrogaNowe : tdAlbumFoe)(A);
 }
-function tdAlbumAll(A) {
-  const w = Math.min(VW - 24, 520),
-    h = Math.min(VH - 20, 326),
-    x = (VW - w) / 2,
-    y = (VH - h) / 2 + 5,
+function tdAlbumAll(x, y, w, bot) {
+  const A = TD_ALBUM,
     n = TD_EORD.length,
-    cols = 5,
-    cw = (w - 28) / cols,
-    ch = (h - 56) / Math.ceil(n / cols),
+    cols = 7,
+    cw = w / cols,
+    top = y + 18,
+    ch = (bot - top) / Math.ceil(n / cols),
     got = TD_EORD.filter((t) => A.seen[t]).length;
-  TDui.push({ x: 0, y: 0, w: VW, h: VH, fn: tdAlbumClose }, { x, y, w, h, fn: null });
-  uiWindow(x, y, w, h, "Album stworów", "", tdAlbumClose);
-  ctx.textAlign = "left";
-  ctx.fillStyle = TDUI.sub;
-  ctx.font = TDF(800, 12);
-  ctx.fillText(`poznane: ${got}/${n}`, x + 20, y + 28);
+  tdRulesHint(`Dotknij stwora, aby zobaczyć jego zdrowie, moce i radę. Poznane: ${got}/${n}`, x, y, w);
   TD_EORD.forEach((t, i) => {
     const row = Math.floor(i / cols),
       inRow = Math.min(cols, n - row * cols), // ostatni, niepełny rząd stoi na środku
       cx = x + w / 2 + ((i % cols) - (inRow - 1) / 2) * cw,
-      cy = y + 44 + ch * row,
+      cy = top + ch * row,
       b = TD_EN[t].boss,
       ok = A.seen[t];
     ctx.fillStyle = ok ? (b ? "#FFE9C7" : "#EFE8FA") : "#EDEAF3";
-    rr(cx - cw / 2 + 4, cy, cw - 8, ch - 8, 14);
+    rr(cx - cw / 2 + 2.5, cy, cw - 5, ch - 7, 13);
     ctx.fill();
-    const my = cy + (ch - 24) / 2 + 3;
-    if (ok) tdFoeIcon(t, cx, my + (t === "kro" ? 7 : t === "par" || t === "bal" ? 3 : 0), b ? 0.92 : 1.6);
+    const my = cy + (ch - 34) / 2 + 3;
+    if (ok) tdFoeIcon(t, cx, my + (t === "kro" ? 7 : t === "par" || t === "bal" ? 3 : 0), b ? 0.8 : 1.5);
     else {
-      const k = b ? 74 : 128;
+      const k = b ? 64 : 120;
       ctx.drawImage(tdSil(t, "#C9C1DB"), cx - k / 2, my - k * 0.575 + (t === "kro" ? 7 : 0), k, k);
     }
     ctx.fillStyle = ok ? TDUI.title : TDUI.sub;
     ctx.font = TDF(800, 10.5);
     ctx.textAlign = "center";
-    ctx.fillText(ok ? TD_EN[t].n : "?", cx, cy + ch - 14, cw - 14);
-    if (ok) TDui.push({ x: cx - cw / 2, y: cy, w: cw, h: ch - 6, fn: () => ((A.foe = t), (A.open = "foe"), (A.back = true), tdSfx("tap")) });
+    const L = tdWrap(ok ? TD_EN[t].n : "?", cw - 10);
+    L.forEach((l, j) => ctx.fillText(l, cx, cy + ch - 15 - 11 * (L.length - 1 - j), cw - 8));
+    if (ok) TDui.push({ x: cx - cw / 2, y: cy, w: cw, h: ch - 6, fn: () => tdRulesCard(t) });
   });
 }
 function tdAlbumFoe(A) {
   const t = A.foe,
     d = TD_EN[t],
     w = 392,
-    h = 216,
+    h = 244,
     x = (VW - w) / 2,
     y = (VH - h) / 2 + 4,
     tx = x + 150,
     tw = w - 168;
-  TDui.push({ x: 0, y: 0, w: VW, h: VH, fn: A.back ? tdAlbumClose : null }, { x, y, w, h, fn: null });
-  uiWindow(x, y, w, h, A.back ? "Album stworów" : d.boss ? "Nowy boss!" : "Nowy stwór!", "", A.back ? tdAlbumClose : null);
+  TDui.push({ x: 0, y: 0, w: VW, h: VH, fn: null }, { x, y, w, h, fn: null });
+  uiWindow(x, y, w, h, d.boss ? "Nowy boss!" : "Nowy stwór!", "");
   // obrazek na jasnym kółku
   ctx.fillStyle = d.boss ? "#FFE9C7" : "#E4DAF7";
   circ(x + 80, y + 98, 54);
@@ -149,8 +147,9 @@ function tdAlbumFoe(A) {
   ctx.fillText(`zabiera ${d.lives} ❤ · daje ${d.gold} monet`, tx, y + 73, tw);
   ctx.fillStyle = TDUI.text;
   ctx.font = TDF(600, 12);
-  tdWrap(TD_FOE_TXT[t], tw).forEach((l, i) => ctx.fillText(l, tx, y + 93 + 15 * i));
-  if (A.back) return tdBtn(x + w / 2 - 70, y + h - 46, 140, 34, "Wróć do albumu", tdAlbumClose, { primary: 1, fs: 14 });
+  const L = tdWrap(TD_FOE_TXT[t], tw);
+  L.forEach((l, i) => ctx.fillText(l, tx, y + 93 + 15 * i));
+  tdRada(TD_FOE_RADA[t], tx, y + 98 + 15 * L.length, tw);
   tdBtn(x + 18, y + h - 46, 164, 34, "Nie pokazuj więcej", tdAlbumMute, { soft: 1, fs: 13 });
   tdBtn(x + w - 182, y + h - 46, 164, 34, "Rozumiem", tdAlbumClose, { primary: 1, fs: 14 });
 }

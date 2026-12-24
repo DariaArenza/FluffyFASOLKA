@@ -39,10 +39,11 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | `26e_podwodna_ekrany.js` | obrazek mapy na karcie (tdMini, tdLevelPic; karta – 31c) i ekran końca gry (tdDrawEnd, kafelki tdEndTiles). Woła je drawTD (26c). |
 | `26f_niebo_ui.js` | wspólny wygląd interfejsu – tabliczki (uiSlab), okienka ze wstążką (uiWindow), przyciski (tdBtn), ikony (uiIco, tdIco). Wszystkie okienka i paski korzystają z tych funkcji – wygląd zmieniaj tutaj. |
 | `26g_niebo_pasek.js` | paski w grze (tdHUD) – licznik żyć, monet i energii, pasek bossa, licznik fali z zapowiedzią (tdWaveBtn, tdWavePreview), prędkość, przycisk fali i „fale ruszają same” (TD_AUTO). Jednorazowy dymek „Diamenty kupisz za monety!” – tdSwapTip (zapis lbd_en_tip). Wygląd tabliczek i przycisków – 26f, okienko Menu – 29d. |
-| `28i_niebo_zasady.js` | Zasady gry jako książeczka ze stronami. Wieże i „Łączenie wież” (dwie strony po 3, pole `ord`) mają liczby od 1. do 4. poziomu (`tdRangeTxt`), a dotknięcie wieży otwiera jej Dokładne dane. |
-| `29c_niebo_dane_panel.js` | okienko „Dokładne dane” (odpowiednik js/45 z Fasolki), rysowane na płótnie. `tdDataOpen(zakładka, wieża)`; otwarte z Zasad wraca do nich po zamknięciu. Karta wieży z wyborem poziomu – `tdDataTower`, kafelki `TD_TILE`, zmiany poziomu `tdLvGain`; wartości karty i tabeli – `tdTowerRows` (nową moc wieży dopisz tutaj i w `tdTowerStats`, 27). |
+| `28i_niebo_zasady.js` | Poradnik (24.12.2026) – jedno miejsce na informacje, zamiast osobnych Zasad, Albumu i Danych. Zakładki: Jak grać (`TD_RULES_PAGES`), Wieże i Stwory (obrazki → karta, 29c), Droga (29h). `tdRulesOpen(zakładka)`, otwarta karta – `TD_RULES.card`. Krótkie opisy wież – `TD_TSHORT`. |
+| `29c_niebo_dane_panel.js` | karty z liczbami w Poradniku: wieża z wyborem poziomu (`tdDataTower`, kafelki `TD_TILE`, zmiany poziomu `tdLvGain`), stwór w wybranej fali (`tdDataFoe`), „Jak liczą się obrażenia” (`tdDataCalc`). Opisy stworów `TD_FOE_TXT` i rady `TD_FOE_RADA`. |
 | `29d_niebo_menu.js` | przycisk „Menu” w prawym górnym rogu (tdMenuBtn) i okienko menu (tdPauseDraw). „Resetuj” zaczyna tę samą mapę od 1. fali (z potwierdzeniem; nagrody i rekordy zostają). |
-| `29e_niebo_album.js` | album stworów (24.12.2026). Pierwsze spotkanie stwora otwiera okienko z jego kartą i zatrzymuje grę, a cały album (poznane stwory w kolorze, reszta jako cienie) otwiera się z Menu (29d) i z ekranu map (26e). |
+| `29e_niebo_album.js` | okienka „Nowy stwór!” i „Nowe na drodze!” (kolejka `TD_ALBUM.q`, zatrzymują grę), ramka „Co robić” (`tdRada`) i lista stworów w Poradniku (`tdAlbumAll`: poznane w kolorze, reszta jako cienie). |
+| `29h_niebo_odcinki.js` | opisy odcinków trasy `TD_DROGA` (nazwa, skrót, co robi, rada): zakładka „Droga”, okienko na starcie mapy z nowymi odcinkami (`tdDrogaMeet`, zapis `lbd_droga`), dymek po dotknięciu drogi (`tdDrogaSay`). Nowy rodzaj odcinka dopisz w `TD_DROGA`, `tdDrogaNa`, `tdDrogaAt` i `DR_RYS`. |
 | `29f_niebo_wejscie.js` | wejście bossa (24.12.2026). Przez mapę przesuwa się jego wielki cień, a na środku pojawia się wstążka z imieniem. TD.bossIn = {t, k} ustawia tdSpawn (25) dla pełnego bossa; czas liczy updateTD (25b). Przy CALM sama wstążka. |
 
 ## Rysowanie map (wspólne i mapy 1–2)
@@ -64,7 +65,7 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | `28u_niebo_ruch3.js` | mapy w widoku 3/4: ruch wody i ozdób (woła skyTopDyn w 28r, przed stworami). |
 | `28v_niebo_mapa1.js` | nowa mapa 1 „Wietrzna łąka” (stara nazywała się „Podniebne wyspy”) w widoku 3/4 (jedno duże pole, styl laka – zieleń pierwotnej mapy 1): układ, trasa, kręgi. |
 | `28w_niebo_ozdoby5.js` | nowa mapa 1: ozdoby pod widok 3/4 (jak 28s: elipsy w podstawach, światło z lewej u góry, barwy z OZ i TS). |
-| `28x_niebo_zwrotnica.js` | rysunek zwrotnicy (tdDrawFork, woła tdDynamic w 26c). Działanie – tdSwitch w 25. |
+| `28x_niebo_zwrotnica.js` | rysunek zwrotnicy (tdDrawFork, woła tdDynamic w 26c). Obraca się sama po każdej fali – tdForkTurn w 25 (fale nieparzyste górą, parzyste dołem). |
 | `28y_niebo_zwierzaki.js` | mapy 3/4: drobne życie na planszy – motyle (mapa 1) i ważka nad kaskadą (mapa 2). |
 
 ## Rysunki wież i stworów

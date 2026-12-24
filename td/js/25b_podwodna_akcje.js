@@ -13,7 +13,7 @@ function tdInfGo() {
   TD.res = null;
   TD.mode = "build";
   TD.joy = 1;
-  TD.swCd = 0;
+  tdForkTurn();
   TD.coins += c;
   tdAddEn(1);
   tdMsg(`Gra bez końca! +${c} monet`, 2.6);
@@ -180,11 +180,10 @@ function tdAuras() {
 function updateTD(dt) {
   if (menuOpen || popupOpen) return;
   if (TD_PAUSE.open) return; // otwarte Menu zatrzymuje grę (29d)
-  if (TD_RULES.open) return; // otwarte Zasady gry zatrzymują grę (28i)
-  if (TD_DATA.open) return; // Dokładne dane też (29c)
+  if (TD_RULES.open) return; // otwarty Poradnik zatrzymuje grę (28i)
   // otwarte okienko opisu stworów (#bestP, `45`) zatrzymuje falę
   if (tdInfoPaused()) return;
-  if (TD_ALBUM.open) return; // karta stwora / album (29e)
+  if (TD_ALBUM.open) return; // karta nowego stwora albo odcinka drogi (29e)
   if (!TD.L) return;
   if (TD.bossIn && (TD.bossIn.t += dt) >= TD_BOSS_T) TD.bossIn = null; // wejście bossa (29f)
   przUpd(dt); // przelatujące ptaki i chmury (29g)
