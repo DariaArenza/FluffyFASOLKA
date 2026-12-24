@@ -145,14 +145,14 @@ function musRestart(song) {
   MUS.e = 0;
   MUS.chord = null;
 }
-// Start muzyki: chwila ciszy na rozruch głośnika, potem 2,5 s łagodnego narastania (bez tego początek „wybuchał”)
+// Start muzyki: chwilka na rozruch głośnika, potem 0,9 s narastania (bez tego początek „wybuchał”; dawne 3 s brzmiały jak brak dźwięku)
 function musFadeIn(now) {
   const g = musBus.gain;
   g.cancelScheduledValues(now);
   g.setTargetAtTime(0, now, 0.05);
-  g.setValueAtTime(0, now + 0.55);
-  g.linearRampToValueAtTime(lbdGain("mus"), now + 3.05);
-  MUS.next = now + 0.6;
+  g.setValueAtTime(0, now + 0.15);
+  g.linearRampToValueAtTime(lbdGain("mus"), now + 1.05);
+  MUS.next = now + 0.2;
   MUS.st = 0;
 }
 function musTick(ph, boss, song) {

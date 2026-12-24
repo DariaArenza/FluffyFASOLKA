@@ -14,9 +14,9 @@ Ustalenia z 24.12.2026. Świat → kraina (biom) → 5 map. Każda kraina: jeden
 - **Ramka (decyzja użytkowniczki):** każda mapa ma dookoła ramkę swojej krainy, żeby od razu było wiadomo, gdzie jesteśmy. W Krainie Wiatru chmury mają być dobrze widoczne i delikatnie, półprzezroczyście wchodzić na mapę. Mgła nie zasłania drogi, kręgów, bramy, bazy ani myszki.
 - **Historia:** Kot Kłębuś strąca Kryształowe Serce nieba (myślał, że to kłębek), które pęka na cztery części. Little Bean zbiera je, idąc za nitką włóczki. Mapa = okruch, kraina = część serca. Stwory nie są złe, ciągnie je blask; boss połknął okruch i po wygranej się uspokaja. Finał: we śnie nitka prowadzi do Kota Kłębusia w Wełnianej Dolinie.
 - **Opowiadanie:** jeden obrazek i 1–2 zdania na początku i końcu krainy.
-- **Kraina Wiatru, 5 map:** Wietrzna łąka ✅, Ogród dmuchawców ✅, Burzowa przełęcz (następna), Podniebna przystań, Pałac Wiatrów.
+- **Kraina Wiatru, 5 map:** Wietrzna łąka ✅, Ogród dmuchawców ✅, Burzowa przełęcz ✅, Podniebna przystań, Pałac Wiatrów.
 - **Kraina Snu:** otwiera się po przejściu wszystkich krain, które są w danej chwili w grze; kto już otworzył Wełnianą Dolinę, nie traci jej.
-- Burzowy wieloryb przechodzi z łąki na Burzową przełęcz; łąka dostaje nowego, lżejszego bossa.
+- Burzowy wieloryb przechodzi z łąki na Burzową przełęcz; łąka dostaje nowego, lżejszego bossa. Stan: wieloryb jest już na przełęczy, a na łące zostaje, dopóki użytkowniczka nie zatwierdzi projektu nowego bossa.
 - Obecne wieże zostają na razie we wszystkich krainach; do osobnych zestawów wracamy po skończeniu Krainy Wiatru.
 
 ## Ekran krainy ✅ w grze od lbd-0.9.71 (24.12.2026)
@@ -29,4 +29,15 @@ Ustalenia z 24.12.2026. Świat → kraina (biom) → 5 map. Każda kraina: jeden
 - W grze (pliki `31`–`31d`, mapa kodu `docs/mapa/lbd.md`): karta po dotknięciu punktu, obłoczki rozsuwają się po wygranej, ruch stoi przy `CALM`. Mapy 3–5 mają kartę „Mapa w budowie”.
 - Wełniana Dolina należy do Krainy Snu, więc nie ma jej na ścieżce: otwiera ją przycisk „Kraina Snu” na dole ekranu. Warunek otwarcia bez zmian (wygrana mapa 2).
 - Ramka z chmur jest na mapach 1 i 2 (`sky.ramka`); przy drzewie i altance na mapie 2 cieńsza, żeby nie zasłaniać ozdób.
-- **Następny krok:** Burzowa przełęcz (mapa 3 krainy); po dodaniu wpisz jej `lv` w `KR_M` (31b).
+- **Następny krok:** Podniebna przystań (mapa 4 krainy); po dodaniu wpisz jej `lv` w `KR_M` (31b).
+
+## Burzowa przełęcz ✅ w grze od lbd-0.9.74 (zaakceptowana 24.12.2026)
+- **Tor zatwierdzony: C „Wstęga”** (dwie pętle ze skrzyżowaniem, brama z prawej na dole, baza w lewej pętli). Porównanie torów: `docs/ref_podniebne/burzowa_przelecz_tory.webp`.
+- **Zatwierdzone (24.12.2026):** ziemia zielona (niebieska „zbyt zlewa się z tłem”), zasada wiatru, nowa brama i okruch serca na wszystkich mapach krainy (powiększone, bo „znikają na tle innych rzeczy”: skala 1,26 i 1,32), wymiana ozdób na burzowe.
+- **Wiatr:** jeden na całą mapę, co kilkanaście sekund zmienia kierunek (prawo/lewo). Na płytach wiatru stwory idące z wiatrem biegną (× 1,6), pod wiatr zwalniają (× 0,6). Na płytach białe smugi, nie strzałki (strzałki pokazują tylko drogę). Kierunek widać też po rękawach, strzałce na latarni, dzwonkach i deszczu.
+- **Sceny:** dwie duże ulepione góry, latarnia na półce prawej góry (bohaterka), skalne okno z dzwonkami, strumyk deszczówki, drzewo wygięte przez wiatr, łapacz piorunów, rozłupany pień na przełęczy trafiany piorunem, snop światła z latarni, pulchny, wywinięty przez wiatr parasol z chmurką w prawym dolnym rogu.
+- **Pioruny (pomysł użytkowniczki 24.12.2026):** trzy cele – pień, czubek latarni i kulka łapacza piorunów; ten do łapacza leci lewym brzegiem przez całą wysokość mapy. W grze uderzają na zmianę, co kilkanaście sekund, krótko; to tylko efekt, bez obrażeń. Przy „Mniej ruchu” bez błysków.
+- **Paleta:** morska zieleń – ziemia, granat – skały i chmury, krem – droga i mury, koral – latarnia, rękawy, parasol, złoto – światło i pioruny.
+- **Brama i baza:** brama – wir w chmurach; baza – okruch Kryształowego Serca z nitką włóczki, 5 lampek na stopniu = 5 map krainy.
+- Pliki gry: `td/js/32`–`32e` (mapa kodu `docs/mapa/lbd.md`). Szkic, z którego powstała: `docs/ref_podniebne/burzowa_przelecz*.webp`. Dwa kręgi w prawej pętli przesunięte bliżej drogi, bo wieże na 1. poziomie jej nie sięgały.
+- Ekran krainy, lbd-0.9.73: pomost przystani i balony odsunięte od schodów (użytkowniczka: „tu jest ciasno”).

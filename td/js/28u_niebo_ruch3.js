@@ -14,6 +14,7 @@ function skyTopDyn() {
     f(t, CALM ? 0 : tpWiatr(t, it[1]), it, i);
     ctx.restore();
   });
+  tpWlasne("powietrze", t); // deszcz (32d)
   skyZycie(t); // motyle i ważka (28y)
 }
 // pochylenie od podstawy: korzeń stoi, czubek się kołysze

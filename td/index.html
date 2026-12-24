@@ -11,13 +11,19 @@
       canvas{display:block}
       /* telefon w pionie (ROT w 00_baza): obraz obrócony o 90° w prawo */
       .rot canvas{position:fixed;left:100vw;top:0;transform-origin:0 0;transform:rotate(90deg)}
-      .rot #tip{left:28px;top:50%;max-width:none;white-space:nowrap;transform:translate(-50%,-50%) rotate(90deg)}
+      /* prośba o obrócenie telefonu: stoi prosto dla kogoś, kto trzyma telefon pionowo, na dole ekranu (lbdObroc w 99_start) */
+      #obroc{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,16px);display:flex;align-items:center;gap:14px;padding:12px 22px 12px 16px;border-radius:22px;background:#FFFDF8;box-shadow:0 5px 0 #B9A6E6,0 10px 24px rgba(46,42,85,.35);color:#4A3F78;font:800 18px Nunito,system-ui,sans-serif;white-space:nowrap;opacity:0;transition:opacity .35s,transform .35s;pointer-events:none}
+      #obroc.on{opacity:1;transform:translate(-50%,0)}
+      #obroc i{width:20px;height:34px;box-sizing:border-box;border:3px solid #8E74D8;border-radius:6px;background:#DCEBFF;margin:0 7px;animation:obroc 2.4s ease-in-out infinite}
+      #obroc.stoi i{animation:none;transform:rotate(-90deg)}
+      @keyframes obroc{0%,20%{transform:rotate(0)}55%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
       #tip{position:fixed;left:50%;top:12px;transform:translateX(-50%);max-width:90%;padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.92);color:#3B3550;font:600 14px system-ui,sans-serif;opacity:0;transition:opacity .3s;pointer-events:none;text-align:center}
     </style>
   </head>
   <body>
     <canvas id="c"></canvas>
     <div id="tip"></div>
+    <div id="obroc" role="status"><i></i>Połóż telefon bokiem</div>
     <!-- Kolejność ma znaczenie: zwykłe skrypty, wszystko globalne (jak w Fasolce). 24–27 to kopia silnika Podwodnej twierdzy. -->
     <script src="js/00_baza.js"></script>
     <script src="js/01_pomocnicze.js"></script>
@@ -64,6 +70,11 @@
     <script src="js/30g_welna_sen.js"></script>
     <script src="js/30c_welna_droga.js"></script>
     <script src="js/30d_welna_ruch.js"></script>
+    <script src="js/32_burza_mapa.js"></script>
+    <script src="js/32b_burza_gory.js"></script>
+    <script src="js/32c_burza_ozdoby.js"></script>
+    <script src="js/32d_burza_ruch.js"></script>
+    <script src="js/32e_kraina_brama.js"></script>
     <script src="js/28g_niebo_zycie.js"></script>
     <script src="js/28h_niebo_wieze_rys.js"></script>
     <script src="js/28j_niebo_wieze_rys_b.js"></script>

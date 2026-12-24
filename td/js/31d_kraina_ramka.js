@@ -45,7 +45,7 @@ function krPrzeszkody() {
     for (let j = 0; j <= n; j++) { const x = a.x + ((b.x - a.x) * j) / n, y = a.y + ((b.y - a.y) * j) / n; P.push([x - d, y - d, x + d, y + d + 4]); }
   }
   for (const [x, y] of L.pads) P.push([x - 22, y - 28, x + 22, y + 18]);
-  for (const [x, y] of [L.gate, L.base]) P.push([x - 32, y - 52, x + 32, y + 14]);
+  for (const [x, y] of [L.gate, L.base]) P.push([x - 40, y - 80, x + 40, y + 16]);
   P.push([L.mouse[0] - 20, L.mouse[1] - 30, L.mouse[0] + 22, L.mouse[1] + 5]);
   return P;
 }
@@ -61,6 +61,7 @@ function krRamkaMapy() {
       ctx = c.getContext("2d");
       ctx.setTransform(k, 0, 0, k, KR_RP * k, KR_RP * k);
       krRamka(-KR_RM, -KR_RM, TD_W + KR_RM, TD_H + KR_RM, 46, { wolne, luz: TD.L.sky.ramka, ile: [0.72, 0.72, 0.6, 0.72], mgla: [[0.3, 1.1, 10]] });
+      if (TD.L.sky.ramkaPo) TD.L.sky.ramkaPo(); // burzowe chmury (32d)
     } finally {
       ctx = main;
     }

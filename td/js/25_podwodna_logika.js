@@ -342,6 +342,7 @@ function tdEnemySpeed(e) {
   if (e.slow > 0) sp *= e.slowF;
   if (e.gust > 0) sp *= e.gustF;
   if (e.k === "-" && TD_EN[e.t].noCloud) return sp; // Kryształowy ptak przelatuje nad chmurą
+  if (e.k === "w") return sp * buWiatrK(e); // zmienny wiatr (32)
   sp *= { "+": 1.6, "-": 0.6, b: 2, s: 0.85 }[e.k] || 1;
   return sp;
 }
@@ -553,6 +554,7 @@ function tdSim(dt) {
     TD.queueT = TD.queue.length ? TD.queue[0][1] : 0;
   }
   if (TD.swCd > 0) TD.swCd -= dt;
+  buWiatrUpd(dt); // Burzowa przełęcz (32)
   tdUpdEnemies(dt);
   if (TD.mode !== "wave") return;
   for (const w of TD.towers) {

@@ -103,7 +103,7 @@ function krRuch() {
   // latawce na sznurkach i balony przy pomoście
   KR_LAT.forEach(([x, y, s, a, c, X, Y], i) => widac(x) && krLatawiec(x + 9 * fala(0.8, i * 2), y + 6 * fala(1.1, i + 1), s, a + 0.1 * fala(1.3, i * 2), c, X, Y));
   krStyl("laka");
-  for (const [n, x, s, pal] of [["krBa1", 1400, 0.56], ["krBa2", 1556, 0.7, KR_BLEKIT]]) if (widac(x)) dmIn(x, 436, s, 0, () => tpKolysz(w(x), 0.02, () => dmSprite(n, s * k, [-46, -148, 46, 10], () => { const o = Object.assign({}, OZ); Object.assign(OZ, pal); ozBalonGora(); Object.assign(OZ, o); })));
+  for (const [n, x, s, pal] of [["krBa1", 1446, 0.46], ["krBa2", 1590, 0.54, KR_BLEKIT]]) if (widac(x)) dmIn(x, 436, s, 0, () => tpKolysz(w(x), 0.02, () => dmSprite(n, s * k, [-46, -148, 46, 10], () => { const o = Object.assign({}, OZ); Object.assign(OZ, pal); ozBalonGora(); Object.assign(OZ, o); })));
 }
 // Obłoczki nad zamkniętymi mapami; u – 0…1 rozsuwanie na boki po wygranej
 function krObloczki() {
@@ -245,6 +245,8 @@ function krZamknij() {
   KR.karta = -1;
   tdSfx("tap");
 }
+// następna mapa krainy po mapie lv (undefined – nie ma albo jeszcze nie powstała)
+const krNast = (lv) => { const i = KR_M.findIndex((m) => m.lv === lv); return i >= 0 && KR_M[i + 1] ? KR_M[i + 1].lv : undefined; };
 // numer mapy w TD_LEVELS na otwartej karcie (undefined – mapa jeszcze nie powstała)
 const krKartaLv = () => (KR.karta === KR_SEN ? TD_LEVELS.findIndex((L) => L.sky && L.sky.tp === TP_M3) : KR_M[KR.karta].lv);
 function krGraj() {

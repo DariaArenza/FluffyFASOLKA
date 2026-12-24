@@ -131,7 +131,8 @@ function tdDrawEnd() {
     ctx.fillText(tip, VW / 2, ly + 4, w - 20);
   }
   const by = y + h - 98,
-    next = R.win && TD.lv + 1 < TD_LEVELS.length,
+    nast = krNast(TD.lv),
+    next = R.win && nast !== undefined,
     n = next ? 3 : 2,
     bw = (w - 24 - 8 * (n - 1)) / n;
   let bx = x + 12;
@@ -139,7 +140,7 @@ function tdDrawEnd() {
   bx += bw + 8;
   tdBtn(bx, by, bw, 38, "Mapy", tdToSelect, { soft: 1, ico: "map", fs: 12 });
   bx += bw + 8;
-  if (next) tdBtn(bx, by, bw, 38, "Dalej", () => tdStart(TD.lv + 1), { primary: 1, ico: "play", fs: 12 });
+  if (next) tdBtn(bx, by, bw, 38, "Dalej", () => tdStart(nast), { primary: 1, ico: "play", fs: 12 });
   // powrót do menu Fasolki
   const half = R.win ? (w - 32) / 2 : w - 24;
   if (R.win) tdBtn(x + 12, by + 46, half, 36, "Bez końca", tdInfGo, { violet: 1, ico: "auto", fs: 13 }); // dalsze fale z tymi samymi wieżami (25b)

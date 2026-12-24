@@ -18,7 +18,7 @@ function krStyl(n) {
 const KR_M = [
   { lv: 0, n: "Wietrzna łąka", x: 322, y: 390, mysz: [378, 392], kon: 280, kl: [276, 398], ch: [] },
   { lv: 1, n: "Ogród dmuchawców", x: 560, y: 402, mysz: [618, 400], kon: 512, kl: [512, 396], ch: [[558, 306, 20], [622, 326, 23], [752, 322, 19]] },
-  { n: "Burzowa przełęcz", ob: [1050, 200, 250], x: 1130, y: 328, mysz: [1186, 336], kon: 1080, kl: [1084, 326], ch: [[964, 284, 21], [1112, 284, 23], [1186, 268, 17]] },
+  { lv: 3, n: "Burzowa przełęcz", x: 1130, y: 328, mysz: [1186, 336], kon: 1080, kl: [1084, 326], ch: [[964, 284, 21], [1112, 284, 23], [1186, 268, 17]] },
   { n: "Podniebna przystań", ob: [1420, 190, 210], x: 1450, y: 298, mysz: [1506, 312], kon: 1404, kl: [1404, 288], ch: [[1348, 234, 18], [1464, 240, 22], [1532, 262, 17]] },
   { n: "Pałac Wiatrów", ob: [1715, 180, 290], x: 1684, y: 354, mysz: [1740, 356], kon: 1640, kl: [1640, 341], ch: [[1590, 292, 19], [1634, 306, 20], [1806, 304, 23], [1856, 274, 18]] },
 ];
@@ -79,7 +79,7 @@ function krTyl(cel) {
   krSchody(934, 430, 358, 44, 34, 7); krSchody(1340, 392, 320, 42, 33, 7);
   krNitka(D, (KR_M[cel] || KR_M[4]).kon);
   for (const s of KR_SCH) krSlupki(...s);
-  for (const [x, y, q] of [[1392, 500, 30], [1470, 510, 34], [1556, 500, 32]]) krChmura(x, y, q, KR_TON);
+  for (const [x, y, q] of [[1436, 500, 30], [1514, 510, 34], [1604, 500, 32]]) krChmura(x, y, q, KR_TON);
   // plan pierwszy: niska zieleń przy przednim brzegu tarasów
   krStyl("laka"); krDeco([["krz", 150, 454, 0.6, 1], ["krz", 190, 459, 0.55, 2], ["ozPiwonie", 222, 460, 1, 0], ["krz", 420, 456, 0.7, 1], ["ozPiwonie", 454, 459, 1, 1]]);
   krStyl("mieta"); krDeco([["krz", 690, 456, 0.8, 1], ["krz", 730, 459, 0.6, 2], ["ozPiwonie", 762, 461, 1, 0], ["krz", 994, 456, 0.6, 1]]);
@@ -87,7 +87,7 @@ function krTyl(cel) {
 }
 function krPrzod() {
   krZwiewna(0.5, () => { ctx.fillStyle = "#FFFFFF"; [[1076, 448, 28], [1250, 432, 32], [1660, 408, 30], [70, 330, 24]].forEach(([x, y, r]) => krOblok(x, y, r)); });
-  krRamka(0, 0, KR_W, KR_H, 50, { luz: [[1700, 0, 200], [1460, 540, 130], [1920, 200, 130]], bezMgly: [[1070, 0, 270], [1700, 0, 260], [1920, 200, 190]] });
+  krRamka(0, 0, KR_W, KR_H, 50, { luz: [[1700, 0, 200], [1516, 540, 130], [1920, 200, 130]], bezMgly: [[1070, 0, 270], [1700, 0, 260], [1920, 200, 190]] });
   // pałac stoi przed górną ramką, więc jego dachy wystają ponad chmury
   krStyl("pogodne");
   krPalac(1712, 278, 1.12);

@@ -49,7 +49,11 @@ function lbdVolApply(kind, was) {
   g.cancelScheduledValues(AC.currentTime);
   g.setTargetAtTime(off ? 0 : lbdGain(kind), AC.currentTime, 0.05);
 }
+// iPhone z włączonym wyciszeniem (przełącznik z boku) uciszał całą grę; „playback” gra mimo to, tak jak filmy. Inne przeglądarki tego nie mają
 function lbdAudioInit() {
+  try {
+    if (navigator.audioSession) navigator.audioSession.type = "playback";
+  } catch (err) {}
   try {
     AC = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: "playback" }) /* większy bufor – bez trzasków, gdy telefon ma dużo pracy */;
     lbdAudioGraph();
@@ -126,7 +130,10 @@ function lbdAudioWake() {
   if (AC && AC.state !== "running") AC.resume().catch(() => {});
 }
 // na telefonie dźwięk odblokowuje dopiero puszczenie palca, na komputerze – naciśnięcie
-for (const ev of ["pointerdown", "pointerup", "touchend", "keydown"]) addEventListener(ev, lbdAudioWake, true);
+for (const ev of ["pointerdown", "pointerup", "touchend", "click", "keydown"]) addEventListener(ev, lbdAudioWake, true);
+// Próba od razu po wczytaniu: udaje się po wejściu przyciskiem z Fasolki i w grze dodanej do ekranu głównego; gdy przeglądarka
+// zablokuje, wszystko jest już gotowe i dźwięk rusza z pierwszym dotknięciem
+addEventListener("load", lbdAudioWake);
 document.addEventListener("visibilitychange", () => {
   if (!AC) return;
   if (document.hidden) AC.suspend().catch(() => {});

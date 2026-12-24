@@ -6,7 +6,7 @@ let TD_W = 960,
 // Barwy pyłu i iskierek przy budowie, ulepszaniu i trafieniach (tdFx w 25, 25b, 26c). Kolory map – 28 i 28q.
 const TDC = { stoneL: "#C9C4EA", crys: "#A9E6FA", crysL: "#E6F9FF" };
 // Pył przy budowie na kolejnych mapach (indeks = numer mapy w TD_LEVELS)
-const TD_PYL = ["#C9C4EA", "#E2D4AE", "#B2C0E4"];
+const TD_PYL = ["#C9C4EA", "#E2D4AE", "#B2C0E4", "#A9B4DE"];
 function tdPal(i) {
   TDC.stoneL = TD_PYL[i] || TD_PYL[0];
 }

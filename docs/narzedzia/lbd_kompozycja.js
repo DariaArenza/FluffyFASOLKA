@@ -1,12 +1,13 @@
 // lbd_kompozycja.js — sprawdza układ ozdób na mapach 3/4 Little Bean Defense (zasady: docs/zasady_grafiki_map.md, punkty 4–5).
-// Uruchomienie: node docs/narzedzia/lbd_kompozycja.js [parametr adresu, np. ?stara1; gdy niepotrzebny: ""] [numer mapy od 0]
+// Uruchomienie: node docs/narzedzia/lbd_kompozycja.js [parametr adresu, np. ?stara1; gdy niepotrzebny: ""] [numer mapy od 0] [plik szkicu mapy spoza gry]
 // Każdą ozdobę rysuje osobno i liczy, ile jej pikseli zasłania środek drogi, kręgi, bramę i bazę oraz jaka część wystaje za obraz.
 const { chromium } = require("playwright"), path = require("path");
-const [, , q = "", lv = "0"] = process.argv;
+const [, , q = "", lv = "0", szkic] = process.argv;
 (async () => {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 960, height: 540 } });
   p.on("pageerror", (e) => console.log("BŁĄD", e.message));
   await p.goto("file://" + path.resolve(__dirname, "../../td/index.html") + q);
+  if (szkic) await p.addScriptTag({ path: path.resolve(szkic) }); // mapa, której nie ma jeszcze w grze
   const L = await p.evaluate((lv) => {
     CALM = 1; T = 0;
     tdStart(lv);

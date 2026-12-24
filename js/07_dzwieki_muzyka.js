@@ -43,7 +43,11 @@ function applyBuses() {
     musBus.gain.setTargetAtTime(musOff ? 0 : MUS_VOL * VOLS.mus, t, 0.08),
     ambBus.gain.setTargetAtTime(ambOff ? 0 : AMB_VOL * VOLS.amb, t, 0.08));
 }
+// iPhone z włączonym wyciszeniem (przełącznik z boku) uciszał całą grę; „playback” gra mimo to, tak jak filmy. Inne przeglądarki tego nie mają
 function startAudio() {
+  try {
+    if (!AC && navigator.audioSession) navigator.audioSession.type = "playback";
+  } catch (t) {}
   if (!AC)
     try {
       ((AC = new (window.AudioContext || window.webkitAudioContext)()),
@@ -92,6 +96,7 @@ document.addEventListener("visibilitychange", () => {
 addEventListener("pageshow", audioWake);
 addEventListener("focus", audioWake);
 addEventListener("pointerdown", audioWake, true);
+addEventListener("touchend", audioWake, true); // na iPhonie dźwięk odblokowuje dopiero puszczenie palca
 addEventListener("keydown", audioWake, true);
 function noteAt(t, l, e, c, o, i, a, r) {
   if (!AC) return;

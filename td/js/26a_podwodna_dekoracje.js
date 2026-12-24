@@ -49,11 +49,11 @@ function tdStatic(f) {
 
 // ---------- elementy ruchome ----------
 function tdGate(x, y) {
-  tdSkyGate(x, y); // portal nieba (28d)
+  buKraina() ? buBrama(x, y) : tdSkyGate(x, y); // Kraina Wiatru – 32e, inne – 28d
 }
 // Kryształ-serce twierdzy; pęka, gdy ubywa żyć
 function tdBase(x, y) {
-  tdSkyBase(x, y); // łuk z kryształem (28d)
+  buKraina() ? buBaza(x, y, buOkruchy()) : tdSkyBase(x, y); // okruch serca (32e) albo łuk z kryształem (28d)
 }
 // Myszka-strażniczka: rysowana tą samą funkcją co w platformówce (drawMouse), z chwilowo podmienionym stanem P.
 function tdGuard() {

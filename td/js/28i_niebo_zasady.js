@@ -62,7 +62,7 @@ const TD_RULES_PAGES = [
       sli: "Zostawia mgiełkę, która leczy inne stwory. Pokonaj go najpierw.",
       isk: "Lecą parą. Pokonana wraca, dopóki lata jej siostra.",
       kro: "Boss mapy 2: z jej nasionek wyrastają siewki.",
-      boss: "Boss mapy 1: ma pancerz, a jego grzmot na chwilę ogłusza wieże.",
+      boss: "Boss łąki i przełęczy: ma pancerz, a jego grzmot na chwilę ogłusza wieże.",
     },
   },
   {
@@ -73,6 +73,16 @@ const TD_RULES_PAGES = [
       ["💧", "Wodospad – stwory szybko zjeżdżają nim na niższą drogę."],
       ["⇄", "Zwrotnica (mapa 2) – dotknij jej, aby puścić stwory drugą drogą. W czasie fali działa co kilka sekund."],
       ["◎", "Wieże sięgają tylko w swoim zasięgu – stawiaj je tam, gdzie droga zawraca i przechodzi blisko."],
+    ],
+  },
+  {
+    t: "Burzowa przełęcz",
+    rows: [
+      [(x, y) => dmIn(x, y + 9, 0.42, 0, () => buRekaw(CALM ? 0 : T)), `Wiatr co ${TD_LEVELS[3].wiatr} sekund fali zmienia kierunek. Pokazują go rękawy, białe smugi na drodze i strzałka na latarni.`],
+      [">>>", `Na błękitnych płytach stwór z wiatrem biegnie (× ${tdNum(BU_ZWIATREM)}).`],
+      ["<<<", `Stwór idący pod wiatr zwalnia (× ${tdNum(BU_PODWIATR)}).`],
+      ["◎", "Dolna i górna prosta biegną w lewo, środkowa w prawo, więc wiatr zawsze komuś pomaga. Broń ich razem."],
+      ["⚡", "Pioruny uderzają w łapacz, pień i latarnię. Nikomu nie robią krzywdy."],
     ],
   },
   ...(TD_LEVELS.includes(TD_MAPA3)

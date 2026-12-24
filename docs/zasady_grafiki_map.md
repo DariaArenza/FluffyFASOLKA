@@ -2,6 +2,10 @@
 
 Ustalone z użytkowniczką 23.12.2026 na mapach 2 („Ogród dmuchawców”, mięta) i 1 („Wietrzna łąka”, zielona łąka). **Przeczytaj przed każdą zmianą wyglądu mapy albo nową mapą i sprawdź wynik listą na końcu** – użytkowniczka nie powinna musieć tego powtarzać.
 
+## 0. Kolejność pracy nad nową mapą
+1. **Najpierw sam tor do akceptacji** (24.12.2026, użytkowniczka: „pamiętaj, żeby dawać mi tor do akceptacji”): obrazek z drogą, bramą, bazą, kręgami i tym, co dzieje się na drodze, bez ozdób.
+2. Po akceptacji toru – szkic z ozdobami. 3. Po akceptacji szkicu – wstawienie do gry.
+
 ## 1. Widok i plansza
 - Widok 3/4: ziemia i droga z góry, budowle, rośliny i postacie lekko od przodu. Podstawy, dachy, misy i podesty to elipsy (wysokość ok. 0,37 szerokości), a bok przedmiotu widać pod wierzchem.
 - **Perspektywa przy górnym brzegu** (24.12.2026, użytkowniczka przy owczarni na mapie 3: „może wystawać poza mapę delikatnie, bo perspektywa”): liczy się miejsce podstawy, nie czubka. Podstawa zawsze stoi na ziemi, a dach, korona drzewa czy komin mogą delikatnie wystawać ponad górny brzeg na tle nieba – to daje głębię.
@@ -100,6 +104,7 @@ Budynek musi wyglądać na budynek (drzwi wyższe od stwora), kwiat na kwiat. Oz
 - Ziemia i rośliny z jednej rodziny barw. Każda mapa ma swój styl w `TP_ST`: 1 – ciepła zieleń pierwotnej mapy 1 z błękitnym niebem i fioletową skałą (`laka`), 2 – mięta z niebieskofioletowym (`mieta`). Lawenda (`lawenda`) czeka na inną mapę. Gdy mapa ma starszą wersję, nowa zachowuje jej barwy trawy i nieba.
 - Budowle kremowe jak droga, dachy i kwiaty w jednym kolorze akcentu (mapa 1 – brzoskwinia, mapa 2 – róż).
 - **Kolor kręgów jest zarezerwowany:** żadna ozdoba stojąca na trawie go nie ma, także w cieniach białych kwiatów (mapy 1 i 2 – fioletowe; na lawendzie byłyby różowe).
+- **Paleta mapy to ok. pięć wyraźnie różnych kolorów** (24.12.2026, użytkowniczka przy Burzowej przełęczy: „kolorystyka zlewa się, nie chcę wszystkiego w jednym kolorze, miejmy 5-kolorową paletę”): ziemia z krzewami to jeden z nich, pozostałe mają swoje role w budowlach, drodze, świetle i kwiatach. Kolor kręgów jest poza paletą.
 - Żółty tylko w drobnych środkach kwiatów, gałkach i strzałce zwrotnicy.
 
 - **Drobna ozdoba ma inne barwy niż to, na czym stoi** (24.12.2026, użytkowniczka: „tulipany na grzbiecie owcy się zlewają”): kwiaty nie powtarzają kolorów budowli czy zwierzęcia pod nimi, a łodyżki są wyraźnie ciemniejsze od ziemi i krzewów. Lepiej trzy większe niż cztery małe.
@@ -122,3 +127,15 @@ Jeden wolny wiatr (`tpWiatr`) i małe wychylenia. Najwięcej rusza się woda, st
 - [ ] kolor kręgów nie powtarza się na trawie
 - [ ] żadna duża ozdoba ani woda nie jest kopią z innej mapy; na tej mapie nic nie powtarza się identycznie
 - [ ] fale działają na każdej trasie, inne mapy bez zmian, płynność w normie
+
+## Góry i skały (ustalenia z Burzowej przełęczy, 24.12.2026)
+- Jedna duża, miękko „ulepiona” góra zamiast kilku małych. Odrzucone: równe słupy („jak z Minecrafta”) i płaskie plamy koloru („jak tektura”).
+- Bryła powstaje z policzonej wysokości i światła z lewej (`buBryla` w `td/js/32b_burza_gory.js`), trawa wchodzi na podnóże, szczyt zostaje skalny.
+- Brama i kryształ bez niebieskich zawijasów.
+- Drzewo wygięte wiatrem („boskie, daje świetną immersję”) zostaje bez zmian i ma się ruszać na wietrze.
+- Przestrzeń w planach: dalekie jasne szczyty za horyzontem → góry → ozdoby przy drodze → duże krzewy i głazy na dole. Ta sama ozdoba w głębi jest mniejsza (ok. 0,75), z przodu większa (ok. 1).
+- Ozdoby mogą wystawać poza brzeg mapy (u góry szczyty i korony, u dołu krzewy i zwisające pędy) i lekko wchodzić na brzeg drogi (zgoda użytkowniczki 24.12.2026), ale nigdy na kręgi ani na środek drogi.
+- Krzewy na dole w 2–3 dużych kępach, nie w równym rządku.
+- Kałuże mają być **ledwo widoczne** (krycie ok. 0,2–0,25, bez ciemnego brzegu): sam połysk i kręgi od kropel. Wyraźne odrzucone 24.12.2026.
+- Woda ma mieć źródło w głębi: cienka w oddali, szersza z przodu, wtopiona w zbocze (pasek „naklejony” na skale odrzucony).
+- Nowe ozdoby rysuj w stylu reszty mapy: pulchny kształt, miękkie światło z lewej, kolory z palety; bez ciemnych drutów i kantów (pierwszy parasol był „jakby z innej beczki”; kształt wywinięty przez wiatr zostaje, bo „był super”).
