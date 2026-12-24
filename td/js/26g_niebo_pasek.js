@@ -147,6 +147,8 @@ function tdHUD() {
     bob = CALM ? 0 : 1;
   tdWaveBtn(8, y, 158, h);
   tdSpeedBtn(VW - 184, y, 58, h);
+  tdWezwijBtn(y, h); // następna fala przed czasem (34)
+  kartBtn(); // „Karty: 3” (34b)
   const bx = VW - 118;
   if (TD.mode === "build") {
     const auto = tdAutoOn(),

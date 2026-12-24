@@ -124,6 +124,9 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | `33d_gwiazdki.js` | drzewko stałych Ulepszeń za gwiazdki: TD_DRZ (6 gałęzi po 4: pięć wież i myszka), TD_DRZ_COST, tdDrz(id) – czy kupione (np. „kry2”), okienko tdDrzDraw i zakładka Poradnika (wspólna treść tdDrzTresc; w trakcie mapy można kupować, nie oddawać). Na dole działanie: drzTraf, drzStrzal, drzWia, drzTick, drzNapiwek, tdCena/tdGratis (cena budowy), tdGromHop/tdGromJump/tdWiaLast/tdKbMax. Reszta użyć: 25 (tdStart, tdKnock, tdArmDmg, tarcza), 25b (tdBuild, tdAuras, tdMousePower), 33 (tdLvV) |
 | `33e_zapis.js` | zapis trwającej gry, jeden na mapę (`lbd_gra`): tdGraSave, tdGraTick (woła updateTD), tdGraGo – wczytanie, tdGraDel – po porażce, tdGra(lv) – zapis mapy. Pola stanu: TD_GRA_POLA. |
 | `33f_ulepszenia_ikony.js` | 24 ikonki drzewka: DRZ_IKO, drzIko(id, x, y, skala, kolor, tło) |
+| `34_tempo.js` | krótsze fale: szybkość i zdrowie stworów przeliczone przy starcie (powolne przyspieszone najbardziej; **liczby w 24 i 33 to wartości sprzed przeliczenia**), tdOkno/tdScisk – kolejka ściśnięta do ok. 18–24 s i bossowie w środku fali, tdSpiesz – ostatnie stwory przyspieszają, tdWezwij – następna fala przed czasem (klawisz N), tdPoFali – premia za falę |
+| `34b_karty.js` | karty nagród: TD_KART (25 stałych i 3 „od razu”), kar(id) – czy gracz ma kartę, kartNal – po których falach, kartOferta (losowanie z ziarna TD.kartS), kartBierz, działanie (kartTraf, kartPop, kartSpawn, kartFala, kartPoFali, kartBaza, kartTick, kartAuras), okienka kartDraw i kartTwojeDraw. Czekający wybór zatrzymuje grę |
+| `34c_karty_ikony.js` | ikonki kart (DRZ_IKO, przedrostek `k_`) i ikonka przycisku UI_ICO.karty |
 
 - Prędkość gry: TD_SPD i tdSpeedNext (26g). Fale 1–20 liczy dalej stary kod w 24b; `TD.inf` włącza zasady z 33.
 

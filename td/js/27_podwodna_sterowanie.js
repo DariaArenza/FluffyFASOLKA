@@ -218,6 +218,7 @@ function tdKey(e) {
   if (TD_DRZW.open) return void (/^(Escape|KeyP|Enter|Space)$/.test(k) && (e.preventDefault(), tdDrzClose())); // Ulepszenia (33d)
   if (TD_RULES.open) return void (e.preventDefault(), tdRulesKey(k)); // Poradnik (28i)
   if (TD_ALBUM.open) return void (/^(Escape|KeyP|Enter|Space)$/.test(k) && (e.preventDefault(), tdAlbumClose())); // nowości (29e)
+  if (TD.L && kartKey(k)) return void e.preventDefault(); // karty nagród (34b)
   if (TD_PAUSE.open && k !== "Escape" && k !== "KeyP") return; // Menu (29d)
   if (tdInfoPaused()) return void (k === "Escape" && (e.preventDefault(), tdInfoClose()));
   if (!TD.L && !TD_PAUSE.open && krKey(k)) return void e.preventDefault(); // ekran krainy (31c)
@@ -236,5 +237,6 @@ function tdKey(e) {
     else tdStartWave();
   }
   if (k === "KeyM") tdMousePower();
+  if (k === "KeyN") tdWezwij();
   if (k === "KeyF") tdSpeedNext();
 }

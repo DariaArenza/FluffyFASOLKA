@@ -41,8 +41,18 @@ const TD_RULES_PAGES = [
       ["🪙", "Monety dostajesz za pokonane stwory i za każdą przetrwaną falę."],
       [(x, y) => tdIco("en", x, y - 4, 1), `Diamenty: +1 za każdą falę, najwyżej ${TD_EN_MAX}. Potrzebujesz ich od 4. poziomu wieży i na łączenie wież.`],
       ["+", `Diament kupisz też za monety: dotknij „+” przy liczniku u góry. Pierwszy kosztuje ${TD_SWAP} monet, każdy następny o ${TD_SWAP_UP} więcej.`],
-      ["❤", "Życia widać w lewym górnym rogu. Nie wracają w trakcie mapy."],
+      ["❤", "Życia widać w lewym górnym rogu. W trakcie mapy przywracają je tylko niektóre karty."],
       ["☰", "„Menu” zatrzymuje grę. „Resetuj” zaczyna mapę od nowa."],
+    ],
+  },
+  {
+    t: "Karty nagród i tempo",
+    rows: [
+      [(x, y) => uiIco("karty", x, y, 1, TDUI.violet), "Po co 3. fali wybierasz jedną z trzech kart. Działa do końca tej gry. Po 20. fali karty są co 5 fal."],
+      ["↻", "Żadna karta nie pasuje? Za 1◆ wylosujesz trzy inne. „Pokaż mapę” chowa karty, żeby spokojnie pomyśleć."],
+      ["▶", "Gdy wszystkie stwory fali już wyszły, możesz od razu wezwać następną. Im więcej stworów zostało, tym więcej monet."],
+      ["👑", "Fali z bossem nie da się skrócić: najpierw pokonaj bossa."],
+      ["➤", "Ostatnie stwory fali idą coraz szybciej, więc pilnuj końca drogi."],
     ],
   },
   {

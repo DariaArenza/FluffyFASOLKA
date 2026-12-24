@@ -47,14 +47,14 @@ const tdFarFoe = (t) => TD_EN[t].far || 0;
 // ---------- zdrowie i szybkość ----------
 // Po fali 20: zdrowie × (1 + a·s + b·s²), s – ile fal po ostatniej fali mapy; po setnej fali każda dokłada jeszcze 6%.
 // Kształt wspólny dla map, a mapa może mieć własny mnożnik (pole farMul).
-let TD_FAR_HP = [0.05, 0.0012]; // [0.03, 0.0007] przed mocami wież (24g); // symulacja 24.12.2026: patrz dziennik
+let TD_FAR_HP = [0.08, 0.006]; // [0.05, 0.0012] przed kartami (34b); symulacja 24.12.2026: patrz dziennik
 function tdInfHp(L, n) {
   const s = Math.max(0, n + 1 - L.waves),
     q = Math.min(s, TD_FAR - L.waves);
   return s ? 1 + (L.farMul || 1) * (TD_FAR_HP[0] * q + TD_FAR_HP[1] * q * q) * (1 + 0.06 * (s - q)) : 1;
 }
 // Szybkość: do 20. fali +2,5% na falę, potem tylko +0,3% – inaczej w setnej fali stwory byłyby ponad 3 razy szybsze
-const tdSpMul = (L, n) => 1 + 0.025 * Math.min(n, L.waves - 1) + 0.003 * Math.max(0, n + 1 - L.waves);
+const tdSpMul = (L, n) => 1 + 0.018 * Math.min(n, L.waves - 1) + 0.003 * Math.max(0, n + 1 - L.waves);
 
 // ---------- skład późnych fal ----------
 const TD_FAR_G = {

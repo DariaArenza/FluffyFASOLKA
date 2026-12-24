@@ -319,6 +319,8 @@ function drawTD() {
   tdBossRibbon();
   tdMenuDraw(f);
   if (TD.mode === "win" || TD.mode === "lose") tdDrawEnd();
+  kartDraw(); // wybór karty (34b)
+  kartTwojeDraw();
   tdPauseDraw(); // okienko Menu (29d)
   tdRulesDraw(); // Poradnik nad wszystkim (28i)
   tdAlbumDraw(); // nowy stwór albo nowe odcinki drogi (29e)

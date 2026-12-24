@@ -10,7 +10,7 @@ function tdGraCzyt() {
   } catch (err) {}
 }
 tdGraCzyt();
-const TD_GRA_POLA = ["wave", "lives", "coins", "en", "lost", "swapN", "inf", "infOld", "speed", "welN", "chm", "gratis", "napiw"];
+const TD_GRA_POLA = ["wave", "lives", "coins", "en", "lost", "swapN", "inf", "infOld", "speed", "welN", "chm", "gratis", "napiw", "karty", "kartN", "kartS", "kartR"];
 let tdGraS = "", // ostatnio zapisany stan, żeby nie pisać tego samego
   tdGraT = 0;
 function tdGraPisz() {
@@ -53,6 +53,7 @@ function tdGraGo(lv) {
   if (!o) return tdStart(lv);
   tdStart(lv);
   for (const k of TD_GRA_POLA) if (o[k] !== undefined) TD[k] = o[k];
+  if (o.kartN === undefined) TD.kartN = Math.max(0, kartNal(TD.wave) - 1); // zapis sprzed kart: od razu jeden wybór
   if (o.chm === undefined && TD.chm && o.w.some((t) => t.x === TD.L.chmura[0] && t.y === TD.L.chmura[1])) TD.chm = 0; // zapis sprzed chmury na kręgu
   if (!TD.chm) TD.skyR = null;
   for (const t of o.w) {

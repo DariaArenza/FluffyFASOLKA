@@ -119,6 +119,8 @@ function tdStart(levelIndex) {
     st: {},
     chm: L.chmura ? 1 : 0, // gęsta chmura na drodze i kręgu (24g)
     res: null,
+    kartN: 0, // karty nagród (34b)
+    kartS: Math.floor(1e9 * Math.random()),
     power: 1, // moc myszki: obłok dla wszystkich wrogów, raz na falę
     gateFx: 0,
     shine: 0, // rozbłysk kryształu po przetrwanej fali (28d)
@@ -191,6 +193,7 @@ function tdSpawn(type, mul) {
     if (o) (o.tw = e), (e.tw = o), (e.twB = 1);
   }
   TD.enemies.push(e);
+  kartSpawn(e); // karty (34b)
   tdAlbumMeet(type); // pierwsze spotkanie – okienko z albumu (29e)
   if (def.boss) {
     // pełny boss wchodzi z cieniem i wstążką (29f), słabsi – tylko z napisem
@@ -251,11 +254,12 @@ function tdFoeNew(type, mul) {
   return e;
 }
 function tdStartWave() {
-  if (TD.mode !== "build") return;
+  if (TD.mode !== "build" || kartCzeka()) return; // najpierw wybór karty (34b)
   tdGraSave(); // wyjście w środku fali wraca do tej przerwy (33e)
   TD.wave += 1;
   TD.autoT = undefined;
-  TD.queue = tdWave(TD.L, TD.wave - 1);
+  TD.queue = tdScisk(tdWave(TD.L, TD.wave - 1), TD.wave); // krótsza, gęstsza fala (34)
+  kartFala();
   TD.queueT = TD.queue.length ? TD.queue[0][1] : 0;
   TD.mode = "wave";
   TD.menu = null;
@@ -298,11 +302,11 @@ function tdHit(e, dmg, pierce, quiet, src) {
     return;
   }
   if (src && src.bD) dmg *= src.bD;
-  dmg *= drzTraf(e, src); // „Pierwszy błysk”, „Kruszenie” (33d)
+  dmg *= kartTraf(e, src, dmg) * drzTraf(e, src); // „Pierwszy błysk”, „Kruszenie” (33d)
   const def = TD_EN[e.t];
   // Meteorowy żuk: poniżej połowy zdrowia pancerz pęka, a żuk przyspiesza
   if (def.pek && !e.pek && e.hp < def.pek[0] * e.max) (e.pek = 1), (e.sp *= def.pek[1]), tdFx(e.x, e.y, "#8C7BB8", 10);
-  dmg = tdArmDmg(e.t, dmg, pierce || lam || e.pek, e.krusz);
+  dmg = tdArmDmg(e.t, dmg, pierce || lam || e.pek, (e.krusz || 0) + (kar("panc") ? 0.5 * (def.armor || 0) : 0));
   if (e.wk > 0) dmg *= 1 + (e.wkF || 0);
   if (e.mist > 0) dmg *= def.mist[2]; // Duch chmur w osłonie z mgły
   if (e.tarS > 0) dmg = tdTarHit(e, dmg); // tarcza Tęczowego żółwia (33)
@@ -315,6 +319,7 @@ function tdHit(e, dmg, pierce, quiet, src) {
   }
   e.hp -= dmg;
   if (!quiet) e.hit = 0.12;
+  if (e.hp > 0 && !def.boss && e.hp < 0.12 * e.max && kar("dob")) e.hp = 0; // „Zamiatanie”
   if (e.hp > 0) tdMocPo(e, src);
   if (e.hp > 0) return;
   // iskierka z pary: gdy druga żyje, ta wróci – monety dopiero za obie (tdUpdMore)
@@ -325,11 +330,12 @@ function tdHit(e, dmg, pierce, quiet, src) {
     return;
   }
   tdMocPop(e, src);
+  kartPop(e);
   if (def.split) for (let i = 0; i < def.split[1]; i++) tdFoeChild(def.split[0], e.route, e.d - 11 * i, def.split[2], { gold: 1, sm: 0.8, off: 7 * (i - 1) });
   if (src) src.kills = (src.kills || 0) + 1;
   const boss = !!def.boss;
   // słabsi bossowie (mniej zdrowia) dają proporcjonalnie mniej monet
-  const gold = boss && e.gm ? Math.round(def.gold * e.gm) : e.gold || def.gold * (def.twin && e.tw ? 2 : 1) + drzNapiwek(e);
+  const gold = kartZloto(boss && e.gm ? Math.round(def.gold * e.gm) : e.gold || def.gold * (def.twin && e.tw ? 2 : 1) + drzNapiwek(e));
   TD.coins += gold;
   tdCoinFly(e.x, e.y, gold);
   qEvt("kill", 1);
@@ -348,7 +354,8 @@ function tdUmbrella(e) {
 function tdEnemySpeed(e) {
   if (e.freeze > 0) return 0;
   if (e.jmp > 0) return TD_EN[e.t].jump[1] / TD_EN[e.t].jump[2]; // w skoku nic go nie spowalnia
-  let sp = e.sp;
+  let sp = e.sp * tdSpiesz(e); // ostatnie się spieszą (34)
+  if (e.d > 0.75 * e.route.len && kar("miod")) sp *= 0.7;
   if (e.slow > 0) sp *= e.slowF;
   const cis = e.cis > 0; // „Pod wiatr” (24g): nic nie przyspiesza
   if (e.gust > 0 && !cis) sp *= e.gustF;
@@ -455,6 +462,7 @@ function tdUpdEnemies(dt) {
       for (const w of TD.towers) if (Math.hypot(w.x - e.x, w.y - e.y) < def.stun[1]) (w.stun = w.stunMax = tdOslona(w, def.stun[2]));
     }
     if (e.d >= e.route.len) {
+      if (kartBaza(e)) continue; // „Zła droga” (34b)
       e.hp = 0;
       if (TD.tarcza && !def.boss) {
         // „Tarcza kryształu” (33d): pierwszy w fali nic nie zabiera
@@ -464,7 +472,7 @@ function tdUpdEnemies(dt) {
         tdSfx("tarcza");
         continue;
       }
-      TD.lives = Math.max(0, TD.lives - def.lives);
+      TD.lives = Math.max(0, TD.lives - def.lives * (kar("krucha") ? 2 : 1));
       TD.lost += def.lives;
       rapTd("leak", e.t);
       TD.fear = 1.2;
@@ -534,6 +542,7 @@ function tdFire(w) {
   const ok = tdSkyFire(w);
   if (ok) w.strz = (w.strz || 0) + 1;
   w.krM = 1;
+  if (ok && kar("podw") && w.strz % 4 === 0) w.podw = 1;
   if (ok) drzStrzal(w); // „Kryształowy deszcz” (33d)
   return ok;
 }
@@ -586,7 +595,9 @@ function tdSim(dt) {
     tdSpawn(q[0], q[2]);
     TD.queueT = TD.queue.length ? TD.queue[0][1] : 0;
   }
-  drzTick(dt); // „Grom z nieba”, „Huragan” (33d)
+  drzTick(dt);
+  kartTick(dt); // karty (34b)
+  // „Grom z nieba”, „Huragan” (33d)
   buWiatrUpd(dt); // Burzowa przełęcz (32)
   tdUpdEnemies(dt);
   if (TD.mode !== "wave") return;
@@ -600,18 +611,14 @@ function tdSim(dt) {
       continue;
     }
     if (TD_TOWERS[w.k].aura) continue; // altana nie strzela
-    if ((w.cd -= dt) <= 0) w.cd = tdFire(w) ? tdStat(w, "rate") * (w.bC || 1) * tdSenK(tdSen(w.x, w.y)) : 0.05;
+    if ((w.cd -= dt) <= 0) w.cd = tdFire(w) ? tdStat(w, "rate") * (w.bC || 1) * tdSenK(tdSen(w.x, w.y)) * (w.podw ? 0.15 : 1) : 0.05;
+    w.podw = 0;
   }
   tdUpdShots(dt);
   if (TD.queue.length || TD.enemies.length || TD.seeds.length) return;
-  qEvt("wave", 1);
-  if (TD.wave === TD.L.waves && !TD.inf) return void tdEnd(true);
-  if (TD.inf && TD.wave === TD_FAR) return void tdFarWin(); // setna fala (33)
-  if (TD.inf) tdInfSave();
-  const bonus = tdWaveBonus(TD.L, TD.wave);
-  const mon = tdMocMonety(); // „Skarbonka” altany (24g)
-  TD.coins += bonus + mon;
-  const enGot = tdAddEn(TD.inf ? (TD.wave % 5 ? 2 : 4) : 1); // po 20. fali więcej ◆, bo kosztują nimi poziomy 5–7 (33)
+  if (TD.wave === TD.L.waves && !TD.inf) return void (qEvt("wave", 1), tdEnd(true));
+  if (TD.inf && TD.wave === TD_FAR) return void (qEvt("wave", 1), tdFarWin()); // setna fala (33)
+  const { zl, en: enGot } = tdPoFali(); // premia za falę (34)
   TD.mode = "build";
   tdForkTurn();
   TD.shots = [];
@@ -623,6 +630,6 @@ function tdSim(dt) {
   TD.welna = [];
   for (const w of TD.towers) w.stun = w.wel = 0;
   tdGraSave(); // zapis trwającej gry (33e)
-  tdMsg(`Fala pokonana! +${bonus + mon} monet` + ", " + (enGot ? `+${enGot}◆` : `energia pełna (${TD_EN_MAX}◆)`) + (TD.routeB ? `. Następna: ${TD.L.fork.names[TD.sw]}` : ""), TD.routeB ? 4 : 2.6);
+  tdMsg(`Fala pokonana! +${zl} monet` + ", " + (enGot ? `+${enGot}◆` : `energia pełna (${TD_EN_MAX}◆)`) + (TD.routeB ? `. Następna: ${TD.L.fork.names[TD.sw]}` : ""), TD.routeB ? 4 : 2.6);
   tdSfx("clear");
 }

@@ -116,7 +116,7 @@ function tdUpgrade(w, b) {
 // Zwrot przy sprzedaży: 70%, ale monety wydane w tej samej przerwie wracają w całości (cofnięcie pomyłki)
 function tdRefund(w) {
   const fresh = TD.mode === "build" ? w.fresh || 0 : 0;
-  return Math.round(0.7 * (w.spent - fresh) + fresh);
+  return Math.round((kar("handl") ? 1 : 0.7) * (w.spent - fresh) + fresh);
 }
 // Energia ◆ wraca tylko wtedy, gdy wydano ją w tej samej przerwie
 const tdRefundEn = (w) => (TD.mode === "build" ? w.freshEn || 0 : 0);
@@ -149,6 +149,7 @@ function tdMousePower() {
   if (TD.mode !== "wave" || !TD.power) return;
   TD.power -= 1;
   TD.joy = 1.5;
+  if (kar("serce") && TD.lives < TD.L.lives) TD.lives += 1; // karta „Miękki obłok”
   const [x, y] = TD.L.mouse;
   TD.rings.push({ k: "power", x, y: y - 12, r: 420, t: 0, max: 0.8 });
   for (const e of TD.enemies) if (e.hp > 0) {
@@ -195,6 +196,7 @@ function tdAuras() {
     w.bH = h; // Wiatraczek: o tyle mocniej spowalnia (tdWiaSlow, 24c)
     w.buf = h > 0; // do rysowania poświaty
   }
+  kartAuras(); // karty (34b)
 }
 function updateTD(dt) {
   if (menuOpen || popupOpen) return;
@@ -202,6 +204,7 @@ function updateTD(dt) {
   if (TD_RULES.open) return; // otwarty Poradnik zatrzymuje grę (28i)
   // otwarte okienko opisu stworów (#bestP, `45`) zatrzymuje falę
   if (tdInfoPaused()) return;
+  if (TD_KARW.open || kartCzeka()) return; // wybór karty (34b)
   if (TD_ALBUM.open) return; // karta nowego stwora albo odcinka drogi (29e)
   if (!TD.L) return;
   if (TD.bossIn && (TD.bossIn.t += dt) >= TD_BOSS_T) TD.bossIn = null; // wejście bossa (29f)
