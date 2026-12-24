@@ -5,7 +5,7 @@ Ustalenia z 24.12.2026. Świat → kraina (biom) → 5 map. Każda kraina: jeden
 ## Krainy (zatwierdzone 24.12.2026)
 | | Kraina | Zasada na drodze | Ramka dookoła mapy |
 |---|---|---|---|
-| 1 | Kraina Wiatru | wiatr popycha | chmury, zawijasy wiatru (szkic gotowy) |
+| 1 | Kraina Wiatru | wiatr popycha | chmury, zawijasy wiatru (w grze) |
 | 2 | Kraina Zorzy | lód, stwory się ślizgają | śnieżne zaspy, sople (propozycja) |
 | 3 | Kraina Gwiazd | grawitacja zakręca i zwalnia | gwiezdny pył, mgławica (propozycja) |
 | 4 | Kraina Wodospadów | nurt przenosi na inną drogę | spadająca woda, piana i mgiełka (propozycja) |
@@ -19,11 +19,14 @@ Ustalenia z 24.12.2026. Świat → kraina (biom) → 5 map. Każda kraina: jeden
 - Burzowy wieloryb przechodzi z łąki na Burzową przełęcz; łąka dostaje nowego, lżejszego bossa.
 - Obecne wieże zostają na razie we wszystkich krainach; do osobnych zestawów wracamy po skończeniu Krainy Wiatru.
 
-## Ekran krainy – szkic (czeka na ocenę)
+## Ekran krainy ✅ w grze od lbd-0.9.71 (24.12.2026)
 - Pliki w `docs/ref_podniebne/`: `kraina_wiatru.webp` (całość 1920×540), `kraina_wiatru_telefon.webp` (widok na telefonie), `kraina_wiatru_ramka_mapy.webp` (ramka na Wietrznej łące), rysunek: `kraina_wiatru_rysunek.js`.
 - Trzy tarasy, coraz wyżej: łąka z ogrodem, przełęcz, przystań z pałacem. Włóczka leży na przebytej drodze, kłębek przy następnej mapie.
 - **Budowle nie mogą przypominać znanych miejsc** (użytkowniczka o pierwszej wersji pałacu: „wygląda jak Tadż Mahal, nie chcę podobieństw”). Bez cebulastych kopuł i pełnej symetrii. Pałac: dachy wygięte przez wiatr z zawiniętym czubkiem, każda wieża inna, wielki wiatraczek, obłoki u podstawy.
 - **Wersja 2 (24.12.2026):** pałac zaakceptowany („super, śliczne”) i powiększony; `kraina_wiatru.webp` pokazuje zamknięte mapy za chmurami, a `kraina_wiatru_odkryta.webp` całą krainę po rozsunięciu chmur. Strzałki na telefonie małe, w dolnych rogach. Za pałacem poświata zorzy, zapowiedź Krainy Zorzy.
 - **Perspektywa (użytkowniczka):** wysokie budowle stoją przy tylnym brzegu tarasu, a ich dachy wystają na tle nieba; pałac nawet ponad górną ramkę. Za budowlą rosną krzewy, żeby tył nie był pusty. Schody są przestrzenne, z murkami i słupkami. Każdy taras ma trzy plany: ciemne krzewy i dachy z tyłu, budowle w środku, niska zieleń przy przednim brzegu; ściany skał mają załamania.
-- **Do zrobienia przy wstawianiu do gry:** karta po dotknięciu punktu (nazwa, gwiazdki, trudność, boss, „Graj”); rozsuwanie chmur po wygranej; spokojny ruch (śmigi, wiatraczek, latawce, wieloryb, chmury), przy `CALM` wszystko stoi; nieruchome części i ramka zapamiętane jako gotowy obraz, płynność zmierzyć.
-- Do czasu nowego ekranu wybór map w grze bez zmian.
+- **Zamknięte mapy mają być widoczne** (użytkowniczka, 24.12.2026: „zbyt zasłonięte chmurami, wolę jednak, żeby były widoczne”): tylko 3–4 małe obłoczki przy ziemi, po bokach budowli; zamknięcie pokazuje kłódka na punkcie. To zmienia wersję 2 szkicu.
+- W grze (pliki `31`–`31d`, mapa kodu `docs/mapa/lbd.md`): karta po dotknięciu punktu, obłoczki rozsuwają się po wygranej, ruch stoi przy `CALM`. Mapy 3–5 mają kartę „Mapa w budowie”.
+- Wełniana Dolina należy do Krainy Snu, więc nie ma jej na ścieżce: otwiera ją przycisk „Kraina Snu” na dole ekranu. Warunek otwarcia bez zmian (wygrana mapa 2).
+- Ramka z chmur jest na mapach 1 i 2 (`sky.ramka`); przy drzewie i altance na mapie 2 cieńsza, żeby nie zasłaniać ozdób.
+- **Następny krok:** Burzowa przełęcz (mapa 3 krainy); po dodaniu wpisz jej `lv` w `KR_M` (31b).

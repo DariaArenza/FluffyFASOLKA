@@ -47,6 +47,6 @@ const TD_MAPA1N = Object.assign({}, TD_LEVELS[0], {
   base: [896, 392],
   mouse: [940, 396],
   pads: [skyLoopHole([230, 88], [1, 0], 44, 46, -1), skyLoopHole([520, 468], [1, 0], 44, 46, 1), [181, 172], [430, 166], [570, 166], [705, 166], [338, 320], [338, 446], [460, 366], [690, 322], [790, 318]],
-  sky: { top: 1, deco: [], tp: TP_M1, styl: "laka", pal: {}, isles: [], small: [] },
+  sky: { top: 1, ramka: [[1010, 130, 80, 0.7], [-40, 140, 60, 0.75]], deco: [], tp: TP_M1, styl: "laka", pal: {}, isles: [], small: [] },
 });
 if (!/[?&]stara1\b/.test(location.search)) TD_LEVELS[0] = TD_MAPA1N;

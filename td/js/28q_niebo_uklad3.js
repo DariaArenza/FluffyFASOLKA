@@ -50,7 +50,12 @@ const TP_ZYWE = new Set(["dmOne"]);
 function tpUstaw(L) {
   if (!L || !L.sky || !L.sky.top) return;
   TP = L.sky.tp;
-  TS = TP_STYL || TP_ST[L.sky.styl];
+  tpBarwy(TP_STYL || TP_ST[L.sky.styl]);
+  DM_SPR.clear(); // obrazki ozdób mają barwy poprzedniej mapy
+}
+// same barwy stylu, bez zmiany mapy (kilka stylów naraz ma ekran krainy, 31b)
+function tpBarwy(st) {
+  TS = st;
   Object.assign(SKY, TS.pal);
   // rośliny z plików 28m i 28o oraz dachy i piwonie (28s) w barwach stylu
   [DN.leaf, DN.leafL, DN.leafLL, DN.leafD] = TS.leaf;
@@ -58,5 +63,4 @@ function tpUstaw(L) {
   [DN.bell, DN.bellL, DN.bellD] = TS.bell;
   [DM.stem, DM.stemL, DM.stemD] = TS.stem;
   Object.assign(OZ, OZ_ROZ, TS.oz || {});
-  DM_SPR.clear(); // obrazki ozdób mają barwy poprzedniej mapy
 }

@@ -31,7 +31,8 @@ function loop(t) {
 // Przyciski HUD i menu działają od razu przy dotknięciu, jak wcześniej; mapy nie przesuwa się na ekranie wyboru ani końca gry.
 const DRAG = { id: null, x: 0, y: 0, moved: false };
 function lbdCanDrag() {
-  return TD.L && TD.mode !== "win" && TD.mode !== "lose";
+  if (!TD.L) return krWolny(); // ekran krainy (31c)
+  return TD.mode !== "win" && TD.mode !== "lose";
 }
 function lbdOnUi(x, y) {
   return TDui.some((b) => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h);
@@ -66,7 +67,7 @@ cv.addEventListener("pointermove", (t) => {
   if (t.pointerId !== DRAG.id) return;
   const [x, y] = lbdPoint(t);
   if (!DRAG.moved && Math.hypot(x - DRAG.sx, y - DRAG.sy) > 8) DRAG.moved = true;
-  if (DRAG.moved && lbdCanDrag()) tdCamDrag(x - DRAG.x, y - DRAG.y);
+  if (DRAG.moved && lbdCanDrag()) TD.L ? tdCamDrag(x - DRAG.x, y - DRAG.y) : krPrzesun(x - DRAG.x);
   DRAG.x = x;
   DRAG.y = y;
 });
@@ -83,6 +84,7 @@ cv.addEventListener(
   "wheel",
   (t) => {
     t.preventDefault();
+    if (!TD.L) return void (krWolny() && krPrzesun(-(t.deltaX || t.deltaY) / S));
     if (lbdCanDrag()) tdCamDrag(-(t.shiftKey ? t.deltaY : t.deltaX) / S, -(t.shiftKey ? 0 : t.deltaY) / S);
   },
   { passive: false }
