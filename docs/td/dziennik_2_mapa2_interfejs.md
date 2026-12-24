@@ -178,3 +178,4 @@ Kolejność: najpierw działanie zwrotnicy i symulacja (wygląd tymczasowy), pot
 
   Poziom 4 to nadal wybór jednej z dwóch dróg. Połączone wieże mają własne zestawy.
 - **Balans:** `hpMul` 1,9 → 2,8; 1,15 → 1,65; 1,35 → 2,1; Burzowa 1,7 → 2,45, ale pierwsze fale prawie jak dawniej (`TD_MOC_HP`, 24). `TD_FAR_HP` 0,03/0,0007 → 0,05/0,0012. Fale 1–20 (5 losowań): przeciętny gracz wygrywa 80–100%, początkujący 40–100%, czyli podobnie jak przed zmianą. Fale 21–100 (tylko 2 losowania): bot dochodzi do setnej w ok. 60% gier.
+- **Zakładka „Ulepszenia” w Poradniku (lbd-0.9.86, prośba użytkowniczki):** Poradnik mówił o wydawaniu gwiazdek, a nie było gdzie. Działa też w trakcie mapy; oddawanie gwiazdek tylko na ekranie krainy.

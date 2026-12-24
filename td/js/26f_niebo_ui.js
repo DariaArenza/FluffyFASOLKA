@@ -228,6 +228,16 @@ const UI_ICO = {
     ctx.stroke();
     uiPoly([[1.5, -8], [8, -3.6], [1.2, -0.6]]);
   },
+  star() {
+    ctx.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const a = -Math.PI / 2 + (i * Math.PI) / 5,
+        r = i % 2 ? 3.4 : 7.6;
+      ctx.lineTo(r * Math.cos(a), r * Math.sin(a));
+    }
+    ctx.closePath();
+    ctx.fill();
+  },
   book() {
     // otwarta książka
     uiPoly([[-8, -5.5], [-1, -4], [-1, 6.5], [-8, 5]]);
