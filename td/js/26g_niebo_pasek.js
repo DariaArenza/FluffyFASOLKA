@@ -156,7 +156,7 @@ function tdHUD() {
     tdBtn(bx, y - bob + bob * Math.sin(5 * T), 110, h, `Fala ${TD.wave + 1}` + (auto ? ` · ${left} s` : ""), tdStartWave, { primary: 1, ico: "play", fs: auto ? 13 : 15 });
   }
   // w czasie fali: moc myszki (obłok zatrzymuje wszystkich wrogów, raz na falę)
-  else if (TD.mode === "wave" && TD.power) tdBtn(bx, y - bob + 0.8 * bob * Math.sin(4 * T), 110, h, "Obłok!", tdMousePower, { violet: 1, ico: "cloud", fs: 14 });
+  else if (TD.mode === "wave" && TD.power) tdBtn(bx, y - bob + 0.8 * bob * Math.sin(4 * T), 110, h, TD.power > 1 ? "Obłok ×2" : "Obłok!", tdMousePower, { violet: 1, ico: "cloud", fs: 14 });
   else tdBtn(bx, y, 110, h, TD.mode === "wave" ? "Obłok użyty" : "Koniec gry", null, { off: 1, fs: 12 });
   // --- komunikat w dymku ---
   if (TD.msg && !TD.menu) {

@@ -123,7 +123,7 @@ function tdFoeTags(t) {
   if (d.noSlow) a.push("nie da się spowolnić ani zatrzymać");
   if (d.fazy) a.push("nowy etap przy 2/3 i 1/3 zdrowia");
   if (d.noCloud) a.push("gęsta chmura go nie spowalnia");
-  a.push(d.noKb ? "Podmuch go nie cofa" : tdHeavy({ t }) ? "ciężki: Podmuch tylko spowalnia" : "Podmuch go cofa");
+  a.push(d.noKb ? "Podmuch go nie cofa" : tdHeavy({ t }) ? (tdDrz("pod3") && !d.boss ? "ciężki: Podmuch cofa go mniej" : "ciężki: Podmuch tylko spowalnia") : "Podmuch go cofa");
   return a;
 }
 // Wiersze tabeli wieży k: [nazwa, [4 wartości]]
@@ -167,12 +167,12 @@ function tdDataCalc() {
     ar = TD_EN.kpt.armor;
   return [
     ["🛡", `Pancerz: od każdego trafienia odejmij pancerz, ale zostaje co najmniej ${Math.round(100 * TD_ARM_MIN)}% ciosu. Kryształowa ${ex} − pancerz ${ar} = ${tdNum(tdArmDmg("kpt", ex))}.`],
-    ["=", "Kolejność: obrażenia → premia altany → minus pancerz → premia wiatraczka → mgła."],
+    ["=", "Kolejność: obrażenia → premia altany, kart i ulepszeń → minus pancerz → premia wiatraczka → mgła."],
     ["◎", "Zasięg i szybkość mają tę samą miarę: stwór o szybkości 30 przechodzi 60 w 2 s."],
-    ["🐌", "Spowolnienia się nie sumują, działa najsilniejsze. Dwie altany też nie."],
+    ["🐌", "Spowolnienia się nie sumują, działa najsilniejsze. Dwie altany też nie, chyba że masz ulepszenie „Razem raźniej”."],
     [">>>", "Droga: wiatr ×1,6 szybkości, wodospad ×2, gęsta chmura ×0,6 (dopóki jej nie rozwiejesz)."],
     ["↩", `Podmuch cofa jednego stwora najwyżej o ${tdKbMax()} łącznie, potem już tylko rani.`],
-    ["🌊", "Z każdą falą stwory mają więcej zdrowia i są szybsze o 2,5% wartości z 1. fali, a po 20. fali o 0,3%."],
+    ["🌊", `Z każdą falą stwory mają więcej zdrowia i są szybsze o ${tdNum(Math.round(1000 * TD_SPW[0]) / 10)}% wartości z 1. fali, a po 20. fali o ${tdNum(Math.round(1000 * TD_SPW[1]) / 10)}%.`],
   ];
 }
 

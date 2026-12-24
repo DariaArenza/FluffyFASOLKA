@@ -30,19 +30,19 @@ const TD_RULES_PAGES = [
     rows: [
       ["+", "Dotknij kręgu z plusem, wybierz wieżę i dotknij jej jeszcze raz, aby zbudować."],
       ["⬆", `Dotknij wieży, aby ją ulepszyć. Ma 4 poziomy, a ostatni kosztuje też ${TD_MASTER_EN}◆. Każdy poziom daje nową moc, a na 4. wybierasz jedną z dwóch.`],
-      ["✕", "Sprzedaż oddaje 70% monet. Wieża postawiona w tej przerwie oddaje wszystko."],
+      ["✕", "Sprzedaż oddaje 70% monet, a wieża postawiona w tej przerwie – wszystko. Budować i ulepszać możesz też w czasie fali."],
       ["=", `Łączenie: dwie sąsiednie wieże na tym samym poziomie zamienisz w jedną nową za ${TD_MERGE}◆. Co z czego powstaje, zobaczysz w zakładce „Wieże”.`],
-      ["☁", "Obłok: raz na falę dotknij myszki, a zatrzyma na chwilę wszystkie stwory."],
+      ["☁", "Obłok: raz na falę dotknij myszki, a zatrzyma wszystkie stwory na 3 s. Ulepszenie „Drugi obłok” daje dwa na falę."],
     ],
   },
   {
     t: "Monety, diamenty i menu",
     rows: [
-      ["🪙", "Monety dostajesz za pokonane stwory i za każdą przetrwaną falę."],
+      ["🪙", "Monety dostajesz za pokonane stwory, za każdą przetrwaną falę i za wezwanie następnej przed czasem."],
       [(x, y) => tdIco("en", x, y - 4, 1), `Diamenty: +1 za każdą falę, najwyżej ${TD_EN_MAX}. Potrzebujesz ich od 4. poziomu wieży i na łączenie wież.`],
       ["+", `Diament kupisz też za monety: dotknij „+” przy liczniku u góry. Pierwszy kosztuje ${TD_SWAP} monet, każdy następny o ${TD_SWAP_UP} więcej.`],
-      ["❤", "Życia widać w lewym górnym rogu. W trakcie mapy przywracają je tylko niektóre karty."],
-      ["☰", "„Menu” zatrzymuje grę. „Resetuj” zaczyna mapę od nowa."],
+      ["❤", "Życia widać w lewym górnym rogu. Same nie wracają, ale przywracają je niektóre karty nagród."],
+      ["☰", "„Menu” zatrzymuje grę. „Resetuj” zaczyna mapę od nowa i zabiera zebrane karty."],
     ],
   },
   {
@@ -58,11 +58,11 @@ const TD_RULES_PAGES = [
   {
     t: "Fale 21–100 i ulepszenia",
     rows: [
-      ["100", "Po wygranej możesz grać dalej, aż do setnej fali, z tymi samymi wieżami i odnowionymi życiami. Gra zapisuje się w każdej przerwie."],
+      ["100", "Po wygranej możesz grać dalej, aż do setnej fali, z tymi samymi wieżami i kartami oraz odnowionymi życiami. Gra zapisuje się w każdej przerwie."],
       ["⬆", "Od 21. fali wieże z 4. poziomu ulepszysz do 7., a każdy poziom to nowa moc. Diamentów dostajesz więcej: 2 za falę, a 4 za co piątą."],
       ["☾", "Przychodzą mroczne stwory: mają więcej zdrowia i mocniejsze sztuczki. Od 36. fali dochodzą zupełnie nowe."],
       ["👑", "W setnej fali czeka Nocny Smok. Ma trzy etapy, a każdy jest groźniejszy."],
-      ["★", `Gwiazdki wydasz w zakładce „Ulepszenia” u góry. Działają na każdej mapie. Pierwsza pokonana setna fala na mapie daje ${TD_FAR_STARS} gwiazdki.`],
+      ["★", `Gwiazdki wydasz w zakładce „Ulepszenia”. Kupione działają na każdej mapie, a karty tylko w jednej grze. Pierwsza pokonana setna fala na mapie daje ${TD_FAR_STARS} gwiazdki.`],
     ],
   },
   { t: "Jak liczą się obrażenia", rows: null }, // tdDataCalc (29c)

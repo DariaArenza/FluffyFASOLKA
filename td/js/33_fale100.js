@@ -53,8 +53,9 @@ function tdInfHp(L, n) {
     q = Math.min(s, TD_FAR - L.waves);
   return s ? 1 + (L.farMul || 1) * (TD_FAR_HP[0] * q + TD_FAR_HP[1] * q * q) * (1 + 0.06 * (s - q)) : 1;
 }
-// Szybkość: do 20. fali +2,5% na falę, potem tylko +0,3% – inaczej w setnej fali stwory byłyby ponad 3 razy szybsze
-const tdSpMul = (L, n) => 1 + 0.018 * Math.min(n, L.waves - 1) + 0.003 * Math.max(0, n + 1 - L.waves);
+// Szybkość: do 20. fali +1,8% na falę, potem tylko +0,3% – inaczej w setnej fali stwory byłyby ponad 3 razy szybsze
+const TD_SPW = [0.018, 0.003]; // przyrost na falę: do 20. i po niej
+const tdSpMul = (L, n) => 1 + TD_SPW[0] * Math.min(n, L.waves - 1) + TD_SPW[1] * Math.max(0, n + 1 - L.waves);
 
 // ---------- skład późnych fal ----------
 const TD_FAR_G = {
