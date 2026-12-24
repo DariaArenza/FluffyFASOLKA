@@ -50,7 +50,7 @@ Budynek musi wyglądać na budynek (drzwi wyższe od stwora), kwiat na kwiat. Oz
 - Ozdoby mają być dobrze zrobione, skomplikowane, dopracowane i proporcjonalne (rozmiary – punkt 3, budowa – punkt 6).
 - Nowa mapa nie powtarza ozdób z poprzednich bez zmian. Wspólne rzeczy (kaskada, drzewo, płotek, latarenki, krzewy) dostają na niej własną wersję pasującą do tematu.
 - Na jednej mapie też nic nie jest wszędzie takie samo: woda w różnych miejscach ma inny kolor i charakter, a powtarzane postacie różnią się barwą, pozą i wielkością.
-- Paleta: jedna główna barwa ziemi i co najmniej jedna druga rodzina barw (np. mapa 3 – lawenda i mięta), do tego drobne akcenty.
+- Paleta: **ziemia, trawa i krzewy na mapie są zawsze w jednym kolorze** (decyzja użytkowniczki; miętowe łąki na lawendzie odrzucone: „za dużo się dzieje”). Różne kolory mają tylko elementy ozdobne: budowle, zwierzęta, drzewka, kwiaty, woda.
 - Bez zmian zostaje to, co gracz musi rozpoznać: kremowa droga, kształt kręgów i znaczenie nawierzchni (punkt 8).
 
 ## 7. Kolor
