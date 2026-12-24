@@ -1,7 +1,7 @@
 // 29g_niebo_przeloty.js — Little Bean Defense, mapy 3/4: od czasu do czasu coś przelatuje – cień chmury, klucz ptaków, chmurka przy brzegu.
 // Zasady (24.12.2026): najwyżej jeden przelot naraz, co 20–40 s, blade barwy, bez dźwięku; nie podczas bossa i nie przy „Mniej ruchu” (CALM).
 // Ptaki to jasne sylwetki widziane z góry, żeby nikt nie wziął ich za Latawca; chmurka płynie poza drogą, przy górnym lub dolnym brzegu.
-// Pole mapy przeloty – lista rodzajów (domyślnie PRZ_ZWYKLE); na mapie 3 zamiast chmurki ma być „owieczka” (już narysowana).
+// Pole mapy przeloty – lista rodzajów (domyślnie PRZ_ZWYKLE); na mapie 3 (24f) zamiast chmurki jest „owieczka”.
 // Stan w TD.prz: w – ile sekund do następnego, k – co leci, t – od ilu sekund, z – gaśnięcie, gdy nadlatuje boss.
 const PRZ_ZWYKLE = ["ptaki", "cien", "chmurka"];
 const PRZ_CZAS = { ptaki: 17, cien: 26, chmurka: 44, owieczka: 44 }; // czas przelotu w sekundach

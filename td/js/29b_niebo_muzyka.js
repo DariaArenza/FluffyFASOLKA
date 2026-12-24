@@ -20,7 +20,7 @@ const LBD_SONGS = [
       X: "E5:1 G5:1 B5:1 E6:2 B5:1|C6:2 B5:1 G5:3|A5:2 C6:1 E6:2 C6:1|B5:2 F#5:1 D#5:3|E5:1 G5:1 B5:1 E6:2 B5:1|D6:2 B5:1 G5:3|C6:2 B5:1 A5:2 E5:1|F#5:2 A5:1 D#6:3",
     },
   },
-  // --- 1: mapa 2, 2: ekran wyboru map, 3: czeka na mapę 3 (użytkowniczce podobają się wszystkie, 23.12.2026) ---
+  // --- 1: mapa 2, 2: ekran wyboru map, 3: mapa 3 (użytkowniczce podobają się wszystkie, 23.12.2026) ---
   {
     name: "Taniec dmuchawców",
     inst: "flet",
