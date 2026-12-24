@@ -1,5 +1,5 @@
-// 26e_podwodna_ekrany.js — Little Bean Defense: ekran wyboru mapy (tdLevelPic, tdDrawSelect) i ekran końca gry (tdDrawEnd). Woła je drawTD (26c).
-// ---------- ekran wyboru mapy ----------
+// 26e_podwodna_ekrany.js — Little Bean Defense: obrazek mapy na karcie wyboru (tdMini, tdLevelPic; karta – 31c) i ekran końca gry (tdDrawEnd, woła go drawTD w 26c).
+// ---------- obrazek mapy ----------
 // Znaczek mapy na karcie wyboru: prawdziwy wycinek mapy, narysowany raz do pamięci (TD_MINI).
 // Pole thumb: mapa 3/4 – [środek x, środek y, bok] w pikselach mapy; stara mapa 1 – ułamki obrazu tła SKY_BGI (28).
 const TD_MINI = {};
@@ -31,7 +31,7 @@ function tdMini(L, w, h) {
   }
   return (TD_MINI[key] = c);
 }
-// obrazek mapy i w prostokącie x, y, w, h (kartę przycina stCard / stCardV)
+// obrazek mapy i w prostokącie x, y, w, h (kartę przycina krKarta, 31c)
 function tdLevelPic(i, x, y, w, h) {
   const L = TD_LEVELS[i];
   if (L.sky.top) return void ctx.drawImage(tdMini(L, w, h), x, y, w, h);
@@ -41,45 +41,6 @@ function tdLevelPic(i, x, y, w, h) {
   if (!im) return;
   const [cx, cy, sz] = L.thumb, H = im.naturalHeight, W = im.naturalWidth, sh = sz * H, sw = Math.min(W, (sh * w) / h);
   ctx.drawImage(im, Math.max(0, Math.min(W - sw, cx * W - sw / 2)), Math.max(0, cy * H - sh / 2), sw, sh, x, y, w, h);
-}
-function tdDrawSelect() {
-  // wygląd kart wspólny z Krainą kawy: 02_karty.js: w poziomie stCardV (duży obrazek u góry), w pionie stCard
-  const n = TD_LEVELS.length,
-    done = TD_LEVELS.filter((_, i) => TDS.won[i]).length,
-    nextI = TD_LEVELS.findIndex((_, i) => tdLvOpen(i) && !TDS.won[i]);
-  stHeader("Podniebne Królestwo", `wygrane mapy ${done}/${n} · gwiazdki ${TDS.stars.reduce((a, b) => a + b, 0)}/${3 * n}`, ST_TD, TDF);
-  tdBtn(8, 9, 98, 34, "Fasolka", () => openMenu("start"), { ico: "back", fs: 14 }); // wyjście do menu Fasolki
-  tdBtn(8, 50, 98, 32, "Album", tdAlbumOpen, { ico: "book", fs: 13, soft: 1 }); // album stworów (29e)
-  ctx.fillStyle = TDUI.sub;
-  ctx.font = TDF(600, 10);
-  ctx.textAlign = "center";
-  ctx.fillText("beta · " + GAME_VERSION, VW / 2, VH - 8); // numer do zgłoszeń od testerów
-  const Ly = stLayout(n);
-  TD_LEVELS.forEach((L, i) => {
-    const [x, y] = Ly.pos(i),
-      open = tdLvOpen(i);
-    (Ly.v ? stCardV : stCard)({
-      x, y, w: Ly.w, h: Ly.h, i, th: ST_TD, F: TDF,
-      name: L.name, sub: L.sub, diff: L.cardDiff || L.diff, best: TDS.best[i] || 0, total: L.waves,
-      lock: !open, won: !!TDS.won[i], perf: !!TDS.perf[i], next: i === nextI, stars: TDS.stars[i] || 0, inf: TDS.inf[i] || 0,
-      cheese: 0, // ser Fasolki – nie w tej grze
-      hats: [], // czapki Fasolki – nie w tej grze
-      lockTxt: L.req !== undefined ? `Wygraj mapę ${TD_LEVELS[L.req].name}` : "Wygraj poprzednią mapę",
-      pic: (px, py, pw, ph) => tdLevelPic(i, px, py, pw, ph),
-      emblem: (ex, ey, er) => tdLevelPic(i, ex - er, ey - er, 2 * er, 2 * er),
-    });
-    if (open)
-      TDui.push({
-        x,
-        y,
-        w: Ly.w,
-        h: Ly.h,
-        fn: () => {
-          tdStart(i);
-          tdSfx("build");
-        },
-      });
-  });
 }
 // ---------- ekran końca ----------
 // Dwa kafelki po wygranej: pokonany boss mapy i wieża, która pokonała najwięcej stworów

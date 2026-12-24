@@ -22,8 +22,9 @@ const TD_CAM_T = 34,
   TD_CAM_B = 50,
   TDcam = { x: 0, y: 0 };
 function tdCamClamp() {
-  const x0 = 0,
-    x1 = TD_W - VW,
+  const m = TD.L && TD.L.sky && TD.L.sky.ramka ? KR_RM : 0, // mapa z ramką krainy: po bokach widać trochę więcej (31d)
+    x0 = -m,
+    x1 = TD_W + m - VW,
     y0 = -TD_CAM_T,
     y1 = TD_H + TD_CAM_B - VH;
   TDcam.x = x1 <= x0 ? (x0 + x1) / 2 : Math.max(x0, Math.min(x1, TDcam.x));
@@ -52,7 +53,7 @@ function tdView() {
 
 // ---------- tło ----------
 function tdBG() {
-  tdSkyBG(tdTf()); // niebo (28) – także ekran wyboru map
+  tdSkyBG(tdTf()); // niebo (28)
 }
 
 

@@ -50,12 +50,13 @@ Opis referencji:
 
 ## Do decyzji i na później
 - Senne kręgi 25%, kubraczek 15% (boss 5%) – propozycja, żeby tak zostawić, czeka na decyzję użytkowniczki.
-- Propozycja biomu z pięciu wysp: łąka, dmuchawce, owieczki, burza, pałac.
+- Podział na krainy, kolejność map i historia: `docs/td/swiat_i_historia.md` (zatwierdzone; szkic ekranu Krainy Wiatru czeka na ocenę).
 - Własny gość przelotów na każdej mapie: 1 – jaskółki i płatki, 2 – chmara nasionek i ptaszek, 3 – kłębki z komina.
 
 ## Dziennik prac (szczegóły decyzji)
 | Plik | Co zawiera |
 |---|---|
+| `docs/td/swiat_i_historia.md` | krainy, lista map, historia |
 | `docs/td/mapa3_welniana_dolina.md` | mapa 3, kroki 1–7, balans, przeloty |
 | `docs/td/dziennik_2_mapa2_interfejs.md` | mapa 2 ze zwrotnicą, widok 3/4, nowa mapa 1, dźwięk, interfejs, łączenie wież, zasięgi |
 | `docs/td/dziennik_1_mapa1_wieze.md` | silnik, pierwsza mapa 1, wieże, stwory, energia, telefon w pionie |

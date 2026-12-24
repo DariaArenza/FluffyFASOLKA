@@ -7,7 +7,7 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 |---|---|
 | `00_baza.js` | płótno, skalowanie i zastępniki rzeczy, których silnik TD (skopiowany z Fasolki) używał z innych plików Fasolki. |
 | `01_pomocnicze.js` | funkcje skopiowane z Fasolki (bez zmian), których używa silnik TD (rng, rr, circ, ell i inne) |
-| `02_karty.js` | kopia js/52_karty_etapow.js z Fasolki (ekran wyboru mapy: stHeader, stCard – pion, stCardV – poziom, duży obrazek, stLayout, ST_TD) |
+| `02_karty.js` | gwiazdka stStar (dawne karty wyboru mapy zastąpił ekran krainy, 31c) |
 | `99_start.js` | start, pętla loop(), dotyk i klawisze (jak js/99 i js/08 Fasolki, tylko tryb TD) |
 
 ## Dane: mapy, wieże, stwory, fale
@@ -36,7 +36,7 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | `26b_podwodna_wieze_hud.js` | część 2: wieże (tdTower – podstawa, poziom, ogłuszenie; rysunki w 28h) i stwory (tdEnemy; rysunki w 28k). Stałe wspólne (TDUI, TDF, TDui, tdTf) są w 26_podwodna_wyglad.js Wieża: cień, poświata od altany, rysunek z 28h (SKY_TW), kropki poziomu albo koronka mistrza, ogłuszenie |
 | `26c_podwodna_hud.js` | część 3: zasięg wieży, pociski, przygaszone boki, pierwszy plan, prądy i bąbelki (tdDynamic), strzałki stworów poza ekranem (tdOffMarks), menu budowy, główna funkcja drawTD (przyciski i ikony – 26f, paski i zapowiedź fali – 26g, ekrany – 26e) |
 | `26d_podwodna_panel.js` | część 4: mała karta z opisem obok kręgu (tdInfoPanel, miejsce: tdPanelPos) |
-| `26e_podwodna_ekrany.js` | ekran wyboru mapy (tdMini, tdLevelPic, tdDrawSelect) i ekran końca gry (tdDrawEnd, kafelki tdEndTiles). Woła je drawTD (26c). |
+| `26e_podwodna_ekrany.js` | obrazek mapy na karcie (tdMini, tdLevelPic; karta – 31c) i ekran końca gry (tdDrawEnd, kafelki tdEndTiles). Woła je drawTD (26c). |
 | `26f_niebo_ui.js` | wspólny wygląd interfejsu – tabliczki (uiSlab), okienka ze wstążką (uiWindow), przyciski (tdBtn), ikony (uiIco, tdIco). Wszystkie okienka i paski korzystają z tych funkcji – wygląd zmieniaj tutaj. |
 | `26g_niebo_pasek.js` | paski w grze (tdHUD) – licznik żyć, monet i energii, pasek bossa, licznik fali z zapowiedzią (tdWaveBtn, tdWavePreview), prędkość, przycisk fali i „fale ruszają same” (TD_AUTO). Wygląd tabliczek i przycisków – 26f, okienko Menu – 29d. |
 | `28i_niebo_zasady.js` | Zasady gry jako książeczka ze stronami. Wieże i „Łączenie wież” (dwie strony po 3, pole `ord`) mają liczby od 1. do 4. poziomu (`tdRangeTxt`), a dotknięcie wieży otwiera jej Dokładne dane. |
@@ -48,7 +48,7 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 ## Rysowanie map (wspólne i mapy 1–2)
 | Plik | Co zawiera |
 |---|---|
-| `28_niebo_tlo.js` | paleta SKY, niebo z chmurami w tle (tdSkyBG – obraz tła z paralaksą, wołane z tdBG w 26 zamiast podwodnego tła, także na ekranie wyboru mapy) i morze chmur u dołu mapy. |
+| `28_niebo_tlo.js` | paleta SKY, niebo z chmurami w tle (tdSkyBG – obraz tła z paralaksą, wołane z tdBG w 26 zamiast podwodnego tła) i morze chmur u dołu mapy. |
 | `28b_niebo_wyspy.js` | pływające wyspy (widok 3/4, flat-lay jak we wzorze) |
 | `28c_niebo_droga.js` | warstwa stała mapy nieba (tdSkyStatic – woła ją tdDrawStatic w 26a zamiast podwodnej): morze chmur, wyspy (28b), skalne kolumny pod schodami, droga z kremowych płyt z zaokrąglonymi rogami, mostki tam, gdzie zawijas przecina drogę (późniejsza część trasy idzie górą), białe strzałki „>>>”, kręgi pod wieże. |
 | `28d_niebo_obiekty.js` | wodospad (odcinek „b”), wiatr „>>>” („+”), gęsta chmura („-”), portal wejścia (tdSkyGate) i łuk z kryształem – baza (tdSkyBase). |
@@ -57,7 +57,7 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | `28g_niebo_zycie.js` | mapa nieba: życie na mapie i czytelność (7.12.2026) |
 | `28m_niebo_ozdoby2.js` | mapa 2 „Ogród dmuchawców”: dmuchawce (paleta DM, funkcje dm…), rodzaje „dm…” w SKY_DECO (28f), obrazki zapamiętane raz (dmSprite) i nasionka płynące z wiatrem (dmDrift). |
 | `28o_niebo_ozdoby3.js` | mapa 2: paleta roślin DN (barwy stylu podmienia tpUstaw, 28q) i kwiatek dnBlossom. |
-| `28q_niebo_uklad3.js` | mapy w widoku 3/4: barwy stylów (TP_ST) i ustawienie bieżącej mapy (TP – układ, TS – barwy; tpUstaw). |
+| `28q_niebo_uklad3.js` | mapy w widoku 3/4: barwy stylów (TP_ST) i ustawienie bieżącej mapy (TP – układ, TS – barwy; tpUstaw, same barwy – tpBarwy). |
 | `28r_niebo_zgory.js` | mapy w widoku 3/4 (wspólne dla wszystkich): teren z góry, budowle i rośliny lekko od przodu. |
 | `28s_niebo_ozdoby4.js` | mapa 2: ozdoby zaprojektowane pod widok 3/4 (podstawy i dachy to elipsy, światło z lewej u góry). |
 | `28t_niebo_droga3.js` | mapy w widoku 3/4: nawierzchnia drogi, która mówi, co się dzieje, i kaskada. |
@@ -76,6 +76,14 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | `28l_niebo_stwory2.js` | stwory z 24.12.2026 (dopisane do SKY_EN z 28k, POP_MAX i SKY_POP z 28z) |
 | `28p_niebo_laczenie_rys.js` | rysunki połączonych wież (SKY_TW: bur, tra, lod, cyk, swi, mlo, dal – dane w 24e), ozdoba 4. poziomu (skyMasterGlow, skyCrown), nowe efekty na mapie (SKY_RING, woła tdDrawShots w 26c) i ikonka „Połącz” (uiMixIco). |
 | `28z_niebo_znikanie.js` | jak znika pokonany stwór (rings k: "pop", dodaje tdHit w 25, rysuje tdDrawShots w 26c). |
+
+## Kraina Wiatru – ekran wyboru map i ramka
+| Plik | Co zawiera |
+|---|---|
+| `31_kraina_rysunek.js` | rysunki krainy: taras (krLad), chmury (krChmura, krOblok, krZwiewna), Pałac Wiatrów, wieża burzowa, domek i pomost przystani, latawce, schody, ścieżka, włóczka. |
+| `31b_kraina_wiatru.js` | układ krainy 1920×540: punkty map `KR_M` (nowa mapa: dopisz jej `lv`), obłoczki zamkniętych map (`ch`), tarasy i ozdoby. Dwie nieruchome warstwy: krTyl i krPrzod. |
+| `31c_kraina_ekran.js` | ekran (krRysuj, woła drawTD w 26c): warstwy z pamięci (krWarstwy), ruch (krRuch), punkty, karta mapy (krKarta), rozsuwanie obłoczków (`TDS.kr` – ile otwartych map gracz widział), dotyk i klawisze. Przycisk „Kraina Snu” otwiera kartę Wełnianej Doliny. |
+| `31d_kraina_ramka.js` | ramka z chmur (krRamka) na ekranie krainy i dookoła map z polem `sky.ramka` = lista miejsc, gdzie ma być cieńsza (`[x, y, promień, ile razy]`). Sama omija drogę, kręgi, bramę, bazę i myszkę (krPrzeszkody). Po bokach widok sięga o `KR_RM` dalej (tdCamClamp, 26). |
 
 ## Dźwięk i przeloty
 | Plik | Co zawiera |

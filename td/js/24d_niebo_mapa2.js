@@ -80,6 +80,7 @@ const TD_MAPA2 = (() => {
     pads: [[880, 200], [880, 350], [256, 385], [120, 385], [745, 160], [745, 335], [602, 138], [362, 262], skyLoopHole([520, 215], [-1, 0], 44, 46, -1), [470, 390], skyLoopHole([690, 445], [-1, 0], 44, 46, -1)],
     sky: {
       top: 1,
+      ramka: [[1010, 130, 80, 0.62], [1010, 420, 100, 0.55]], // chmury Krainy Wiatru dookoła mapy (31d); tu cieńsze: [x, y, promień, ile razy] – drzewo i altanka
       tp: TP_M2,
       styl: "mieta",
       seeds: 1, // nasionka płynące z wiatrem (dmDrift, 28m)

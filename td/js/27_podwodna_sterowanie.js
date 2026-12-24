@@ -164,7 +164,8 @@ function tdTap(x, y) {
     const b = TDui[i];
     if (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) return void (b.fn && b.fn());
   }
-  if (!TD.L || (TD.mode !== "build" && TD.mode !== "wave")) return;
+  if (!TD.L) return void krTap(x, y); // ekran krainy (31c)
+  if ((TD.mode !== "build" && TD.mode !== "wave")) return;
   const f = tdTf(),
     mx = (x - f.mx) / f.sc,
     my = (y - f.my) / f.sc,
@@ -195,6 +196,7 @@ function tdKey(e) {
   if (TD_ALBUM.open) return void (/^(Escape|KeyP|Enter|Space)$/.test(k) && (e.preventDefault(), tdAlbumClose())); // album (29e)
   if (TD_PAUSE.open && k !== "Escape" && k !== "KeyP") return; // Menu (29d)
   if (tdInfoPaused()) return void (k === "Escape" && (e.preventDefault(), tdInfoClose()));
+  if (!TD.L && !TD_PAUSE.open && krKey(k)) return void e.preventDefault(); // ekran krainy (31c)
   if (k === "Escape" || k === "KeyP") {
     e.preventDefault();
     if (TD.merge) TD.merge = null;
@@ -202,13 +204,7 @@ function tdKey(e) {
     else TD_PAUSE.open ? tdPauseClose() : tdPauseOpen(); // Menu (29d)
     return;
   }
-  if (!TD.L) {
-    if (k === "Enter") {
-      e.preventDefault();
-      tdStart(Math.min(TDS.unl, TD_LEVELS.length) - 1);
-    }
-    return;
-  }
+  if (!TD.L) return;
   if (k === "KeyE" && tdVendReady()) return (e.preventDefault(), void tdVendDeal()); // handel z borsukiem (56)
   if (k === "Space" || k === "Enter") {
     e.preventDefault();
