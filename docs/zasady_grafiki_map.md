@@ -2,6 +2,10 @@
 
 Ustalone z użytkowniczką 23.12.2026 na mapach 2 („Ogród dmuchawców”, mięta) i 1 („Wietrzna łąka”, zielona łąka). **Przeczytaj przed każdą zmianą wyglądu mapy albo nową mapą i sprawdź wynik listą na końcu** – użytkowniczka nie powinna musieć tego powtarzać.
 
+## 0. Kolejność pracy nad nową mapą
+1. **Najpierw sam tor do akceptacji** (24.12.2026, użytkowniczka: „pamiętaj, żeby dawać mi tor do akceptacji”): obrazek z drogą, bramą, bazą, kręgami i tym, co dzieje się na drodze, bez ozdób.
+2. Po akceptacji toru – szkic z ozdobami. 3. Po akceptacji szkicu – wstawienie do gry.
+
 ## 1. Widok i plansza
 - Widok 3/4: ziemia i droga z góry, budowle, rośliny i postacie lekko od przodu. Podstawy, dachy, misy i podesty to elipsy (wysokość ok. 0,37 szerokości), a bok przedmiotu widać pod wierzchem.
 - **Perspektywa przy górnym brzegu** (24.12.2026, użytkowniczka przy owczarni na mapie 3: „może wystawać poza mapę delikatnie, bo perspektywa”): liczy się miejsce podstawy, nie czubka. Podstawa zawsze stoi na ziemi, a dach, korona drzewa czy komin mogą delikatnie wystawać ponad górny brzeg na tle nieba – to daje głębię.
@@ -100,6 +104,7 @@ Budynek musi wyglądać na budynek (drzwi wyższe od stwora), kwiat na kwiat. Oz
 - Ziemia i rośliny z jednej rodziny barw. Każda mapa ma swój styl w `TP_ST`: 1 – ciepła zieleń pierwotnej mapy 1 z błękitnym niebem i fioletową skałą (`laka`), 2 – mięta z niebieskofioletowym (`mieta`). Lawenda (`lawenda`) czeka na inną mapę. Gdy mapa ma starszą wersję, nowa zachowuje jej barwy trawy i nieba.
 - Budowle kremowe jak droga, dachy i kwiaty w jednym kolorze akcentu (mapa 1 – brzoskwinia, mapa 2 – róż).
 - **Kolor kręgów jest zarezerwowany:** żadna ozdoba stojąca na trawie go nie ma, także w cieniach białych kwiatów (mapy 1 i 2 – fioletowe; na lawendzie byłyby różowe).
+- **Paleta mapy to ok. pięć wyraźnie różnych kolorów** (24.12.2026, użytkowniczka przy Burzowej przełęczy: „kolorystyka zlewa się, nie chcę wszystkiego w jednym kolorze, miejmy 5-kolorową paletę”): ziemia z krzewami to jeden z nich, pozostałe mają swoje role w budowlach, drodze, świetle i kwiatach. Kolor kręgów jest poza paletą.
 - Żółty tylko w drobnych środkach kwiatów, gałkach i strzałce zwrotnicy.
 
 - **Drobna ozdoba ma inne barwy niż to, na czym stoi** (24.12.2026, użytkowniczka: „tulipany na grzbiecie owcy się zlewają”): kwiaty nie powtarzają kolorów budowli czy zwierzęcia pod nimi, a łodyżki są wyraźnie ciemniejsze od ziemi i krzewów. Lepiej trzy większe niż cztery małe.

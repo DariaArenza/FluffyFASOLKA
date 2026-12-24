@@ -106,12 +106,12 @@ const krDomek = (x, y, s) => dmIn(x, y, s, 0, () => { // dom kapitana przystani 
   ozLinia(OZ.stDD, 2.6, () => { ctx.moveTo(38, 4); ctx.lineTo(38, -74); }); // rękaw wiatru
   for (let i = 0; i < 5; i++) { ctx.fillStyle = i % 2 ? "#FFF6EA" : ["#F7B48F", "", "#EFA17E", "", "#E08F74"][i]; const a = 9 - i * 1.1, b = 9 - (i + 1) * 1.1, q = 38 + i * 9, w = -70 + i * 1.5; ctx.beginPath(); ctx.moveTo(q, w - a); ctx.lineTo(q + 9.5, w + 1.5 - b); ctx.lineTo(q + 9.5, w + 1.5 + b); ctx.lineTo(q, w + a); ctx.fill(); }
 });
-const krPomost = () => { // drewniany pomost wychodzący w chmury
+const krPomost = () => { // drewniany pomost wychodzący w chmury; odsunięty od schodów, między nimi zostaje pas ziemi (użytkowniczka, 24.12.2026: „tu jest ciasno”)
   const de = (x, y, w, h, n) => { ctx.fillStyle = "#8C5C58"; rr(x - 2, y + 6, w + 4, h + 4, 3); ctx.fill(); ctx.fillStyle = "#A87060"; rr(x, y, w, h + 3, 3); ctx.fill(); for (let i = 0; i < n; i++) { ctx.fillStyle = ["#DDB08C", "#E8BF9C", "#D3A27E", "#E3B793"][(i * 3) % 4]; rr(x + 1, y + (i * h) / n + 0.8, w - 2, h / n - 1.8, 1.6); ctx.fill(); } };
-  for (const [x, y] of [[1423, 400], [1477, 400], [1374, 446], [1450, 450], [1568, 446]]) { ctx.fillStyle = "#7A4F55"; rr(x - 4, y, 8, 46, 3); ctx.fill(); ctx.fillStyle = "#A87060"; rr(x - 4, y, 3.4, 46, 2); ctx.fill(); }
-  de(1424, 346, 52, 74, 8); de(1356, 414, 232, 32, 4);
-  for (const [x, y] of [[1423, 372], [1477, 372], [1423, 404], [1477, 404], [1359, 418], [1585, 418]]) dmIn(x, y, 1, 0, () => { ozWalec(2, 4, 1.8, 15, "#C99474", "#8C5C58", "#F0CDA8"); });
-  for (const x of [1423, 1477]) ozLinia("#FFF1DC", 2, () => { ctx.moveTo(x, 362); ctx.quadraticCurveTo(x, 386, x, 392); });
+  for (const [x, y] of [[1481, 400], [1535, 400], [1430, 446], [1508, 450], [1616, 446]]) { ctx.fillStyle = "#7A4F55"; rr(x - 4, y, 8, 46, 3); ctx.fill(); ctx.fillStyle = "#A87060"; rr(x - 4, y, 3.4, 46, 2); ctx.fill(); }
+  de(1482, 352, 52, 68, 8); de(1412, 414, 222, 32, 4);
+  for (const [x, y] of [[1481, 376], [1535, 376], [1481, 404], [1535, 404], [1415, 418], [1631, 418]]) dmIn(x, y, 1, 0, () => { ozWalec(2, 4, 1.8, 15, "#C99474", "#8C5C58", "#F0CDA8"); });
+  for (const x of [1481, 1535]) ozLinia("#FFF1DC", 2, () => { ctx.moveTo(x, 366); ctx.quadraticCurveTo(x, 388, x, 392); });
 };
 // schody z przodu: szersze u dołu, każdy stopień ma jasny wierzch i ciemny front, po bokach murki ze słupkami
 const krSlupki = (x, y0, y1, w0, w1) => { for (const m of [-1, 1]) { const xa = x + m * (w1 / 2), xb = x + m * (w0 / 2), b = 7;

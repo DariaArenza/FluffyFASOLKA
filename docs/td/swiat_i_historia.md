@@ -30,3 +30,12 @@ Ustalenia z 24.12.2026. Świat → kraina (biom) → 5 map. Każda kraina: jeden
 - Wełniana Dolina należy do Krainy Snu, więc nie ma jej na ścieżce: otwiera ją przycisk „Kraina Snu” na dole ekranu. Warunek otwarcia bez zmian (wygrana mapa 2).
 - Ramka z chmur jest na mapach 1 i 2 (`sky.ramka`); przy drzewie i altance na mapie 2 cieńsza, żeby nie zasłaniać ozdób.
 - **Następny krok:** Burzowa przełęcz (mapa 3 krainy); po dodaniu wpisz jej `lv` w `KR_M` (31b).
+
+## Burzowa przełęcz – szkic (24.12.2026), nie ma jej jeszcze w grze
+- **Tor zatwierdzony: C „Wstęga”** (dwie pętle ze skrzyżowaniem, brama z prawej na dole, baza w lewej pętli). Porównanie torów: `docs/ref_podniebne/burzowa_przelecz_tory.webp`.
+- **Wiatr (propozycja):** jeden wiatr na całą mapę, co kilkanaście sekund zmienia kierunek (prawo/lewo). Na płytach wiatru stwory idące z wiatrem biegną (× 1,6), pod wiatr zwalniają (× 0,6). Kierunek pokazują strzałki na płytach, rękawy, strzałka na latarni, dzwonki i deszcz.
+- **Uwagi użytkowniczki:** niebieska ziemia odrzucona („zbyt zlewa się z tłem”), paleta ok. 5 wyraźnych kolorów, więcej burzy; podobają się dzwonki i latarnia.
+- **Do decyzji:** kolor ziemi (zieleń – polecana, wrzosowisko, miodowa trawa: `burzowa_przelecz.webp`, `…_wrzos.webp`, `…_miod.webp`), zasada wiatru, ozdoby, nowa brama i baza (`brama_i_okruch.webp`).
+- **Brama i baza (propozycja pod fabułę, dla wszystkich map krainy):** brama – wir w chmurach między kamieniami z zawiniętym zwieńczeniem; baza – okruch Kryształowego Serca z nitką włóczki, na stopniu 5 lampek = 5 map krainy.
+- Pliki: `burzowa_przelecz_mapa.js` (układ, ozdoby, warianty kolorów `buWariant`), `burzowa_przelecz_rysunek.js` (tworzy obrazki). Sprawdzenie układu: `node docs/narzedzia/lbd_kompozycja.js "" 3 docs/ref_podniebne/burzowa_przelecz_mapa.js`.
+- Ekran krainy, lbd-0.9.73: pomost przystani i balony odsunięte od schodów (użytkowniczka: „tu jest ciasno”).
