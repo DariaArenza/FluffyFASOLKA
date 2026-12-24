@@ -32,6 +32,7 @@ Budynek musi wyglądać na budynek (drzwi wyższe od stwora), kwiat na kwiat. Oz
 - Duże sceny w różnych rogach tworzą trójkąt albo czworokąt i mają różną wielkość; dwie duże nie stoją obok siebie.
 - W środku tylko jedna–dwie małe sceny, będące echem dużej (np. dmuchawce, kryształy), i pojedyncze kwiatki. Puste miejsce też jest potrzebne – inaczej jest oczopląs.
 - Każda mapa ma motyw przewodni powtórzony w kilku ozdobach (mapa 1 – wiatr: wiatrak, tulipany, wiatraczki, balon; mapa 2 – dmuchawce). Stokrotki w kilku większych kępkach, nie równo rozsypane.
+- Każda scena ma wokół siebie luz: nie wciskaj jej między dwa odcinki drogi. Gdy się nie mieści, przenieś ją w wolne miejsce, a tam zostaw kilka kwiatków. Ciemniejsza plama ziemi tylko pod ozdobą, a płotek nie zasłania pyszczków.
 - Latarenki parami przy bramie i przy bazie. Trasa ma zawijasy i zakręty, bywa „zwariowana”.
 
 ## 5. Nakładanie i głębia

@@ -105,19 +105,19 @@ SKY_DECO.jagnie=()=>{ // oczko i jagnie
 const ST=TP_ST.hala=JSON.parse(JSON.stringify(TP_ST.lawenda));
 const falista=(L,k,c)=>{ctx.fillStyle=c;for(const[x,y,q]of L){circ(x,y,q*k);const n=Math.max(12,Math.round(q/3.2));for(let i=0;i<n;i++){const a=i/n*6.283;circ(x+Math.cos(a)*q*k*.95,y+Math.sin(a)*q*k*.95,q*.09+2.6)}}};
 const LAKI=[
- [[40,196,84],[104,196,62],[150,160,44],[180,110,30],[0,130,80]],            // altanka -> lewy garb
+ [[40,196,84],[104,196,62],[0,130,80]],            // altanka -> lewy garb
  [[900,150,72],[950,110,70],[846,170,44],[960,190,50],[806,196,26]],          // zagroda -> prawy garb
- [[890,500,92],[960,440,80],[810,490,52],[950,360,48],[900,340,36]],          // sen owcy -> prawy dolny zakret
+ [[890,500,92],[960,440,80],[810,490,52],[960,372,40]],          // sen owcy -> prawy dolny zakret
  [[24,342,42],[70,356,30],[0,370,40]],                                        // wodopoj
- [[618,248,44],[570,232,24],[664,240,24]],                                    // oczko w dolinie drogi
+ [[902,306,46],[946,312,44],[866,312,24]],                                    // oczko w dolinie drogi
  [[240,392,36],[266,398,24],[210,398,24]],                                    // srodek dolny
  [[300,520,46],[366,524,40],[430,530,30],[244,530,32]],                       // dolny brzeg: drzemka
  [[620,524,40],[566,530,34],[676,528,32]],                                    // dolny brzeg: grzybki
- [[232,34,42],[186,44,30],[276,40,26]],[[740,52,46],[790,40,34],[694,40,26]], // gora: drzewko i tecza
+ [[232,34,42],[186,44,30],[276,40,26]],[[764,52,46],[806,40,40],[722,50,28]], // gora: drzewko i tecza
  [[20,520,60],[80,530,46],[140,536,30]]];
 const g0=tpGround;tpGround=function(){g0();if(TD.L.id!=="m3")return;ctx.save();tpRim(0,0);ctx.clip();
  // oblok: wielkie, blade zawijasy na lawendzie
- ctx.lineCap="round";for(const[x,y,r,d]of[[395,372,20,1],[520,40,22,1],[850,300,24,-1]]){ctx.strokeStyle="rgba(236,228,255,.5)";ctx.lineWidth=5;ctx.beginPath();for(let i=0;i<=40;i++){const u=i/40,a=d*u*7.6,q=r*(.12+.88*u);ctx.lineTo(x+Math.cos(a)*q*1.25,y+Math.sin(a)*q*.8)}ctx.stroke()}
+ ctx.lineCap="round";for(const[x,y,r,d]of[[395,372,20,1],[520,40,22,1],[540,392,15,-1]]){ctx.strokeStyle="rgba(236,228,255,.5)";ctx.lineWidth=5;ctx.beginPath();for(let i=0;i<=40;i++){const u=i/40,a=d*u*7.6,q=r*(.12+.88*u);ctx.lineTo(x+Math.cos(a)*q*1.25,y+Math.sin(a)*q*.8)}ctx.stroke()}
  for(const[k,c]of[[1,"#B3A2E4"]])for(const L of LAKI)falista(L,k,c);
  // strumyk z rozlewiska kaskady do brzegu
  const st=(w,c,o)=>{ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(146,266+o);ctx.bezierCurveTo(100,262+o,96,300+o,56,298+o);ctx.bezierCurveTo(20,296+o,10,316+o,-90,312+o);ctx.stroke()};
@@ -158,11 +158,11 @@ const grz=(x,y,s,C)=>{ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle
 const BRZ=["#E08F74","#F7B48F","#FDD0B0","#C9786A"],BLE=["#6FA6DE","#94C4F2","#BFDEFA","#5A8CC8"];
 SKY_DECO.grzybki=()=>{grz(-20,-3,.78,BLE);grz(20,-2,.66,BRZ);grz(1,1,1.25,BRZ);kw(-32,3,3.2);kw(33,3,3,"#94C4F2");kw(12,6,2.8)};
 SKY_DECO.grzybM=()=>{grz(-7,0,.8,BLE);grz(9,2,.55,BRZ);kw(-19,3,2.8,"#F7B48F")};
-SKY_DECO.drzewko=()=>{ctx.fillStyle="#84658F";ctx.beginPath();ctx.moveTo(-6,1);ctx.quadraticCurveTo(-2,-14,-5,-36);ctx.lineTo(6,-36);ctx.quadraticCurveTo(3,-14,8,1);ctx.fill();ctx.fillStyle="#A586AE";ctx.beginPath();ctx.moveTo(-6,1);ctx.quadraticCurveTo(-2,-14,-5,-36);ctx.lineTo(0,-36);ctx.quadraticCurveTo(-1,-14,0,1);ctx.fill();
- [[-19,-44,14],[19,-43,14],[0,-42,15],[-12,-60,15],[13,-60,15],[0,-74,13]].forEach(([x,y,r],i)=>lok(x,y,r,["#6C9FD8","#9CC8F3","#C6E2FB","#7DB0E4"],i%2?1:-1,i*2));for(const[x,y,c]of[[-22,-50,"#fff"],[8,-68,"#F7B48F"],[22,-40,"#fff"],[-6,-54,"#F7B48F"],[-2,-36,"#fff"],[16,-56,"#fff"]])kw(x,y,3.3,c)};
+SKY_DECO.drzewkoB=()=>SKY_DECO.drzewko(1);SKY_DECO.drzewko=(v)=>{ctx.fillStyle="#84658F";ctx.beginPath();ctx.moveTo(-6,1);ctx.quadraticCurveTo(-2,-14,-5,-36);ctx.lineTo(6,-36);ctx.quadraticCurveTo(3,-14,8,1);ctx.fill();ctx.fillStyle="#A586AE";ctx.beginPath();ctx.moveTo(-6,1);ctx.quadraticCurveTo(-2,-14,-5,-36);ctx.lineTo(0,-36);ctx.quadraticCurveTo(-1,-14,0,1);ctx.fill();
+ [[-19,-44,14],[19,-43,14],[0,-42,15],[-12,-60,15],[13,-60,15],[0,-74,13]].forEach(([x,y,r],i)=>lok(x,y,r,v?["#D3B8AC","#F7E6D2","#FFF7EA","#E2C6B2"]:["#6C9FD8","#9CC8F3","#C6E2FB","#7DB0E4"],i%2?1:-1,i*2));for(const[x,y,c]of[[-22,-50,"#fff"],[8,-68,"#F7B48F"],[22,-40,"#fff"],[-6,-54,"#F7B48F"],[-2,-36,"#fff"],[16,-56,"#fff"]])kw(x,y,3.3,c)};
 SKY_DECO.dzwonki=()=>{for(const[x,h,a]of[[-9,20,-.22],[-3,27,-.06],[4,24,.1],[10,17,.28]])dmIn(x,0,1,a,()=>{ctx.strokeStyle="#6C62B4";ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-h);ctx.stroke();for(let i=0;i<4;i++){const q=5-i*.8,y=-h*.42-i*h*.17,m=i%2?1:-1;ctx.fillStyle="#6FA6DE";ell(m*2.4+.4,y+.7,q*.72,q*.7);ctx.fillStyle="#A6D0F6";ell(m*2.4,y,q*.6,q*.6)}});for(const a of[-2.6,-2,-1.1,-.5])tpLeaf(a,13,3.2,"#6C5FB8","#988ADA",0)};
 SKY_DECO.owD=mala(W.sr,1,0);SKY_DECO.owE=mala(W.dol,0,1);SKY_DECO.owR=()=>{ctx.scale(-1,1);mala(W.gora,1,0)()};
-Object.assign(DM_SH,{grzybki:.01,grzybM:.01,drzewko:20,dzwonki:9,owD:.01,owE:.01,owR:.01});
+Object.assign(DM_SH,{grzybki:.01,grzybM:.01,drzewko:20,drzewkoB:20,dzwonki:9,owD:.01,owE:.01,owR:.01});
 
 // ---------- wersja 5: Welniana Dolina – nowe odcinki drogi i wlasne wersje latarni, plotka, kwiatow, krzewow ----------
 const KSEN={fuga:"#5A5BB0",d:"#6C6DC2",c:["#8F92DE","#9DA1E8","#8388D4","#979AE3"]};
@@ -212,25 +212,24 @@ SKY_DECO.owPas=()=>{ // pasie sie: glowa przy ziemi
 Object.assign(DM_SH,{latarnia:9,plotW:.01,pomp:.01,krzL:.01,krzJ:.01,owPas:.01});
 Object.assign(DM_SH,{owca:.01,owA:.01,owB:.01,owC:.01,kleb:14,klebC:16,chata:44,jagnie:.01});
 const TP3={rim:[[-70,330],[-70,200],[-20,92],[10,40],[56,16],[150,14],[290,4],[430,10],[580,6],[720,16],[830,8],[930,16],[986,40],[1012,100],[1032,210],[1026,330],[1010,400],[1014,470],[966,530],[840,538],[690,532],[540,542],[400,536],[240,546],[100,542],[-70,552]],
- kask:[203,272,146,262],zycie:[["motyl",690,226,16,9,0],["motyl",300,110,18,9,2]],kryte:[0,100,960,505],w:42,
- bed:[[[0,30,84],[60,10,62],[130,0,40],[-4,120,74],[40,180,50]],[[968,30,84],[900,10,60],[840,10,36],[980,130,66],[950,190,46]],[[-10,510,60],[70,535,50],[160,545,40],[250,550,34]],[[985,520,96],[900,530,80],[815,535,64],[740,548,40]],[[610,262,34]]],
+ kask:[203,272,146,262],zycie:[["motyl",604,232,16,8,0],["motyl",300,110,18,9,2]],kryte:[0,100,960,505],w:42,
+ bed:[[[0,30,84],[60,10,62],[130,0,40],[-4,120,74],[40,180,50]],[[968,30,84],[900,10,60],[840,10,36],[980,130,66],[950,190,46]],[[-10,510,60],[70,535,50],[160,545,40]],[[985,520,96],[900,530,80],[815,535,64]]],
  big:[
   ["krz",0,60,1.6,0],["krz",60,36,1.3,0],["krz",0,130,1.4,0],["krzL",124,32,.9,0],["krz",16,176,1.1,1],["chata",90,198,1.06],["krzL",2,216,.72,1],["pomp",24,224,.95,0],["dzwonki",158,212,.8],
   ["krzL",196,46,.62,2],["drzewko",232,72,.9],["owD",274,80,.72],["dzwonki",206,72,.75],
-  ["krz",806,38,1,1],["krzJ",752,46,.72,1],["dzwonki",716,50,.8],
-  ["krz",958,50,1.7,0],["krz",896,30,1.2,0],["krz",966,120,1.4,0],["owC",926,120,1.05],["owA",862,126,1.12],["owB",900,174,1.15],["plotW",886,196,1,5],["krzL",958,212,.8,1],["pomp",820,204,.88,1],
-  ["krz",966,330,1.2,0],["drzewko",916,352,1.08],["krz",962,392,1.5,0],["krzJ",884,360,.75,0],["krz",962,460,1.5,1],["owca",866,506,1.08],["pomp",942,532,1.12,2],["krzL",776,536,.66,2],["dzwonki",806,526,.75],
-  ["kladka",42,302,.9],["krz",2,350,.8,1],["owPas",56,354,.92],["dzwonki",18,374,.85],["grzybM",102,336,.8],
-  ["jagnie",614,260,.92],["dzwonki",660,256,.7],
+  ["krz",812,38,1,1],["drzewkoB",762,80,.98],["krzJ",722,66,.66,1],["dzwonki",796,82,.75],
+  ["krz",958,50,1.7,0],["krz",896,30,1.2,0],["krz",966,120,1.4,0],["owC",930,112,1.05],["owA",858,118,1.12],["owB",902,166,1.15],["plotW",886,196,1,5],["krzL",958,212,.8,1],["pomp",820,204,.88,1],
+  ["krz",972,300,1,0],["jagnie",902,316,1.08],["dzwonki",952,334,.85],["krz",966,392,1.4,0],["krz",962,460,1.5,1],["owca",866,506,1.08],["pomp",942,532,1.12,2],["krzL",776,536,.66,2],["dzwonki",806,526,.75],
+  ["kladka",42,302,.9],["krz",2,350,.8,1],["owPas",56,354,.92],["dzwonki",18,374,.85],
   ["owD",240,400,.95],
   ["krz",4,520,1.3,0],["krzJ",58,534,1,2],["pomp",112,537,1,0],["krzL",160,539,.6,0],
-  ["krz",244,520,.75,1],["owR",282,524,1],["owB",362,526,.92],["plotW",322,538,.9,15],["krzL",412,537,.66,1],
+  ["krz",244,520,.75,1],["owR",280,515,1],["owB",364,517,.95],["plotW",322,538,.9,15],["krzL",412,537,.66,1],
   ["krzJ",566,532,.75,3],["grzybki",614,530,.92],["krzL",668,537,.66,2],
-  ["latarnia",82,400,.98],["latarnia",82,500,.98],["latarnia",441,276,.8],
+  ["latarnia",82,400,.98],["latarnia",82,500,.98],["latarnia",444,277,.9],
  ],
- small:[[446,44,9,1],[770,76,9,-1],[506,404,7,1],[474,520,9,1],[808,340,9,1],[318,262,7,1]],stones:[[214,512,.8]]};
+ small:[[446,44,9,1],[602,240,7,1],[506,404,7,1],[474,520,9,1],[818,352,9,1],[318,262,7,1]],stones:[[214,512,.8]]};
 window.M3=Object.assign({},TD_LEVELS[0],{id:"m3",name:"Wełniana Dolina",A,gate:[30,445],base:[494,304],mouse:[540,308],boss:"boss",
- pads:[[480,158],[688,232],[276,226],[626,84],[334,84],[416,250],[330,374],[450,374],skyLoopHole([584,445],[1,0],44,42,1),[826,262],[140,374]],
+ pads:[[480,158],[688,232],[276,226],[626,84],[334,84],[394,246],[330,374],[450,374],skyLoopHole([584,445],[1,0],44,42,1),[826,262],[140,374]],
  sky:{top:1,deco:[],tp:TP3,styl:"hala",pal:{},isles:[],small:[]}});
 TD_LEVELS[0]=M3;
 })();
