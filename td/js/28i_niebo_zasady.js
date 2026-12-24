@@ -100,11 +100,12 @@ const TD_RULES_PAGES = [
       ]
     : []),
   {
-    t: "Monety i życia",
+    t: "Monety, diamenty i życia",
     rows: [
       ["🪙", "Monety dostajesz za pokonane stwory i za każdą przetrwaną falę."],
       ["❤", "Życia widać w lewym górnym rogu. Nie wracają w trakcie mapy."],
-      ["◆", `Energia: +1 za falę, najwyżej ${TD_EN_MAX}. Za ${TD_MASTER_EN}◆ i monety wieża dostaje 4. poziom z premią. „+” wymienia monety na ◆.`],
+      [(x, y) => tdIco("en", x, y - 4, 1), `Diamenty to energia: +1 za każdą falę, najwyżej ${TD_EN_MAX}. Potrzebujesz ich na 4. poziom wieży (${TD_MASTER_EN}◆) i łączenie wież (${TD_MERGE}◆).`],
+      ["+", `Diamenty kupisz za monety: dotknij „+” przy liczniku u góry. Pierwszy kosztuje ${TD_SWAP} monet, każdy następny w tej grze o ${TD_SWAP_UP} więcej.`],
     ],
   },
 ];
