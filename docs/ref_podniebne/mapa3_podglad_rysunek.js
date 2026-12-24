@@ -51,32 +51,48 @@ const mala=(W1,spi,stoi)=>()=>{ctx.fillStyle="rgba(58,40,130,.25)";ell(4,1,25,6)
  ctx.save();ctx.translate(0,stoi?-6:0);const R=[[-12,-18,9],[2,-23,10.5],[15,-17,9],[-11,-7,8],[4,-10,10],[17,-7,8]];for(const[x,y,r]of R){ctx.fillStyle=W1[0];circ(x+.6,y+1.8,r+1)}R.forEach(([x,y,r],i)=>lok(x,y,r,W1,i%2?1:-1,i*2));ctx.translate(-14,-14);buzia(.72,spi,0);kw(5,-15,3.4,"#fff");kw(0,-17.5,3,"#F7A98C");ctx.restore()};
 SKY_DECO.owA=mala(W.sr,0,1);SKY_DECO.owB=mala(W.dol,1,0);SKY_DECO.owC=mala(W.gora,0,1);
 SKY_DECO.kleb=()=>klab(0,0,1);SKY_DECO.klebC=()=>klab(0,0,1,["#6F5DB6","#8E7AD2","#A896E2"]);
-SKY_DECO.chata=()=>{ // altanka pasterska z dachem z obloku
- ctx.fillStyle="#BFAEB2";ell(1,0,56,17);ctx.fillStyle="#F6EEDF";ell(0,-3,55,16.5);ctx.fillStyle="#DFD1BC";ell(0,-6,46,13.5);ctx.fillStyle="#FFFAF0";ell(0,-9,45,13);
- const slup=(x,y,h)=>{ctx.fillStyle="#BFAEB2";rr(x-3.4,y-h,8,h,2);ctx.fill();ctx.fillStyle="#FFFAF0";rr(x-3.8,y-h,5,h,2);ctx.fill();ctx.fillStyle="#DFD1BC";ell(x,y,6.4,2.6)};
- slup(-24,-16,56);slup(24,-16,56);
- // lawka i poduszki
- ctx.fillStyle="#B96C68";rr(-23,-27,46,5,2);ctx.fill();ctx.fillStyle="#E08F74";rr(-23,-30,46,5,2);ctx.fill();ctx.fillStyle="#F7B48F";ell(-10,-33,9,4.4);ctx.fillStyle="#FFE8D3";ell(9,-33,9,4.4);
- // kosz welny
- lok(8,-15,5,W.sr);lok(15,-16,5.4,W.gora,-1);lok(12,-20,4.6,W.dol);ctx.fillStyle="#B9835F";rr(1,-13,21,11,4);ctx.fill();ctx.fillStyle="#D9A67C";rr(1,-13,14,10,4);ctx.fill();ctx.fillStyle="#F0C79B";rr(0,-14.5,23,3.4,1.7);ctx.fill();
- slup(-41,-5,68);slup(41,-5,68);
- // laska pasterska oparta o slup
- for(const[c,w]of[["#8A5F55",4],["#D9A67C",2.2]]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(-33,-3);ctx.lineTo(-30,-50);ctx.arc(-24.5,-50,5.5,PI,PI*2.35);ctx.stroke()}
- // dach
- ctx.fillStyle="#E08F74";ell(0,-70,54,13);ctx.fillStyle="#F7B48F";ell(0,-73,54,12.5);
- for(let i=-4;i<=4;i++){ctx.fillStyle=i%2?"#FFE8D3":"#F7B48F";ell(i*11.6,-66+Math.sqrt(1-(i/4.7)**2)*7,6.4,7)}
- const D=[[-44,-80,14],[44,-80,14],[-24,-86,18],[24,-87,18],[0,-86,20],[-14,-104,16],[14,-105,16],[0,-120,13]];
- for(const[x,y,r]of D){ctx.fillStyle="#CDBDEB";circ(x+1.4,y+3,r)}for(const[x,y,r]of D){ctx.fillStyle="#EFE8FF";circ(x,y,r)}for(const[x,y,r]of D){ctx.fillStyle="#FFFFFF";circ(x-r*.2,y-r*.24,r*.66)}
- ctx.fillStyle="#E08F74";circ(.6,-135,5);ctx.fillStyle="#F2B84B";circ(0,-136,4.4);
+// klebek wloczki jako kopula: pasma nitek w kilku kierunkach; C=[cien,srodek,jasny,najjasniejszy]
+const wlocz=(x,y,rx,ry,br,C)=>{ctx.save();const ks=()=>{ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,PI,2*PI);ctx.ellipse(x,y,rx,br,0,0,PI);ctx.closePath()};
+ ks();ctx.fillStyle=C[1];ctx.fill();ks();ctx.clip();
+ const pas=(cx,cy,a,n,w,len,b,c,cl)=>{ctx.save();ctx.translate(x+cx*rx,y+cy*ry);ctx.rotate(a);for(let k=0;k<n;k++){const o=(k-(n-1)/2)*w;for(const[q,l,d]of[[C[0],w*1.08,.7],[c,w*.78,0],[cl,w*.26,-w*.17]]){ctx.strokeStyle=q;ctx.lineWidth=l;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(-len,o+b+d);ctx.quadraticCurveTo(0,o-b+d,len,o+b+d);ctx.stroke()}}ctx.restore()};
+ pas(0,-.1,.12,12,rx*.12,rx*1.3,rx*.2,C[1],C[2]);
+ pas(.45,-.45,1.02,6,rx*.115,rx*.85,rx*.16,C[1],C[2]);
+ pas(-.42,-.42,-.86,7,rx*.115,rx*.8,rx*.17,C[2],C[3]);
+ pas(.06,-.72,.2,4,rx*.11,rx*.62,rx*.13,C[2],C[3]);
+ const g=ctx.createLinearGradient(x-rx,0,x+rx,0);g.addColorStop(0,"rgba(255,250,236,.22)");g.addColorStop(.5,"rgba(255,255,255,0)");g.addColorStop(1,"rgba(130,60,96,.3)");ctx.fillStyle=g;ctx.fillRect(x-rx,y-ry,2*rx,ry+br+2);ctx.restore()};
+const mur=(x,y,rx,ry,h)=>{ctx.save();ctx.beginPath();ctx.moveTo(x-rx,y-h);ctx.lineTo(x-rx,y);ctx.ellipse(x,y,rx,ry,0,PI,0,true);ctx.lineTo(x+rx,y-h);ctx.closePath();const g=ctx.createLinearGradient(x-rx,0,x+rx,0);g.addColorStop(0,"#FFFAF0");g.addColorStop(.55,"#F6EBDA");g.addColorStop(.85,"#DFCDBE");g.addColorStop(1,"#C9B3B2");ctx.fillStyle=g;ctx.fill();ctx.clip();
+ // pojedyncze kamienie w murze
+ for(const[a,b,w]of[[-.78,.2,.2],[-.5,.62,.24],[-.86,.8,.16],[.5,.2,.22],[.78,.5,.18],[.56,.82,.24],[-.3,.12,.2]]){const X=x+a*rx,Y=y+ry*Math.sqrt(1-a*a)*.9-(1-b)*h;ctx.fillStyle="rgba(165,135,140,.34)";rr(X-w*rx/2,Y-2.4,w*rx,5,2);ctx.fill();ctx.fillStyle="#FFF9EF";rr(X-w*rx/2,Y-3.2,w*rx-.6,4.4,2);ctx.fill()}
+ ctx.fillStyle="rgba(110,70,120,.26)";ctx.beginPath();ctx.ellipse(x,y-h+2,rx,ry+5,0,0,2*PI);ctx.fill();ctx.restore()};
+const okno=(x,y,r)=>{ctx.fillStyle="#B98A84";circ(x+.8,y+1.2,r+2.6);ctx.fillStyle="#FFFAF0";circ(x,y,r+2.4);ctx.fillStyle="#6D86CC";circ(x,y,r);ctx.fillStyle="#FFE3A3";circ(x,y+.6,r*.86);ctx.fillStyle="#FFF3CF";circ(x-r*.25,y-r*.2,r*.45);ctx.fillStyle="#FFFAF0";ctx.fillRect(x-.8,y-r,1.6,2*r);ctx.fillRect(x-r,y-.8,2*r,1.6)};
+const KOR=["#C96F66","#EC9A80","#F8BC9C","#FFDCC2"],LIL=["#8E6FB8","#B79BDD","#D2BFF0","#EADFFB"];
+const brzeg=(x,y,rx,br,n,r,C)=>{for(let i=0;i<=n;i++){const a=PI-PI*i/n,X=x+Math.cos(a)*rx,Y=y+Math.sin(a)*br;ctx.fillStyle="#CDB4B4";circ(X+.5,Y+1.6,r);ctx.fillStyle=i%2?C:"#FFFAF0";circ(X,Y,r);ctx.fillStyle="rgba(255,255,255,.55)";circ(X-r*.28,Y-r*.3,r*.42)}};
+SKY_DECO.chata=()=>{ // Domek z welny
+ // podest: dwa stopnie
+ for(const[a,b,rx,ry]of[["#BFAEB2",3,63,17],["#EFE3D2",0,62,16.4],["#CBB9B4",-2.6,54,14],["#FFFAF0",-5.4,53.4,13.4]]){ctx.fillStyle=a;ell(2,b,rx,ry)}
+ // przybudowka z tylu po prawej
+ mur(38,-12,18,5.5,30);okno(42,-25,4.6);wlocz(38,-42,24,24,7,LIL);brzeg(38,-41,23.4,7,9,3,"#B79BDD");ctx.fillStyle="#FFFAF0";circ(38,-67,4.4);ctx.fillStyle="#E6DDFB";circ(39,-66,2.6);
+ // komin
+ ctx.fillStyle="#CBB3B0";rr(-32,-122,13,44,2);ctx.fill();ctx.fillStyle="#FFF6E8";rr(-32,-122,8.4,44,2);ctx.fill();for(const y of[-112,-103,-95]){ctx.fillStyle="#DCC8BC";ctx.fillRect(-31,y,6,1.4)}ctx.fillStyle="#C96F66";rr(-34.4,-126,18,6,2.4);ctx.fill();ctx.fillStyle="#F8BC9C";rr(-34.4,-126,12,4.4,2);ctx.fill();
+ klab(-28,-134,.42,["#CDBDEB","#F1EAFF","#FFFFFF"]);klab(-17,-146,.27,["#CDBDEB","#F1EAFF","#FFFFFF"]);
+ // sciany
+ mur(-8,-10,37,10.5,46);
+ // drzwi: zaokraglone, z desek, na progu
+ ctx.fillStyle="#CBB9B4";ell(-7,3,17,5);ctx.fillStyle="#FFFAF0";ell(-8,1.4,16.4,4.6);
+ const dr=(w,h,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(-8-w,0);ctx.lineTo(-8-w,-h+w);ctx.arc(-8,-h+w,w,PI,0);ctx.lineTo(-8+w,0);ctx.ellipse(-8,0,w,1.8,0,0,PI);ctx.fill()};
+ dr(14,40,"#B98A84");dr(13.4,39.4,"#FFFAF0");dr(10.4,36,"#7D4C6C");dr(9.6,35.4,"#B96C78");ctx.fillStyle="#D08A8C";rr(-17,-26,4.6,26,1);ctx.fill();rr(-10.6,-34,4.4,35,1);ctx.fill();rr(-4.4,-31,3.6,31,1);ctx.fill();
+ ctx.fillStyle="#FFFAF0";circ(-8,-25,4.6);ctx.fillStyle="#FFE3A3";circ(-8,-25,3.4);ctx.fillStyle="#F2B84B";circ(-1.6,-14,1.5);
+ // okna i skrzynki z kwiatami
+ okno(-32,-30,5.4);okno(17,-30,5.4);for(const x of[-32,17]){ctx.fillStyle="#A65F64";rr(x-8,-21,16.6,5,2);ctx.fill();ctx.fillStyle="#D98A7C";rr(x-8,-21.6,15,4,2);ctx.fill();kw(x-5,-23,2.8,"#94C4F2");kw(x,-24,3,"#fff");kw(x+5,-23,2.8,"#94C4F2")}
+ // druty wbite w klebek (za kopula)
+ for(const[x0,y0,x1,y1,c,d]of[[10,-88,38,-132,"#94C4F2","#5F94D0"],[-4,-92,8,-142,"#FBE0A0","#E3AE55"]]){ozLinia("#C7A9A6",4.4,()=>{ctx.moveTo(x0+1,y0+1);ctx.lineTo(x1+1,y1+1)});ozLinia("#FFF6E8",3,()=>{ctx.moveTo(x0,y0);ctx.lineTo(x1,y1)});ctx.fillStyle=d;circ(x1+.7,y1+.8,5);ctx.fillStyle=c;circ(x1,y1,4.6);ctx.fillStyle="rgba(255,255,255,.6)";circ(x1-1.4,y1-1.6,1.6)}
+ // dach: wielki klebek z dzierganym brzegiem
+ wlocz(-8,-57,49,53,13,KOR);brzeg(-8,-55,48,13,17,3.9,"#F8BC9C");
+ // luzna nitka i klebki przy progu
+ for(const[c,w,o]of[["#C96F66",3.2,.8],["#F8BC9C",2,0]])ozLinia(c,w,()=>{ctx.moveTo(-54+o,-54);ctx.bezierCurveTo(-60+o,-34,-46+o,-22,-52+o,-6+o);ctx.bezierCurveTo(-56,3+o,-46,7+o,-38,3+o)});
+ const kl=(x,y,r,C)=>{ctx.fillStyle="rgba(58,40,130,.25)";ell(x+2,y+r*.9,r*1.1,r*.35);ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=C[1];ctx.fill();ctx.clip();for(const[a,n,o]of[[.5,7,0],[-.8,4,-.35]]){ctx.save();ctx.translate(x,y);ctx.rotate(a);for(let k=0;k<n;k++){const v=(k-(n-1)/2)*r*.3+o*r;ozLinia(C[0],r*.3,()=>{ctx.moveTo(-r,v+2);ctx.quadraticCurveTo(0,v-2,r,v+2)});ozLinia(o?C[3]:C[2],r*.19,()=>{ctx.moveTo(-r,v+2);ctx.quadraticCurveTo(0,v-2,r,v+2)})}ctx.restore()}ctx.restore()};
+ kl(-34,0,8.4,KOR);kl(34,1,7.4,["#5F94D0","#94C4F2","#BFDEFA","#E1F0FD"]);kl(45,4,5.4,LIL);
 };
-SKY_DECO.jagnie=()=>{ // oczko i jagnie
- ctx.fillStyle="#9C88C8";ell(2,3,43,14);for(let i=0;i<16;i++){const a=i/16*6.283;ctx.fillStyle=i%2?"#CFC3EE":"#E9E1FB";ell(Math.cos(a)*38,Math.sin(a)*11.5,8.4,4.8)}
- ctx.fillStyle="#A47FC4";ell(0,0,33,9.4);const G=ctx.createLinearGradient(-30,0,30,0);G.addColorStop(0,"#C3AAF0");G.addColorStop(.5,"#F6BFC4");G.addColorStop(1,"#FFD9B0");ctx.fillStyle=G;ell(0,1.2,31.5,8);
- ctx.fillStyle="rgba(255,255,255,.75)";for(const[a,b,r]of[[-14,3,3],[-9,2,3.8],[-4,3.2,3]])ell(a,b,r*1.3,r*.62);ctx.strokeStyle="#FFF6EA";ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(16,3,8,2.3,0,0,6.283);ctx.stroke();
- for(const[a,b,q]of[[5,5,1.6],[24,0,1.4],[-23,0,1.5]]){ctx.fillStyle="#fff";ctx.beginPath();for(let k=0;k<8;k++){const an=k*.785,z=k%2?q*.35:q*1.7;ctx.lineTo(a+Math.cos(an)*z,b+Math.sin(an)*z)}ctx.fill()}
- ctx.save();ctx.translate(12,-10);ctx.scale(.92,.92);mala(W.gora,0,1)();ctx.restore();kw(-36,5,3.8);kw(-30,9,3,"#F7A98C");kw(37,6,3.6);kw(41,0,2.8,"#F7A98C");
-};
-
 // ---------- wersja 2: laki, strumyk, wiecej scen, druga rodzina barw (mieta) ----------
 const ST=TP_ST.hala=JSON.parse(JSON.stringify(TP_ST.lawenda));
 const falista=(L,k,c)=>{ctx.fillStyle=c;for(const[x,y,q]of L){circ(x,y,q*k);const n=Math.max(12,Math.round(q/3.2));for(let i=0;i<n;i++){const a=i/n*6.283;circ(x+Math.cos(a)*q*k*.95,y+Math.sin(a)*q*k*.95,q*.09+2.6)}}};
@@ -143,7 +159,7 @@ const TP3={rim:[[-70,330],[-70,200],[-20,92],[10,40],[56,16],[150,14],[290,4],[4
  bed:[[[0,30,84],[60,10,62],[130,0,40],[-4,120,74],[40,180,50]],[[968,30,84],[900,10,60],[840,10,36],[980,130,66],[950,190,46]],[[-10,510,60],[70,535,50],[160,545,40],[250,550,34]],[[985,520,96],[900,530,80],[815,535,64],[740,548,40]],[[610,262,34]]],
  big:[
   // 1. altanka pasterska
-  ["krz",0,60,1.6,0],["krz",60,36,1.3,0],["krz",0,130,1.4,0],["krz",120,30,.9,1],["krz",16,176,1.1,1],["chata",86,196,1.04],["krz",12,214,1,2],["ozPiwonie",40,220,.95,0],["dzwonki",150,206,.95],["kleb",124,214,.55],
+  ["krz",0,60,1.6,0],["krz",60,36,1.3,0],["krz",0,130,1.4,0],["krz",120,30,.9,1],["krz",16,176,1.1,1],["chata",90,198,1.06],["krz",12,214,1,2],["ozPiwonie",22,222,.95,0],["dzwonki",158,212,.8],
   // gora: drzewko nad lewym garbem, tecza nad prawym
   ["krz",196,42,.7,1],["drzewko",232,72,.9],["owD",274,80,.72],["dzwonki",206,72,.75],
   ["krz",700,42,.65,2],["tecza",744,84,.98],["krz",806,40,.85,1],
