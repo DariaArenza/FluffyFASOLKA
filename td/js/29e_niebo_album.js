@@ -15,7 +15,7 @@ function tdAlbumMeet(t) {
   const A = TD_ALBUM;
   if (A.seen[t]) return;
   A.seen[t] = 1;
-  A.q.push(t);
+  if (TD_TIPS) A.q.push(t);
   try {
     localStorage.setItem("lbd_album", JSON.stringify(A.seen));
   } catch (err) {}
@@ -39,6 +39,12 @@ function tdAlbumClose() {
   TD_ALBUM.open = TD_ALBUM.back ? "all" : "";
   TD_ALBUM.back = false;
   tdSfx("tap");
+}
+// „Nie pokazuj więcej” na karcie nowego stwora = wyłączenie podpowiedzi (z powrotem: Menu)
+function tdAlbumMute() {
+  tdAlbumClose();
+  if (TD_TIPS) tdTipsSet();
+  tdMsg("Podpowiedzi wyłączone. Włączysz je w Menu", 3);
 }
 // Stwór jako obrazek w punkcie x, y; s – skala
 function tdFoeIcon(t, x, y, s) {
@@ -144,5 +150,7 @@ function tdAlbumFoe(A) {
   ctx.fillStyle = TDUI.text;
   ctx.font = TDF(600, 12);
   tdWrap(TD_FOE_TXT[t], tw).forEach((l, i) => ctx.fillText(l, tx, y + 93 + 15 * i));
-  tdBtn(x + w / 2 - 70, y + h - 46, 140, 34, A.back ? "Wróć do albumu" : "Rozumiem", tdAlbumClose, { primary: 1, fs: 14 });
+  if (A.back) return tdBtn(x + w / 2 - 70, y + h - 46, 140, 34, "Wróć do albumu", tdAlbumClose, { primary: 1, fs: 14 });
+  tdBtn(x + 18, y + h - 46, 164, 34, "Nie pokazuj więcej", tdAlbumMute, { soft: 1, fs: 13 });
+  tdBtn(x + w - 182, y + h - 46, 164, 34, "Rozumiem", tdAlbumClose, { primary: 1, fs: 14 });
 }

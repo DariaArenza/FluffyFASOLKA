@@ -29,18 +29,16 @@ function tdPauseSwitch(x, y, w, ico, label, on, fn) {
   ctx.fillStyle = "#F4EFFA";
   rr(x, y, w, 38, 13);
   ctx.fill();
-  uiIco(ico, x + 21, y + 19, 1.05, on ? TDUI.violet : "#A79DC4");
+  uiIco(ico, x + 18, y + 19, 1, on ? TDUI.violet : "#A79DC4");
   ctx.fillStyle = TDUI.text;
-  ctx.font = TDF(800, 13);
+  ctx.font = TDF(800, 11.5);
   ctx.textAlign = "left";
-  ctx.textBaseline = "middle";
-  ctx.fillText(label, x + 38, y + 19.5);
-  ctx.textBaseline = "alphabetic";
+  label.forEach((l, i) => ctx.fillText(l, x + 34, y + 23 + (i - (label.length - 1) / 2) * 13, w - 78));
   ctx.fillStyle = on ? TDUI.acc : "#C9C1DB";
-  rr(x + w - 48, y + 9, 38, 20, 10);
+  rr(x + w - 43, y + 10, 34, 18, 9);
   ctx.fill();
   ctx.fillStyle = "#fff";
-  circ(x + w - (on ? 20 : 38), y + 19, 7.5);
+  circ(x + w - (on ? 18 : 34), y + 19, 6.8);
   TDui.push({ x, y, w, h: 38, fn });
 }
 // Głośność: ikonka wycisza i włącza, suwak ustawia (przeciąganie – VOL_DRAG, pointermove w 99_start.js)
@@ -120,7 +118,8 @@ function tdPauseDraw() {
   tdVolRow(ix, cy, half, "mus", "Muzyka", musOff);
   tdVolRow(ix + half + 8, cy, half, "sfx", "Dźwięki", sfxOff);
   cy += 52;
-  tdPauseSwitch(ix, cy, w - 32, "auto", `Fale ruszają same po ${TD_AUTO_S} s`, TD_AUTO, tdAutoSet);
+  tdPauseSwitch(ix, cy, half, "bulb", ["Podpowiedzi", "w grze"], TD_TIPS, tdTipsSet);
+  tdPauseSwitch(ix + half + 8, cy, half, "auto", ["Fale ruszają", `same po ${TD_AUTO_S} s`], TD_AUTO, tdAutoSet);
   cy += 48;
   const third = (w - 48) / 3;
   tdBtn(ix, cy, third, 34, "Zasady", tdRulesOpen, { soft: 1, ico: "book", fs: 13 });

@@ -259,6 +259,14 @@ const UI_ICO = {
       ctx.stroke();
     }
   },
+  bulb() {
+    // żarówka: podpowiedzi
+    circ(0, -2.6, 6);
+    rr(-3, 1, 6, 4, 1);
+    ctx.fill();
+    rr(-3, 6.2, 6, 2.6, 1.3);
+    ctx.fill();
+  },
   auto() {
     // dwie strzałki goniące się w kółko
     ctx.lineWidth = 2.3;

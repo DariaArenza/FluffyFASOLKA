@@ -40,7 +40,7 @@ const TD_MAPA1N = Object.assign({}, TD_LEVELS[0], {
   id: "laka1",
   name: "Wietrzna łąka",
   thumb: [196, 420, 236], // wycinek mapy na karcie wyboru: wiatrak i tulipany [środek x, y, bok]
-  hpMul: 1.55, // 1,75 przed Balonikami i Zającami; symulacja 24.12.2026: przeciętny gracz wygrywa każdą obroną z wieżami strzelającymi, początkujący zwykle też
+  hpMul: 1.8, // 1,55 przed większym zasięgiem wież (0.9.45), 1,75 przed Balonikami i Zającami; symulacja 24.12.2026: przeciętny gracz wygrywa każdą obroną z wieżami strzelającymi, początkujący zwykle też
   // Ten sam przebieg co w starej mapie: wejście z lewej, zawijas, wodospad, wiatr, gęsta chmura, drugi zawijas, baza po prawej.
   A: tpWygnij(skyPath([[30, 280], [130, 280, ""], [130, 88, ""], [230, 88, ""], ["loop", 44, 46, -1, ""], [830, 88, ""], [830, 205, "b"], [830, 240, ""], [780, 240, ""], [610, 240, "+"], [560, 240, ""], [450, 240, "-"], [400, 240, ""], [400, 468, ""], [520, 468, ""], ["loop", 44, 46, 1, ""], [700, 468, ""], [700, 392, ""], [880, 392, ""]])),
   gate: [30, 280],
