@@ -1,5 +1,5 @@
 // Fasolka – działanie offline. Zmień numer wersji przy każdej aktualizacji gry.
-const VERSION = 'fasolka-2.34.58';
+const VERSION = 'fasolka-2.34.59';
 const FILES = [
   './',
   './index.html',

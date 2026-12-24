@@ -294,7 +294,12 @@ Mapa 1 (`24b`): trasa ok. 2830 px (wcześniej 2250) – balans fal do sprawdzeni
          - Melodia `song: 3` („Skaczące krople”), `przeloty: ["ptaki", "cien", "owieczka"]`. Owieczka bez zmian w rysunku; próba z jednym przezroczystym obrazkiem wyszła gorzej (za blada).
          - Test w kodzie: fale 1–60 map 1 i 2 identyczne jak w 0.9.58; na mapie 3 mgiełka leczy, iskierka wraca, lecą wszystkie trzy przeloty.
          - Zdrowie wstępnie `hpMul: 1.6` (tylko żeby dało się grać). Symulacja, 4 losowania, obrona gk / mieszana: przy 2,0 – 0% u wszystkich; 1,6 – początkujący 0 / 0, przeciętny 100 / 75, dobry 100 / 100; 1,3 – początkujący 100 / 75, reszta 100. Punkt wyjścia do kroku 6.
-       - **Plan dodania mapy 3 do gry (kolejność):** (1)–(4) – gotowe; (5) Zasady gry; (6) balans symulacją – trudniejsza od mapy 2, ale do wygrania; (7) karta wyboru i otwieranie po wygraniu mapy 2, potem scalenie.
+       - **✅ Mapa 3, krok 5 – Zasady gry (lbd-0.9.60, 24.12.2026):**
+         - Nowa strona „Wełniana Dolina” w `TD_RULES_PAGES` (28i), po stronie „Droga”: senne kafelki, wieże, które nic nie tracą, dywanik i kubraczek. Liczby ze stałych `TD_SEN`, `TD_KUB`, `TD_KUB_BOSS` (`tdPct`), więc po zmianie balansu poprawią się same. Ikonka w `rows` może być teraz funkcją `(x, y)`, która ją rysuje.
+         - Strona jest widoczna tylko wtedy, gdy mapa 3 jest w `TD_LEVELS` – teraz pod `?mapa3`, a po kroku 7 pokaże się sama wszystkim (propozycja, do potwierdzenia przez użytkowniczkę).
+         - Ślimak i Iskierki: w Zasadach „pokonana wraca” zamiast mylącego „trafiona”; w albumie i Dokładnych danych (wspólny tekst `TD_FOE_TXT`, 29c) dopisane, że mgiełka nie leczy bossów ani ślimaków, a monety za iskierki są dopiero za parę; w danych także, po ilu sekundach mgiełka znika i że iskierka wraca, dopóki leci siostra.
+         - Test w kodzie (4 rozmiary okna): teksty mieszczą się w okienkach. Stara strona „Cel gry” jest pełna (ostatnia linijka sięga 4 px w pas przycisków) – nic do niej nie dopisywać.
+       - **Plan dodania mapy 3 do gry (kolejność):** (1)–(5) – gotowe; (6) balans symulacją – trudniejsza od mapy 2, ale do wygrania; (7) karta wyboru i otwieranie po wygraniu mapy 2, potem scalenie.
        - Do decyzji: propozycja biomu z pięciu wysp (łąka, dmuchawce, owieczki, burza, pałac), boss mapy. Potem: balans symulacją, wejście do gry.
    **Tło mapy 2:** zrobione w kodzie (28n). Zapasowo, gdyby miało być z ChatGPT: prompt w `docs/ref_podniebne/prompt_tlo_mapy2.txt` (jako wzory dołączyć `td/img/tlo_niebo.webp` i `mapa2_podglad.png`; niebo lawendowo-brzoskwiniowe, bez różu, żeby nie zlewało się z trawą). Docelowo plik `td/img/tlo_zachod.webp`.
 

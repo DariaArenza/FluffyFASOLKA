@@ -3,7 +3,9 @@
 // Otwarta książeczka zatrzymuje grę (updateTD w 25b) i przejmuje dotyk (zeruje TDui, więc przyciski pod nią nie działają).
 // Strzałki ←/→ zmieniają stronę, Escape zamyka (tdKey w 27).
 const TD_RULES = { open: false, p: 0 };
-// Strony: t – tytuł, rows – linijki [ikonka, tekst]; ikonka to znak albo id wieży (wtedy rysujemy wieżę)
+// Strony: t – tytuł, rows – linijki [ikonka, tekst]; ikonka to znak albo funkcja (x, y), która ją rysuje.
+// Strona o mapie 3 pokazuje się sama, gdy mapa jest w grze (TD_LEVELS) – teraz tylko pod ?mapa3. Liczby biorą się ze stałych z 24.
+const tdPct = (f) => Math.round(100 * f) + "%";
 const TD_RULES_PAGES = [
   {
     t: "Cel gry",
@@ -55,8 +57,8 @@ const TD_RULES_PAGES = [
     foes: {
       par: "Parasolem przyjmuje pierwsze ciosy za stwory, które idą za nim.",
       duch: "Co chwilę osłania się mgłą – wtedy dostaje mniej obrażeń.",
-      sli: "Zostawia mgiełkę, w której inne stwory się leczą.",
-      isk: "Lecą parą. Trafiona wraca, dopóki lata jej siostra.",
+      sli: "Zostawia mgiełkę, która leczy inne stwory. Pokonaj go najpierw.",
+      isk: "Lecą parą. Pokonana wraca, dopóki lata jej siostra.",
       kro: "Boss mapy 2: z jej nasionek wyrastają siewki.",
       boss: "Boss mapy 1: ma pancerz, a jego grzmot na chwilę ogłusza wieże.",
     },
@@ -71,6 +73,19 @@ const TD_RULES_PAGES = [
       ["◎", "Wieże sięgają tylko w swoim zasięgu – stawiaj je tam, gdzie droga zawraca i przechodzi blisko."],
     ],
   },
+  ...(TD_LEVELS.includes(TD_MAPA3)
+    ? [
+        {
+          t: TD_MAPA3.name,
+          rows: [
+            [(x, y) => weZzz(x - 9, y + 8, 0, 0.9), `Senne kafelki usypiają wieże: na kręgu „z z z” wieża strzela o ${tdPct(TD_SEN)} wolniej.`],
+            ["✿", "Wiatraczek i altana nie strzelają, więc na sennym kręgu nic nie tracą."],
+            [(x, y) => tdRulesKub("chm", x, y), `Dywanik z włóczki przed bazą: stwór dostaje kubraczek, który pochłania obrażenia równe ${tdPct(TD_KUB)} jego zdrowia (u bossa ${tdPct(TD_KUB_BOSS)}).`],
+            ["1×", "Każdy stwór dostaje kubraczek tylko raz. Zwisająca nitka znaczy, że zostało go mniej niż połowa."],
+          ],
+        },
+      ]
+    : []),
   {
     t: "Monety i życia",
     rows: [
@@ -80,6 +95,14 @@ const TD_RULES_PAGES = [
     ],
   },
 ];
+// Stwór w kubraczku z dywanika jako ikonka (30g)
+function tdRulesKub(t, x, y) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(0.8, 0.8);
+  tdEnemy({ t, x: 0, y: 0, off: 0, dir: 1, ph: 0, k: "", hp: 1, max: 1, slow: 0, hit: 0, icon: 1, kub: 1, kubS: 1, kubM: 1 });
+  ctx.restore();
+}
 function tdRulesOpen() {
   TD_RULES.open = true;
   TD_RULES.p = 0;
@@ -191,10 +214,13 @@ function tdRulesDraw() {
       const lines = tdWrap(txt, tw);
       ctx.fillStyle = "#EFE8FA";
       circ(x + 32, cy + 4, 14);
-      ctx.fillStyle = TDUI.violet;
-      ctx.font = TDF(900, ico.length > 2 ? 9 : 13);
-      ctx.textAlign = "center";
-      ctx.fillText(ico, x + 32, cy + 8.5);
+      if (typeof ico === "function") ico(x + 32, cy + 4);
+      else {
+        ctx.fillStyle = TDUI.violet;
+        ctx.font = TDF(900, ico.length > 2 ? 9 : 13);
+        ctx.textAlign = "center";
+        ctx.fillText(ico, x + 32, cy + 8.5);
+      }
       ctx.textAlign = "left";
       ctx.fillStyle = TDUI.text;
       ctx.font = TDF(600, 11.5);
