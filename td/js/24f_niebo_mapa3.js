@@ -16,13 +16,13 @@ const TP_M3 = {
   ],
   // ciemniejsze łączki: każda pod jedną sceną, żeby jej części trzymały się razem
   laki: [
-    [[40, 172, 76], [104, 172, 58], [0, 120, 80]], // domek
+    [[40, 206, 76], [104, 206, 58], [0, 150, 84]], // domek
     [[236, 44, 46], [186, 56, 34], [284, 56, 28]], // owczarnia
     [[764, 52, 46], [806, 40, 40], [722, 50, 28]], // kremowe drzewko
     [[900, 150, 72], [950, 110, 70], [846, 170, 44], [960, 190, 50], [806, 196, 26]], // owce przy oczku
     [[950, 314, 36], [920, 320, 20]], // krzewy przy prawym brzegu
     [[890, 500, 92], [960, 440, 80], [810, 490, 52], [960, 372, 40]], // wielka owca
-    [[24, 342, 42], [70, 356, 30], [0, 370, 40]], // wodopój
+    [[24, 342, 42], [70, 356, 30], [0, 370, 40]], // pasąca się owca
     [[238, 394, 24], [264, 399, 17], [214, 399, 16]], // śpiąca owieczka
     [[20, 520, 60], [80, 530, 46], [140, 536, 30]], // lewy dolny róg
     [[300, 520, 46], [366, 524, 40], [430, 530, 30], [244, 530, 32]], // kwiaty za płotkiem
@@ -31,7 +31,7 @@ const TP_M3 = {
   // [rodzaj, x, y, skala, wariant, , "r" = rysuje warstwa ruchoma]; w scenie od tyłu do przodu
   big: [
     // 1. lewa góra: Domek z wełny
-    ["krz", 0, 60, 1.6, 0], ["krz", 60, 36, 1.3, 0], ["krz", 0, 130, 1.4, 0], ["krzL", 124, 32, 0.9, 0], ["krz", 16, 160, 1.1, 1], ["chata", 90, 180, 1.06], ["krzL", 2, 200, 0.72, 1], ["pomp", 24, 208, 0.95, 0], ["dzwonki", 152, 192, 0.8],
+    ["krz", 0, 60, 1.6, 0], ["krz", 60, 36, 1.3, 0], ["krz", 0, 140, 1.5, 0], ["krzL", 124, 32, 0.9, 0], ["krz", 14, 192, 1.1, 1], ["chata", 90, 214, 1.06], ["krzL", 2, 234, 0.72, 1], ["pomp", 24, 242, 0.95, 0], ["dzwonki", 152, 226, 0.8],
     // 2. góra, po obu stronach środkowego garbu drogi: owczarnia i kremowe drzewko
     ["krzL", 178, 48, 0.72, 2], ["krz", 292, 38, 0.8, 1], ["owczarnia", 238, 78, 0.84], ["dzwonki", 298, 82, 0.62],
     ["krz", 812, 38, 1, 1], ["drzewkoB", 762, 80, 0.98], ["krzJ", 722, 66, 0.66, 1], ["dzwonki", 796, 82, 0.75],
@@ -43,8 +43,8 @@ const TP_M3 = {
     ["krz", 976, 312, 1.1, 0], ["krzL", 944, 322, 0.62, 1], ["dzwonki", 918, 324, 0.7],
     // 5. prawy dół: wielka śpiąca owca – bohaterka mapy
     ["krz", 966, 392, 1.4, 0], ["krz", 962, 460, 1.5, 1], ["owca", 866, 506, 1.08], ["dzwonki", 748, 530, 0.7, 0, , "r"], ["krzL", 780, 536, 0.7, 2, , "r"], ["pomp", 926, 533, 1.1, 2, , "r"],
-    // 6. lewa strona: wodopój z kładką
-    ["kladka", 42, 302, 0.9], ["krz", 2, 350, 0.8, 1], ["owPas", 48, 356, 0.92], ["dzwonki", 14, 378, 0.85],
+    // 6. lewa strona: pasąca się owca
+    ["krz", 2, 350, 0.8, 1], ["owPas", 48, 356, 0.92], ["dzwonki", 14, 378, 0.85],
     // 7. środek: jedna śpiąca owieczka, echo bohaterki
     ["owD", 236, 400, 0.95], ["dzwonki", 268, 403, 0.6],
     // 8. dolny brzeg: niska rama – róg, kwiaty za płotkiem, grzybki
@@ -54,7 +54,7 @@ const TP_M3 = {
     // latarnie: para przy bramie (druga stoi w lewym dolnym rogu, pod drogą) i para po bokach bazy z myszką
     ["latarnia", 92, 410, 0.98], ["latarnia", 430, 278, 0.9], ["latarnia", 578, 281, 0.9],
   ],
-  small: [[446, 44, 9, 1], [640, 262, 7, 1], [506, 404, 7, 1], [474, 520, 9, 1], [818, 352, 9, 1], [318, 262, 7, 1]],
+  small: [[446, 44, 9, 1], [128, 292, 8, 1], [640, 262, 7, 1], [506, 404, 7, 1], [474, 520, 9, 1], [818, 352, 9, 1], [318, 262, 7, 1]],
   stones: [[214, 512, 0.8]],
 };
 // Trasa: brama z lewej na dole → wiatr „+” → zawijas → pionowo w górę przez gęstą chmurę „-” → trzy garby jak obłok → prosto w dół → dywanik → baza w środku mapy

@@ -1,5 +1,5 @@
-// 30c_welna_droga.js — Little Bean Defense, mapa 3 „Wełniana Dolina”: ziemia ze strumykiem i źródełkiem oraz nowe odcinki drogi (senne kafelki, dywanik z włóczki).
-// Podłączone przez TP_WLASNE.hala (28q): ziemia, droga, źródełko (w miejscu „kaskada”), woda (ruch wody – 30d).
+// 30c_welna_droga.js — Little Bean Defense, mapa 3 „Wełniana Dolina”: ziemia i nowe odcinki drogi (senne kafelki, dywanik z włóczki).
+// Podłączone przez TP_WLASNE.hala (28q): ziemia, droga (kaskada i woda są puste – ta mapa nie ma wodospadu ani strumyka).
 TP_ST.hala = TP_ST.lawenda; // barwy ziemi, roślin i kręgów: lawenda z 28q
 const weLaka = (L, k, c) => {
   ctx.fillStyle = c;
@@ -12,24 +12,7 @@ const weLaka = (L, k, c) => {
     }
   }
 };
-// strumyk: warstwy [szerokość, barwa, przesunięcie w dół] – brzeg, ciemna krawędź wody, woda, jasny nurt
-const WE_STRUMYK = [
-  [31, "#907DCF", 1],
-  [25, "#3C95CC", 0],
-  [21, "#69C6EA", 1.5],
-  [9, "#A2E1F5", 2.5],
-];
-function weStrumyk(w, c, o) {
-  ctx.strokeStyle = c;
-  ctx.lineWidth = w;
-  ctx.lineCap = "butt";
-  ctx.beginPath();
-  ctx.moveTo(146, 266 + o);
-  ctx.bezierCurveTo(100, 262 + o, 96, 300 + o, 56, 298 + o);
-  ctx.bezierCurveTo(20, 296 + o, 10, 316 + o, -90, 312 + o);
-  ctx.stroke();
-}
-// ziemia: blade zawijasy, ciemniejsze łączki pod scenami i strumyk (po tpGround, 28r)
+// ziemia: blade zawijasy, ciemniejsze łączki pod scenami (po tpGround, 28r)
 function weZiemia() {
   ctx.save();
   tpRim(0, 0);
@@ -57,67 +40,7 @@ function weZiemia() {
   tpRim(0, 0);
   ctx.stroke();
   ctx.lineCap = "butt";
-  // strumyk ze źródełka do brzegu
-  for (const q of WE_STRUMYK) weStrumyk(...q);
-  for (const [x, y, w, h] of [
-    [64, 315, 7, 4.6],
-    [40, 283, 7, 4.6],
-    [22, 316, 5, 3.4],
-    [52, 281, 4, 3],
-  ])
-    dmPebble(x, y, w, h);
   ctx.restore();
-}
-// Źródełko przy drodze: okrągłe oczko, z którego wypływa strumyk (dawniej była tu kaskada; usunięta 24.12.2026, bo wodospad mają już mapy 1 i 2).
-// Oczko i początek strumyka rysowane razem, barwa po barwie – dzięki temu brzeg jednego nie przecina wody drugiego.
-const WE_ZRODLO = [132, 262];
-function weZrodlo() {
-  const [px, py] = WE_ZRODLO;
-  [
-    [31, 21.5, 1],
-    [25, 16, 0],
-    [23, 13.6, 1.6],
-  ].forEach(([rx, ry, o], i) => {
-    ctx.fillStyle = WE_STRUMYK[i][1];
-    ell(px, py + o, rx, ry);
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(70, 200, 100, 150); // tylko okolica połączenia; dalszy strumyk jest w weZiemia
-    ctx.clip();
-    weStrumyk(...WE_STRUMYK[i]);
-    ctx.restore();
-  });
-  // jasny nurt: zaczyna się zaokrągloną plamą w oczku i wpływa w strumyk
-  ctx.save();
-  ctx.beginPath();
-  ctx.rect(70, 200, 66, 150);
-  ctx.clip();
-  weStrumyk(...WE_STRUMYK[3]);
-  ctx.restore();
-  ctx.fillStyle = WE_STRUMYK[3][1];
-  ell(px + 4, py + 6.1, 11, 4.6);
-  // kamyki na brzegu, z jednej strony większe
-  for (const [a, b, q] of [
-    [-20, -16, 5],
-    [-7, -19, 4.2],
-    [27, -7, 5.4],
-    [30, 4, 4],
-    [20, 16, 6],
-    [-28, 18, 6],
-    [-42, 4, 5],
-  ])
-    dmPebble(px + a, py + b, q, q * 0.78);
-  // liście wodne, jeden z kwiatkiem
-  for (const [x, y, q, k] of [
-    [px + 10, py - 5, 6, 1],
-    [px - 6, py - 6, 4.2, 0],
-  ]) {
-    ctx.fillStyle = "#6A5CB8";
-    ell(x, y + 1, q, q * 0.62);
-    ctx.fillStyle = "#9A8ADB";
-    ell(x, y, q * 0.9, q * 0.55);
-    if (k) weKwiat(x + 1, y - 2, 3.2);
-  }
 }
 const WE_SEN = { fuga: "#5A5BB0", d: "#6C6DC2", c: ["#8F92DE", "#9DA1E8", "#8388D4", "#979AE3"] };
 const weGwiazdka = (x, y, r, c) => {

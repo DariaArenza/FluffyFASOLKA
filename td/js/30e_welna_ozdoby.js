@@ -1,40 +1,6 @@
 // 30e_welna_ozdoby.js — Little Bean Defense, mapa 3 „Wełniana Dolina”: mniejsze ozdoby (SKY_DECO): kładka, grzybki, drzewka z loczków, dzwonki,
 // latarnia na lasce, płotek z włóczki, kwiaty-pompony, krzewy z loczków i z jagódkami. Każda rysuje wokół (0,0) = środek podstawy. Ustawienie – TP_M3 (24f).
 // kładka nad strumykiem
-SKY_DECO.kladka = () => {
-  ctx.fillStyle = "rgba(58,40,130,.28)";
-  ell(5, 3, 14, 22);
-  for (let i = 0; i < 9; i++) {
-    const y = -21 + i * 5,
-      b = -5 * Math.sin(((i + 0.5) / 9) * Math.PI);
-    ctx.fillStyle = "#A9786A";
-    rr(-13, y + b + 1.6, 26, 5, 1.6);
-    ctx.fill();
-    ctx.fillStyle = i % 2 ? "#F0C79B" : "#F8D8B4";
-    rr(-13, y + b, 26, 4.4, 1.6);
-    ctx.fill();
-  }
-  for (const m of [-1, 1]) {
-    for (const [c, w, d] of [
-      ["#BFAEB2", 3.4, 1],
-      ["#FFFAF0", 2.4, 0],
-    ])
-      ozLinia(c, w, () => {
-        ctx.moveTo(m * 13 + d, -31);
-        ctx.quadraticCurveTo(m * 13 + d, -40, m * 13 + d, -24);
-        ctx.moveTo(m * 13 + d, -30);
-        ctx.quadraticCurveTo(m * 14 + d, -18, m * 13 + d, 9);
-      });
-    for (const y of [-21, 20]) {
-      ctx.fillStyle = "#BFAEB2";
-      rr(m * 13 - 1.6, y - 12, 4.6, 14, 2);
-      ctx.fill();
-      ctx.fillStyle = "#FFFAF0";
-      rr(m * 13 - 2.2, y - 12, 3.6, 14, 1.8);
-      ctx.fill();
-    }
-  }
-};
 const weGrzyb = (x, y, s, C) => {
   ctx.save();
   ctx.translate(x, y);
@@ -365,5 +331,5 @@ SKY_DECO.krzJ = (v) => {
   }
 };
 // wielkość dodatkowego cienia (28r); 0.01 = ozdoba ma własny
-Object.assign(DM_SH, { chata: 44, kladka: 0.01, grzybki: 0.01, drzewko: 20, drzewkoB: 20, dzwonki: 9, latarnia: 9, plotW: 0.01, pomp: 0.01, krzL: 0.01, krzJ: 0.01 });
+Object.assign(DM_SH, { chata: 44, grzybki: 0.01, drzewko: 20, drzewkoB: 20, dzwonki: 9, latarnia: 9, plotW: 0.01, pomp: 0.01, krzL: 0.01, krzJ: 0.01 });
 Object.assign(DM_SH, { owca: 0.01, owA: 0.01, owB: 0.01, owC: 0.01, owD: 0.01, owE: 0.01, owL: 0.01, owR: 0.01, owPas: 0.01, oczko: 0.01 });
