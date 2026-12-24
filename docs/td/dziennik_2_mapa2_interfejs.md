@@ -147,7 +147,7 @@ Kolejność: najpierw działanie zwrotnicy i symulacja (wygląd tymczasowy), pot
 - **Fale 21–100** (`33_fale100.js`): mroczne stwory po kolei od 21. do 42. fali, nowe: Kometka 36, Tęczowy żółw 46, Księżycowa ćma 56, Meteorowy żuk 66, mroczni bossowie od 50., Nocny Smok (trzy etapy) w setnej. Pierwsze pokonanie setnej fali na mapie daje 3 gwiazdki do Ulepszeń. Po niej gra trwa bez końca. Przy przejściu z 20. do 21. fali życia wracają do pełna. Zapisy testerów działają dalej.
 - **Poziomy 5–7** (po 20. fali, tylko mistrzowie i wieże połączone): 400 monet + 1◆, 800 + 2◆, 1500 + 3◆; połączone ×1,5. Po 20. fali 2◆ za falę, co piątą 4◆ – inaczej brakowało diamentów, a monety leżały.
 - **Ulepszenia za gwiazdki** (`33d_gwiazdki.js`): sześć po dwa poziomy (1 i 2 gwiazdki, razem 18); można oddać i wybrać inaczej. Ułatwiają też fale 1–20.
-- **Balans** (`TD_FAR_HP` 0,03 i 0,0007; po 3 losowania, bot łączy wieże, bez Ulepszeń za gwiazdki). Ile razy bot pokonał setną falę; w nawiasie średnia fala porażki:
+- **Balans** (`TD_FAR_HP` 0,03 i 0,0007; po 3 losowania, bot łączy wieże, bez Ulepszeń za gwiazdki). Ile razy bot pokonał setną falę; w nawiasie średnia fala porażki; mix – mieszana obrona, sup – z altaną i wiatraczkami; 1 – gracz przeciętny, 2 – dobry:
 
 | Mapa | mix1 | mix2 | sup1 | sup2 |
 |---|---|---|---|---|
