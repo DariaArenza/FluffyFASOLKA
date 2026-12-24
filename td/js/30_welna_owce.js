@@ -217,28 +217,33 @@ function weOlbrzymLaka() {
     [31, -99, 7],
   ])
     circ(x, y, r);
-  for (const [x, h, c, a] of [
-    [-8, 24, "#F7B48F", -0.16],
-    [6, 33, "#FFF3E2", -0.04],
-    [20, 38, "#F7B48F", 0.05],
-    [33, 26, "#FFF3E2", 0.2],
+  // trzy tulipany w barwach, których nie ma wełna ani ziemia – inaczej zlewają się z owcą
+  const KO = ["#C9554F", "#EE7F6C", "#FFA88F"],
+    BL = ["#3F7FC4", "#6FB2EE", "#B4DBFB"];
+  for (const [x, h, [c0, c1, c2], a] of [
+    [-6, 25, KO, -0.2],
+    [13, 36, BL, 0],
+    [32, 25, KO, 0.2],
   ]) {
     dmIn(x, -102, 1, a, () => {
-      ctx.strokeStyle = "#6C62B4";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(0, 4);
-      ctx.lineTo(0, -h + 8);
-      ctx.stroke();
-      ctx.fillStyle = "#7E6DCB";
-      ell(4, -h * 0.35, 5.5, 1.9, -0.7);
-      ctx.fillStyle = c === "#F7B48F" ? "#E08F74" : "#E3CDB8";
-      ell(0, -h + 3, 6.4, 8);
-      ctx.fillStyle = c;
-      ell(-2.6, -h + 3, 4, 7.6, -0.12);
-      ell(2.8, -h + 3.4, 3.4, 7, 0.14);
-      ctx.fillStyle = "rgba(255,255,255,.45)";
-      ell(-3, -h + 1.4, 1.5, 4.6, -0.1);
+      ozLinia("#4B4196", 2.6, () => {
+        ctx.moveTo(0, 4);
+        ctx.lineTo(0, -h + 8);
+      });
+      ctx.fillStyle = "#4B4196";
+      ell(4.6, -h * 0.3, 6.4, 2.3, -0.75);
+      ctx.fillStyle = "#6658B4";
+      ell(-4.4, -h * 0.22, 5.8, 2.1, 0.75);
+      // kielich: ciemny środek z trzema ząbkami, dwa boczne płatki i jaśniejszy przedni
+      ctx.fillStyle = c0;
+      ell(0, -h + 2, 5, 9.4);
+      ctx.fillStyle = c1;
+      ell(-4, -h + 3, 4, 8.6, -0.16);
+      ell(4, -h + 3, 4, 8.6, 0.16);
+      ctx.fillStyle = c2;
+      ell(0, -h + 5, 4.2, 6.8);
+      ctx.fillStyle = "rgba(255,255,255,.5)";
+      ell(-4.8, -h + 1, 1.2, 4, -0.14);
     });
   }
   for (const [x, y, r] of [

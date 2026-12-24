@@ -43,7 +43,7 @@ const TP_M3 = {
     // 4. prawa strona: spokojnie – tylko krzewy przy brzegu, żeby oczko i wielka owca miały wokół siebie miejsce
     ["krz", 976, 312, 1.1, 0], ["krzL", 944, 322, 0.62, 1], ["dzwonki", 918, 324, 0.7],
     // 5. prawy dół: wielka śpiąca owca – bohaterka mapy
-    ["krz", 966, 392, 1.4, 0], ["krz", 962, 460, 1.5, 1], ["owca", 866, 506, 1.08], ["dzwonki", 748, 530, 0.7, 0, , "r"], ["krzL", 780, 536, 0.7, 2, , "r"], ["pomp", 926, 533, 1.1, 2, , "r"],
+    ["krz", 986, 388, 1.4, 0], ["krz", 962, 460, 1.5, 1], ["owca", 866, 506, 1.08], ["dzwonki", 748, 530, 0.7, 0, , "r"], ["krzL", 780, 536, 0.7, 2, , "r"], ["pomp", 926, 533, 1.1, 2, , "r"],
     // 6. lewa strona: owieczka podkradła kłębek, nitka prowadzi do domku
     ["klebek", 60, 306, 1], ["owPas", 108, 306, 0.95], ["krz", 2, 350, 0.8, 1], ["dzwonki", 14, 378, 0.85],
     // 7. środek: jedna śpiąca owieczka, echo bohaterki

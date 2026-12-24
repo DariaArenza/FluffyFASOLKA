@@ -98,6 +98,8 @@ Budynek musi wyglądać na budynek (drzwi wyższe od stwora), kwiat na kwiat. Oz
 - **Kolor kręgów jest zarezerwowany:** żadna ozdoba stojąca na trawie go nie ma, także w cieniach białych kwiatów (mapy 1 i 2 – fioletowe; na lawendzie byłyby różowe).
 - Żółty tylko w drobnych środkach kwiatów, gałkach i strzałce zwrotnicy.
 
+- **Drobna ozdoba ma inne barwy niż to, na czym stoi** (24.12.2026, użytkowniczka: „tulipany na grzbiecie owcy się zlewają”): kwiaty nie powtarzają kolorów budowli czy zwierzęcia pod nimi, a łodyżki są wyraźnie ciemniejsze od ziemi i krzewów. Lepiej trzy większe niż cztery małe.
+
 ## 8. Droga mówi, co się dzieje (`TP_KOST`, 28t)
 Zwykła – kremowe kamienie; wiatr – błękitne płyty z zawijasami; gęsta chmura – białe kamienie z kłębami po bokach; skrzyżowanie i złączenie – różowa mozaika; zwrotnica – lila placyk; brama – lila; baza – lodowa; wodospad – kaskada trzech stopni z rozlewiskiem. Zmianę zaczyna i kończy próg z małych kamieni.
 
