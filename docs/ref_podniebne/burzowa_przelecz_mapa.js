@@ -195,10 +195,30 @@ function buDal() {
   }
   ctx.restore();
 }
+// burzowe światło: chłodny cień chmur od góry i w dolnych rogach, środek zostaje jasny
+function buCien() {
+  const g = ctx.createLinearGradient(0, 10, 0, 190); g.addColorStop(0, "rgba(44,52,132,0)"); g.addColorStop(0.14, "rgba(44,52,132,.3)"); g.addColorStop(1, "rgba(44,52,132,0)"); ctx.fillStyle = g; ctx.fillRect(-60, 10, 1080, 180);
+  for (const [x, y, q, a] of [[0, 540, 250, 0.3], [960, 540, 230, 0.3], [480, 590, 230, 0.2]]) { const k = ctx.createRadialGradient(x, y, 10, x, y, q); k.addColorStop(0, `rgba(44,52,132,${a})`); k.addColorStop(1, "rgba(44,52,132,0)"); ctx.fillStyle = k; ctx.fillRect(-60, y - q, 1080, 2 * q); }
+}
+// snop światła latarni: szeroki i miękki, w stronę przełęczy
+function buSnop() {
+  for (const [a, b, al] of [[-34, 62, 0.3], [-14, 40, 0.34]]) { const g = ctx.createLinearGradient(880, 0, 560, 0); g.addColorStop(0, `rgba(255,236,170,${al * 1.7})`); g.addColorStop(0.45, `rgba(255,236,170,${al * 0.7})`); g.addColorStop(1, "rgba(255,236,170,0)"); dmPoly([[876, 74], [560, a], [560, b], [876, 88]], g); }
+}
+// liście gnane wiatrem nad trawą (tylko tam, gdzie wolno: poza drogą i kręgami)
+function buLiscie() { for (const [x, y, a] of [[572, 24, 0.2], [642, 40, -0.3], [536, 160, 0.4], [560, 176, -0.2], [606, 160, 0.2], [668, 178, -0.4], [735, 262, 0.3], [474, 330, -0.2], [500, 346, 0.4], [540, 366, 0.1], [330, 420, 0.3], [352, 402, -0.3], [300, 230, 0.2], [860, 350, 0.3], [884, 330, -0.2], [640, 372, 0.2], [664, 362, -0.3], [470, 400, 0.2], [520, 384, -0.3], [430, 506, 0.3], [470, 514, -0.2], [640, 512, 0.2]]) { if (!tpFree(x, y) || !tpFree(x, y - 9) || !tpFree(x, y + 9)) continue; ctx.fillStyle = TS.sh; ell(x + 1.5, y + 4, 3.6, 1.3, a); ctx.fillStyle = TS.fol[1][1]; ell(x, y, 4.2, 1.9, a); ctx.fillStyle = TS.fol[2][2]; ell(x - 0.4, y - 0.6, 3.2, 0.9, a); } }
+// pędy zwisające z dolnego brzegu mapy przed chmurami
+function buZwis() {
+  for (const [x, y, l, m] of [[-26, -2, 20, -1], [-15, 1, 31, 1], [-3, 0, 24, -1], [9, 1, 36, 1], [20, 0, 22, -1], [30, -1, 15, 1]]) {
+    const X = (u) => x + m * 3.4 * Math.sin(u * 4), Y = (u) => y + l * u; ozLinia(TS.fol[0][1], 1.6, () => { ctx.moveTo(X(0), Y(0)); for (let u = 0.2; u <= 1.01; u += 0.2) ctx.lineTo(X(u), Y(u)); });
+    for (let i = 0, n = Math.round(l / 4.4); i <= n; i++) { const u = i / n, k = i % 2 ? 1 : -1, q = 3.9 - 1.5 * u; ctx.fillStyle = TS.fol[1][i % 3 ? 1 : 2]; ell(X(u) + k * 2.7, Y(u) + 1, q, q * 0.56, k * 0.6); ctx.fillStyle = TS.fol[2][1]; ell(X(u) + k * 2.9, Y(u) + 0.3, q * 0.6, q * 0.24, k * 0.6); }
+  }
+}
 const BU_GORY = [
-  () => { buDal(); ctx.fillStyle = TS.sh; ctx.beginPath(); ctx.ellipse(136, 124, 80, 8, -0.04, 0, 7); ctx.fill(); ell(24, 205, 52, 8); buBrylaRys(0); for (const a of [[196, 128, 7], [209, 122, 4.6]]) buKamien(...a); },
-  () => { ctx.fillStyle = TS.sh; ctx.beginPath(); ctx.ellipse(760, 90, 50, 5, 0.1, 0, 7); ctx.fill(); ctx.beginPath(); ctx.ellipse(906, 240, 92, 20, 0.05, 0, 7); ctx.fill(); buBrylaRys(1); for (const a of [[690, 84, 5], [806, 142, 6.4], [817, 148, 4.4], [832, 236, 6.4], [843, 243, 5], [946, 246, 6]]) buKamien(...a); },
+  () => { buCien(); buDal(); ctx.fillStyle = TS.sh; ctx.beginPath(); ctx.ellipse(136, 124, 80, 8, -0.04, 0, 7); ctx.fill(); ell(24, 205, 52, 8); buBrylaRys(0); for (const a of [[196, 128, 7], [209, 122, 4.6]]) buKamien(...a); },
+  () => { ctx.fillStyle = TS.sh; ctx.beginPath(); ctx.ellipse(760, 90, 50, 5, 0.1, 0, 7); ctx.fill(); ctx.beginPath(); ctx.ellipse(906, 240, 92, 20, 0.05, 0, 7); ctx.fill(); buBrylaRys(1); for (const a of [[690, 84, 5], [806, 142, 6.4], [817, 148, 4.4], [832, 236, 6.4], [843, 243, 5], [946, 246, 6]]) buKamien(...a); buSnop(); buLiscie(); },
   () => { for (const a of [[-30, -10, 13], [22, -8, 15], [-6, -2, 20], [-26, 7, 9], [20, 8, 10], [42, 4, 7]]) buKamien(...a); }, // głazy na dole
+  () => buZwis(),
+  () => { for (const a of [[-9, 0, 9], [7, -4, 12], [18, 5, 6]]) buKamien(...a); }, // kamienie wchodzące na brzeg drogi
   () => { for (const a of [[-9, 1, 9], [11, 0, 12], [2, 6, 7], [-20, 7, 5.4], [25, 7, 5]]) buKamien(...a); }, // głazy na pierwszym planie, prawy dół
 ];
 function buGory(v) { BU_GORY[v](); }
@@ -327,7 +347,7 @@ function buDeszcz() { for (let i = 1; i < 420; i++) { const x = ((i * 0.7548777)
 function buBurza() {
   krZwiewna(0.34, () => { ctx.fillStyle = "#C9D0F4"; for (const [x, y, q] of [[66, 26, 22], [212, 30, 20], [800, 16, 20]]) krOblok(x, y, q); }); // strzępy chmur na szczytach
   for (const [x, y, q] of [[8, -30, 34], [262, -36, 26], [350, -34, 30], [600, -34, 32], [752, -36, 32], [990, -30, 34]]) krChmura(x, y, q, KR_BTON);
-  buPiorun([[612, -14], [594, 6], [612, 12], [590, 32], [603, 36], [586, 62]], 6.5, [[[612, 12], [630, 26], [625, 40]], [[594, 6], [576, 15], [572, 28]]]); buSwiatlo(586, 62, 30, 0.9);
+  buPiorun([[628, -20], [608, -4], [626, 2], [604, 18], [618, 22], [611, 44]], 6.5, [[[626, 2], [644, 12], [640, 24]], [[608, -4], [590, 4], [587, 15]]]); buSwiatlo(611, 46, 28, 0.9);
   buPiorun([[790, -18], [818, -8], [812, 3], [848, -6], [845, 6], [882, 0]], 6, [[[812, 3], [800, 13], [805, 24]]]); buSwiatlo(884, 0, 26, 0.95);
 }
 // ---------- kolor ziemi: warianty (niebieska ziemia odrzucona 24.12.2026: „mapa zbyt zlewa się z tłem”) ----------
@@ -359,7 +379,7 @@ const TP_BU = {
   ],
   laki: [
     [[84, 180, 34], [126, 182, 32], [108, 164, 40]], // skalne okno
-    [[80, 504, 56], [36, 490, 46], [130, 516, 40], [170, 522, 28]], // łapacz piorunów i pień
+    [[80, 504, 56], [36, 490, 46], [130, 516, 40], [170, 526, 40]], // łapacz piorunów i pień
     [[880, 526, 42], [924, 526, 40], [838, 532, 24]], // parasol
     [[462, 92, 26], [490, 90, 18], [434, 94, 16]], // drzewo
     [[634, 292, 26], [660, 294, 18], [608, 295, 16]], // parasol
@@ -373,16 +393,22 @@ const TP_BU = {
     // 3. lewa góra: skalne okno z dzwonkami, z boku strumyk deszczówki spływa do kałuży
     ["buOkno", 109, 180, 0.8], ["buStrumyk", 0, 0, 1], ["krz", 148, 189, 0.4, 2], ["krz", 118, 392, 0.4, 2], ["krz", 14, 376, 0.7, 1],
     // 4. lewy dół: łapacz piorunów i rozłupany pień
-    ["krz", 0, 434, 1.2, 0], ["krz", 0, 486, 1.4, 0], ["buLapacz", 78, 506, 1.04], ["krz", 22, 524, 1, 1], ["krz", 54, 533, 0.55, 2], ["buPien", 166, 524, 1.06], ["krz", 122, 533, 0.5, 2], ["krz", 206, 535, 0.5, 1],
+    ["krz", 0, 434, 1.2, 0], ["krz", 0, 486, 1.4, 0], ["buLapacz", 78, 506, 1.04], ["krz", 22, 524, 1, 1], ["krz", 54, 533, 0.55, 2], ["buGory", 158, 530, 0.9, 2], ["krz", 126, 537, 0.62, 2], ["krz", 204, 541, 0.85, 1],
     // 5. prawy dół: duże głazy i krzewy na pierwszym planie
-    ["krz", 974, 506, 1.3, 0], ["buGory", 896, 528, 1.25, 2], ["krz", 958, 538, 1.15, 1], ["krz", 846, 538, 0.7, 2],
+    ["krz", 974, 506, 1.3, 0], ["buGory", 896, 528, 1.25, 2], ["krz", 958, 546, 1.3, 1], ["krz", 856, 545, 0.8, 2],
     // 6. przełęcz: wielkie drzewo wygięte przez wiatr
-    ["krz", 366, 52, 0.55, 0], ["krz", 398, 56, 0.4, 1], ["buDrzewo", 456, 96, 1.3], ["krz", 432, 101, 0.4, 2], ["krz", 600, 50, 0.5, 0], ["krz", 628, 54, 0.38, 1],
+    ["krz", 366, 52, 0.55, 0], ["krz", 398, 56, 0.4, 1], ["buDrzewo", 456, 96, 1.3], ["krz", 432, 101, 0.4, 2],
+    // pień, w który trafia piorun
+    ["krz", 638, 74, 0.52, 0], ["buPien", 610, 84, 0.74], ["krz", 588, 87, 0.34, 1],
     // 7. środek: parasol z chmurką; dół: niska zieleń
-    ["buParasol", 628, 303, 0.74], ["krz", 662, 308, 0.4, 2], ["krz", 594, 306, 0.34, 1],
-    ["krz", 322, 540, 1.05, 0], ["krz", 372, 541, 0.7, 2], ["buGory", 556, 522, 1, 3], ["krz", 594, 540, 0.66, 1], ["krz", 770, 541, 0.85, 1],
+    ["buParasol", 622, 304, 0.7], ["krz", 656, 308, 0.4, 2], ["krz", 594, 306, 0.34, 1],
+// dół: dwie duże kępy zamiast równego rządka, wystają poza brzeg
+    ["krz", 330, 541, 1.3, 0], ["krz", 288, 549, 0.9, 1], ["krz", 378, 550, 0.95, 2], ["buGory", 338, 546, 1, 3],
+    ["krz", 772, 542, 1.2, 0], ["buGory", 736, 546, 0.9, 4], ["krz", 812, 550, 1, 1], ["buGory", 782, 547, 1, 3], ["buGory", 566, 543, 0.8, 3],
+    // rzeczy lekko wchodzące na brzeg drogi
+    ["krz", 160, 252, 0.5, 1], ["buGory", 176, 402, 0.8, 4], ["buGory", 262, 484, 0.72, 4], ["krz", 806, 160, 0.52, 1], ["buGory", 768, 347, 0.7, 4],
     // rękawy przy płytach wiatru, słoje przy bazie
-    ["buRekaw", 706, 84, 0.76], ["buRekaw", 556, 318, 0.88], ["buRekaw", 700, 538, 1.02],
+    ["buRekaw", 706, 84, 0.76], ["buRekaw", 556, 318, 0.88], ["buRekaw", 690, 538, 1.02],
     ["buSloik", 394, 250, 0.7], ["buSloik", 402, 366, 0.86],
   ],
   small: [[640, 178, 7, 1], [450, 520, 7, 1], [330, 410, 7, 1]],
