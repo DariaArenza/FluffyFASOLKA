@@ -121,6 +121,7 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | `33b_mroczne.js` | mroczne wersje stworów: te same rysunki przebarwione na osobnym płótnie, wspólnym dla rodzaju (mrKol, mrRys). |
 | `33c_nowe_stwory.js` | rysunki: kom Kometka, zol Tęczowy żółw, cma Księżycowa ćma, zuk Meteorowy żuk, smo Nocny Smok; tęczowa tarcza (skyEnTar) i wstęga z gwiazdkami pod wieżą poziomu 5–7 (skyRanga). |
 | `33d_gwiazdki.js` | okienko „Ulepszenia” na ekranie krainy: sześć stałych ulepszeń za gwiazdki (TD_DRZ, tdDrzV – wartość używana w 25, 25b, 26c), zapis `TDS.drz`. |
+| `33e_zapis.js` | zapis trwającej gry, jeden na mapę (`lbd_gra`): tdGraSave, tdGraTick (woła updateTD), tdGraGo – wczytanie, tdGraDel – po porażce, tdGra(lv) – zapis mapy. Pola stanu: TD_GRA_POLA. |
 
 - Prędkość gry: TD_SPD i tdSpeedNext (26g). Fale 1–20 liczy dalej stary kod w 24b; `TD.inf` włącza zasady z 33.
 

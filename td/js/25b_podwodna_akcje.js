@@ -27,6 +27,7 @@ function tdInfSave() {
 function tdInfEnd() {
   const w = TD.wave - 1,
     old = TD.infOld || 0;
+  tdGraDel(); // porażka usuwa zapis trwającej gry (33e)
   TD.res = { win: false, inf: 1, cleared: w, rec: w > old, ch: 0, hats: [], perf: false, shown: false, t: 0 };
   TD.mode = "lose";
   TD.menu = TD.merge = null;
@@ -60,6 +61,7 @@ function tdEnd(win) {
   rapTd("end", win);
   TD.res = { win, cleared, ch: cheese, hats, perf, stars, shown: false, t: 0 };
   TD.mode = win ? "win" : "lose";
+  win ? tdGraSave(1) : tdGraDel(); // po wygranej można wrócić do wyzwania 100 fal (33e)
   TD.menu = TD.merge = null;
   TD.shots = [];
   TD.fog = [];
@@ -200,7 +202,7 @@ function updateTD(dt) {
     if (TD.speed > 1) rapTd("fast", dt);
     for (let i = 0; i < TD.speed && TD.mode === "wave"; i++) tdSim(dt);
   }
-  else if (TD.mode === "build") tdSim(dt), tdAutoTick(dt); // fale ruszają same (26g)
+  else if (TD.mode === "build") tdSim(dt), tdGraTick(), tdAutoTick(dt); // fale ruszają same (26g)
   for (const p of TD.fx) {
     p.life -= dt;
     p.x += p.vx * dt;

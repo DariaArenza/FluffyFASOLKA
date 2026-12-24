@@ -48,7 +48,7 @@ const TD_RULES_PAGES = [
   {
     t: "Fale 21–100 i ulepszenia",
     rows: [
-      ["100", "Po wygranej możesz grać dalej, aż do setnej fali. Kryształ odzyskuje wtedy wszystkie życia, a wieże zostają."],
+      ["100", "Po wygranej możesz grać dalej, aż do setnej fali, z tymi samymi wieżami i odnowionymi życiami. Gra zapisuje się w każdej przerwie."],
       ["⬆", "Od 21. fali wieże z 4. poziomu ulepszysz do 7. Diamentów dostajesz więcej: 2 za falę, a 4 za co piątą."],
       ["☾", "Przychodzą mroczne stwory: mają więcej zdrowia i mocniejsze sztuczki. Od 36. fali dochodzą zupełnie nowe."],
       ["👑", "W setnej fali czeka Nocny Smok. Ma trzy etapy, a każdy jest groźniejszy."],

@@ -145,12 +145,11 @@ Object.assign(SKY_EN, {
       ctx.restore();
     }
   },
-  // Meteorowy żuk: rogaty żuk z boku – sześć zgiętych nóżek, głowa z rozwidlonym rogiem i czułkami, przedplecze i błyszczące pokrywy ze szwem;
-  // na pokrywach złote gwiazdki, szew się żarzy. Po pęknięciu (e.pek) to ten sam żuk: pokrywy popękane i wyszczerbione, mina zawzięta.
+  // Meteorowy żuk: rogaty żuk z boku – sześć zgiętych nóżek, głowa z rozwidlonym rogiem i czułkami, przedplecze i gładkie, błyszczące pokrywy.
+  // Po pęknięciu pancerza (e.pek) otwiera pokrywy jak do startu, wystawia skrzydełka i przyspiesza (pomysł użytkowniczki).
   zuk(e) {
     const t = CALM ? 0 : T,
-      st = Math.sin((e.pek ? 16 : 8) * t + (e.ph || 0)),
-      g = CALM ? 0.8 : 0.75 + 0.25 * Math.sin(3 * t);
+      st = Math.sin((e.pek ? 16 : 8) * t + (e.ph || 0));
     // nóżki: udo w górę do kolana, goleń w dół, stopka
     const legs = (c, dx, w, s0) => {
       ctx.strokeStyle = c;
@@ -167,52 +166,37 @@ Object.assign(SKY_EN, {
       ctx.stroke();
     };
     legs("#2C2649", 3.4, 1.9, -1);
-    // pokrywa: kropla zwężona z tyłu, (0,0) = zawias przy przedpleczu
-    const lid = (c, k) => nsPath(c, () => (ctx.moveTo(1, 8), ctx.bezierCurveTo(3, -2 * k, -2, -13.6 * k, -10, -13.4 * k), ctx.bezierCurveTo(-19, -13 * k, -24.4, -1, -24, 6), ctx.quadraticCurveTo(-23.6, 8.4, -20, 8.4)));
-    // złota gwiazdka na pokrywie (płaska, bez obwódki – okrągłe kratery wyglądały jak krosty)
-    const gw = (x, y, r) => ((ctx.fillStyle = "#FFD978"), tdStar(x, y, r));
-    lid("#3A3263", 1);
-    ctx.save();
-    ctx.translate(-0.2, -0.8);
-    lid("#6A5FA6", 0.97);
-    // dalsza pokrywa za szwem
-    nsPath("#8479C2", () => (ctx.moveTo(-0.6, -5.6), ctx.bezierCurveTo(-3, -11, -6, -13, -10, -13), ctx.bezierCurveTo(-17, -12.8, -21.6, -6.4, -23.2, 0), ctx.bezierCurveTo(-18, -7.6, -9, -9.6, -0.6, -5.6)));
-    ctx.restore();
-    ctx.strokeStyle = "#3A3263";
-    ctx.lineWidth = 2.2;
-    ctx.lineCap = "round";
-    ctx.beginPath();
-    ctx.moveTo(-0.8, -6.4);
-    ctx.bezierCurveTo(-9, -10.4, -18.2, -8.4, -23, -1.4);
-    ctx.stroke();
-    // żarzący się szew
-    ctx.strokeStyle = `rgba(255,190,96,${g})`;
-    ctx.lineWidth = 0.9;
-    ctx.stroke();
-    gw(-19.2, 2.4, 2.2);
-    skyEl("#C3BAEE", -8.6, -11, 3.6, 1.1, -0.06);
+    // pokrywy zamknięte: jedna gładka kopuła, bez wzorów (kratery, gwiazdki, pasek i kolec odrzucone)
+    const kopula = () => (ctx.moveTo(1, 8.4), ctx.bezierCurveTo(2, 2, 2.4, -7, 0, -10.4), ctx.bezierCurveTo(-9, -14.6, -23.4, -10.6, -24.4, 4.6), ctx.quadraticCurveTo(-24.4, 8.4, -20, 8.4));
+    // kształt w kolorze cienia, a na nim ten sam podniesiony o dy – zostaje cień od spodu
+    const zCieniem = (cien, c, dy, f) => (nsPath(cien, f), ctx.save(), ctx.beginPath(), f(), ctx.clip(), ctx.translate(0, dy), nsPath(c, f), ctx.restore());
     if (e.pek) {
-      // dziury po odłupanych kawałkach (widać jasny spód) i pęknięcia
-      const dziura = (q) => (skyEnPoly("#2C2649", q), ctx.save(), ctx.translate(0.5, 0.8), skyEnPoly("#F6D9C4", q.map((v, i) => (i % 2 ? -0.4 + (v + 0.4) * 0.8 : -11.6 + (v + 11.6) * 0.86))), ctx.restore());
-      dziura([-15.6, -4.4, -12.4, -3, -10, -5.6, -7.6, -2.4, -8.6, 0.6, -11.4, 0, -13.4, 2.8, -15.4, 0.4]);
-      ctx.strokeStyle = "#2C2649";
-      ctx.lineWidth = 1.2;
-      ctx.lineJoin = "round";
+      // otwarte do lotu: dwie uniesione pokrywy, dwa drżące skrzydełka i jasny odwłok w paski
+      const odwlok = () => (ctx.moveTo(2, 8.4), ctx.bezierCurveTo(3, 2, 3, -3, 1, -6), ctx.bezierCurveTo(-8, -8, -19.6, -4.6, -21.4, 4), ctx.quadraticCurveTo(-21.4, 8.4, -17, 8.4));
+      const listek = () => (ctx.moveTo(2, 2.4), ctx.bezierCurveTo(1, -7, -15, -11.4, -24.6, -1.6), ctx.bezierCurveTo(-25.6, 0.6, -24, 2.6, -21, 3), ctx.quadraticCurveTo(-9, 5.4, 2, 2.4));
+      const pokrywa = (a, k, cien, c) => (ctx.save(), ctx.translate(1.5, -7.6), ctx.rotate(a), ctx.scale(k, k), zCieniem(cien, c, -1.3, listek), k === 1 && skyEl("#B7ACE8", -12, -6.6, 4.2, 0.9, 0.06), ctx.restore());
+      const skrzydlo = (a, c, l) => (ctx.save(), ctx.translate(1, -6), ctx.rotate(a + 0.09 * st), nsPath(c, () => (ctx.moveTo(1, 0), ctx.bezierCurveTo(-8, -5, 4 - l, -7.4, -l, -1), ctx.bezierCurveTo(1 - l, 4, -10, 4, 1, 1))), ctx.restore());
+      pokrywa(1.28, 0.94, "#2F2853", "#463D72");
+      skrzydlo(0.62, "rgba(200,222,255,.85)", 27);
+      zCieniem("#8C80C9", "#C4B9F0", -1, odwlok);
+      ctx.strokeStyle = "#A498DC";
+      ctx.lineWidth = 1.1;
+      ctx.lineCap = "round";
       ctx.beginPath();
-      for (const q of [[-7.8, -1.4, -5, -2.8, -4, -0.4, -1.8, -1.6], [-13.4, 2.4, -14.6, 4.6, -12.8, 6, -13.6, 7.6], [-15.4, -2.6, -17.4, -3.4, -18.6, -2, -21, -2.6], [-10, -5.4, -9, -8, -11, -9.8, -9.8, -12.4]])
-        for (let i = 0; i < q.length; i += 2) i ? ctx.lineTo(q[i], q[i + 1]) : ctx.moveTo(q[i], q[i + 1]);
+      for (const x of [-5, -10.4, -15.4]) ctx.moveTo(x, -5 - 0.16 * (x + 5)), ctx.quadraticCurveTo(x - 2.2, 1, x - 0.8, 6.2);
       ctx.stroke();
+      skrzydlo(0.24, "rgba(236,245,255,.93)", 28);
+      pokrywa(0.86, 1, "#3A3263", "#6A5FA6");
     } else {
-      gw(-13.2, -2.6, 3.4);
-      gw(-5.6, -1.6, 2.3);
-      gw(-9.4, 3.4, 1.7);
+      zCieniem("#3A3263", "#6A5FA6", -1.2, kopula);
+      skyEl("#B7ACE8", -9.6, -9.4, 5, 1.3, -0.05);
+      skyEl("#B7ACE8", -17.4, -6.6, 1.5, 1, -0.7);
     }
     legs("#463D72", 0, 2.4, 1);
-    // przedplecze z małym rogiem
-    nsPath("#3A3263", () => (ctx.moveTo(-1.6, 7.6), ctx.bezierCurveTo(-3, -4, -0.6, -10.6, 5, -10.4), ctx.bezierCurveTo(11, -10, 13.4, -2, 12, 7), ctx.quadraticCurveTo(5, 9.6, -1.6, 7.6)));
-    nsPath("#544A8A", () => (ctx.moveTo(-0.8, 6), ctx.bezierCurveTo(-2, -4, 0, -10, 5, -9.9), ctx.bezierCurveTo(10.4, -9.4, 12.6, -2, 11.4, 5.4), ctx.quadraticCurveTo(5, 7.6, -0.8, 6)));
-    nsPath("#544A8A", () => (ctx.moveTo(3.4, -9), ctx.quadraticCurveTo(8, -11, 9.8, -15), ctx.quadraticCurveTo(11.4, -10, 9, -6.6)));
-    skyEl("#9A8FD4", 3.4, -6.8, 2.8, 1.1, -0.45);
+    // przedplecze: równe z pokrywami
+    nsPath("#3A3263", () => (ctx.moveTo(-1, 8.4), ctx.bezierCurveTo(1.6, 2, 1.6, -6, -0.6, -11), ctx.bezierCurveTo(7, -12, 13.4, -6, 13, 7.4), ctx.quadraticCurveTo(6, 9.6, -1, 8.4)));
+    nsPath("#544A8A", () => (ctx.moveTo(0.6, 7), ctx.bezierCurveTo(2.8, 1, 2.6, -6, 1, -10.2), ctx.bezierCurveTo(7.4, -10.4, 12.4, -5, 12.2, 5.8), ctx.quadraticCurveTo(6, 7.8, 0.6, 7)));
+    skyEl("#9A8FD4", 6, -7, 2.6, 1, 0.45);
     // długi róg: zwęża się ku górze i kończy dwoma szpicami, końce jaśniejsze
     nsPath("#3A3263", () => (ctx.moveTo(14, 0), ctx.quadraticCurveTo(20.4, -3, 20.6, -9), ctx.quadraticCurveTo(19.6, -11.6, 16.8, -13), ctx.quadraticCurveTo(20.6, -13.6, 22.6, -11.6), ctx.quadraticCurveTo(24.6, -13.4, 25, -17), ctx.quadraticCurveTo(27.6, -12, 25, -7.6), ctx.quadraticCurveTo(23.6, -1.6, 18.6, 1.6)));
     nsPath("#F7B267", () => (ctx.moveTo(20.3, -11), ctx.quadraticCurveTo(19, -12.4, 16.8, -13), ctx.quadraticCurveTo(20.6, -13.6, 22.6, -11.6), ctx.quadraticCurveTo(24.6, -13.4, 25, -17), ctx.quadraticCurveTo(27.3, -12.6, 25.4, -8.6), ctx.quadraticCurveTo(22.6, -8.4, 20.3, -11)));

@@ -223,6 +223,7 @@ function tdFarWin() {
   tdInfSave();
   TD.res = { win: true, far: 1, first, cleared: TD.wave, ch: 0, hats: [], stars: 3, shown: false, t: 0 };
   TD.mode = "win";
+  tdGraSave(1); // „Bez końca” można wybrać też później (33e)
   TD.menu = TD.merge = null;
   TD.shots = [];
   TD.fog = [];

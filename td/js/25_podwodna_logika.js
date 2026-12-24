@@ -140,6 +140,7 @@ function tdStart(levelIndex) {
 }
 function tdToSelect() {
   TD_ALBUM.q = [];
+  tdGraSave(); // zapis trwającej gry (33e)
   if (TD.mode === "build" || TD.mode === "wave") rapTd("quit");
   TD = { mode: "select" };
   skyPal(null);
@@ -249,6 +250,7 @@ function tdFoeNew(type, mul) {
 }
 function tdStartWave() {
   if (TD.mode !== "build") return;
+  tdGraSave(); // wyjście w środku fali wraca do tej przerwy (33e)
   TD.wave += 1;
   TD.autoT = undefined;
   TD.queue = tdWave(TD.L, TD.wave - 1);
@@ -589,6 +591,7 @@ function tdSim(dt) {
   TD.wave === TD.vdW && tdVendCome(); // w tej przerwie podpływa borsuk (56)
   TD.welna = [];
   for (const w of TD.towers) w.stun = w.wel = 0;
+  tdGraSave(); // zapis trwającej gry (33e)
   tdMsg(`Fala pokonana! +${bonus} monet` + ", " + (enGot ? `+${enGot}◆` : `energia pełna (${TD_EN_MAX}◆)`) + (TD.routeB ? `. Następna: ${TD.L.fork.names[TD.sw]}` : ""), TD.routeB ? 4 : 2.6);
   tdSfx("clear");
 }

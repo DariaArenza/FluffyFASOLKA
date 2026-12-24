@@ -34,7 +34,7 @@ const TD_FOE_TXT = {
   kom: "Pędzi, a spowolnienie, mróz i podmuch na nią nie działają. Zatrzyma ją tylko obłok myszki.",
   zol: "Co kilka sekund daje stworom obok tęczową tarczę, która zbiera obrażenia.",
   cma: "Co kilka sekund leczy wszystkie stwory obok siebie.",
-  zuk: "Ma bardzo gruby pancerz. Gdy straci połowę zdrowia, pancerz pęka, a żuk przyspiesza.",
+  zuk: "Ma bardzo gruby pancerz. Gdy straci połowę zdrowia, pancerz pęka, a żuk otwiera skrzydła i przyspiesza.",
   smo: "Boss setnej fali. Ma trzy etapy: grzmi, potem woła pomocników i rozdaje tarcze, a na końcu się rozpędza.",
 };
 const TD_FOE_RADA = {
