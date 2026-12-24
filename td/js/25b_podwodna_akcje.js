@@ -159,7 +159,7 @@ function tdMousePower() {
 // Liczy wzmocnienia każdej wieży od altan w zasięgu: bC – mnożnik czasu między strzałami, bD – obrażeń.
 // Altany się nie sumują – działa najsilniejsza.
 function tdAuras() {
-  const al = TD.towers.filter((s) => TD_TOWERS[s.k].haste && !(s.stun > 0));
+  const al = TD.towers.filter((s) => TD_TOWERS[s.k].haste && !(s.stun > 0) && !(s.wel > 0));
   for (const w of TD.towers) {
     let h = 0,
       a = 0,

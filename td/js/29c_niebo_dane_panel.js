@@ -16,6 +16,7 @@ const TD_FOE_TXT = {
   isk: "Lecą parą. Gdy pokonasz jedną, po chwili wraca do siostry. Pokonaj obie szybko – monety dostaniesz dopiero za parę.",
   pus: "Mała i szybka. Wyrasta z nasionek, które gubi Królowa dmuchawców.",
   kro: "Boss. Co kilka sekund gubi nasionka, a z nich wyrastają siewki. Przyda się wieża, która rani wiele stworów.",
+  kot: "Boss. Jedzie na kłębku i oplątuje wieże włóczką. Oplątana wieża nie działa – dotknij jej, aby ją rozplątać.",
   boss: "Boss z pancerzem. Jego grzmot na chwilę ogłusza pobliskie wieże.",
 };
 const tdDataL = () => TD.L || TD_LEVELS[0];
@@ -80,6 +81,7 @@ function tdFoeTags(t) {
   if (d.gust) a.push(`podmuch co ${tdNum(d.gust[0])} s · zasięg ${d.gust[1]} · szybkość ×${tdNum(d.gust[2])} przez ${tdNum(d.gust[3])} s`);
   if (d.mist) a.push(`mgła co ${tdNum(d.mist[0])} s na ${tdNum(d.mist[1])} s · −${Math.round(100 - 100 * d.mist[2])}% obrażeń`);
   if (d.stun) a.push(`grzmot co ${tdNum(d.stun[0])} s · zasięg ${d.stun[1]} · ogłusza na ${tdNum(d.stun[2])} s`);
+  if (d.weln) a.push(`włóczka co ${tdNum(d.weln[0])} s · zasięg ${d.weln[1]} · oplątuje na ${tdNum(d.weln[2])} s`);
   if (d.split) a.push(`po pęknięciu ${d.split[1]} × ${TD_EN[d.split[0]].n}`);
   if (d.umb) a.push(`parasol przyjmuje ${d.umb[0]} ciosów · osłania ${d.umb[1]} za sobą`);
   if (d.jump) a.push(`skok co ${tdNum(d.jump[0])} s · o ${d.jump[1]} dalej`);

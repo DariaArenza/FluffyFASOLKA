@@ -20,6 +20,7 @@ function tdTower(w) {
     ctx.fillStyle = "#FFE79A";
     for (let i = 0; i < lv; i++) circ(x - 3 * (lv - 1) + 6 * i, y + 5, 1.8);
   }
+  if (w.wel > 0) weOplot(w); // włóczka Kota Kłębusia (30h)
   // ogłuszenie przez Burzowego wieloryba
   if (w.stun > 0) {
     ctx.fillStyle = "rgba(70,60,120,.35)";
@@ -68,7 +69,7 @@ function tdStar(x, y, r) {
 }
 // Stwór na mapie: w widoku 3/4 większy (droga jest szersza), Kryształowy ptak najbardziej – ma pancerz i nie może się mylić z latawcem.
 // Skaluje się od punktu na drodze; tylko rysunek, prędkość i trafienia bez zmian.
-const TD_TOP_EN = { lat: 1.15, chm: 1.15, kpt: 1.38, por: 1.15, duch: 1.15, boss: 1.15, bal: 1.2, par: 1.2, zaj: 1.25, sli: 1.2, isk: 1.25, pus: 1.15, kro: 1.15 };
+const TD_TOP_EN = { lat: 1.15, chm: 1.15, kpt: 1.38, por: 1.15, duch: 1.15, boss: 1.15, bal: 1.2, par: 1.2, zaj: 1.25, sli: 1.2, isk: 1.25, pus: 1.15, kro: 1.15, kot: 1.15 };
 const tdEnK = (t) => (skyIsTop() ? TD_TOP_EN[t] : 1);
 function tdEnemyMap(e) {
   const k = tdEnK(e.t) * (e.sm || 1), y = e.y + tdLift(e.t);

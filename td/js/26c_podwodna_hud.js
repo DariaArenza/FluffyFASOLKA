@@ -170,6 +170,7 @@ function tdDynamic(f) {
   all.sort((a, b) => a.y - b.y);
   for (const o of all) o.draw();
   weSenne(); // „z z z” przy sennych kręgach (30g)
+  weWelna(); // lecące kłębki kota i znak dotknięcia nad oplątaną wieżą (30h)
   tdDrawShots();
   tdDrawMerge(); // tryb łączenia (24e)
   for (const w of TD.towers) tdKillBadge(w);

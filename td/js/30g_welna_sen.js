@@ -58,6 +58,7 @@ const WE_KUB = {
   pus: { os: "y", el: [0, 0.4, 6, 9.4], od: [2, 6.6] },
   boss: { os: "x", el: [3, -0.4, 29.6, 17.6], od: [-15, 9], bez: [[-12, -16, 6.5], [-5, -21, 8], [4, -22, 8.5], [12, -17.5, 6], [0, -15.5, 8]] },
   kro: { os: "y", el: [0, 13, 15, 13], od: [2.4, 13] },
+  kot: { os: "x", el: [-7, -27, 21, 15], od: [-20, -8] },
 };
 const WE_KUB_PAS = [["#CE7F6E", "#F5AE8E"], ["#D9BFA8", "#FFF6E8"], ["#6F9FD6", "#A9D2F6"], ["#D9BFA8", "#FFF6E8"]]; // barwy dywanika
 function weKubRys(k) {
@@ -113,7 +114,7 @@ function weKubraczek(e) {
   dmSprite("kub" + e.t, s, [cx - rx - m, cy - ry - m, cx + rx + m, cy + ry + m], () => weKubRys(e.t));
   // połowa włóczki zużyta: z dołu zwisa spruta nitka
   if (e.kubS < 0.5 * e.kubM) {
-    const X = o.os === "x", x = X ? o.od[0] : cx - rx * 0.5, y = X ? cy + ry * 0.7 : o.od[1], w = CALM ? 0 : Math.sin(6 * T + e.ph), l = e.t === "boss" || e.t === "kro" ? 1.8 : 1;
+    const X = o.os === "x", x = X ? o.od[0] : cx - rx * 0.5, y = X ? cy + ry * 0.7 : o.od[1], w = CALM ? 0 : Math.sin(6 * T + e.ph), l = TD_EN[e.t].boss ? 1.8 : 1;
     ozLinia("#F5AE8E", 1.1 * l, () => { ctx.moveTo(x, y); ctx.bezierCurveTo(x - 4 * l, y + 1 * l, x - 1 * l, y + 5 * l, x - (6 + w) * l, y + 5.5 * l); });
   }
 }

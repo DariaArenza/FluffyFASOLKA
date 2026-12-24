@@ -31,7 +31,7 @@ const TD_SEN = 0.25,
 // fly – o ile px leci nad drogą (tylko rysunek), top – o ile px nad stworem jest pasek zdrowia (bez pola: 8), armor – pancerz (odejmowany od każdego trafienia),
 // noCloud – gęsta chmura na drodze go nie spowalnia, gust – [co ile s, zasięg, mnożnik prędkości, na ile s] przyspiesza stwory obok
 // (nie siebie i nie bossa), mist – [co ile s, na ile s, mnożnik obrażeń] osłona z mgły,
-// stun – [co ile s, zasięg, czas ogłuszenia wież], boss – wielki stwór (pasek zdrowia u góry, zdrowie liczone od długości mapy)
+// stun – [co ile s, zasięg, czas ogłuszenia wież], weln – [co ile s, zasięg, na ile s] kłębek oplątuje jedną wieżę (dotknięcie ją rozplątuje), boss – wielki stwór (pasek zdrowia u góry, zdrowie liczone od długości mapy)
 const TD_EN = {
   lat: { n: "Latawiec", hp: 10, sp: 50, gold: 2, r: 8, lives: 1, fly: 5 },
   chm: { n: "Chmurak", hp: 60, sp: 21, gold: 8, r: 11, lives: 2 },
@@ -49,9 +49,10 @@ const TD_EN = {
   pus: { n: "Siewka", hp: 14, sp: 38, gold: 1, r: 7, lives: 1, top: 10, child: 1 },
   boss: { n: "Burzowy wieloryb", hp: 620, sp: 16, gold: 90, r: 24, lives: 10, armor: 3, fly: 6, top: 20, stun: [6, 85, 1.6], boss: 1 },
   kro: { n: "Królowa dmuchawców", hp: 640, sp: 16, gold: 90, r: 24, lives: 10, armor: 2, fly: 4, top: 26, seed: [5, 2, "pus"], boss: 1 },
+  kot: { n: "Kot Kłębuś", hp: 640, sp: 16, gold: 90, r: 24, lives: 10, armor: 2, top: 42, weln: [7, 130, 6], boss: 1 },
 };
 // Kolejność w zapowiedzi fali
-const TD_EORD = ["lat", "chm", "kpt", "por", "bal", "zaj", "par", "duch", "sli", "isk", "pus", "boss", "kro"];
+const TD_EORD = ["lat", "chm", "kpt", "por", "bal", "zaj", "par", "duch", "sli", "isk", "pus", "boss", "kro", "kot"];
 // Mnożnik zdrowia stwora t w fali o indeksie n: rośnie z falami (na długich mapach coraz szybciej).
 // Boss: liczony od długości mapy, a w połowie mapy (boss środka) słabszy.
 // TD_HPQ – wzrost zdrowia po 9. fali; mapa może mieć własny (pole hpq w TD_LEVELS – długie mapy rosną szybciej)

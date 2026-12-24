@@ -100,6 +100,8 @@ Budynek musi wyglądać na budynek (drzwi wyższe od stwora), kwiat na kwiat. Oz
 
 - **Drobna ozdoba ma inne barwy niż to, na czym stoi** (24.12.2026, użytkowniczka: „tulipany na grzbiecie owcy się zlewają”): kwiaty nie powtarzają kolorów budowli czy zwierzęcia pod nimi, a łodyżki są wyraźnie ciemniejsze od ziemi i krzewów. Lepiej trzy większe niż cztery małe.
 
+- **Boss odcina się od mapy i jest wyraźnie większy od stworów** (24.12.2026, użytkowniczka przy Kocie Kłębusiu): barwy, których na tej mapie nie ma, i mocny kontrast jasności z drogą i ziemią.
+
 ## 8. Droga mówi, co się dzieje (`TP_KOST`, 28t)
 Zwykła – kremowe kamienie; wiatr – błękitne płyty z zawijasami; gęsta chmura – białe kamienie z kłębami po bokach; skrzyżowanie i złączenie – różowa mozaika; zwrotnica – lila placyk; brama – lila; baza – lodowa; wodospad – kaskada trzech stopni z rozlewiskiem. Zmianę zaczyna i kończy próg z małych kamieni.
 

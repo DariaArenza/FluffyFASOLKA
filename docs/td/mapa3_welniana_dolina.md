@@ -33,7 +33,7 @@ Przeniesione z `docs/td_podniebne_krolestwo.md` (24.12.2026). Mapa jest gotowa i
   - **✅ Mapa 3, krok 4 – stwory, muzyka, przeloty (lbd-0.9.59, 24.12.2026):**
     - Własne fale (pola w 24f): nowy gość co kilka fal – Chmuraki 2, Iskierki 3, Ptaki 5, Ślimaki 7, Porywacze 9, Duchy 11. Iskierek i Ślimaków z czasem przybywa: `extra: { isk: [3, 3], sli: [7, 4] }` = [od której fali, co ile fal o jedną grupę więcej]; zapis z samą liczbą działa jak dawniej.
     - Fale specjalne: pole mapy `themes` (numery z `TD_THEMES`, 24b). Mapa 3: 5 „Taniec iskierek!”, 10 kryształowa, 15 „Ślimaki w mgiełce!”; w 10 i 15 leci też boss, więc napis pokazuje bossa. Mapy bez `themes` mają cztery dawne fale (`TD_THEMES0`).
-    - Pole `seed` zostało z mapy 1, bo zależy od niego też rysunek tła – nie zmieniać. Boss na razie Burzowy wieloryb (do decyzji).
+    - Pole `seed` zostało z mapy 1, bo zależy od niego też rysunek tła – nie zmieniać. Boss: Kot Kłębuś (niżej).
     - Melodia `song: 3` („Skaczące krople”), `przeloty: ["ptaki", "cien", "owieczka"]`. Owieczka bez zmian w rysunku; próba z jednym przezroczystym obrazkiem wyszła gorzej (za blada).
     - Test w kodzie: fale 1–60 map 1 i 2 identyczne jak w 0.9.58; na mapie 3 mgiełka leczy, iskierka wraca, lecą wszystkie trzy przeloty.
     - Zdrowie wstępnie `hpMul: 1.6` (tylko żeby dało się grać). Symulacja, 4 losowania, obrona gk / mieszana: przy 2,0 – 0% u wszystkich; 1,6 – początkujący 0 / 0, przeciętny 100 / 75, dobry 100 / 100; 1,3 – początkujący 100 / 75, reszta 100. Punkt wyjścia do kroku 6.
@@ -75,3 +75,9 @@ Przeniesione z `docs/td_podniebne_krolestwo.md` (24.12.2026). Mapa jest gotowa i
     - Karta: „Trudna · senne kafelki i kubraczki, 20 fal”, 3 gwiazdki trudności z nowego pola `cardDiff: 3` (26e; bez tego pola karta bierze `diff`), obrazek – śpiąca owca. `diff: 1` bez zmian, bo zależą od niego fale i liczba bossów.
     - Stary zapis: `tdUnlFix()` (24b) wołane jeszcze raz w 24f po dopisaniu mapy 3 do `TD_LEVELS` – inaczej wygrana mapa 2 nie otwierałaby mapy 3. Następna mapa dopisywana poza 24b też musi to wywołać.
     - Test w kodzie: nowy gracz i wygrana tylko mapa 1 – mapa 3 zamknięta; stary zapis z wygraną mapą 2 – otwarta; wygranie mapy 2 w grze otwiera ją od razu i po odświeżeniu. Strona „Wełniana Dolina” w Zasadach jest u wszystkich, także u nowego gracza. Mapy 1 i 2: dane, fale 1–60, obraz i wyniki symulacji identyczne jak w lbd-0.9.61; fale i symulacja mapy 3 też.
+  - **✅ Boss mapy 3: Kot Kłębuś (lbd-0.9.69, 24.12.2026, wybór użytkowniczki):**
+    - Rysunek: wersja 1 (rudy, tułów z kłębka, groźne brwi) odrzucona – „dziwny jest”; wersja 2 (brzoskwiniowy na błękitnym kłębku) – miesza się z mapą i za mały; wersja 3 (ciemny śliwkowy na złotym kłębku, 1,5 raza większy) – **zaakceptowana** („kolory i rozmiar dobre”).
+    - Ruch: kłębek toczy się dokładnie tyle, ile kot przejechał (spowolniony toczy się wolniej), kot kołysze się i macha ogonem.
+    - Działanie: co 7 s rzuca kłębkiem w najdroższą wieżę w zasięgu 130; sekundę wcześniej podnosi łapkę. Oplątana wieża nie działa 6 s (altana nie wzmacnia), dotknięcie rozplątuje ją od razu, drugie otwiera menu. Bez wieży w zasięgu kot czeka z rzutem. Podpowiedź przy dwóch pierwszych oplątaniach w grze.
+    - Liczby: zdrowie 640, pancerz 2, reszta jak u pozostałych bossów (`TD_EN.kot`, 24).
+    - Balans (15 losowań, automat rozplątuje po 3 / 1,5 / 0,8 s): wyniki prawie takie same jak z wielorybem – początkujący 47 / 100 / 7 / 47% (z wielorybem 47 / 100 / 13 / 47%), przeciętny i dobry 100% każdą obroną.
