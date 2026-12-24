@@ -50,7 +50,6 @@ Opis referencji:
 4. Mapa w budowie nie może być widoczna na ekranie wyboru w main.
 
 ## Do decyzji i na później
-- Wersje od lbd-0.9.85 są tylko na gałęzi; scalenie dopiero, gdy użytkowniczka powie, że można.
 - Senne kręgi 25%, kubraczek 15% (boss 5%) – propozycja, żeby tak zostawić, czeka na decyzję użytkowniczki.
 - Podział na krainy, kolejność map i historia: `docs/td/swiat_i_historia.md` (zatwierdzone; szkic ekranu Krainy Wiatru czeka na ocenę).
 - Własny gość przelotów na każdej mapie: 1 – jaskółki i płatki, 2 – chmara nasionek i ptaszek, 3 – kłębki z komina.
