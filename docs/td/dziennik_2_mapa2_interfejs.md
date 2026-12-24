@@ -204,6 +204,6 @@ Kolejność: najpierw działanie zwrotnicy i symulacja (wygląd tymczasowy), pot
 - **Propozycja, każda mapa z własnym zjawiskiem (nie kopie burzy):**
   - Wietrzna łąka – wielki podmuch: wiatrak przyspiesza, przez trawę i tulipany idzie fala, lecą płatki; stwory w podmuchu przez chwilę biegną.
   - Ogród dmuchawców – wielkie dmuchanie: dmuchawce pęcznieją przez falę, potem chmara puchu leci przez mapę; puch przenosi pojedyncze stwory kawałek dalej.
-  - Wełniana Dolina – zapada noc: z falami ciemniej, zapalają się latarnie i okna, wychodzą gwiazdy; nocą senne kręgi usypiają mocniej.
+  - Wełniana Dolina – fala snu: wielka owca ziewa, przez mapę płyną senne obłoczki i „z z z”, owce po kolei zasypiają, latarnie przygasają; senne kręgi usypiają wtedy mocniej. **Bez nocy** (użytkowniczka odrzuciła mapę nocą, `mapa3_welniana_dolina.md`).
   - Wszystkie – cichy dźwięk otoczenia (na burzowej deszcz i grzmot); pilnować obciążenia dźwięku na telefonie.
 - **Kolejność:** najpierw sam obraz i dźwięk jednej mapy do oceny, potem wpływ na stwory z symulacją balansu. Przy `CALM` bez nagłego ruchu.

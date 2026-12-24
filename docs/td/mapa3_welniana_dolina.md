@@ -1,6 +1,6 @@
 # Little Bean Defense – mapa 3 „Wełniana Dolina” (lbd-0.9.46–0.9.62)
 
-Przeniesione z `docs/td_podniebne_krolestwo.md` (24.12.2026). Mapa jest gotowa i widoczna dla wszystkich. Wpisy są po kolei, więc obowiązuje nowszy: na mapie nie ma już kaskady, strumyka ani kładki, a adres `?mapa3` i pole `test` nie istnieją.
+Przeniesione z `docs/td_podniebne_krolestwo.md` (24.12.2026). Mapa jest gotowa i widoczna dla wszystkich. Aktualne zdrowie stworów to `hpMul` 2,6 (lbd-0.9.88), liczby balansu niżej są z dawnych wersji. Wpisy są po kolei, więc obowiązuje nowszy: na mapie nie ma już kaskady, strumyka ani kładki, a adres `?mapa3` i pole `test` nie istnieją.
 
 - **Mapa 3 – podgląd do oceny (24.12.2026; zamiast mapy nocą, bo noc nie pasuje użytkowniczce do krainy powietrza):** temat – obłoczne owieczki, nastrój bajkowy i lekki, ziemia lawendowa (`lawenda`), kręgi różowe. Obraz `docs/ref_podniebne/mapa3_podglad.png`, kod jest już w `td/js` (pliki niżej, „Mapa 3 w grze”), a dawny `mapa3_podglad_rysunek.js` usunięty – jest w historii gita.
   - **Zaakceptowane:** droga w kształcie chmury i baza w środku mapy; zestaw „owieczki” we wszystkich czterech miejscach. Odrzucone: wytwórnia chmur, sterowiec, suszarnia obłoczków.

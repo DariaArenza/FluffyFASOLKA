@@ -50,8 +50,9 @@ Opis referencji:
 4. Mapa w budowie nie może być widoczna na ekranie wyboru w main.
 
 ## Do decyzji i na później
+- Klimat map po uwagach testerów do lbd-0.9.90: propozycja na końcu `docs/td/dziennik_2_mapa2_interfejs.md`, czeka na decyzję. Podniebna przystań wstrzymana do końca poprawek od testerów.
 - Senne kręgi 25%, kubraczek 15% (boss 5%) – propozycja, żeby tak zostawić, czeka na decyzję użytkowniczki.
-- Podział na krainy, kolejność map i historia: `docs/td/swiat_i_historia.md` (zatwierdzone; szkic ekranu Krainy Wiatru czeka na ocenę).
+- Podział na krainy, kolejność map i historia: `docs/td/swiat_i_historia.md` (zatwierdzone; ekran Krainy Wiatru jest w grze od lbd-0.9.71).
 - Własny gość przelotów na każdej mapie: 1 – jaskółki i płatki, 2 – chmara nasionek i ptaszek, 3 – kłębki z komina.
 
 ## Dziennik prac (szczegóły decyzji)
