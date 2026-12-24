@@ -42,6 +42,7 @@ Każdy plik ma tabelę „plik → co zawiera” i szybkie odnośniki (nazwy fun
 - RPG „Mysia Wyprawa” zostało spakowane do `Mysia_Wyprawa_RPG.zip` (6.12.2026) i usunięte z repo. Gdy użytkowniczka wrzuci ZIP – rozpakuj, przeczytaj `CZYTAJ.txt` i przywróć kartę w Beta oraz fragment CLAUDE.md z `CLAUDE_rpg_fragment.md`.
 
 ## Portfolio gry – `portfolio/`
+- **UKRYTE (decyzja użytkowniczki, 24.12.2026): strona portfolio ma być niepubliczna, dopóki użytkowniczka nie powie inaczej.** Folder `portfolio/` nie może trafić do main, bo Render wystawia w internecie całe repo. Podgląd tylko jako prywatny artefakt.
 - Osobna strona www (szkic, 24.12.2026, pomysł użytkowniczki): cały folder `portfolio/` można wgrać na dowolny serwer; przycisk „Zagraj” prowadzi do `../td/index.html` – przy przeniesieniu wpisz pełny adres gry.
 - Dwie zakładki: Little Bean Defense i Fasolka (adres `#fasolka`). Obrazki Fasolki (krainy, skórki, czapki, stwory) robi `node docs/narzedzia/portfolio_fasolka.js`; lista czapek do pokazania – `CZAPKI` w tym pliku. Cała strona w jednym pliku do podglądu: `python3 docs/narzedzia/portfolio_jeden_plik.py wynik.html`.
 - Po zmianie rysunku stwora, wieży albo mapy w `td/` uruchom `node docs/narzedzia/portfolio_grafiki.js` – obrazki, nazwy i opisy odświeżą się same (`grafiki/`, `dane_gry.js`).
