@@ -24,7 +24,7 @@ const TP_ST = {
     edge: ["#6D58B4", "#8672CC"], earth: ["#8A6488", "#AA819A", "#C799A8"], road: "#907DCF",
     fol: [["#5B53A6", "#675FB3", "#766EC2", "#867FCE"], ["#7164BE", "#8174CC", "#9588DA", "#A99DE6"], ["#8E7AD2", "#A28FDE", "#B9A8EA", "#D0C3F6"]],
     leaf: ["#7563C0", "#8E7DD2", "#AC9DE4", "#564799"], stem: ["#6C62B4", "#938AD2", "#4F4794"], bark: ["#84658F", "#A586AE", "#67507A"], bell: ["#F08FB6", "#FBB9D2", "#D46C98"],
-    fl: "#FFFFFF", pal: { sky1: "#F7B7B4", sky2: "#F9C4B8", sky3: "#FBD2BE", pad: "#F29CC0", padD: "#C4688F", padIn: "#FAC8DA" }, cl: ["#F3AFB6", "#F9C7C4", "#FCDAD0", "#FFEDE2"],
+    fl: "#FFFFFF", pal: { sky1: "#F7B7B4", sky2: "#F9C4B8", sky3: "#FBD2BE", pad: "#F29CC0", padD: "#C4688F", padIn: "#FAC8DA", plus: "#D94F8C", plusD: "#9C3468" }, cl: ["#F3AFB6", "#F9C7C4", "#FCDAD0", "#FFEDE2"],
     oz: { rf: "#F7B48F", rfL: "#FDD0B0", rfLL: "#FFE8D3", rfD: "#E08F74", rfDD: "#B96C68", puch: ["#D98FBE", "#F0B4D3", "#FAD5E6", "#FFF2F8"], piw: [["#DE8872", "#F6AF90", "#FDD0B4", "#FFEBDB"], ["#D9BFD6", "#F3E1EC", "#FFF5FA", "#FFFFFF"]] },
   },
   mieta: {

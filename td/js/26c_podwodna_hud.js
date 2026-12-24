@@ -35,7 +35,8 @@ function tdDrawRange() {
     ctx.ellipse(m.x, m.y, 18, skyIsTop() ? 13.5 : 8, 0, 0, 6.283);
     ctx.stroke();
   }
-  // Wolne kręgi: świecący pierścień i duży „+” na fioletowym kółku, delikatnie pulsuje (przy CALM stoi) – 7.12.2026
+  // Wolne kręgi: świecący pierścień i duży „+” na kółku, delikatnie pulsuje (przy CALM stoi) – 7.12.2026.
+  // Kółko jest fioletowe, a na fioletowej ziemi (lawenda, mapa 3) malinowe: SKY.plus
   const p = CALM ? 0.5 : 0.5 + 0.5 * Math.sin(4 * T),
     strong = TD.mode === "build";
   for (const pad of tdPads()) {
@@ -47,12 +48,12 @@ function tdDrawRange() {
     ctx.stroke();
     const by = pad.y - 19 - 2 * p,
       pr = 8.5 + (strong ? 0.8 * p : 0);
-    ctx.globalAlpha = strong ? 1 : 0.65;
-    ctx.fillStyle = TDUI.violetD;
+    ctx.globalAlpha = strong ? 1 : SKY.plus ? 0.85 : 0.65;
+    ctx.fillStyle = SKY.plusD || TDUI.violetD;
     circ(pad.x, by + 1.6, pr);
     ctx.fillStyle = "#fff";
     circ(pad.x, by, pr + 1.5);
-    ctx.fillStyle = TDUI.violet;
+    ctx.fillStyle = SKY.plus || TDUI.violet;
     circ(pad.x, by, pr);
     ctx.fillStyle = "#fff";
     rr(pad.x - 4.5, by - 1.3, 9, 2.6, 1.3);

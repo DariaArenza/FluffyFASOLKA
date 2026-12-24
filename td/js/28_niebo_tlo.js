@@ -55,6 +55,8 @@ const SKY = {
   pad: "#9D90D8",
   padD: "#7C6EC2",
   padIn: "#B5AAE8",
+  plus: "", // znak „+” nad wolnym kręgiem: [barwa plus, cień plusD]; puste = fiolet interfejsu
+  plusD: "",
   water: "#8FD3F6",
   seaEdge: "", // złota krawędź morza chmur (mapa 2, zachód słońca)
 };
