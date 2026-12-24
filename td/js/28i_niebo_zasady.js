@@ -10,7 +10,7 @@ const TD_TSHORT = {
   kry: "Szybkie strzały w stwora, który jest najbliżej bazy.",
   grom: "Piorun przeskakuje na kolejne stwory obok.",
   wia: "Spowalnia stwory w zasięgu, sam nie rani.",
-  alt: "Sama nie strzela, przyspiesza wieże w zasięgu.",
+  alt: "Przyspiesza wieże w zasięgu, wzmacnia Wiatraczek.",
   pod: "Cofa stwora do tyłu, ciężkie tylko spowalnia.",
 };
 // Strony „Jak grać”: t – tytuł, rows – linijki [ikonka, tekst]; ikonka to znak albo funkcja (x, y), która ją rysuje. Liczby biorą się ze stałych z 24.

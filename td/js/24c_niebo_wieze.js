@@ -75,7 +75,7 @@ const TD_TOWERS = {
   // Altana – wsparcie: wieże w zasięgu strzelają szybciej (dwie altany się nie sumują – działa silniejsza)
   alt: {
     n: "Altana",
-    d: "Wsparcie: sama nie strzela, ale wieże w jej zasięgu strzelają szybciej. Wiatraczkowi nie pomaga, bo nie strzela. Dwie altany się nie sumują (działa silniejsza).",
+    d: "Wsparcie: sama nie strzela, ale wieże w jej zasięgu strzelają szybciej. Wiatraczek w jej zasięgu mocniej spowalnia. Dwie altany się nie sumują (działa silniejsza).",
     lvMax: 4,
     aura: 1,
     cost: 80,
@@ -131,6 +131,9 @@ const TD_GROM_JUMP = 0.7, // każdy przeskok pioruna: 70% obrażeń poprzedniego
   TD_WIA_LAST = 1.5; // spowolnienie Wiatraczka trwa jeszcze tyle s po wyjściu z zasięgu
 // Ciężki stwór (Podmuch go nie cofa): 3+ życia albo boss
 const tdHeavy = (e) => !!TD_EN[e.t].boss || TD_EN[e.t].lives >= 3;
+// Mnożnik szybkości stworów przy Wiatraczku; altana (w.bH) wzmacnia spowolnienie o tyle, o ile skraca przerwę innym wieżom, najniżej do TD_WIA_MIN
+const TD_WIA_MIN = 0.3;
+const tdWiaSlow = (w) => Math.min(tdStat(w, "slow"), Math.max(TD_WIA_MIN, 1 - (1 - tdStat(w, "slow")) * (1 + (w.bH || 0))));
 // Strzał wieży lokacji; zwraca true, gdy wieża zadziałała (wtedy czeka rate s)
 function tdSkyFire(w) {
   const range = tdStat(w, "rng") * (w.bR || 1), // bR – altana „Daleki wzrok”
@@ -142,7 +145,7 @@ function tdSkyFire(w) {
     // Wiatraczek: co 0,25 s spowalnia wszystkich w zasięgu
     const list = TD.enemies.filter(inR);
     if (!list.length) return false;
-    const f = tdStat(w, "slow"),
+    const f = tdWiaSlow(w),
       wk = tdStat(w, "weak");
     for (const e of list) {
       tdSlow(e, f, TD_WIA_LAST); // wiatr trzyma jeszcze chwilę po wyjściu z zasięgu

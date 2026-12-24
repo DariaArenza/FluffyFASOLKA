@@ -162,8 +162,6 @@ function tdMousePower() {
 const tdRngY = (k, y) => (TD_TOWERS[k].aura ? y : y - 12);
 // Czy altana rodzaju k z miejsca (x, y) i zasięgiem r obejmuje krąg p
 const tdAuraIn = (k, x, y, r, p) => Math.hypot(x - p.x, tdRngY(k, y) - p.y) <= r;
-// Czy altana na poziomie lv (rodzaj k) daje coś wieży w: Wiatraczek nie strzela, więc zyskuje tylko dalszy zasięg
-const tdAuraHelps = (k, lv, w) => !TD_TOWERS[w.k].aura && (w.k !== "wia" || !!(TD_TOWERS[k].reach && TD_TOWERS[k].reach[lv]));
 function tdAuras() {
   const al = TD.towers.filter((s) => TD_TOWERS[s.k].haste && !(s.stun > 0) && !(s.wel > 0));
   for (const w of TD.towers) {
@@ -180,7 +178,8 @@ function tdAuras() {
     w.bC = 1 - h;
     w.bD = 1 + a;
     w.bR = 1 + r;
-    w.buf = h > 0 && (w.k !== "wia" || r > 0); // do rysowania poświaty
+    w.bH = h; // Wiatraczek: o tyle mocniej spowalnia (tdWiaSlow, 24c)
+    w.buf = h > 0; // do rysowania poświaty
   }
 }
 function updateTD(dt) {

@@ -5,10 +5,9 @@ function tdDrawRange() {
   if (m && (m.kind === "pad" || m.kind === "tower")) {
     const opt = m.pick >= 0 && m.opts[m.pick];
     let range = 0,
-      k = m.kind === "tower" ? m.ref.k : opt && TD_TOWERS[opt.id] ? opt.id : null, // wieża, której koło widać
-      lv = 0;
+      k = m.kind === "tower" ? m.ref.k : opt && TD_TOWERS[opt.id] ? opt.id : null; // wieża, której koło widać
     // wieża: zasięg na bieżącym poziomie (przy wybranym ulepszeniu – na następnym)
-    if (m.kind === "tower") (lv = opt && opt.id === "up" ? opt.info.lv : m.ref.lv), (range = TD_TOWERS[k].rng[lv] * (m.ref.bR || 1) || 0);
+    if (m.kind === "tower") range = TD_TOWERS[k].rng[opt && opt.id === "up" ? opt.info.lv : m.ref.lv] * (m.ref.bR || 1) || 0;
     else if (k) range = TD_TOWERS[k].rng[0] * (TD_TOWERS[k].aura ? 1 : 1 + Math.max(0, ...TD.towers.map((s) => (TD_TOWERS[s.k].reach && tdAuraIn(s.k, s.x, s.y, tdStat(s, "rng"), m) ? tdStat(s, "reach") : 0))));
     if (range >= TD_ALL) {
       // cała mapa: lekka mgiełka na całym widoku i świecące kręgi pod wieżami, którym altana pomaga
@@ -40,7 +39,7 @@ function tdDrawRange() {
       ctx.strokeStyle = "rgba(255,255,255,.95)";
       ctx.lineWidth = 2.5;
       for (const w of TD.towers) {
-        if (w === m.ref || !tdAuraHelps(k, lv, w) || !tdAuraIn(k, m.x, m.y, range, w)) continue;
+        if (w === m.ref || TD_TOWERS[w.k].aura || !tdAuraIn(k, m.x, m.y, range, w)) continue;
         ctx.beginPath();
         ctx.ellipse(w.x, w.y, 23, 17, 0, 0, 6.283);
         ctx.stroke();
