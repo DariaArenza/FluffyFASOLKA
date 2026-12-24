@@ -15,6 +15,10 @@ function rysuj(odkryta) { // odkryta: wszystkie mapy otwarte
     // ściana tarasu: brzeg trawy, trzy warstwy fioletowej skały
     const x0 = Math.min(...P.map((p) => p[0])), x1 = Math.max(...P.map((p) => p[0]));
     for (const [c, dy] of [["rgba(80,76,160,.3)", sc + 9], ["#6A65B0", sc], ["#8480C6", sc * 0.8], ["#9C98D8", sc * 0.52], [barwy.e0, 8], [barwy.e1, 5]]) { ctx.fillStyle = c; krzywa(P, dy); ctx.fill(); }
+    ctx.save(); krzywa(P, sc); ctx.clip(); // załamania skały i zwisające kępki
+    const dol = []; for (let x = x0 + 30, i = 0; x < x1 - 20; x += 34 + 16 * Math.sin(i * 2.3), i++) { let y = 0; for (let k = 250; k < 540; k += 2) if (ctx.isPointInPath(x * K, k * K)) y = k; dol.push([x, y, i]); }
+    for (const [x, y, i] of dol) { const h = sc * (0.5 + 0.22 * Math.sin(i * 1.7)), w = 9 + 4 * Math.sin(i * 2.9); dmPoly([[x - w, y - h], [x + w * 0.2, y - h - 3], [x + w * 0.1, y + 2], [x - w * 0.6, y + 2]], "rgba(214,210,246,.34)"); dmPoly([[x + w * 0.2, y - h - 3], [x + w, y - h + 2], [x + w * 0.7, y + 2], [x + w * 0.1, y + 2]], "rgba(70,62,150,.24)"); }
+    ctx.restore();
     const g = ctx.createLinearGradient(x0, 0, x1, 0); barwy.g.forEach(([k, c]) => g.addColorStop(k, c));
     ctx.fillStyle = g; krzywa(P, 0); ctx.fill();
     ctx.save(); krzywa(P, 0); ctx.clip();
@@ -181,13 +185,13 @@ function rysuj(odkryta) { // odkryta: wszystkie mapy otwarte
     TR3 = [[1282, 226], [1306, 192], [1300, 160], [1354, 138], [1440, 146], [1530, 140], [1630, 158], [1760, 160], [1856, 190], [1876, 280], [1826, 360], [1730, 388], [1640, 376], [1550, 378], [1450, 346], [1370, 354], [1300, 322], [1314, 270]];
   // taras 1: łąka i ogród (zieleń przechodzi w miętę)
   lad(TR1, 34, { e0: "#5F9358", e1: "#7DB46C", g: [[0, "#AED07B"], [0.38, "#ABD28A"], [0.62, "#A4D8B4"], [1, "#A5DAC3"]] }, [[330, 300, 190, "rgba(222,240,176,.6)"], [620, 300, 180, "rgba(214,245,226,.55)"], [90, 400, 130, "rgba(106,154,62,.25)"]]);
-  rabata("#8DB752", [[120, 200, 62], [200, 190, 40], [90, 300, 34], [160, 372, 92], [262, 366, 42]]);
-  rabata("#83C6AE", [[560, 190, 60], [650, 186, 60], [745, 190, 52], [690, 322, 92], [600, 326, 34]]);
+  rabata("#8DB752", [[120, 200, 62], [200, 190, 40], [90, 300, 34], [160, 326, 84], [262, 338, 42]]);
+  rabata("#83C6AE", [[560, 190, 60], [650, 186, 60], [745, 190, 52], [690, 274, 88], [600, 292, 34], [806, 352, 40]]);
   styl(0);
-  deco([["krz", 110, 206, 1.2, 0], ["krz", 178, 190, 1, 0], ["krz", 238, 186, 0.7, 1], ["krz", 90, 262, 1, 0], ["ozTulipany", 236, 316, 0.92], ["krz", 96, 326, 1.15, 0], ["ozWiatrak", 172, 366, 1.36], ["krz", 112, 374, 0.95, 1], ["krz", 232, 382, 0.8, 1], ["ozPiwonie", 126, 390, 1.1, 1], ["krz", 90, 396, 0.7, 2], ["ozPiwonie", 214, 394, 1.05, 0], ["krz", 262, 386, 0.55, 2], ["ozDrzewo", 396, 218, 0.95], ["krz", 436, 222, 0.6, 2], ["krz", 350, 188, 0.7, 0]]);
+  deco([["krz", 110, 206, 1.2, 0], ["krz", 178, 190, 1, 0], ["krz", 238, 186, 0.7, 1], ["krz", 90, 262, 1, 0], ["ozTulipany", 250, 310, 0.92], ["krz", 96, 300, 1.15, 0], ["ozWiatrak", 172, 336, 1.36], ["krz", 112, 346, 0.95, 1], ["krz", 232, 352, 0.8, 1], ["ozPiwonie", 126, 362, 1.1, 1], ["krz", 90, 368, 0.7, 2], ["ozPiwonie", 214, 364, 1.05, 0], ["krz", 262, 358, 0.55, 2], ["ozDrzewo", 396, 218, 0.95], ["krz", 436, 222, 0.6, 2], ["krz", 350, 188, 0.7, 0]]);
   ctx.fillStyle = TS.fl; for (const [x, y, k] of [[400, 290, 1], [470, 326, 1]]) for (const [a, b, r] of [[0, 0, 3.4], [10, -5, 2.6], [-9, 5, 2.8], [6, 8, 2.2], [18, 3, 2]]) dnBlossom(x + a * k, y + b, r, TS.fl, DM.core);
   styl(1);
-  deco([["krz", 560, 184, 1.1, 0], ["krz", 632, 176, 1.25, 0], ["krz", 716, 182, 1.1, 0], ["krz", 786, 196, 0.8, 1], ["krz", 772, 280, 0.95, 0], ["krz", 612, 288, 0.95, 0], ["ozSzklarnia", 694, 318, 1.36], ["krz", 768, 330, 0.8, 1], ["ozPiwonie", 632, 336, 1.1, 0], ["krz", 598, 336, 0.6, 2], ["ozPiwonie", 750, 340, 1.05, 1], ["dmOne", 540, 268, 1.02], ["dmOne", 568, 282, 0.74], ["dmOne", 512, 284, 0.62], ["krz", 546, 288, 0.5, 2]]);
+  deco([["krz", 560, 184, 1.1, 0], ["krz", 632, 176, 1.25, 0], ["krz", 716, 182, 1.1, 0], ["krz", 786, 196, 0.8, 1], ["krz", 776, 246, 0.95, 0], ["krz", 612, 254, 0.95, 0], ["ozSzklarnia", 694, 284, 1.36], ["krz", 768, 298, 0.8, 1], ["ozPiwonie", 632, 304, 1.1, 0], ["krz", 598, 304, 0.6, 2], ["ozPiwonie", 750, 308, 1.05, 1], ["krz", 842, 340, 0.6, 1], ["ozFontanna", 806, 352, 0.86], ["krz", 772, 362, 0.45, 2], ["dmOne", 540, 268, 1.02], ["dmOne", 568, 282, 0.74], ["dmOne", 512, 284, 0.62], ["krz", 546, 288, 0.5, 2]]);
   // taras 2: burza
   lad(TR2, 44, { e0: "#5D78B8", e1: "#7C98D2", g: [[0, "#9FC4DE"], [0.5, "#93AFE0"], [1, "#9CBCE8"]] }, [[1130, 280, 200, "rgba(196,212,250,.5)"], [1000, 160, 150, "rgba(78,92,170,.4)"], [1290, 180, 130, "rgba(78,92,170,.3)"]]);
   TP_ST.burza = Object.assign({}, TP_ST.mieta, { sh: "rgba(40,48,110,.27)", fol: [["#46589C", "#5265A8", "#6075B6", "#7087C4"], ["#5C72B4", "#6C84C4", "#839BD4", "#9CB3E2"], ["#7A93CE", "#92ABDE", "#ADC3EC", "#CBDCF7"]], fl: "#FFFFFF" });
@@ -221,10 +225,14 @@ function rysuj(odkryta) { // odkryta: wszystkie mapy otwarte
       G = R.map((_, i) => { let a = 0, b = 0, n = 0; for (let k = Math.max(0, i - 7); k <= Math.min(R.length - 1, i + 7); k++) { a += R[k][0]; b += R[k][1]; n++; } return [a / n, b / n]; });
     wloczka(G, 0, G.length); slupki(934, 430, 358, 44, 34); slupki(1340, 392, 320, 42, 33); }
   for (const [x, y, q] of [[1392, 500, 30], [1470, 510, 34], [1556, 500, 32]]) chmura(x, y, q, TON);
+  // plan pierwszy: niska zieleń przy przednim brzegu tarasów
+  styl(0); deco([["krz", 150, 454, 0.6, 1], ["krz", 190, 459, 0.55, 2], ["ozPiwonie", 222, 460, 1, 0], ["krz", 420, 456, 0.7, 1], ["ozPiwonie", 454, 459, 1, 1]]);
+  styl(1); deco([["krz", 690, 456, 0.8, 1], ["krz", 730, 459, 0.6, 2], ["ozPiwonie", 762, 461, 1, 0], ["krz", 994, 456, 0.6, 1]]);
+  styl(1, BURZA); TS = TP_ST.burza; deco([["krz", 1012, 381, 0.62, 1], ["krz", 1044, 385, 0.42, 2], ["krz", 1212, 386, 0.5, 2]]);
   // wieloryb krąży nad przełęczą
   ctx.fillStyle = "rgba(40,48,110,.2)"; ell(1240, 288, 56, 10);
   dmIn(1228, 214, 1.6, -0.08, () => SKY_EN.boss({ k: "boss", t: 1, id: 1, hp: 1, max: 1, ph: 0 }, 0));
-  zwiewna(0.5, () => { ctx.fillStyle = "#FFFFFF"; [[486, 452, 26], [1076, 448, 28], [1250, 432, 32], [1660, 408, 30], [70, 330, 24]].forEach(([x, y, r]) => oblok(x, y, r)); });
+  zwiewna(0.5, () => { ctx.fillStyle = "#FFFFFF"; [[1076, 448, 28], [1250, 432, 32], [1660, 408, 30], [70, 330, 24]].forEach(([x, y, r]) => oblok(x, y, r)); });
   ramka(0, 0, W, H, 50, [[1700, 0, 200], [1460, 540, 130], [1920, 200, 130]], [[1070, 0, 270], [1700, 0, 260], [1920, 200, 190]]);
   // pałac stoi przed górną ramką, więc jego dachy wystają ponad chmury
   styl(1, BLEKIT); TS = TP_ST.pogodne;
