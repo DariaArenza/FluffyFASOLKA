@@ -62,7 +62,7 @@ function tdDrawSelect() {
       open = tdLvOpen(i);
     stCard({
       x, y, w: Ly.w, h: Ly.h, i, th: ST_TD, F: TDF,
-      name: L.name, sub: L.sub, diff: L.diff, best: TDS.best[i] || 0, total: L.waves,
+      name: L.name, sub: L.sub, diff: L.cardDiff || L.diff, best: TDS.best[i] || 0, total: L.waves,
       lock: !open, won: !!TDS.won[i], perf: !!TDS.perf[i], next: i === nextI, stars: TDS.stars[i] || 0, inf: TDS.inf[i] || 0,
       cheese: 0, // ser Fasolki – nie w tej grze
       hats: [], // czapki Fasolki – nie w tej grze

@@ -1,5 +1,5 @@
 // Balans Little Bean Defense: gracz-automat (lbd_automat.js, Playwright, bez rysowania), gry liczone naraz na wszystkich rdzeniach.
-// Użycie: node docs/narzedzia/lbd_symulacja.js '<json>', np. '{"N":6,"cases":[{"n":"M3","q":"?mapa3","lv":2,"mods":[{"hpMul":1.4}]}]}'
+// Użycie: node docs/narzedzia/lbd_symulacja.js '<json>', np. '{"N":6,"cases":[{"n":"M3","lv":2,"mods":[{"hpMul":1.4}]}]}'
 // cases: n – nazwa, q – dopisek adresu, lv – numer mapy od 0, sw – zwrotnica ["A","B","smart"], mods – zmienione pola mapy (każdy wpis to osobna próba)
 //   w mods także: tw – statystyki wież {"grom":{"dmg":[16,24,35,50]}}, kb – Kryształowa na bossy, st – stałe z 24 {"TD_SEN":0.2,"TD_KUB":0.3}, kubX – gdzie na dywaniku (x) stwór dostaje kubraczek
 // plans: gk, g, k, mix, sup; skills: 0 początkujący, 1 przeciętny, 2 dobry; N – ile losowań; W – ile przeglądarek naraz
@@ -20,7 +20,7 @@ async function pageFor(b, c, mod) {
     for (const k in mod.st) { const u = t.replace(new RegExp(`\\b${k} = [\\d.]+`), `${k} = ${mod.st[k]}`); if (u === t && !t.includes(`${k} = ${mod.st[k]}`)) throw new Error('Nie ma stałej ' + k); t = u; }
     await r.fulfill({ body: t, contentType: 'text/javascript' });
   });
-  await p.goto('file://' + path + c.q);
+  await p.goto('file://' + path + (c.q || ''));
   await p.evaluate(automat, { br: O.br || 0, merge: O.merge || 0, inf: O.inf || 0, kubX: mod.kubX });
   return p;
 }
@@ -50,7 +50,7 @@ function opis(R) {
     const b = await chromium.launch();
     let p, last;
     for (let j; (j = jobs.shift()); ) {
-      const { c, mod, sw } = j.row, key = c.q + JSON.stringify(mod);
+      const { c, mod, sw } = j.row, key = (c.q || '') + JSON.stringify(mod);
       if (key !== last) { if (p) await p.close(); p = await pageFor(b, c, mod); last = key; }
       const { st, kubX, ...m } = mod;
       if (O.loss) m.lives = 1000;

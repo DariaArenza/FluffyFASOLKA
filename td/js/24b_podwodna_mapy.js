@@ -310,11 +310,15 @@ try {
 } catch (t) {}
 TDS.won.forEach((w, i) => (TDS.stars[i] = Math.max(TDS.stars[i] || 0, w ? (TDS.perf[i] ? 3 : 1) : 0))); // wygrane sprzed gwiazdek
 // Wygrana mapa odblokowuje następną – także mapy dodane później (np. Las wodorostów po starej wygranej Głębinie)
-TDS.won.forEach((w, i) => w && (TDS.unl = Math.max(TDS.unl, Math.min(TD_LEVELS.length, i + 2))));
+// Mapa dopisana do TD_LEVELS w późniejszym pliku (24f) musi wywołać tdUnlFix() jeszcze raz.
+function tdUnlFix() {
+  TDS.won.forEach((w, i) => w && (TDS.unl = Math.max(TDS.unl, Math.min(TD_LEVELS.length, i + 2))));
+}
+tdUnlFix();
 // Czy mapa i jest odblokowana: kolejne po wygranej poprzedniej, a mapa z polem req – po wygranej mapy req
 function tdLvOpen(i) {
   const L = TD_LEVELS[i];
-  return i < TDS.unl || !!L.test || (L.req !== undefined && !!TDS.won[L.req]);
+  return i < TDS.unl || (L.req !== undefined && !!TDS.won[L.req]);
 }
 function tdSave() {
   try {

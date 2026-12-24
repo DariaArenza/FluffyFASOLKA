@@ -327,7 +327,12 @@ Mapa 1 (`24b`): trasa ok. 2830 px (wcześniej 2250) – balans fal do sprawdzeni
          - Mapy 1 i 2: wyniki symulacji takie same jak przed zmianą (12 i 36 zestawów po 10 losowań).
          - Porządki: symulacja podzielona na `lbd_symulacja.js` (ustawienia i wyniki) i `lbd_automat.js` (gracz-automat), liczy na wszystkich rdzeniach (ok. 3 razy szybciej, te same wyniki); nowe opcje `loss`, `st`, `kubX`. Usunięte nieużywane resztki Fasolki (`HATN`, `ICO`, `ST_KW`). Pliki gry nie wymagały dzielenia.
          - **Uwaga do kroku 7:** mapa 3 ma `diff: 1` z mapy 1, więc karta pokaże ją jako łatwą. Nie zmieniać samego `diff` – od niego zależą też fale (`li` w `tdWave`) i liczba bossów w finale (`TD_BOSS_FINAL`). Dodać osobne pole tylko dla karty, np. `cardDiff: 3` (26e), a `diff` zostawić.
-       - **Plan dodania mapy 3 do gry (kolejność):** (1)–(6) – gotowe; (7) karta wyboru i otwieranie po wygraniu mapy 2, potem scalenie.
+       - **✅ Mapa 3, krok 7 – karta i otwieranie (lbd-0.9.62, 24.12.2026):**
+         - Mapa 3 jest widoczna dla wszystkich i otwiera się po wygraniu mapy 2. Usunięte: warunek `?mapa3` i pole `test` (wcześniejsze wzmianki o nich w tym dokumencie są nieaktualne).
+         - Karta: „Trudna · senne kafelki i kubraczki, 20 fal”, 3 gwiazdki trudności z nowego pola `cardDiff: 3` (26e; bez tego pola karta bierze `diff`), obrazek – śpiąca owca. `diff: 1` bez zmian, bo zależą od niego fale i liczba bossów.
+         - Stary zapis: `tdUnlFix()` (24b) wołane jeszcze raz w 24f po dopisaniu mapy 3 do `TD_LEVELS` – inaczej wygrana mapa 2 nie otwierałaby mapy 3. Następna mapa dopisywana poza 24b też musi to wywołać.
+         - Test w kodzie: nowy gracz i wygrana tylko mapa 1 – mapa 3 zamknięta; stary zapis z wygraną mapą 2 – otwarta; wygranie mapy 2 w grze otwiera ją od razu i po odświeżeniu. Strona „Wełniana Dolina” w Zasadach jest u wszystkich, także u nowego gracza. Mapy 1 i 2: dane, fale 1–60, obraz i wyniki symulacji identyczne jak w lbd-0.9.61; fale i symulacja mapy 3 też.
+       - **Plan dodania mapy 3 do gry:** (1)–(7) – gotowe; zostało scalenie do main (za zgodą użytkowniczki).
        - Do decyzji: propozycja biomu z pięciu wysp (łąka, dmuchawce, owieczki, burza, pałac), boss mapy. Potem: balans symulacją, wejście do gry.
    **Tło mapy 2:** zrobione w kodzie (28n). Zapasowo, gdyby miało być z ChatGPT: prompt w `docs/ref_podniebne/prompt_tlo_mapy2.txt` (jako wzory dołączyć `td/img/tlo_niebo.webp` i `mapa2_podglad.png`; niebo lawendowo-brzoskwiniowe, bez różu, żeby nie zlewało się z trawą). Docelowo plik `td/img/tlo_zachod.webp`.
 

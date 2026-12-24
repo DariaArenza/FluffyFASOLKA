@@ -4,7 +4,7 @@
 // Strzałki ←/→ zmieniają stronę, Escape zamyka (tdKey w 27).
 const TD_RULES = { open: false, p: 0 };
 // Strony: t – tytuł, rows – linijki [ikonka, tekst]; ikonka to znak albo funkcja (x, y), która ją rysuje.
-// Strona o mapie 3 pokazuje się sama, gdy mapa jest w grze (TD_LEVELS) – teraz tylko pod ?mapa3. Liczby biorą się ze stałych z 24.
+// Strona o mapie 3 pokazuje się sama, gdy mapa jest w grze (TD_LEVELS), czyli od lbd-0.9.62 u wszystkich. Liczby biorą się ze stałych z 24.
 const tdPct = (f) => Math.round(100 * f) + "%";
 const TD_RULES_PAGES = [
   {
