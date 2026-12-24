@@ -45,7 +45,7 @@ function tdLevelPic(i, x, y, w, h) {
 // ---------- ekran końca ----------
 // Dwa kafelki po wygranej: pokonany boss mapy i wieża, która pokonała najwięcej stworów
 function tdEndTiles(x, y, w) {
-  const b = TD.L.boss || "boss",
+  const b = TD.res && TD.res.far ? "smo" : TD.L.boss || "boss",
     top = TD.towers.reduce((a, t) => ((t.kills || 0) > (a ? a.kills : 0) ? t : a), null),
     L = [["pokonany boss", TD_EN[b].n, (cx, cy) => tdFoeIcon(b, cx, cy, 0.5)]];
   if (top) L.push([`najlepsza · pokonała ${top.kills}`, TD_TOWERS[top.k].n, (cx, cy) => {
@@ -83,7 +83,7 @@ function tdDrawEnd() {
     h = R.win ? 270 : 232,
     x = (VW - w) / 2,
     y = Math.max(60, (VH - h) / 2 - 20);
-  uiWindow(x, y, w, h, R.win ? "Kryształ obroniony!" : R.inf ? "Gra bez końca" : "Kryształ pękł…", "", null, R.win || R.inf ? {} : { head: "#C9668A", deep: "#A84A70", fold: "#7E3252" });
+  uiWindow(x, y, w, h, R.far ? "Setna fala pokonana!" : R.win ? "Kryształ obroniony!" : R.inf ? (R.cleared < TD_FAR ? "Wyzwanie 100 fal" : "Gra bez końca") : "Kryształ pękł…", "", null, R.win || R.inf ? {} : { head: "#C9668A", deep: "#A84A70", fold: "#7E3252" });
   ctx.textAlign = "center";
   let ly = y + 100;
   const line = (s, yy, c, f) => ((ctx.fillStyle = c), (ctx.font = f), (ctx.textAlign = "center"), ctx.fillText(s, VW / 2, yy, w - 24));
@@ -103,11 +103,11 @@ function tdDrawEnd() {
         tdStar(sx, sy, 17 * (1.5 - 0.5 * p));
       }
     }
-    line(R.stars === 3 ? "Bez straty życia!" : R.stars === 2 ? "Druga gwiazdka! Trzecia jest za brak strat." : `Druga gwiazdka: strać najwyżej ${TD_STAR2} żyć.`, y + 92, TDUI.text, TDF(700, 12));
+    line(R.far ? (R.first ? `+${TD_FAR_STARS} gwiazdki! Wydasz je w „Ulepszeniach”` : "Nocny Smok znów śpi spokojnie") : R.stars === 3 ? "Bez straty życia!" : R.stars === 2 ? "Druga gwiazdka! Trzecia jest za brak strat." : `Druga gwiazdka: strać najwyżej ${TD_STAR2} żyć.`, y + 92, TDUI.text, TDF(700, 12));
     ly = y + 108;
     if (!R.hats.length) tdEndTiles(x + 12, y + 104, w - 24);
   } else {
-    line(R.inf ? `Fala ${R.cleared}` + (R.rec ? " – nowy rekord!" : "") : `${TD.L.name} · fale: ${R.cleared}/${TD.L.waves}`, y + 62, R.rec ? "#C98518" : TDUI.text, TDF(R.inf ? 900 : 700, R.inf ? 17 : 13));
+    line(R.inf ? `Fala ${R.cleared}` + (R.cleared < TD_FAR ? " ze 100" : "") + (R.rec ? " – nowy rekord!" : "") : `${TD.L.name} · fale: ${R.cleared}/${TD.L.waves}`, y + 62, R.rec ? "#C98518" : TDUI.text, TDF(R.inf ? 900 : 700, R.inf ? 17 : 13));
     if (R.inf) line(`${TD.L.name} · rekord: fala ${TDS.inf[TD.lv] || 0}`, y + 84, TDUI.text, TDF(700, 12));
   }
   if (R.hats.length) {
@@ -143,6 +143,6 @@ function tdDrawEnd() {
   if (next) tdBtn(bx, by, bw, 38, "Dalej", () => tdStart(nast), { primary: 1, ico: "play", fs: 12 });
   // powrót do menu Fasolki
   const half = R.win ? (w - 32) / 2 : w - 24;
-  if (R.win) tdBtn(x + 12, by + 46, half, 36, "Bez końca", tdInfGo, { violet: 1, ico: "auto", fs: 13 }); // dalsze fale z tymi samymi wieżami (25b)
+  if (R.win) tdBtn(x + 12, by + 46, half, 36, R.far ? "Bez końca" : "Do 100. fali", tdInfGo, { violet: 1, ico: "auto", fs: 13 }); // dalsze fale z tymi samymi wieżami (25b, 33)
   tdBtn(x + w - 12 - half, by + 46, half, 36, R.win ? "Do Fasolki" : "Wróć do Fasolki", () => openMenu("start"), { soft: 1, ico: "home", fs: 13 });
 }

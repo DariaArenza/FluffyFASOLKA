@@ -114,5 +114,15 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | `32d_burza_ruch.js` | ruch: smugi wiatru, woda, ozdoby (TP_RUCH), deszcz, burzowe chmury nad ramką (`sky.ramkaPo`), pioruny co BU_PIO sekund w trzy cele (tylko obraz); ziemia i płyty (TP_WLASNE.burzaM, tu też nowe warstwy `powietrze` i `nad`). |
 | `32e_kraina_brama.js` | brama (wir w chmurach) i baza (okruch Kryształowego Serca) wszystkich map Krainy Wiatru – wołają je tdGate i tdBase (26a), gdy mapa jest w KR_M (buKraina). Lampki na stopniu = wygrane mapy krainy (buOkruchy). Wełniana Dolina i stara mapa 1 mają nadal rysunki z 28d. |
 
+## Fale 21–100, mroczne stwory i Ulepszenia
+| Plik | Co zawiera |
+|---|---|
+| `33_fale100.js` | zasady wyzwania „100 fal” (ładuje się przed 25): kto i od której fali dochodzi (TD_MROK, TD_NOWE, tdRodz, tdFarFoe), skład fali (tdWaveFar), zdrowie (TD_FAR_HP, tdInfHp) i prędkość (tdSpMul), moce nowych stworów (tdFarMoce, tdTarHit, tdFaza), poziomy wież 5–7 (`w.rk` 0–3, TD_RK, TD_RK_COST, tdRkUp, tdRkBuy; liczby wieży – tdLvV), wygrana w setnej fali (tdFarWin, zapis `TDS.w100`). |
+| `33b_mroczne.js` | mroczne wersje stworów: te same rysunki przebarwione na osobnym płótnie, wspólnym dla rodzaju (mrKol, mrRys). |
+| `33c_nowe_stwory.js` | rysunki: kom Kometka, zol Tęczowy żółw, cma Księżycowa ćma, zuk Meteorowy żuk, smo Nocny Smok; tęczowa tarcza (skyEnTar) i wstęga z gwiazdkami pod wieżą poziomu 5–7 (skyRanga). |
+| `33d_gwiazdki.js` | okienko „Ulepszenia” na ekranie krainy: sześć stałych ulepszeń za gwiazdki (TD_DRZ, tdDrzV – wartość używana w 25, 25b, 26c), zapis `TDS.drz`. |
+
+- Prędkość gry: TD_SPD i tdSpeedNext (26g). Fale 1–20 liczy dalej stary kod w 24b; `TD.inf` włącza zasady z 33.
+
 - Kolejność map w krainie (i przycisk „Dalej” po wygranej, krNast w 31c) bierze się z KR_M, nie z numerów w TD_LEVELS; numerów nie zmieniaj, bo zapis gracza trzyma według nich wyniki.
 - Prośba „Połóż telefon bokiem”: `#obroc` w `td/index.html`, lbdObroc w `99_start.js`. Dźwięk: próba od razu po wczytaniu, potem pierwsze dotknięcie; `navigator.audioSession = "playback"`, żeby iPhone z wyciszeniem też grał (29).

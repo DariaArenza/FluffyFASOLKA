@@ -1,7 +1,7 @@
 // 29f_niebo_wejscie.js — Little Bean Defense: wejście bossa (24.12.2026). Przez mapę przesuwa się jego wielki cień, a na środku pojawia się
 // wstążka z imieniem. TD.bossIn = {t, k} ustawia tdSpawn (25) dla pełnego bossa; czas liczy updateTD (25b). Przy CALM sama wstążka.
 const TD_BOSS_T = 2.8,
-  TD_BOSS_SUB = { boss: "Jego grzmot ogłusza wieże", kro: "Z jej nasionek wyrastają siewki", kot: "Dotknij oplątanej wieży!" };
+  TD_BOSS_SUB = { boss: "Jego grzmot ogłusza wieże", kro: "Z jej nasionek wyrastają siewki", kot: "Dotknij oplątanej wieży!", smo: "Ma trzy etapy i woła pomocników" };
 function tdBossShadow() {
   const B = TD.bossIn;
   if (!B || CALM) return;
@@ -28,6 +28,6 @@ function tdBossRibbon() {
     k = CALM ? 1 : 0.8 + 0.2 * popOut(Math.min(1, B.t / 0.3));
   ctx.translate(VW / 2, 118);
   ctx.scale(k, k);
-  uiRibbon(0, -28, w, 58, n, TD_BOSS_SUB[B.k], { fs: 24, s: 1.25, head: "#C9507F", deep: "#A03B63", fold: "#74294A" });
+  uiRibbon(0, -28, w, 58, n, TD_BOSS_SUB[tdRodz(B.k)], { fs: 24, s: 1.25, head: "#C9507F", deep: "#A03B63", fold: "#74294A" });
   ctx.restore();
 }

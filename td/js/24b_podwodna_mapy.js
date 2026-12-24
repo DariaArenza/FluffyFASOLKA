@@ -212,7 +212,6 @@ const TD_BOSS_FROM = 10,
   TD_CROWD_MAX = 3,
   TD_CROWD_HP = 0.45;
 function tdCrowdBoss(L, w) {
-  if (w > L.waves) return Math.min(TD_CROWD_MAX, Math.floor((w - L.waves) / 10));
   return w >= TD_CROWD_FROM && w < L.waves ? Math.min(TD_CROWD_MAX, 1 + Math.floor((w - TD_CROWD_FROM) / TD_CROWD_EVERY)) : 0;
 }
 // Premia za falę: do połowy mapy +6 za każdą falę, potem tylko +2
@@ -222,23 +221,20 @@ function tdWaveBonus(L, w) {
 }
 function tdBossCount(L, w) {
   if (w < TD_BOSS_FROM || w === L.waves) return 0;
-  if (w > L.waves) return (w - L.waves) % 3 ? 0 : Math.min(TD_BOSS_MAX, 1 + Math.floor((w - L.waves) / 7)); // bez końca: co 3 fale, z czasem więcej
   const n = Math.floor((w - TD_BOSS_FROM) / TD_BOSS_EVERY) + 1; // bossowie ostatniej (lub tej) fali z bossami
   if ((w - TD_BOSS_FROM) % TD_BOSS_EVERY === 0) return Math.min(TD_BOSS_MAX, n);
   return w >= L.waves - TD_BOSS_END && w < L.waves ? Math.max(1, Math.min(TD_BOSS_MAX, n) - 1) : 0;
 }
 function tdWave(L, n) {
+  if (n >= L.waves) return tdWaveFar(L, n + 1); // fale 21–100 i dalej (33)
   const w = n + 1,
     li = Math.min(2, L.diff - 1),
     last = w === L.waves,
     groups = [],
     F = L.first,
-    inf = w > L.waves, // gra bez końca: wszystkie stwory, także z innych map
     B = L.boss || "boss", // boss tej mapy
     X = L.extra || {}, // nowe stwory: od której fali
-    more1 = inf ? 1 + Math.floor((w - L.waves) / 8) : 0, // bez końca: co falę inny gość, z czasem w większej liczbie
-    guest = inf ? ["sli", "isk", "par", "zaj", "bal"][(w - L.waves - 1) % 5] : "",
-    xn = (k, step) => (Array.isArray(X[k]) ? cnt(X[k][0], X[k][1], 0) : cnt(X[k], step, 0)) + (guest === k ? more1 : 0),
+    xn = (k, step) => (Array.isArray(X[k]) ? cnt(X[k][0], X[k][1], 0) : cnt(X[k], step, 0)),
     // po 12. fali liczba stworów rośnie wolniej (za to mają więcej zdrowia – tdHpMul)
     ew = w <= 12 ? w : 12 + (w - 12) * 0.3,
     cnt = (from, step, extra) => (from && w >= from ? Math.max(1, Math.floor((ew - from) / step) + 1) + extra : 0),
@@ -286,7 +282,7 @@ function tdWave(L, n) {
   const bossN = tdBossCount(L, w),
     bossAdd = bossN - (mid ? 1 : 0);
   // pierwszy boss fali jest pełny, każdy kolejny słabszy (TD_BOSS_WEAK zdrowia)
-  for (let i = 0; i < bossAdd; i++) out.push(i || mid ? [inf && i % 2 ? (B === "boss" ? "kro" : "boss") : B, 3.2, TD_BOSS_WEAK] : [B, 2.5], ["por", 0.6]);
+  for (let i = 0; i < bossAdd; i++) out.push(i || mid ? [B, 3.2, TD_BOSS_WEAK] : [B, 2.5], ["por", 0.6]);
   if (last) {
     (L.final || [B]).forEach((b, i) => out.push([b, i ? 4 : 2.5], ["por", 0.6]));
     // finał: dodatkowi, słabsi bossowie lecą jeszcze za głównymi
@@ -301,8 +297,8 @@ function tdWave(L, n) {
   out.theme = !bossN && !mid && crowd && theme < 0 ? (crowd > 1 ? `Bossowie w tłumie: ${crowd}!` : "Boss w tłumie!") : bossN > 1 ? `Bossowie: ${bossN + crowd}!` : mid ? "Boss: " + TD_EN[mid[1]].n + "!" : bossN ? "Boss: " + TD_EN[B].n + "!" : theme >= 0 ? TD_THEMES[theme] : "";
   return out;
 }
-// Zapis postępu: unl – ile map odblokowanych, best – najwięcej pokonanych fal, won/perf – wygrane / bez straty życia, stars – gwiazdki (1–3), inf – najdalsza fala w grze bez końca
-let TDS = { unl: 1, best: [0, 0, 0, 0, 0, 0], won: [0, 0, 0, 0, 0, 0], perf: [0, 0, 0, 0, 0, 0], stars: [0, 0, 0, 0, 0, 0], inf: [0, 0, 0, 0, 0, 0] };
+// Zapis postępu: unl – ile map odblokowanych, best – najwięcej pokonanych fal, won/perf – wygrane / bez straty życia, stars – gwiazdki (1–3), inf – najdalsza fala po wygranej (21–100 i dalej), w100 – pokonana setna fala, drz – kupione Ulepszenia (33d)
+let TDS = { unl: 1, best: [0, 0, 0, 0, 0, 0], won: [0, 0, 0, 0, 0, 0], perf: [0, 0, 0, 0, 0, 0], stars: [0, 0, 0, 0, 0, 0], inf: [0, 0, 0, 0, 0, 0], w100: [0, 0, 0, 0, 0, 0], drz: {} };
 try {
   const t = JSON.parse(localStorage.getItem("lbd_td") || "null");
   t && t.best && (TDS = Object.assign(TDS, t));

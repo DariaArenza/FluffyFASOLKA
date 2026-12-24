@@ -214,9 +214,9 @@ function tdSkyFire(w) {
 // Ikonki statystyk w menu budowy dla wież lokacji (woła je tdChips w 26d). Pola id takie same na każdym poziomie,
 // żeby przy ulepszaniu było widać „stara → nowa”. Na 4. poziomie korona „mistrz”.
 // sen – wieża na sennym kręgu (dłuższa przerwa między strzałami)
-function tdSkyChips(k, lv, sen) {
+function tdSkyChips(k, lv, sen, rk) {
   const t = TD_TOWERS[k],
-    v = (key) => (t[key] ? t[key][lv] : 0),
+    v = (key) => tdLvV(k, key, lv, rk),
     out = [],
     add = (id, i, txt) => out.push({ id, i, v: String(txt) }),
     pc = (f) => Math.round(100 - 100 * f);

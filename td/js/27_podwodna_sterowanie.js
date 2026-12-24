@@ -1,8 +1,8 @@
 // 27_podwodna_sterowanie.js — Little Bean Defense: dotyk i klawiatura (tdTap, tdKey), menu budowy i ulepszeń, opis w menu gry. Dźwięki – 29, muzyka – 29b.
 // Statystyki wieży słowami (pełny opis po rozwinięciu chmurki)
-function tdTowerStats(k, lv, sen) {
+function tdTowerStats(k, lv, sen, rk) {
   const t = TD_TOWERS[k],
-    v = (key) => t[key][lv] * (key === "rate" ? tdSenK(sen) : 1), // sen – wieża na sennym kręgu
+    v = (key) => tdLvV(k, key, lv, rk) * (key === "rate" ? tdSenK(sen) : 1), // sen – wieża na sennym kręgu
     pc = (f) => Math.round(100 - 100 * f),
     stats = {
       kry: () => (v("multi") ? "Dwa strzały naraz. " : "") + `Obrażenia ${v("dmg")} co ${tdNum(v("rate"))} s w jeden cel · zasięg ${v("rng")}` + (v("pierce") ? " · przebija pancerz" : ""),
@@ -68,13 +68,14 @@ function tdOpen(kind, x, y, ref, quiet) {
     const w = ref,
       t = TD_TOWERS[w.k],
       up = t.up[w.lv],
+      rk = up ? null : tdRkUp(w), // poziomy 5–7 (33)
       ways = up && w.lv === 2 && t.lv4b ? [0, 1] : up ? [0] : [], // na 4. poziom prowadzą dwie drogi
       mix = tdMergeAround(w),
-      pos = tdArc(x, y, ways.length + (mix.length ? 1 : 0) + 1),
+      pos = tdArc(x, y, ways.length + (rk ? 1 : 0) + (mix.length ? 1 : 0) + 1),
       back = tdRefund(w),
       backEn = tdRefundEn(w);
     let slot = 0;
-    m.info = { t: t.n, k: w.k, lv: w.lv, kills: t.aura ? undefined : w.kills || 0 };
+    m.info = { t: t.n, k: w.k, lv: w.lv, rk: w.rk, kills: t.aura ? undefined : w.kills || 0 };
     for (const i of ways)
       m.opts.push({
         id: "up",
@@ -88,10 +89,23 @@ function tdOpen(kind, x, y, ref, quiet) {
         info: { t: ways.length > 1 ? "Poziom 4: " + t.way[i] : `Ulepsz: ${t.n}`, k: w.k, lv: w.lv + 1 + i, up: 1 },
         fn: () => tdUpgrade(w, i),
       });
+    if (rk)
+      m.opts.push({
+        id: "up",
+        ico: "⬆",
+        x: pos[slot][0],
+        y: pos[slot++][1],
+        cost: rk[0] + "+" + rk[1] + "◆",
+        okf: () => TD.coins >= rk[0] && TD.en >= rk[1],
+        act: 1,
+        btn: `Ulepsz · ${rk[0]} +${rk[1]}◆`,
+        info: { t: `Ulepsz: ${t.n}`, k: w.k, lv: w.lv, rk: (w.rk || 0) + 1, up: 1 },
+        fn: () => tdRkBuy(w),
+      });
     // łączenie z sąsiednią wieżą (24e)
     if (mix.length) {
       const near = tdMergeNear(w),
-        res = [...new Set(near.map((o) => `${TD_TOWERS[o.k].n} → ${TD_TOWERS[tdMixRes(w, o)].n}: ${tdMixShort(tdMixRes(w, o), tdLvN(w), m.sen)}.`))];
+        res = [...new Set(near.map((o) => `${TD_TOWERS[o.k].n} → ${TD_TOWERS[tdMixRes(w, o)].n}: ${tdMixShort(tdMixRes(w, o), tdLvN(w), m.sen, Math.max(w.rk || 0, o.rk || 0))}.`))];
       m.opts.push({
         id: "mix",
         ico: "mix",
@@ -193,6 +207,7 @@ function tdTap(x, y) {
 }
 function tdKey(e) {
   const k = e.code;
+  if (TD_DRZW.open) return void (/^(Escape|KeyP|Enter|Space)$/.test(k) && (e.preventDefault(), tdDrzClose())); // Ulepszenia (33d)
   if (TD_RULES.open) return void (e.preventDefault(), tdRulesKey(k)); // Poradnik (28i)
   if (TD_ALBUM.open) return void (/^(Escape|KeyP|Enter|Space)$/.test(k) && (e.preventDefault(), tdAlbumClose())); // nowości (29e)
   if (TD_PAUSE.open && k !== "Escape" && k !== "KeyP") return; // Menu (29d)
@@ -213,5 +228,5 @@ function tdKey(e) {
     else tdStartWave();
   }
   if (k === "KeyM") tdMousePower();
-  if (k === "KeyF") (TD.speed = TD.speed === 1 ? 2 : TD.speed === 2 ? 4 : 1), tdSfx("fast");
+  if (k === "KeyF") tdSpeedNext();
 }

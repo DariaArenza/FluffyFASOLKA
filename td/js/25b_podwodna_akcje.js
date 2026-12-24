@@ -5,18 +5,19 @@
 // Gwiazdki za wygraną: 1 – mapa ukończona, 2 – stracone najwyżej TD_STAR2 żyć, 3 – żadne
 const TD_STAR2 = 5;
 const tdStars = (lost) => (lost ? (lost <= TD_STAR2 ? 2 : 1) : 3);
-// Gra bez końca: po wygranej kolejne, coraz trudniejsze fale z tymi samymi wieżami
+// Dalsza gra z tymi samymi wieżami: po 20. fali wyzwanie do setnej (kryształ odzyskuje wszystkie życia), po setnej gra bez końca
 function tdInfGo() {
   const c = tdWaveBonus(TD.L, TD.wave);
   TD.inf = true;
-  TD.infOld = TDS.inf[TD.lv] || 0; // rekord sprzed tej gry
+  if (TD.wave < TD_FAR) TD.infOld = TDS.inf[TD.lv] || 0; // rekord sprzed tej gry
+  TD.lives = Math.max(TD.lives, TD.L.lives + tdDrzV("life"));
   TD.res = null;
   TD.mode = "build";
   TD.joy = 1;
   tdForkTurn();
   TD.coins += c;
   tdAddEn(1);
-  tdMsg(`Gra bez końca! +${c} monet`, 2.6);
+  tdMsg(TD.wave < TD_FAR ? `Gramy do setnej fali! Życia odnowione, +${c} monet, wieże rosną do 7. poziomu` : `Gra bez końca! Życia odnowione, +${c} monet`, 5);
   tdSfx("start");
 }
 function tdInfSave() {
@@ -84,7 +85,7 @@ function tdPay(coins, energy) {
 function tdBuild(x, y, k) {
   const cost = TD_TOWERS[k].cost;
   if (!tdPay(cost, 0)) return;
-  TD.towers.push({ k, x, y, lv: 0, cd: 0.2, stun: 0, aim: -1.57, anim: 0, spent: cost, fresh: cost });
+  TD.towers.push({ k, x, y, lv: 0, rk: 0, cd: 0.2, stun: 0, aim: -1.57, anim: 0, spent: cost, fresh: cost });
   tdFx(x, y - 6, TDC.stoneL, 8);
   tdSfx("build");
   tdSfx({ kry: "kr", grom: "st", wia: "wia", alt: "alt", pod: "pod" }[k]); // wieża przedstawia się swoim odgłosem
@@ -145,7 +146,7 @@ function tdMousePower() {
   const [x, y] = TD.L.mouse;
   TD.rings.push({ k: "power", x, y: y - 12, r: 420, t: 0, max: 0.8 });
   for (const e of TD.enemies) if (e.hp > 0) {
-    e.freeze = up("td_bub") ? 4.5 : 3; // ulepszenie wiewiórki (14)
+    e.freeze = 3 + tdDrzV("bub"); // stałe ulepszenie (33d)
     tdFx(e.x, e.y, "#DFF6FF", 5, true);
   }
   try {
@@ -176,8 +177,8 @@ function tdAuras() {
           r = Math.max(r, tdStat(s, "reach"));
         }
     w.bC = 1 - h;
-    w.bD = 1 + a;
-    w.bR = 1 + r;
+    w.bD = (1 + a) * (1 + tdDrzV("dmg")); // z ulepszeniami za gwiazdki (33d)
+    w.bR = (1 + r) * (1 + tdDrzV("rng"));
     w.bH = h; // Wiatraczek: o tyle mocniej spowalnia (tdWiaSlow, 24c)
     w.buf = h > 0; // do rysowania poświaty
   }
@@ -194,7 +195,7 @@ function updateTD(dt) {
   przUpd(dt); // przelatujące ptaki i chmury (29g)
   tdAlbumTick();
   tdVendUpd(dt); // borsuk-nurek (56)
-  // przyspieszenie ×2/×4: kilka zwykłych kroków na klatkę (pociski nie przeskakują celów)
+  // przyspieszenie ×2/×4/×6: kilka zwykłych kroków na klatkę (pociski nie przeskakują celów)
   if (TD.mode === "wave") {
     if (TD.speed > 1) rapTd("fast", dt);
     for (let i = 0; i < TD.speed && TD.mode === "wave"; i++) tdSim(dt);
@@ -224,7 +225,8 @@ function updateTD(dt) {
   TD.shine = Math.max(0, TD.shine - dt / 1.8);
   // Okienko z nowymi czapkami chwilę po wygranej.
   const R = TD.res;
-  if (R && !R.shown && (R.t += dt) > 1.2) {
+  if (R) R.t += dt; // zegar idzie dalej także po pokazaniu przycisków – inaczej trzecia gwiazdka się nie zapala
+  if (R && !R.shown && R.t > 1.2) {
     R.shown = true;
     if (R.hats.length) showChest(R.hats, R.hats.length > 1 ? "Dwie czapeczki z głębin!" : "Czapeczka z głębin!");
   }

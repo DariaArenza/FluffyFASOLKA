@@ -69,7 +69,7 @@ function tdSil(t, col) {
   try {
     ctx = c.getContext("2d");
     CALM = 1;
-    ctx.setTransform(6, 0, 0, 6, 240, 276);
+    t === "smo" ? ctx.setTransform(4.3, 0, 0, 4.3, 262, 300) : ctx.setTransform(6, 0, 0, 6, 240, 276);
     SKY_EN[t]({ t, ph: 0, icon: 1, k: "" }, 0);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.globalCompositeOperation = "source-in";
@@ -88,16 +88,24 @@ function tdAlbumDraw() {
   ctx.fillRect(0, 0, VW, VH);
   (A.open === "droga" ? tdDrogaNowe : tdAlbumFoe)(A);
 }
+// Trzy strony (A.pg): zwykłe stwory, mroczne i nowe z fal 21–100 (33)
+const TD_ALB_PG = [["Fale 1–20", (t) => !tdFarFoe(t)], ["Mroczne", (t) => !!TD_EN[t].base], ["Nowe z późnych fal", (t) => tdFarFoe(t) && !TD_EN[t].base]];
 function tdAlbumAll(x, y, w, bot) {
   const A = TD_ALBUM,
-    n = TD_EORD.length,
-    cols = 7,
-    cw = w / cols,
-    top = y + 18,
-    ch = (bot - top) / Math.ceil(n / cols),
-    got = TD_EORD.filter((t) => A.seen[t]).length;
-  tdRulesHint(`Dotknij stwora, aby zobaczyć jego zdrowie, moce i radę. Poznane: ${got}/${n}`, x, y, w);
-  TD_EORD.forEach((t, i) => {
+    all = TD_EORD.filter(TD_ALB_PG[A.pg || 0][1]),
+    n = all.length,
+    cols = Math.min(7, n),
+    cw = Math.min(100, w / cols),
+    top = y + 28,
+    ch = Math.min(130, (bot - top) / Math.ceil(n / cols));
+  let bx = x;
+  TD_ALB_PG.forEach(([s], i) => {
+    const bw = [86, 76, 138][i];
+    tdBtn(bx, y - 3, bw, 23, s, () => ((A.pg = i), tdSfx("tap")), { violet: (A.pg || 0) === i, soft: 1, fs: 11 });
+    bx += bw + 6;
+  });
+  tdDataText(`Dotknij stwora. Poznane: ${TD_EORD.filter((t) => A.seen[t]).length}/${TD_EORD.length}`, x + w, y + 12, TDF(700, 11.5), TDUI.sub, "right", w - (bx - x) - 6);
+  all.forEach((t, i) => {
     const row = Math.floor(i / cols),
       inRow = Math.min(cols, n - row * cols), // ostatni, niepełny rząd stoi na środku
       cx = x + w / 2 + ((i % cols) - (inRow - 1) / 2) * cw,
@@ -108,10 +116,10 @@ function tdAlbumAll(x, y, w, bot) {
     rr(cx - cw / 2 + 2.5, cy, cw - 5, ch - 7, 13);
     ctx.fill();
     const my = cy + (ch - 34) / 2 + 3;
-    if (ok) tdFoeIcon(t, cx, my + (t === "kro" ? 7 : t === "par" || t === "bal" ? 3 : 0), b ? 0.8 : 1.5);
+    if (ok) tdFoeIcon(t, cx, my + ({ kro: 7, par: 3, bal: 3, smo: 12 }[tdRodz(t)] || 0), t === "smo" ? 0.72 : b ? 0.8 : 1.5);
     else {
       const k = b ? 64 : 120;
-      ctx.drawImage(tdSil(t, "#C9C1DB"), cx - k / 2, my - k * 0.575 + (t === "kro" ? 7 : 0), k, k);
+      ctx.drawImage(tdSil(t, "#C9C1DB"), cx - k / 2, my - k * 0.575 + ({ kro: 7, smo: 12 }[tdRodz(t)] || 0), k, k);
     }
     ctx.fillStyle = ok ? TDUI.title : TDUI.sub;
     ctx.font = TDF(800, 10.5);
@@ -131,13 +139,13 @@ function tdAlbumFoe(A) {
     tx = x + 150,
     tw = w - 168;
   TDui.push({ x: 0, y: 0, w: VW, h: VH, fn: null }, { x, y, w, h, fn: null });
-  uiWindow(x, y, w, h, d.boss ? "Nowy boss!" : "Nowy stwór!", "");
+  uiWindow(x, y, w, h, d.boss ? "Nowy boss!" : d.base ? "Mroczny stwór!" : "Nowy stwór!", "");
   // obrazek na jasnym kółku
   ctx.fillStyle = d.boss ? "#FFE9C7" : "#E4DAF7";
   circ(x + 80, y + 98, 54);
   ctx.fillStyle = "rgba(255,255,255,.6)";
   circ(x + 74, y + 90, 40);
-  tdFoeIcon(t, x + 80, y + 100 + (t === "kro" ? 10 : t === "par" ? 8 : 3), d.boss ? 1.45 : 3);
+  tdFoeIcon(t, x + 80, y + 100 + ({ kro: 10, par: 8, smo: 16 }[tdRodz(t)] || 3), t === "smo" ? 1.15 : d.boss ? 1.45 : tdFarFoe(t) && !d.base ? 2.4 : 3);
   ctx.textAlign = "left";
   ctx.fillStyle = TDUI.title;
   ctx.font = TDF(900, 18);

@@ -188,7 +188,7 @@ function noiseHit(t, d, f, v, bus, type, f2, atk) {
 
 // ---------- odgłosy ----------
 // Najkrótsza przerwa między takimi samymi odgłosami (s) – przy x4 i wielu wieżach nie robi się hałas
-const SFX_GAP = { kr: 0.1, st: 0.14, pod: 0.16, wia: 2.6, gust: 0.5, mist: 0.4, ray: 0.12, umb: 0.12, slam: 0.2, ice: 0.15, seed: 1, x_pus: 0.12 },
+const SFX_GAP = { kr: 0.1, st: 0.14, pod: 0.16, wia: 2.6, gust: 0.5, mist: 0.4, ray: 0.12, umb: 0.12, slam: 0.2, ice: 0.15, seed: 1, x_pus: 0.12, tarcza: 0.6, lecz: 0.6 },
   sfxLast = {};
 let sfxHeat = 0, // ile odgłosów zagrało przed chwilą: im więcej, tym każdy cichszy
   sfxHeatT = 0;
@@ -251,6 +251,14 @@ const SFX = {
   // Siewka: małe pyknięcie
   x_pus: (n, z) => (z(0.05, 1400, 0.035, 700), n(700, 0.08, 0.025, "sine", 420)),
   // Królowa dmuchawców: długi wydech i pogodny akord
+  // stwory z fal 21–100 (33)
+  x_kom: (n, z) => (z(0.25, 4200, 0.03, 1200), n(1760, 0.3, 0.028, "sine", 587)),
+  x_zol: (n) => [523, 659, 784, 988].forEach((f, i) => n(f, 0.35, 0.026, "triangle", 0, 0.05 * i)),
+  x_cma: (n, z) => (z(0.3, 2600, 0.025, 900), n(1175, 0.35, 0.024, "sine", 784)),
+  x_zuk: (n, z) => (z(0.2, 420, 0.08, 160), n(180, 0.25, 0.055, "triangle", 90)),
+  x_smo: (n, z) => (z(1.4, 500, 0.08, 120, 0, 0.05), n(220, 1.2, 0.06, "sine", 82), [784, 988, 1175, 1568, 1976].forEach((f, i) => n(f, 0.6, 0.026, "sine", 0, 0.4 + 0.11 * i))),
+  tarcza: (n) => (n(659, 0.3, 0.02, "sine", 988), n(1319, 0.3, 0.014, "sine", 0, 0.08)),
+  lecz: (n) => [784, 988, 1319].forEach((f, i) => n(f, 0.3, 0.016, "sine", 0, 0.06 * i)),
   x_kro: (n, z) => {
     z(1.1, 1400, 0.06, 3200, 0, 0.3);
     n(659, 0.9, 0.05, "sine", 440, 0, 0.1);

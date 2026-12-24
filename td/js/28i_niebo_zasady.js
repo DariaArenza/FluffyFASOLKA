@@ -39,10 +39,20 @@ const TD_RULES_PAGES = [
     t: "Monety, diamenty i menu",
     rows: [
       ["🪙", "Monety dostajesz za pokonane stwory i za każdą przetrwaną falę."],
-      [(x, y) => tdIco("en", x, y - 4, 1), `Diamenty: +1 za każdą falę, najwyżej ${TD_EN_MAX}. Potrzebujesz ich na 4. poziom wieży i na łączenie wież.`],
+      [(x, y) => tdIco("en", x, y - 4, 1), `Diamenty: +1 za każdą falę, najwyżej ${TD_EN_MAX}. Potrzebujesz ich od 4. poziomu wieży i na łączenie wież.`],
       ["+", `Diament kupisz też za monety: dotknij „+” przy liczniku u góry. Pierwszy kosztuje ${TD_SWAP} monet, każdy następny o ${TD_SWAP_UP} więcej.`],
       ["❤", "Życia widać w lewym górnym rogu. Nie wracają w trakcie mapy."],
       ["☰", "„Menu” zatrzymuje grę. „Resetuj” zaczyna mapę od nowa."],
+    ],
+  },
+  {
+    t: "Fale 21–100 i ulepszenia",
+    rows: [
+      ["100", "Po wygranej możesz grać dalej, aż do setnej fali. Kryształ odzyskuje wtedy wszystkie życia, a wieże zostają."],
+      ["⬆", "Od 21. fali wieże z 4. poziomu ulepszysz do 7. Diamentów dostajesz więcej: 2 za falę, a 4 za co piątą."],
+      ["☾", "Przychodzą mroczne stwory: mają więcej zdrowia i mocniejsze sztuczki. Od 36. fali dochodzą zupełnie nowe."],
+      ["👑", "W setnej fali czeka Nocny Smok. Ma trzy etapy, a każdy jest groźniejszy."],
+      ["★", `Gwiazdki wydasz na ekranie krainy w „Ulepszeniach”, które działają na każdej mapie. Pierwsza pokonana setna fala na mapie daje ${TD_FAR_STARS} gwiazdki.`],
     ],
   },
   { t: "Jak liczą się obrażenia", rows: null }, // tdDataCalc (29c)
@@ -62,7 +72,7 @@ function tdRulesOpen(tab) {
   if (typeof tab === "number") TD_RULES.tab = tab;
   TD_RULES.open = true;
   TD_RULES.card = "";
-  TD_DATA.n = !TD.L ? 0 : TD.mode === "wave" ? TD.wave - 1 : Math.min(TD.wave, TD.L.waves - 1); // trwająca fala, a w przerwie – następna
+  TD_DATA.n = !TD.L ? 0 : TD.mode === "wave" ? TD.wave - 1 : Math.min(TD.wave, (tdFarMax() || TD.wave + 1) - 1, TD_FAR - 1); // trwająca fala, a w przerwie – następna
   TD.menu = null;
   tdSfx("tap");
 }
@@ -78,6 +88,7 @@ function tdRulesTab(i) {
 function tdRulesCard(k) {
   TD_RULES.card = k;
   TD_DATA.lv = 0;
+  if (TD_EN[k] && tdFarFoe(k)) TD_DATA.n = Math.max(TD_DATA.n, tdFarFoe(k) - 1); // stwór z późnych fal: od razu fala, w której się pojawia
   TD_DATA.table = false;
   tdSfx("tap");
 }
