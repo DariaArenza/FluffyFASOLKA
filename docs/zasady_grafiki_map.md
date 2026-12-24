@@ -137,3 +137,4 @@ Jeden wolny wiatr (`tpWiatr`) i małe wychylenia. Najwięcej rusza się woda, st
 - Ozdoby mogą wystawać poza brzeg mapy (u góry szczyty i korony, u dołu krzewy i zwisające pędy) i lekko wchodzić na brzeg drogi (zgoda użytkowniczki 24.12.2026), ale nigdy na kręgi ani na środek drogi.
 - Krzewy na dole w 2–3 dużych kępach, nie w równym rządku.
 - Kałuże są przezroczyste (widać trawę i kamienie), jaśniejsze i bledsze niż niebieskie płyty wiatru, żeby się z nimi nie myliły; na drodze małe.
+- Woda ma mieć źródło w głębi: cienka w oddali, szersza z przodu, wtopiona w zbocze (pasek „naklejony” na skale odrzucony).

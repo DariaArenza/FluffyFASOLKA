@@ -146,9 +146,11 @@ const buKopa = (x, z, cx, cz, rx, rz, H, sd, f = 1) => {
     p = 1 - r * (1 + f * m * (0.12 * Math.sin(3 * a + sd) + 0.09 * Math.sin(5 * a + sd * 2.3) + 0.055 * Math.sin(9 * a + sd * 1.7)));
   return p <= 0 ? 70 * p : H * (0.45 * p * p * (3 - 2 * p) + 0.55 * Math.pow(p, 1.4));
 };
+// górski potok: koryto w układzie ziemi (x zależnie od z), wypływa zza przełęczy między szczytami i rozszerza się ku widzowi; zwraca [odległość od środka, pół szerokości]
+const buPotok = (x, z) => { const t = Math.max(0, Math.min(1, (z - 84) / 88)); return [x - (72 - 43 * Math.pow(t, 0.75) + 2.6 * Math.sin(t * 7.5)), 1.5 + 4.6 * t]; };
 const BU_BRYLY = [
-  { x0: -42, x1: 350, z0: 20, z1: 222, h: (x, z) => { // lewa góra: szczyt, ramię w prawo, niższa kopa z wodospadem
-    let h = buKopa(x, z, 140, 84, 142, 46, 106, 0.6); h = buSmax(h, buKopa(x, z, 16, 112, 100, 58, 66, 2.1), 16); h = buSmax(h, buKopa(x, z, 246, 62, 88, 26, 34, 4.2, 0.6), 10); return buSmax(h, buKopa(x, z, 2, 172, 50, 36, 66, 5.2, 0.6), 9); } },
+  { x0: -42, x1: 350, z0: 20, z1: 222, h: (x, z) => { // lewa góra: szczyt, ramię w prawo, koryto potoku
+    let h = buKopa(x, z, 140, 84, 142, 46, 106, 0.6); h = buSmax(h, buKopa(x, z, 6, 112, 100, 58, 66, 2.1), 16); h = buSmax(h, buKopa(x, z, 246, 62, 88, 26, 34, 4.2, 0.6), 10); const [d, w] = buPotok(x, z); return h - Math.min(6, Math.max(0, h) * 0.3) * Math.exp(-((d / (w * 1.7)) ** 2)); }, woda: buPotok },
   { x0: 632, x1: 1002, z0: 16, z1: 268, h: (x, z) => { // prawa góra, z niej wyrasta półka latarni
     let h = buKopa(x, z, 934, 104, 150, 62, 112, 3.3); h = buSmax(h, buKopa(x, z, 772, 66, 110, 30, 50, 1.2, 0.7), 14);
     const kr = 246 - 0.0052 * (x - 888) ** 2 + 2.4 * Math.sin(x * 0.09) + 1.4 * Math.sin(x * 0.21), b = Math.min(kr - z, (x - 822 - 2 * Math.sin(z * 0.12)) * 1.1, z - 84), t = Math.max(0, Math.min(1, b / 13)); // odległość od brzegu półki
@@ -175,6 +177,11 @@ function buBryla(n) {
       const ao = (at(gx + 12, gz) + at(gx - 12, gz) + at(gx, gz + 12) + at(gx, gz - 12)) / 4 - h; // > 0 zagłębienie, < 0 grzbiet
       const s = (0.6 * hx - 0.3 * hz + 0.62) / l, fa = 2.2 * Math.sin(X * 0.09 + 1) + 1.2 * Math.sin(X * 0.23), v = 0.06 + 0.78 * s - 0.05 * Math.max(-3, Math.min(5, ao));
       const tr = (nz > 0.8 && h < 44) || h + fa < 7, c = tr ? buTon(Z, 0.3 + 0.62 * s - 0.03 * Math.max(-2, Math.min(5, ao))) : buTon(R, v);
+      if (tr && !n && X < 62 && z - h < 60) continue; // trawa z tyłu góry nie wychodzi na niebo
+      if (B.woda) { // woda wtopiona w zbocze: ciemny brzeg, błękit, smugi i piana wzdłuż nurtu
+        const [d0, w0] = B.woda(X, z), u = d0 / w0;
+        if (Math.abs(u) < 1.35) { const f = z - h, m = Math.sin(u * 6 + 0.7 * Math.sin(f * 0.11)) + 0.7 * Math.sin(f * 0.23 + u * 3), k = Math.abs(u) > 1 ? buHex("#454D92") : Math.abs(u) > 0.78 ? buHex(BU_NIEB.d) : m > 1.05 ? [255, 255, 255] : m > 0.35 ? buHex(BU_NIEB.l) : buHex(BU_NIEB.c); for (let q2 = 0; q2 < 3; q2++) c[q2] = k[q2]; }
+      }
       const a = Math.min(1, h / 2.2) * 255, dol = y < top - 1 ? top : y + 1;
       for (let Y = y; Y < dol; Y++) { const o = (Y * W + px) * 4; D[o] = c[0]; D[o + 1] = c[1]; D[o + 2] = c[2]; D[o + 3] = a; }
       top = y;
@@ -226,7 +233,7 @@ function buKaluza(x, y, q, n, d, zl) {
   for (const [a, b, k] of n % 2 ? [[0.3, 0.12, 0.26]] : [[-0.36, -0.06, 0.24], [0.38, 0.12, 0.17]]) for (const z of [1, 0.5]) { ctx.strokeStyle = `rgba(255,255,255,${z === 1 ? 0.5 : 0.85})`; ctx.lineWidth = 0.9; ctx.beginPath(); ctx.ellipse(x + a * q, y + b * q, k * q * z, k * q * z * 0.4, 0, 0, 6.284); ctx.stroke(); }
 }
 const BU_GORY = [
-  () => { buCien(); buDal(); ctx.fillStyle = TS.sh; ctx.beginPath(); ctx.ellipse(136, 124, 80, 8, -0.04, 0, 7); ctx.fill(); ell(24, 205, 52, 8); buBrylaRys(0); for (const a of [[196, 128, 7], [209, 122, 4.6]]) buKamien(...a); },
+  () => { buCien(); buDal(); ctx.fillStyle = TS.sh; ctx.beginPath(); ctx.ellipse(136, 124, 80, 8, -0.04, 0, 7); ctx.fill(); buBrylaRys(0); for (const a of [[196, 128, 7], [209, 122, 4.6]]) buKamien(...a); },
   () => { ctx.fillStyle = TS.sh; ctx.beginPath(); ctx.ellipse(760, 90, 50, 5, 0.1, 0, 7); ctx.fill(); ctx.beginPath(); ctx.ellipse(906, 240, 92, 20, 0.05, 0, 7); ctx.fill(); buBrylaRys(1); for (const a of [[690, 84, 5], [806, 142, 6.4], [817, 148, 4.4], [832, 236, 6.4], [843, 243, 5], [946, 246, 6]]) buKamien(...a); buSnop();
     for (const a of [[372, 78, 20, 1], [120, 240, 27, 2], [384, 416, 24, 3, 0, 1], [738, 256, 17, 4], [504, 512, 36, 5], [636, 506, 22, 6]]) buKaluza(...a); // na trawie
     for (const a of [[181, 330, 14, 2, 1], [298, 111, 15, 5, 1], [388, 459, 18, 4, 1], [797, 232, 14, 1, 1], [512, 322, 13, 6, 1]]) buKaluza(...a); // na drodze
@@ -239,13 +246,14 @@ const BU_GORY = [
 function buGory(v) { BU_GORY[v](); }
 // strumyk deszczówki: spada ze skał, biegnie przy brzegu i wpada do kałuży – jeden kształt, barwa po barwie
 function buStrumyk() {
-  const B = () => { ctx.moveTo(10, 202); ctx.bezierCurveTo(12, 236, 44, 250, 38, 282); ctx.bezierCurveTo(33, 312, 28, 326, 58, 352); }, P = (k, d) => { ell(74, 362 + d, 46 * k, 17 * k); ell(104, 368 + d, 32 * k, 12 * k); ell(48, 356 + d, 30 * k, 12 * k); };
+  const B = () => { ctx.moveTo(31, 146); ctx.bezierCurveTo(27, 180, 16, 204, 24, 236); ctx.bezierCurveTo(31, 262, 44, 270, 38, 296); ctx.bezierCurveTo(33, 318, 34, 334, 58, 352); }, P = (k, d) => { ell(74, 362 + d, 46 * k, 17 * k); ell(104, 368 + d, 32 * k, 12 * k); ell(48, 356 + d, 30 * k, 12 * k); };
+  ctx.save(); ctx.beginPath(); ctx.rect(-60, 155, 300, 300); ctx.clip();
   for (const [c, w, k, d] of [[TS.bed[1], 21, 1.07, 1], [BU_NIEB.dd, 16, 1, 0], [BU_NIEB.c, 12.5, 0.93, 1.2], [BU_NIEB.l, 4.5, 0.62, 2]]) { ozLinia(c, w, B); ctx.fillStyle = c; P(k, d); }
-  const g = ctx.createLinearGradient(0, 112, 0, 206); g.addColorStop(0, "#DDEDFF"); g.addColorStop(0.5, "#8FBAF4"); g.addColorStop(1, "#5C8DDE"); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(4, 112); ctx.quadraticCurveTo(9, 106, 14, 111); ctx.bezierCurveTo(19, 134, 16, 160, 21, 206); ctx.lineTo(-1, 206); ctx.bezierCurveTo(1, 170, 1, 140, 4, 112); ctx.fill();
-  for (const [x, a, b, w] of [[6, 122, 158, 1.6], [9.5, 116, 186, 2.2], [13, 126, 158, 1.5], [4, 170, 200, 2], [15.5, 166, 198, 1.8]]) ozLinia("rgba(255,255,255,.85)", w, () => { ctx.moveTo(x, a); ctx.lineTo(x, b); });
-  for (const [x, y, q] of [[-2, 206, 5], [5, 210, 6.4], [13, 211, 5.6], [21, 207, 5]]) { ctx.fillStyle = "#FFFFFF"; circ(x, y, q); }
+  ctx.restore();
+  for (const [x, y, w, h] of [[30, 156, 7.4, 2.8], [33, 160, 5, 2], [27, 167, 5, 1.6]]) { ctx.fillStyle = "rgba(255,255,255,.8)"; ell(x, y, w, h); } // piana u stóp góry
+  for (const [x, y, l] of [[24, 200, 9], [25, 236, 8], [39, 286, 9], [37, 322, 8]]) ozLinia("rgba(255,255,255,.75)", 1.3, () => { ctx.moveTo(x, y); ctx.quadraticCurveTo(x - 1.6, y + l / 2, x + 0.6, y + l); });
   for (const [x, y, q] of [[62, 360, 11], [98, 367, 8], [82, 371, 6]]) for (const z of [1, 0.5]) { ctx.strokeStyle = "rgba(255,255,255,.8)"; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.ellipse(x, y, q * z, q * z * 0.38, 0, 0, 6.284); ctx.stroke(); }
-  for (const [x, y, q] of [[24, 250, 6], [52, 268, 5], [22, 300, 5.4], [54, 318, 5], [22, 340, 7], [124, 380, 6.4], [116, 354, 5], [44, 378, 5.4]]) { ctx.fillStyle = TS.sh; ell(x + 2, y + 3, q * 1.2, q * 0.6); buKamien(x, y, q); }
+  for (const [x, y, q] of [[18, 159, 5.4], [43, 163, 4.6], [11, 226, 6], [52, 266, 5], [22, 300, 5.4], [54, 318, 5], [22, 340, 7], [124, 380, 6.4], [116, 354, 5], [44, 378, 5.4]]) { ctx.fillStyle = TS.sh; ell(x + 2, y + 3, q * 1.2, q * 0.6); buKamien(x, y, q); }
 }
 // 6. Słój z błyskawicą – latarnia
 function buSloik() {
