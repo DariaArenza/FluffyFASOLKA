@@ -123,7 +123,7 @@ function tdTowerRows(k) {
     if (t.haste) out.push(row("Przerwa innych wież", (i) => pc(1 - t.haste[i])));
     if (t.pierce) out.push(row("Przebija pancerz", (i) => (t.pierce[i] ? "tak" : "–")));
   }
-  out.push(row("Zasięg", (i) => t.rng[i]));
+  out.push(row("Zasięg", (i) => tdRngTxt(t.rng[i])));
   return out;
 }
 function tdDataCalc() {

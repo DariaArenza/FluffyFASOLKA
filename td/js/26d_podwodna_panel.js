@@ -81,7 +81,7 @@ function tdChipDraw(x, y, w, c, prev) {
   ctx.fill();
   ctx.textAlign = "center";
   ctx.fillStyle = prev === undefined ? TDUI.title : "#23855A";
-  ctx.fillText(tdFitLine(prev ? tdChipVal(prev).replace(/( s|%)$/, "") + "→" + v : c.i + " " + v, w - 4, 11.5, 7.5, 900), x + w / 2, y + 14.5);
+  ctx.fillText(tdFitLine(prev && v !== "cała mapa" ? tdChipVal(prev).replace(/( s|%)$/, "") + "→" + v : c.i + " " + v, w - 4, 11.5, 7.5, 900), x + w / 2, y + 14.5);
   ctx.fillStyle = TDUI.text;
   ctx.fillText(tdFitLine(lbl, w - 4, 8.5, 6.5, 700), x + w / 2, y + 25.5);
   ctx.textAlign = "left";

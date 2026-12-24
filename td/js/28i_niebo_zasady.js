@@ -34,7 +34,7 @@ const TD_RULES_PAGES = [
       kry: "Szybkie strzały w stwora, który jest najbliżej bazy.",
       grom: "Piorun przeskakuje na kolejne stwory obok.",
       wia: "Spowalnia stwory w zasięgu, sam nie rani.",
-      alt: "Sama nie strzela – wieże w jej zasięgu strzelają szybciej.",
+      alt: "Sama nie strzela, przyspiesza wieże w zasięgu.",
       pod: "Cofa stwora do tyłu, ciężkie tylko spowalnia.",
     },
   },
