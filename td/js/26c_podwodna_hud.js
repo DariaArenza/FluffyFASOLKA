@@ -161,6 +161,7 @@ function tdDynamic(f) {
   tdGate(L.gate[0], L.gate[1]);
   tdBase(L.base[0], L.base[1]);
   krRamkaMapy(); // chmury Krainy Wiatru dookoła mapy, pod wieżami i stworami (31d)
+  if (skyIsTop()) tpWlasne("nad", CALM ? 0 : T); // pioruny nad ramką (32d)
   if (L.fork) tdDrawFork(); // zwrotnica (24d)
   tdDrawRange();
   tdDrawMore(); // mgiełka ślimaka, nasionka, nitka iskierek (28l)

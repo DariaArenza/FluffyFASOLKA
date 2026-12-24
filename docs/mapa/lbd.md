@@ -103,3 +103,15 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | `30f_welna_owczarnia.js` | mapa 3 „Wełniana Dolina”: owczarnia u góry, obok Domku (SKY_DECO.owczarnia, ok. 132 × 122). |
 | `30g_welna_sen.js` | mapa 3 „Wełniana Dolina”: rysunki działania nowych odcinków drogi – „z z z” przy sennych kręgach (weSenne, woła tdDynamic w 26c; weZzz też na karcie wieży, 26d) i kubraczek z włóczki na stworze (weKubraczek, woła tdEnemy w 26b). |
 | `30h_welna_kot.js` | boss mapy 3 Kot Kłębuś: rysunek (SKY_EN.kot, weMotek – kłębek z nitek, WE_KOT_K – powiększenie), włóczka na wieży (weOplot, woła tdTower w 26b), lecące kłębki i znak dotknięcia (weWelna, woła 26c), rozplątanie (SKY_RING.wel), znikanie (SKY_POP.kot). Ładuje się po 28l. Działanie: `weln` w TD_EN (24), tdWelCel / tdUpdWelna / tdUntie (25), dotknięcie w tdTap (27); w.wel – ile s wieża jest jeszcze oplątana. |
+
+## Mapa „Burzowa przełęcz” (mapa 3 Krainy Wiatru, numer 3 w TD_LEVELS)
+| Plik | Co zawiera |
+|---|---|
+| `32_burza_mapa.js` | barwy (TP_ST.burzaM), układ ozdób (TP_BU), trasa (buTrasa), kręgi, fale i zmienny wiatr: `TD.wiatr`, buWiatrUpd (woła tdSim, 25), buWiatrK (prędkość na płytach „w”, tdEnemySpeed), `BU_W` do rysowania. Co ile sekund wiatr się odwraca – pole mapy `wiatr`. |
+| `32b_burza_gory.js` | góry ulepione z jednej bryły (buBryla liczy je raz, ok. 0,6 s na komputerze), dalekie szczyty, potok, kałuże, snop światła, liście, zwisające pędy. |
+| `32c_burza_ozdoby.js` | ozdoby: latarnia, skalne okno z dzwonkami, łapacz piorunów, parasol z chmurką, drzewo na wietrze (42 klatki korony w pamięci BU_DRZ), pień, słój, rękaw, schodki. |
+| `32d_burza_ruch.js` | ruch: smugi wiatru, woda, ozdoby (TP_RUCH), deszcz, burzowe chmury nad ramką (`sky.ramkaPo`), pioruny co BU_PIO sekund w trzy cele (tylko obraz); ziemia i płyty (TP_WLASNE.burzaM, tu też nowe warstwy `powietrze` i `nad`). |
+| `32e_kraina_brama.js` | brama (wir w chmurach) i baza (okruch Kryształowego Serca) wszystkich map Krainy Wiatru – wołają je tdGate i tdBase (26a), gdy mapa jest w KR_M (buKraina). Lampki na stopniu = wygrane mapy krainy (buOkruchy). Wełniana Dolina i stara mapa 1 mają nadal rysunki z 28d. |
+
+- Kolejność map w krainie (i przycisk „Dalej” po wygranej, krNast w 31c) bierze się z KR_M, nie z numerów w TD_LEVELS; numerów nie zmieniaj, bo zapis gracza trzyma według nich wyniki.
+- Prośba „Połóż telefon bokiem”: `#obroc` w `td/index.html`, lbdObroc w `99_start.js`. Dźwięk: próba od razu po wczytaniu, potem pierwsze dotknięcie; `navigator.audioSession = "playback"`, żeby iPhone z wyciszeniem też grał (29).

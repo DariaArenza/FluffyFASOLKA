@@ -245,6 +245,8 @@ function krZamknij() {
   KR.karta = -1;
   tdSfx("tap");
 }
+// następna mapa krainy po mapie lv (undefined – nie ma albo jeszcze nie powstała)
+const krNast = (lv) => { const i = KR_M.findIndex((m) => m.lv === lv); return i >= 0 && KR_M[i + 1] ? KR_M[i + 1].lv : undefined; };
 // numer mapy w TD_LEVELS na otwartej karcie (undefined – mapa jeszcze nie powstała)
 const krKartaLv = () => (KR.karta === KR_SEN ? TD_LEVELS.findIndex((L) => L.sky && L.sky.tp === TP_M3) : KR_M[KR.karta].lv);
 function krGraj() {

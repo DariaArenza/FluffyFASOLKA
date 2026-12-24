@@ -30,12 +30,13 @@ Opis referencji:
 - **Wrogowie (4):** latawiec (szybki, liczny), chmurak (wytrzymały), kryształowy ptak (odporny), duch chmur (elitarny, dużo HP).
 - **Assety:** wyspa z trawą, mała wysepka, krąg pod wieżę z rombem, łuk ruin, kolumna, altana z kopułą, portal z kryształem, fioletowe chorągwie, żółty wiatraczek, różowe drzewo, krzak ze stokrotkami, kwiaty, chmura, balon, kryształy na wysepce.
 
-## Stan teraz (lbd-0.9.70, 24.12.2026)
+## Stan teraz (lbd-0.9.74, 24.12.2026)
 | Mapa | Otwiera się | Czym się wyróżnia | Dane |
 |---|---|---|---|
 | 1 „Wietrzna łąka” | od razu | zawijasy, wodospad, wiatr; boss Burzowy wieloryb | `28v` (fale, monety i życia z `24b`) |
 | 2 „Ogród dmuchawców” | po wygraniu mapy 1 | zwrotnica i dwie drogi; boss Królowa dmuchawców | `24d` |
-| 3 „Wełniana Dolina” | po wygraniu mapy 2 | senne kafelki, dywanik z kubraczkami; boss Kot Kłębuś | `24f` |
+| 3 „Burzowa przełęcz” | po wygraniu mapy 2 | zmienny wiatr na płytach, pioruny; boss Burzowy wieloryb | `32` |
+| dodatek „Wełniana Dolina” (Kraina Snu) | po wygraniu mapy 2 | senne kafelki, dywanik z kubraczkami; boss Kot Kłębuś | `24f` |
 
 - Każda mapa: 20 fal, potem gra bez końca; 5 wież z 4. poziomem w dwóch wersjach, łączenie wież, energia ◆, gwiazdki, album stworów, muzyka i dźwięki.
 - Stara mapa 1 „Podniebne wyspy” jest ukryta pod `td/index.html?stara1` – nie kasować (decyzja użytkowniczki).

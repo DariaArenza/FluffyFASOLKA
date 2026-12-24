@@ -15,6 +15,7 @@ function lbdDraw() {
 let last = performance.now();
 function loop(t) {
   (innerWidth === lastIW && innerHeight === lastIH) || resize();
+  if (ROT !== obrBylo) lbdObroc();
   const l = Math.max(0, t - last),
     e = Math.min(0.1, l / 1e3);
   last = t;
@@ -91,4 +92,14 @@ cv.addEventListener(
 );
 addEventListener("keydown", (t) => tdKey(t));
 requestAnimationFrame(loop);
-if (ROT) tip("Połóż telefon bokiem 📱↻", 4000);
+// Prośba o obrócenie telefonu: na starcie i po każdym powrocie do pionu; znika po 8 s albo od razu po obróceniu
+let obrT = 0, obrBylo;
+function lbdObroc() {
+  const e = $("obroc");
+  obrBylo = ROT;
+  clearTimeout(obrT);
+  e.classList.toggle("stoi", !!CALM);
+  e.classList.toggle("on", ROT);
+  if (ROT) obrT = setTimeout(() => e.classList.remove("on"), 8000);
+}
+lbdObroc();
