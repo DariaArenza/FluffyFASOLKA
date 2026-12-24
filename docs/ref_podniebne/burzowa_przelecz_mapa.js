@@ -89,23 +89,31 @@ function buLapaczR() {
   // iskry przeskakują z cewek na kulę
   buPiorun([[-31, -66], [-27, -72], [-25, -67], [-19, -72]], 2.2); buPiorun([[32, -66], [27, -60], [29, -56], [22, -54]], 2.2);
 }
-// 4. Parasol wywinięty przez wiatr, pod nim skulona chmurka
+// 4. Parasol pochylony przez wiatr, pod nim skulona chmurka. Pulchna czasza z falbanką jak dach latarni
+// (wywinięty parasol z ciemnymi drutami odrzucony 24.12.2026: „jakby z innej beczki, innym stylem”)
 function buParasol() {
-  dmIn(6, 2, 1, 0.2, () => {
-    ozLinia("#6C4C68", 4, () => { ctx.moveTo(0, 0); ctx.lineTo(0, -62); }); ozLinia("#B79AB2", 1.4, () => { ctx.moveTo(-0.9, 0); ctx.lineTo(-0.9, -62); });
-    // czasza jak kielich: wnętrze z tyłu, kliny z przodu, druty wystają z materiału
-    const n = 7, X = (i) => -44 + (88 * i) / n, Y = (i) => -86 - 5 * Math.sin(i * 2.1) - 9 * Math.abs(i / n - 0.5);
-    ctx.fillStyle = "#8E3B48"; ctx.beginPath(); ctx.moveTo(-44, Y(0)); for (let i = 0; i < n; i++) ctx.quadraticCurveTo((X(i) + X(i + 1)) / 2, -104 + 3 * (i % 2), X(i + 1), Y(i + 1)); ctx.quadraticCurveTo(0, -62, -44, Y(0)); ctx.fill();
-    for (let i = 1; i < n; i++) ozLinia("rgba(255,214,190,.5)", 1.1, () => { ctx.moveTo(X(i) * 0.95, -96); ctx.lineTo(0, -60); });
-    for (let i = 0; i < n; i++) { const a = X(i), b = X(i + 1), c = i % 2 ? ["#E9DCCB", "#FFF9EE"] : ["#D9634B", "#F98F6B"]; ctx.fillStyle = c[i > 3 ? 0 : 1]; ctx.beginPath(); ctx.moveTo(0, -46); ctx.quadraticCurveTo(a * 0.95, -52, a, Y(i)); ctx.quadraticCurveTo((a + b) / 2, (Y(i) + Y(i + 1)) / 2 + 9, b, Y(i + 1)); ctx.quadraticCurveTo(b * 0.95, -52, 0, -46); ctx.fill(); }
-    for (let i = 0; i <= n; i++) { ozLinia("#6C4C68", 1.3, () => { ctx.moveTo(0, -47); ctx.quadraticCurveTo(X(i) * 0.95, -52, X(i) * 1.06, Y(i) - 5); }); ctx.fillStyle = "#FFF3C2"; circ(X(i) * 1.06, Y(i) - 5, 1.7); }
-    ozWalec(-44, 4.4, 1.8, 4, "#F4825F", "#A8484A", "#FBA582");
-    ozLinia("#FFFAF0", 1.4, () => { ctx.moveTo(-32, -82); ctx.quadraticCurveTo(-29, -66, -17, -56); });
-  });
-  // chmurka tuli się do trzonka
-  ctx.fillStyle = TS.sh; ell(-16, 5, 34, 7); krChmura(-20, -9, 18, KR_BTON);
-  for (const m of [-1, 1]) { ozLinia("#3E427E", 1.6, () => ctx.arc(m * 6.4 - 20, -13, 2.7, 0.25, Math.PI - 0.25)); ctx.fillStyle = "#F2A9C4"; ell(m * 11 - 20, -8.6, 2.8, 1.7); }
-  ozLinia("#3E427E", 1.3, () => ctx.arc(-20, -8.4, 1.9, Math.PI + 0.3, -0.3));
+  ctx.fillStyle = TS.sh; ell(4, 4, 46, 9);
+  const trzon = () => { ctx.moveTo(15, 0); ctx.lineTo(2, -66); }; ozLinia("#6C4C68", 5, trzon); ctx.save(); ctx.translate(-1, 0); ozLinia("#A9839B", 2, trzon); ctx.restore();
+  // chmurka
+  krChmura(-13, -9, 21, KR_BTON);
+  for (const m of [-1, 1]) { ozLinia("#3E427E", 1.8, () => ctx.arc(m * 7 - 13, -13, 3, 0.25, Math.PI - 0.25)); ctx.fillStyle = "#F2A9C4"; ell(m * 12.4 - 13, -8, 3.2, 2); }
+  ozLinia("#3E427E", 1.5, () => ctx.arc(-13, -7.6, 2.1, Math.PI + 0.3, -0.3));
+  // czasza
+  ctx.save(); ctx.translate(1, -44); ctx.rotate(-0.2);
+  const n = 6, R = (k) => { const a = Math.PI * (1 - k / n); return [48 * Math.cos(a), 9 * Math.sin(a)]; }, W = [0, -40], C = [["#FFB394", "#F7845F"], ["#FFFDF6", "#EFE3D3"], ["#FF9C78", "#EC7352"], ["#FFF8EC", "#E6D6C6"], ["#F98C68", "#D9634B"], ["#EFE0D2", "#CDB9BC"]];
+  ctx.fillStyle = "#A8484A"; ell(0, 3, 45, 9.6);
+  const bok = ([x, y], z) => ctx.quadraticCurveTo(x * 0.94, -34 + y * 1.1, ...(z ? W : [x, y]));
+  for (let k = 0; k < n; k++) {
+    const a = R(k), b = R(k + 1), g = ctx.createLinearGradient(0, -40, 0, 14); g.addColorStop(0, C[k][0]); g.addColorStop(1, C[k][1]);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(...W); bok(a); ctx.quadraticCurveTo((a[0] + b[0]) / 2 + (a[0] + b[0]) * 0.03, (a[1] + b[1]) / 2 + 9, ...b); bok(b, 1); ctx.fill();
+  }
+  // miękki cień z prawej, połysk z lewej, falbanka
+  ctx.save(); ctx.beginPath(); ctx.moveTo(-48, 0); ctx.quadraticCurveTo(-45, -34, 0, -40); ctx.quadraticCurveTo(45, -34, 48, 0); ctx.quadraticCurveTo(0, 26, -48, 0); ctx.clip();
+  const g = ctx.createLinearGradient(6, -30, 48, 0); g.addColorStop(0, "rgba(120,50,96,0)"); g.addColorStop(1, "rgba(120,50,96,.3)"); ctx.fillStyle = g; ctx.fillRect(0, -42, 50, 60);
+  ctx.fillStyle = "rgba(255,255,255,.5)"; ell(-22, -26, 10, 3.6, -0.55); ell(-34, -14, 3.6, 2, -0.9); ctx.restore();
+  for (let k = 1; k < n; k++) { const [x, y] = R(k); ozLinia("rgba(150,60,80,.22)", 1.2, () => { ctx.moveTo(...W); ctx.quadraticCurveTo(x * 0.94, -34 + y * 1.1, x, y); }); }
+  ozLinia("#6C4C68", 3, () => { ctx.moveTo(0, -40); ctx.lineTo(0, -45); }); ctx.fillStyle = BU_Z.d; circ(0.5, -47.4, 4); ctx.fillStyle = BU_Z.c; circ(0, -48, 3.6); ctx.fillStyle = BU_Z.l; circ(-1.1, -49.2, 1.4);
+  ctx.restore();
 }
 // 5. Wielkie drzewo wygięte przez wiatr: korona ułożona w pasma jak chorągiew
 // Ruch na wietrze: BU_R.t – czas, BU_R.s – siła (0 = stoi, także przy CALM). Pętla co 4,2 s: pień ugina się, przez koronę biegnie fala, liście odlatują
@@ -371,6 +379,9 @@ function buBurza() {
   krZwiewna(0.34, () => { ctx.fillStyle = "#C9D0F4"; for (const [x, y, q] of [[66, 26, 22], [212, 30, 20], [800, 16, 20]]) krOblok(x, y, q); }); // strzępy chmur na szczytach
   for (const [x, y, q] of [[8, -30, 34], [262, -36, 26], [350, -34, 30], [600, -34, 32], [752, -36, 32], [990, -30, 34]]) krChmura(x, y, q, KR_BTON);
   buPiorun([[628, -20], [608, -4], [626, 2], [604, 18], [618, 22], [611, 44]], 6.5, [[[626, 2], [644, 12], [640, 24]], [[608, -4], [590, 4], [587, 15]]]); buSwiatlo(611, 46, 28, 0.9);
+  // najdłuższy piorun: z chmur lewym brzegiem mapy prosto w kulkę łapacza (omija krąg i drogę)
+  buPiorun([[46, -44], [10, 34], [27, 42], [2, 98], [20, 105], [-4, 164], [13, 171], [-6, 236], [14, 243], [2, 300], [24, 306], [20, 344], [50, 350], [46, 374], [78, 393]], 6.6, [[[27, 42], [46, 66], [42, 84]], [[20, 105], [36, 124], [33, 140]], [[-4, 164], [-20, 186]], [[14, 243], [30, 262], [27, 280]], [[24, 306], [42, 318], [41, 330]]]);
+  buSwiatlo(78, 393, 36, 0.95);
   buPiorun([[790, -18], [818, -8], [812, 3], [848, -6], [845, 6], [882, 0]], 6, [[[812, 3], [800, 13], [805, 24]]]); buSwiatlo(884, 0, 26, 0.95);
 }
 // ---------- kolor ziemi: warianty (niebieska ziemia odrzucona 24.12.2026: „mapa zbyt zlewa się z tłem”) ----------
@@ -418,7 +429,7 @@ const TP_BU = {
     // 4. lewy dół: łapacz piorunów i rozłupany pień
     ["krz", 0, 434, 1.2, 0], ["krz", 0, 486, 1.4, 0], ["buLapacz", 78, 506, 1.04], ["krz", 22, 524, 1, 1], ["krz", 54, 533, 0.55, 2], ["buGory", 158, 530, 0.9, 2], ["krz", 126, 537, 0.62, 2], ["krz", 204, 541, 0.85, 1],
     // 5. prawy dół: parasol z chmurką, głazy i krzewy na pierwszym planie
-    ["krz", 974, 506, 1.3, 0], ["buGory", 938, 520, 0.9, 2], ["buParasol", 884, 537, 0.82], ["krz", 962, 548, 1.25, 1], ["krz", 908, 548, 0.5, 2],
+    ["krz", 974, 506, 1.3, 0], ["buGory", 938, 520, 0.9, 2], ["buParasol", 886, 537, 0.9], ["krz", 962, 548, 1.25, 1], ["krz", 908, 548, 0.5, 2],
     // 6. przełęcz: wielkie drzewo wygięte przez wiatr
     ["krz", 366, 52, 0.55, 0], ["krz", 398, 56, 0.4, 1], ["buDrzewo", 456, 96, 1.3], ["krz", 432, 101, 0.4, 2],
     // pień, w który trafia piorun

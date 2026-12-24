@@ -138,3 +138,4 @@ Jeden wolny wiatr (`tpWiatr`) i małe wychylenia. Najwięcej rusza się woda, st
 - Krzewy na dole w 2–3 dużych kępach, nie w równym rządku.
 - Kałuże są lekko przezroczyste (krycie na trawie ok. 0,8, na drodze ok. 0,65), jaśniejsze i bledsze niż niebieskie płyty wiatru, żeby się z nimi nie myliły; na drodze małe.
 - Woda ma mieć źródło w głębi: cienka w oddali, szersza z przodu, wtopiona w zbocze (pasek „naklejony” na skale odrzucony).
+- Nowe ozdoby rysuj w stylu reszty mapy: pulchny kształt, miękkie światło z lewej, kolory z palety; bez ciemnych drutów i kantów (stary parasol odrzucony: „jakby z innej beczki”).
