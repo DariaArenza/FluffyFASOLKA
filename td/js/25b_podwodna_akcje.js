@@ -89,6 +89,7 @@ function tdBuild(x, y, k) {
   tdSfx("build");
   tdSfx({ kry: "kr", grom: "st", wia: "wia", alt: "alt", pod: "pod" }[k]); // wieża przedstawia się swoim odgłosem
   rapTd("build", k);
+  tdMergeTip(tdTowerAt(x, y));
 }
 // b – druga droga 4. poziomu (lv 4 zamiast 3, zob. 24c)
 function tdUpgrade(w, b) {
@@ -104,6 +105,7 @@ function tdUpgrade(w, b) {
   if (tdMaster(w)) TD.rings.push({ k: "up4", x: w.x, y: w.y, b: w.lv === 4, t: 0, max: 1.1 }); // rozbłysk mistrza (28p)
   tdSfx(tdMaster(w) ? "master" : "upg");
   rapTd("up", w.k);
+  tdMergeTip(w);
 }
 // Zwrot przy sprzedaży: 70%, ale monety wydane w tej samej przerwie wracają w całości (cofnięcie pomyłki)
 function tdRefund(w) {

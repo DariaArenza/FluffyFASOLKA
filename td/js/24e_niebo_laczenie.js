@@ -111,6 +111,19 @@ const tdLvN = (w) => Math.min(3, w.lv); // obie wersje 4. poziomu (lv 3 i 4) to 
 // Sąsiednie wieże pasujące rodzajem (bez względu na poziom) i te, z którymi można połączyć od razu
 const tdMergeAround = (w) => (tdCanMerge(w) ? TD.towers.filter((o) => o !== w && tdMixOf(o.k, w.k) && Math.hypot(o.x - w.x, o.y - w.y) <= TD_MERGE_D) : []);
 const tdMergeNear = (w) => tdMergeAround(w).filter((o) => tdLvN(o) === tdLvN(w));
+// Jednorazowa podpowiedź (zapis lbd_mix_tip): pierwszy raz stoją obok siebie dwie wieże, które można połączyć
+function tdMergeTip(w) {
+  const o = tdMergeNear(w)[0];
+  if (!o) return;
+  try {
+    if (localStorage.getItem("lbd_mix_tip")) return;
+    localStorage.setItem("lbd_mix_tip", "1");
+  } catch (err) {
+    return;
+  }
+  tdMsg(`Te dwie wieże możesz połączyć za ${TD_MERGE}◆: dotknij jednej i wybierz „Połącz”`, 6);
+  for (const t of [w, o]) TD.rings.push({ k: "up4", x: t.x, y: t.y, b: 1, t: 0, max: 1.4 });
+}
 function tdMergeStart(w) {
   if (TD.en < TD_MERGE) return void (tdSfx("nope"), tdMsg(`Łączenie kosztuje ${TD_MERGE}◆`, 2));
   if (!tdMergeNear(w).length) return void tdSfx("nope");
