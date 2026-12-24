@@ -88,8 +88,8 @@ const TD_TOWERS = {
     rng: [145, 154, 163, 174, TD_ALL],
     rate: [1, 1, 1, 1, 1],
     haste: [0.2, 0.23, 0.26, 0.3, 0.3],
-    amp: [0, 0, 0, 0.1, 0],
-    lv4: "wieże w zasięgu zadają +10% obrażeń",
+    amp: [0, 0, 0, 0.25, 0],
+    lv4: "wieże w zasięgu zadają +25% obrażeń",
     lv4b: "działa na całą mapę, a wieże strzelają o 15% dalej",
     way: ["Siła", "Daleki wzrok"], // nazwy dwóch dróg 4. poziomu
     wayI: ["⚔", "◎"],
