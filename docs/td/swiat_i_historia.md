@@ -16,7 +16,7 @@ Ustalenia z 24.12.2026. Świat → kraina (biom) → 5 map. Każda kraina: jeden
 - **Opowiadanie:** jeden obrazek i 1–2 zdania na początku i końcu krainy.
 - **Kraina Wiatru, 5 map:** Wietrzna łąka ✅, Ogród dmuchawców ✅, Burzowa przełęcz ✅, Podniebna przystań, Pałac Wiatrów.
 - **Kraina Snu:** otwiera się po przejściu wszystkich krain, które są w danej chwili w grze; kto już otworzył Wełnianą Dolinę, nie traci jej.
-- Burzowy wieloryb przechodzi z łąki na Burzową przełęcz; łąka dostaje nowego, lżejszego bossa. Stan: wieloryb jest już na przełęczy, a na łące zostaje, dopóki użytkowniczka nie zatwierdzi projektu nowego bossa.
+- Burzowy wieloryb jest bossem Wietrznej łąki i Burzowej przełęczy (użytkowniczka, 24.12.2026: „w sumie wieloryb mi pasuje”). Nowego bossa łąki nie robimy.
 - Obecne wieże zostają na razie we wszystkich krainach; do osobnych zestawów wracamy po skończeniu Krainy Wiatru.
 
 ## Ekran krainy ✅ w grze od lbd-0.9.71 (24.12.2026)
