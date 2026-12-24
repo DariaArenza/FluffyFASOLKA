@@ -67,6 +67,7 @@ Budynek musi wyglądać na budynek (drzwi wyższe od stwora), kwiat na kwiat. Oz
 
 **Czytelność:**
 - ozdoba stojąca pod drogą ma podstawę tak nisko, żeby jej czubek nie wchodził na kamienie (latarnia: ok. 50 poniżej dolnego brzegu drogi);
+- **gdzie stawiać kręgi** (24.12.2026, uwaga testerów: „źle ustawione, niepraktyczne”): środek kręgu 44–75 px od środka drogi; wieża na 1. poziomie (zasięg 110) łapie co najmniej ok. 230 px drogi – najlepiej w zakolach, zawijasach i między dwoma odcinkami, nie po zewnętrznej stronie drogi; kręgi co 85–130 px w grupach, żeby altana (zasięg 165) sięgała z większości z nich do 2–4 sąsiadów;
 - krąg i znak „+” nad nim zostają wolne; kółko z „+” ma barwę wyraźnie inną niż ziemia (`plus`, `plusD` w stylu mapy: na lawendzie malinowe, na zieleni i mięcie fioletowe);
 - latarnie stoją parami: przy bramie nad i pod drogą, przy bazie po obu stronach;
 - jasne i ciepłe barwy tylko w scenach i na drodze; krzewy ramy są ciemniejsze i spokojne. Znaki na ziemi (blade zawijasy) z dala od kwiatków i drogi, najwyżej 2–3;

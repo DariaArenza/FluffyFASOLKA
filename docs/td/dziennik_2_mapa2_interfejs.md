@@ -128,3 +128,14 @@ Kolejność: najpierw działanie zwrotnicy i symulacja (wygląd tymczasowy), pot
 - **Zwrotnica obraca się sama po każdej fali**, gracz jej nie przestawia: fale nieparzyste górą, parzyste dołem. Komunikat po fali mówi, którędy pójdzie następna. Dotknięcie tylko wyjaśnia. Balans mapy 2 (symulacja): `hpMul` 1,18 → 1,05, monety na start 280 → 310.
 - **Zasada na przyszłość:** każda nowość (stwór, odcinek drogi, mechanika) ma okienko: co to jest i „Co robić”, czyli co to znaczy dla gracza.
 - „Resetuj” w Menu zaczyna mapę od nowa (lbd-0.9.76).
+
+## Kręgi i zasięg altany (lbd-0.9.78, 24.12.2026)
+- **Uwagi testerów:** altana nie sięga do innych wież, więc jej wpływ ma mało sensu; kręgi z plusami stoją w niepraktycznych miejscach.
+- **Co było nie tak:** altana miała zasięg 145, a kręgi stały po 100–190 px od siebie, więc zwykle obejmowała 1–2 wieże, a z kilku miejsc na mapach 2–4 żadnej. Kilka kręgów stało po zewnętrznej stronie drogi i łapało ok. 150 px trasy.
+- **Kręgi ustawione od nowa na wszystkich czterech mapach** (dalej po 11): w zakolach i między odcinkami drogi, w grupach. Każda wieża na 1. poziomie łapie co najmniej ok. 230 px drogi, zwykle 300–500. Zasada na nowe mapy: `docs/zasady_grafiki_map.md`. Na mapie 1 prawy wiatraczek przy płytach wiatru przesunięty o 24 px.
+- **Zasięg altany** 165 / 175 / 185 / 197 (było 145 / 154 / 163 / 174), Świetlna altana 155 / 164 / 173 / 186 (było 140 / 148 / 156 / 168). Altana sięga teraz zwykle do 2–4 kręgów.
+- **Koło zasięgu:** koło altany było rysowane 12 px wyżej, niż działało – teraz się zgadza (`tdRngY`). Przy stawianiu, wybraniu i ulepszaniu altany świecą się kręgi pod wieżami, którym pomoże. Koło nowej wieży uwzględnia premię „Dalekiego wzroku”. Wiatraczek nie świeci od zwykłej altany, bo nie strzela i nic nie zyskuje (dopisane w opisie).
+- **Balans:** `hpMul` mapa 1 1,8 → 1,9, mapa 2 1,05 → 1,15, Burzowa przełęcz 1,6 → 1,7, Wełniana Dolina 1,4 → 1,35. Obrona ze wsparciem (z altaną i wiatraczkami) traci teraz wyraźnie mniej żyć niż przedtem.
+- **Kręgi a myszka i baza:** `lbd_kompozycja.js` nie sprawdza myszki przy bazie ani budowli bazy – po przestawieniu kręgów obejrzyj okolicę bazy w grze (na Burzowej przełęczy krąg wypadł pod myszką, poprawione).
+- **Naprawiony błąd: fala, która się nie kończyła.** Bliźniaczki iskierki odradzały się z wyzerowanym limitem cofania (`TD_KB_MAX`), więc Podmuch z Wiatraczkiem mógł je trzymać w kółko. Teraz wracająca iskierka przejmuje licznik cofania (`kbSum`, 25).
+- **Do zrobienia:** kolor drogi na Burzowej przełęczy jest za podobny do miętowej mapy 2 (uwaga użytkowniczki).

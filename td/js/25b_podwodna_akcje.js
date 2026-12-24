@@ -158,6 +158,12 @@ function tdMousePower() {
 // ---------- altana (aura) ----------
 // Liczy wzmocnienia każdej wieży od altan w zasięgu: bC – mnożnik czasu między strzałami, bD – obrażeń.
 // Altany się nie sumują – działa najsilniejsza.
+// Środek koła altany leży na kręgu (y), a wież strzelających 12 px wyżej – tak samo rysuje je tdDrawRange (26c).
+const tdRngY = (k, y) => (TD_TOWERS[k].aura ? y : y - 12);
+// Czy altana rodzaju k z miejsca (x, y) i zasięgiem r obejmuje krąg p
+const tdAuraIn = (k, x, y, r, p) => Math.hypot(x - p.x, tdRngY(k, y) - p.y) <= r;
+// Czy altana na poziomie lv (rodzaj k) daje coś wieży w: Wiatraczek nie strzela, więc zyskuje tylko dalszy zasięg
+const tdAuraHelps = (k, lv, w) => !TD_TOWERS[w.k].aura && (w.k !== "wia" || !!(TD_TOWERS[k].reach && TD_TOWERS[k].reach[lv]));
 function tdAuras() {
   const al = TD.towers.filter((s) => TD_TOWERS[s.k].haste && !(s.stun > 0) && !(s.wel > 0));
   for (const w of TD.towers) {
@@ -166,7 +172,7 @@ function tdAuras() {
       r = 0;
     if (!TD_TOWERS[w.k].aura)
       for (const s of al)
-        if (s !== w && Math.hypot(s.x - w.x, s.y - w.y) <= tdStat(s, "rng")) {
+        if (s !== w && tdAuraIn(s.k, s.x, s.y, tdStat(s, "rng"), w)) {
           h = Math.max(h, tdStat(s, "haste"));
           a = Math.max(a, tdStat(s, "amp"));
           r = Math.max(r, tdStat(s, "reach"));
@@ -174,7 +180,7 @@ function tdAuras() {
     w.bC = 1 - h;
     w.bD = 1 + a;
     w.bR = 1 + r;
-    w.buf = h > 0; // do rysowania poświaty
+    w.buf = h > 0 && (w.k !== "wia" || r > 0); // do rysowania poświaty
   }
 }
 function updateTD(dt) {

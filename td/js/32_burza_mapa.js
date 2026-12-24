@@ -102,12 +102,12 @@ TD_LEVELS.push(Object.assign({}, TD_LEVELS[0], {
   first: [2, 5, 3, 10],
   extra: { isk: 6, par: 8, zaj: 12 },
   themes: [2, 4, 1, 3], // fala 5 porywisty wiatr, 10 iskierki (z bossem), 15 kryształowa
-  hpMul: 1.6, // symulacja 24.12.2026: przy 1,5 wygrywa prawie każdy, przy 1,75 same Kryształowe nigdy; 1,6 – przeciętny gracz wygrywa, początkujący zależnie od obrony
+  hpMul: 1.7, // 1,6 przed nowymi kręgami (0.9.78); symulacja 24.12.2026: przy 1,5 wygrywa prawie każdy, przy 1,75 same Kryształowe nigdy; 1,6 – przeciętny gracz wygrywa, początkujący zależnie od obrony
   A: buTrasa(),
   gate: [914, 420],
   base: [330, 290],
   mouse: [250, 302],
-  pads: [[112, 292], [252, 200], [352, 166], [262, 380], [444, 402], [570, 402], [696, 402], [792, 372], [582, 184], [700, 262], [836, 306]],
+  pads: [[270, 180], [358, 212], [232, 338], [316, 396], [446, 340], [530, 402], [632, 402], [734, 396], [520, 238], [716, 176], [720, 262]],
   sky: { top: 1, ramka: [[1010, 160, 110, 0.6], [-40, 150, 90, 0.65], [-30, 480, 80, 0.7]], ramkaPo: () => buChmury(), deco: [], tp: TP_BU, styl: "burzaM", pal: {}, isles: [], small: [] },
 }));
 tdUnlFix();

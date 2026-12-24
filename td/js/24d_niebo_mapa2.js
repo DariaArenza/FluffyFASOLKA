@@ -59,7 +59,7 @@ const TD_MAPA2 = (() => {
     thumb: [112, 140, 232], // wycinek mapy na karcie wyboru: szklarnia [środek x, y, bok]
     diff: 2,
     waves: 20,
-    hpMul: 1.05, // 1,18 przed zwrotnicą, która obraca się sama; 1,15 przed większym zasięgiem wież (0.9.45), 1,4 przed nowymi stworami i Królową dmuchawców; symulacja 24.12.2026: przy 1,05 i 310 monetach przeciętny gracz wygrywa, same Kryształowe tylko z wprawą
+    hpMul: 1.15, // 1,05 przed nowymi kręgami (0.9.78), 1,18 przed zwrotnicą, która obraca się sama; 1,15 przed większym zasięgiem wież (0.9.45), 1,4 przed nowymi stworami i Królową dmuchawców; symulacja 24.12.2026: przy 1,05 i 310 monetach przeciętny gracz wygrywa, same Kryształowe tylko z wprawą
     hpq: 0.035,
     bossMul: 0.6,
     coins: 310, // dwie drogi do obsadzenia; przy 200 zdarzały się porażki już w 5. fali
@@ -77,7 +77,7 @@ const TD_MAPA2 = (() => {
     gate: [930, 270],
     base: [66, 460],
     mouse: [8, 488],
-    pads: [[880, 200], [880, 350], [256, 385], [120, 385], [745, 160], [745, 335], [602, 138], [362, 262], skyLoopHole([520, 215], [-1, 0], 44, 46, -1), [470, 390], skyLoopHole([690, 445], [-1, 0], 44, 46, -1)],
+    pads: [[748, 178], [740, 264], [740, 350], [594, 158], [470, 250], [352, 300], [252, 345], [250, 418], skyLoopHole([520, 215], [-1, 0], 44, 46, -1), [470, 390], skyLoopHole([690, 445], [-1, 0], 44, 46, -1)],
     sky: {
       top: 1,
       ramka: [[1010, 130, 80, 0.62], [1010, 420, 100, 0.55]], // chmury Krainy Wiatru dookoła mapy (31d); tu cieńsze: [x, y, promień, ile razy] – drzewo i altanka

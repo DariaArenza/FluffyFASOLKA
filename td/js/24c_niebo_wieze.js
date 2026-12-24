@@ -75,7 +75,7 @@ const TD_TOWERS = {
   // Altana – wsparcie: wieże w zasięgu strzelają szybciej (dwie altany się nie sumują – działa silniejsza)
   alt: {
     n: "Altana",
-    d: "Wsparcie: sama nie strzela, ale wieże w jej zasięgu strzelają szybciej. Dwie altany się nie sumują (działa silniejsza).",
+    d: "Wsparcie: sama nie strzela, ale wieże w jej zasięgu strzelają szybciej. Wiatraczkowi nie pomaga, bo nie strzela. Dwie altany się nie sumują (działa silniejsza).",
     lvMax: 4,
     aura: 1,
     cost: 80,
@@ -85,7 +85,7 @@ const TD_TOWERS = {
       [150, TD_MASTER_EN],
     ],
     dmg: [0, 0, 0, 0, 0],
-    rng: [145, 154, 163, 174, TD_ALL],
+    rng: [165, 175, 185, 197, TD_ALL],
     rate: [1, 1, 1, 1, 1],
     haste: [0.2, 0.23, 0.26, 0.3, 0.3],
     amp: [0, 0, 0, 0.25, 0],

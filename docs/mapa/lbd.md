@@ -25,7 +25,7 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | Plik | Co zawiera |
 |---|---|
 | `25_podwodna_logika.js` | logika cz. 1: stan gry (TD), trasy, ruch wrogów, wieże i pociski, fale (tdSim). Dalej – 25b_podwodna_akcje.js TD.mode: "select" wybór mapy, "build" przerwa między falami, "wave" trwa fala, "win" / "lose" koniec. |
-| `25b_podwodna_akcje.js` | logika cz. 2: koniec gry i nagrody (tdEnd), akcje gracza (budowa, ulepszanie, sprzedaż, wymiana monet na energię, moc myszki), aura altany (tdAuras) i główna aktualizacja updateTD. |
+| `25b_podwodna_akcje.js` | logika cz. 2: koniec gry i nagrody (tdEnd), akcje gracza (budowa, ulepszanie, sprzedaż, wymiana monet na energię, moc myszki), aura altany (tdAuras; wspólne z rysowaniem koła: `tdRngY`, `tdAuraIn`, `tdAuraHelps`) i główna aktualizacja updateTD. |
 | `27_podwodna_sterowanie.js` | dotyk i klawiatura (tdTap, tdKey), menu budowy i ulepszeń, opis w menu gry. Dźwięki – 29, muzyka – 29b. |
 
 ## Interfejs
