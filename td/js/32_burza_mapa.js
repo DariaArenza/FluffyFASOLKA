@@ -93,6 +93,7 @@ TD_LEVELS.push(Object.assign({}, TD_LEVELS[0], {
   sub: "Trudna · zmienny wiatr, 20 fal",
   cardDiff: 3,
   diff: 2,
+  zjaw: null, // zamiast zjawiska z 35 ta mapa ma zmienny wiatr i pioruny (pole nie może przejść z mapy 1)
   req: 1, // otwiera się po wygraniu Ogrodu dmuchawców
   thumb: [866, 130, 230], // wycinek mapy na karcie: Burzowa latarnia
   song: 2, // melodia „Nasionka na wietrze” (LBD_SONGS w 29b)

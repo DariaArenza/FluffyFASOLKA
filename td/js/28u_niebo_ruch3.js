@@ -1,10 +1,11 @@
 // 28u_niebo_ruch3.js — Little Bean Defense, mapy w widoku 3/4: ruch wody i ozdób (woła skyTopDyn w 28r, przed stworami).
 // Wszystko kołysze się na jednym, wolnym wietrze (tpWiatr) i mało – najwięcej ruchu ma woda i stwory. Przy CALM wszystko stoi.
 // Części ruchome nie są w warstwie stałej: dmuchawce i krzew z "r" (skyTopStatic je pomija), korona drzewa, puch altanki i szklarni.
-const tpWiatr = (t, x) => Math.sin(0.9 * t - x * 0.006) + 0.35 * Math.sin(2.1 * t - x * 0.01);
+const tpWiatr = (t, x) => Math.sin(0.9 * t - x * 0.006) + 0.35 * Math.sin(2.1 * t - x * 0.01) + zjWiatr(x) * (4.6 + 0.7 * Math.sin(7 * t + x * 0.02)); // wielki podmuch (35)
 function skyTopDyn() {
   const t = CALM ? 0 : T;
   tpWlasne("woda", t) || tpKaskadaDyn(t);
+  zjZiemia(); // trawa w podmuchu, fala snu (35)
   TP.big.forEach((it, i) => {
     const f = it[0] === "krz" && it[6] !== "r" ? null : TP_RUCH[it[0]];
     if (!f) return;
@@ -20,13 +21,13 @@ function skyTopDyn() {
 // pochylenie od podstawy: korzeń stoi, czubek się kołysze
 const tpKolysz = (w, k, draw) => { ctx.save(); ctx.transform(1, 0, w * k, 1, 0, 0); draw(); ctx.restore(); };
 const TP_RUCH = {
-  dmOne: (t, w, it) => tpKolysz(w, 0.045, () => dmSprite("dmOne", it[3], DM_BOX.dmOne, SKY_DECO.dmOne)),
+  dmOne: (t, w, it) => { const q = zjPuchS(); ctx.scale(q, q); tpKolysz(w, 0.045, () => dmSprite("dmOne", it[3], DM_BOX.dmOne, SKY_DECO.dmOne)); }, // rośnie przed „puchem” (35)
   krz: (t, w, it, i) => tpKolysz(w, 0.02, () => dmSprite("krz" + i, it[3], [-42, -44, 48, 16], () => tpKrz(it[4], i * 1.3))),
   // olbrzymi dmuchawiec kłania się w szklarni; żebra rysujemy z powrotem na wierzchu
   ozSzklarnia: (t, w, it) => {
     ctx.save();
     ctx.beginPath(); ctx.rect(-32, -78, 64, 54); ctx.clip();
-    ctx.translate(0, -6); ctx.transform(1, 0, w * 0.05, 1, 0, 0); ctx.translate(0, 6);
+    const q = zjPuchS(); ctx.translate(0, -6); ctx.transform(q, 0, w * 0.05, q, 0, 0); ctx.translate(0, 6);
     dmSprite("ozDmuch", it[3], [-30, -78, 30, -5], ozDmuch);
     ctx.restore();
     ctx.save();

@@ -187,8 +187,11 @@ function ozPlotek(n) {
 Object.assign(SKY_DECO, { ozWiatrak, ozBalon, ozLuk, ozKrysztaly, ozTulipany, ozWiatraczek, ozPlotek });
 Object.assign(DM_SH, { ozWiatrak: 44, ozBalon: 40, ozLuk: 50, ozKrysztaly: 20, ozWiatraczek: 9, ozTulipany: 0.01, ozPlotek: 0.01 }); // grządka i płotek mają własny cień
 Object.assign(TP_RUCH, {
-  ozWiatraczek: (t, w, it, i) => { ctx.translate(0, -36); ctx.rotate(0.3 + i + 1.1 * t); dmSprite("ozSkrzydelka", it[3], [-16, -16, 16, 16], ozSkrzydelka); },
-  ozWiatrak: (t, w, it) => { ctx.translate(0, -94); ctx.rotate(0.42 + 0.32 * t); dmSprite("ozSmigi", it[3], [-70, -70, 70, 70], ozSmigi); },
+  ozWiatraczek: (t, w, it, i) => { ctx.translate(0, -36); ctx.rotate(0.3 + i + 1.1 * t + 2.2 * zjKat()); dmSprite("ozSkrzydelka", it[3], [-16, -16, 16, 16], ozSkrzydelka); },
+  // z "r" w układzie cała wieża i tulipany są w warstwie ruchomej, bo tulipany kładą się w podmuchu za wieżą
+  ozTulipany: (t, w, it) => { if (it[6]) ctx.translate(0, 20), tpKolysz(w, 0.035, () => (ctx.translate(0, -20), dmSprite("ozTulipany", it[3], [-10, -140, 175, 30], ozTulipany))); },
+  ozPiwonie: (t, w, it) => { if (it[6]) dmSprite("ozPiw" + it[4], it[3], [-34, -34, 34, 14], () => ozPiwonie(it[4])); },
+  ozWiatrak: (t, w, it) => { if (it[6]) dmSprite("ozWiatrak", it[3], [-60, -150, 60, 32], ozWiatrak); ctx.translate(0, -94); ctx.rotate(0.42 + 0.32 * t + zjKat()); dmSprite("ozSmigi", it[3], [-70, -70, 70, 70], ozSmigi); },
   ozBalon: (t, w, it) => tpKolysz(w, 0.022, () => dmSprite("ozBalon", it[3], [-46, -148, 46, 10], ozBalonGora)),
   ozKrysztaly: (t, w, it, i) => {
     if (CALM) return;

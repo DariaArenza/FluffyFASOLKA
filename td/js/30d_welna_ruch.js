@@ -16,7 +16,7 @@ function weOwcaRuch(t, w, it, i) {
   ctx.scale(1 + 0.008 * b, 1 + 0.028 * b);
   dmSprite("weT" + it[0], it[3], [-26, -44, 32, 6], () => weTulow(o));
   ctx.restore();
-  const spi = o.spi || weMruga(t, i);
+  const spi = o.spi || weMruga(t, i) || zjSpi(it[1]);
   ctx.save();
   ctx.translate(hx, hy - 0.9 * b);
   ctx.rotate(o.spi ? 0.02 * b : 0.05 * Math.sin(0.55 * t + i)); // te, które nie śpią, powoli się rozglądają
@@ -28,7 +28,7 @@ const weObrazek = (box) => (t, w, it, i) => { if (it[6]) dmSprite("we" + it[0] +
 Object.assign(TP_RUCH, {
   // wielka owca: tułów oddycha, łączka z tulipanami unosi się z nim i kołysze na wietrze, głowa leży na nóżkach
   owca: (t, w, it, i) => {
-    const b = weOddech(t, i, 1);
+    const b = weOddech(t, i, 1) + 2.4 * zjWdech(); // wzdycha przed falą snu (35)
     ctx.save();
     ctx.scale(1 + 0.007 * b, 1 + 0.02 * b);
     dmSprite("weOt", it[3], [-78, -108, 98, 20], weOlbrzymTulow);
@@ -84,6 +84,7 @@ Object.assign(TP_RUCH, {
   plotW: weObrazek([-72, -36, 78, 8]),
   krzL: weObrazek([-40, -44, 46, 14]),
   pomp: weObrazek([-32, -38, 34, 12]),
+  latarnia: () => zjLatarnia(),
   dzwonki: (t, w, it, i) => tpKolysz(w, 0.03, () => weObrazek([-20, -34, 24, 6])(t, w, it, i)),
 });
 

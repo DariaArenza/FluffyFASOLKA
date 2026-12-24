@@ -74,6 +74,7 @@ const TD_MAPA3 = Object.assign({}, TD_LEVELS[0], {
   thumb: [866, 440, 230], // wycinek mapy na karcie wyboru: wielka śpiąca owca
   boss: "kot", // Kot Kłębuś (30h)
   final: ["kot"],
+  zjaw: "sen", // zjawisko mapy (35)
   song: 3, // melodia „Skaczące krople” (LBD_SONGS w 29b)
   przeloty: ["ptaki", "cien", "owieczka"], // 29g: zamiast chmurki obłoczek-owieczka
   // Fale: co dwie–trzy fale nowy gość – Chmuraki 2, Iskierki 3, Ptaki 5, Ślimaki 7, Porywacze 9, Duchy 11

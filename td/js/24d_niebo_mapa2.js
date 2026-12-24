@@ -55,6 +55,7 @@ const TD_MAPA2 = (() => {
     w: 960,
     h: 540,
     look: "sky",
+    zjaw: "puch", // zjawisko mapy (35)
     song: 1, // melodia „Taniec dmuchawców” (LBD_SONGS w 29b)
     thumb: [112, 140, 232], // wycinek mapy na karcie wyboru: szklarnia [środek x, y, bok]
     diff: 2,

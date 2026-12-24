@@ -1,5 +1,5 @@
 // Fasolka – działanie offline. Zmień numer wersji przy każdej aktualizacji gry.
-const VERSION = 'fasolka-2.36.13';
+const VERSION = 'fasolka-2.36.14';
 const FILES = [
   './',
   './index.html',
@@ -167,7 +167,7 @@ const FILES = [
   './td/js/28x_niebo_zwrotnica.js',
   './td/js/28y_niebo_zwierzaki.js',
   './td/js/28z_niebo_znikanie.js',
-  './td/js/33_fale100.js', './td/js/33b_mroczne.js', './td/js/33c_nowe_stwory.js', './td/js/33d_gwiazdki.js', './td/js/33e_zapis.js', './td/js/33f_ulepszenia_ikony.js', './td/js/34_tempo.js', './td/js/34b_karty.js', './td/js/34c_karty_ikony.js', './td/js/34d_moc_myszki.js',
+  './td/js/33_fale100.js', './td/js/33b_mroczne.js', './td/js/33c_nowe_stwory.js', './td/js/33d_gwiazdki.js', './td/js/33e_zapis.js', './td/js/33f_ulepszenia_ikony.js', './td/js/34_tempo.js', './td/js/34b_karty.js', './td/js/34c_karty_ikony.js', './td/js/34d_moc_myszki.js', './td/js/35_zjawiska.js',
   './td/js/28v_niebo_mapa1.js',
   './td/js/28w_niebo_ozdoby5.js',
   './td/js/30_welna_owce.js',

@@ -89,12 +89,13 @@ function tdEnemy(e) {
     wob = Math.sin(6 * T + e.ph),
     icon = !!e.icon, // obrazek w zapowiedzi fali i w Zasadach
     x = e.x + (e.k === "b" ? 2 * Math.sin(7 * T + e.ph) : 0),
-    y = e.y + e.off - (def.fly && !icon ? def.fly + 1.5 * Math.sin(2.5 * T + e.ph) : 0) - (e.jmp > 0 ? skyJump(e) : 0);
+    y = e.y + e.off - (def.fly && !icon ? def.fly + 1.5 * Math.sin(2.5 * T + e.ph) : 0) - (e.jmp > 0 ? skyJump(e) : 0) - (e.pch > 0 ? zjLot(e) : 0);
   if (!icon && e.k !== "b") {
     ctx.fillStyle = "rgba(30,26,90,.2)";
     ell(x, e.y + e.off + tdLift(type) + r * 0.35, r * 0.8, r * 0.24);
   }
   if (e.gust > 0) skyEnGust(e, x, y, r);
+  if (e.pch > 0) zjParasol(x, y, r); // niesie go puch (35)
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(e.dir < 0 ? -1 : 1, 1);

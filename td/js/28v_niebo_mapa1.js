@@ -16,8 +16,8 @@ const TP_M1 = {
   ],
   big: [
     // 1. lewy dolny róg: wielki wiatrak – bohater mapy; tulipany rosną za nim, więc wieża, śmigi i krzew mogą je zasłaniać
-    ["krz", 4, 388, 1.6, 0], ["krz", 0, 446, 1.7, 0], ["krz", 60, 440, 1.3, 0], ["ozTulipany", 172, 434, 1], ["krz", 246, 480, 1.05, 0], ["krz", 112, 468, 1.1, 0], ["ozWiatrak", 172, 492, 1.28], ["krz", 40, 500, 1.6, 1], ["krz", 96, 512, 1.2, 1], ["krz", 254, 516, 1, 1],
-    ["ozPiwonie", 112, 527, 1.4, 1], ["krz", 62, 533, 0.95, 2], ["krz", 14, 536, 1.1, 2], ["ozPiwonie", 230, 531, 1.4, 0], ["krz", 284, 535, 0.8, 2], ["krz", 326, 538, 0.5, 2],
+    ["krz", 4, 388, 1.6, 0], ["krz", 0, 446, 1.7, 0], ["krz", 60, 440, 1.3, 0], ["ozTulipany", 172, 434, 1, 0, 0, "r"], ["krz", 246, 480, 1.05, 0, 0, "r"], ["krz", 112, 468, 1.1, 0, 0, "r"], ["ozWiatrak", 172, 492, 1.28, 0, 0, "r"], ["krz", 40, 500, 1.6, 1, 0, "r"], ["krz", 96, 512, 1.2, 1, 0, "r"], ["krz", 254, 516, 1, 1, 0, "r"], // "r" – warstwa ruchoma, żeby tulipany mogły się kłaść za wieżą
+    ["ozPiwonie", 112, 527, 1.4, 1, 0, "r"], ["krz", 62, 533, 0.95, 2, 0, "r"], ["krz", 14, 536, 1.1, 2, 0, "r"], ["ozPiwonie", 230, 531, 1.4, 0, 0, "r"], ["krz", 284, 535, 0.8, 2, 0, "r"], ["krz", 326, 538, 0.5, 2],
     // 2. prawy górny róg: balon na uwięzi
     ["krz", 958, 50, 1.7, 0], ["krz", 896, 30, 1.2, 0], ["krz", 968, 118, 1.5, 0], ["ozBalon", 914, 188, 0.94], ["krz", 968, 204, 1.2, 1], ["krz", 958, 236, 0.9, 2], ["ozPiwonie", 890, 216, 0.95, 1],
     // 3. lewy górny róg: sakura
@@ -47,6 +47,7 @@ const TD_MAPA1N = Object.assign({}, TD_LEVELS[0], {
   base: [896, 392],
   mouse: [940, 430],
   pads: [skyLoopHole([230, 88], [1, 0], 44, 46, -1), skyLoopHole([520, 468], [1, 0], 44, 46, 1), [181, 172], [382, 174], [572, 168], [674, 166], [762, 180], [466, 306], [480, 398], [656, 322], [784, 322]],
+  zjaw: "podmuch", // zjawisko mapy (35)
   chmura: [466, 306], // krąg pod gęstą chmurą (24g)
   sky: { top: 1, ramka: [[1010, 130, 80, 0.7], [-40, 140, 60, 0.75]], deco: [], tp: TP_M1, styl: "laka", pal: {}, isles: [], small: [] },
 });

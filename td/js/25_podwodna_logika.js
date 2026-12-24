@@ -353,7 +353,8 @@ function tdUmbrella(e) {
 function tdEnemySpeed(e) {
   if (e.freeze > 0) return 0;
   if (e.jmp > 0) return TD_EN[e.t].jump[1] / TD_EN[e.t].jump[2]; // w skoku nic go nie spowalnia
-  let sp = e.sp * tdSpiesz(e); // ostatnie się spieszą (34)
+  if (e.pch > 0) return ZJ.puch.dal / ZJ.puch.lot; // niesie go puch (35)
+  let sp = e.sp * tdSpiesz(e) * zjSpeed(e); // ostatnie się spieszą (34), wielki podmuch (35)
   if (e.d > 0.75 * e.route.len && kar("miod")) sp *= 0.7;
   if (e.slow > 0) sp *= e.slowF;
   const cis = e.cis > 0; // „Pod wiatr” (24g): nic nie przyspiesza
@@ -398,6 +399,7 @@ function tdUpdEnemies(dt) {
     if (e.gust > 0) e.gust -= dt;
     if (e.mist > 0) e.mist -= dt;
     if (e.freeze > 0) e.freeze -= dt;
+    else if (e.pch > 0) e.pch -= dt;
     const def = TD_EN[e.t];
     if (TD.routeB && e.d < TD.forkD) e.route = tdCurRoute(); // przed rozwidleniem decyduje zwrotnica
     const d0 = e.d;
@@ -589,6 +591,7 @@ function tdSim(dt) {
   for (const w of TD.towers) w.anim = Math.max(0, w.anim - 3 * dt);
   tdAuras();
   oblSpadTick(dt); // spadający obłok myszki (34d)
+  zjTick(dt); // zjawisko mapy (35)
   if (TD.mode !== "wave") return;
   if (TD.queue.length && (TD.queueT -= dt) <= 0) {
     const q = TD.queue.shift();
@@ -611,7 +614,7 @@ function tdSim(dt) {
       continue;
     }
     if (TD_TOWERS[w.k].aura) continue; // altana nie strzela
-    if ((w.cd -= dt) <= 0) w.cd = tdFire(w) ? tdStat(w, "rate") * (w.bC || 1) * tdSenK(tdSen(w.x, w.y)) * (w.podw ? 0.15 : 1) : 0.05;
+    if ((w.cd -= dt) <= 0) w.cd = tdFire(w) ? tdStat(w, "rate") * (w.bC || 1) * tdSenK(tdSen(w.x, w.y)) * zjSenK(w) * (w.podw ? 0.15 : 1) : 0.05;
     w.podw = 0;
   }
   tdUpdShots(dt);

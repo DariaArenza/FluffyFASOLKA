@@ -10,8 +10,12 @@ const TD_DROGA = {
   wodospad: { n: "Wodospad", kr: "szybciej ×2", co: "Stwory zjeżdżają nim szybko na niższą drogę.", rada: "Broń drogi pod wodospadem, a nie samej wody." },
   zwrot: { n: "Zwrotnica", kr: "zmienia drogę", co: "Obraca się sama po każdej fali. Strzałka pokazuje, którędy pójdzie następna.", rada: "Broń obu dróg i ich wspólnego końca przy bazie." },
   zmienny: { n: "Zmienny wiatr", kr: "szybciej ×1,6", w: 2, co: `Stwory idące z wiatrem biegną. Co ${TD_LEVELS[3].wiatr} s fali wiatr się odwraca i rozpędza je na innych prostych.`, rada: "Patrz na białe smugi i rękawy. Broń kilku prostych naraz." },
-  sen: { n: "Senne kafelki", kr: `wieże −${tdPct(TD_SEN)}`, co: `Wieże na kręgach „z z z” obok strzelają o ${tdPct(TD_SEN)} wolniej. Stwory idą normalnie.`, rada: "Postaw tam Wiatraczek albo altanę, bo nic nie tracą." },
+  sen: { n: "Senne kafelki", kr: `wieże −${tdPct(TD_SEN)}`, co: `Wieże na kręgach „z z z” obok strzelają o ${tdPct(TD_SEN)} wolniej. Stwory idą normalnie.`, rada: "Postaw tam Wiatraczek albo altanę, bo nic nie tracą." },
   dywan: { n: "Dywanik z włóczki", kr: `osłona ${tdPct(TD_KUB)}`, co: `Stwór dostaje kubraczek, który pochłania obrażenia równe ${tdPct(TD_KUB)} jego zdrowia (u bossa ${tdPct(TD_KUB_BOSS)}).`, rada: "Broń też drogi przed dywanikiem, zanim stwór się ubierze." },
+  // zjawiska map (35)
+  podmuch: { n: "Wielki podmuch", kr: "biegną ×1,6", co: "Co pół minuty fali wiatr przechodzi przez całą mapę i popędza stwory. Bossów nie rusza.", rada: "Gdy wiatrak przyspiesza, trzymaj obłok w pogotowiu. Broń kilku miejsc, nie jednego." },
+  puch: { n: "Chmara puchu", kr: "unosi stwory", co: "Gdy dmuchawce napęcznieją, puch unosi do trzech stworów i stawia je kawałek dalej. Wieże dalej je trafiają.", rada: "Nie stawiaj całej obrony w jednym zakolu, bo puch może nad nim przelecieć." },
+  falasnu: { n: "Fala snu", kr: "głębszy sen", co: "Wielka owca wzdycha i na 8 s wieże na kręgach „z z z” strzelają jeszcze wolniej.", rada: "Najsilniejsze wieże stawiaj na zwykłych kręgach." },
   krzyz: { n: "Skrzyżowanie", kr: "droga wraca", co: "Różowa mozaika: droga przecina tu samą siebie.", rada: "Wieża obok strzela do stworów dwa razy." }, // ostatnie, bo najmniej ważne
 };
 const TD_DR = { seen: {}, na: {}, nowe: [], spr: {} };
@@ -32,7 +36,7 @@ function tdDrogaNa(L) {
   if (TD_DR.na[L.id]) return TD_DR.na[L.id];
   const ma = (k) => [L.A, L.B].some((P) => P && P.some((p) => p[2] === k)),
     tp = (L.sky && L.sky.tp) || {},
-    jest = { wiatr: ma("+"), chmura: ma("-"), wodospad: ma("b"), krzyz: [L.A, L.B].some((P) => P && tdDrogaKrzyz(P)), zwrot: !!L.fork, zmienny: ma("w"), sen: !!L.senne, dywan: !!tp.dywan };
+    jest = { wiatr: ma("+"), chmura: ma("-"), wodospad: ma("b"), krzyz: [L.A, L.B].some((P) => P && tdDrogaKrzyz(P)), zwrot: !!L.fork, zmienny: ma("w"), sen: !!L.senne, dywan: !!tp.dywan, podmuch: L.zjaw === "podmuch", puch: L.zjaw === "puch", falasnu: L.zjaw === "sen" };
   return (TD_DR.na[L.id] = Object.keys(TD_DROGA).filter((k) => jest[k]));
 }
 // Start mapy: odcinki, których gracz jeszcze nie widział, trafiają do okienka po 3 (reszta w następnym, tdDrogaOk)
@@ -121,15 +125,15 @@ function tdDrogaPlak(s, x, y, center) {
 function tdDrogaLista(x, y, w, bot) {
   const tu = TD.L ? tdDrogaNa(TD.L) : [],
     L = Object.keys(TD_DROGA).sort((a, b) => tu.includes(b) - tu.includes(a)),
-    top = y + 18, cw = w / 4, ch = (bot - top) / 2;
+    top = y + 18, N = Math.ceil(L.length / 2), cw = w / N, ch = (bot - top) / 2;
   tdRulesHint(TD.L ? "Kostka na drodze mówi, co się tam dzieje. Fioletowa ramka: odcinki na tej mapie." : "Kostka na drodze mówi, co się tam dzieje. Dotknij, aby dowiedzieć się więcej.", x, y, w);
   L.forEach((k, i) => {
-    const px = x + cw * (i % 4) + 3, py = top + ch * Math.floor(i / 4), bw = cw - 6, bh = ch - 7, pw = Math.min(bw - 14, (bh - 44) / 0.633);
+    const px = x + cw * (i % N) + 3, py = top + ch * Math.floor(i / N), bw = cw - 6, bh = ch - 7, pw = Math.min(bw - 14, (bh - 44) / 0.633);
     ctx.fillStyle = "#F4EFFA";
     rr(px, py, bw, bh, 13);
     ctx.fill();
     if (tu.includes(k)) (ctx.strokeStyle = TDUI.violet), (ctx.lineWidth = 2), ctx.stroke();
-    tdDrogaRys(k, px + (bw - pw) / 2, py + 6, pw);
+    tdDrogaRys(k, px + (bw - pw) / 2, py + 6 + (bh - 44 - pw * 0.633) / 2, pw);
     tdDataText(TD_DROGA[k].n, px + bw / 2, py + bh - 22, TDF(800, 11.5), TDUI.title, "center", bw - 8);
     tdDrogaPlak(TD_DROGA[k].kr, px + bw / 2, py + bh - 18, 1);
     TDui.push({ x: px, y: py, w: bw, h: bh, fn: () => tdRulesCard(k) });

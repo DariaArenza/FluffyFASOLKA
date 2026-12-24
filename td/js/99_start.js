@@ -26,6 +26,7 @@ function loop(t) {
   }
   lbdDraw();
   tdMusicTick(); // muzyka (29b)
+  zjTlo(); // odgłosy otoczenia (35)
   requestAnimationFrame(loop);
 }
 // Dotyk: krótkie stuknięcie = tdTap (przy puszczeniu palca), przeciągnięcie = przesuwanie mapy (tdCamDrag w 26).
