@@ -34,7 +34,7 @@ const TD_TOWERS = {
   // Gromu – piorun w stwora najbliżej bazy, przeskakuje na kolejne najbliższe (każdy przeskok słabszy)
   grom: {
     n: "Wieża gromu",
-    d: "Piorun trafia stwora i przeskakuje na kolejne obok – każdy następny dostaje 70% obrażeń poprzedniego.",
+    d: "Piorun trafia stwora i przeskakuje na kolejne obok – każdy następny dostaje mniej obrażeń.",
     lvMax: 4,
     cost: 85,
     up: [
@@ -139,7 +139,7 @@ function tdSkyFire(w) {
   const range = tdStat(w, "rng") * (w.bR || 1), // bR – altana „Daleki wzrok”
     tx = w.x,
     ty = w.y - 12,
-    master = w.lv === 3, // pierwsza droga 4. poziomu
+    master = w.lv === 3 || (w.lv === 4 && w.rk === 3), // pierwsza droga 4. poziomu (na 7. poziomie obie)
     inR = (e) => e.hp > 0 && Math.hypot(e.x - tx, e.y - ty) <= range;
   if (w.k === "wia") {
     // Wiatraczek: co 0,25 s spowalnia wszystkich w zasięgu
@@ -148,9 +148,11 @@ function tdSkyFire(w) {
     const f = tdWiaSlow(w),
       wk = tdStat(w, "weak");
     for (const e of list) {
-      tdSlow(e, f, TD_WIA_LAST); // wiatr trzyma jeszcze chwilę po wyjściu z zasięgu
-      if (wk) (e.wk = Math.max(e.wk || 0, 0.4)), (e.wkF = Math.max(e.wkF || 0, wk));
+      tdSlow(e, f, tdWiaLast(), tdMoc(w, "kol")); // wiatr trzyma jeszcze chwilę po wyjściu z zasięgu
+      if (wk) tdZnak(e, wk, 0.4);
     }
+    tdMocWia(w, list);
+    drzWia(w, list, (w.strz || 0) + 1); // drzewko Ulepszeń (33d)
     w.anim = 1;
     tdSfx("wia");
     return true;
@@ -165,7 +167,7 @@ function tdSkyFire(w) {
   w.anim = 1;
   if (TD_MIX_FIRE[w.k]) return TD_MIX_FIRE[w.k](w, target, tx, ty, cand.map((c) => c[1])), true; // połączona wieża (24e)
   if (w.k === "kry") {
-    for (const [, o] of cand.slice(0, tdStat(w, "multi") || 1)) tdShot({ k: "kr", x: tx, y: ty - 6, tgt: o, src: w, sp: 320, dmg: dmg * (TD_EN[o.t].boss ? TD_KRY_BOSS : 1), pc: !!tdStat(w, "pierce") });
+    for (const [, o] of cand.slice(0, tdStat(w, "multi") || 1)) tdShot({ k: "kr", big: w.krM > 1, x: tx, y: ty - 6, tgt: o, src: w, sp: 320, dmg: dmg * (TD_EN[o.t].boss ? TD_KRY_BOSS : 1), pc: !!tdStat(w, "pierce") });
     tdSfx("kr");
   } else if (w.k === "grom") {
     // Piorun: przeskakuje na najbliższego jeszcze nietrafionego stwora (do TD_GROM_HOP px)
@@ -174,7 +176,7 @@ function tdSkyFire(w) {
     let cur = target;
     while (list.length < n) {
       let nx = null,
-        nd = TD_GROM_HOP;
+        nd = tdGromHop();
       for (const e of TD.enemies) {
         if (e.hp <= 0 || list.includes(e)) continue;
         const d = Math.hypot(e.x - cur.x, e.y - cur.y);
@@ -191,19 +193,27 @@ function tdSkyFire(w) {
       TD.rings.push({ k: "beam", x: px, y: py, x2: e.x, y2: e.y, t: 0, max: 0.3, c: "grom" });
       (px = e.x), (py = e.y);
       tdHit(e, d, false, false, w);
-      d *= TD_GROM_JUMP;
+      d *= tdGromJump();
     }
+    const por = tdMoc(w, "por"); // „Porażenie” (24g)
+    if (por && (w.strz || 0) % por[0] === por[0] - 1 && target.hp > 0) tdStop(target, por[1]);
     tdSfx("st");
   } else if (w.k === "pod") {
     // Podmuch: cofa stwora (mistrz – także stwory tuż obok); ciężkie tylko spowalnia
     const list = master ? TD.enemies.filter((o) => o.hp > 0 && Math.hypot(o.x - target.x, o.y - target.y) < TD_POD_NEAR) : [target],
-      kb = tdStat(w, "kb");
+      kb = tdStat(w, "kb"),
+      pr = tdMoc(w, "przel"); // „Przelot” (24g)
     for (const e of list) {
       tdHit(e, dmg, false, false, w);
       if (e.hp <= 0) continue;
-      if (tdHeavy(e) && tdStat(w, "heavy") && !TD_EN[e.t].boss) tdKnock(e, kb * tdStat(w, "heavy"));
+      const d0 = e.d;
+      if (tdHeavy(e) && tdStat(w, "heavy") && !TD_EN[e.t].boss) {
+        if (tdStat(w, "heavy") < 0.5) tdSlow(e, tdStat(w, "hslow"), 1.5); // samo „Nikt za ciężki” (33d): cofa mniej, ale dalej spowalnia
+        tdKnock(e, kb * tdStat(w, "heavy"), w);
+      }
       else if (tdHeavy(e)) tdSlow(e, tdStat(w, "hslow"), 1.5);
-      else tdKnock(e, kb);
+      else tdKnock(e, kb, w);
+      if (pr && e.d < d0) for (const o of TD.enemies) if (o !== e && o.hp > 0 && o.route === e.route && o.d >= e.d && o.d < d0) tdWtor(o, pr * dmg, w);
     }
     TD.rings.push({ k: "gej", x: target.x, y: target.y, r: master ? TD_POD_NEAR : 18, t: 0, max: 0.6 });
     tdFx(target.x, target.y, "#E6F9FF", 8, true);
@@ -224,7 +234,7 @@ function tdSkyChips(k, lv, sen, rk) {
   if (k === "wia") {
     add("rng", "◎", tdRngTxt(v("rng")));
     add("slow", "🐌", "−" + pc(v("slow")) + "%");
-    add("last", "⌛", "+" + tdNum(TD_WIA_LAST) + " s");
+    add("last", "⌛", "+" + tdNum(tdWiaLast()) + " s");
     if (v("weak")) add("weak", "💢", "+" + Math.round(100 * v("weak")) + "%");
   } else if (k === "alt") {
     add("rng", "◎", tdRngTxt(v("rng")));
@@ -244,7 +254,7 @@ function tdSkyChips(k, lv, sen, rk) {
     if (v("stop")) add("stop", "❄", tdNum(v("stop")) + " s");
     if (v("reach")) add("reach", "↗", "zasięg +" + Math.round(100 * v("reach")) + "%");
     if (v("haste")) add("haste", "⏱", "wieże −" + Math.round(100 * v("haste")) + "%");
-    if (k === "pod" && lv === 3) add("near", "↔", "także obok");
+    if (k === "pod" && (lv === 3 || (lv === 4 && rk === 3))) add("near", "↔", "także obok");
     if (v("pierce")) add("pierce", "🛡", "przebija");
   }
   if (lv >= t.lvMax - 1) add("leg", "👑", "mistrz");

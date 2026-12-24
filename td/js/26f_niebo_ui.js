@@ -27,6 +27,29 @@ function uiSlab(x, y, w, h, r, o) {
   rr(x + 2.6, y + 2.6, w - 5.2, h - 5.2, Math.max(2, r - 2.6));
   ctx.stroke();
 }
+// Okrągły medalion paska gry: biały krążek, obwódka z postępem q (0–1) i wypełniony środek; ikonę dorysowuje ten, kto woła (26g, 34d)
+function uiMedal(cx, cy, R, q, ring, fill, tor) {
+  ctx.fillStyle = "rgba(58,46,110,.2)";
+  circ(cx, cy + 4.5, R + 0.5);
+  ctx.fillStyle = "#6A4FB3";
+  circ(cx, cy + 2.5, R);
+  ctx.fillStyle = "#FFFDF8";
+  circ(cx, cy, R);
+  const gr = 0.18 * R,
+    luk = (c, a) => {
+      ctx.strokeStyle = c;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R - gr, -1.571, -1.571 + 6.283 * a);
+      ctx.stroke();
+    };
+  ctx.lineWidth = gr;
+  ctx.lineCap = "round";
+  luk(tor || "#E4DAF7", 1);
+  if (q > 0.01) luk(ring, Math.min(1, q));
+  ctx.lineCap = "butt";
+  ctx.fillStyle = fill;
+  circ(cx, cy, R - 1.85 * gr);
+}
 // Przeszycie: przerywana linia jak szew na materiale (motyw z okienek Fasolki)
 function uiStitch(x, y, w, h, r, c) {
   ctx.save();
@@ -181,6 +204,15 @@ function tdBtn(x, y, w, h, label, fn, o) {
   ctx.fillStyle = fill;
   rr(x, y + dy, w, h, rad);
   ctx.fill();
+  // kolorowy przycisk: u góry jaśniejszy, u dołu ciemniejszy
+  if (!o.off && (o.primary || o.violet)) {
+    const g = ctx.createLinearGradient(0, y + dy, 0, y + dy + h);
+    g.addColorStop(0, "rgba(255,255,255,.2)");
+    g.addColorStop(0.55, "rgba(255,255,255,0)");
+    g.addColorStop(1, "rgba(50,30,110,.16)");
+    ctx.fillStyle = g;
+    ctx.fill();
+  }
   // jaśniejszy pasek u góry – tabliczka wygląda na wypukłą
   if (!o.off) {
     ctx.fillStyle = o.primary || o.violet ? "rgba(255,255,255,.2)" : "rgba(255,255,255,.75)";
@@ -227,6 +259,16 @@ const UI_ICO = {
     ctx.arc(0, 0.5, 5.8, -0.5, 4.3);
     ctx.stroke();
     uiPoly([[1.5, -8], [8, -3.6], [1.2, -0.6]]);
+  },
+  star() {
+    ctx.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const a = -Math.PI / 2 + (i * Math.PI) / 5,
+        r = i % 2 ? 3.4 : 7.6;
+      ctx.lineTo(r * Math.cos(a), r * Math.sin(a));
+    }
+    ctx.closePath();
+    ctx.fill();
   },
   book() {
     // otwarta książka

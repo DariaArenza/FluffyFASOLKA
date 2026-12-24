@@ -3,7 +3,7 @@
 // Otwiera go przycisk „Poradnik” w Menu (29d) i na ekranie krainy (31c). Otwarty zatrzymuje grę (updateTD w 25b) i przejmuje dotyk (zeruje TDui).
 // TD_RULES: tab – zakładka, p – strona w „Jak grać”, card – otwarta karta (klucz wieży, stwora albo odcinka; "" = lista obrazków).
 const TD_RULES = { open: false, tab: 0, p: 0, card: "" };
-const TD_RTABS = [["Jak grać", "book"], ["Wieże", "tower"], ["Stwory", "cloud"], ["Droga", "map"]];
+const TD_RTABS = [["Jak grać", "book"], ["Wieże", "tower"], ["Stwory", "cloud"], ["Droga", "map"], ["Ulepszenia", "star"]]; // Ulepszenia – 33d
 const tdPct = (f) => Math.round(100 * f) + "%";
 // Krótki opis wież do zbudowania (połączone mają swój w polu s, 24e); bierze go też karta budowy (tdShort, 26d)
 const TD_TSHORT = {
@@ -29,30 +29,40 @@ const TD_RULES_PAGES = [
     t: "Budowa i ulepszanie",
     rows: [
       ["+", "Dotknij kręgu z plusem, wybierz wieżę i dotknij jej jeszcze raz, aby zbudować."],
-      ["⬆", `Dotknij wieży, aby ją ulepszyć. Ma 4 poziomy, a ostatni kosztuje też ${TD_MASTER_EN}◆. Na 4. poziomie wybierasz jedną z dwóch premii.`],
-      ["✕", "Sprzedaż oddaje 70% monet. Wieża postawiona w tej przerwie oddaje wszystko."],
+      ["⬆", `Dotknij wieży, aby ją ulepszyć. Ma 4 poziomy, a ostatni kosztuje też ${TD_MASTER_EN}◆. Każdy poziom daje nową moc, a na 4. wybierasz jedną z dwóch.`],
+      ["✕", "Sprzedaż oddaje 70% monet, a wieża postawiona w tej przerwie – wszystko. Budować i ulepszać możesz też w czasie fali."],
       ["=", `Łączenie: dwie sąsiednie wieże na tym samym poziomie zamienisz w jedną nową za ${TD_MERGE}◆. Co z czego powstaje, zobaczysz w zakładce „Wieże”.`],
-      ["☁", "Obłok: raz na falę dotknij myszki, a zatrzyma na chwilę wszystkie stwory."],
+      ["☁", "Obłok: ładuje się za pokonane stwory. Gdy jest gotowy, dotknij myszki, przesuń krąg i puść. Trafione stwory stoją 3 s (bossowie 2 s) i tracą trochę zdrowia."],
     ],
   },
   {
     t: "Monety, diamenty i menu",
     rows: [
-      ["🪙", "Monety dostajesz za pokonane stwory i za każdą przetrwaną falę."],
+      ["🪙", "Monety dostajesz za pokonane stwory, za każdą przetrwaną falę i za wezwanie następnej przed czasem."],
       [(x, y) => tdIco("en", x, y - 4, 1), `Diamenty: +1 za każdą falę, najwyżej ${TD_EN_MAX}. Potrzebujesz ich od 4. poziomu wieży i na łączenie wież.`],
       ["+", `Diament kupisz też za monety: dotknij „+” przy liczniku u góry. Pierwszy kosztuje ${TD_SWAP} monet, każdy następny o ${TD_SWAP_UP} więcej.`],
-      ["❤", "Życia widać w lewym górnym rogu. Nie wracają w trakcie mapy."],
-      ["☰", "„Menu” zatrzymuje grę. „Resetuj” zaczyna mapę od nowa."],
+      ["❤", "Życia widać w lewym górnym rogu. Same nie wracają, ale przywracają je niektóre karty nagród."],
+      ["☰", "„Menu” zatrzymuje grę. „Resetuj” zaczyna mapę od nowa i zabiera zebrane karty."],
+    ],
+  },
+  {
+    t: "Karty nagród i tempo",
+    rows: [
+      [(x, y) => uiIco("karty", x, y, 1, TDUI.violet), "Po co 3. fali wybierasz jedną z trzech kart. Działa do końca tej gry. Po 20. fali karty są co 5 fal."],
+      ["↻", "Żadna karta nie pasuje? Za 1◆ wylosujesz trzy inne. „Pokaż mapę” chowa karty, żeby spokojnie pomyśleć."],
+      ["▶", "Gdy wszystkie stwory fali już wyszły, możesz od razu wezwać następną. Im więcej stworów zostało, tym więcej monet."],
+      ["👑", "Fali z bossem nie da się skrócić: najpierw pokonaj bossa."],
+      ["➤", "Ostatnie stwory fali idą coraz szybciej, więc pilnuj końca drogi."],
     ],
   },
   {
     t: "Fale 21–100 i ulepszenia",
     rows: [
-      ["100", "Po wygranej możesz grać dalej, aż do setnej fali, z tymi samymi wieżami i odnowionymi życiami. Gra zapisuje się w każdej przerwie."],
-      ["⬆", "Od 21. fali wieże z 4. poziomu ulepszysz do 7. Diamentów dostajesz więcej: 2 za falę, a 4 za co piątą."],
+      ["100", "Po wygranej możesz grać dalej, aż do setnej fali, z tymi samymi wieżami i kartami oraz odnowionymi życiami. Gra zapisuje się w każdej przerwie."],
+      ["⬆", "Od 21. fali wieże z 4. poziomu ulepszysz do 7., a każdy poziom to nowa moc. Diamentów dostajesz więcej: 2 za falę, a 4 za co piątą."],
       ["☾", "Przychodzą mroczne stwory: mają więcej zdrowia i mocniejsze sztuczki. Od 36. fali dochodzą zupełnie nowe."],
       ["👑", "W setnej fali czeka Nocny Smok. Ma trzy etapy, a każdy jest groźniejszy."],
-      ["★", `Gwiazdki wydasz na ekranie krainy w „Ulepszeniach”, które działają na każdej mapie. Pierwsza pokonana setna fala na mapie daje ${TD_FAR_STARS} gwiazdki.`],
+      ["★", `Gwiazdki wydasz w zakładce „Ulepszenia”. Kupione działają na każdej mapie, a karty tylko w jednej grze. Pierwsza pokonana setna fala na mapie daje ${TD_FAR_STARS} gwiazdki.`],
     ],
   },
   { t: "Jak liczą się obrażenia", rows: null }, // tdDataCalc (29c)
@@ -120,8 +130,8 @@ function tdRulesDraw() {
   ctx.fillRect(0, 0, VW, VH);
   TDui.push({ x: 0, y: 0, w: VW, h: VH, fn: tdRulesClose }, { x, y, w, h, fn: null });
   uiWindow(x, y, w, h, "", "", tdRulesClose);
-  const bw = (w - 28 - 40 - 18) / 4;
-  TD_RTABS.forEach(([s, ico], i) => tdBtn(x + 14 + (bw + 6) * i, y + 10, bw, 30, s, () => tdRulesTab(i), { violet: R.tab === i, soft: 1, ico, fs: 13 }));
+  const bw = (w - 28 - 40 - 24) / 5;
+  TD_RTABS.forEach(([s, ico], i) => tdBtn(x + 14 + (bw + 6) * i, y + 10, bw, 30, s, () => tdRulesTab(i), { violet: R.tab === i, soft: 1, ico, fs: 11.5 }));
   const ix = x + 16,
     iy = y + 50,
     iw = w - 32;
@@ -129,7 +139,7 @@ function tdRulesDraw() {
     tdBtn(ix, iy - 1, 88, 26, "Wszystkie", () => tdRulesCard(""), { soft: 1, ico: "back", fs: 11.5 });
     return void [null, tdDataTower, tdDataFoe, tdDrogaKarta][R.tab](ix, iy, iw, R.card);
   }
-  [tdRulesHow, tdRulesTowers, tdAlbumAll, tdDrogaLista][R.tab](ix, iy, iw, y + h - 12);
+  [tdRulesHow, tdRulesTowers, tdAlbumAll, tdDrogaLista, tdDrzTresc][R.tab](ix, iy, iw, y + h - 12);
 }
 // podpis nad listą obrazków: co się stanie po dotknięciu
 const tdRulesHint = (s, x, y, w) => tdDataText(s, x + w / 2, y + 9, TDF(700, 11.5), TDUI.sub, "center", w);

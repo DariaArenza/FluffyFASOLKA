@@ -1,6 +1,7 @@
 // Gracz-automat Little Bean Defense: ten kod działa w stronie gry (wkleja go lbd_symulacja.js). Daje window.run(o) – jedną całą grę – i window.cov – ile drogi obejmuje krąg.
 module.exports = OPT=>{ window.OPT=OPT;
    window.tdFx=()=>{};window.tdText=()=>{};window.tdSfx=()=>{};window.tdCoinFly=()=>{};window.tdMsg=()=>{};
+   const bld=tdBuild;window.tdBuild=(x,y,k)=>{if(window.tdChmPad&&tdChmPad(x,y)){TD.coins-=TD_CHM;tdChmZniknij();}bld(x,y,k)}; // krąg pod chmurą: najpierw ją rozwiewa
    window.rnd=s=>{let l=s>>>0||1;return()=>{l=(l+0x6D2B79F5)|0;let t=Math.imul(l^l>>>15,1|l);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
    // długość trasy w zasięgu kręgu
    window.cov=(p,r,R)=>{let s=0;for(let d=0;d<r.len;d+=3){const e={t:'lat',route:r,d,seg:0};tdPosAt(e);if(Math.hypot(e.x-p.x,e.y-p.y+12)<=R)s+=3/(({"+":1.6,"-":.6,b:2,s:.85})[e.k]||1);}return s};
@@ -27,15 +28,18 @@ module.exports = OPT=>{ window.OPT=OPT;
      // poziomy 5–7 (33): najpierw najniższa ranga, przy równych – lepszy krąg; brak ◆ dokupuje (oprócz początkującego)
      const rk=()=>{ if(TD.inf)for(let g=0;g<40;g++){ const w=TD.towers.filter(w=>tdRkUp(w)).sort((a,b)=>(a.rk||0)-(b.rk||0)||ix(a)-ix(b))[0]; if(!w)return; const [c,e]=tdRkUp(w); if(TD.coins<c)return;
         if(TD.en<e){ if(o.skill>0&&TD.coins>=c+tdSwapCost()){TD.coins-=tdSwapCost();TD.swapN++;tdAddEn(1);continue;} return; } tdRkBuy(w); } };
-     const hist=[],log=[]; let tot=0,stall=false;
+     const hist=[],log=[],wt=[],ob=[]; let UZ=0; let tot=0,stall=false;
      const ix=w=>P.findIndex(p=>p.x===w.x&&p.y===w.y);
      const mix=()=>{ if(OPT.merge)for(const w of TD.towers.slice()) if(TD.towers.includes(w)&&w.lv>=1&&TD.en>=TD_MERGE){const q=tdMergeNear(w)[0]; if(q){ix(w)<ix(q)?tdMerge(w,q):tdMerge(q,w);window.NM=(window.NM||0)+1;}} };
-     while(TD.mode==='build'){ buy(); mix(); buy(); rk(); tdStartWave(); if(OPT.log&&TD.wave%10===0)log.push(`${TD.wave}: ${TD.lives}ż ${TD.coins}m ${TD.en}◆ wież ${TD.towers.length} rangi ${TD.towers.map(w=>w.rk||0).join('')} stworów ${TD.queue.length}`); let t=0; const l0=TD.lives;
+     while(TD.mode==='build'){ while(typeof kartCzeka!=="undefined"&&kartCzeka()){const O=kartOferta();kartBierz(O[Math.floor(rr()*O.length)]);} buy(); mix(); buy(); rk(); tdStartWave(); if(OPT.log&&TD.wave%10===0)log.push(`${TD.wave}: ${TD.lives}ż ${TD.coins}m ${TD.en}◆ wież ${TD.towers.length} rangi ${TD.towers.map(w=>w.rk||0).join('')} stworów ${TD.queue.length}`); let t=0; const l0=TD.lives;
        while(TD.mode==='wave'){ tdSim(1/60); TD.rings=[]; t+=1/60; if(t>500){stall=true;TD.mode='stall';break;}
          if(((t*60)|0)%15===0){ 
            for(const w of TD.towers)if(w.wel>0&&w.welMax-w.wel>=[3,1.5,.8][o.skill])tdUntie(w); // rozplątuje wieżę po chwili (Kot Kłębuś)
-           if(TD.power&&o.skill>0){const near=TD.enemies.reduce((s,e)=>s+(e.route.len-e.d<110?TD_EN[e.t].lives:0),0);if(near>=(o.skill===2?4:8))tdMousePower();} } }
-       tot+=t; hist.push(l0-TD.lives); if(OPT.inf&&TD.mode==='win'&&TD.wave<TD_FAR)tdInfGo(); if(OPT.inf&&TD.wave>=(OPT.max||100)&&TD.mode!=='win'||TD.wave>140)break; }
-     const r={win:TD.mode==='win',w:TD.wave,lives:TD.lives,hist,tot:Math.round(tot),lk:window.LK&&JSON.stringify(LK),coins:TD.coins,stall,log};
+           // obłok (34d): dobry gracz celuje w najgęstsze miejsce (blisko bazy ważniejsze), przeciętny pudłuje o kilkadziesiąt px i czeka, początkujący nie używa
+           if(TD.obl>=1&&!TD.spad&&o.skill>0&&!OPT.bezObl&&(o.skill===2||rr()<.12)){ let b=null,bs=0;
+             for(const e of TD.enemies){ if(e.d<60)continue; let s=0; for(const q of oblCele(e.x,e.y))s+=(TD_EN[q.t].boss?3:1)*(q.route.len-q.d<150?2:1); if(s>bs)bs=s,b=e; }
+             const m=o.skill===2?0:45; if(b&&bs>=(o.skill===2?6:4))UZ++,oblUderz(b.x+m*(rr()-.5)*2,b.y+m*(rr()-.5)*2); } } }
+       tot+=t; wt.push(t); ob.push(UZ); UZ=0; hist.push(l0-TD.lives); if(OPT.inf&&TD.mode==='win'&&TD.wave<TD_FAR)tdInfGo(); if(OPT.inf&&TD.wave>=(OPT.max||100)&&TD.mode!=='win'||TD.wave>140)break; }
+     const r={win:TD.mode==='win',w:TD.wave,lives:TD.lives,hist,wt,ob,tot:Math.round(tot),lk:window.LK&&JSON.stringify(LK),coins:TD.coins,stall,log};
      Object.assign(L,sav); for(const k in sav) if(sav[k]===undefined) delete L[k]; TD={mode:'select'}; return r; };
 };

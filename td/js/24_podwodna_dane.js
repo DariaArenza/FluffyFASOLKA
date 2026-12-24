@@ -56,13 +56,16 @@ const TD_EORD = ["lat", "chm", "kpt", "por", "bal", "zaj", "par", "duch", "sli",
 // Mnożnik zdrowia stwora t w fali o indeksie n: rośnie z falami (na długich mapach coraz szybciej).
 // Boss: liczony od długości mapy, a w połowie mapy (boss środka) słabszy.
 // TD_HPQ – wzrost zdrowia po 9. fali; mapa może mieć własny (pole hpq w TD_LEVELS – długie mapy rosną szybciej)
-let TD_HPQ = 0.02;
+let TD_HPQ = 0.06;
+// Moce wież (24g) przychodzą z ulepszeniami, więc pierwsze fale mają zdrowie jak dawniej, a pełne hpMul działa od 9. fali
+let TD_MOC_OD = [0.4, 12]; // [część zdrowia w 1. fali, od której fali pełne]
+const TD_MOC_HP = (n) => TD_MOC_OD[0] + (1 - TD_MOC_OD[0]) * Math.min(1, n / TD_MOC_OD[1]);
 function tdHpMul(L, t, n) {
   // po ostatniej fali mapy: zdrowie z niej razy tdInfHp (33)
   const inf = tdInfHp(L, n);
   n = Math.min(n, L.waves - 1);
   if (TD_EN[t].boss) return inf * L.bossMul * L.hpMul * (1 + 0.06 * L.waves) * (0.35 + (0.65 * (n + 1)) / L.waves);
   const late = Math.max(0, n - 8);
-  return inf * L.hpMul * (1 + 0.17 * n + (L.hpq || TD_HPQ) * late * late);
+  return inf * L.hpMul * TD_MOC_HP(n) * (1 + 0.17 * n + (L.hpq || TD_HPQ) * late * late);
 }
 

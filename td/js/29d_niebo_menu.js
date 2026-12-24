@@ -122,7 +122,7 @@ function tdPauseDraw() {
   tdPauseSwitch(ix + half + 8, cy, half, "auto", ["Fale ruszają", `same po ${TD_AUTO_S} s`], TD_AUTO, tdAutoSet);
   cy += 48;
   const third = (w - 48) / 3;
-  tdBtn(ix, cy, w - 32, 34, "Poradnik: wieże, stwory, droga", tdRulesOpen, { violet: 1, ico: "book", fs: 14 });
+  tdBtn(ix, cy, w - 32, 34, "Poradnik i ulepszenia", tdRulesOpen, { violet: 1, ico: "book", fs: 14 });
   cy += 44;
   // wyjścia – na dole, w trakcie mapy z potwierdzeniem drugim dotknięciem
   const leave = (lx, lw, id, ico, label, fn) => tdBtn(lx, cy, lw, 34, ask === id ? "Na pewno?" : label, () => tdPauseLeave(id, fn), { violet: ask === id, soft: 1, ico, fs: 13 });

@@ -31,7 +31,7 @@ const TD_FOE_TXT = {
   mboss: "Boss. Grzmi częściej, dalej i ogłusza wieże na dłużej.",
   mkro: "Boss. Gubi trzy nasionka naraz, i to częściej.",
   mkot: "Boss. Rzuca kłębkiem częściej, dalej i na dłużej.",
-  kom: "Pędzi, a spowolnienie, mróz i podmuch na nią nie działają. Zatrzyma ją tylko obłok myszki.",
+  kom: "Pędzi, a spowolnienie, mróz i podmuch na nią nie działają. Zatrzyma ją tylko celny obłok myszki.",
   zol: "Co kilka sekund daje stworom obok tęczową tarczę, która zbiera obrażenia.",
   cma: "Co kilka sekund leczy wszystkie stwory obok siebie.",
   zuk: "Ma bardzo gruby pancerz. Gdy straci połowę zdrowia, pancerz pęka, a żuk otwiera skrzydła i przyspiesza.",
@@ -65,7 +65,7 @@ const TD_FOE_RADA = {
   mboss: "Mocne wieże postaw daleko od siebie i od drogi.",
   mkro: "Trąba powietrzna i Gromowy młot poradzą sobie z siewkami.",
   mkot: "Szybko dotykaj oplątanych wież.",
-  kom: "Obłok myszki zostaw na nią. Pomogą szybkie strzały.",
+  kom: "Zostaw na nią obłok i celuj trochę przed nią. Pomogą szybkie strzały.",
   zol: "Pokonaj go najpierw, bo wciąż odnawia tarcze.",
   cma: "Bij ją najpierw albo rań wszystkie stwory naraz.",
   zuk: "Zacznij od przebicia pancerza, a przy bazie zostaw zapas mocy.",
@@ -123,7 +123,7 @@ function tdFoeTags(t) {
   if (d.noSlow) a.push("nie da się spowolnić ani zatrzymać");
   if (d.fazy) a.push("nowy etap przy 2/3 i 1/3 zdrowia");
   if (d.noCloud) a.push("gęsta chmura go nie spowalnia");
-  a.push(d.noKb ? "Podmuch go nie cofa" : tdHeavy({ t }) ? "ciężki: Podmuch tylko spowalnia" : "Podmuch go cofa");
+  a.push(d.noKb ? "Podmuch go nie cofa" : tdHeavy({ t }) ? (tdDrz("pod3") && !d.boss ? "ciężki: Podmuch cofa go mniej" : "ciężki: Podmuch tylko spowalnia") : "Podmuch go cofa");
   return a;
 }
 // Wiersze tabeli wieży k: [nazwa, [4 wartości]]
@@ -142,11 +142,11 @@ function tdTowerRows(k) {
   if (k === "kry") out.push(row("…w bossa (×" + tdNum(TD_KRY_BOSS) + ")", (i) => dps(i, TD_KRY_BOSS)), row("Przebija pancerz", (i) => (t.pierce[i] ? "tak" : "–")));
   if (k === "grom") {
     // suma obrażeń kolejnych przeskoków: 1 + 0,7 + 0,49 + …
-    const sum = (n) => (1 - Math.pow(TD_GROM_JUMP, n)) / (1 - TD_GROM_JUMP);
-    out.push(row("Trafia stworów", (i) => t.chain[i]), row("…na sekundę w grupę", (i) => dps(i, sum(t.chain[i]))), row("Przeskakuje najdalej o", () => TD_GROM_HOP));
+    const sum = (n) => (1 - Math.pow(tdGromJump(), n)) / (1 - tdGromJump());
+    out.push(row("Trafia stworów", (i) => t.chain[i]), row("…na sekundę w grupę", (i) => dps(i, sum(t.chain[i]))), row("Przeskakuje najdalej o", () => tdGromHop()));
   }
   if (k === "pod") out.push(row("Cofa o", (i) => t.kb[i]), row("Spowalnia ciężkie", (i) => (t.heavy[i] ? "bossa " : "") + pc(t.hslow[i])), row("Cofa ciężkie o", (i) => (t.heavy[i] ? t.kb[i] * t.heavy[i] : "–")), row("Cofa też stwory obok", (i) => (i === 3 ? "do " + TD_POD_NEAR : "–")));
-  if (k === "wia") out.push(row("Spowalnia", (i) => pc(t.slow[i])), row("Działa jeszcze po wyjściu", () => tdNum(TD_WIA_LAST) + " s"), row("Obrażenia innych wież", (i) => (t.weak[i] ? "+" + Math.round(100 * t.weak[i]) + "%" : "–")));
+  if (k === "wia") out.push(row("Spowalnia", (i) => pc(t.slow[i])), row("Działa jeszcze po wyjściu", () => tdNum(tdWiaLast()) + " s"), row("Obrażenia innych wież", (i) => (t.weak[i] ? "+" + Math.round(100 * t.weak[i]) + "%" : "–")));
   if (k === "alt") out.push(row("Przerwa między strzałami", (i) => pc(1 - t.haste[i])), row("Strzałów na sekundę", (i) => "+" + Math.round(100 / (1 - t.haste[i]) - 100) + "%"), row("Obrażenia innych wież", (i) => (t.amp[i] ? "+" + Math.round(100 * t.amp[i]) + "%" : "–")));
   if (t.reach) out.push(row("Zasięg innych wież", (i) => (t.reach[i] ? "+" + Math.round(100 * t.reach[i]) + "%" : "–")));
   if (t.mut) {
@@ -167,12 +167,12 @@ function tdDataCalc() {
     ar = TD_EN.kpt.armor;
   return [
     ["🛡", `Pancerz: od każdego trafienia odejmij pancerz, ale zostaje co najmniej ${Math.round(100 * TD_ARM_MIN)}% ciosu. Kryształowa ${ex} − pancerz ${ar} = ${tdNum(tdArmDmg("kpt", ex))}.`],
-    ["=", "Kolejność: obrażenia → premia altany → minus pancerz → premia wiatraczka → mgła."],
+    ["=", "Kolejność: obrażenia → premia altany, kart i ulepszeń → minus pancerz → premia wiatraczka → mgła."],
     ["◎", "Zasięg i szybkość mają tę samą miarę: stwór o szybkości 30 przechodzi 60 w 2 s."],
-    ["🐌", "Spowolnienia się nie sumują, działa najsilniejsze. Dwie altany też nie."],
-    [">>>", "Droga: wiatr ×1,6 szybkości, gęsta chmura ×0,6, wodospad ×2."],
-    ["↩", `Podmuch cofa jednego stwora najwyżej o ${TD_KB_MAX} łącznie, potem już tylko rani.`],
-    ["🌊", "Z każdą falą stwory mają więcej zdrowia i są szybsze o 2,5% wartości z 1. fali, a po 20. fali o 0,3%."],
+    ["🐌", "Spowolnienia się nie sumują, działa najsilniejsze. Dwie altany też nie, chyba że masz ulepszenie „Razem raźniej”."],
+    [">>>", "Droga: wiatr ×1,6 szybkości, wodospad ×2, gęsta chmura ×0,6 (dopóki jej nie rozwiejesz)."],
+    ["↩", `Podmuch cofa jednego stwora najwyżej o ${tdKbMax()} łącznie, potem już tylko rani.`],
+    ["🌊", `Z każdą falą stwory mają więcej zdrowia i są szybsze o ${tdNum(Math.round(1000 * TD_SPW[0]) / 10)}% wartości z 1. fali, a po 20. fali o ${tdNum(Math.round(1000 * TD_SPW[1]) / 10)}%.`],
   ];
 }
 
@@ -311,6 +311,11 @@ function tdLvGain(k, i) {
     .map(([n, v]) => `${tdTile(n)[1]} ${v[prev]}→${v[i]}`)
     .join(" · ");
 }
+// Moc na poziomie i oraz (dla 4.) nazwy mocy z poziomów 5–7 (24g)
+function tdMocGain(k, i) {
+  if (i < 3) return tdMocTxt(k, i + 1);
+  return "Poziomy 5–7 (po 20. fali): " + [5, 6, 7].map((n) => tdMocLv(k, n)[2]).join(", ");
+}
 function tdDataTower(x, y, w, k) {
   const D = TD_DATA,
     t = TD_TOWERS[k],
@@ -367,6 +372,6 @@ function tdDataTower(x, y, w, k) {
   ctx.fill();
   tdDataText(lv ? `Co daje poziom ${Math.min(lv, 3) + 1}` + (t.way && lv > 2 ? `: ${t.way[lv - 3]}` : "") : t.only4 ? "Jak ją zdobyć" : "Poziom 1", x + 10, cy + 15, TDF(800, 11), "#23855A");
   ctx.font = TDF(600, 10.5);
-  tdWrap(tdLvGain(k, lv), w - 20).slice(0, 3).forEach((l, i) => tdDataText(l, x + 10, cy + 28 + 12 * i, TDF(600, 10.5), TDUI.text));
-  gold(cy + 62, lv > 2 || t.only4 ? "✓ " + (lv === 4 ? t.lv4b : t.lv4) : "⭐ Na 4. poziomie: " + tdLv4Txt(t));
+  tdWrap((lv || t.only4 ? (lv > 2 || t.only4 ? "" : "★ " + tdMocGain(k, lv) + ". ") : "") + tdLvGain(k, lv), w - 20).slice(0, 3).forEach((l, i) => tdDataText(l, x + 10, cy + 28 + 12 * i, TDF(600, 10.5), TDUI.text));
+  gold(cy + 62, lv > 2 || t.only4 ? "✓ " + (lv === 4 ? t.lv4b : t.lv4) + " · " + tdMocGain(k, 3) : "⭐ Na 4. poziomie: " + tdLv4Txt(t));
 }

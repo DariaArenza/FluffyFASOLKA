@@ -8,7 +8,7 @@ function tdDrawRange() {
       k = m.kind === "tower" ? m.ref.k : opt && TD_TOWERS[opt.id] ? opt.id : null; // wieża, której koło widać
     // wieża: zasięg na bieżącym poziomie (przy wybranym ulepszeniu – na następnym)
     if (m.kind === "tower") range = (opt && opt.id === "up" ? tdLvV(k, "rng", opt.info.lv, opt.info.rk) : tdStat(m.ref, "rng")) * (m.ref.bR || 1) || 0;
-    else if (k) range = TD_TOWERS[k].rng[0] * (TD_TOWERS[k].aura ? 1 : 1 + Math.max(0, ...TD.towers.map((s) => (TD_TOWERS[s.k].reach && tdAuraIn(s.k, s.x, s.y, tdStat(s, "rng"), m) ? tdStat(s, "reach") : 0)))) * (TD_TOWERS[k].aura ? 1 : 1 + tdDrzV("rng"));
+    else if (k) range = TD_TOWERS[k].rng[0] * (TD_TOWERS[k].aura ? 1 : 1 + Math.max(0, ...TD.towers.map((s) => (TD_TOWERS[s.k].reach && tdAuraIn(s.k, s.x, s.y, tdStat(s, "rng"), m) ? tdStat(s, "reach") : 0))));
     if (range >= TD_ALL) {
       // cała mapa: lekka mgiełka na całym widoku i świecące kręgi pod wieżami, którym altana pomaga
       const V = tdView();
@@ -55,8 +55,9 @@ function tdDrawRange() {
   // Kółko jest fioletowe, a na fioletowej ziemi (lawenda, mapa 3) malinowe: SKY.plus
   const p = CALM ? 0.5 : 0.5 + 0.5 * Math.sin(4 * T),
     strong = TD.mode === "build";
+  tdDrawChm(); // krąg pod gęstą chmurą (24g)
   for (const pad of tdPads()) {
-    if (tdTowerAt(pad.x, pad.y) || (m && m.x === pad.x && m.y === pad.y)) continue;
+    if (tdChmPad(pad.x, pad.y) || tdTowerAt(pad.x, pad.y) || (m && m.x === pad.x && m.y === pad.y)) continue;
     ctx.strokeStyle = `rgba(255,255,255,${(strong ? 0.5 : 0.3) + 0.35 * p})`;
     ctx.lineWidth = 1.8;
     ctx.beginPath();
@@ -102,12 +103,6 @@ function tdDrawShots() {
       skyBolt(g.x, g.y, g.x2, g.y2, 2.6 * (1 - p) + 1, 1 - p, g.x2 * 0.13);
       ctx.fillStyle = `rgba(255,246,190,${0.8 * (1 - p)})`;
       circ(g.x2, g.y2, 5);
-    } else if (g.k === "power") {
-      ctx.strokeStyle = `rgba(200,245,255,${0.7 * (1 - p)})`;
-      ctx.lineWidth = 6 * (1 - p) + 1;
-      ctx.beginPath();
-      ctx.arc(g.x, g.y, 20 + g.r * p, 0, 6.283);
-      ctx.stroke();
     } else if (g.k === "gej") {
       // Podmuch: słup powietrza spod stwora
       const hh = 46 * Math.sin(Math.PI * Math.min(1, p * 1.4)),
@@ -168,6 +163,7 @@ function tdDynamic(f) {
   if (skyIsTop()) tpWlasne("nad", CALM ? 0 : T); // pioruny nad ramką (32d)
   if (L.fork) tdDrawFork(); // zwrotnica (24d)
   tdDrawRange();
+  oblRysPod(); // krąg celowania myszki (34d)
   tdDrawMore(); // mgiełka ślimaka, nasionka, nitka iskierek (28l)
   tdRoutePreview(); // kropki trasy w przerwie (28g)
   // wieże, stworzenia i myszka – od tyłu do przodu
@@ -179,6 +175,7 @@ function tdDynamic(f) {
   weWelna(); // lecące kłębki kota i znak dotknięcia nad oplątaną wieżą (30h)
   tdDrawShots();
   tdDrawMerge(); // tryb łączenia (24e)
+  oblRysNad(); // spadający obłok (34d)
   tdSkyFront(); // welon gęstej chmury nad stworami (28d)
   skyCloudShadows(); // cienie płynących chmur (28g)
   przGora(); // klucz ptaków, chmurka przy brzegu (29g)
@@ -305,7 +302,7 @@ function drawTD() {
   tdBG();
   tdStatic(f);
   ctx.save();
-  ctx.translate(f.mx, f.my);
+  ctx.translate(f.mx, f.my + oblWstrz());
   ctx.scale(f.sc, f.sc);
   tdDynamic(f);
   ctx.restore();
@@ -318,6 +315,8 @@ function drawTD() {
   tdBossRibbon();
   tdMenuDraw(f);
   if (TD.mode === "win" || TD.mode === "lose") tdDrawEnd();
+  kartDraw(); // wybór karty (34b)
+  kartTwojeDraw();
   tdPauseDraw(); // okienko Menu (29d)
   tdRulesDraw(); // Poradnik nad wszystkim (28i)
   tdAlbumDraw(); // nowy stwór albo nowe odcinki drogi (29e)

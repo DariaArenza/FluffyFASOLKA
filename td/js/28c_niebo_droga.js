@@ -24,7 +24,7 @@ function skyRoadOf(P) {
       len = Math.hypot(bx - ax, by - ay),
       n = Math.max(1, Math.ceil(len / 3)),
       ang = Math.atan2(by - ay, bx - ax);
-    for (let s = i === 1 ? 0 : 1; s <= n; s++) S.push({ x: ax + ((bx - ax) * s) / n, y: ay + ((by - ay) * s) / n, d: d + (len * s) / n, k: k || "", ang, br: 0 });
+    for (let s = i === 1 ? 0 : 1; s <= n; s++) S.push({ x: ax + ((bx - ax) * s) / n, y: ay + ((by - ay) * s) / n, d: d + (len * s) / n, k: (k === "-" && TD.chm === 0 ? "" : k) || "", ang, br: 0 });
     d += len;
   }
   // mostek: miejsce, gdzie trasa wraca nad swój wcześniejszy kawałek

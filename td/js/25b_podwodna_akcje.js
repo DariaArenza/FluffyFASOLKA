@@ -10,7 +10,7 @@ function tdInfGo() {
   const c = tdWaveBonus(TD.L, TD.wave);
   TD.inf = true;
   if (TD.wave < TD_FAR) TD.infOld = TDS.inf[TD.lv] || 0; // rekord sprzed tej gry
-  TD.lives = Math.max(TD.lives, TD.L.lives + tdDrzV("life"));
+  TD.lives = Math.max(TD.lives, TD.L.lives);
   TD.res = null;
   TD.mode = "build";
   TD.joy = 1;
@@ -85,9 +85,11 @@ function tdPay(coins, energy) {
   return true;
 }
 function tdBuild(x, y, k) {
-  const cost = TD_TOWERS[k].cost;
+  const cost = tdCena(k),
+    gratis = tdGratis(k);
   if (!tdPay(cost, 0)) return;
-  TD.towers.push({ k, x, y, lv: 0, rk: 0, cd: 0.2, stun: 0, aim: -1.57, anim: 0, spent: cost, fresh: cost });
+  if (gratis) TD.gratis = (TD.gratis || "") + k;
+  TD.towers.push({ k, x, y, lv: 0, rk: 0, cd: 0.2, stun: 0, aim: -1.57, anim: 0, spent: cost, fresh: cost, gr: gratis ? TD.wave + 1 : 0 });
   tdFx(x, y - 6, TDC.stoneL, 8);
   tdSfx("build");
   tdSfx({ kry: "kr", grom: "st", wia: "wia", alt: "alt", pod: "pod" }[k]); // wieża przedstawia się swoim odgłosem
@@ -105,6 +107,7 @@ function tdUpgrade(w, b) {
   }
   w.lv += b && w.lv === 2 ? 2 : 1;
   tdFx(w.x, w.y - 14, TDC.crys, 12, true);
+  tdMocMsg(w);
   if (tdMaster(w)) TD.rings.push({ k: "up4", x: w.x, y: w.y, b: w.lv === 4, t: 0, max: 1.1 }); // rozbłysk mistrza (28p)
   tdSfx(tdMaster(w) ? "master" : "upg");
   rapTd("up", w.k);
@@ -113,11 +116,12 @@ function tdUpgrade(w, b) {
 // Zwrot przy sprzedaży: 70%, ale monety wydane w tej samej przerwie wracają w całości (cofnięcie pomyłki)
 function tdRefund(w) {
   const fresh = TD.mode === "build" ? w.fresh || 0 : 0;
-  return Math.round(0.7 * (w.spent - fresh) + fresh);
+  return Math.round((kar("handl") ? 1 : 0.7) * (w.spent - fresh) + fresh);
 }
 // Energia ◆ wraca tylko wtedy, gdy wydano ją w tej samej przerwie
 const tdRefundEn = (w) => (TD.mode === "build" ? w.freshEn || 0 : 0);
 function tdSell(w) {
+  if (w.gr && TD.mode === "build" && w.gr === TD.wave + 1) TD.gratis = (TD.gratis || "").replace(w.k, ""); // cofnięcie pomyłki oddaje też zniżkę (33d)
   const back = tdRefund(w);
   TD.coins += back;
   tdAddEn(tdRefundEn(w));
@@ -140,24 +144,6 @@ function tdSwapEn() {
   rapTd("swap", cost);
   tdOpen("swap", 0, 0, null); // okienko zostaje otwarte – można kupić kolejną
 }
-// Moc myszki-strażniczki: wszyscy wrogowie na 3 s zatrzymani w obłokach
-function tdMousePower() {
-  if (TD.mode !== "wave" || !TD.power) return;
-  TD.power = 0;
-  TD.joy = 1.5;
-  const [x, y] = TD.L.mouse;
-  TD.rings.push({ k: "power", x, y: y - 12, r: 420, t: 0, max: 0.8 });
-  for (const e of TD.enemies) if (e.hp > 0) {
-    e.freeze = 3 + tdDrzV("bub"); // stałe ulepszenie (33d)
-    tdFx(e.x, e.y, "#DFF6FF", 5, true);
-  }
-  try {
-    localStorage.setItem("lbd_td_pow", "1");
-  } catch (err) {}
-  tdMsg("Obłok ochronny!", 1.4);
-  rapTd("power");
-  tdSfx("power");
-}
 // ---------- altana (aura) ----------
 // Liczy wzmocnienia każdej wieży od altan w zasięgu: bC – mnożnik czasu między strzałami, bD – obrażeń.
 // Altany się nie sumują – działa najsilniejsza.
@@ -169,21 +155,28 @@ function tdAuras() {
   const al = TD.towers.filter((s) => TD_TOWERS[s.k].haste && !(s.stun > 0) && !(s.wel > 0));
   for (const w of TD.towers) {
     let h = 0,
+      hh = [], // przyspieszenia od altan w zasięgu
+      o = 0, // osłona przed grzmotem i włóczką (24g)
       a = 0,
       r = 0;
     if (!TD_TOWERS[w.k].aura)
       for (const s of al)
         if (s !== w && tdAuraIn(s.k, s.x, s.y, tdStat(s, "rng"), w)) {
-          h = Math.max(h, tdStat(s, "haste"));
+          hh.push(tdStat(s, "haste"));
+          o = Math.max(o, tdMoc(s, "osl") || 0);
           a = Math.max(a, tdStat(s, "amp"));
           r = Math.max(r, tdStat(s, "reach"));
         }
-    w.bC = 1 - h;
-    w.bD = (1 + a) * (1 + tdDrzV("dmg")); // z ulepszeniami za gwiazdki (33d)
-    w.bR = (1 + r) * (1 + tdDrzV("rng"));
+    hh.sort((p, q) => q - p);
+    h = (hh[0] || 0) + (tdDrz("alt3") ? 0.5 * (hh[1] || 0) : 0); // „Razem raźniej” (33d)
+    w.bC = (1 - h) * (h && tdDrz("alt4") && TD.mode === "wave" && TD.falT < 8 ? 0.5 : 1); // „Natchnienie”
+    w.bO = o;
+    w.bD = 1 + a;
+    w.bR = 1 + r;
     w.bH = h; // Wiatraczek: o tyle mocniej spowalnia (tdWiaSlow, 24c)
     w.buf = h > 0; // do rysowania poświaty
   }
+  kartAuras(); // karty (34b)
 }
 function updateTD(dt) {
   if (menuOpen || popupOpen) return;
@@ -191,6 +184,7 @@ function updateTD(dt) {
   if (TD_RULES.open) return; // otwarty Poradnik zatrzymuje grę (28i)
   // otwarte okienko opisu stworów (#bestP, `45`) zatrzymuje falę
   if (tdInfoPaused()) return;
+  if (TD_KARW.open || kartCzeka()) return; // wybór karty (34b)
   if (TD_ALBUM.open) return; // karta nowego stwora albo odcinka drogi (29e)
   if (!TD.L) return;
   if (TD.bossIn && (TD.bossIn.t += dt) >= TD_BOSS_T) TD.bossIn = null; // wejście bossa (29f)
@@ -198,7 +192,11 @@ function updateTD(dt) {
   tdAlbumTick();
   tdVendUpd(dt); // borsuk-nurek (56)
   // przyspieszenie ×2/×4/×6: kilka zwykłych kroków na klatkę (pociski nie przeskakują celów)
-  if (TD.mode === "wave") {
+  oblCelTick(dt);
+  TD.wstrz = Math.max(0, (TD.wstrz || 0) - dt);
+  if (TD.wstrz > 0.22) dt *= 0.15; // mgnienie zatrzymania przy uderzeniu obłoku (34d)
+  if (TD.cel) tdSim(OBL_WOLNO * dt); // w czasie celowania gra zwalnia
+  else if (TD.mode === "wave") {
     if (TD.speed > 1) rapTd("fast", dt);
     for (let i = 0; i < TD.speed && TD.mode === "wave"; i++) tdSim(dt);
   }

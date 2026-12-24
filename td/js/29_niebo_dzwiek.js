@@ -1,10 +1,9 @@
-// 29_niebo_dzwiek.js — Little Bean Defense: silnik dźwięku (lbdAudio, noteAt, noiseHit) i odgłosy gry (tdSfx).
+// 29_niebo_dzwiek.js — Little Bean Defense: silnik dźwięku (lbdAudio, gotowe dźwięki lbdBuf, noteAt, noiseHit) i odgłosy gry (tdSfx).
 // Muzyka – 29b_niebo_muzyka.js, przełączniki muzyki i dźwięków – w Menu (29d).
 // Wybór gracza zapisany w "lbd_mus" i "lbd_sfx" ("0" = wyłączone). Dźwięk rusza po pierwszym dotknięciu (wymóg przeglądarek).
 let AC = null,
   sfxBus = null,
   musBus = null,
-  noiseW = null,
   sfxOff = false,
   musOff = false;
 const SFX_VOL = 3.4,
@@ -66,8 +65,8 @@ function lbdAudioGraph() {
   const comp = AC.createDynamicsCompressor(),
     rev = AC.createConvolver(),
     sr = AC.sampleRate,
-    n = Math.floor(1.7 * sr),
-    ir = AC.createBuffer(2, n, sr);
+    n = Math.floor(0.9 * sr), // krótki pogłos w jednym kanale: długi stereo sam zajmował telefonowi dużo czasu
+    ir = AC.createBuffer(1, n, sr);
   comp.threshold.value = -6; // tylko zabezpieczenie przed przesterem – wyżej ściskał początki nut
   comp.knee.value = 4;
   comp.ratio.value = 12;
@@ -84,12 +83,12 @@ function lbdAudioGraph() {
   }
   last.connect(out);
   out.connect(AC.destination);
-  for (let ch = 0; ch < 2; ch++) {
-    const d = ir.getChannelData(ch);
+  {
+    const d = ir.getChannelData(0);
     let lp = 0;
     for (let i = 0; i < n; i++) {
       lp += 0.35 * (2 * Math.random() - 1 - lp); // ciemniejszy, miękki pogłos
-      d[i] = lp * Math.pow(1 - i / n, 2.6);
+      d[i] = lp * Math.pow(1 - i / n, 2);
     }
   }
   rev.buffer = ir;
@@ -119,9 +118,6 @@ function lbdAudioGraph() {
   sfxBus = bus(sfxOff ? 0 : lbdGain("sfx"), 0.12, rev);
   musBus = bus(0, // głośność podnosi łagodnie musFadeIn (29b)
     0.2, echo);
-  noiseW = AC.createBuffer(1, 2 * sr, sr);
-  const w = noiseW.getChannelData(0);
-  for (let i = 0; i < w.length; i++) w[i] = 2 * Math.random() - 1;
 }
 // Pierwsze dotknięcie włącza dźwięk; po powrocie do karty wznawia go (gdy obie rzeczy wyłączone – nic nie uruchamia)
 function lbdAudioWake() {
@@ -146,44 +142,86 @@ function lbdAudioSet(kind) {
   lbdVolApply(kind, was);
   tdSfx("tap");
 }
+// ---------- gotowe dźwięki ----------
+// Uwaga testerów (24.12.2026): „trzeszczy głośnik”. Nic nie było za głośne – każda nuta miała własny generator, filtr i obwiednię liczone
+// na żywo, więc w walce telefon nie nadążał i gubił kawałki dźwięku. Teraz każda nuta i każdy szum jest liczony raz (LBD_BUF),
+// a potem tylko odtwarzany. Naraz gra najwyżej SFX_MAX odgłosów – nadmiar jest pomijany, muzyki to nie dotyczy.
+// Pomiar kosztu: node docs/narzedzia/lbd_dzwiek.js
+const LBD_BUF = new Map(),
+  LBD_BUF_MAX = 260, // najdawniej używane wypadają z pamięci
+  SFX_MAX = 16,
+  ENV_LOW = 1 / 300; // tyle zostaje z głośności na końcu dźwięku
+let sfxEnd = []; // kiedy skończą się grające odgłosy
+function lbdBuf(key, d, fill) {
+  let b = LBD_BUF.get(key);
+  if (b) LBD_BUF.delete(key);
+  else {
+    b = AC.createBuffer(1, Math.ceil(d * AC.sampleRate), AC.sampleRate);
+    fill(b.getChannelData(0), AC.sampleRate);
+    if (LBD_BUF.size >= LBD_BUF_MAX) LBD_BUF.delete(LBD_BUF.keys().next().value);
+  }
+  LBD_BUF.set(key, b);
+  return b;
+}
+// Głośność w czasie: miękkie wejście (nagłe słychać jako „pstryk”), wybrzmiewanie i 6 ms wyciszenia do zera
+function lbdEnv(x, sr, atk) {
+  const n = x.length,
+    a = Math.max(1, Math.min(n - 1, Math.round(Math.max(0.006, atk) * sr))),
+    z = Math.min(n - a, Math.round(0.006 * sr)),
+    q = Math.pow(ENV_LOW, 1 / (n - a));
+  for (let i = 0; i < a; i++) x[i] *= atk > 0.03 ? Math.pow(ENV_LOW, 1 - i / a) : 0.5 - 0.5 * Math.cos((Math.PI * i) / a);
+  for (let i = a, v = 1; i < n; i++, v *= q) x[i] *= n - i <= z ? (v * (n - i - 1)) / z : v;
+}
+function lbdPlay(buf, t, v, bus, rate) {
+  const now = AC.currentTime;
+  if (bus !== musBus) {
+    sfxEnd = sfxEnd.filter((q) => q > now);
+    if (sfxEnd.length >= SFX_MAX) return;
+    sfxEnd.push(t + buf.duration);
+  }
+  const s = AC.createBufferSource(),
+    g = AC.createGain();
+  s.buffer = buf;
+  if (rate) s.playbackRate.value = rate;
+  g.gain.value = v;
+  s.connect(g);
+  g.connect(bus);
+  s.start(t);
+}
 // Nuta: f – wysokość (Hz), t – kiedy, d – jak długo, v – głośność, f2 – dokąd zjeżdża wysokość, atk – czas narastania
 function noteAt(f, t, d, v, type, f2, bus, atk) {
   if (!AC || v < 0.0002) return;
-  const o = AC.createOscillator(),
-    g = AC.createGain();
-  o.type = type || "sine";
-  o.frequency.setValueAtTime(f, t);
-  if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
-  g.gain.value = 0;
-  g.gain.setValueAtTime(1e-4, t);
-  g.gain.exponentialRampToValueAtTime(v, t + (atk || 0.008));
-  g.gain.exponentialRampToValueAtTime(1e-4, t + d);
-  o.connect(g);
-  g.connect(bus || sfxBus);
-  o.start(t);
-  o.stop(t + d + 0.03);
+  d = Math.max(0.04, Math.round(d * 20) / 20); // co 0,05 s – tempo muzyki płynnie się zmienia, a dźwięki mają się powtarzać
+  atk = Math.round(200 * (atk || 0.008)) / 200;
+  const buf = lbdBuf(["n", f.toFixed(1), d, type === "triangle" ? 1 : 0, f2 || 0, atk].join(), d, (x, sr) => {
+    const k = f2 ? Math.pow(f2 / f, 1 / x.length) : 1,
+      tri = type === "triangle";
+    let w = (6.283185307 * f) / sr;
+    for (let i = 0, ph = 0; i < x.length; i++, ph += w, w *= k) x[i] = tri ? 0.81 * (Math.sin(ph) - Math.sin(3 * ph) / 9 + Math.sin(5 * ph) / 25) : Math.sin(ph);
+    lbdEnv(x, sr, atk);
+  });
+  lbdPlay(buf, t, v, bus || sfxBus);
 }
-// Szum przez filtr: f → f2 to przesunięcie filtra (świst), atk – narastanie
-function noiseHit(t, d, f, v, bus, type, f2, atk) {
+// Szum przez filtr pasmowy: f → f2 to przesunięcie filtra (świst), atk – narastanie
+function noiseHit(t, d, f, v, bus, f2, atk) {
   if (!AC || v < 0.0002) return;
-  const s = AC.createBufferSource(),
-    q = AC.createBiquadFilter(),
-    g = AC.createGain();
-  s.buffer = noiseW;
-  s.loop = true;
-  q.type = type || "bandpass";
-  q.frequency.setValueAtTime(f, t);
-  if (f2) q.frequency.exponentialRampToValueAtTime(f2, t + d);
-  q.Q.value = 1;
-  g.gain.value = 0;
-  g.gain.setValueAtTime(1e-4, t);
-  g.gain.exponentialRampToValueAtTime(v, t + (atk || 0.004));
-  g.gain.exponentialRampToValueAtTime(1e-4, t + d);
-  s.connect(q);
-  q.connect(g);
-  g.connect(bus || sfxBus);
-  s.start(t, Math.random());
-  s.stop(t + d + 0.03);
+  const buf = lbdBuf(["z", d, f, f2 || 0, atk || 0].join(), d, (x, sr) => {
+    let b0, a1, a2, x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+    for (let i = 0; i < x.length; i++) {
+      if (i % 32 === 0) {
+        const w = (6.283185307 * (f2 ? f * Math.pow(f2 / f, i / x.length) : f)) / sr,
+          al = Math.sin(w) / 2,
+          a0 = 1 + al;
+        (b0 = al / a0), (a1 = (-2 * Math.cos(w)) / a0), (a2 = (1 - al) / a0);
+      }
+      const r = 2 * Math.random() - 1,
+        y = b0 * (r - x2) - a1 * y1 - a2 * y2;
+      (x2 = x1), (x1 = r), (y2 = y1), (y1 = y);
+      x[i] = y;
+    }
+    lbdEnv(x, sr, atk || 0.004);
+  });
+  lbdPlay(buf, t, v, bus || sfxBus, 0.94 + 0.12 * Math.random());
 }
 
 // ---------- odgłosy ----------
@@ -202,7 +240,7 @@ function tdSfx(id) {
   const k = 1 / (1 + 0.14 * (sfxHeat - 1)),
     // n – nuta, z – szum; a – opóźnienie
     n = (f, d, v, type, f2, a, atk) => noteAt(f, t + (a || 0), d, v * k, type, f2, sfxBus, atk),
-    z = (d, f, v, f2, a, atk, type) => noiseHit(t + (a || 0), d, f, v * k, sfxBus, type, f2, atk);
+    z = (d, f, v, f2, a, atk) => noiseHit(t + (a || 0), d, f, v * k, sfxBus, f2, atk);
   SFX[id](n, z);
 }
 const SFX = {
@@ -305,8 +343,8 @@ const SFX = {
   crys: (n) => [880, 1109, 1319, 1760].forEach((f, i) => n(f, 0.35, 0.03, "sine", 0, 0.05 * i)),
   nope: (n) => (n(262, 0.12, 0.045, "triangle", 233), n(208, 0.18, 0.045, "triangle", 185, 0.1)),
   // --- przebieg gry ---
-  // obłok myszki: miękkie „wsss” i wznoszące się dzwoneczki
-  power: (n, z) => (z(0.7, 700, 0.06, 2200, 0, 0.15), [784, 988, 1175, 1568].forEach((f, i) => n(f, 0.4, 0.028, "sine", 0, 0.1 + 0.07 * i))),
+  // obłok myszki: spada z „wsss”, po 0,3 s miękko uderza, potem dzwoneczki
+  power: (n, z) => (z(0.32, 2200, 0.05, 600, 0, 0.1), n(150, 0.35, 0.11, "sine", 62, 0.3), z(0.45, 900, 0.07, 260, 0.3), [784, 988, 1175, 1568].forEach((f, i) => n(f, 0.4, 0.028, "sine", 0, 0.36 + 0.06 * i))),
   start: (n) => [392, 523, 659].forEach((f, i) => n(f, 0.5, 0.04, "triangle", 0, 0.09 * i)),
   // początek fali: róg z daleka
   wave: (n) => (n(294, 0.5, 0.055, "triangle", 0, 0, 0.05), n(440, 0.8, 0.05, "triangle", 0, 0.24, 0.05)),

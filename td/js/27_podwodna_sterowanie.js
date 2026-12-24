@@ -6,10 +6,10 @@ function tdTowerStats(k, lv, sen, rk) {
     pc = (f) => Math.round(100 - 100 * f),
     stats = {
       kry: () => (v("multi") ? "Dwa strzały naraz. " : "") + `Obrażenia ${v("dmg")} co ${tdNum(v("rate"))} s w jeden cel · zasięg ${v("rng")}` + (v("pierce") ? " · przebija pancerz" : ""),
-      grom: () => `Piorun ${v("dmg")} obrażeń, przeskakuje na ${v("chain")} stwory (każdy następny 70%) co ${tdNum(v("rate"))} s · zasięg ${v("rng")}`,
-      wia: () => `Spowalnia wszystkie stwory w zasięgu ${v("rng")} o ${pc(v("slow"))}%, jeszcze ${tdNum(TD_WIA_LAST)} s po wyjściu z zasięgu` + (v("weak") ? ` · +${Math.round(100 * v("weak"))}% obrażeń od wszystkich wież` : ""),
+      grom: () => `Piorun ${v("dmg")} obrażeń, przeskakuje na ${v("chain")} stwory (każdy następny ${Math.round(100 * tdGromJump())}%) co ${tdNum(v("rate"))} s · zasięg ${v("rng")}`,
+      wia: () => `Spowalnia wszystkie stwory w zasięgu ${v("rng")} o ${pc(v("slow"))}%, jeszcze ${tdNum(tdWiaLast())} s po wyjściu z zasięgu` + (v("weak") ? ` · +${Math.round(100 * v("weak"))}% obrażeń od wszystkich wież` : ""),
       alt: () => `Wieże ${v("rng") >= TD_ALL ? "na całej mapie" : "w zasięgu " + v("rng")} mają o ${Math.round(100 * v("haste"))}% krótszą przerwę między strzałami, a Wiatraczek o tyle mocniej spowalnia` + (v("amp") ? ` · +${Math.round(100 * v("amp"))}% obrażeń` : "") + (v("reach") ? ` · +${Math.round(100 * v("reach"))}% zasięgu` : ""),
-      pod: () => `Obrażenia ${v("dmg")} co ${tdNum(v("rate"))} s · cofa stwora o ${v("kb")} (ciężkie ${v("heavy") ? "cofa o połowę mniej" : `spowalnia o ${pc(v("hslow"))}%`})` + (lv === 3 ? " · także stwory obok" : "") + ` · zasięg ${v("rng")}`,
+      pod: () => `Obrażenia ${v("dmg")} co ${tdNum(v("rate"))} s · cofa stwora o ${v("kb")} (ciężkie ${v("heavy") ? `cofa o ${Math.round(v("kb") * v("heavy"))}` : `spowalnia o ${pc(v("hslow"))}%`})` + (lv === 3 ? " · także stwory obok" : "") + ` · zasięg ${v("rng")}`,
     }[k];
   if (stats) return stats();
   // połączone wieże (24e): zdanie z tego, co mają
@@ -55,10 +55,10 @@ function tdOpen(kind, x, y, ref, quiet) {
         id,
         x: pos[i][0],
         y: pos[i][1],
-        cost: String(t.cost),
-        okf: () => TD.coins >= t.cost,
+        cost: String(tdCena(id)),
+        okf: () => TD.coins >= tdCena(id),
         act: 1,
-        btn: "Zbuduj · " + t.cost,
+        btn: "Zbuduj · " + (tdCena(id) || "za darmo"),
         info: { t: /owa$/.test(t.n) ? t.n + " wieża" : t.n, k: id, lv: 0 },
         fn: () => ((TD_LASTK = id), tdBuild(x, y, id)),
       };
@@ -145,6 +145,13 @@ function tdOpen(kind, x, y, ref, quiet) {
         () => TD.coins >= tdSwapCost() && TD.en < TD_EN_MAX,
         tdSwapEn,
       ],
+      chm: [
+        "Gęsta chmura",
+        "Spowalnia stwory na drodze, ale zasłania krąg. Gdy ją rozwiejesz, postawisz tu wieżę, a chmura zniknie też z drogi.",
+        `Rozwiej · ${TD_CHM}`,
+        () => TD.coins >= TD_CHM,
+        tdChmGo,
+      ],
     }[kind];
     m.info = { t: title, x: text };
     m.opts.push({ hidden: 1, x, y, act: 1, btn, okf, info: m.info, fn });
@@ -197,9 +204,10 @@ function tdTap(x, y) {
   const opl = TD.towers.find((w) => w.wel > 0 && towerHit(w));
   if (opl) return (TD.menu = null), void tdUntie(opl);
   if (L.fork && near(L.fork.at[0], L.fork.at[1], 26)) return void tdForkSay(); // zwrotnica (25)
-  if (TD.mode === "wave" && TD.power && near(L.mouse[0], L.mouse[1] - 10, 24)) return void tdMousePower();
+  if (TD.mode === "wave" && near(L.mouse[0], L.mouse[1] - 10, 26)) return void oblCeluj(); // obłok (34d)
   // wieża: cały prostokąt od kręgu do czubka; krąg: także znak „+” nad nim
   for (const w of TD.towers) if (towerHit(w)) return void tdOpen("tower", w.x, w.y, w);
+  if (TD.chm && ((Math.abs(mx - L.chmura[0]) < 28 && my > L.chmura[1] - 24 && my < L.chmura[1] + 32) || (!TD.menu && tdDrogaAt(mx, my) === "chmura"))) return void tdOpen("chm", L.chmura[0], L.chmura[1], null);
   for (const p of tdPads()) if (!tdTowerAt(p.x, p.y) && Math.abs(mx - p.x) < 24 && my > p.y - 28 && my < p.y + 12) return void tdOpen("pad", p.x, p.y, p);
   // samo dotknięcie odcinka drogi mówi, co on robi (29h)
   if (!TD.menu) tdDrogaSay(mx, my);
@@ -210,9 +218,11 @@ function tdKey(e) {
   if (TD_DRZW.open) return void (/^(Escape|KeyP|Enter|Space)$/.test(k) && (e.preventDefault(), tdDrzClose())); // Ulepszenia (33d)
   if (TD_RULES.open) return void (e.preventDefault(), tdRulesKey(k)); // Poradnik (28i)
   if (TD_ALBUM.open) return void (/^(Escape|KeyP|Enter|Space)$/.test(k) && (e.preventDefault(), tdAlbumClose())); // nowości (29e)
+  if (TD.L && kartKey(k)) return void e.preventDefault(); // karty nagród (34b)
   if (TD_PAUSE.open && k !== "Escape" && k !== "KeyP") return; // Menu (29d)
   if (tdInfoPaused()) return void (k === "Escape" && (e.preventDefault(), tdInfoClose()));
   if (!TD.L && !TD_PAUSE.open && krKey(k)) return void e.preventDefault(); // ekran krainy (31c)
+  if (TD.cel && !TD_PAUSE.open && oblKey(k)) return void e.preventDefault(); // celowanie obłokiem (34d)
   if (k === "Escape" || k === "KeyP") {
     e.preventDefault();
     if (TD.merge) TD.merge = null;
@@ -227,6 +237,7 @@ function tdKey(e) {
     if (TD.menu && TD.menu.pick >= 0) tdDoPick();
     else tdStartWave();
   }
-  if (k === "KeyM") tdMousePower();
+  if (k === "KeyM") oblCeluj();
+  if (k === "KeyN") tdWezwij();
   if (k === "KeyF") tdSpeedNext();
 }

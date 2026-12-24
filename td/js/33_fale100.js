@@ -9,7 +9,7 @@ const tdFarMax = () => (TD.inf ? (tdFarOn() ? TD_FAR : 0) : TD.L.waves);
 
 // ---------- stwory ----------
 // Pola nowych mocy: base – z którego stwora jest wersja mroczna (rysunek, dźwięk), far – od której fali, noKb – nie da się go cofnąć,
-// noSlow – nie da się go spowolnić ani zatrzymać (działa tylko obłok myszki), tar – [co ile s, zasięg, część zdrowia sąsiada] tarcza dla innych,
+// noSlow – nie da się go spowolnić ani zatrzymać (działa tylko obłok myszki, 34d), tar – [co ile s, zasięg, część zdrowia sąsiada] tarcza dla innych,
 // lecz – [co ile s, zasięg, część zdrowia] leczenie innych, pek – [poniżej jakiej części zdrowia, mnożnik szybkości] pancerz pęka,
 // fazy – boss w trzech etapach (tdFaza), twinHp – z jaką częścią zdrowia wraca iskierka
 const TD_MROK = {
@@ -47,14 +47,15 @@ const tdFarFoe = (t) => TD_EN[t].far || 0;
 // ---------- zdrowie i szybkość ----------
 // Po fali 20: zdrowie × (1 + a·s + b·s²), s – ile fal po ostatniej fali mapy; po setnej fali każda dokłada jeszcze 6%.
 // Kształt wspólny dla map, a mapa może mieć własny mnożnik (pole farMul).
-let TD_FAR_HP = [0.03, 0.0007]; // symulacja 24.12.2026: patrz dziennik
+let TD_FAR_HP = [0.08, 0.006]; // [0.05, 0.0012] przed kartami (34b); symulacja 24.12.2026: patrz dziennik
 function tdInfHp(L, n) {
   const s = Math.max(0, n + 1 - L.waves),
     q = Math.min(s, TD_FAR - L.waves);
   return s ? 1 + (L.farMul || 1) * (TD_FAR_HP[0] * q + TD_FAR_HP[1] * q * q) * (1 + 0.06 * (s - q)) : 1;
 }
-// Szybkość: do 20. fali +2,5% na falę, potem tylko +0,3% – inaczej w setnej fali stwory byłyby ponad 3 razy szybsze
-const tdSpMul = (L, n) => 1 + 0.025 * Math.min(n, L.waves - 1) + 0.003 * Math.max(0, n + 1 - L.waves);
+// Szybkość: do 20. fali +1,8% na falę, potem tylko +0,3% – inaczej w setnej fali stwory byłyby ponad 3 razy szybsze
+const TD_SPW = [0.018, 0.003]; // przyrost na falę: do 20. i po niej
+const tdSpMul = (L, n) => 1 + TD_SPW[0] * Math.min(n, L.waves - 1) + TD_SPW[1] * Math.max(0, n + 1 - L.waves);
 
 // ---------- skład późnych fal ----------
 const TD_FAR_G = {
@@ -187,7 +188,9 @@ const TD_RK_MIX = 1.5;
 // Wartość statystyki key wieży k na poziomie lv i randze rk
 function tdLvV(k, key, lv, rk) {
   const a = TD_TOWERS[k][key];
-  let v = a ? a[lv] : 0;
+  let v = a ? tdObie(k, key, a, lv, rk) : 0; // 7. poziom łączy obie drogi (24g)
+  if (key === "chain" && v && tdDrz("grom2")) v += 1; // drzewko Ulepszeń (33d)
+  if (key === "heavy" && k === "pod" && tdDrz("pod3")) v = Math.max(v, 0.25);
   if (!rk || !v) return v || 0;
   if (key === "rate" && k === "wia") return v;
   if (TD_RK[key]) v = v >= TD_ALL ? v : v * TD_RK[key][rk];
@@ -209,6 +212,7 @@ function tdRkBuy(w) {
     w.freshEn = (w.freshEn || 0) + up[1];
   }
   w.rk = (w.rk || 0) + 1;
+  tdMocMsg(w);
   tdFx(w.x, w.y - 14, "#E7C9FF", 14, true);
   TD.rings.push({ k: "up4", x: w.x, y: w.y, b: 1, t: 0, max: 1.1 });
   tdSfx("master");

@@ -6,6 +6,8 @@ Ustalone z użytkowniczką 23.12.2026 na mapach 2 („Ogród dmuchawców”, mi�
 1. **Najpierw sam tor do akceptacji** (24.12.2026, użytkowniczka: „pamiętaj, żeby dawać mi tor do akceptacji”): obrazek z drogą, bramą, bazą, kręgami i tym, co dzieje się na drodze, bez ozdób.
 2. Po akceptacji toru – szkic z ozdobami. 3. Po akceptacji szkicu – wstawienie do gry.
 
+**Odcinki drogi mają przeszkadzać graczowi, a nie pomagać** (24.12.2026, testerzy i użytkowniczka). Wyjątek: coś, co pomaga, ale zabiera coś w zamian, jak trawa w Fasolce i gęsta chmura tutaj: spowalnia stwory, lecz zasłania krąg, a po usunięciu za monety znika z kręgu i z drogi (`L.chmura`, 24g).
+
 ## 1. Widok i plansza
 - Widok 3/4: ziemia i droga z góry, budowle, rośliny i postacie lekko od przodu. Podstawy, dachy, misy i podesty to elipsy (wysokość ok. 0,37 szerokości), a bok przedmiotu widać pod wierzchem.
 - **Perspektywa przy górnym brzegu** (24.12.2026, użytkowniczka przy owczarni na mapie 3: „może wystawać poza mapę delikatnie, bo perspektywa”): liczy się miejsce podstawy, nie czubka. Podstawa zawsze stoi na ziemi, a dach, korona drzewa czy komin mogą delikatnie wystawać ponad górny brzeg na tle nieba – to daje głębię.

@@ -103,6 +103,7 @@ const TD_MIX_FIRE = {
     tdSfx("kr");
   },
   tra(w, e, tx, ty, list) {
+    if (tdMoc(w, "cis")) for (const o of list) o.cis = 0.8;
     for (const o of list) tdSlow(o, tdStat(w, "slow"), 1.2), tdHit(o, tdStat(w, "dmg"), false, true, w);
     tdSfx("wia");
   },
@@ -118,20 +119,24 @@ const TD_MIX_FIRE = {
       tdHit(o, tdStat(w, "dmg"), false, false, w);
       if (o.hp <= 0) continue;
       if (TD_EN[o.t].boss) tdSlow(o, tdStat(w, "hslow"), 1.5);
-      else tdKnock(o, tdStat(w, "kb") * (tdHeavy(o) ? tdStat(w, "heavy") : 1));
+      else tdKnock(o, tdStat(w, "kb") * (tdHeavy(o) ? tdStat(w, "heavy") : 1), w);
     }
     TD.rings.push({ k: "cyk", x: w.x, y: w.y - 6, r: tdStat(w, "rng") * (w.bR || 1), t: 0, max: 0.7 });
     tdSfx("pod");
   },
-  swi(w, e, tx) {
+  swi(w, e, tx, ty, list) {
     TD.rings.push({ k: "ray", x: tx, y: w.y - 40 * tdTopK(), x2: e.x, y2: e.y, t: 0, max: 0.25 });
     tdHit(e, tdStat(w, "dmg"), !!tdStat(w, "pierce"), false, w);
+    const o = tdMoc(w, "podw") && list.find((q) => q !== e && q.hp > 0); // „Drugi promień” (24g)
+    if (o) TD.rings.push({ k: "ray", x: tx, y: w.y - 40 * tdTopK(), x2: o.x, y2: o.y, t: 0, max: 0.25 }), tdHit(o, tdMoc(w, "podw") * tdStat(w, "dmg"), !!tdStat(w, "pierce"), false, w);
     tdSfx("ray");
   },
   dal(w, e, tx, ty, list) {
-    const o = list.reduce((a, q) => (q.hp > a.hp ? q : a), e); // najsilniejszy stwór
-    TD.rings.push({ k: "ray", x: tx, y: w.y - 47 * tdTopK(), x2: o.x, y2: o.y, t: 0, max: 0.4 });
-    tdHit(o, tdStat(w, "dmg"), true, false, w);
+    // najsilniejszy stwór, z „Drugim promieniem” (24g) dwa najsilniejsze
+    for (const o of [...list].sort((a, q) => q.hp - a.hp).slice(0, tdMoc(w, "podw") ? 2 : 1)) {
+      TD.rings.push({ k: "ray", x: tx, y: w.y - 47 * tdTopK(), x2: o.x, y2: o.y, t: 0, max: 0.4 });
+      tdHit(o, tdStat(w, "dmg"), true, false, w);
+    }
     tdSfx("ray");
   },
   mlo(w, e, tx) {
@@ -189,6 +194,7 @@ function tdMerge(a, b) {
   for (const e of TD.enemies) e.pend = TD.shots.reduce((q, s) => q + (s.tgt === e ? s.dmg : 0), 0);
   TD.rings.push({ k: "mix", x0: b.x, y0: b.y - 14, x: a.x, y: a.y, t: 0, max: 1 });
   tdMsg("Powstała nowa wieża: " + TD_TOWERS[m].n + "!", 2.8);
+  a.strz = 0;
   rapTd("merge", m);
   TD.joy = 1.5;
   tdSfx("master");

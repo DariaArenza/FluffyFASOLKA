@@ -2,13 +2,14 @@
 // Zakładka „Droga” w Poradniku (tdDrogaLista, tdDrogaKarta – woła 28i), okienko „Nowe na drodze!” na starcie mapy (tdDrogaMeet, tdDrogaNowe – kolejka i rysowanie w 29e)
 // i krótki dymek po dotknięciu odcinka na mapie (tdDrogaSay, 27). Zapis: lbd_droga = {odcinek: 1}.
 // Nowy rodzaj odcinka: dopisz go w TD_DROGA, w tdDrogaNa (na jakich mapach jest), w tdDrogaAt (dotknięcie) i w DR_RYS (obrazek).
-// n – nazwa, kr – skrót na plakietkę, co – co się dzieje ze stworami, rada – co to znaczy dla gracza
+// n – nazwa, kr – skrót na plakietkę, co – co się dzieje ze stworami, rada – co to znaczy dla gracza, w – wersja opisu (po zmianie działania o 1 więcej, żeby okienko pokazało się jeszcze raz)
+// Zasada (testerzy, 24.12.2026): odcinki drogi mają przeszkadzać. Pomoc jest dozwolona tylko za coś w zamian, jak chmura, która zasłania krąg (24g).
 const TD_DROGA = {
   wiatr: { n: "Wiatr", kr: "szybciej ×1,6", co: "Na błękitnych płytach stwory idą szybciej.", rada: "Wieże mają tu mniej czasu na strzał. Stawiaj je przed wiatrem albo za nim." },
-  chmura: { n: "Gęsta chmura", kr: "wolniej ×0,6", co: "Na białych kamieniach stwory idą wolniej (oprócz Kryształowego ptaka).", rada: "To najlepsze miejsce na wieże, bo zdążą oddać więcej strzałów." },
+  chmura: { n: "Gęsta chmura", kr: "zasłania krąg", w: 2, co: "Spowalnia stwory (×0,6), ale zasłania też krąg na wieżę.", rada: `Dotknij jej i rozwiej za ${TD_CHM} monet. Zyskasz krąg, ale stwory pójdą tu normalnie.` },
   wodospad: { n: "Wodospad", kr: "szybciej ×2", co: "Stwory zjeżdżają nim szybko na niższą drogę.", rada: "Broń drogi pod wodospadem, a nie samej wody." },
   zwrot: { n: "Zwrotnica", kr: "zmienia drogę", co: "Obraca się sama po każdej fali. Strzałka pokazuje, którędy pójdzie następna.", rada: "Broń obu dróg i ich wspólnego końca przy bazie." },
-  zmienny: { n: "Zmienny wiatr", kr: "×1,6 albo ×0,6", co: `Co ${TD_LEVELS[3].wiatr} s fali zmienia kierunek. Z wiatrem stwory biegną, pod wiatr zwalniają.`, rada: "Patrz na białe smugi i rękawy. Broń kilku prostych naraz." },
+  zmienny: { n: "Zmienny wiatr", kr: "szybciej ×1,6", w: 2, co: `Stwory idące z wiatrem biegną. Co ${TD_LEVELS[3].wiatr} s fali wiatr się odwraca i rozpędza je na innych prostych.`, rada: "Patrz na białe smugi i rękawy. Broń kilku prostych naraz." },
   sen: { n: "Senne kafelki", kr: `wieże −${tdPct(TD_SEN)}`, co: `Wieże na kręgach „z z z” obok strzelają o ${tdPct(TD_SEN)} wolniej. Stwory idą normalnie.`, rada: "Postaw tam Wiatraczek albo altanę, bo nic nie tracą." },
   dywan: { n: "Dywanik z włóczki", kr: `osłona ${tdPct(TD_KUB)}`, co: `Stwór dostaje kubraczek, który pochłania obrażenia równe ${tdPct(TD_KUB)} jego zdrowia (u bossa ${tdPct(TD_KUB_BOSS)}).`, rada: "Broń też drogi przed dywanikiem, zanim stwór się ubierze." },
   krzyz: { n: "Skrzyżowanie", kr: "droga wraca", co: "Różowa mozaika: droga przecina tu samą siebie.", rada: "Wieża obok strzela do stworów dwa razy." }, // ostatnie, bo najmniej ważne
@@ -38,11 +39,11 @@ function tdDrogaNa(L) {
 function tdDrogaMeet(L) {
   TD_ALBUM.q = TD_ALBUM.q.filter((k) => k !== "droga");
   if (!TD_TIPS) return;
-  TD_DR.nowe = tdDrogaNa(L).filter((k) => !TD_DR.seen[k]).slice(0, 3);
+  TD_DR.nowe = tdDrogaNa(L).filter((k) => !((TD_DR.seen[k] || 0) >= (TD_DROGA[k].w || 1))).slice(0, 3);
   if (TD_DR.nowe.length) TD_ALBUM.q.unshift("droga");
 }
 function tdDrogaOk() {
-  for (const k of TD_DR.nowe) TD_DR.seen[k] = 1;
+  for (const k of TD_DR.nowe) TD_DR.seen[k] = TD_DROGA[k].w || 1;
   if (TD.L) tdDrogaMeet(TD.L);
   try {
     localStorage.setItem("lbd_droga", JSON.stringify(TD_DR.seen));

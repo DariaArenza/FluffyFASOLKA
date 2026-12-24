@@ -42,8 +42,18 @@ cv.addEventListener("pointerdown", (t) => {
   t.preventDefault();
   const [x, y] = lbdPoint(t);
   tdTapAdd(x, y);
+  const palec = (btn) => {
+    // ten palec celuje obłokiem (34d); btn – zaczął na przycisku, więc rusza krąg dopiero po przesunięciu
+    Object.assign(OBL_P, { id: t.pointerId, btn, x, y });
+    try {
+      cv.setPointerCapture(t.pointerId);
+    } catch (err) {}
+  };
+  if (TD.cel && !lbdOnUi(x, y)) return void (OBL_P.id === null && (palec(0), oblWskaz(x, y)));
   if (!lbdCanDrag() || TD.menu || lbdOnUi(x, y)) {
+    const bylo = TD.cel;
     tdTap(x, y);
+    if (TD.cel && !bylo) return palec(1);
     // suwak głośności w Menu (29d): palec ciągnie go dalej, także poza okienkiem
     if (VOL_DRAG.kind) {
       VOL_DRAG.id = t.pointerId;
@@ -65,6 +75,15 @@ cv.addEventListener("pointerdown", (t) => {
 });
 cv.addEventListener("pointermove", (t) => {
   if (VOL_DRAG.kind && t.pointerId === VOL_DRAG.id) return void tdVolMove(lbdPoint(t)[0]);
+  if (TD.cel) {
+    const [x, y] = lbdPoint(t);
+    if (t.pointerId === OBL_P.id) {
+      if (OBL_P.btn && Math.hypot(x - OBL_P.x, y - OBL_P.y) < 14) return;
+      OBL_P.btn = 0;
+      return void oblWskaz(x, y);
+    }
+    if (OBL_P.id === null && t.pointerType === "mouse" && !lbdOnUi(x, y)) return void oblWskaz(x, y);
+  }
   if (t.pointerId !== DRAG.id) return;
   const [x, y] = lbdPoint(t);
   if (!DRAG.moved && Math.hypot(x - DRAG.sx, y - DRAG.sy) > 8) DRAG.moved = true;
@@ -74,6 +93,11 @@ cv.addEventListener("pointermove", (t) => {
 });
 function lbdUp(t, cancel) {
   if (VOL_DRAG.kind && t.pointerId === VOL_DRAG.id) return void tdVolUp();
+  if (t.pointerId === OBL_P.id) {
+    OBL_P.id = null;
+    if (!cancel && !OBL_P.btn) oblPusc(...lbdPoint(t));
+    return;
+  }
   if (t.pointerId !== DRAG.id) return;
   DRAG.id = null;
   if (!cancel && !DRAG.moved) tdTap(DRAG.sx, DRAG.sy);

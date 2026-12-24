@@ -124,11 +124,22 @@ function tdDrawEnd() {
       "Rada: Ducha chmur bij, gdy opadnie jego mgła.",
       "Rada: parasol Parasolnika zużyje się najszybciej od wieży gromu.",
       "Rada: dwie sąsiednie wieże na tym samym poziomie można połączyć.",
+      "Rada: dobieraj karty do wież, które już masz.",
+      "Rada: obłok myszki rzucaj tam, gdzie stwory idą w tłoku i blisko wież.",
+      "Rada: nie wzywaj fali przed czasem, gdy tracisz życia.",
     ],
       tip = tips[TD.wave % tips.length];
     ctx.fillStyle = TDUI.text;
     ctx.font = TDF(700, 11);
-    ctx.fillText(tip, VW / 2, ly + 4, w - 20);
+    ctx.fillText(tip, VW / 2, ly - 12, w - 20);
+    // karty z tej gry (34b): widać, co się wybrało
+    const K = (TD.karty || []).slice(0, 8);
+    K.forEach((id, i) => {
+      const cx = VW / 2 + (i - (K.length - 1) / 2) * 32, c = KART_ROD[TD_KART[id][0]][1];
+      ctx.fillStyle = c;
+      circ(cx, ly + 11, 13.5);
+      drzIko("k_" + id, cx, ly + 11, 0.8, "#FFFFFF", c);
+    });
   }
   const by = y + h - 98,
     nast = krNast(TD.lv),
@@ -142,7 +153,12 @@ function tdDrawEnd() {
   bx += bw + 8;
   if (next) tdBtn(bx, by, bw, 38, "Dalej", () => tdStart(nast), { primary: 1, ico: "play", fs: 12 });
   // powrót do menu Fasolki
-  const half = R.win ? (w - 32) / 2 : w - 24;
-  if (R.win) tdBtn(x + 12, by + 46, half, 36, R.far ? "Bez końca" : "Do 100. fali", tdInfGo, { violet: 1, ico: "auto", fs: 13 }); // dalsze fale z tymi samymi wieżami (25b, 33)
-  tdBtn(x + w - 12 - half, by + 46, half, 36, R.win ? "Do Fasolki" : "Wróć do Fasolki", () => openMenu("start"), { soft: 1, ico: "home", fs: 13 });
+  // gdy są gwiazdki do wydania – także „Ulepszenia”: po przegranej to najlepszy następny krok
+  const ul = tdDrzMozna(),
+    nn = 1 + (R.win ? 1 : 0) + (ul ? 1 : 0),
+    half = (w - 24 - 8 * (nn - 1)) / nn,
+    fs = nn > 2 ? 11 : 13;
+  if (ul) tdBtn(x + 12 + (R.win ? half + 8 : 0), by + 46, half, 36, "Ulepszenia", () => tdRulesOpen(4), { soft: 1, ico: nn > 2 ? "" : "star", fs }), krGwiazda(x + 12 + (R.win ? half + 8 : 0) + half - 6, by + 48, 8, 1);
+  if (R.win) tdBtn(x + 12, by + 46, half, 36, R.far ? "Bez końca" : "Do 100. fali", tdInfGo, { violet: 1, ico: nn > 2 ? "" : "auto", fs }); // dalsze fale z tymi samymi wieżami (25b, 33)
+  tdBtn(x + w - 12 - half, by + 46, half, 36, nn > 1 ? "Do Fasolki" : "Wróć do Fasolki", () => openMenu("start"), { soft: 1, ico: nn > 2 ? "" : "home", fs });
 }
