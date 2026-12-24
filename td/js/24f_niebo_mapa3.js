@@ -8,7 +8,7 @@ const TP_M3 = {
   w: 42,
   sen: [412, 548, 150], // senne kafelki: droga między x1 a x2, powyżej y
   dywan: [262, 402, 304], // dywanik z włóczki: od x1 do x2 na wysokości y
-  zycie: [["motyl", 640, 252, 16, 8, 0], ["motyl", 300, 110, 18, 9, 2]],
+  zycie: [["motyl", 640, 252, 16, 8, 0], ["motyl", 446, 34, 18, 8, 2]],
   bed: [
     [[0, 30, 84], [60, 10, 62], [130, 0, 40], [-4, 120, 74], [40, 180, 50]],
     [[968, 30, 84], [900, 10, 60], [840, 10, 36], [980, 130, 66], [950, 186, 38]],
@@ -18,9 +18,9 @@ const TP_M3 = {
   // ciemniejsze łączki: każda pod jedną sceną, żeby jej części trzymały się razem
   laki: [
     [[40, 172, 76], [104, 172, 58], [0, 120, 80]], // domek
-    [[232, 34, 42], [186, 44, 30], [276, 40, 26]], // błękitne drzewko
+    [[236, 62, 46], [186, 74, 34], [284, 74, 28]], // owczarnia
     [[764, 52, 46], [806, 40, 40], [722, 50, 28]], // kremowe drzewko
-    [[900, 150, 72], [950, 110, 70], [846, 170, 44], [960, 190, 50], [806, 196, 26]], // owczarnia i oczko
+    [[900, 150, 72], [950, 110, 70], [846, 170, 44], [960, 190, 50], [806, 196, 26]], // owce przy oczku
     [[950, 314, 36], [920, 320, 20]], // krzewy przy prawym brzegu
     [[890, 500, 92], [960, 440, 80], [810, 490, 52], [960, 372, 40]], // wielka owca
     [[24, 342, 42], [70, 356, 30], [0, 370, 40]], // wodopój
@@ -33,12 +33,13 @@ const TP_M3 = {
   big: [
     // 1. lewa góra: Domek z wełny
     ["krz", 0, 60, 1.6, 0], ["krz", 60, 36, 1.3, 0], ["krz", 0, 130, 1.4, 0], ["krzL", 124, 32, 0.9, 0], ["krz", 16, 160, 1.1, 1], ["chata", 90, 180, 1.06], ["krzL", 2, 200, 0.72, 1], ["pomp", 24, 208, 0.95, 0], ["dzwonki", 152, 192, 0.8],
-    // 2. góra: dwa drzewka z loczków po obu stronach środkowego garbu drogi
-    ["krzL", 196, 46, 0.62, 2], ["drzewko", 232, 72, 0.9], ["krzJ", 266, 76, 0.6, 1], ["dzwonki", 206, 72, 0.75],
+    // 2. góra, po obu stronach środkowego garbu drogi: owczarnia i kremowe drzewko
+    ["krzL", 178, 58, 0.72, 2], ["krz", 292, 48, 0.8, 1], ["owczarnia", 238, 98, 0.84], ["dzwonki", 298, 102, 0.62],
     ["krz", 812, 38, 1, 1], ["drzewkoB", 762, 80, 0.98], ["krzJ", 722, 66, 0.66, 1], ["dzwonki", 796, 82, 0.75],
-    // 3. prawa góra: owczarnia, przed nią duże oczko z dwiema owcami
-    ["krz", 958, 50, 1.7, 0], ["krz", 896, 30, 1.2, 0], ["krz", 976, 128, 1.3, 0], ["owczarnia", 884, 138, 1],
-    ["oczko", 892, 188, 1.42], ["owL", 816, 203, 0.98], ["owB", 928, 230, 1.02], ["pomp", 874, 224, 0.7, 1, , "r"], ["krzL", 958, 240, 0.7, 1, , "r"],
+    // 3. prawa góra: trzy owce przy dużym oczku wodnym, za nimi płotek pastwiska
+    ["krz", 958, 50, 1.7, 0], ["krz", 896, 30, 1.2, 0], ["krz", 972, 128, 1.4, 0], ["plotW", 880, 86, 0.9, 4],
+    ["oczko", 880, 180, 1.6], ["owA", 838, 138, 1.12], ["owC", 922, 146, 1.32], ["owB", 918, 228, 1.05],
+    ["pomp", 820, 217, 0.82, 1, , "r"], ["krzL", 958, 237, 0.7, 1, , "r"],
     // 4. prawa strona: spokojnie – tylko krzewy przy brzegu, żeby oczko i wielka owca miały wokół siebie miejsce
     ["krz", 976, 312, 1.1, 0], ["krzL", 944, 322, 0.62, 1], ["dzwonki", 918, 324, 0.7],
     // 5. prawy dół: wielka śpiąca owca – bohaterka mapy

@@ -1,4 +1,4 @@
-// 30f_welna_owczarnia.js — Little Bean Defense, mapa 3 „Wełniana Dolina”: owczarnia przy oczku (SKY_DECO.owczarnia, ok. 132 × 122).
+// 30f_welna_owczarnia.js — Little Bean Defense, mapa 3 „Wełniana Dolina”: owczarnia u góry, obok Domku (SKY_DECO.owczarnia, ok. 132 × 122).
 // Długi, niski budynek z niebieskim dachem z dzierganych rzędów – celowo inny kształt i kolor niż okrągły Domek z wełny (30b).
 const WE_DACH = { n: ["#5F94D0", "#8DBDEE", "#B7DAF8"], k: ["#D3BBA9", "#FBEFDF", "#FFFFFF"] }; // niebieski i kremowy rząd: [cień, oczko, błysk]
 // połać z oczek „V”: x0…x1 przy okapie (y1) i węższa o w z każdej strony przy kalenicy (y0)
@@ -76,4 +76,4 @@ SKY_DECO.owczarnia = () => {
   ctx.fillStyle = "#E3B58C"; ctx.beginPath(); ctx.moveTo(-51, -7.6); ctx.lineTo(-31, -7.6); ctx.lineTo(-34, 3); ctx.quadraticCurveTo(-41, 5, -48, 3); ctx.fill();
   for (const y of [-4.6, -1]) ozLinia("#F8DBB4", 1.3, () => { ctx.moveTo(-48.6, y); ctx.lineTo(-33, y); });
 };
-DM_SH.owczarnia = 40;
+DM_SH.owczarnia = 26;
