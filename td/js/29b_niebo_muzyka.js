@@ -151,7 +151,7 @@ function musFadeIn(now) {
   g.cancelScheduledValues(now);
   g.setTargetAtTime(0, now, 0.05);
   g.setValueAtTime(0, now + 0.55);
-  g.linearRampToValueAtTime(MUS_VOL, now + 3.05);
+  g.linearRampToValueAtTime(lbdGain("mus"), now + 3.05);
   MUS.next = now + 0.6;
   MUS.st = 0;
 }

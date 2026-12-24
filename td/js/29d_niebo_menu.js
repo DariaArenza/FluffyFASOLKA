@@ -43,13 +43,66 @@ function tdPauseSwitch(x, y, w, ico, label, on, fn) {
   circ(x + w - (on ? 20 : 38), y + 19, 7.5);
   TDui.push({ x, y, w, h: 38, fn });
 }
+// Głośność: ikonka wycisza i włącza, suwak ustawia (przeciąganie – VOL_DRAG, pointermove w 99_start.js)
+const VOL_DRAG = { kind: "", x: 0, w: 1 };
+function tdVolRow(x, y, w, kind, label, off) {
+  const v = off ? 0 : LBD_VOL[kind],
+    tx = x + 44,
+    tw = w - 58,
+    ty = y + 32;
+  ctx.fillStyle = "#F4EFFA";
+  rr(x, y, w, 46, 13);
+  ctx.fill();
+  uiIco(kind, x + 21, y + 23, 1.15, off ? "#A79DC4" : TDUI.violet);
+  if (off) {
+    ctx.strokeStyle = TDUI.warn;
+    ctx.lineWidth = 2.4;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(x + 12, y + 32);
+    ctx.lineTo(x + 30, y + 14);
+    ctx.stroke();
+  }
+  ctx.font = TDF(800, 12);
+  ctx.fillStyle = TDUI.text;
+  ctx.textAlign = "left";
+  ctx.fillText(label, tx - 4, y + 17);
+  ctx.textAlign = "right";
+  ctx.fillStyle = off ? TDUI.sub : TDUI.accD;
+  ctx.fillText(off ? "wył." : Math.round(100 * v) + "%", x + w - 10, y + 17);
+  ctx.fillStyle = "#D9CFEC";
+  rr(tx, ty - 3, tw, 6, 3);
+  ctx.fill();
+  if (v) {
+    ctx.fillStyle = TDUI.acc;
+    rr(tx, ty - 3, Math.max(6, tw * v), 6, 3);
+    ctx.fill();
+  }
+  ctx.fillStyle = off ? "#B9ACD2" : TDUI.violetD;
+  circ(tx + tw * v, ty + 1, 8);
+  ctx.fillStyle = "#fff";
+  circ(tx + tw * v, ty, 7);
+  TDui.push({ x, y, w: 36, h: 46, fn: () => lbdAudioSet(kind) });
+  TDui.push({ x: x + 36, y, w: w - 36, h: 46, fn: () => ((VOL_DRAG.kind = kind), (VOL_DRAG.x = tx), (VOL_DRAG.w = tw), (VOL_DRAG.v0 = LBD_VOL[kind]), tdVolMove(UI_PRESS.x)) });
+}
+function tdVolMove(x) {
+  lbdVolSet(VOL_DRAG.kind, (x - VOL_DRAG.x) / VOL_DRAG.w);
+}
+// puszczenie suwaka: przy dźwiękach zagra próbkę nowej głośności
+function tdVolUp() {
+  const k = VOL_DRAG.kind;
+  // ściągnięty do zera: ikonka ma potem przywrócić głośność sprzed ściągania
+  if (k === "mus" ? musOff : sfxOff) (LBD_VOL[k] = VOL_DRAG.v0), lbdVolApply(k, false);
+  if (k === "sfx") tdSfx("coin");
+  VOL_DRAG.kind = "";
+}
 function tdPauseDraw() {
   if (!TD_PAUSE.open || TD_RULES.open || TD_DATA.open || TD_ALBUM.open) return;
   TDui = []; // pod okienkiem nic nie reaguje
   const inMap = !!TD.L,
     playing = inMap && (TD.mode === "build" || TD.mode === "wave"),
     w = 356,
-    h = inMap ? 314 : 246,
+    h = inMap ? 322 : 254,
     x = (VW - w) / 2,
     y = (VH - h) / 2 + 6,
     ix = x + 16,
@@ -64,9 +117,9 @@ function tdPauseDraw() {
     tdBtn(ix, cy, w - 32, 40, playing ? "Graj dalej" : "Zamknij menu", tdPauseClose, { primary: 1, ico: playing ? "play" : "close", fs: 16 });
     cy += 52;
   }
-  tdPauseSwitch(ix, cy, half, "mus", "Muzyka", !musOff, () => lbdAudioSet("mus"));
-  tdPauseSwitch(ix + half + 8, cy, half, "sfx", "Dźwięki", !sfxOff, () => lbdAudioSet("sfx"));
-  cy += 44;
+  tdVolRow(ix, cy, half, "mus", "Muzyka", musOff);
+  tdVolRow(ix + half + 8, cy, half, "sfx", "Dźwięki", sfxOff);
+  cy += 52;
   tdPauseSwitch(ix, cy, w - 32, "auto", `Fale ruszają same po ${TD_AUTO_S} s`, TD_AUTO, tdAutoSet);
   cy += 48;
   const third = (w - 48) / 3;
