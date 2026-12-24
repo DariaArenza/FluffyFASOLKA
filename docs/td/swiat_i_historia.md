@@ -41,3 +41,8 @@ Ustalenia z 24.12.2026. Świat → kraina (biom) → 5 map. Każda kraina: jeden
 - **Brama i baza:** brama – wir w chmurach; baza – okruch Kryształowego Serca z nitką włóczki, 5 lampek na stopniu = 5 map krainy.
 - Pliki gry: `td/js/32`–`32e` (mapa kodu `docs/mapa/lbd.md`). Szkic, z którego powstała: `docs/ref_podniebne/burzowa_przelecz*.webp`. Dwa kręgi w prawej pętli przesunięte bliżej drogi, bo wieże na 1. poziomie jej nie sięgały.
 - Ekran krainy, lbd-0.9.73: pomost przystani i balony odsunięte od schodów (użytkowniczka: „tu jest ciasno”).
+
+## Podniebna przystań (mapa 4) – wstrzymana do końca etapu „poprawki od testerów” (24.12.2026)
+- **Prom odrzucony na tej mapie** (użytkowniczka: „kojarzy mi się bardziej z wodospadami, zostawmy to na wodospady”). Przechodzi do Krainy Wodospadów: stwory zbierają się na pomoście i płyną grupą; wieże strzelają cały czas. Trzy tory z promem do użycia tam: `docs/ref_podniebne/podniebna_przystan_tory.webp` (rysunek: `podniebna_przystan_tory.js`).
+- Do wymyślenia: atrakcja drogi, która kojarzy się z podniebną przystanią (balony, wiatr), i nowe 3 tory.
+- Propozycja, niezatwierdzona: jasna słoneczna zieleń, miodowe drewno, krem, błękit, koral; bohater – wielki żaglowiec z balonem; dom kapitana, żuraw ze skrzyniami, stragan z latawcami. Bez latarni (jest na mapie 3).

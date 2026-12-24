@@ -1,50 +1,40 @@
-// 29c_niebo_dane_panel.js — Little Bean Defense: okienko „Dokładne dane” (odpowiednik js/45 z Fasolki), rysowane na płótnie.
-// Zakładki: Stwory (zdrowie, pancerz, szybkość, moce i ile trafień trzeba – dla wybranej fali), Wieże (tabela 4 poziomów), Jak liczyć.
-// Otwiera je przycisk w Menu (29d) i przycisk „Dokładne dane” w Zasadach gry (28i). Otwarte zatrzymuje grę (updateTD w 25b)
-// i przejmuje dotyk (zeruje TDui). Wszystkie liczby biorą się z TD_EN, TD_TOWERS i tych samych wzorów co walka (tdHpMul, tdArmDmg).
-const TD_DATA = { open: false, tab: 0, foe: 0, tow: 0, lv: 0, table: false, n: 0, cache: {} }; // lv – poziom na karcie wieży (4 = druga droga), table – tabela wszystkich poziomów
+// 29c_niebo_dane_panel.js — Little Bean Defense: karty z liczbami w Poradniku (28i): wieża (tdDataTower) i stwór (tdDataFoe), oraz „Jak liczą się obrażenia” (tdDataCalc).
+// Wszystkie liczby biorą się z TD_EN, TD_TOWERS i tych samych wzorów co walka (tdHpMul, tdArmDmg).
+const TD_DATA = { lv: 0, table: false, n: 0, cache: {} }; // lv – poziom na karcie wieży (4 = druga droga), table – tabela wszystkich poziomów, n – fala na karcie stwora
+// TD_FOE_TXT – co robi stwór, TD_FOE_RADA – co z tym zrobić; oba na karcie w Poradniku i w okienku „Nowy stwór!” (29e)
 const TD_FOE_TXT = {
-  lat: "Szybki i słaby, leci w stadzie. Dobra na niego wieża gromu.",
+  lat: "Szybki i słaby, leci w stadzie.",
   chm: "Wolny, ale dużo wytrzyma i zasłania innych.",
-  kpt: "Pancerz odejmuje się od każdego trafienia, więc lepsze są rzadsze, mocne ciosy albo przebicie pancerza.",
-  por: "Podmuchem przyspiesza stwory obok (nie siebie, innych Porywaczy ani bossa). Pokonaj go najpierw.",
+  kpt: "Ma pancerz, który zmniejsza każde trafienie. Gęsta chmura go nie spowalnia.",
+  por: "Podmuchem przyspiesza stwory obok siebie (oprócz bossa).",
   duch: "Co chwilę osłania się mgłą i wtedy dostaje mniej obrażeń.",
-  bal: "Po pęknięciu wysypują się z niego trzy małe latawce. Dobra na niego wieża gromu.",
-  par: "Idzie z przodu i parasolem przyjmuje pierwsze 6 ciosów za stwory tuż za sobą. Najszybciej zużyją go częste strzały i piorun.",
-  zaj: "Co kilka sekund robi długi skok i przelatuje nad kawałkiem drogi. W skoku nic go nie spowalnia.",
-  sli: "Bardzo wolny. Zostawia mgiełkę, w której leczą się inne stwory (oprócz bossów i ślimaków). Pokonaj go, zanim nadejdzie reszta.",
-  isk: "Lecą parą. Gdy pokonasz jedną, po chwili wraca do siostry. Pokonaj obie szybko – monety dostaniesz dopiero za parę.",
+  bal: "Po pęknięciu wysypują się z niego trzy małe latawce.",
+  par: "Idzie z przodu i parasolem przyjmuje pierwsze 6 ciosów za stwory tuż za sobą.",
+  zaj: "Co kilka sekund robi długi skok nad kawałkiem drogi. W skoku nic go nie spowalnia.",
+  sli: "Bardzo wolny. Zostawia mgiełkę, w której leczą się inne stwory (oprócz bossów i ślimaków).",
+  isk: "Lecą parą. Gdy pokonasz jedną, po chwili wraca do siostry.",
   pus: "Mała i szybka. Wyrasta z nasionek, które gubi Królowa dmuchawców.",
-  kro: "Boss. Co kilka sekund gubi nasionka, a z nich wyrastają siewki. Przyda się wieża, która rani wiele stworów.",
-  kot: "Boss. Jedzie na kłębku i oplątuje wieże włóczką. Oplątana wieża nie działa – dotknij jej, aby ją rozplątać.",
+  kro: "Boss. Co kilka sekund gubi nasionka, a z nich wyrastają siewki.",
+  kot: "Boss. Jedzie na kłębku i oplątuje wieże włóczką. Oplątana wieża nie działa.",
   boss: "Boss z pancerzem. Jego grzmot na chwilę ogłusza pobliskie wieże.",
 };
+const TD_FOE_RADA = {
+  lat: "Postaw wieżę gromu, bo rani kilka stworów naraz.",
+  chm: "Ulepsz wieże, zamiast stawiać dużo słabych.",
+  kpt: "Najlepsze są mocne ciosy albo przebicie pancerza.",
+  por: "Pokonaj go najpierw. Pomoże wieża z dużym zasięgiem.",
+  duch: "Spowolnij go, żeby wieże strzelały także po zniknięciu mgły.",
+  bal: "Trzymaj w pobliżu wieżę gromu na latawce.",
+  par: "Częste strzały i piorun najszybciej zużyją parasol.",
+  zaj: "Rozstaw wieże w kilku miejscach drogi, a nie w jednym.",
+  sli: "Pokonaj go, zanim nadejdzie reszta.",
+  isk: "Pokonaj obie szybko. Monety dostaniesz dopiero za parę.",
+  pus: "Wystarczy każda szybka wieża blisko bazy.",
+  kro: "Przyda się wieża, która rani wiele stworów naraz.",
+  kot: "Dotknij oplątanej wieży, aby ją rozplątać.",
+  boss: "Rozstaw wieże dalej od siebie, żeby nie ogłuszył wszystkich.",
+};
 const tdDataL = () => TD.L || TD_LEVELS[0];
-// tow – która wieża ma być wybrana (klucz); otwarte z Zasad gry wraca do nich po zamknięciu (back)
-function tdDataOpen(tab, tow) {
-  const L = tdDataL();
-  TD_DATA.back = TD_RULES.open;
-  if (tow) (TD_DATA.tow = tdDataTow().indexOf(tow)), (TD_DATA.lv = 0), (TD_DATA.table = false);
-  TD_RULES.open = false;
-  TD.menu = null;
-  TD_DATA.open = true;
-  TD_DATA.tab = tab || 0;
-  // trwająca fala, a w przerwie – następna
-  TD_DATA.n = !TD.L ? 0 : TD.mode === "wave" ? TD.wave - 1 : Math.min(TD.wave, L.waves - 1);
-  tdSfx("tap");
-}
-function tdDataClose() {
-  TD_DATA.open = false;
-  TD_RULES.open = !!TD_DATA.back;
-  tdSfx("tap");
-}
-function tdDataKey(k) {
-  const D = TD_DATA,
-    d = k === "ArrowLeft" ? -1 : k === "ArrowRight" ? 1 : 0;
-  if (k === "Escape" || k === "KeyP") tdDataClose();
-  else if (d && D.tab === 0) tdDataWave(d);
-  else if (d && D.tab === 1) D.tow = (D.tow + d + tdDataTow().length) % tdDataTow().length;
-}
 function tdDataWave(d) {
   TD_DATA.n = Math.max(0, Math.min(tdDataL().waves - 1, TD_DATA.n + d));
   tdSfx("tap");
@@ -143,45 +133,6 @@ function tdDataCalc() {
 }
 
 // ---------- rysowanie ----------
-function tdDataDraw() {
-  const D = TD_DATA;
-  if (!D.open) return;
-  TDui = []; // pod okienkiem nic nie reaguje
-  const w = Math.min(VW - 24, 560),
-    h = Math.min(VH - 16, 336),
-    x = (VW - w) / 2,
-    y = (VH - h) / 2;
-  ctx.fillStyle = "rgba(46,42,85,.45)";
-  ctx.fillRect(0, 0, VW, VH);
-  TDui.push({ x: 0, y: 0, w: VW, h: VH, fn: tdDataClose }, { x, y, w, h, fn: null });
-  uiWindow(x, y, w, h, "", "", tdDataClose);
-  ["Stwory", "Wieże", "Jak liczyć"].forEach((s, i) => tdBtn(x + 14 + 94 * i, y + 11, 88, 27, s, () => ((D.tab = i), tdSfx("tap")), { violet: D.tab === i, soft: 1, fs: 12 }));
-  if (D.tab === 2) return void tdDataCalcDraw(x, y, w);
-  // lewa kolumna: obrazki do wyboru
-  const list = D.tab ? tdDataTow() : TD_EORD,
-    sel = D.tab ? D.tow : D.foe,
-    st = D.tab ? 45 : 38.5; // dwie kolumny obrazków
-  list.forEach((k, i) => {
-    const cx = x + 32 + 45 * (i % 2),
-      cy = y + 68 + st * Math.floor(i / 2);
-    ctx.fillStyle = i === sel ? "#D6C6F5" : "#F4EFFA";
-    rr(cx - 20.5, cy - st / 2 + 2, 41, st - 4, 11);
-    ctx.fill();
-    ctx.save();
-    if (D.tab) {
-      const s = TD_TOWERS[k].mut ? 0.42 : 0.56; // połączone wieże są wyższe
-      ctx.translate(cx, cy + 5 + (s < 0.5 ? 4 : 0));
-      ctx.scale(s, s);
-      tdTower({ k, x: 0, y: 14, lv: 0, anim: 0, cd: 1, stun: 0 });
-    } else {
-      const b = TD_EN[k].boss;
-      tdFoeIcon(k, cx, cy + (k === "kro" ? 4 : k === "par" || k === "bal" ? 2 : 1), b ? 0.42 : k === "par" || k === "bal" ? 0.8 : 0.88);
-    }
-    ctx.restore();
-    TDui.push({ x: cx - 22, y: cy - st / 2, w: 44, h: st, fn: () => (D.tab ? (D.tow = i) : (D.foe = i), tdSfx("tap")) });
-  });
-  (D.tab ? tdDataTower : tdDataFoe)(x + 112, y + 50, w - 128);
-}
 // Wieże do zbudowania, a za nimi połączone (24e)
 const tdDataTow = () => [...TD_TORD, ...TD_MIXORD];
 function tdDataText(s, x, y, font, color, align, maxW) {
@@ -211,18 +162,18 @@ function tdDataTable(x, y, w, title, rows, rh, k0) {
   });
   return y;
 }
-function tdDataFoe(x, y, w) {
+function tdDataFoe(x, y, w, t) {
   const D = TD_DATA,
     L = tdDataL(),
-    t = TD_EORD[D.foe],
     d = TD_EN[t],
     W1 = tdDataWaves(L),
     cnt = W1.cnt[D.n][t] || 0,
     s = tdFoeStats(L, t, D.n),
     first = W1.cnt.findIndex((c) => c[t]);
   // nazwa, liczba sztuk i wybór fali
-  tdDataText(d.n, x, y + 17, TDF(900, 17), TDUI.title);
-  const nw = ctx.measureText(d.n).width;
+  tdFoeIcon(t, x + 112, y + 13, d.boss ? 0.4 : 0.85);
+  tdDataText(d.n, x + 132, y + 17, TDF(900, 16), TDUI.title);
+  const nw = ctx.measureText(d.n).width + 132;
   tdDataText(cnt ? `×${cnt} w tej fali` : first > D.n ? `pojawi się w fali ${first + 1}` : d.child ? "wyrasta z nasionek królowej" : first < 0 ? "nie ma go na tej mapie" : "nie w tej fali", x + nw + 10, y + 16, TDF(800, 11), cnt ? TDUI.accD : TDUI.sub, "left", w - nw - 156);
   const sx = x + w - 138;
   tdBtn(sx, y - 1, 32, 26, "‹", () => tdDataWave(-1), D.n > 0 ? { fs: 15 } : { off: 1, fs: 15 });
@@ -249,6 +200,7 @@ function tdDataFoe(x, y, w) {
   let cy = y + 91;
   ctx.font = TDF(600, 11);
   for (const l of tdWrap(TD_FOE_TXT[t], w)) tdDataText(l, x, cy, TDF(600, 11), TDUI.text), (cy += 14);
+  tdDataText("Rada: " + TD_FOE_RADA[t], x, cy, TDF(800, 11), "#23855A", "left", w), (cy += 14);
   if (d.boss && W1.weak[D.n]) tdDataText(`Słabsi bossowie w tej fali mają od ${Math.round(s.hp * W1.weak[D.n])} zdrowia.`, x, cy, TDF(600, 11), TDUI.text), (cy += 14);
   let tx = x;
   cy -= 6;
@@ -315,19 +267,19 @@ function tdLvGain(k, i) {
     .map(([n, v]) => `${tdTile(n)[1]} ${v[prev]}→${v[i]}`)
     .join(" · ");
 }
-function tdDataTower(x, y, w) {
+function tdDataTower(x, y, w, k) {
   const D = TD_DATA,
-    k = tdDataTow()[D.tow],
     t = TD_TOWERS[k],
     from = t.mut ? tdMixFrom(k).map((q) => TD_TOWERS[q].n) : null,
     sum = t.cost + t.up.reduce((a, u) => a + u[0], 0),
     rows = tdTowerRows(k),
     bot = y - 50 + Math.min(VH - 16, 336) - 10; // y = góra okienka + 50
-  tdDataText(t.n, x, y + 17, TDF(900, 17), TDUI.title);
-  tdDataText(from ? `${from[0]} + ${from[1]} · ${TD_MERGE}◆` : `do 4. poziomu razem ${sum} monet i ${TD_MASTER_EN}◆`, x + w, y + 16, TDF(700, 11), TDUI.sub, "right");
-  // przełącznik: karta jednego poziomu / tabela wszystkich (obok zakładek)
-  if (!t.only4) tdBtn(x + w - 156, y - 39, 112, 27, D.table ? "Karta wieży" : "Porównaj poziomy", () => ((D.table = !D.table), tdSfx("tap")), { soft: 1, fs: 10.5 });
-  let cy = y + 35;
+  tdDataText(t.n, x + 100, y + 17, TDF(900, 16), TDUI.title);
+  const nw = ctx.measureText(t.n).width + 110; // napis obok mieści się między nazwą a przyciskiem
+  tdDataText(from ? `${from[0]} + ${from[1]} · ${TD_MERGE}◆` : `do 4. poziomu: ${sum} monet i ${TD_MASTER_EN}◆`, x + w - (t.only4 ? 0 : 128), y + 16, TDF(700, 11), TDUI.sub, "right", w - nw - (t.only4 ? 0 : 128));
+  // przełącznik: karta jednego poziomu / tabela wszystkich (obok nazwy)
+  if (!t.only4) tdBtn(x + w - 120, y - 1, 120, 26, D.table ? "Karta wieży" : "Porównaj poziomy", () => ((D.table = !D.table), tdSfx("tap")), { soft: 1, fs: 10.5 });
+  let cy = y + 38;
   ctx.font = TDF(600, 11);
   for (const l of tdWrap(t.d, w)) tdDataText(l, x, cy, TDF(600, 11), TDUI.text), (cy += 14);
   const gold = (gy, s) => {
@@ -373,16 +325,4 @@ function tdDataTower(x, y, w) {
   ctx.font = TDF(600, 10.5);
   tdWrap(tdLvGain(k, lv), w - 20).slice(0, 3).forEach((l, i) => tdDataText(l, x + 10, cy + 28 + 12 * i, TDF(600, 10.5), TDUI.text));
   gold(cy + 62, lv > 2 || t.only4 ? "✓ " + (lv === 4 ? t.lv4b : t.lv4) : "⭐ Na 4. poziomie: " + tdLv4Txt(t));
-}
-function tdDataCalcDraw(x, y, w) {
-  let cy = y + 62;
-  for (const [ico, txt] of tdDataCalc()) {
-    ctx.fillStyle = "#EFE8FA";
-    circ(x + 32, cy + 4, 14);
-    tdDataText(ico, x + 32, cy + 8.5, TDF(900, ico.length > 2 ? 9 : 13), TDUI.violet, "center");
-    ctx.font = TDF(600, 11.5);
-    const lines = tdWrap(txt, w - 78);
-    lines.forEach((l, i) => tdDataText(l, x + 58, cy + 8 + 14 * i - 7 * (lines.length - 1), TDF(600, 11.5), TDUI.text));
-    cy += 38;
-  }
 }

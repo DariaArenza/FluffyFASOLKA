@@ -297,7 +297,7 @@ function tdOffMarks(f) {
 function drawTD() {
   TDui = [];
   const f = tdTf();
-  if (!TD.L) return void (krRysuj(), tdMenuBtn(), krKarta(), tdPauseDraw(), tdRulesDraw(), tdDataDraw(), tdAlbumDraw());
+  if (!TD.L) return void (krRysuj(), tdMenuBtn(), krKarta(), tdPauseDraw(), tdRulesDraw());
   tdBG();
   tdStatic(f);
   ctx.save();
@@ -315,7 +315,6 @@ function drawTD() {
   tdMenuDraw(f);
   if (TD.mode === "win" || TD.mode === "lose") tdDrawEnd();
   tdPauseDraw(); // okienko Menu (29d)
-  tdRulesDraw(); // Zasady gry nad wszystkim (28i)
-  tdDataDraw(); // Dokładne dane (29c)
-  tdAlbumDraw(); // album stworów (29e)
+  tdRulesDraw(); // Poradnik nad wszystkim (28i)
+  tdAlbumDraw(); // nowy stwór albo nowe odcinki drogi (29e)
 }

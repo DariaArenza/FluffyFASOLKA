@@ -1,6 +1,6 @@
 // 29d_niebo_menu.js — Little Bean Defense: przycisk „Menu” w prawym górnym rogu (tdMenuBtn) i okienko menu (tdPauseDraw).
-// W jednym miejscu: muzyka, dźwięki, fale ruszające same (26g), Zasady gry (28i), Dokładne dane (29c), wybór mapy i wyjście do Fasolki.
-// Otwarte zatrzymuje grę (updateTD w 25b) i przejmuje dotyk (zeruje TDui). Zasady i Dane otwierają się nad nim, po zamknięciu wraca się do menu.
+// W jednym miejscu: muzyka, dźwięki, fale ruszające same (26g), Poradnik (28i), „Resetuj” (ta sama mapa od 1. fali), wybór mapy i wyjście do Fasolki.
+// Otwarte zatrzymuje grę (updateTD w 25b) i przejmuje dotyk (zeruje TDui). Poradnik otwiera się nad nim, po zamknięciu wraca się do menu.
 // ask – co czeka na drugie dotknięcie („Na pewno?”), bo wyjście w trakcie mapy kasuje postęp.
 const TD_PAUSE = { open: false, ask: "" };
 function tdPauseOpen() {
@@ -95,7 +95,7 @@ function tdVolUp() {
   VOL_DRAG.kind = "";
 }
 function tdPauseDraw() {
-  if (!TD_PAUSE.open || TD_RULES.open || TD_DATA.open || TD_ALBUM.open) return;
+  if (!TD_PAUSE.open || TD_RULES.open || TD_ALBUM.open) return;
   TDui = []; // pod okienkiem nic nie reaguje
   const inMap = !!TD.L,
     playing = inMap && (TD.mode === "build" || TD.mode === "wave"),
@@ -122,20 +122,19 @@ function tdPauseDraw() {
   tdPauseSwitch(ix + half + 8, cy, half, "auto", ["Fale ruszają", `same po ${TD_AUTO_S} s`], TD_AUTO, tdAutoSet);
   cy += 48;
   const third = (w - 48) / 3;
-  tdBtn(ix, cy, third, 34, "Zasady", tdRulesOpen, { soft: 1, ico: "book", fs: 13 });
-  tdBtn(ix + third + 8, cy, third, 34, "Album", tdAlbumOpen, { soft: 1, ico: "cloud", fs: 13 });
-  tdBtn(ix + 2 * third + 16, cy, third, 34, "Dane", () => tdDataOpen(0), { soft: 1, ico: "chart", fs: 13 });
+  tdBtn(ix, cy, w - 32, 34, "Poradnik: wieże, stwory, droga", tdRulesOpen, { violet: 1, ico: "book", fs: 14 });
   cy += 44;
   // wyjścia – na dole, w trakcie mapy z potwierdzeniem drugim dotknięciem
   const leave = (lx, lw, id, ico, label, fn) => tdBtn(lx, cy, lw, 34, ask === id ? "Na pewno?" : label, () => tdPauseLeave(id, fn), { violet: ask === id, soft: 1, ico, fs: 13 });
   if (inMap) {
-    leave(ix, half, "maps", "map", "Wybór mapy", tdToSelect);
-    leave(ix + half + 8, half, "exit", "home", "Do Fasolki", () => openMenu("start"));
+    leave(ix, third, "reset", "again", "Resetuj", () => tdStart(TD.lv));
+    leave(ix + third + 8, third, "maps", "map", "Mapy", tdToSelect);
+    leave(ix + 2 * third + 16, third, "exit", "home", "Do Fasolki", () => openMenu("start"));
     if (ask) {
       ctx.fillStyle = TDUI.warn;
       ctx.font = TDF(800, 11);
       ctx.textAlign = "center";
-      ctx.fillText("Postęp na tej mapie przepadnie. Dotknij jeszcze raz.", x + w / 2, cy + 51);
+      ctx.fillText(ask === "reset" ? "Mapa zacznie się od 1. fali. Dotknij jeszcze raz." : "Postęp na tej mapie przepadnie. Dotknij jeszcze raz.", x + w / 2, cy + 51);
     }
   } else leave(ix, w - 32, "exit", "home", "Wróć do Fasolki", () => openMenu("start"));
 }

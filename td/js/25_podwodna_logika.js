@@ -25,18 +25,15 @@ function tdForkDist(a, b) {
   while (i < a.pts.length && i < b.pts.length && a.pts[i].x === b.pts[i].x && a.pts[i].y === b.pts[i].y) i++;
   return i ? a.pts[i - 1].d : 0;
 }
-// Przestawienie zwrotnicy: w przerwie dowolnie, w czasie fali co TD_SW_CD sekund. Stwory przed rozwidleniem pójdą nową
-// drogą, te za nim idą dalej swoją (tdUpdEnemies).
-const TD_SW_CD = 4;
-function tdSwitch() {
-  if (!TD.routeB || (TD.mode !== "build" && TD.mode !== "wave")) return false;
-  if (TD.mode === "wave" && TD.swCd > 0) return void tdSfx("nope"), false;
-  TD.sw = TD.sw ? 0 : 1;
-  TD.swCd = TD.mode === "wave" ? TD_SW_CD : 0;
-  TD.menu = null;
-  tdMsg("Zwrotnica: " + TD.L.fork.names[TD.sw], 1.4);
+// Zwrotnica obraca się sama po każdej fali (użytkowniczka, 24.12.2026; gracz jej nie przestawia): fale nieparzyste idą trasą A, parzyste trasą B.
+// Ustawia się od razu po fali, więc w całej przerwie widać, którędy pójdzie następna.
+function tdForkTurn() {
+  if (TD.routeB) TD.sw = TD.wave % 2;
+}
+// Dotknięcie zwrotnicy tylko mówi, co ona robi
+function tdForkSay() {
+  tdMsg(`Zwrotnica obraca się sama po każdej fali. ${TD.mode === "wave" ? "Teraz" : "Następna fala"}: ${TD.L.fork.names[TD.sw]}`, 3);
   tdSfx("tap");
-  return true;
 }
 // Dywanik z włóczki (mapa 3, pole dywan układu): droga od początku trasy r do jego końca, tam stwór dostaje kubraczek; bez dywanika – null
 function tdKubD(L, r) {
@@ -119,7 +116,6 @@ function tdStart(levelIndex) {
     routeA: tdBuildRoute(L.A),
     routeB: tdBuildRoute(L.B), // druga trasa (mapa ze zwrotnicą) albo null
     sw: 0, // zwrotnica: 0 – trasa A, 1 – trasa B
-    swCd: 0, // ile s do kolejnego przestawienia w czasie fali
     st: {},
     res: null,
     power: 1, // moc myszki: obłok dla wszystkich wrogów, raz na falę
@@ -135,6 +131,7 @@ function tdStart(levelIndex) {
     seenTip = !TD_TIPS || !!localStorage.getItem("lbd_td_tip");
     if (TD_TIPS) localStorage.setItem("lbd_td_tip", "1");
   } catch (err) {}
+  tdDrogaMeet(L); // nowe odcinki drogi: okienko z opisem (29h)
   tdCamTo(L.gate[0], L.gate[1]); // widok zaczyna się przy wejściu wrogów
   tdVendPlan(); // borsuk-nurek w jednej z przerw (56)
   tdSfx("start");
@@ -553,7 +550,6 @@ function tdSim(dt) {
     tdSpawn(q[0], q[2]);
     TD.queueT = TD.queue.length ? TD.queue[0][1] : 0;
   }
-  if (TD.swCd > 0) TD.swCd -= dt;
   buWiatrUpd(dt); // Burzowa przełęcz (32)
   tdUpdEnemies(dt);
   if (TD.mode !== "wave") return;
@@ -578,7 +574,7 @@ function tdSim(dt) {
   TD.coins += bonus;
   const enGot = tdAddEn(1);
   TD.mode = "build";
-  TD.swCd = 0;
+  tdForkTurn();
   TD.shots = [];
   TD.fog = [];
   TD.back = [];
@@ -587,6 +583,6 @@ function tdSim(dt) {
   TD.wave === TD.vdW && tdVendCome(); // w tej przerwie podpływa borsuk (56)
   TD.welna = [];
   for (const w of TD.towers) w.stun = w.wel = 0;
-  tdMsg(`Fala pokonana! +${bonus} monet` + ", " + (enGot ? "+1 energii" : `energia pełna (${TD_EN_MAX}◆)`), 2.6);
+  tdMsg(`Fala pokonana! +${bonus} monet` + ", " + (enGot ? "+1 energii" : `energia pełna (${TD_EN_MAX}◆)`) + (TD.routeB ? `. Następna: ${TD.L.fork.names[TD.sw]}` : ""), TD.routeB ? 4 : 2.6);
   tdSfx("clear");
 }
