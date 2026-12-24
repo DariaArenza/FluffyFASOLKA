@@ -1,9 +1,10 @@
 // 30h_welna_kot.js — Little Bean Defense, mapa 3 „Wełniana Dolina”: rysunek bossa Kot Kłębuś (SKY_EN.kot).
 // PROPOZYCJA DO OCENY – plik nie jest jeszcze podłączony w index.html ani w sw.js.
-// Puchaty brzoskwiniowy kot jedzie w prawo na wielkim błękitnym kłębku, który toczy się pod nim.
+// Ciemny śliwkowy kot jedzie w prawo na wielkim złotym kłębku (barwy, których nie ma na mapie, żeby boss się odcinał), który toczy się pod nim.
 // e.welCd – sekundy do rzutu; w ostatniej sekundzie kot podnosi łapkę z małym świecącym kłębkiem i szerzej otwiera oczy.
-const WE_KOT = { dd: "#CF8468", d: "#EBA07C", s: "#F9C39C", k: "#FFF6E8", kd: "#F3D9C0", r: "#F79C9C" };
-const WE_NIT = { dd: "#3F78BE", d: "#5C9ADB", s: "#86C0F2", l: "#C6E5FF" };
+const WE_KOT = { dd: "#2A1B3D", d: "#33224A", s: "#513A6E", p: "#7A5C9C", k: "#FFF6E8", kd: "#E3CDD6", r: "#FF8FA3", o: "#B9F2A0" }; // p – prążki, o – oczy
+const WE_KOT_K = 1.5; // powiększenie bossa; kłębek zawsze stoi na y = 17
+const WE_NIT = { dd: "#C4781A", d: "#E09A22", s: "#FFC93C", l: "#FFE88F" };
 // kłębek: kula z trzema pasmami nitek; C – barwy {dd, d, s, l}
 function weMotek(x, y, r, C, a) {
   const g = Math.max(3, Math.round(r / 2.1));
@@ -37,7 +38,7 @@ function weMotek(x, y, r, C, a) {
   pas(-0.55, -0.15, 1.15, 0.3);
   pas(0.42, -1.1, -0.2, -0.22);
   // cień od spodu
-  ctx.fillStyle = "rgba(40,60,170,.24)";
+  ctx.fillStyle = "rgba(150,60,20,.24)";
   ctx.beginPath();
   ctx.rect(-r, -r, 2 * r, 2 * r);
   ctx.arc(-0.14 * r, -0.2 * r, r, 0, 6.283);
@@ -50,6 +51,10 @@ SKY_EN.kot = (e) => {
     bu = 0.5 * Math.sin(4 * t + ph), // kołysanie na kłębku
     go = e.welCd !== undefined && e.welCd < 1 ? 1 - Math.max(0, e.welCd) : 0,
     lin = (c, w, f) => { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); f(); ctx.stroke(); };
+  ctx.save();
+  ctx.translate(0, 17);
+  ctx.scale(WE_KOT_K, WE_KOT_K);
+  ctx.translate(0, -17);
   ctx.lineCap = ctx.lineJoin = "round";
   // nitka ciągnie się za kłębkiem
   const nit = () => { ctx.moveTo(-6, 16.4); ctx.bezierCurveTo(-16, 18, -18, 11, -23, 12.6); ctx.bezierCurveTo(-28, 14.4, -24, 18.6, -31, 17 + 0.6 * sw); };
@@ -89,7 +94,7 @@ SKY_EN.kot = (e) => {
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(a);
-    skyEl(K.d, 0, 2.4, 1.3, 3);
+    skyEl(K.p, 0, 2.4, 1.3, 3);
     ctx.restore();
   }
   // łapka: zwisa z kłębka; y – koniec, a – pochylenie
@@ -144,17 +149,19 @@ SKY_EN.kot = (e) => {
   skyEl(K.d, 0, 1.2, 14, 11.2);
   skyEl(K.s, 0, 0, 14, 11.2);
   // trzy prążki na czole
-  for (const [x, l] of [[-3.4, 1.9], [0, 2.7], [3.4, 1.9]]) skyEl(K.d, x, -8.6 + 0.4 * l, 1.05, l);
+  for (const [x, l] of [[-3.4, 1.9], [0, 2.7], [3.4, 1.9]]) skyEl(K.p, x, -8.6 + 0.4 * l, 1.05, l);
   // jasny pyszczek
   skyEl(K.k, -1.4, 5, 5, 4);
   skyEl(K.k, 3.8, 5, 5, 4);
   skyEl(K.k, 1.2, 2.6, 3, 3);
   // duże oczy, rumieńce
   for (const x of [-5.4, 7.6]) {
-    skyEl(SKY_EN_INK, x, 0.2, 2.5 + 0.4 * go, 3.1 + 0.5 * go);
+    skyEl(K.d, x, 0.1, 4.1, 4.5);
+    skyEl(K.o, x, 0.1, 3.6, 4);
+    skyEl("#1E1230", x + 0.3, 0.3, 2 + 0.8 * go, 3.2 + 0.3 * go);
     ctx.fillStyle = "#fff";
-    circ(x + 0.8, -1, 1.1);
-    circ(x - 0.8, 1.5, 0.5);
+    circ(x + 1.1, -1.2, 1.1);
+    circ(x - 0.7, 1.7, 0.5);
   }
   skyEl(K.r, -9.4, 4.2, 2.3, 1.4);
   skyEl(K.r, 11, 4.2, 1.9, 1.4);
@@ -162,5 +169,6 @@ SKY_EN.kot = (e) => {
   skyEl("#E5727F", 1.2, 2.5, 1.5, 1);
   lin("#A85A5A", 0.9, () => { ctx.moveTo(-1.6, 4.4); ctx.quadraticCurveTo(0, 6.4, 1.2, 4.2); ctx.quadraticCurveTo(2.4, 6.4, 4, 4.4); });
   for (const m of [-1, 1]) for (const q of [0, 1]) lin("#FFFFFF", 0.7, () => { ctx.moveTo(m * 11.6 + 0.4, 5.6 + 1.8 * q); ctx.lineTo(m * 16.4 + 0.4, 5 + 2.8 * q); });
+  ctx.restore();
   ctx.restore();
 };

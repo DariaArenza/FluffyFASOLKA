@@ -50,7 +50,7 @@ Opis referencji:
 
 ## Do decyzji i na później
 - Senne kręgi 25%, kubraczek 15% (boss 5%) – propozycja, żeby tak zostawić, czeka na decyzję użytkowniczki.
-- Boss mapy 3 (teraz Burzowy wieloryb): **wybrany Kot Kłębuś** (24.12.2026) – oplątuje wieżę włóczką, gracz rozplątuje ją dotknięciem. Rysunek w wersji 2 czeka na ocenę: `td/js/30h_welna_kot.js` (`SKY_EN.kot`), jeszcze niepodłączony do gry. Wersja 1 (rudy kot z tułowiem-kłębkiem i groźnymi brwiami) odrzucona: „dziwny jest”. Wersja 2: puchaty, brzoskwiniowy, jedzie na wielkim błękitnym kłębku. Po akceptacji: dane w `TD_EN`, działanie, kubraczek (`WE_KUB`), `TD_TOP_EN`, znikanie, dźwięk, album, Zasady, balans.
+- Boss mapy 3 (teraz Burzowy wieloryb): **wybrany Kot Kłębuś** (24.12.2026) – oplątuje wieżę włóczką, gracz rozplątuje ją dotknięciem. Rysunek w wersji 3 czeka na ocenę: `td/js/30h_welna_kot.js` (`SKY_EN.kot`), jeszcze niepodłączony do gry. Wersja 1 (rudy kot z tułowiem-kłębkiem i groźnymi brwiami) odrzucona: „dziwny jest”. Wersja 2 (brzoskwiniowy kot na błękitnym kłębku) odrzucona: miesza się z mapą, za mały jak na bossa. Wersja 3: ciemny śliwkowy kot na wielkim złotym kłębku, 1,5 raza większy (`WE_KOT_K`). Po akceptacji: dane w `TD_EN`, działanie, kubraczek (`WE_KUB`), `TD_TOP_EN`, znikanie, dźwięk, album, Zasady, balans.
 - Propozycja biomu z pięciu wysp: łąka, dmuchawce, owieczki, burza, pałac.
 - Własny gość przelotów na każdej mapie: 1 – jaskółki i płatki, 2 – chmara nasionek i ptaszek, 3 – kłębki z komina.
 
