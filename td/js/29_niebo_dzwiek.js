@@ -1,41 +1,51 @@
 // 29_niebo_dzwiek.js — Little Bean Defense: silnik dźwięku (lbdAudio, gotowe dźwięki lbdBuf, noteAt, noiseHit) i odgłosy gry (tdSfx).
 // Muzyka – 29b_niebo_muzyka.js, przełączniki muzyki i dźwięków – w Menu (29d).
-// Trzy głośności: mus – muzyka, sfx – odgłosy gry, amb – wiatr i tło mapy (35).
-// Wybór gracza zapisany w "lbd_mus", "lbd_sfx" i "lbd_amb" ("0" = wyłączone). Dźwięk rusza po pierwszym dotknięciu (wymóg przeglądarek).
+// Cztery głośności: mus – muzyka, sfx – odgłosy gry, wia – każdy szum (wiatr, szelest, deszcz), amb – tło mapy bez szumu (ptaki, krople, owce, zjawiska – 35).
+// Wybór gracza zapisany w "lbd_mus", "lbd_sfx", "lbd_wia" i "lbd_amb" ("0" = wyłączone). Dźwięk rusza po pierwszym dotknięciu (wymóg przeglądarek).
 let AC = null,
   sfxBus = null,
   musBus = null,
   ambBus = null,
+  wiaBus = null,
   sfxOff = false,
   musOff = false,
-  ambOff = false;
+  ambOff = false,
+  wiaOff = false;
 const SFX_VOL = 3.4,
-  MUS_VOL = 1.6;
+  MUS_VOL = 1.6,
+  WIA_VOL = 1.3; // szum ma być dużo cichszy od strzałów; przy 3.4 dalej był za głośny (uwaga użytkowniczki, 25.12.2026)
 try {
   sfxOff = localStorage.getItem("lbd_sfx") === "0";
   musOff = localStorage.getItem("lbd_mus") === "0";
   // Dawniej wiatr i tło należały do dźwięków: kto je wyłączył, ma na początku wyłączone też tło
   if (localStorage.getItem("lbd_amb") === null) localStorage.setItem("lbd_amb", sfxOff ? "0" : "1");
   ambOff = localStorage.getItem("lbd_amb") === "0";
+  // Do lbd-0.9.117 wiatr i tło miały jeden suwak: wiatr przejmuje jego ustawienie
+  if (localStorage.getItem("lbd_wia") === null) {
+    localStorage.setItem("lbd_wia", ambOff ? "0" : "1");
+    if (localStorage.getItem("lbd_ambv")) localStorage.setItem("lbd_wiav", localStorage.getItem("lbd_ambv"));
+  }
+  wiaOff = localStorage.getItem("lbd_wia") === "0";
 } catch (err) {}
-// Suwaki głośności w Menu (29d): 0…1, zapis "lbd_musv", "lbd_sfxv" i "lbd_ambv" w procentach. VOL_DEF = głośność sprzed suwaków; kwadrat, bo ucho
+// Suwaki głośności w Menu (29d): 0…1, zapis "lbd_musv", "lbd_sfxv", "lbd_wiav" i "lbd_ambv" w procentach. VOL_DEF = głośność sprzed suwaków; kwadrat, bo ucho
 // słyszy głośność nieliniowo. Zero wyłącza, a przełącznik (ikonka) zapamiętuje ustawioną głośność.
 const VOL_DEF = 0.7,
-  LBD_VOL = { mus: VOL_DEF, sfx: VOL_DEF, amb: VOL_DEF };
+  LBD_VOL = { mus: VOL_DEF, sfx: VOL_DEF, wia: VOL_DEF, amb: VOL_DEF };
 try {
-  for (const k of ["mus", "sfx", "amb"]) {
+  for (const k of ["mus", "sfx", "wia", "amb"]) {
     const v = parseInt(localStorage.getItem("lbd_" + k + "v"), 10);
     if (v > 0 && v <= 100) LBD_VOL[k] = v / 100;
   }
 } catch (err) {}
-const lbdGain = (kind) => (kind === "mus" ? MUS_VOL : SFX_VOL) * Math.pow(LBD_VOL[kind] / VOL_DEF, 2);
-const lbdOff = (kind) => (kind === "mus" ? musOff : kind === "amb" ? ambOff : sfxOff);
+const lbdGain = (kind) => (kind === "mus" ? MUS_VOL : kind === "wia" ? WIA_VOL : SFX_VOL) * Math.pow(LBD_VOL[kind] / VOL_DEF, 2);
+const lbdOff = (kind) => (kind === "mus" ? musOff : kind === "amb" ? ambOff : kind === "wia" ? wiaOff : sfxOff);
 function lbdOffSet(kind, off) {
   if (kind === "mus") musOff = off;
   else if (kind === "amb") ambOff = off;
+  else if (kind === "wia") wiaOff = off;
   else sfxOff = off;
 }
-const lbdBus = (kind) => (kind === "mus" ? musBus : kind === "amb" ? ambBus : sfxBus);
+const lbdBus = (kind) => (kind === "mus" ? musBus : kind === "amb" ? ambBus : kind === "wia" ? wiaBus : sfxBus);
 // v – nowa głośność 0…1
 function lbdVolSet(kind, v) {
   v = Math.round(20 * Math.max(0, Math.min(1, v))) / 20; // co 5%
@@ -129,6 +139,7 @@ function lbdAudioGraph() {
   };
   sfxBus = bus(sfxOff ? 0 : lbdGain("sfx"), 0.12, rev);
   ambBus = bus(ambOff ? 0 : lbdGain("amb"), 0.12, rev);
+  wiaBus = bus(wiaOff ? 0 : lbdGain("wia"), 0.12, rev);
   musBus = bus(
     0, // głośność podnosi łagodnie musFadeIn (29b)
     0.2,
@@ -137,7 +148,7 @@ function lbdAudioGraph() {
 }
 // Pierwsze dotknięcie włącza dźwięk; po powrocie do karty wznawia go (gdy wszystko wyłączone – nic nie uruchamia)
 function lbdAudioWake() {
-  if (document.hidden || (sfxOff && musOff && ambOff)) return;
+  if (document.hidden || (sfxOff && musOff && ambOff && wiaOff)) return;
   if (!AC) lbdAudioInit();
   if (AC && AC.state !== "running") AC.resume().catch(() => {});
 }
@@ -303,11 +314,14 @@ const SFX_GAP = {
   sfxLast = {};
 let sfxHeat = 0, // ile odgłosów zagrało przed chwilą: im więcej, tym każdy cichszy
   sfxHeatT = 0;
-const SFX_AMB = /^(z0?_|t_|grzmot)/; // zjawiska i tło mapy (35): własna głośność
+const SFX_AMB = /^(z0?_|t_|grzmot)/, // zjawiska i tło mapy (35): własna głośność
+  SFX_WIA = /^(z0?_|gust)/; // ich szum idzie na głośność wiatru, nuty zostają przy swojej
 function tdSfx(id) {
   const amb = SFX_AMB.test(id),
-    bus = amb ? ambBus : sfxBus;
-  if (!AC || (amb ? ambOff : sfxOff) || !SFX[id]) return;
+    wia = SFX_WIA.test(id),
+    bus = amb ? ambBus : sfxBus,
+    off = amb ? ambOff : sfxOff;
+  if (!AC || (off && (!wia || wiaOff)) || !SFX[id]) return;
   const t = AC.currentTime;
   if (sfxLast[id] !== undefined && t - sfxLast[id] < (SFX_GAP[id] || 0.06)) return;
   sfxLast[id] = t;
@@ -317,8 +331,8 @@ function tdSfx(id) {
   }
   const k = amb ? 1 : 1 / (1 + 0.14 * (sfxHeat - 1)),
     // n – nuta, z – szum; a – opóźnienie
-    n = (f, d, v, type, f2, a, atk) => noteAt(f, t + (a || 0), d, v * k, type, f2, bus, atk),
-    z = (d, f, v, f2, a, atk) => noiseHit(t + (a || 0), d, f, v * k, bus, f2, atk);
+    n = (f, d, v, type, f2, a, atk) => off || noteAt(f, t + (a || 0), d, v * k, type, f2, bus, atk),
+    z = (d, f, v, f2, a, atk) => (wia ? wiaOff : off) || noiseHit(t + (a || 0), d, f, v * k, wia ? wiaBus : bus, f2, atk);
   SFX[id](n, z);
 }
 const SFX = {

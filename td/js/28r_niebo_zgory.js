@@ -282,7 +282,8 @@ function tpLeaf(a, l, w, c, cL, b) {
 }
 // odcienie kęp od tyłu do przodu: [liść w cieniu, liść, jasna połowa, najjaśniejsza]
 // Krzew: kilka zlanych kul obłożonych drobnymi listkami, ciemny spód, jasny wierzch z lewej; kilka kwiatków tylko na najjaśniejszych
-function tpKrz(tone, sd) {
+// bezCienia – krzew w donicy: cień na trawę wystawałby poza misę
+function tpKrz(tone, sd, bezCienia) {
   const C = TS.fol[tone],
     m = Math.sin(sd * 2.7) > 0 ? 1 : -1,
     L = [
@@ -305,7 +306,7 @@ function tpKrz(tone, sd) {
       ctx.restore();
     };
   ctx.fillStyle = TS.sh;
-  ell(7, 3, 36, 9);
+  if (!bezCienia) ell(7, 3, 36, 9);
   for (const [c, k, dx, dy, l, n] of [
     [C[0], 1, 0, 0, 8, 13],
     [C[1], 0.8, -1.2, -2, 7.4, 11],

@@ -48,7 +48,7 @@ function tdAlbumClose() {
 function tdAlbumMute() {
   tdAlbumClose();
   if (TD_TIPS) tdTipsSet();
-  tdMsg("Podpowiedzi wyłączone. Włączysz je w Menu", 3);
+  tdMsg("Podpowiedzi wyłączone. Włączysz je w Ustawieniach", 3);
 }
 // „Co robić” na zielonej ramce; zwraca wysokość
 function tdRada(s, x, y, w) {

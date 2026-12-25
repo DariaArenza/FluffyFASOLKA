@@ -1,6 +1,6 @@
 # Little Bean Defense – ozdoby map („biżuteria”)
 
-Stan na lbd-0.9.92. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Ogólne zasady (proporcje, kompozycja, budowa ozdoby) są w `docs/zasady_grafiki_map.md`; tutaj konkretne ozdoby każdej mapy i decyzje o nich.
+Stan na lbd-0.9.118. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Ogólne zasady (proporcje, kompozycja, budowa ozdoby) są w `docs/zasady_grafiki_map.md`; tutaj konkretne ozdoby każdej mapy i decyzje o nich.
 
 ## Co już jest – nie powtarzać bez zmian
 | Mapa | Bohater | Duże sceny | Mniejsze |
@@ -16,6 +16,8 @@ Stan na lbd-0.9.92. **Opis stanu, nie historia:** zmianę wpisz w miejsce stareg
 - Wygląd mapy uznany za skończony, **więcej ozdób nie dokładać**.
 
 **Ogród dmuchawców**
+- Szklarnia: cały dmuchawiec i krzewy przed nim są ruchome (`ozDmuch`). Łodyga podzielona na część stałą i ruchomą wyglądała na wietrze na złamaną (uwaga użytkowniczki, 25.12.2026); tak samo rób przy innych ozdobach: dziel w zawiasie albo za zasłoną, nigdy w środku widocznego kształtu. Końce żeber przykrywa dolna obręcz.
+- Krzew w donicy rysuj bez cienia (`tpKrz(…, 1)`), bo cień na trawę wystaje poza misę.
 - Dmuchawce są białe z lila cieniem, żółty tylko środek. Złote mlecze przy drodze odpadły: zlewały się z Latawcami.
 - Budynki i drzewa w prawdziwej wielkości, na brzegach („altana za mała, to budynek – stawiaj na brzegach, wtedy niczego nie zasłoni”).
 - Odrzucone: ozdoby widziane idealnie z góry (sztuczne), wystająca trawa („za dużo trawy”), wiele powtórek tej samej ozdoby.

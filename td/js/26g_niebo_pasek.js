@@ -119,7 +119,7 @@ function tdHUD() {
     ctx.fillRect(B.plus - 1.1, my - 4.2, 2.2, 8.4);
     TDui.push({ x: B.en - 14, y: 4, w: B.x + B.w - B.en + 16, h: 42, fn: () => (TD.menu && TD.menu.kind === "swap" ? (TD.menu = null) : tdOpen("swap", 0, 0, null)) });
   }
-  tdMenuBtn(); // „Menu”: dźwięk, zasady, dane, wyjście (29d)
+  tdMenuBtn(); // „Menu”: Poradnik, Ustawienia, wyjście (29d)
   // --- pasek zdrowia bossa (Burzowy wieloryb), w wolnym miejscu między licznikami a „Menu” ---
   const boss = TD.enemies.find((e) => TD_EN[e.t].boss && e.hp > 0);
   if (boss) {

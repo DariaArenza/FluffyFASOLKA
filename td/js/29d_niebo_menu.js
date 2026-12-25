@@ -1,11 +1,12 @@
 // 29d_niebo_menu.js — Little Bean Defense: przycisk „Menu” w prawym górnym rogu (tdMenuBtn) i okienko menu (tdPauseDraw).
-// W jednym miejscu: muzyka, dźwięki, wiatr i tło mapy, fale ruszające same (26g), Poradnik (28i), „Resetuj” (ta sama mapa od 1. fali), wybór mapy i wyjście do Fasolki.
+// W Menu: „Graj dalej”, Poradnik (28i), „Ustawienia” (ust = true: podpowiedzi, fale ruszające same – 26g, cztery suwaki głośności), „Resetuj” (ta sama mapa od 1. fali), wybór mapy i wyjście do Fasolki.
 // Otwarte zatrzymuje grę (updateTD w 25b) i przejmuje dotyk (zeruje TDui). Poradnik otwiera się nad nim, po zamknięciu wraca się do menu.
 // ask – co czeka na drugie dotknięcie („Na pewno?”), bo wyjście w trakcie mapy kasuje postęp.
-const TD_PAUSE = { open: false, ask: "" };
+const TD_PAUSE = { open: false, ask: "", ust: false };
 function tdPauseOpen() {
   TD_PAUSE.open = true;
   TD_PAUSE.ask = "";
+  TD_PAUSE.ust = false;
   TD.menu = null;
   tdSfx("tap");
 }
@@ -92,16 +93,47 @@ function tdVolUp() {
   // ściągnięty do zera: ikonka ma potem przywrócić głośność sprzed ściągania
   if (lbdOff(k)) ((LBD_VOL[k] = VOL_DRAG.v0), lbdVolApply(k, false));
   if (k === "sfx") tdSfx("coin");
-  if (k === "amb") tdSfx("z0_podmuch");
+  if (k === "wia") tdSfx("z0_podmuch");
+  if (k === "amb") tdSfx("t_dzwonek");
   VOL_DRAG.kind = "";
+}
+// ---------- Ustawienia ----------
+const VOL_KOL = [
+    ["mus", "Muzyka"],
+    ["sfx", "Wieże i stwory"],
+    ["wia", "Szum wiatru"],
+    ["amb", "Ptaki i tło mapy"],
+  ],
+  volCisza = () => VOL_KOL.every(([k]) => lbdOff(k));
+let VOL_BYLO = ""; // co grało przed „Wycisz wszystko” – włączenie przywraca tylko to
+function tdVolWszystko() {
+  const cisza = volCisza();
+  if (!cisza) VOL_BYLO = VOL_KOL.map((v) => v[0]).filter((k) => !lbdOff(k)).join();
+  for (const [k] of VOL_KOL) {
+    if (lbdOff(k) !== cisza || (cisza && VOL_BYLO && !VOL_BYLO.includes(k))) continue;
+    lbdOffSet(k, !cisza);
+    lbdVolApply(k, cisza);
+  }
+  tdSfx("tap");
+}
+function tdUstawDraw(ix, cy, w, half) {
+  tdPauseSwitch(ix, cy, half, "bulb", ["Podpowiedzi", "w grze"], TD_TIPS, tdTipsSet);
+  tdPauseSwitch(ix + half + 8, cy, half, "auto", ["Fale ruszają", `same po ${TD_AUTO_S} s`], TD_AUTO, tdAutoSet);
+  cy += 50;
+  VOL_KOL.forEach(([k, l], i) => tdVolRow(ix + (i % 2) * (half + 8), cy + (i > 1 ? 54 : 0), half, k, l, lbdOff(k)));
+  cy += 112;
+  const c = volCisza();
+  tdBtn(ix, cy, half, 34, "Wróć do menu", () => ((TD_PAUSE.ust = false), tdSfx("tap")), { ico: "menu", fs: 13 });
+  tdBtn(ix + half + 8, cy, half, 34, c ? "Włącz dźwięk" : "Wycisz wszystko", tdVolWszystko, { on: c, soft: 1, ico: "sfx", fs: 13 });
 }
 function tdPauseDraw() {
   if (!TD_PAUSE.open || TD_RULES.open || TD_ALBUM.open) return;
   TDui = []; // pod okienkiem nic nie reaguje
   const inMap = !!TD.L,
+    ust = TD_PAUSE.ust,
     playing = inMap && (TD.mode === "build" || TD.mode === "wave"),
     w = Math.min(VW - 16, 476),
-    h = inMap ? 322 : 254,
+    h = ust ? 268 : inMap ? 218 : 160,
     x = (VW - w) / 2,
     y = (VH - h) / 2 + 6,
     ix = x + 16,
@@ -110,23 +142,16 @@ function tdPauseDraw() {
   ctx.fillStyle = "rgba(46,42,85,.45)";
   ctx.fillRect(0, 0, VW, VH);
   TDui.push({ x: 0, y: 0, w: VW, h: VH, fn: tdPauseClose }, { x, y, w, h, fn: () => (TD_PAUSE.ask = "") });
-  uiWindow(x, y, w, h, "Menu", inMap ? TD.L.name : "", tdPauseClose);
-  let cy = y + (inMap ? 54 : 50);
-  if (inMap) {
-    tdBtn(ix, cy, w - 32, 40, playing ? "Graj dalej" : "Zamknij menu", tdPauseClose, { primary: 1, ico: playing ? "play" : "close", fs: 16 });
-    cy += 52;
-  }
+  uiWindow(x, y, w, h, ust ? "Ustawienia" : "Menu", inMap && !ust ? TD.L.name : "", tdPauseClose);
+  let cy = y + (inMap && !ust ? 56 : 52);
+  if (ust) return void tdUstawDraw(ix, cy, w, half);
   const third = (w - 48) / 3;
-  [
-    ["mus", "Muzyka"],
-    ["sfx", "Dźwięki"],
-    ["amb", "Wiatr i tło"],
-  ].forEach(([k, l], i) => tdVolRow(ix + i * (third + 8), cy, third, k, l, lbdOff(k)));
-  cy += 52;
-  tdPauseSwitch(ix, cy, half, "bulb", ["Podpowiedzi", "w grze"], TD_TIPS, tdTipsSet);
-  tdPauseSwitch(ix + half + 8, cy, half, "auto", ["Fale ruszają", `same po ${TD_AUTO_S} s`], TD_AUTO, tdAutoSet);
-  cy += 48;
-  tdBtn(ix, cy, w - 32, 34, "Poradnik i ulepszenia", tdRulesOpen, { violet: 1, ico: "book", fs: 14 });
+  if (inMap) {
+    tdBtn(ix, cy, w - 32, 36, playing ? "Graj dalej" : "Zamknij menu", tdPauseClose, { primary: 1, ico: playing ? "play" : "close", fs: 16 });
+    cy += 46;
+  }
+  tdBtn(ix, cy, half, 34, "Poradnik", tdRulesOpen, { ico: "book", fs: 14 });
+  tdBtn(ix + half + 8, cy, half, 34, "Ustawienia", () => ((TD_PAUSE.ust = true), (TD_PAUSE.ask = ""), tdSfx("tap")), { ico: "ust", fs: 14 });
   cy += 44;
   // wyjścia – na dole, w trakcie mapy z potwierdzeniem drugim dotknięciem
   const leave = (lx, lw, id, ico, label, fn) => tdBtn(lx, cy, lw, 34, ask === id ? "Na pewno?" : label, () => tdPauseLeave(id, fn), { violet: ask === id, soft: 1, ico, fs: 13 });

@@ -10,6 +10,10 @@ Ten plik czyta Claude na początku każdej sesji, więc jest krótki. Szczegół
 - Grafika map w Little Bean Defense (`td/`): przed pracą przeczytaj `docs/zasady_grafiki_map.md` (widok 3/4, proporcje, kompozycja, szczegółowość, nakładanie, kolory) i sprawdź wynik listą na końcu tego pliku. Nowe ustalenia użytkowniczki o wyglądzie map wpisuj tam.
 - **Ustalenia o Little Bean Defense** (grafika, animacje, ozdoby, stwory, wieże, balans, dźwięk, interfejs, mapy, świat) są w kartotekach, spis: `docs/td_podniebne_krolestwo.md`. Przed zmianą przeczytaj właściwą kartotekę, a przed nową mapą wszystkie. Każde nowe ustalenie wpisz od razu **w miejsce** starego (z powodem i tym, co odrzucono), nieaktualne usuń; bez dziennika na końcu.
 - Po każdej zmianie podbij `VERSION` w `sw.js` (np. `fasolka-2.0.1`), żeby telefony pobrały nową wersję. Ten sam numer wpisz w `GAME_VERSION` w `js/00_podstawy.js` – pokazuje się małymi literami na dole menu.
+- **Stare czaty** (zgoda użytkowniczki 25.12.2026; powód: zalew czatów „Waiting”): na początku nowego czatu sprawdź listę sesji (`list_sessions`, `mine: true`) i sama zarchiwizuj te o tym repozytorium, których praca jest skończona. Nie pytaj o zgodę, na końcu napisz jednym zdaniem, co zarchiwizowałaś.
+  - Skończone = sprawdzone, a nie zgadnięte z tytułu: zmiany są w main, a pytanie, na które czat czekał, ma odpowiedź w kartotekach, w grze albo w późniejszym czacie.
+  - Przed archiwizacją przenieś do kartotek ustalenia, których w nich brakuje, a do niescalonej gałęzi dopisz odnośnik.
+  - Nie ruszaj czatów, które pracują, mają niescaloną potrzebną pracę albo pytanie bez odpowiedzi. W razie wątpliwości zostaw i zapytaj. Gałęzi nie usuwaj.
 - Nowy plik JS dopisz w trzech miejscach: `<script>` w `index.html` (we właściwej kolejności), lista `FILES` w `sw.js` i tabela w odpowiednim pliku `docs/mapa/`.
 
 ## Jak to działa
@@ -40,7 +44,7 @@ Każdy plik ma tabelę „plik → co zawiera” i szybkie odnośniki (nazwy fun
 
 ## Zakładka „🧪 Beta testy” i RPG w archiwum
 - Zakładka Beta (`.mpan.mT`, `data-t="T"`, style `.mode.beta`/`.btn.beta` na końcu `style_c.css`) – miejsce na nowe gry w budowie; teraz karta „Little Bean Defense” z przyciskiem do `td/index.html` (osobna gra w folderze `td/`, stan i spis kartotek w `docs/td_podniebne_krolestwo.md`, kartoteki w `docs/td/`). Nowy plik w `td/` dopisz też do `FILES` w `sw.js` i do `docs/mapa/lbd.md`, a po zmianie w `td/` podbij trzy miejsca: `lbd-…` w `td/js/00_baza.js` oraz `VERSION` w `sw.js` i `GAME_VERSION` w `js/00_podstawy.js`.
-- RPG „Mysia Wyprawa” zostało spakowane do `Mysia_Wyprawa_RPG.zip` (6.12.2026) i usunięte z repo. Gdy użytkowniczka wrzuci ZIP – rozpakuj, przeczytaj `CZYTAJ.txt` i przywróć kartę w Beta oraz fragment CLAUDE.md z `CLAUDE_rpg_fragment.md`.
+- RPG „Mysia Wyprawa” zostało spakowane do `Mysia_Wyprawa_RPG.zip` (6.12.2026) i usunięte z repo. Gdy użytkowniczka wrzuci ZIP – rozpakuj, przeczytaj `CZYTAJ.txt` i przywróć kartę w Beta oraz fragment CLAUDE.md z `CLAUDE_rpg_fragment.md`. Ostatnie ustalenia o grafice (Bruno, Recraft tylko na darmowym planie) są wyłącznie na gałęzi `claude/loving-feynman-g1zqep`, commity od `125048e` do `61382a2`.
 
 ## Portfolio gier – tylko na gałęzi `claude/portfolio`
 - Strona portfolio (zakładki Little Bean Defense i Fasolka) jest **ukryta, dopóki użytkowniczka nie powie inaczej** (24.12.2026). Nie scalaj jej z main, bo Render wystawia w internecie całe repo. Do pracy nad nią przejdź na `claude/portfolio`; instrukcja jest na końcu tamtejszego `CLAUDE.md`.

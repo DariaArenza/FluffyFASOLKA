@@ -34,20 +34,11 @@ const TP_RUCH = {
   krz: (t, w, it, i) => tpKolysz(w, 0.02, () => dmSprite("krz" + i, it[3], [-42, -44, 48, 16], () => tpKrz(it[4], i * 1.3))),
   // olbrzymi dmuchawiec kłania się w szklarni; żebra rysujemy z powrotem na wierzchu
   ozSzklarnia: (t, w, it) => {
+    ozDmuch(w, zjPuchS(), it[3]);
     ctx.save();
     ctx.beginPath();
-    ctx.rect(-32, -78, 64, 54);
-    ctx.clip();
-    const q = zjPuchS();
-    ctx.translate(0, -6);
-    ctx.transform(q, 0, w * 0.05, q, 0, 0);
-    ctx.translate(0, 6);
-    dmSprite("ozDmuch", it[3], [-30, -78, 30, -5], ozDmuch);
-    ctx.restore();
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(-34, -80, 68, 58);
-    ctx.clip();
+    ctx.rect(-60, -80, 120, 100);
+    ctx.clip(); // bez różowej czapki
     ozZebra();
     ctx.restore();
   },
