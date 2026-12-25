@@ -52,6 +52,13 @@ const TD_MOCE = {
     6: mocChl(0.6),
     7: mocObie(),
   },
+  pie: {
+    2: ["dok", [0.25, 2], "Dokładanie", "Każde kolejne trafienie płonącego stwora podsyca ogień o 25%, najwyżej do podwójnego"],
+    3: mocChl(0.8, "Gryzący dym"),
+    5: mocWyb("Fajerwerk"),
+    6: mocLam(),
+    7: mocObie(),
+  },
   // połączone wieże
   bur: { 2: mocKryt(4, 2), 3: mocZnak(0.12), 5: mocDob(), 6: mocZdz(), 7: mocWyb() },
   tra: { 2: mocZdz(), 3: mocZnak(0.12), 5: mocDob(), 6: ["cis", 1, "Pod wiatr", "W zasięgu nic nie przyspiesza stworów: ani wiatr na drodze, ani Porywacz"], 7: mocWyb() },
@@ -59,6 +66,8 @@ const TD_MOCE = {
   cyk: { 2: mocZdz(), 3: mocChl(0.65), 5: mocZnak(0.15, "Zawrót głowy"), 6: mocDob(), 7: mocWyb() },
   swi: { 2: mocZnak(0.1, "Oślepienie"), 3: ["podw", 0.6, "Drugi promień", "Świeci też w drugiego stwora, za 60% obrażeń"], 5: mocDob(), 6: mocLam(), 7: mocWyb() },
   mlo: { 2: mocChl(0.7, "Wstrząs"), 3: mocKryt(4, 2), 5: mocDob(), 6: mocLam(), 7: mocWyb() },
+  mie: { 2: mocZnak(0.1, "Osmalenie"), 3: mocChl(0.75, "Gryzący dym"), 5: mocWyb("Fajerwerk"), 6: mocLam(), 7: mocKryt(3, 3) },
+  gej: { 2: mocZdz(), 3: mocZnak(0.12, "Rozmoczenie"), 5: mocDob(), 6: mocKryt(4, 2.5), 7: mocWyb() },
   dal: { 5: mocDob(), 6: ["podw", 1, "Drugi promień", "Świeci też w drugiego najsilniejszego stwora, z pełną siłą"], 7: mocWyb() },
 };
 // Moc zdobyta dokładnie na poziomie n (1–7) albo null; wieża połączona z „Dalekim wzrokiem” nie ma mocy 2. i 3. poziomu
@@ -87,7 +96,7 @@ const tdMocTxt = (k, n, lv) => {
   return `${m[2]}: ` + (m[0] === "obie" && lv >= 3 ? (lv === 4 ? t.lv4 : t.lv4b) : m[3]);
 };
 // Poziom 7 podstawowej wieży łączy obie drogi: lepsza z dwóch wartości (woła tdLvV, 33)
-const TD_OBIE = { dmg: 1, rng: 1, chain: 1, pierce: 1, multi: 1, weak: 1, amp: 1, reach: 1, heavy: 1, slow: -1 };
+const TD_OBIE = { dmg: 1, rng: 1, chain: 1, pierce: 1, multi: 1, weak: 1, amp: 1, reach: 1, heavy: 1, ogp: 1, ogs: 1, skok: 1, slow: -1 };
 function tdObie(k, key, a, lv, rk) {
   if (rk !== 3 || lv < 3 || !TD_TOWERS[k].lv4b || !TD_OBIE[key] || a[4] === undefined) return a[lv];
   return TD_OBIE[key] > 0 ? Math.max(a[3], a[4]) : Math.min(a[3], a[4]);

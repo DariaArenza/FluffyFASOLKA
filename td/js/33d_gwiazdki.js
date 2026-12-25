@@ -1,5 +1,5 @@
 // 33d_gwiazdki.js — Little Bean Defense: drzewko stałych Ulepszeń za gwiazdki (lbd-0.9.87; wcześniej sześć kart z procentami – użytkowniczka: „mało i niskiej jakości”).
-// Sześć gałęzi po cztery ulepszenia: pięć wież i myszka. Prawie każde zmienia działanie, a nie samą liczbę. Kupuje się po kolei, od góry w dół.
+// Siedem gałęzi po cztery ulepszenia: sześć wież i myszka. Prawie każde zmienia działanie, a nie samą liczbę. Kupuje się po kolei, od góry w dół.
 // Gwiazdki: z map (1–3) i za setną falę (TD_FAR_STARS). Wszystkich jest mniej niż kosztuje całe drzewko, więc gracz wybiera. Oddać je można na ekranie krainy.
 // Okienko na ekranie krainy i zakładka w Poradniku (28i) mają tę samą treść: tdDrzTresc. Zapis: TDS.drz = {id: 1}; dawne ulepszenia (coin, dmg…) nic nie kosztują, więc ich gwiazdki wracają same.
 // Działanie: tdDrz(id) w 24c, 24g, 25, 25b, 27, 33 i funkcje na dole tego pliku. Ikonki – 33f.
@@ -65,6 +65,18 @@ const TD_DRZ = [
     ],
   },
   {
+    k: "pie",
+    n: "Piecyk",
+    c: "#E2683C",
+    cl: "#FDE6DA",
+    u: [
+      ["Suche drewno", "Stwory podpalone przez Piecyk płoną o sekundę dłużej."],
+      ["Ogień nie gaśnie", "Gdy płonący stwór zniknie, ogień przeskakuje na najbliższego, który nie płonie."],
+      ["Rozgrzane", "Płonące stwory dostają o 10% więcej obrażeń od wszystkich wież."],
+      ["Wielki piec", "Gdy masz Piecyk, co 12 s wszystkie stwory na mapie zaczynają płonąć na 2 s."],
+    ],
+  },
+  {
     k: "mysz",
     n: "Myszka",
     c: "#C95FB4",
@@ -77,7 +89,7 @@ const TD_DRZ = [
     ],
   },
 ];
-const TD_DRZ_COST = [1, 1, 2, 3]; // cena kolejnych ulepszeń w gałęzi (gałąź 7, całość 42)
+const TD_DRZ_COST = [1, 1, 2, 3]; // cena kolejnych ulepszeń w gałęzi (gałąź 7, całość 49)
 const TD_DRZW = { open: false, sel: [0, 0] }; // sel – wybrane pole [gałąź, stopień]
 const tdDrz = (id) => !!(TDS.drz && TDS.drz[id]);
 const tdDrzN = (k) => TD_DRZ_COST.filter((_, j) => tdDrz(k + (j + 1))).length; // ile kupionych w gałęzi
@@ -122,7 +134,7 @@ function tdDrzDraw() {
 // Drzewko po lewej, po prawej karta wybranego ulepszenia
 function tdDrzTresc(x, y, w, bot) {
   const pw = 176,
-    cw = (w - pw - 10) / 6,
+    cw = (w - pw - 10) / TD_DRZ.length,
     R = 16.5,
     hy = y + 50,
     step = (bot - hy - 2 * R - 5) / 3,

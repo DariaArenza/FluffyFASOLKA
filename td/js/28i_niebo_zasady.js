@@ -16,6 +16,7 @@ const TD_TSHORT = {
   kry: "Szybkie strzały w stwora, który jest najbliżej bazy.",
   grom: "Piorun przeskakuje na kolejne stwory obok.",
   wia: "Spowalnia stwory w zasięgu, sam nie rani.",
+  pie: "Podpala stwory jednego po drugim. Ogień omija pancerz.",
   alt: "Przyspiesza wieże w zasięgu, wzmacnia Wiatraczek.",
   pod: "Cofa stwora do tyłu, ciężkie tylko spowalnia.",
 };
@@ -50,6 +51,16 @@ const TD_RULES_PAGES = [
       ["↩", "Miętowa strzałka: wiatr cofnie stwora. Koralowa: popchnie go naprzód. Ciężkie przesuwa o połowę słabiej, bossów wcale."],
       ["★", `Sprytne stwory: po ${UCZ.od}. fali i potem co ${UCZ.co} fal mroczne i nowe stwory uodparniają się na rodzaj wieży, który bije najmocniej.`],
       ["%", `Taka wieża zadaje im o ${tdPct(UCZ.k)} mniej obrażeń, a po każdej następnej nauce jeszcze o ${tdPct(UCZ.kr)}, najwyżej o ${tdPct(UCZ.max)}. Walcz różnymi wieżami.`],
+    ],
+  },
+  {
+    t: "Żywioły",
+    rows: [
+      [(x, y) => zyIko("ogien", x, y, 7), `Od ${ZYS.od}. fali co druga fala ma żywioł, a po 20. fali każda. Zapowiedź i znaczek przy liczniku fali mówią, co idzie.`],
+      ["▲", `Wieża dobra na dany żywioł bije ×${tdNum(ZYS.mocno)}, a słaba ×${tdNum(ZYS.slabo)}. Podczas budowy pokazują to strzałki: zielona i różowa.`],
+      [(x, y) => zyIko("lod", x, y, 7), `Na ogień: Kryształowa, na wodę: Wieża gromu, na lód: Piecyk. Stwory ognia nie boją się ognia, wody lodu, ziemi gromu, a lodu wiatru.`],
+      [(x, y) => zyIko("ziemia", x, y, 7), `Wiatr kruszy stwory ziemi: przez ${ZYS.kruT} s dostają o ${tdPct(ZYS.kru)} więcej obrażeń od wszystkich wież. Stwory lodu spowalnia i cofa o połowę słabiej.`],
+      ["=", "Połączona wieża ma oba żywioły i liczy się lepszy. Altana i bossowie do 20. fali nie mają żywiołu. Od 41. fali idą dwa żywioły naraz."],
     ],
   },
   {

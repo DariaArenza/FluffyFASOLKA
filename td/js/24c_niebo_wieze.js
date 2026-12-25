@@ -117,9 +117,32 @@ const TD_TOWERS = {
     wayI: ["↔", "🐘"],
     heavy: [0, 0, 0, 0, 0.5],
   },
+  // Piecyk – żar podpala stwora: najpierw te, które jeszcze nie płoną, więc roznosi ogień po całej fali (ogień i jego stałe – 24j)
+  pie: {
+    n: "Kaflowy piecyk",
+    d: "Rzuca żarem i podpala stwora, który potem płonie przez kilka sekund. Ogień omija pancerz. Najpierw celuje w stwory, które jeszcze nie płoną.",
+    lvMax: 4,
+    cost: 70,
+    up: [
+      [55, 0],
+      [90, 0],
+      [140, TD_MASTER_EN],
+    ],
+    dmg: [6, 9, 13, 18, 22],
+    rng: [112, 117, 122, 129, 129],
+    rate: [1.3, 1.2, 1.1, 1, 1],
+    ogp: [8, 12, 17, 23, 42], // obrażenia od ognia na sekundę
+    ogs: [3, 3, 3.5, 4, 6], // ile s płonie
+    skok: [0, 0, 0, 2, 0], // na ile stworów obok przeskakują iskry
+    lv4: "iskry podpalają też 2 stwory obok",
+    lv4b: "ogień pali prawie dwa razy mocniej i dłużej",
+    way: ["Iskry", "Wielki żar"],
+    wayI: ["✦", "🔥"],
+  },
 };
 // Kolejność w menu budowy
-const TD_TORD = ["kry", "grom", "wia", "alt", "pod"];
+// Wieże tego samego żywiołu stoją obok siebie, żeby kolory pod przyciskami (zyMenu, 28za) się łączyły
+const TD_TORD = ["pie", "kry", "grom", "wia", "pod", "alt"];
 // Czy wieża jest mistrzem (ostatni, 4. poziom) – wtedy działa premia lv4
 function tdMaster(w) {
   return w.lv >= TD_TOWERS[w.k].lvMax - 1;
@@ -148,7 +171,8 @@ function tdSkyFire(w) {
     const f = tdWiaSlow(w),
       wk = tdStat(w, "weak");
     for (const e of list) {
-      tdSlow(e, f, tdWiaLast(), tdMoc(w, "kol")); // wiatr trzyma jeszcze chwilę po wyjściu z zasięgu
+      if (zyMoc(w.k, e.zy) > 0) zyWiatr(e); // stwór ziemi się kruszy (24j)
+      tdSlow(e, 1 - (1 - f) * zyWiatrQ(w, e), tdWiaLast(), tdMoc(w, "kol")); // wiatr trzyma jeszcze chwilę po wyjściu z zasięgu
       if (wk) tdZnak(e, wk, 0.4);
       if (e.slow > 0) ((e.wiaW = w), (e.wiaT = TD.falT)); // komu dopisać pomoc (37)
     }
@@ -159,7 +183,7 @@ function tdSkyFire(w) {
     return true;
   }
   // Pozostałe celują w stwora najbliżej bazy; stwory, które i tak zginą od pocisków w locie (e.pend), na końcu
-  const cand = TD.enemies.filter((e) => inR(e)).map((e) => [e.d - e.route.len - ((e.pend || 0) >= e.hp + (e.kubS || 0) ? 1e6 : 0), e]);
+  const cand = TD.enemies.filter((e) => inR(e)).map((e) => [e.d - e.route.len - ((e.pend || 0) >= e.hp + (e.kubS || 0) ? 1e6 : 0) - (w.k === "pie" && e.pal > 0.4 ? 1e5 : 0), e]);
   if (!cand.length) return false;
   cand.sort((a, b) => b[0] - a[0]);
   const target = cand[0][1],
@@ -181,6 +205,9 @@ function tdSkyFire(w) {
     for (const [, o] of cand.slice(0, tdStat(w, "multi") || 1))
       tdShot({ k: "kr", big: w.krM > 1, x: tx, y: ty - 6, tgt: o, src: w, sp: 320, dmg: dmg * (TD_EN[o.t].boss ? TD_KRY_BOSS : 1), pc: !!tdStat(w, "pierce") });
     tdSfx("kr");
+  } else if (w.k === "pie") {
+    tdShot({ k: "zar", x: tx + 8 * tdTopK(), y: w.y + skyPieWylot(Math.min(3, w.lv)) * tdTopK(), tgt: target, src: w, sp: 260, dmg, pc: false });
+    tdSfx("pie");
   } else if (w.k === "grom") {
     // Piorun: przeskakuje na najbliższego jeszcze nietrafionego stwora (do TD_GROM_HOP px)
     const list = [target],
@@ -256,6 +283,8 @@ function tdSkyChips(k, lv, sen, rk) {
     add("dmg", "⚔", v("dmg"));
     add("rate", "⏱", tdNum(v("rate") * tdSenK(sen)) + " s");
     add("rng", "◎", tdRngTxt(v("rng")));
+    if (v("ogp")) (add("ogp", "🔥", v("ogp") + "/s"), add("ogs", "⌛", tdNum(v("ogs")) + " s"));
+    if (v("skok")) add("skok", "✦", v("skok"));
     if (v("chain")) add("chain", "⚡", "×" + v("chain"));
     if (v("kb")) add("kb", "↩", v("kb"));
     if (v("hslow")) add("hslow", "🐌", "ciężkie −" + pc(v("hslow")) + "%");

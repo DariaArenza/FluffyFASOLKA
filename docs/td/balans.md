@@ -51,6 +51,16 @@ Różnice mieszczą się w przypadku: wiatr niczego nie psuje, ale też wyraźni
 
 Różnice mieszczą się w przypadku. Bot sam stawia wieże blisko, więc zysk gracza na pętli może być większy. Większy promień sąsiada też nic nie zmienił (mieszana 95–100 → 90–100%).
 
+## Żywioły i Piecyk (25.12.2026, przeciętny gracz, z łączeniem, wygrane przed → po)
+| Mapa | Mieszana (bez Piecyka) | Wszystkie żywioły (`roz`) | Same Kryształowe |
+|---|---|---|---|
+| Wietrzna łąka | 100 → 100% | 100% | 55 → 27% |
+| Ogród dmuchawców | 100 → 93% | 100% | 50 → 0% |
+| Wełniana Dolina | 95 → 87% | 87% | 20 → 7% |
+| Burzowa przełęcz | 90 → 100% | 93% | 25 → 7% |
+
+Przed: 20 gier, po: 15. Cel spełniony: mieszana wygrywa podobnie, jeden rodzaj wyraźnie rzadziej (same Gromu 0–25 → 0–5%, same Piecyki 0–15%; próba na 20 grach przed ostatnią zmianą kolejności żywiołów). Kryształowa + Gromu 60–85 → 75–85%. Do setnej fali (8 gier, łąka i Wełniana): mieszana 0–13 → 0–25%, wszystkie żywioły 25–38%, więc uczenie się stworów razem z żywiołami nie jest za trudne; próba mała.
+
 ## Fale 21–100: druga połowa jest pusta (testerzy, 25.12.2026)
 - Zrzut testera: setna fala, 20 żyć, 27 806 monet, 20/20◆, 21 kart, kilka Dalekich latarni; „od połowy gry” nic się nie działo.
 - Pomiar: ok. 60.–70. fali wszystkie wieże mają 7. poziom, a w jednej sprawdzonej grze w setnej fali leżało 45 tys. monet. W 60. fali stwory dochodzą średnio do 30–53% drogi bez kart, a z 12 kartami do 13–24%. Z pięcioma latarniami i 12 kartami do 4–22%. Bez drzewka Ulepszeń.

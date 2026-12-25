@@ -92,7 +92,7 @@ function tdBuild(x, y, k) {
   TD.towers.push({ k, x, y, lv: 0, rk: 0, cd: 0.2, stun: 0, aim: -1.57, anim: 0, spent: cost, fresh: cost, gr: gratis ? TD.wave + 1 : 0 });
   tdFx(x, y - 6, TDC.stoneL, 8);
   tdSfx("build");
-  tdSfx({ kry: "kr", grom: "st", wia: "wia", alt: "alt", pod: "pod" }[k]); // wieża przedstawia się swoim odgłosem
+  tdSfx({ kry: "kr", grom: "st", wia: "wia", alt: "alt", pod: "pod", pie: "pie" }[k]); // wieża przedstawia się swoim odgłosem
   rapTd("build", k);
   tdMergeTip(tdTowerAt(x, y));
 }
@@ -201,6 +201,7 @@ function updateTD(dt) {
   // otwarte okienko opisu stworów (#bestP, `45`) zatrzymuje falę
   if (tdInfoPaused()) return;
   if (TD_KARW.open || kartCzeka()) return; // wybór karty (34b)
+  if (TD_ZYW.open) return; // „Żywioły” (24j)
   if (TD_UCZW.open) return; // „Stwory się uczą” (36)
   if (TD_OBRW.open) return; // „Obrażenia wież” (37)
   if (TD_ALBUM.open) return; // karta nowego stwora albo odcinka drogi (29e)
@@ -212,6 +213,7 @@ function updateTD(dt) {
   // przyspieszenie ×2/×4/×6: kilka zwykłych kroków na klatkę (pociski nie przeskakują celów)
   oblCelTick(dt);
   uczTick(); // 36
+  zyZapowiedz(dt); // „idzie fala ognia” (24j)
   prTick(dt); // 37
   wiTick(); // celowanie wiatrem (35b)
   TD.wstrz = Math.max(0, (TD.wstrz || 0) - dt);

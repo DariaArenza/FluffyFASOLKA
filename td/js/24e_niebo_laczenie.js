@@ -4,8 +4,8 @@
 // Rysunki – 28p. Wybór drugiej wieży: TD.merge, dotknięcie w tdTap (27), podświetlenie w tdDrawMerge (niżej).
 const TD_MERGE = 4; // koszt w ◆
 let TD_MERGE_D = 350; // jak blisko muszą stać kręgi (195 było za mało: na pętli i przy stawianiu co drugą nie dało się łączyć – tester, 25.12.2026)
-const TD_MIX = { "grom+kry": "bur", "grom+wia": "tra", "kry+wia": "lod", "pod+wia": "cyk", "alt+kry": "swi", "grom+pod": "mlo" };
-const TD_MIXORD = ["bur", "tra", "lod", "cyk", "swi", "mlo", "dal"];
+const TD_MIX = { "grom+kry": "bur", "grom+wia": "tra", "kry+wia": "lod", "pod+wia": "cyk", "alt+kry": "swi", "grom+pod": "mlo", "pie+wia": "mie", "kry+pie": "gej" };
+const TD_MIXORD = ["bur", "tra", "lod", "cyk", "swi", "mlo", "mie", "gej", "dal"];
 // Wieże z „Dalekim wzrokiem”: zwykłe połączenie → wieża, która powstaje zamiast niego, gdy altana ma wykupiony „Daleki wzrok” (lv 4).
 // Mają pole only4: istnieją tylko na 4. poziomie, bo łączą się wieże na tym samym poziomie.
 const TD_FARMIX = { swi: "dal" };
@@ -115,6 +115,40 @@ Object.assign(TD_TOWERS, {
     stop: [0.35, 0.4, 0.45, 0.6],
     lv4: "większy krąg uderzenia",
   },
+  mie: {
+    n: "Smoczy miech",
+    d: "Zionie ogniem jak mały smok: podpala trafionego stwora i wszystkie obok, a wiatr mocno rozdmuchuje płomienie.",
+    s: "Zionie ogniem i podpala całą grupę stworów naraz. Ogień omija pancerz.",
+    up: [
+      [95, 0],
+      [150, 0],
+      [235, TD_MASTER_EN],
+    ],
+    dmg: [10, 15, 22, 31],
+    rng: [108, 114, 120, 130],
+    rate: [1.5, 1.4, 1.3, 1.2],
+    area: [36, 39, 42, 48],
+    ogp: [10, 15, 22, 31],
+    ogs: [3, 3, 3.5, 4],
+    lv4: "szerszy płomień, a stwory płoną dłużej",
+  },
+  gej: {
+    n: "Gejzer",
+    d: "Lód spotyka ogień: spod stwora wytryska gorąca para. Rani wszystkich w kręgu, przechodzi przez pancerz i spowalnia.",
+    s: "Gorąca para rani wszystkich w kręgu, przechodzi przez pancerz i spowalnia.",
+    up: [
+      [90, 0],
+      [145, 0],
+      [225, TD_MASTER_EN],
+    ],
+    dmg: [26, 39, 57, 82],
+    rng: [116, 122, 128, 138],
+    rate: [1.8, 1.7, 1.6, 1.45],
+    area: [34, 36, 39, 44],
+    slow: [0.75, 0.7, 0.65, 0.6],
+    pierce: [1, 1, 1, 1],
+    lv4: "szerszy słup pary",
+  },
   // z altany z „Dalekim wzrokiem” (TD_FARMIX); tablice mają cztery wartości, choć działa tylko ostatnia
   dal: {
     n: "Daleka latarnia",
@@ -200,6 +234,17 @@ const TD_MIX_FIRE = {
     }
     TD.rings.push({ k: "beam", x: tx, y: w.y - 44 * tdTopK(), x2: e.x, y2: e.y, t: 0, max: 0.3, c: "grom" }, { k: "slam", x: e.x, y: e.y, r, t: 0, max: 0.5 });
     tdSfx("slam");
+  },
+  mie(w, e, tx, ty) {
+    for (const o of tdNear(e.x, e.y, tdStat(w, "area"))) (tdHit(o, tdStat(w, "dmg"), false, false, w), pieTraf(o, w));
+    TD.rings.push({ k: "zion", x: tx + 14 * Math.sign(e.x - tx || 1), y: w.y - 34 * tdTopK(), x2: e.x, y2: e.y, r: tdStat(w, "area"), t: 0, max: 0.45 });
+    tdSfx("pie");
+  },
+  gej(w, e) {
+    const r = tdStat(w, "area");
+    for (const o of tdNear(e.x, e.y, r)) (tdHit(o, tdStat(w, "dmg"), true, false, w), o.hp > 0 && tdSlow(o, tdStat(w, "slow"), 1.5));
+    TD.rings.push({ k: "para", x: e.x, y: e.y, r, t: 0, max: 0.6 });
+    tdSfx("para");
   },
 };
 // ---------- łączenie ----------

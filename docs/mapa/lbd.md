@@ -20,7 +20,8 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | `24b_podwodna_mapy.js` | lista map (TD_LEVELS) z ukrytą starą mapą 1, czapki-nagrody (TD_HATS); dane pozostałych map: 28v, 24d, 24f, 32 |
 | `24h_niebo_fale.js` | skład fal 1–20 (tdWave), fale specjalne (TD_THEMES), bossowie (tdBossCount, tdCrowdBoss), premia za falę (tdWaveBonus), generator losowy tdRng |
 | `24i_niebo_postep.js` | zapis postępu (TDS, tdSave), odblokowywanie map (tdUnlFix, tdLvOpen) |
-| `24c_niebo_wieze.js` | pięć wież lokacji (krok 5, 7.12.2026). |
+| `24c_niebo_wieze.js` | sześć wież lokacji (krok 5, 7.12.2026). |
+| `24j_niebo_zywioly.js` | żywioły: `ZY`, `ZYS` (liczby), `ZY_W` (żywioł wieży), `zyFala(L, w)`, `zyMoc(k, z)`, `zyTraf` (mnożnik, woła tdHit), kruszenie, ogień Piecyka (`piePal`, `pieTraf`, `zyTick`; pola stwora pal, palD, palW), zapowiedź i stan okienka |
 | `24d_niebo_mapa2.js` | mapa 2 „Ogród dmuchawców” (widok 3/4, mięta, zwrotnica): układ ozdób i brzegu (TP_M2), trasy, kręgi, fale. |
 | `24e_niebo_laczenie.js` | łączenie wież (24.12.2026, pomysł z Podwodnej twierdzy w Fasolce). Wieże z altany z „Dalekim wzrokiem”: `TD_FARMIX`, `tdMixRes`, pole `only4`. |
 | `24f_niebo_mapa3.js` | mapa 3 „Wełniana Dolina” (widok 3/4, lawenda, owieczki i włóczka): trasa, układ ozdób (TP_M3), kręgi. |
@@ -83,6 +84,7 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | `28k_niebo_stwory.js` | rysunki stworów nieba (SKY_EN, wołane z tdEnemy w 26b po przesunięciu ctx do środka stwora; wszystkie patrzą w prawo) i znaki ich stanu: podmuch, spowolnienie, mgła, obłok myszki, grzmot. Dane stworów – TD_EN w 24. |
 | `28l_niebo_stwory2.js` | stwory z 24.12.2026 (dopisane do SKY_EN z 28k, POP_MAX i SKY_POP z 28z) |
 | `28p_niebo_laczenie_rys.js` | rysunki połączonych wież (SKY_TW: bur, tra, lod, cyk, swi, mlo, dal – dane w 24e), ozdoba 4. poziomu (skyMasterGlow, skyCrown), nowe efekty na mapie (SKY_RING, woła tdDrawShots w 26c) i ikonka „Połącz” (uiMixIco). |
+| `28za_niebo_zywioly_rys.js` | rysunki żywiołów: znaczki `zyIko`, strzałki `zyStrzalka`, znaki na stworze `zyStwor`, pierścień pod wieżą `zyPierscien`, kolory w menu budowy `zyMenu`, baner, okienko „Żywioły”; wieże SKY_TW: pie, mie, gej; efekty iskra, zion, para. Ładuje się po 28p |
 | `28z_niebo_znikanie.js` | jak znika pokonany stwór (rings k: "pop", dodaje tdHit w 25, rysuje tdDrawShots w 26c). |
 
 ## Kraina Wiatru – ekran wyboru map i ramka

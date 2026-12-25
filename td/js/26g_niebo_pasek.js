@@ -243,6 +243,7 @@ function tdWaveBtn(x, y, w, h) {
   ctx.fillStyle = c2;
   ctx.font = TDF(700, 10);
   ctx.fillText(build ? "kto nadchodzi?" : TD.mode === "wave" ? `wrogów: ${TD.enemies.length + TD.queue.length}` : "koniec", x + 48, y + 28.5);
+  zyPrzyFali(x + w - 13, y + 27); // żywioł fali (28za)
   if (!build) return;
   const th = TD.preview.th,
     boss = TD.preview.list.some(([t]) => TD_EN[t].boss);
