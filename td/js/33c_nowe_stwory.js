@@ -413,46 +413,7 @@ Object.assign(SKY_EN, {
     skyEnPuff(-3.4, -1.6, 5.4, "#A493EA", "#6A5BC4"); // obłoczek u nasady skrzydła
     lapa(-13 + sw, 10.4, "#5648AE", "#4A3E9C", 6.8);
     lapa(10 - sw, 11.4, "#5648AE", "#4A3E9C", 5.4);
-    // rogi odchylone do tyłu, a przed nimi księżyc
-    for (const [x, y, c] of [
-      [21, -25, "#C9A66B"],
-      [12, -23, "#FFE3A3"],
-    ])
-      nsPath(c, () => (ctx.moveTo(x - 3, y + 1), ctx.quadraticCurveTo(x - 3.4, y - 7, x - 10, y - 14), ctx.quadraticCurveTo(x + 1, y - 11.4, x + 3, y - 1)));
-    if (ready) ((ctx.fillStyle = `rgba(255,240,170,${0.55 * ready})`), circ(25, -37, 13));
-    ctx.fillStyle = f ? zar : "#FFF1B8";
-    circ(25, -37, 5.6);
-    skyEl("#FFFFFF", 23.4, -38.8, 2, 1.3, -0.5);
-    // głowa: okrągła, z długim miękkim pyskiem
-    skyEl("#2C2464", 20, -16.4, 12, 10.6);
-    skyEl("#2C2464", 31, -11.6, 9, 6.4, 0.12);
-    skyEl("#5648AE", 20, -18, 11.6, 10.2);
-    skyEl("#5648AE", 31, -13, 8.7, 6, 0.12);
-    skyEl("#8270DA", 17, -23.6, 6.4, 2.8, -0.35);
-    skyEl("#DCD3FF", 32, -9.8, 6.6, 2.8, 0.1);
-    skyEl("#2C2464", 36.4, -15.4, 1.3, 0.9);
-    // uszy z obłoczka
-    skyEnPuff(9.4, -20, 6, "#A493EA", "#6A5BC4");
-    // oko: duże, z powieką; w 3. etapie pełne blasku
-    ctx.fillStyle = f === 2 ? "#FFD3E4" : "#F3F0FF";
-    ell(23, -18.4, 4.6, 5);
-    ctx.fillStyle = zar;
-    circ(24.2, -18, 3.4);
-    skyEnEye(24.8, -18, 2.3);
-    ctx.fillStyle = "#3A2F78";
-    ctx.beginPath();
-    ctx.ellipse(23, -20.6, 5.4, 3, 0.22 + 0.1 * f, Math.PI, 0);
-    ctx.fill();
-    skyEl("#FF9CC0", 17.4, -12.6, 2.9, 1.7);
-    // uśmiech z jednym kłem
-    ctx.strokeStyle = "#231C52";
-    ctx.lineWidth = 1.5;
-    ctx.lineCap = "round";
-    ctx.beginPath();
-    ctx.moveTo(38, -10.6);
-    ctx.quadraticCurveTo(31, -6.4, 24, -9.6);
-    ctx.stroke();
-    skyEnPoly("#FFFFFF", [32.4, -8.4, 35.2, -9.2, 34, -5.2]);
+    SMO_GLOWY[SMO_G](t, f, zar, ready);
     // gwiazdy na boku
     ctx.fillStyle = "#FFE9A3";
     for (const [x, y, r] of [
@@ -463,6 +424,124 @@ Object.assign(SKY_EN, {
       tdStar(x, y, r * (CALM ? 1 : 0.85 + 0.25 * Math.sin(3 * t + x)));
   },
 });
+// Głowa Nocnego Smoka – trzy wersje do wyboru użytkowniczki; po wyborze zostawić jedną. t – czas, f – etap (0–2), zar – barwa blasku, ready – ładowanie grzmotu
+let SMO_G = "przod";
+const smoKsiezyc = (x, y, r, f, zar, ready) => {
+  if (ready) ((ctx.fillStyle = `rgba(255,240,170,${0.55 * ready})`), circ(x, y, r * 2.3));
+  ctx.fillStyle = f ? zar : "#FFF1B8";
+  circ(x, y, r);
+  skyEl("#FFFFFF", x - 0.3 * r, y - 0.35 * r, r * 0.34, r * 0.22, -0.5);
+};
+// róg: x, y – nasada, m – w którą stronę się wygina (-1 w lewo), k – wielkość
+const smoRog = (x, y, m, k, c) => {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(m * k, k);
+  nsPath(c, () => {
+    ctx.moveTo(-3.6, 2);
+    ctx.quadraticCurveTo(4, -4, 3.4, -14);
+    ctx.quadraticCurveTo(12, -6, 4, 3);
+  });
+  ctx.restore();
+};
+// oko jak u innych stworów: duże, ciemne, z blaskiem; od 2. etapu z barwną obwódką, w 3. zmrużone
+const smoOko = (x, y, r, f, zar, m) => {
+  if (f) ((ctx.fillStyle = zar), ell(x, y, r * 1.22, r * 1.32));
+  ctx.fillStyle = "#1E1746";
+  ell(x, y, r, r * 1.12);
+  ctx.fillStyle = f ? zar : "#6FC8F2";
+  ell(x, y + r * 0.5, r * 0.62, r * 0.42);
+  ctx.fillStyle = "#FFFFFF";
+  circ(x + r * 0.32, y - r * 0.42, r * 0.36);
+  circ(x - r * 0.38, y + r * 0.28, r * 0.17);
+  // powieka: lekko groźna, w kolorze głowy
+  ctx.save();
+  ctx.translate(x, y - r * 1.05);
+  ctx.rotate(m * (0.24 + 0.09 * f));
+  ctx.fillStyle = "#3A2F78";
+  rr(-r * 1.25, -r * 0.42, r * 2.5, r * 0.72, r * 0.36);
+  ctx.fill();
+  ctx.restore();
+};
+const smoUsmiech = (P, kly) => {
+  ctx.strokeStyle = "#231C52";
+  ctx.lineWidth = 1.5;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(P[0], P[1]);
+  ctx.quadraticCurveTo(P[2], P[3], P[4], P[5]);
+  ctx.stroke();
+  for (const [x, y] of kly) skyEnPoly("#FFFFFF", [x - 1.4, y, x + 1.4, y, x, y + 3.2]);
+};
+const smoProfil = (c, dy) =>
+  nsPath(c, () => {
+    ctx.moveTo(6, -19 + dy);
+    ctx.bezierCurveTo(6, -29 + dy, 14, -33 + dy, 21, -32.4 + dy);
+    ctx.bezierCurveTo(29, -31.6 + dy, 32, -26 + dy, 33, -21.6 + dy);
+    ctx.bezierCurveTo(40, -21 + dy, 42, -16 + dy, 41, -12 + dy);
+    ctx.bezierCurveTo(39.6, -6 + dy, 31, -5 + dy, 23, -6 + dy);
+    ctx.bezierCurveTo(12, -6.4 + dy, 6, -11 + dy, 6, -19 + dy);
+  });
+const smoBokiem = (f, zar) => {
+  smoProfil("#2C2464", 1.5);
+  smoProfil("#5648AE", 0);
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(20, -12.4, 30, 10);
+  ctx.clip();
+  skyEl("#DCD3FF", 32.4, -10.6, 8, 4.4, -0.08);
+  ctx.restore();
+  skyEl("#8270DA", 16, -28, 6.4, 2.6, -0.4);
+  skyEl("#2C2464", 37.6, -17.4, 1.3, 1);
+  smoOko(25.6, -19.6, 4.9, f, zar, 1);
+  skyEl("#FF9CC0", 18.4, -11.8, 3.2, 1.9);
+  smoUsmiech([39, -12.4, 33, -8.4, 25.6, -11.6], [[35.4, -10.8]]);
+};
+const SMO_GLOWY = {
+  // przodem: okrągła buzia, dwoje oczu, księżyc między rogami
+  przod(t, f, zar, ready) {
+    smoRog(11.6, -29, -1, 1.05, "#FFE3A3");
+    smoRog(30.4, -29, 1, 1.05, "#FFE3A3");
+    smoKsiezyc(21, -39, 5.4, f, zar, ready);
+    skyEl("#2C2464", 21, -17.4, 16, 13.8);
+    skyEl("#5648AE", 21, -19, 15.8, 13.4);
+    skyEl("#8270DA", 14, -28, 5.6, 2.2, -0.4);
+    for (const x of [6, 36]) skyEnPuff(x, -19.4, 5.6, "#A493EA", "#6A5BC4");
+    skyEl("#DCD3FF", 22, -11.4, 9.4, 6);
+    for (const x of [19.4, 24.8]) skyEl("#2C2464", x, -14.4, 1.1, 0.8);
+    smoOko(14.4, -20, 4.3, f, zar, 1);
+    smoOko(29, -20, 4.3, f, zar, -1);
+    for (const x of [10.6, 33]) skyEl("#FF9CC0", x, -13, 2.7, 1.6);
+    smoUsmiech(
+      [16.6, -11.2, 22, -6.8, 27.6, -11.2],
+      [
+        [19, -9.6],
+        [25.2, -9.6],
+      ],
+    );
+  },
+  // bokiem: krótki, zaokrąglony pyszczek i jedno duże oko
+  bok(t, f, zar, ready) {
+    smoRog(20, -30, -1, 1, "#C9A66B");
+    smoRog(12, -28, -1, 1, "#FFE3A3");
+    smoKsiezyc(29, -40, 5.6, f, zar, ready);
+    smoBokiem(f, zar);
+    skyEnPuff(8.4, -20, 5.8, "#A493EA", "#6A5BC4");
+  },
+  // bokiem z grzywą z obłoczków od czoła po kark
+  grzywa(t, f, zar, ready) {
+    smoRog(25, -31, 1, 0.9, "#FFE3A3");
+    smoKsiezyc(35, -42, 5.4, f, zar, ready);
+    for (const [x, y, r] of [
+      [3.4, -9.6, 6.6],
+      [1.6, -19, 6.4],
+      [6, -27.4, 6.8],
+    ])
+      skyEnPuff(x, y, r, "#A493EA", "#6A5BC4");
+    smoBokiem(f, zar);
+    skyEnPuff(15, -32, 6.4, "#A493EA", "#6A5BC4");
+  },
+};
 Object.assign(TD_TOP_EN, { kom: 1.25, zol: 1.2, cma: 1.2, zuk: 1.25, smo: 1.35 });
 Object.assign(POP_MAX, { kom: 0.6, zol: 0.8, cma: 0.7, zuk: 0.7, smo: 2 });
 // odłamki rozlatujące się w koło
