@@ -7,7 +7,9 @@ module.exports = OPT=>{ window.OPT=OPT;
    window.cov=(p,r,R)=>{let s=0;for(let d=0;d<r.len;d+=3){const e={t:'lat',route:r,d,seg:0};tdPosAt(e);if(Math.hypot(e.x-p.x,e.y-p.y+12)<=R)s+=3/(({"+":1.6,"-":.6,b:2,s:.85})[e.k]||1);}return s};
    if(OPT.kubX!==undefined)window.tdKubD=(L,r)=>{for(let i=1;i<r.pts.length;i++){const a=r.pts[i-1],b=r.pts[i];if(Math.abs(a.y-304)<3&&Math.abs(b.y-304)<3&&a.x<=OPT.kubX&&b.x>=OPT.kubX)return a.d+OPT.kubX-a.x;}return null};
    const PLAN={ // kolejka typów wg numeru wieży
-     gk:i=>['kry','grom'][i%2], g:()=>'grom', k:()=>'kry',
+     gk:i=>['kry','grom'][i%2], g:()=>'grom', k:()=>'kry', o:()=>'pie',
+     roz:i=>['kry','pie','grom','wia','pie','kry','alt','grom','pod','pie','kry'][i%11], // różnorodna obrona ze wszystkich żywiołów
+     mad:i=>{const z=zyFala(TD.L,TD.wave+1)[0]||zyFala(TD.L,TD.wave+2)[0];const n=TD.towers.length;if(n%5===3)return 'wia';if(n%5===4)return 'alt';return ({ogien:'kry',woda:'grom',ziemia:'grom',lod:'pie'})[z]||['kry','pie','grom'][i%3];}, // patrzy na zapowiedź
      mix:i=>['kry','grom','wia','grom','kry','alt','grom','pod','kry','grom','kry'][i%11],
      sup:i=>['kry','wia','grom','alt','kry','pod','grom','wia','kry','grom','pod'][i%11] };
    window.run=(o)=>{ // o: lv, plan, sw, skill 0..2, seed, mod

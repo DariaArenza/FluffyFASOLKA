@@ -10,6 +10,8 @@ function tdTowerStats(k, lv, sen, rk) {
       wia: () =>
         `Spowalnia wszystkie stwory w zasięgu ${v("rng")} o ${pc(v("slow"))}%, jeszcze ${tdNum(tdWiaLast())} s po wyjściu z zasięgu` +
         (v("weak") ? ` · +${Math.round(100 * v("weak"))}% obrażeń od wszystkich wież` : ""),
+      pie: () =>
+        `Obrażenia ${v("dmg")} co ${tdNum(v("rate"))} s i ogień: ${v("ogp")} na sekundę przez ${tdNum(v("ogs"))} s, omija pancerz` + (v("skok") ? ` · iskry na ${v("skok")} stwory obok` : "") + ` · zasięg ${v("rng")}`,
       alt: () =>
         `Wieże ${v("rng") >= TD_ALL ? "na całej mapie" : "w zasięgu " + v("rng")} mają o ${Math.round(100 * v("haste"))}% krótszą przerwę między strzałami, a Wiatraczek o tyle mocniej spowalnia` +
         (v("amp") ? ` · +${Math.round(100 * v("amp"))}% obrażeń` : "") +
@@ -25,6 +27,7 @@ function tdTowerStats(k, lv, sen, rk) {
     `Obrażenia ${v("dmg")} co ${tdNum(v("rate"))} s` +
     (t.area ? ` w kręgu ${v("area")}` + (k === "lod" ? ` (stwory obok ${Math.round(100 * TD_LOD_NEAR)}%)` : "") : k === "tra" || k === "cyk" ? " wszystkim w zasięgu" : "") +
     (t.chain ? ` · piorun na ${v("chain") - 1} stwory obok (${Math.round(100 * TD_BUR_ARC)}% obrażeń)` : "") +
+    (t.ogp ? ` · podpala: ${v("ogp")} na sekundę przez ${tdNum(v("ogs"))} s, omija pancerz` : "") +
     (t.slow ? ` · spowalnia o ${pc(v("slow"))}%` : "") +
     (t.stop ? ` · zatrzymuje na ${tdNum(v("stop"))} s (bossa spowalnia o ${pc(TD_STOP_BOSS)}%)` : "") +
     (t.kb ? ` · cofa o ${v("kb")} (ciężkie o ${Math.round(v("kb") * v("heavy"))}, bossa spowalnia o ${pc(v("hslow"))}%)` : "") +
@@ -37,18 +40,20 @@ function tdTowerStats(k, lv, sen, rk) {
 // Pozycje n przycisków na łuku nad (albo pod, przy górnej krawędzi) kręgiem; cały łuk przesuwa się, żeby zmieścić się na ekranie
 function tdArc(x, y, n) {
   const V = tdView(), // widoczny wycinek mapy (kamera)
-    flip = y - V.y0 < (n > 4 ? 143 : 110) ? -1 : 1,
-    // menu budowy (5 wież): jeden szeroki łuk, żeby wieże i ceny nie zachodziły na siebie
-    rad = n > 4 ? 70 : n > 3 ? 68 : 46,
-    angles = { 1: [-90], 2: [-125, -55], 3: [-150, -90, -30], 4: [-172, -117, -63, -8], 5: [-180, -135, -90, -45, 0] }[n];
-  const pos = angles.map((deg) => {
-    const a = (deg * Math.PI) / 180;
-    return [x + rad * Math.cos(a), Math.max(V.y0 + 40, Math.min(V.y1 - 64, y - 10 + rad * Math.sin(a) * flip))];
-  });
+    flip = y - V.y0 < (n > 5 ? 155 : n > 4 ? 143 : 110) ? -1 : 1,
+    // menu budowy (6 wież): jeden szeroki łuk, żeby wieże i ceny nie zachodziły na siebie
+    rad = n > 5 ? 82 : n > 4 ? 70 : n > 3 ? 68 : 46,
+    angles = { 1: [-90], 2: [-125, -55], 3: [-150, -90, -30], 4: [-172, -117, -63, -8], 5: [-180, -135, -90, -45, 0], 6: [-180, -144, -108, -72, -36, 0] }[n];
+  const ys = angles.map((deg) => y - 10 + rad * Math.sin((deg * Math.PI) / 180) * flip),
+    // cały łuk przesuwa się też w pionie, żeby kolory żywiołów pasowały do przycisków
+    dy = Math.max(0, V.y0 + 40 - Math.min(...ys)) - Math.max(0, Math.max(...ys) - V.y1 + 64),
+    pos = angles.map((deg, i) => [x + rad * Math.cos((deg * Math.PI) / 180), Math.max(V.y0 + 40, Math.min(V.y1 - 64, ys[i] + dy))]);
   const lo = Math.min(...pos.map((p) => p[0])),
     hi = Math.max(...pos.map((p) => p[0])),
     shift = lo < V.x0 + 22 ? V.x0 + 22 - lo : hi > V.x1 - 22 ? V.x1 - 22 - hi : 0;
-  return pos.map(([px, py]) => [px + shift, py]);
+  const out = pos.map(([px, py]) => [px + shift, py]);
+  out.luk = [x + shift, y - 10 + dy, rad, angles, flip]; // do kolorów pod przyciskami (zyMenu, 28za)
+  return out;
 }
 let TD_LASTK = "kry"; // ostatnio budowana wieża
 // Otwiera menu: kind = pad / tower / swap. Menu z jedną akcją ma ukrytą opcję wybraną od razu.
@@ -57,6 +62,7 @@ function tdOpen(kind, x, y, ref, quiet) {
   const m = { kind, x, y, ref, opts: [], pick: -1, info: ["", ""], sen: (kind === "pad" || kind === "tower") && tdSen(x, y) };
   if (kind === "pad") {
     const pos = tdArc(x, y, TD_TORD.length);
+    m.luk = pos.luk;
     m.opts = TD_TORD.map((id, i) => {
       const t = TD_TOWERS[id];
       return {
@@ -232,6 +238,7 @@ function tdKey(e) {
   const k = e.code;
   if (TD_DRZW.open) return void (/^(Escape|KeyP|Enter|Space)$/.test(k) && (e.preventDefault(), tdDrzClose())); // Ulepszenia (33d)
   if (TD_RULES.open) return void (e.preventDefault(), tdRulesKey(k)); // Poradnik (28i)
+  if (TD_ZYW.open) return void (/^(Escape|KeyP|Enter|Space)$/.test(k) && (e.preventDefault(), zyZamknij())); // 24j
   if (TD_UCZW.open) return void (/^(Escape|KeyP|Enter|Space)$/.test(k) && (e.preventDefault(), uczZamknij())); // 36
   if (TD_OBRW.open) return void (/^(Escape|KeyP|Enter|Space)$/.test(k) && (e.preventDefault(), prZamknij())); // 37
   if (TD_ALBUM.open) return void (/^(Escape|KeyP|Enter|Space)$/.test(k) && (e.preventDefault(), tdAlbumClose())); // nowości (29e)

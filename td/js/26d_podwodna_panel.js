@@ -74,6 +74,9 @@ const TD_CHIP = {
   stop: ["zatrzymuje na", "#FFE9DC"],
   near: ["cofa też obok", "#FFE9DC"],
   pierce: ["przebija pancerz", "#E4E6FA"],
+  ogp: ["obrażeń od ognia", "#FFE9DC"],
+  ogs: ["płonie przez", "#FFE9DC"],
+  skok: ["podpala obok", "#FFE3EA"],
 };
 // Sama wartość, bez słów, które są już w podpisie
 const tdChipVal = (c) => (/^(heavy|near|pierce)$/.test(c.id) ? "tak" : c.v.replace(/^(wieże|przerwa|zasięg|krąg|ciężkie) | cele$/g, ""));
@@ -205,7 +208,8 @@ function tdInfoPanel(m, opt) {
   const skillL = skill ? tdWrap("⭐ " + skill, cw - 12) : [],
     bodyH = body.length ? body.length * 13 + body.filter((b) => b.gap).length * 4 + 4 : 0,
     lvH = tower ? 20 : 0, // rząd z poziomem
-    h0 = 24 + lvH + rows.length * 34 + bodyH + (skill ? skillL.length * 12 + 10 : 0) + senH + prPasekH(prem) + (act ? 36 : 0) + 7,
+    zyP = tower && !info.up ? zyPasekTxt(info.k) : null, // „Na falę ognia: bije ×1,5” (28za)
+    h0 = 24 + lvH + (zyP ? 21 : 0) + rows.length * 34 + bodyH + (skill ? skillL.length * 12 + 10 : 0) + senH + prPasekH(prem) + (act ? 36 : 0) + 7,
     lacz = tower && !m.more && !info.up && !act && m.kind === "tower" ? tdMergeCzemu(m.ref) : null, // czemu nie da się połączyć (24e)
     laczO = !!lacz && lacz.l.length > 0 && h0 + 88 <= VH - 60, // obrazki pasujących wież, gdy jest miejsce
     laczH = lacz ? (laczO ? 88 : 38) : 0,
@@ -272,6 +276,7 @@ function tdInfoPanel(m, opt) {
   }
   // ikonki statystyk
   let cy = y + 25 + lvH;
+  if (zyP) (zyPasek(zyP, x0, cy - 1, cw), (cy += 21));
   for (const row of rows) {
     const tw = (cw - 8) / 3;
     row.forEach(([c, prev], i) => tdChipDraw(x0 + i * (tw + 4), cy, tw, c, prev));

@@ -146,6 +146,12 @@ function tdTowerRows(k) {
     );
   }
   if (t.multi) out.push(row("Celów naraz", (i) => t.multi[i] || 1));
+  if (t.ogp)
+    out.push(
+      row("Ogień na sekundę", (i) => t.ogp[i]),
+      row("Płonie przez", (i) => tdNum(t.ogs[i]) + " s"),
+    );
+  if (t.skok) out.push(row("Podpala też obok", (i) => t.skok[i] || "–"));
   if (k === "bur") out.push(row("…w bossa (×" + tdNum(TD_KRY_BOSS) + ")", (i) => dps(i, TD_KRY_BOSS)));
   if (k === "kry")
     out.push(
@@ -208,7 +214,7 @@ function tdDataCalc() {
     ar = TD_EN.kpt.armor;
   return [
     ["🛡", `Pancerz: od każdego trafienia odejmij pancerz, ale zostaje co najmniej ${Math.round(100 * TD_ARM_MIN)}% ciosu. Kryształowa ${ex} − pancerz ${ar} = ${tdNum(tdArmDmg("kpt", ex))}.`],
-    ["=", "Kolejność: obrażenia → premia altany, kart i ulepszeń → odporność na znaną wieżę → minus pancerz → premia wiatraczka → mgła."],
+    ["=", "Kolejność: obrażenia → premia altany, kart i ulepszeń → żywioł i odporność na znaną wieżę → minus pancerz → premia wiatraczka → mgła."],
     ["◎", "Zasięg i szybkość mają tę samą miarę: stwór o szybkości 30 przechodzi 60 w 2 s."],
     ["🐌", "Spowolnienia się nie sumują, działa najsilniejsze. Dwie altany też nie, chyba że masz ulepszenie „Razem raźniej”. Daleka latarnia nie dodaje się nigdy."],
     [">>>", "Droga: wiatr ×1,6 szybkości, wodospad ×2, gęsta chmura ×0,6 (dopóki jej nie rozwiejesz)."],
@@ -329,6 +335,9 @@ const TD_TILE = {
   "Obrażenia na sekundę": ["💥", "obrażeń na s", "#FFE3EA"],
   "Celów naraz": ["➶", "celów naraz", "#E4E6FA"],
   "Przebija pancerz": ["🛡", "przebija pancerz", "#E4E6FA"],
+  "Ogień na sekundę": ["🔥", "ogień na s", "#FFE9DC"],
+  "Płonie przez": ["⌛", "płonie przez", "#FFE9DC"],
+  "Podpala też obok": ["✦", "podpala obok", "#FFE3EA"],
   "Trafia stworów": ["⚡", "trafia stworów", "#E4E6FA"],
   "…na sekundę w grupę": ["💥", "na s w grupę", "#FFE9DC"],
   "Przeskakuje najdalej o": ["↷", "przeskok do", "#E4E6FA"],

@@ -86,6 +86,11 @@ function tdDrawShots() {
     // kryształek Kryształowej wieży
     ctx.save();
     ctx.translate(s.x, s.y);
+    if (s.k === "zar") {
+      skyZar(s); // Piecyk (28za)
+      ctx.restore();
+      continue;
+    }
     ctx.rotate(8 * T);
     if (s.big) ctx.scale(1.7, 1.7);
     ctx.fillStyle = TDC.crysL;
@@ -167,6 +172,7 @@ function tdDynamic(f) {
   oblRysPod(); // krąg celowania myszki (34d)
   tdDrawMore(); // mgiełka ślimaka, nasionka, nitka iskierek (28l)
   tdRoutePreview(); // kropki trasy w przerwie (28g)
+  for (const w of TD.towers) zyPierscien(w); // kolor żywiołu pod wieżą (28za)
   // wieże, stworzenia i myszka – od tyłu do przodu
   const all = [...TD.towers.map((w) => ({ y: w.y, draw: () => tdTowerMap(w) })), ...TD.enemies.map((e) => ({ y: e.y + 0.5, draw: () => tdEnemyMap(e) })), { y: L.mouse[1] + 0.2, draw: tdGuard }];
   if (TD.vd) all.push({ y: TD.vd.y + 16.3, draw: tdVendDiver }); // borsuk-nurek (56)
@@ -191,6 +197,7 @@ function tdDynamic(f) {
 function tdMenuDraw(f) {
   const m = TD.menu;
   if (!m) return;
+  zyMenu(f, m); // kolory żywiołów pod przyciskami (28za)
   m.kind === "pad" && tdDiver(f, m); // wiewiórka-nurek pośrodku łuku z wieżami (26d)
   m.opts.forEach((o, i) => {
     o.ok = o.okf ? o.okf() : true;
@@ -226,6 +233,7 @@ function tdMenuDraw(f) {
     }
     ctx.restore();
     ctx.globalAlpha = 1;
+    if (m.kind === "pad" && TD_TOWERS[o.id]) zyPrzycisk(o.id, x, y);
     if (o.cost) {
       ctx.font = TDF(800, 10);
       ctx.textAlign = "center";
@@ -333,11 +341,13 @@ function drawTD() {
   tdCoinFx(f); // monetki lecące do licznika (28g)
   tdVendUI(); // dymek i przycisk „Dobij targu” (56)
   tdBossRibbon();
+  zyBaner(); // „idzie fala ognia” (28za)
   tdMenuDraw(f);
   if (TD.mode === "win" || TD.mode === "lose") tdDrawEnd();
   kartDraw(); // wybór karty (34b)
   kartTwojeDraw();
   uczOknoDraw(); // „Stwory się uczą” (36)
+  zyOknoDraw(); // „Żywioły” (28za)
   prOknoDraw(); // „Obrażenia wież” (37)
   tdPauseDraw(); // okienko Menu (29d)
   tdRulesDraw(); // Poradnik nad wszystkim (28i)

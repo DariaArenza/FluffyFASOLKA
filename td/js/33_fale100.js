@@ -220,6 +220,7 @@ function tdTarHit(e, dmg) {
 const TD_RKM = 3;
 const TD_RK = {
   dmg: [1, 1.7, 2.7, 4.2],
+  ogp: [1, 1.7, 2.7, 4.2],
   rate: [1, 0.94, 0.88, 0.82],
   rng: [1, 1.04, 1.08, 1.12],
   slow: [1, 0.94, 0.88, 0.82],
@@ -244,7 +245,7 @@ function tdLvV(k, key, lv, rk) {
   if (key === "rate" && k === "wia") return v;
   if (TD_RK[key]) v = v >= TD_ALL ? v : v * TD_RK[key][rk];
   else if (TD_RKP[key]) v += TD_RKP[key] * rk;
-  return key === "dmg" || key === "rng" || key === "area" || key === "kb" ? Math.round(v) : Math.round(v * 100) / 100;
+  return key === "dmg" || key === "ogp" || key === "rng" || key === "area" || key === "kb" ? Math.round(v) : Math.round(v * 100) / 100;
 }
 const tdRkN = (w) => Math.min(3, w.lv) + 1 + (w.rk || 0); // poziom do pokazania: 1–7
 function tdRkUp(w) {

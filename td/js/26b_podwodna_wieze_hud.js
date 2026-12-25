@@ -114,6 +114,7 @@ function tdEnemy(e) {
     ctx.fillStyle = `rgba(255,255,255,${3 * e.hit})`;
     circ(x, y, r);
   }
+  if (!icon) zyStwor(e, x, y, r); // żywioł, płomienie (28za)
   if (!icon) uczZnak(e, x, y, r); // odporny na tę wieżę (36)
   // pasek zdrowia: zwykły stwór pokazuje go tylko chwilę po trafieniu (w stadzie paski się zlewały), boss – cały czas
   if (e.hp !== e.hpS) ((e.hpS = e.hp), (e.hpT = T));

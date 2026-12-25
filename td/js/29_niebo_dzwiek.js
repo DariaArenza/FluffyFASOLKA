@@ -247,7 +247,7 @@ function noiseHit(t, d, f, v, bus, f2, atk) {
 
 // ---------- odgłosy ----------
 // Najkrótsza przerwa między takimi samymi odgłosami (s) – przy x4 i wielu wieżach nie robi się hałas
-const SFX_GAP = { kr: 0.1, st: 0.14, pod: 0.16, wia: 2.6, gust: 0.5, mist: 0.4, ray: 0.12, umb: 0.12, slam: 0.2, ice: 0.15, seed: 1, x_pus: 0.12, tarcza: 0.6, lecz: 0.6 },
+const SFX_GAP = { kr: 0.1, st: 0.14, pod: 0.16, pie: 0.18, para: 0.2, wia: 2.6, gust: 0.5, mist: 0.4, ray: 0.12, umb: 0.12, slam: 0.2, ice: 0.15, seed: 1, x_pus: 0.12, tarcza: 0.6, lecz: 0.6 },
   sfxLast = {};
 let sfxHeat = 0, // ile odgłosów zagrało przed chwilą: im więcej, tym każdy cichszy
   sfxHeatT = 0;
@@ -283,6 +283,10 @@ const SFX = {
   pod: (n, z) => (z(0.34, 500, 0.075, 1900, 0, 0.07), n(210, 0.26, 0.03, "sine", 330, 0, 0.05)),
   // Wiatraczek: co jakiś czas cichy szum skrzydełek
   wia: (n, z) => [0, 0.17, 0.34].forEach((a, i) => z(0.2, 900, 0.02 - 0.004 * i, 1500, a, 0.08)),
+  // Piecyk: miękkie „puf” z komina i trzask iskier
+  pie: (n, z) => (z(0.2, 620, 0.06, 240, 0, 0.02), z(0.03, 4200, 0.02, 2600, 0.07), z(0.03, 3600, 0.016, 2200, 0.14)),
+  // Gejzer: bulgot i syk pary
+  para: (n, z) => (n(190, 0.12, 0.05, "sine", 340), z(0.45, 2600, 0.035, 5200, 0.05, 0.05)),
   // Altana (tylko przy budowie): dzwoneczki na wietrze
   alt: (n) => [0, 0.09, 0.2, 0.28].forEach((a) => n(musTone(2), 0.6, 0.018, "sine", 0, a)),
   // --- pokonane stwory (każdy znika po swojemu, jak w 28z) ---

@@ -262,7 +262,8 @@ function tdUpdShots(dt) {
       tdHit(e, s.dmg, !!s.pc, false, s.src);
       if (s.arc) tdArcHit(s, e);
       tdMocRyk(s, e);
-      tdFx(e.x, e.y, TDC.crysL, 4);
+      if (s.k === "zar") pieTraf(e, s.src); // Piecyk podpala (24j)
+      tdFx(e.x, e.y, s.k === "zar" ? "#FF9A4D" : TDC.crysL, 4);
       continue;
     }
     s.x += (dx / dist) * s.sp * dt;
@@ -285,6 +286,7 @@ function tdSim(dt) {
   }
   drzTick(dt);
   kartTick(dt); // karty (34b)
+  zyTick(dt); // ogień i kruszenie (24j)
   // „Grom z nieba”, „Huragan” (33d)
   buWiatrUpd(dt); // Burzowa przełęcz (32)
   tdUpdEnemies(dt);

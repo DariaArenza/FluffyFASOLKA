@@ -66,6 +66,7 @@ function tdFoeNew(type, mul) {
       welCd: def.weln ? def.weln[0] * 0.6 : 0,
       off: tdRodz(type) === "lat" ? (Math.random() - 0.5) * 10 : 0, // stado nie leci gęsiego
     };
+  zyDaj(e); // żywioł fali (24j)
   tdPosAt(e);
   return e;
 }
@@ -90,7 +91,7 @@ function tdHit(e, dmg, pierce, quiet, src) {
     return;
   }
   if (src && src.bD) dmg *= src.bD;
-  dmg *= kartTraf(e, src, dmg) * drzTraf(e, src) * uczTraf(e, src); // „Pierwszy błysk”, „Kruszenie” (33d), stwory znają tę wieżę (36)
+  dmg *= kartTraf(e, src, dmg) * drzTraf(e, src) * zyTraf(e, src, uczTraf(e, src)); // „Pierwszy błysk”, „Kruszenie” (33d), żywioł (24j), stwory znają tę wieżę (36)
   const def = TD_EN[e.t];
   // Meteorowy żuk: poniżej połowy zdrowia pancerz pęka, a żuk przyspiesza
   if (def.pek && !e.pek && e.hp < def.pek[0] * e.max) ((e.pek = 1), (e.sp *= def.pek[1]), tdFx(e.x, e.y, "#8C7BB8", 10));
@@ -171,6 +172,7 @@ const TD_KB_MAX = 160;
 // w – wieża, która cofa („Oszołomienie”, 33d)
 function tdKnock(e, d, w) {
   if (TD_EN[e.t].noKb || e.jmp > 0 || e.kbImm > 0 || (e.kbSum || 0) >= tdKbMax()) return;
+  if (w) d *= zyWiatrQ(w, e); // lód odporny na wiatr (24j)
   d = Math.min(d, tdKbMax() - (e.kbSum || 0), e.d);
   e.kbSum = (e.kbSum || 0) + d;
   e.d -= d;
