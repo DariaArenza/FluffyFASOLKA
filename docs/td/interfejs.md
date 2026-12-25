@@ -10,13 +10,13 @@ Stan na lbd-0.9.92. **Opis stanu, nie historia:** zmianę wpisz w miejsce stareg
 ## Zasady
 - Po każdej zmianie działania popraw **wszystkie opisy i liczby** (prośba użytkowniczki, 25.12.2026): Poradnik (28i, 29c, 29h), karty wież i stworów, okienka, ulepszenia.
 - **Interfejs nie zasłania mapy.** Okienka w grze są małe, dopasowane do treści, obok kręgu; nigdy na całą szerokość. Środek mapy wolny.
-- Jeden przycisk „Menu” w prawym górnym rogu, w nim wszystko: muzyka, dźwięki, Poradnik, podpowiedzi, „fale ruszają same”, Resetuj, wybór mapy, wyjście (z potwierdzeniem).
+- Jeden przycisk „Menu” w prawym górnym rogu, w nim wszystko: muzyka, dźwięki, wiatr i tło (trzy osobne suwaki), Poradnik, podpowiedzi, „fale ruszają same”, Resetuj, wybór mapy, wyjście (z potwierdzeniem).
 - **Jedno miejsce na informacje: Poradnik** (Jak grać – w nim strona „Obłok, wiatr i sprytne stwory”, Wieże, Stwory, Droga, Ulepszenia). Testerzy nie wiedzieli, gdzie szukać obrażeń, gdy były trzy osobne okna.
 - **Każda nowość** (stwór, odcinek drogi, zjawisko, mechanika) ma okienko: co to jest i „Co robić”. Na raz najwyżej trzy.
 - Każdą podpowiedź uzależniaj od `TD_TIPS` (gracz może je wyłączyć).
 - Liczby w tekstach bierz ze stałych (`tdPct`), żeby zgadzały się po zmianie balansu. Zmienione działanie odcinka: podbij `w` w `TD_DROGA`, okienko pokaże się jeszcze raz.
 - Strzałki stworów poza ekranem: najwyżej jedna na bok, z łączną liczbą, różowa przy bossie.
-- Menu budowy od razu pokazuje kartę ostatnio budowanej wieży z „Zbuduj”. Karta wieży: nazwa, „Poziom 3 z 4”, podpisane kafelki z ikonami, krótki opis.
+- Menu budowy od razu pokazuje kartę ostatnio budowanej wieży z „Zbuduj”. Karta wieży: nazwa, „Poziom 3 z 4”, podpisane kafelki z ikonami, krótki opis. Kartę (też przy budowie) można **przesuwać palcem** (prośba użytkowniczki; liliowy uchwyt u góry); zostaje na miejscu do zamknięcia, przy innej wieży wraca obok niej. Krótkie dotknięcie rozwija opis.
 - Napisy „+monety” blisko siebie sumują się w jeden.
 - Zapowiedź fali: korona = boss, gwiazdka = fala specjalna. Trudność mapy pokazują chmurki, żółte gwiazdki są tylko nagrodą.
 

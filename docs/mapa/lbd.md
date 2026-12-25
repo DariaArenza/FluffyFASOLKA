@@ -41,7 +41,7 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | `26a_podwodna_dekoracje.js` | nieruchoma część mapy (tdStatic), brama i baza (tdGate, tdBase), myszka przy bazie (tdGuard). |
 | `26b_podwodna_wieze_hud.js` | część 2: wieże (tdTower – podstawa, poziom, ogłuszenie; rysunki w 28h) i stwory (tdEnemy; rysunki w 28k). Stałe wspólne (TDUI, TDF, TDui, tdTf) są w 26_podwodna_wyglad.js Wieża: cień, poświata od altany, rysunek z 28h (SKY_TW), kropki poziomu albo koronka mistrza, ogłuszenie |
 | `26c_podwodna_hud.js` | część 3: zasięg wieży, pociski, przygaszone boki, pierwszy plan, prądy i bąbelki (tdDynamic), strzałki stworów poza ekranem (tdOffMarks), menu budowy, główna funkcja drawTD (przyciski i ikony – 26f, paski i zapowiedź fali – 26g, ekrany – 26e) |
-| `26d_podwodna_panel.js` | część 4: mała karta z opisem obok kręgu (tdInfoPanel, miejsce: tdPanelPos) |
+| `26d_podwodna_panel.js` | część 4: mała karta z opisem obok kręgu (tdInfoPanel, miejsce: tdPanelPos) Przesuwanie karty palcem: `KARTA`, `KARTA_P`, kartaPos, kartaHit/Start/Ruch/Pusc (dotyk w 99_start) |
 | `26e_podwodna_ekrany.js` | obrazek mapy na karcie (tdMini, tdLevelPic; karta – 31c) i ekran końca gry (tdDrawEnd, kafelki tdEndTiles). Woła je drawTD (26c). |
 | `26f_niebo_ui.js` | wspólny wygląd interfejsu – tabliczki (uiSlab), okrągły medalion z obwódką postępu (uiMedal: licznik fali, przycisk fali, obłok, portret bossa), okienka ze wstążką (uiWindow), przyciski (tdBtn), ikony (uiIco, tdIco). Wszystkie okienka i paski korzystają z tych funkcji – wygląd zmieniaj tutaj. |
 | `26g_niebo_pasek.js` | paski w grze (tdHUD) – licznik żyć, monet i energii, pasek bossa, licznik fali z zapowiedzią (tdWaveBtn, tdWavePreview), prędkość, przycisk fali i „fale ruszają same” (TD_AUTO). Jednorazowy dymek „Diamenty kupisz za monety!” – tdSwapTip (zapis lbd_en_tip). Wygląd tabliczek i przycisków – 26f, okienko Menu – 29d. |
@@ -97,7 +97,7 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 ## Dźwięk i przeloty
 | Plik | Co zawiera |
 |---|---|
-| `29_niebo_dzwiek.js` | silnik dźwięku (lbdAudio, noteAt, noiseHit) i odgłosy gry (tdSfx). Każda nuta i szum są liczone raz (`LBD_BUF`, lbdBuf) i odtwarzane; nie wracaj do generatorów na żywo, bo telefon trzeszczy. Pomiar: `node docs/narzedzia/lbd_dzwiek.js`. |
+| `29_niebo_dzwiek.js` | silnik dźwięku (lbdAudio, noteAt, noiseHit) i odgłosy gry (tdSfx). Trzy głośności: mus, sfx, amb (wiatr, tło i zjawiska; rozpoznaje je `SFX_AMB`). Każda nuta i szum są liczone raz (`LBD_BUF`, lbdBuf) i odtwarzane; nie wracaj do generatorów na żywo, bo telefon trzeszczy. Pomiar: `node docs/narzedzia/lbd_dzwiek.js`. |
 | `29b_niebo_muzyka.js` | podniebna muzyka z warstwami (menu, budowa, fala, boss) – melodie w LBD_SONGS, numer melodii ma mapa w polu „song” (bez pola gra nr 0, Wiatraczkowa karuzela – wybór użytkowniczki 23.12.2026), ekran wyboru map – LBD_MENU_SONG. |
 | `29g_niebo_przeloty.js` | mapy 3/4: od czasu do czasu coś przelatuje – cień chmury, klucz ptaków, chmurka przy brzegu. |
 

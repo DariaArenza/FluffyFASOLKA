@@ -125,6 +125,45 @@ function tdPanelPos(m, w, h) {
     right = VW - 8 - x1 >= x0 - 8;
   return [Math.max(8, Math.min(VW - 8 - w, right ? x1 : x0 - w)), clampY((Math.min(...Y) + Math.max(...Y)) / 2 - h / 2)];
 }
+// Karta przesunięta palcem (99_start): KARTA – gdzie stoi i czyja jest. Zostaje w tym miejscu, dopóki jest otwarta;
+// po zamknięciu albo przy innej wieży karta wraca na zwykłe miejsce. KARTA_P – palec, który ją ciągnie.
+const KARTA = { id: "", x: 0, y: 0, t: 0, w: 0, h: 0 },
+  KARTA_P = { id: null, moved: false };
+const kartaId = (m) => m.kind + m.x + "," + m.y;
+function kartaPos(m, w, h) {
+  const id = kartaId(m);
+  if (KARTA.id !== id || T - KARTA.t > 0.4) KARTA.id = "";
+  const p = KARTA.id ? [KARTA.x, KARTA.y] : tdPanelPos(m, w, h),
+    q = KARTA.id ? [Math.max(4, Math.min(VW - 4 - w, p[0])), Math.max(4, Math.min(VH - 8 - h, p[1]))] : p;
+  Object.assign(KARTA, { t: T, w, h, px: q[0], py: q[1] });
+  return q;
+}
+// Czy palec trafił w kartę (a nie w przycisk na niej)
+function kartaHit(x, y) {
+  if (!TD.menu) return null;
+  const b = [...TDui].reverse().find((q) => x >= q.x && x <= q.x + q.w && y >= q.y && y <= q.y + q.h);
+  return b && b.karta ? b : null;
+}
+function kartaStart(pid, x, y, b) {
+  Object.assign(KARTA_P, { id: pid, sx: x, sy: y, dx: x - KARTA.px, dy: y - KARTA.py, moved: false, m: TD.menu, fn: b.fn });
+}
+function kartaRuch(x, y) {
+  const P = KARTA_P;
+  if (TD.menu !== P.m) return;
+  if (!P.moved && Math.hypot(x - P.sx, y - P.sy) < 8) return;
+  P.moved = true;
+  Object.assign(KARTA, {
+    id: kartaId(P.m),
+    x: Math.max(4, Math.min(VW - 4 - KARTA.w, x - P.dx)),
+    y: Math.max(4, Math.min(VH - 8 - KARTA.h, y - P.dy)),
+  });
+}
+// Puszczenie bez przesunięcia to zwykłe dotknięcie: rozwija albo zwija opis
+function kartaPusc(cancel) {
+  const P = KARTA_P;
+  P.id = null;
+  if (!cancel && !P.moved && TD.menu === P.m) P.fn();
+}
 // Mała karta z opisem obok kręgu (23.12.2026, wcześniej pasek na całą szerokość zasłaniał mapę).
 // info: {t, x} albo dla wieży {t, k, lv, up, kills}
 function tdInfoPanel(m, opt) {
@@ -169,17 +208,21 @@ function tdInfoPanel(m, opt) {
     laczO = !!lacz && lacz.l.length > 0 && h0 + 88 <= VH - 60, // obrazki pasujących wież, gdy jest miejsce
     laczH = lacz ? (laczO ? 88 : 38) : 0,
     h = h0 + laczH,
-    [x, y] = tdPanelPos(m, w, h),
+    [x, y] = kartaPos(m, w, h),
     x0 = x + pad,
     ty = y + 18;
   // --- karta ---
   uiSlab(x, y, w, h, 14);
+  ctx.fillStyle = "#D3C6EE"; // uchwyt: kartę można przesunąć palcem
+  rr(x + w / 2 - 13, y + 3.5, 26, 3, 1.5);
+  ctx.fill();
   // dotknięcie karty rozwija / zwija opis wieży (przycisk akcji, dodany niżej, ma pierwszeństwo)
   TDui.push({
     x,
     y,
     w,
     h,
+    karta: 1,
     fn: () => {
       if (!tower) return;
       m.more = !m.more;

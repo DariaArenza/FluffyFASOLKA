@@ -1,5 +1,5 @@
 // 29d_niebo_menu.js — Little Bean Defense: przycisk „Menu” w prawym górnym rogu (tdMenuBtn) i okienko menu (tdPauseDraw).
-// W jednym miejscu: muzyka, dźwięki, fale ruszające same (26g), Poradnik (28i), „Resetuj” (ta sama mapa od 1. fali), wybór mapy i wyjście do Fasolki.
+// W jednym miejscu: muzyka, dźwięki, wiatr i tło mapy, fale ruszające same (26g), Poradnik (28i), „Resetuj” (ta sama mapa od 1. fali), wybór mapy i wyjście do Fasolki.
 // Otwarte zatrzymuje grę (updateTD w 25b) i przejmuje dotyk (zeruje TDui). Poradnik otwiera się nad nim, po zamknięciu wraca się do menu.
 // ask – co czeka na drugie dotknięcie („Na pewno?”), bo wyjście w trakcie mapy kasuje postęp.
 const TD_PAUSE = { open: false, ask: "" };
@@ -90,8 +90,9 @@ function tdVolMove(x) {
 function tdVolUp() {
   const k = VOL_DRAG.kind;
   // ściągnięty do zera: ikonka ma potem przywrócić głośność sprzed ściągania
-  if (k === "mus" ? musOff : sfxOff) ((LBD_VOL[k] = VOL_DRAG.v0), lbdVolApply(k, false));
+  if (lbdOff(k)) ((LBD_VOL[k] = VOL_DRAG.v0), lbdVolApply(k, false));
   if (k === "sfx") tdSfx("coin");
+  if (k === "amb") tdSfx("z0_podmuch");
   VOL_DRAG.kind = "";
 }
 function tdPauseDraw() {
@@ -99,7 +100,7 @@ function tdPauseDraw() {
   TDui = []; // pod okienkiem nic nie reaguje
   const inMap = !!TD.L,
     playing = inMap && (TD.mode === "build" || TD.mode === "wave"),
-    w = 356,
+    w = Math.min(VW - 16, 476),
     h = inMap ? 322 : 254,
     x = (VW - w) / 2,
     y = (VH - h) / 2 + 6,
@@ -115,13 +116,16 @@ function tdPauseDraw() {
     tdBtn(ix, cy, w - 32, 40, playing ? "Graj dalej" : "Zamknij menu", tdPauseClose, { primary: 1, ico: playing ? "play" : "close", fs: 16 });
     cy += 52;
   }
-  tdVolRow(ix, cy, half, "mus", "Muzyka", musOff);
-  tdVolRow(ix + half + 8, cy, half, "sfx", "Dźwięki", sfxOff);
+  const third = (w - 48) / 3;
+  [
+    ["mus", "Muzyka"],
+    ["sfx", "Dźwięki"],
+    ["amb", "Wiatr i tło"],
+  ].forEach(([k, l], i) => tdVolRow(ix + i * (third + 8), cy, third, k, l, lbdOff(k)));
   cy += 52;
   tdPauseSwitch(ix, cy, half, "bulb", ["Podpowiedzi", "w grze"], TD_TIPS, tdTipsSet);
   tdPauseSwitch(ix + half + 8, cy, half, "auto", ["Fale ruszają", `same po ${TD_AUTO_S} s`], TD_AUTO, tdAutoSet);
   cy += 48;
-  const third = (w - 48) / 3;
   tdBtn(ix, cy, w - 32, 34, "Poradnik i ulepszenia", tdRulesOpen, { violet: 1, ico: "book", fs: 14 });
   cy += 44;
   // wyjścia – na dole, w trakcie mapy z potwierdzeniem drugim dotknięciem

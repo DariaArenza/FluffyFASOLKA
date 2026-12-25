@@ -6,7 +6,7 @@ await p.addInitScript(()=>{window.requestAnimationFrame=()=>0;});
 await p.goto(process.argv[2]||'file://'+require('path').join(__dirname,'../../td/index.html'));
 const R=await p.evaluate(async()=>{const out=[];
  async function go(name,{sfx,mus=true,conv=true,D=10,song=2,boss}){
-  const sr=44100,C=new OfflineAudioContext(2,sr*D,sr);musOff=!mus;sfxOff=false;let on=0,ev=[],nodes=0;
+  const sr=44100,C=new OfflineAudioContext(2,sr*D,sr);musOff=!mus;sfxOff=ambOff=false;let on=0,ev=[],nodes=0;
   const count=(m)=>(...a)=>{const o=C[m](...a);nodes++;const s=o.start.bind(o),q=o.stop.bind(o);let t0;o.start=(t,...r)=>{t0=t||0;ev.push([t0,1]);if(m==='createBufferSource'&&o.buffer&&!o.loop)ev.push([t0+o.buffer.duration,-1]);s(t,...r)};o.stop=(t)=>{ev.push([t,-1]);q(t)};return o};
   AC=new Proxy(C,{get:(t,k)=>{if(k==='currentTime')return window.NOW||0;if(k==='state')return 'running';if(k==='createOscillator'||k==='createBufferSource')return count(k);if(k==='createConvolver'&&!conv)return ()=>C.createGain();const v=t[k];return typeof v==='function'?v.bind(t):v}});
   window.NOW=0;lbdAudioGraph();MUS.next=0;MUS.st=0;MUS.e=0;MUS.boss=false;MUS.song=song;MUS.mix=Object.assign({},MUS_MIX[2]);for(const k in sfxLast)delete sfxLast[k];sfxHeat=sfxHeatT=0;if(typeof sfxEnd!=='undefined')sfxEnd=[];

@@ -38,6 +38,7 @@ const TD_RULES_PAGES = [
       ["⬆", `Dotknij wieży, aby ją ulepszyć. Ma 4 poziomy, a ostatni kosztuje też ${TD_MASTER_EN}◆. Każdy poziom daje nową moc, a na 4. wybierasz jedną z dwóch.`],
       ["✕", "Sprzedaż oddaje 70% monet, a wieża postawiona w tej przerwie – wszystko. Budować i ulepszać możesz też w czasie fali."],
       ["=", `Łączenie: dwie sąsiednie wieże na tym samym poziomie zamienisz w jedną nową za ${TD_MERGE}◆. Co z czego powstaje, zobaczysz w zakładce „Wieże”.`],
+      ["✥", "Karta wieży zasłania mapę? Przesuń ją palcem. Krótkie dotknięcie karty pokazuje pełny opis."],
     ],
   },
   {
@@ -57,7 +58,7 @@ const TD_RULES_PAGES = [
       [(x, y) => tdIco("en", x, y - 4, 1), `Diamenty: +1 za każdą falę, najwyżej ${TD_EN_MAX}. Potrzebujesz ich od 4. poziomu wieży i na łączenie wież.`],
       ["+", `Diament kupisz też za monety: dotknij „+” przy liczniku u góry. Pierwszy kosztuje ${TD_SWAP} monet, każdy następny o ${TD_SWAP_UP} więcej.`],
       ["❤", "Życia widać w lewym górnym rogu. Same nie wracają, ale przywracają je niektóre karty nagród."],
-      ["☰", "„Menu” zatrzymuje grę. „Resetuj” zaczyna mapę od nowa i zabiera zebrane karty."],
+      ["☰", "„Menu” zatrzymuje grę. Głośność muzyki, dźwięków oraz wiatru ustawisz tam osobno. „Resetuj” zaczyna mapę od nowa i zabiera zebrane karty."],
     ],
   },
   {
