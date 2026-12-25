@@ -1,6 +1,6 @@
 # Little Bean Defense – mapy
 
-Stan na lbd-0.9.92. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Ozdoby: `ozdoby.md`, ruch i zjawiska: `animacje.md`, liczby: `balans.md`, dźwięk: `dzwiek.md`, ogólny wygląd: `docs/zasady_grafiki_map.md`.
+Stan na lbd-0.9.123. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Ozdoby: `ozdoby.md`, ruch i zjawiska: `animacje.md`, liczby: `balans.md`, dźwięk: `dzwiek.md`, ogólny wygląd: `docs/zasady_grafiki_map.md`.
 
 | | Wietrzna łąka | Ogród dmuchawców | Burzowa przełęcz | Wełniana Dolina |
 |---|---|---|---|---|
