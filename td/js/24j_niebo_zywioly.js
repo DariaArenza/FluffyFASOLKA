@@ -4,15 +4,16 @@
 // Woła: tdFoeNew (25c) – zyDaj, tdHit (25c) – zyTraf, tdSkyFire (24c) – zyWiatr i zyWiatrQ, tdSim (25) – zyTick, updateTD (25b) – zyZapowiedz,
 // rysunki – 26b (zyStwor, zyPierscien), 26c (zyMenu, zyBaner, zyOknoDraw), 26d (zyPasek), 26g (zyPrzyFali).
 // slab – żywioły wież mocnych na tego stwora, odp – na które jest odporny
+// n, d, b – nazwa w mianowniku, dopełniaczu i bierniku („odporny na ziemię”)
 const ZY = {
-  ogien: { n: "ogień", d: "ognia", N: "Ogień", slab: ["lod", "woda"], odp: ["ogien"], c: "#F0587A", cl: "#FFD9E0" },
-  woda: { n: "woda", d: "wody", N: "Woda", slab: ["grom"], odp: ["ogien", "woda"], c: "#3E95E0", cl: "#D6EBFF" },
-  ziemia: { n: "ziemia", d: "ziemi", N: "Ziemia", slab: ["wiatr"], odp: ["ogien", "grom", "ziemia"], c: "#A0704A", cl: "#F3E2CF" },
-  lod: { n: "lód", d: "lodu", N: "Lód", slab: ["ogien"], odp: ["wiatr"], c: "#4DBBE6", cl: "#D9F4FD" },
+  ogien: { n: "ogień", d: "ognia", b: "ogień", N: "Ogień", slab: ["lod", "woda"], odp: ["ogien"], c: "#F0587A", cl: "#FFD9E0" },
+  woda: { n: "woda", d: "wody", b: "wodę", N: "Woda", slab: ["grom"], odp: ["ogien", "woda"], c: "#3E95E0", cl: "#D6EBFF" },
+  ziemia: { n: "ziemia", d: "ziemi", b: "ziemię", N: "Ziemia", slab: ["wiatr"], odp: ["ogien", "grom", "ziemia"], c: "#A0704A", cl: "#F3E2CF" },
+  lod: { n: "lód", d: "lodu", b: "lód", N: "Lód", slab: ["ogien"], odp: ["wiatr"], c: "#4DBBE6", cl: "#D9F4FD" },
   // powietrze (dodane 25.12.2026, „zapomnieliśmy o tym żywiole”); klucz „wiatr” jest wspólny dla stworów i wież
-  wiatr: { n: "powietrze", d: "powietrza", N: "Powietrze", slab: ["grom", "ziemia"], odp: ["wiatr"], c: "#3DB39A", cl: "#D8F5EC" },
+  wiatr: { n: "powietrze", d: "powietrza", b: "powietrze", N: "Powietrze", slab: ["grom", "ziemia"], odp: ["wiatr"], c: "#3DB39A", cl: "#D8F5EC" },
   // tylko wieże
-  grom: { n: "grom", d: "gromu", N: "Grom", c: "#E3A81C", cl: "#FFF1C2" },
+  grom: { n: "grom", d: "gromu", b: "grom", N: "Grom", c: "#E3A81C", cl: "#FFF1C2" },
 };
 const ZY_ST = ["ogien", "woda", "ziemia", "lod", "wiatr"]; // żywioły stworów
 // Żywioł stwora; mroczne mają żywioł swoich zwykłych wersji. Nowego stwora dopisz tutaj

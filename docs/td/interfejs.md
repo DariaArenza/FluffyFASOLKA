@@ -1,6 +1,6 @@
 # Little Bean Defense – interfejs i teksty
 
-Stan na lbd-0.9.123. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu.
+Stan na lbd-0.9.124. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu.
 
 ## Wygląd
 - **Prosty przycisk** (wybór użytkowniczki, 25.12.2026, wersja „A fiolet”): jeden płaski kolor, jedna ikona, jeden napis i cienki bok pod spodem. Ma się wyraźnie odcinać od mapy i być mały. Kolory mają stałe znaczenie: turkus – najważniejszy, fiolet – pozostałe i wybrana zakładka, złoto – włączone (prędkość, zapowiedź, kupiec), jasny liliowy – spokojne w okienkach i ładujący się obłok. **Białe tabliczki tylko pokazują** (liczniki, dymki, ceny na mapie).
@@ -20,6 +20,7 @@ Stan na lbd-0.9.123. **Opis stanu, nie historia:** zmianę wpisz w miejsce stare
 - Liczby w tekstach bierz ze stałych (`tdPct`), żeby zgadzały się po zmianie balansu. Zmienione działanie odcinka: podbij `w` w `TD_DROGA`, okienko pokaże się jeszcze raz.
 - Poradnik „Wieże”: 25 wież na jednej stronie bez przewijania (trzy rzędy po osiem w kolorach żywiołów, Altana wysoka z boku), 19 połączonych na drugiej (trzy rzędy po siedem; obrażenia dopiero po dotknięciu). Więcej niż 8 w rzędzie jest na telefonie nieczytelne.
 - **Znaczek zawsze z podpisem** (uwaga użytkowniczki, 25.12.2026: przy małych ikonkach „nie widać, gdzie co jest i dlaczego są”): tam, gdzie jest miejsce, obok znaczka żywiołu stoi jego nazwa. Lista stworów pokazuje tylko domenę, reszta jest po dotknięciu (`wieze.md`, „Żywioły”).
+- **Nic nie wystaje z ramki** (uwaga użytkowniczki, 25.12.2026: pasek żywiołu na karcie stwora wychodził poza okienko): po zmianie tekstów uruchom `node docs/narzedzia/lbd_napisy.js`. Pasek żywiołu sam się zmniejsza, gdy treść jest za długa.
 - Okienko „Żywioły”: przy jednym żywiole obrazki wież, przy dwóch same nazwy, bo osiem obrazków się nakładało.
 - Strzałki stworów poza ekranem: najwyżej jedna na bok, z łączną liczbą, różowa przy bossie.
 - Menu budowy to trzy półprzezroczyste pierścienie w kolorach żywiołów (`wieze.md`, „Menu budowy”); dotknięta wieża od razu pokazuje kartę z „Zbuduj”, przy otwarciu jest to ostatnio budowana. Karta wieży: nazwa, „Poziom 3 z 4”, podpisane kafelki z ikonami, krótki opis. Kartę (też przy budowie) można **przesuwać palcem** (prośba użytkowniczki; liliowy uchwyt u góry); zostaje na miejscu do zamknięcia, przy innej wieży wraca obok niej. Krótkie dotknięcie rozwija opis.

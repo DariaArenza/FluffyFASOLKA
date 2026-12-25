@@ -163,7 +163,7 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | `38b_kupiec_rys.js` | rysunki kupca: jeż, kram, obłok (`kupRys`, `kupMapa`), towary `kupTowar`, bocian `bocRys` |
 | `38c_kupiec_okno.js` | okienko kramu `KUP_O` (`kupOknoDraw`, `kupKartaRys`), „Co robić” za pierwszym razem (zapis `lbd_kup`), wybór wieży do farby (`kupFarbaTap`), przycisk „Kupiec” i znaczki działających towarów `kupPasek`, klawisz E, strona w Poradniku |
 
-- Narzędzia w `docs/narzedzia/` (nie ładują się w grze): `lbd_symulacja.js` z `lbd_automat.js` (balans; `max` – do której fali), `lbd_szkice_*.js` (szkice wież).
+- Narzędzia w `docs/narzedzia/` (nie ładują się w grze): `lbd_napisy.js` (szuka napisów wystających z pól i okienek, ok. 1 min), `lbd_symulacja.js` z `lbd_automat.js` (balans; `max` – do której fali), `lbd_szkice_*.js` (szkice wież).
 - Prędkość gry: TD_SPD i tdSpeedNext (26g). Fale 1–20 liczy tdWave (24h); `TD.inf` włącza zasady z 33.
 
 - Kolejność map w krainie (i przycisk „Następna mapa” po wygranej, krNast w 31c) bierze się z KR_M, nie z numerów w TD_LEVELS; numerów nie zmieniaj, bo zapis gracza trzyma według nich wyniki.

@@ -282,14 +282,29 @@ function tdDataTable(x, y, w, title, rows, rh, k0, od) {
   });
   return y;
 }
-// Pasek żywiołu na karcie stwora i wieży: zz – żywioły, n – napis, m i s – [podpis, lista żywiołów] ze strzałką zieloną i różową
-function tdZywPasek(x, y, w, h, zz, n, m, s) {
-  const cy = y + h / 2,
-    pisz = (q, f, c) => (tdDataText(q, px, cy + 4, f, c), (px += ctx.measureText(q).width));
+// Pasek żywiołu na karcie stwora i wieży: zz – żywioły, n – napis, m i s – [podpis, lista żywiołów] ze strzałką zieloną i różową; f – forma nazwy żywiołu (pole ZY).
+// Treść szersza niż pasek rysuje się cała mniejsza (najpierw przebieg bez rysowania mierzy szerokość)
+function tdZywPasek(x, y, w, h, zz, n, m, s, f) {
   ctx.fillStyle = ZY[zz[0]].cl;
   rr(x, y, w, h, 9);
   ctx.fill();
-  let px = x + 14;
+  ctx.save();
+  ctx.globalAlpha = 0;
+  const tw = tdZywTresc(zz, n, m, s, f || "d");
+  ctx.restore();
+  const k = Math.min(1, (w - 16) / tw);
+  ctx.save();
+  ctx.translate(x + 8, y + h / 2);
+  ctx.scale(k, k);
+  tdZywTresc(zz, n, m, s, f || "d");
+  ctx.restore();
+}
+// Treść paska od (0, 0) – lewy brzeg, środek wiersza; oddaje szerokość
+function tdZywTresc(zz, n, m, s, f) {
+  const cy = 0,
+    pisz = (q, f, c) => (tdDataText(q, px, cy + 4, f, c), (px += ctx.measureText(q).width));
+  let px = 6,
+    kon = 0;
   zz.forEach((z) => (zyIko(z, px, cy, 5.6), (px += 18)));
   px -= 5;
   pisz(n, TDF(900, 12), TDUI.title);
@@ -300,15 +315,16 @@ function tdZywPasek(x, y, w, h, zz, n, m, s) {
     px += 15;
     pisz(q, TDF(700, 10.5), TDUI.text);
     px += 5;
-    for (const z of l) (zyIko(z, px + 6, cy, 4.8), (px += 15), pisz(ZY[z].d, TDF(900, 11), i ? "#B83468" : "#1F7A4B"), (px += 6));
+    for (const z of l) (zyIko(z, px + 6, cy, 4.8), (px += 15), pisz(ZY[z][f], TDF(900, 11), i ? "#B83468" : "#1F7A4B"), (kon = px), (px += 6));
     px += 5;
   });
+  return kon;
 }
 // Na co wrażliwy jest stwór t (ZY_S, 24j); oddaje swoją wysokość
 function tdFoeWrazl(x, y, w, t) {
   const z = zyStwora(t);
   if (!z) return (tdDataText("Nie ma żywiołu, więc wszystkie wieże biją go tak samo.", x, y + 10, TDF(700, 11), TDUI.sub, "left", w), 15);
-  tdZywPasek(x, y, w, 24, [z], "Żywioł: " + ZY[z].n, [`wrażliwy na wieże (×${tdNum(ZYS.mocno)}):`, ZY[z].slab], [`odporny na (×${tdNum(ZYS.slabo)}):`, ZY[z].odp]);
+  tdZywPasek(x, y, w, 24, [z], "Żywioł: " + ZY[z].n, [`wrażliwy na (×${tdNum(ZYS.mocno)}):`, ZY[z].slab], [`odporny na (×${tdNum(ZYS.slabo)}):`, ZY[z].odp], "b");
   return 29;
 }
 // Na które stwory wieża k jest mocna i słaba
