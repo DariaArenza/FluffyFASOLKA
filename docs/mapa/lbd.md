@@ -97,7 +97,7 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 ## Dźwięk i przeloty
 | Plik | Co zawiera |
 |---|---|
-| `29_niebo_dzwiek.js` | silnik dźwięku (lbdAudio, noteAt, noiseHit) i odgłosy gry (tdSfx). Każda nuta i szum są liczone raz (`LBD_BUF`, lbdBuf) i odtwarzane; nie wracaj do generatorów na żywo, bo telefon trzeszczy. Pomiar: `node docs/narzedzia/lbd_dzwiek.js`. |
+| `29_niebo_dzwiek.js` | silnik dźwięku (lbdAudio, noteAt, noiseHit) i odgłosy gry (tdSfx). Trzy głośności: mus, sfx, amb (wiatr, tło i zjawiska; rozpoznaje je `SFX_AMB`). Każda nuta i szum są liczone raz (`LBD_BUF`, lbdBuf) i odtwarzane; nie wracaj do generatorów na żywo, bo telefon trzeszczy. Pomiar: `node docs/narzedzia/lbd_dzwiek.js`. |
 | `29b_niebo_muzyka.js` | podniebna muzyka z warstwami (menu, budowa, fala, boss) – melodie w LBD_SONGS, numer melodii ma mapa w polu „song” (bez pola gra nr 0, Wiatraczkowa karuzela – wybór użytkowniczki 23.12.2026), ekran wyboru map – LBD_MENU_SONG. |
 | `29g_niebo_przeloty.js` | mapy 3/4: od czasu do czasu coś przelatuje – cień chmury, klucz ptaków, chmurka przy brzegu. |
 

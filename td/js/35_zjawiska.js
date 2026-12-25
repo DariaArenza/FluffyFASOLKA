@@ -283,12 +283,12 @@ function zjLatarnia() {
 
 // ---------- dźwięk ----------
 Object.assign(SFX, {
-  z0_podmuch: (n, z) => (z(1.6, 500, 0.03, 1100, 0, 0.7), n(330, 1.2, 0.012, "sine", 440, 0.3, 0.4)),
-  z_podmuch: (n, z) => (z(3.6, 420, 0.075, 1500, 0, 1.1), z(2, 1500, 0.02, 700, 1, 0.6)),
+  z0_podmuch: (n, z) => (z(1.6, 500, 0.02, 1100, 0, 0.7), n(330, 1.2, 0.012, "sine", 440, 0.3, 0.4)),
+  z_podmuch: (n, z) => (z(3.6, 420, 0.03, 1500, 0, 1.1), z(2, 1500, 0.008, 700, 1, 0.6)),
   z0_puch: (n) => [659, 784, 988].forEach((f, i) => n(f, 0.5, 0.014, "sine", 0, 0.28 * i, 0.05)),
-  z_puch: (n, z) => (z(1.8, 1600, 0.04, 3400, 0, 0.5), [1319, 1568, 1976, 2349].forEach((f, i) => n(f, 0.4, 0.011, "sine", 0, 0.12 + 0.13 * i))),
+  z_puch: (n, z) => (z(1.8, 1600, 0.022, 3400, 0, 0.5), [1319, 1568, 1976, 2349].forEach((f, i) => n(f, 0.4, 0.011, "sine", 0, 0.12 + 0.13 * i))),
   z0_sen: (n, z) => (z(1.6, 420, 0.035, 760, 0, 0.8), n(262, 1.2, 0.02, "sine", 311, 0.2, 0.3)),
-  z_sen: (n, z) => (z(2.2, 700, 0.045, 300, 0, 0.5), [784, 659, 523, 392].forEach((f, i) => n(f, 0.9, 0.02, "sine", 0, 0.4 * i, 0.04))),
+  z_sen: (n, z) => (z(2.2, 700, 0.025, 300, 0, 0.5), [784, 659, 523, 392].forEach((f, i) => n(f, 0.9, 0.02, "sine", 0, 0.4 * i, 0.04))),
   grzmot: (n, z) => (z(0.12, 2600, 0.025, 900), z(2.2, 330, 0.1, 160, 0.12, 0.05), n(190, 0.9, 0.03, "triangle", 150, 0.1, 0.05)),
   t_ptak: (n) => {
     const f = 1900 + 500 * Math.random();
@@ -299,12 +299,12 @@ Object.assign(SFX, {
   t_dzwonek: (n) => (n(1568, 0.7, 0.006), n(2349, 0.5, 0.003, "sine", 0, 0.02)),
 });
 // Tło mapy: jedna zapętlona próbka szumu (jedno źródło dźwięku, więc nie obciąża telefonu) i co kilka sekund cichy odgłos.
-// f – barwa szumu (Hz), v – głośność, fal – jak mocno faluje, od – odgłosy. Klucz: styl mapy
+// f – barwa szumu (Hz), v – głośność (ciszej niż strzały wież: gra bez przerwy, więc inaczej je zagłusza), fal – jak mocno faluje, od – odgłosy. Klucz: styl mapy
 const ZJ_TLO = {
-  laka: { f: 520, v: 0.013, fal: 0.6, od: ["t_ptak", "t_ptak", "t_dzwonek"] },
-  mieta: { f: 1500, v: 0.009, fal: 0.25, od: ["t_kropla", "t_ptak", "t_kropla"] },
-  hala: { f: 420, v: 0.012, fal: 0.5, od: ["t_dzwonek", "t_owca", "t_dzwonek"] },
-  burzaM: { f: 2600, v: 0.016, fal: 0.12, od: ["t_kropla"] },
+  laka: { f: 520, v: 0.0018, fal: 0.6, od: ["t_ptak", "t_ptak", "t_dzwonek"] },
+  mieta: { f: 1500, v: 0.0019, fal: 0.25, od: ["t_kropla", "t_ptak", "t_kropla"] },
+  hala: { f: 420, v: 0.0018, fal: 0.5, od: ["t_dzwonek", "t_owca", "t_dzwonek"] },
+  burzaM: { f: 2600, v: 0.0017, fal: 0.12, od: ["t_kropla"] },
 };
 const ZJ_GRA = { k: "", g: null, s: null, n: 0, i: 0, pio: -1 };
 function zjSzum(o) {
@@ -337,7 +337,7 @@ function zjSzum(o) {
 // woła loop (99_start) co klatkę
 function zjTlo() {
   if (!AC || AC.state !== "running") return;
-  const k = !sfxOff && TD.L && skyIsTop() && ZJ_TLO[TD.L.sky.styl] ? TD.L.sky.styl : "",
+  const k = !ambOff && TD.L && skyIsTop() && ZJ_TLO[TD.L.sky.styl] ? TD.L.sky.styl : "",
     G = ZJ_GRA,
     t = AC.currentTime;
   if (k !== G.k) {
@@ -353,7 +353,7 @@ function zjTlo() {
       G.g.gain.value = 0;
       G.g.gain.setTargetAtTime(1, t, 0.8);
       G.s.connect(G.g);
-      G.g.connect(sfxBus);
+      G.g.connect(ambBus);
       G.s.start(t);
     }
   }

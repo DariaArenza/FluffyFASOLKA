@@ -1,6 +1,6 @@
 # Little Bean Defense – muzyka i dźwięki
 
-Stan na lbd-0.9.92. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Kod: `29`, `29b`, `35`.
+Stan na lbd-0.9.101. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Kod: `29`, `29b`, `35`.
 
 ## Muzyka
 | Gdzie | Melodia | `song` |
@@ -22,7 +22,7 @@ Stan na lbd-0.9.92. **Opis stanu, nie historia:** zmianę wpisz w miejsce stareg
 | Burzowa przełęcz | deszcz | kropla; grzmot razem z piorunem |
 | Wełniana Dolina | miękki wiatr | dzwonek, owca |
 
-Każda mapa ma mieć własne tło: jedna zapętlona próbka (jedno źródło dźwięku), dużo cichsza od odgłosów. Zjawisko ma dźwięk zapowiedzi `z0_…` i dźwięk główny `z_…`. Tło wycisza się razem z dźwiękami.
+Każda mapa ma mieć własne tło: jedna zapętlona próbka (jedno źródło dźwięku), **cichsza od strzałów wież** (tło ok. −43 dB, strzały −37…−48 dB). Do lbd-0.9.100 tło było o ok. 13 dB głośniejsze i je zagłuszało (uwaga użytkowniczki). Zjawisko ma dźwięk zapowiedzi `z0_…` i dźwięk główny `z_…`. Wiatr, tło i zjawiska mają w Menu osobny suwak „Wiatr i tło” (`lbd_amb`), niezależny od dźwięków wież.
 
 ## Odgłosy
 Każda wieża i każdy znikający stwór ma własny (`SFX`, `tdSfx`). Strzały Kryształowej grają dźwięki bieżącego akordu.
@@ -31,4 +31,4 @@ Każda wieża i każdy znikający stwór ma własny (`SFX`, `tdSfx`). Strzały K
 - Przyczyną nie była głośność, tylko za dużo źródeł naraz. Każdą nutę i szum licz raz do bufora (`noteAt`, `noiseHit`); **nie wracaj do generatorów na żywo**. Najwyżej 16 odgłosów naraz.
 - Pomiar: `node docs/narzedzia/lbd_dzwiek.js`. Teraz: muzyka 4–5% rdzenia, walka 12%, szczyt 0,22 (musi być < 1).
 - Przeglądarka blokuje dźwięk do pierwszego dotknięcia. `audioSession = "playback"`, żeby iPhone z wyciszeniem też grał. Oba nie są potwierdzone na prawdziwym iPhonie; pytać testerów także o trzeszczenie.
-- W Menu osobne suwaki muzyki i dźwięków; 70% to głośność wzorcowa.
+- W Menu osobne suwaki muzyki, dźwięków oraz wiatru i tła; 70% to głośność wzorcowa.

@@ -398,6 +398,21 @@ const UI_ICO = {
       ctx.stroke();
     }
   },
+  amb() {
+    // trzy smugi wiatru: głośność wiatru i tła mapy
+    ctx.lineWidth = 2.1;
+    for (const [x, y, x2, r, d] of [
+      [-8, -2, 2, 2.9, -1],
+      [-6, 1.4, 5, 2.6, 1],
+      [-8, 4.8, -1, 1.9, 1],
+    ]) {
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x2, y);
+      ctx.arc(x2, y + d * r, r, (-d * Math.PI) / 2, d * Math.PI * 0.75, d < 0);
+      ctx.stroke();
+    }
+  },
   bulb() {
     // żarówka: podpowiedzi
     circ(0, -2.6, 6);
