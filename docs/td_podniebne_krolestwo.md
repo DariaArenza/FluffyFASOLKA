@@ -1,6 +1,6 @@
 # Little Bean Defense – stan i spis ustaleń
 
-Osobna gra w folderze `td/`, otwierana z zakładki Beta Fasolki. Wersja: lbd-0.9.99 (gałąź, próba „Stwory się uczą”); w main lbd-0.9.98 z próbą „Złap wiatr!” na Wietrznej łące.
+Osobna gra w folderze `td/`, otwierana z zakładki Beta Fasolki. Wersja: lbd-0.9.99 (w main), z próbami „Złap wiatr!” (Wietrzna łąka) i „Stwory się uczą” (fale 21+).
 
 ## Kartoteki ustaleń
 | Plik | Temat |
