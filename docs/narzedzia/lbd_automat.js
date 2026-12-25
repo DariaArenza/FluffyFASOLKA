@@ -14,6 +14,9 @@ module.exports = OPT=>{ window.OPT=OPT;
      ps:()=>'ste', pd:()=>'dzw', pw:i=>['ste','dzw','wia','pod'][i%4], // same wieże powietrza
      gm:()=>'mag', gs:i=>['grom','grom','slo'][i%3], gc:()=>'cew', gr:i=>['grom','cew','slo','mag'][i%4], // same wieże gromu (gs – słoik z sąsiadkami)
      nw:i=>['blw','ste','cew','dzw','gal','slo','moz','kul','akw','mag','lam'][i%11], // mieszana z nowych wież
+     nm:i=>['blw','ste','cew','kry','dzw','gal','alt','slo','moz','pod','kul','akw','mag','lam','kry'][i%15], // nw i kilka dawnych wież, z którymi nowe się łączą
+     nl:i=>['cew','kry','blw','pod','ste','kry','gal','alt','slo','pod','dzw','alt'][i%12], // nowe wieże z partnerami: powstaje wszystkie sześć połączeń z 24r
+     pl:i=>['blw','pod'][i%2], pz:i=>['akw','lam','kul','alt','soc','akw'][i%6], pb:i=>['ste','kry'][i%2], pk:i=>['akw','lam','dzw','alt','soc','akw'][i%6], pp:i=>['cew','kry'][i%2], pt:i=>['mag','pod'][i%2], // po jednym połączeniu: lawina, zimowa altana, balon, karuzela, plazma, latawiec
      wsz:i=>['kry','akw','grom','moz','wia','lam','alt','muc','des','kre','soc'][i%11], // po trochu z każdego żywiołu, z nowymi wieżami wody i ziemi
      now:i=>['kry','lam','grom','soc','wia','jaj','alt','grom','pod','pie','kry'][i%11], // roz z nowymi wieżami ognia
      roz:i=>['kry','pie','grom','wia','pie','kry','alt','grom','pod','pie','kry'][i%11], // różnorodna obrona ze wszystkich żywiołów

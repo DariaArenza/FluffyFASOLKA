@@ -161,24 +161,31 @@ function tdAuras() {
       zh = null, // skąd przyspieszenie, obrażenia i zasięg (37)
       za = null,
       zr = null,
+      zm = null, // Zimowa altana: trafienia spowalniają (24r)
       o = 0, // osłona przed grzmotem i włóczką (24g)
       a = 0,
       r = 0;
     if (!TD_TOWERS[w.k].aura)
       for (const s of al)
         if (s !== w && tdAuraIn(s.k, s.x, s.y, tdStat(s, "rng"), w)) {
-          if (s.k !== "dal") hh.push([tdStat(s, "haste"), s]);
+          if (s.k !== "dal") hh.push([tdHaste(s), s]);
           else if (w.k !== "dal" && tdStat(s, "haste") > hd) ((hd = tdStat(s, "haste")), (zh = s));
           o = Math.max(o, tdMoc(s, "osl") || 0);
+          if (s.k === "zim" && (!zm || tdStat(s, "slow") < tdStat(zm, "slow"))) zm = s;
           if (tdStat(s, "amp") > a) ((a = tdStat(s, "amp")), (za = s));
           if (tdStat(s, "reach") > r) ((r = tdStat(s, "reach")), (zr = s));
         }
     hh.sort((p, q) => q[0] - p[0]);
-    h = hh.length ? hh[0][0] + (tdDrz("alt3") && hh[1] ? 0.5 * hh[1][0] : 0) : 0; // „Razem raźniej” (33d)
-    if (h >= hd) zh = hh.length ? hh[0][1] : null;
+    h = hh.length ? hh[0][0] : 0;
+    let zn = h ? hh[0][1] : null;
+    // „Razem raźniej” (33d); Zimowa altana i Karuzela (pole sama, 24r) się nie dodają
+    const zw = tdDrz("alt3") ? hh.filter((q) => !TD_TOWERS[q[1].k].sama) : [];
+    if (zw[1] && zw[0][0] + 0.5 * zw[1][0] > h) ((h = zw[0][0] + 0.5 * zw[1][0]), (zn = zw[0][1]));
+    if (h >= hd) zh = zn;
     else h = hd;
     w.bC = (1 - h) * (h && tdDrz("alt4") && TD.mode === "wave" && TD.falT < 8 ? 0.5 : 1); // „Natchnienie”
     w.bO = o;
+    w.zim = zm;
     w.bD = 1 + a;
     w.bR = 1 + r;
     w.bH = h; // Wiatraczek: o tyle mocniej spowalnia (tdWiaSlow, 24c)
@@ -189,6 +196,7 @@ function tdAuras() {
     w.zrD = za;
     w.zrDk = w.bD;
     if (zh) (prDodaj(w, TD_TOWERS[zh.k].n, "c", w.bC), prDodaj(w, TD_TOWERS[zh.k].n, "h", 1 + h));
+    if (zm) prDodaj(w, TD_TOWERS.zim.n, "s", tdStat(zm, "slow"));
     if (za) prDodaj(w, TD_TOWERS[za.k].n, "d", w.bD);
     if (zr) prDodaj(w, TD_TOWERS[zr.k].n, "r", w.bR);
   }

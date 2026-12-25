@@ -1,6 +1,6 @@
 # Little Bean Defense – muzyka i dźwięki
 
-Stan na lbd-0.9.107. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Kod: `29`, `29b`, `35`.
+Stan na lbd-0.9.109. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Kod: `29`, `29b`, `35`.
 
 ## Muzyka
 | Gdzie | Melodia | `song` |
@@ -25,7 +25,7 @@ Stan na lbd-0.9.107. **Opis stanu, nie historia:** zmianę wpisz w miejsce stare
 Każda mapa ma mieć własne tło: jedna zapętlona próbka (jedno źródło dźwięku), **cichsza od strzałów wież** (tło ok. −43 dB, strzały −37…−48 dB). Do lbd-0.9.100 tło było o ok. 13 dB głośniejsze i je zagłuszało (uwaga użytkowniczki). Zjawisko ma dźwięk zapowiedzi `z0_…` i dźwięk główny `z_…`. Wiatr, tło i zjawiska mają w Menu osobny suwak „Wiatr i tło” (`lbd_amb`), niezależny od dźwięków wież.
 
 ## Odgłosy
-Każda wieża i każdy znikający stwór ma własny (`SFX`, `tdSfx`). Strzały Kryształowej i brzęczenie Soczewki grają dźwięki bieżącego akordu. Lampiony: szelest i miękkie „pach”; Jajo: trzask, a smoczek pisk i długi płomień. Woda: Deszczowa krople, Muszla szum fali, Akwarium plusk, Bańki dmuchnięcie i pyknięcie. Ziemia: Różana szelest i ukłucie, Moździerz głuchy strzał i wybuch, Muchomor puch zarodników, Kret dudnienie. Lód: Śnieżna kula szum zamieci, Lodziarnia mokre plaśnięcie, Bałwanek śnieżka i trzask bryły. Powietrze: Sterowiec cichy zrzut i worek z piaskiem, Dzwonki rurki w dźwiękach akordu. Grom: Magnes brzęk, Słoik mocne uderzenie, Cewki krótki trzask prądu.
+Każda wieża i każdy znikający stwór ma własny (`SFX`, `tdSfx`). Strzały Kryształowej i brzęczenie Soczewki grają dźwięki bieżącego akordu. Lampiony: szelest i miękkie „pach”; Jajo: trzask, a smoczek pisk i długi płomień. Woda: Deszczowa krople, Muszla szum fali, Akwarium plusk, Bańki dmuchnięcie i pyknięcie. Ziemia: Różana szelest i ukłucie, Moździerz głuchy strzał i wybuch, Muchomor puch zarodników, Kret dudnienie. Lód: Śnieżna kula szum zamieci, Lodziarnia mokre plaśnięcie, Bałwanek śnieżka i trzask bryły. Powietrze: Sterowiec cichy zrzut i worek z piaskiem, Dzwonki rurki w dźwiękach akordu. Grom: Magnes brzęk, Słoik mocne uderzenie, Cewki krótki trzask prądu. Połączenia z 24r: Lawina szum toczenia i chrupnięcie śniegu, Zimowa altana tchnienie z dzwoneczkami, Balon szklane „ting”, Karuzela cztery nuty pozytywki w akordzie z tła (najwyżej co 3 s), Kula plazmowa ciche buczenie, Latawiec łopot, świst i piorun.
 
 ## Technika – telefon trzeszczał
 - Przyczyną nie była głośność, tylko za dużo źródeł naraz. Każdą nutę i szum licz raz do bufora (`noteAt`, `noiseHit`); **nie wracaj do generatorów na żywo**. Najwyżej 16 odgłosów naraz.

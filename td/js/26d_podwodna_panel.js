@@ -227,8 +227,8 @@ function tdInfoPanel(m, opt) {
     zyP = tower && !info.up ? zyPasekTxt(info.k) : null, // „Na falę ognia: bije ×1,5” (28za)
     h0 = 24 + lvH + (zyP ? 21 : 0) + rows.length * 34 + bodyH + (skill ? skillL.length * 12 + 10 : 0) + senH + prPasekH(prem) + (act ? 36 : 0) + 7,
     lacz = tower && !m.more && !info.up && !act && m.kind === "tower" ? tdMergeCzemu(m.ref) : null, // czemu nie da się połączyć (24e)
-    laczO = !!lacz && lacz.l.length > 0 && h0 + 88 <= VH - 60, // obrazki pasujących wież, gdy jest miejsce
-    laczH = lacz ? (laczO ? 88 : 38) : 0,
+    laczO = !!lacz && lacz.l.length > 0 && h0 + laczM(lacz.l.length) <= VH - (lacz.l.length > 5 ? 24 : 60), // obrazki pasujących wież, gdy jest miejsce
+    laczH = lacz ? (laczO ? laczM(lacz.l.length) : 38) : 0,
     h = h0 + laczH,
     [x, y] = kartaPos(m, w, h),
     x0 = x + pad,
@@ -342,6 +342,9 @@ function tdInfoPanel(m, opt) {
 }
 
 // Pasek „czemu nie da się połączyć” na karcie wieży: ikonka łączenia, powód, rada i obrazki pasujących wież (obr)
+// Najwyżej pięć obrazków w rzędzie; Kryształowa ma siedem możliwości, więc dwa rzędy
+const laczR = (n) => (n > 5 ? 2 : 1),
+  laczM = (n) => 38 + 50 * laczR(n);
 function tdLaczPasek(c, obr, x, y, w, h) {
   ctx.fillStyle = "#EFE7FB";
   rr(x, y, w, h, 9);
@@ -354,14 +357,14 @@ function tdLaczPasek(c, obr, x, y, w, h) {
   uiMixIco();
   ctx.restore();
   tdDataText(c.t, x + 32, y + 14, TDF(900, 11), TDUI.title, "left", w - 38);
-  tdDataText(obr || !c.l.length ? c.co : "Pasuje: " + c.l.map((q) => q[3] || TD_TOWERS[q[0]].n).join(", "), x + 32, y + 26.5, TDF(700, 9.5), TDUI.text, "left", w - 38);
+  tdDataText(obr || !c.l.length ? c.co : "Pasuje: " + c.l.slice(0, 3).map((q) => q[3] || TD_TOWERS[q[0]].n).join(", ") + (c.l.length > 3 ? " i inne" : ""), x + 32, y + 26.5, TDF(700, 9.5), TDUI.text, "left", w - 38);
   if (!obr) return;
-  const n = c.l.length,
-    kw = Math.min(62, (w - 10 - 4 * (n - 1)) / n),
-    x0 = x + (w - n * kw - 4 * (n - 1)) / 2;
+  const wR = Math.ceil(c.l.length / laczR(c.l.length)), // ile w pierwszym rzędzie
+    kw = Math.min(62, (w - 10 - 4 * (wR - 1)) / wR);
   c.l.forEach(([k, s, stan, nazwa], i) => {
-    const kx = x0 + i * (kw + 4),
-      ky = y + 33;
+    const n = i < wR ? wR : c.l.length - wR,
+      kx = x + (w - n * kw - 4 * (n - 1)) / 2 + (i % wR) * (kw + 4),
+      ky = y + 33 + 50 * Math.floor(i / wR);
     ctx.fillStyle = "#FFFDF8";
     rr(kx, ky, kw, 46, 8);
     ctx.fill();

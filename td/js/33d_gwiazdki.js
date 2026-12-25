@@ -50,7 +50,7 @@ const TD_DRZ = [
     u: [
       ["Altana za pół ceny", "Pierwszą altanę na każdej mapie budujesz za połowę monet."],
       ["Napiwki", "Co 3. stwór pokonany w zasięgu altany daje dodatkową monetę."],
-      ["Razem raźniej", "Druga altana w zasięgu też pomaga: dodaje połowę swojego przyspieszenia (oprócz Dalekiej latarni)."],
+      ["Razem raźniej", "Druga altana w zasięgu też pomaga: dodaje połowę swojego przyspieszenia (oprócz Zimowej altany, Karuzeli i Dalekiej latarni)."],
       ["Natchnienie", "Przez pierwsze 8 s fali wieże przy altanie strzelają dwa razy szybciej."],
     ],
   },

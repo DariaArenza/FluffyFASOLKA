@@ -1,5 +1,5 @@
-// Szkice sześciu połączeń nowych wież lodu, powietrza i gromu Little Bean Defense (propozycja z 25.12.2026, czeka na zgodę). To NIE jest kod gry.
-// Użycie: node docs/narzedzia/lbd_szkice_laczenia3.js folder   → laczenia3.png. Role: LISTA (opis w docs/td/wieze.md, „Propozycja”).
+// Szkice sześciu połączeń nowych wież lodu, powietrza i gromu Little Bean Defense (przyjęte 25.12.2026, w grze od lbd-0.9.109: 24r i 28zh). To NIE jest kod gry.
+// Użycie: node docs/narzedzia/lbd_szkice_laczenia3.js folder   → laczenia3.png. Role: LISTA (opis w docs/td/wieze.md, „Łączenie wież”).
 const { chromium } = require('playwright'), fs = require('fs'), dir = require('path');
 const LISTA = [
   ['lawina', 'Śnieżna lawina', ['kul', 'gal', 'blw'], 'pod', 'Wielka śnieżka toczy się drogą naprzeciw', 'stworom i rośnie po każdym trafionym.'],

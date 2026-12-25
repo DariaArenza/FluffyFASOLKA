@@ -178,7 +178,7 @@ function tdTowerRows(k) {
   }
   for (const s of TD_STATY) if (t[s.k]) out.push(row(s.n, (i) => (t[s.k][i] ? s.f(t[s.k][i]) : "–")));
   if (t.skok) out.push(row("Podpala też obok", (i) => t.skok[i] || "–"));
-  if (k === "bur") out.push(row("…w bossa (×" + tdNum(TD_KRY_BOSS) + ")", (i) => dps(i, TD_KRY_BOSS)));
+  if (k === "bur" || k === "bal") out.push(row("…w bossa (×" + tdNum(TD_KRY_BOSS) + ")", (i) => dps(i, TD_KRY_BOSS)));
   if (k === "kry")
     out.push(
       row("…w bossa (×" + tdNum(TD_KRY_BOSS) + ")", (i) => dps(i, TD_KRY_BOSS)),
@@ -218,7 +218,7 @@ function tdTowerRows(k) {
     if (k === "lod") out.push(row("Stwory obok dostają", (i) => tdNum1(t.dmg[i] * TD_LOD_NEAR)));
     if (k === "chb") out.push(row("Trafia stworów", (i) => t.chain[i]));
     else if (t.chain) out.push(row("Piorun w stwory obok", (i) => `${t.chain[i] - 1} × ${tdNum1(t.dmg[i] * TD_BUR_ARC)}`));
-    if (t.slow) out.push(row("Spowalnia", (i) => pc(t.slow[i])));
+    if (t.slow) out.push(row(k === "zim" ? "Trafienia wież spowalniają" : "Spowalnia", (i) => pc(t.slow[i])));
     if (t.stop)
       out.push(
         row(`Zatrzymuje (raz na ${TD_STOP_IM} s) na`, (i) => tdNum(t.stop[i]) + " s"),
@@ -231,6 +231,7 @@ function tdTowerRows(k) {
         row("Bossa spowalnia", (i) => pc(t.hslow[i])),
       );
     if (t.haste) out.push(row("Przerwa innych wież", (i) => pc(1 - t.haste[i])));
+    if (t.amp) out.push(row("Obrażenia innych wież", (i) => "+" + Math.round(100 * t.amp[i]) + "%"));
     if (t.pierce) out.push(row("Przebija pancerz", (i) => (t.pierce[i] ? "tak" : "–")));
   }
   out.push(row("Zasięg", (i) => tdRngTxt(t.rng[i])));
@@ -243,7 +244,7 @@ function tdDataCalc() {
     ["🛡", `Pancerz: od każdego trafienia odejmij pancerz, ale zostaje co najmniej ${Math.round(100 * TD_ARM_MIN)}% ciosu. Kryształowa ${ex} − pancerz ${ar} = ${tdNum(tdArmDmg("kpt", ex))}.`],
     ["=", "Kolejność: obrażenia → premia altany, kart i ulepszeń → żywioł i odporność na znaną wieżę → minus pancerz → premia wiatraczka → mgła."],
     ["◎", "Zasięg i szybkość mają tę samą miarę: stwór o szybkości 30 przechodzi 60 w 2 s."],
-    ["🐌", "Spowolnienia się nie sumują, działa najsilniejsze. Dwie altany też nie, chyba że masz ulepszenie „Razem raźniej”. Daleka latarnia nie dodaje się nigdy."],
+    ["🐌", "Spowolnienia się nie sumują, działa najsilniejsze. Dwie altany też nie, chyba że masz ulepszenie „Razem raźniej”. Zimowa altana, Karuzela i Daleka latarnia nie dodają się nigdy."],
     [">>>", "Droga: wiatr ×1,6 szybkości, wodospad ×2, gęsta chmura ×0,6 (dopóki jej nie rozwiejesz)."],
     ["↩", `Wieża Podmuch cofa jednego stwora najwyżej o ${tdKbMax()} łącznie, potem już tylko rani. Złapany wiatr cofa do ${WI_DAL}, ciężkie do ${WI_DAL / 2}.`],
     ["🌊", `Z każdą falą stwory mają więcej zdrowia i są szybsze o ${tdNum(Math.round(1000 * TD_SPW[0]) / 10)}% wartości z 1. fali, a po 20. fali o ${tdNum(Math.round(1000 * TD_SPW[1]) / 10)}%.`],
@@ -390,6 +391,7 @@ const TD_TILE = {
   "Stwory obok dostają": ["💥", "stwory obok", "#FFE9DC"],
   "Piorun w stwory obok": ["⚡", "piorun obok", "#FFE9DC"],
   "Bossa spowalnia": ["👑", "szybkość bossa", "#FFE9DC"],
+  "Trafienia wież spowalniają": ["🐌", "ich trafienia", "#DDF3F6"],
   "Przerwa innych wież": ["⏱", "przerwa wież", "#DDF3F6"],
   Zasięg: ["◎", "zasięg", "#E3F5E1"],
 };
@@ -418,7 +420,7 @@ function tdMocGain(k, i) {
 function tdDataTower(x, y, w, k) {
   const D = TD_DATA,
     t = TD_TOWERS[k],
-    from = t.mut ? tdMixFrom(k).map((q) => ({ pie: "Dowolna wieża ognia", des: "Dowolna wieża wody", roz: "Dowolna wieża ziemi" })[q] || TD_TOWERS[q].n) : null,
+    from = t.mut ? tdMixFrom(k).map((q) => ({ pie: "Dowolna wieża ognia", des: "Dowolna wieża wody", roz: "Dowolna wieża ziemi", kul: "Kula, Lody albo Bałwanek", ste: "Sterowiec albo Dzwonki", mag: "Magnes, Słoik albo Cewki" })[q] || TD_TOWERS[q].n) : null,
     sum = t.cost + t.up.reduce((a, u) => a + u[0], 0),
     rows = tdTowerRows(k),
     bot = y - 50 + Math.min(VH - 16, 336) - 10; // y = góra okienka + 50

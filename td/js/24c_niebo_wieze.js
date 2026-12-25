@@ -301,6 +301,7 @@ function tdSkyChips(k, lv, sen, rk) {
     if (v("stop")) add("stop", "❄", tdNum(v("stop")) + " s");
     if (v("reach")) add("reach", "↗", "zasięg +" + Math.round(100 * v("reach")) + "%");
     if (v("haste")) add("haste", "⏱", "wieże −" + Math.round(100 * v("haste")) + "%");
+    if (v("amp")) add("amp", "⚔", "+" + Math.round(100 * v("amp")) + "%"); // Zimowa altana (24r)
     if (k === "pod" && (lv === 3 || (lv === 4 && rk === 3))) add("near", "↔", "także obok");
     if (v("pierce")) add("pierce", "🛡", "przebija");
   }

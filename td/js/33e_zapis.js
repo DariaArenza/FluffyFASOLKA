@@ -25,7 +25,7 @@ function tdGraSave(win) {
   for (const k of TD_GRA_POLA) if (TD[k] !== undefined) o[k] = TD[k];
   for (const w of TD.towers) {
     const t = {};
-    for (const k in w) if (["number", "string", "boolean"].includes(typeof w[k]) && !["anim", "cd", "stun", "wel", "aim", "krM", "strz", "grzS", "promT"].includes(k)) t[k] = w[k];
+    for (const k in w) if (["number", "string", "boolean"].includes(typeof w[k]) && !["anim", "cd", "stun", "wel", "aim", "krM", "strz", "grzS", "promT", "tl", "tlT", "mrN"].includes(k)) t[k] = w[k];
     o.w.push(t);
   }
   const s = TD.lv + JSON.stringify(o);

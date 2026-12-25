@@ -236,7 +236,7 @@ function tdRulesTowers(x, y, w) {
       ctx.fill();
       ctx.save();
       ctx.translate(cx, cy + (niska ? 31 : h > 150 ? 100 : t.mut ? 41 : 37));
-      const s = niska ? 0.66 : h > 150 ? 1.1 : 0.74;
+      const s = niska ? (t.mut ? 0.55 : 0.66) : h > 150 ? 1.1 : 0.74;
       ctx.scale(s, s);
       tdTower({ k, x: 0, y: 14, lv: 0, anim: 0, cd: 1, stun: 0 });
       ctx.restore();
@@ -253,7 +253,7 @@ function tdRulesTowers(x, y, w) {
       tdDataText(tdTowBadge(k), cx, cy + h - 6.8, TDF(800, 10), TDUI.title, "center", cw - 18);
     });
   };
-  if (pol) (rzad(TD_MIXORD.slice(0, 7), y + 32, 98, 7), rzad(TD_MIXORD.slice(7), y + 136, 98, 7));
+  if (pol) for (let i = 0; i < TD_MIXORD.length; i += 7) rzad(TD_MIXORD.slice(i, i + 7), y + 31 + (i / 7) * 77, 73, 7);
   else {
     // trzy rzędy po dwa żywioły, a z boku wysoka karta Altany (bez żywiołu)
     const bez = TD_TORD.filter((k) => !ZY_W[k]),
@@ -262,5 +262,5 @@ function tdRulesTowers(x, y, w) {
     for (let i = 0; i < zy.length; i += 8) rzad(zy.slice(i, i + 8), y + 31 + (i / 8) * 77, 73, 8, x, w - aw * bez.length);
     bez.forEach((k, i) => rzad([k], y + 31, 227, 1, x + w - aw * (bez.length - i), aw));
   }
-  tdRulesHint((pol ? "⚔ to obrażenia od 1. do 4. poziomu. " : "") + "Dotknij wieży, aby zobaczyć wszystkie liczby.", x, y + (pol ? 244 : 268), w);
+  tdRulesHint("Dotknij wieży, aby zobaczyć wszystkie liczby.", x, y + 268, w);
 }

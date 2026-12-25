@@ -280,6 +280,13 @@ const SFX_GAP = {
     slo: 0.2,
     cew: 0.45,
     para: 0.2,
+    law: 0.5,
+    lawt: 0.15,
+    bal: 0.2,
+    plz: 0.7,
+    ltw: 0.3,
+    krz: 3.2,
+    zim: 2,
     wia: 2.6,
     gust: 0.5,
     mist: 0.4,
@@ -442,6 +449,19 @@ const SFX = {
   // Królowa nadlatuje: trzy dworskie nuty
   boss2: (n, z) => ([440, 554, 659].forEach((f, i) => n(f, 0.9, 0.045, "triangle", 0, 0.22 * i, 0.06)), z(1.2, 1200, 0.025, 2600, 0.2, 0.4)),
   // --- połączone wieże ---
+  // Śnieżna lawina: głuche „hu” i narastający szum toczenia; trafienie – chrupnięcie śniegu
+  law: (n, z) => (n(147, 0.3, 0.045, "triangle", 82, 0, 0.03), z(0.9, 320, 0.05, 760, 0.05, 0.25)),
+  lawt: (n, z) => (z(0.07, 2200, 0.026, 900), n(196, 0.1, 0.026, "sine", 110)),
+  // Gwiezdny balon: szklane „ting” z gwiezdnym pogłosem (akord z tła)
+  bal: (n) => (n(musTone(2), 0.3, 0.026), n(musTone(3) * 2, 0.35, 0.009, "sine", 0, 0.06), n(musTone(1) * 4, 0.3, 0.006, "sine", 0, 0.12)),
+  // Kula plazmowa: ciche buczenie i drobne trzaski
+  plz: (n, z) => (n(98, 0.5, 0.013, "sawtooth", 104, 0, 0.12), z(0.04, 4600, 0.014, 3200, 0.05), z(0.04, 3800, 0.012, 2600, 0.24)),
+  // Burzowy latawiec: łopot płótna, świst i trzask pioruna
+  ltw: (n, z) => (z(0.08, 900, 0.035, 500), z(0.32, 600, 0.05, 2100, 0.05, 0.08), z(0.09, 3400, 0.05, 1300, 0.2), n(155, 0.36, 0.065, "triangle", 56, 0.2)),
+  // Zimowa altana: chłodne tchnienie i dwa szklane dzwoneczki
+  zim: (n, z) => (z(0.5, 2600, 0.018, 4200, 0, 0.18), n(1568, 0.35, 0.01, "sine", 0, 0.08), n(2349, 0.3, 0.007, "sine", 0, 0.2)),
+  // Karuzela: cztery nuty pozytywki w akordzie z tła
+  krz: (n) => [1, 2, 3, 2].forEach((o, i) => (n(2 * musTone(o), 0.32, 0.013, "sine", 0, 0.19 * i), n(5.4 * musTone(o), 0.08, 0.003, "sine", 0, 0.19 * i))),
   ice: (n, z) => (z(0.12, 5000, 0.022, 2600), n(1760, 0.2, 0.018, "sine", 1175)),
   ray: (n) => n(musTone(2), 0.18, 0.022, "sine", 0),
   slam: (n, z) => (z(0.35, 380, 0.08, 140), n(150, 0.3, 0.07, "triangle", 70)),

@@ -1,6 +1,6 @@
 # Little Bean Defense – wieże, ulepszenia, karty i obłok
 
-Stan na lbd-0.9.108. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Liczby każdej wieży są w `td/js/24c_niebo_wieze.js`, `24k_niebo_ogien.js`, `24l_niebo_woda.js`, `24m_niebo_ziemia.js`, `24n_niebo_lod.js`, `24o_niebo_powietrze.js`, `24p_niebo_grom.js`, `24e_niebo_laczenie.js` i `24q_niebo_laczenie2.js`; tutaj zasady, wygląd i decyzje.
+Stan na lbd-0.9.109. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Liczby każdej wieży są w `td/js/24c_niebo_wieze.js`, `24k_niebo_ogien.js`, `24l_niebo_woda.js`, `24m_niebo_ziemia.js`, `24n_niebo_lod.js`, `24o_niebo_powietrze.js`, `24p_niebo_grom.js`, `24e_niebo_laczenie.js`, `24q_niebo_laczenie2.js` i `24r_niebo_laczenie3.js`; tutaj zasady, wygląd i decyzje.
 
 ## Wieże do budowania (pozostałe wieże: niżej, każdy żywioł osobno)
 | Wieża | Rola | Wygląd (zaakceptowany) | Poziom 4: jedna z dwóch dróg |
@@ -33,22 +33,33 @@ Stan na lbd-0.9.108. **Opis stanu, nie historia:** zmianę wpisz w miejsce stare
 
 ## Łączenie wież (24e)
 - Dwie wieże na tym samym poziomie, najwyżej 350 od siebie (`TD_MERGE_D`; przy 195 na pętli i przy stawianiu co drugą nie było czego łączyć – tester, 25.12.2026), za 4◆ → jedna nowa na tym poziomie, drugi krąg wolny.
-- Gromu + Kryształowa = Burzowy kryształ; Gromu + Wiatraczek = Trąba powietrzna; Kryształowa + Wiatraczek = Lodowy wiatrak; Podmuch + Wiatraczek = Cyklon; Altana + Kryształowa = Świetlna altana; Gromu + Podmuch = Gromowy młot; każda wieża ognia + Wiatraczek = Smoczy miech (podpala całą grupę); każda wieża ognia + Kryształowa = Gejzer (para rani w kręgu, przez pancerz, i spowalnia). Innych par nie ma oprócz czterech poniżej.
+- Gromu + Kryształowa = Burzowy kryształ; Gromu + Wiatraczek = Trąba powietrzna; Kryształowa + Wiatraczek = Lodowy wiatrak; Podmuch + Wiatraczek = Cyklon; Altana + Kryształowa = Świetlna altana; Gromu + Podmuch = Gromowy młot; każda wieża ognia + Wiatraczek = Smoczy miech (podpala całą grupę); każda wieża ognia + Kryształowa = Gejzer (para rani w kręgu, przez pancerz, i spowalnia). Dalsze pary są poniżej, innych nie ma.
 - **Woda i ziemia (24q, zgoda użytkowniczki 25.12.2026):** każda wieża wody albo ziemi, tak jak ognia. Woda + Gromu = **Burzowa chmura** (trzy pioruny, deszcz moczy i rani resztę); woda + Kryształowa = **Lodowa fontanna** (tryska i moczy, a mokrych już zatrzymuje); ziemia + Podmuch = **Piaskowa burza** (wir stoi na drodze, rani i spowalnia); ziemia + Altana = **Zaczarowany ogród** (przyspiesza wieże obok, a pnącza łapią stwory).
-- Śnieżna kula, Lodziarnia, Bałwanek, Sterowiec, Dzwonki, Magnes, Słoik i Cewki z niczym się nie łączą; karta mówi „Ta wieża się nie łączy”. Łączenie dla nich: propozycja poniżej, czeka na zgodę.
-- **Propozycja (25.12.2026, czeka na zgodę, nie ma jej w grze).** Szkice: `docs/narzedzia/lbd_szkice_laczenia3.js`. Każda nowa wieża danego żywiołu łączy się tak samo:
+- **Nowe wieże lodu, powietrza i gromu (24r, zgoda użytkowniczki na wszystkie sześć, 25.12.2026).** Rysunki w grze są ze szkiców: `docs/narzedzia/lbd_szkice_laczenia3.js`.
 
-| Składniki | Wynik | Co robi |
-|---|---|---|
-| Śnieżna kula / Lodziarnia / Bałwanek + Podmuch | Śnieżna lawina | śnieżka toczy się drogą naprzeciw stworom i rośnie po każdym trafionym |
-| Śnieżna kula / Lodziarnia / Bałwanek + Altana | Zimowa altana | przyspiesza wieże obok, a ich trafienia spowalniają |
-| Sterowiec / Dzwonki + Kryształowa | Gwiezdny balon | leci za najsilniejszym stworem po całej mapie i strzela kryształem; na bossy |
-| Sterowiec / Dzwonki + Altana | Grająca karuzela | przyspiesza wieże obok, tym mocniej, im większy tłum w kręgu |
-| Magnes / Słoik / Cewki + Kryształowa | Kula plazmowa | trzyma kilka stworów na nitkach prądu; im dłużej, tym mocniej rani |
-| Magnes / Słoik / Cewki + Podmuch | Burzowy latawiec | ściąga stwory z kręgu do tyłu w jedną gromadę i uderza w nią piorunem |
+| Składniki | Wynik | Co robi | 4. poziom |
+|---|---|---|---|
+| Śnieżna kula / Lodziarnia / Bałwanek + Podmuch | Śnieżna lawina `law` | śnieżka toczy się drogą naprzeciw stworom, po każdym trafionym rośnie i bije mocniej (do 8 razy) | toczy się dalej, szybciej rośnie |
+| Śnieżna kula / Lodziarnia / Bałwanek + Altana | Zimowa altana `zim` | wieże obok strzelają szybciej, a ich trafienia bolą o 10–20% bardziej i spowalniają; lekko rani cały krąg | dużo mocniejszy szron |
+| Sterowiec / Dzwonki + Kryształowa | Gwiezdny balon `bal` | leci za najsilniejszym stworem po całej mapie i strzela kryształem; bossy ×1,4 | przebija pancerz |
+| Sterowiec / Dzwonki + Altana | Grająca karuzela `krz` | przyspiesza wieże obok, za każdego stwora w kręgu mocniej (do 10, boss za trzy, razem do 50%); muzyka lekko rani cały krąg | tłum rozpędza ją mocniej |
+| Magnes / Słoik / Cewki + Kryształowa | Kula plazmowa `plz` | trzyma 2–4 stwory na nitkach prądu; przez 4 s siła rośnie do ×2,5–3; omija pancerz | jedna nitka więcej |
+| Magnes / Słoik / Cewki + Podmuch | Burzowy latawiec `ltw` | ściąga stwory do tyłu w jedną gromadę i uderza w nią piorunem; ciężkie o połowę słabiej, bossa spowalnia | większa gromada, dalej |
 
-- Do pilnowania przy robieniu: altana z „Dalekim wzrokiem” dalej łączy się tylko z Kryształową, a Karuzela i Zimowa altana nie sumują się z altaną.
-Na karcie wieży liliowy pasek mówi, czemu nie da się połączyć, i pokazuje obrazki pasujących wież: nic pasującego blisko, różne poziomy, brak ◆ albo wieża już połączona (`tdMergeCzemu` 24e, `tdLaczPasek` 26d).
+| Wieża | 2 | 3 | 5 | 6 | 7 |
+|---|---|---|---|---|---|
+| Śnieżna lawina | Zimny śnieg (spowalnia) | Zaspa (na końcu rozpada się, rani i zatrzymuje obok) | Dobicie | Łamacz osłon | Odpryski śniegu (wybuch) |
+| Zimowa altana | Zaspy wokół (osłona o połowę) | Kruchy szron (+10% od wszystkich) | Mroźny dotyk (co 12. trafienie wież obok zatrzymuje) | Pełna osłona | Wielki mróz (co 6.) |
+| Gwiezdny balon | Mocny strzał | Gwiezdny pył (+12% od wszystkich) | Pogromca bossów (+35%) | Łamacz osłon | Mocny strzał co 3. |
+| Grająca karuzela | Bilety (12 monet) | Zawroty głowy (−12% szybkości) | Bis (pęd trwa 3 s dłużej) | Złote bilety (45 monet) | Wielki finał (do 15 stworów) |
+| Kula plazmowa | Naelektryzowanie | Lepkie nitki (spowalnia) | Wybuch | Łamacz osłon | Mocna nić (przeskakuje bez utraty siły) |
+| Burzowy latawiec | Zdarcie osłon | Naelektryzowanie | Wybuch | Łamacz osłon | Mocny strzał co 3. |
+
+- **Lekkie obrażenia Zimowej altany i Karuzeli** nie były w szkicach. Same przyspieszające przegrywały z dwiema wieżami przed połączeniem (Karuzela 25% wygranych zamiast 67%), a połączenie ma się opłacać.
+- Zimowa altana i Karuzela nie sumują się z inną altaną, także przy „Razem raźniej” (pole `sama`). Altana z „Dalekim wzrokiem” dalej łączy się tylko z Kryształową.
+- Na mapie balon lata, a na kręgu zostaje przystań z gwiazdą (jak maszt Sterowca). Karuzela kręci się i świeci tym mocniej, im większy tłum.
+
+Na karcie wieży liliowy pasek mówi, czemu nie da się połączyć, i pokazuje obrazki pasujących wież: nic pasującego blisko, różne poziomy, brak ◆ albo wieża już połączona. Jeden obrazek na wynik, najwyżej pięć w rzędzie (Kryształowa ma siedem możliwości, więc dwa rzędy) (`tdMergeCzemu` 24e, `tdLaczPasek` 26d).
 - **Daleka latarnia:** altana z „Dalekim wzrokiem” + Kryształowa, obie na 4. poziomie. Sięga całej mapy (95 obrażeń co 1,2 s w najsilniejszego), wszystkie wieże oprócz innych latarni strzelają 30% szybciej i 15% dalej. **Latarnie nie rozpędzają się nawzajem** i nie dodają się do altan przy „Razem raźniej” (lbd-0.9.98), bo kilka latarni niszczyło wszystko przy bramie. Liczby latarni nie ograniczamy (użytkowniczka: „ograniczanie nie jest dobrym wyjściem”). Altana z „Dalekim wzrokiem” łączy się **tylko** z Kryształową; kolejnych takich wież nie dodajemy, byłyby za silne (decyzja użytkowniczki).
 - Każda połączona wieża ma opis i liczby w Poradniku i na karcie „Połącz” (uwaga: „brakuje mi opisu, co robią, ile mają DMG”).
 

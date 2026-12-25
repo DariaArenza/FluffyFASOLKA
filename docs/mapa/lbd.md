@@ -29,6 +29,7 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | `24o_niebo_powietrze.js` | Sterowiec `ste` (statki w `w.lot`, cel `steCel`, szybkość `STE_SP`), Dzwonki `dzw`; `powTick`, lista `TD_POW` |
 | `24p_niebo_grom.js` | Magnes `mag`, Słoik `slo` (ładunek `w.lad`, `sloLad` woła tdFire w 25, `SLO_R`), Cewki `cew` (`cewPary`, `cewOdl`); `gromTick`, lista `TD_GRO` |
 | `24q_niebo_laczenie2.js` | połączenia wody i ziemi: `chb`, `fon`, `pia` (wiry `TD.wiry`, `wiryTick`), `ogr`; dopisuje się do TD_MIXORD. Ładuje się po 24p |
+| `24r_niebo_laczenie3.js` | połączenia nowych wież lodu, powietrza i gromu: `law` (śnieżki `TD.lawy`), `zim` (`zimTraf` z tdMocPo, pole wieży zim z tdAuras), `bal` (balon w `w.bln`, `balCel`), `krz` (tłum `w.tl`, `tdHaste`), `plz` (nitki `w.nici`, `plzSila`), `ltw`; `laczTick`, listy `LAC_LOD`, `LAC_POW`, `LAC_GRO`, pole `sama`. Działanie w OGN_FIRE. Ładuje się po 24q |
 | `24d_niebo_mapa2.js` | mapa 2 „Ogród dmuchawców” (widok 3/4, mięta, zwrotnica): układ ozdób i brzegu (TP_M2), trasy, kręgi, fale. |
 | `24e_niebo_laczenie.js` | łączenie wież (24.12.2026, pomysł z Podwodnej twierdzy w Fasolce). Wieże z altany z „Dalekim wzrokiem”: `TD_FARMIX`, `tdMixRes`, pole `only4`. |
 | `24f_niebo_mapa3.js` | mapa 3 „Wełniana Dolina” (widok 3/4, lawenda, owieczki i włóczka): trasa, układ ozdób (TP_M3), kręgi. |
@@ -98,6 +99,7 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | `28ze_niebo_lod_rys.js` | rysunki kul, gal, blw; plamy `plamyRys`, śnieg na stworze `sniStwor`, `naMapie(w)` (czy to wieża na mapie, nie obrazek w menu); efekty zamc, bryl, sopl |
 | `28zf_niebo_powietrze_grom_rys.js` | rysunki ste (statki w locie `steRys`), dzw, mag, slo, cew (łuki `cewRys`, `groLuk`); efekty piach, dzwk, magn, ladu, luk, spad |
 | `28zg_niebo_laczenie2_rys.js` | rysunki chb, fon, pia, ogr, wiry `wiryRys`; efekty tryk, pnac |
+| `28zh_niebo_laczenie3_rys.js` | rysunki law, zim, bal, krz, plz, ltw; na mapie śnieżki `lawRys`, balony, nitki i płatek szronu `balRys`; efekty mrozk, poryw. Ładuje się po 28zg |
 | `28z_niebo_znikanie.js` | jak znika pokonany stwór (rings k: "pop", dodaje tdHit w 25, rysuje tdDrawShots w 26c). |
 
 ## Kraina Wiatru – ekran wyboru map i ramka
