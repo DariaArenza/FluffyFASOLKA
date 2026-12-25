@@ -222,6 +222,7 @@ function kartDraw() {
   if (TD_ALBUM.open || TD_PAUSE.open || !kartCzeka()) return void (TD_KARW.n = -1);
   const K = TD_KARW;
   if (K.n !== TD.kartN) ((K.n = TD.kartN), (K.t = T), (K.peek = false), (TD.menu = TD.merge = null), tdSfx("ready"));
+  if (K.peek && TD.menu) return; // menu budowy i karta wieży mają pierwszeństwo; przycisk wraca po ich zamknięciu
   if (K.peek) return void tdBtn(VW / 2 - 80, VH - 88, 160, 34, "Wybierz kartę", () => ((K.peek = false), (TD.menu = null), tdSfx("tap")), { primary: 1, fs: 14 });
   TDui = []; // pod kartami nic nie reaguje
   ctx.fillStyle = "rgba(46,42,85,.55)";
