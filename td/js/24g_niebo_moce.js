@@ -96,7 +96,29 @@ const tdMocTxt = (k, n, lv) => {
   return `${m[2]}: ` + (m[0] === "obie" && lv >= 3 ? (lv === 4 ? t.lv4 : t.lv4b) : m[3]);
 };
 // Poziom 7 podstawowej wieży łączy obie drogi: lepsza z dwóch wartości (woła tdLvV, 33)
-const TD_OBIE = { dmg: 1, rng: 1, chain: 1, pierce: 1, multi: 1, weak: 1, amp: 1, reach: 1, heavy: 1, ogp: 1, ogs: 1, skok: 1, slow: -1 };
+const TD_OBIE = {
+  dmg: 1,
+  rng: 1,
+  chain: 1,
+  pierce: 1,
+  multi: 1,
+  weak: 1,
+  amp: 1,
+  reach: 1,
+  heavy: 1,
+  ogp: 1,
+  ogs: 1,
+  skok: 1,
+  naj: 1,
+  pam: 1,
+  pry: 1,
+  area: 1,
+  zap: 1,
+  rob: 1,
+  smd: 1,
+  smn: 1,
+  slow: -1,
+};
 function tdObie(k, key, a, lv, rk) {
   if (rk !== 3 || lv < 3 || !TD_TOWERS[k].lv4b || !TD_OBIE[key] || a[4] === undefined) return a[lv];
   return TD_OBIE[key] > 0 ? Math.max(a[3], a[4]) : Math.min(a[3], a[4]);

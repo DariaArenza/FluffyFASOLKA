@@ -1,4 +1,4 @@
-// 24c_niebo_wieze.js — Little Bean Defense, Podniebne Królestwo: pięć wież lokacji (krok 5, 7.12.2026).
+// 24c_niebo_wieze.js — Little Bean Defense, Podniebne Królestwo: wieże Kryształowa, Gromu, Wiatraczek, Altana, Podmuch i Piecyk. Trzy pozostałe wieże ognia – 24k.
 // Każda wieża ma jedną wyraźną zasadę i 4 poziomy (lvMax); poziomy 2–3 za monety, 4. za monety i TD_MASTER_EN energii ◆.
 // Na 4. poziomie (mistrz, tdMaster) wybiera się jedną z dwóch dróg (24.12.2026): lv = 3 – pierwsza (opis lv4), lv = 4 – druga (lv4b);
 // dlatego tablice mają pięć wartości: poziomy 1–3, 4A, 4B. way / wayI – nazwy i ikonki dróg.
@@ -142,7 +142,7 @@ const TD_TOWERS = {
 };
 // Kolejność w menu budowy
 // Wieże tego samego żywiołu stoją obok siebie, żeby kolory pod przyciskami (zyMenu, 28za) się łączyły
-const TD_TORD = ["pie", "kry", "grom", "wia", "pod", "alt"];
+const TD_TORD = ["pie", "soc", "lam", "jaj", "kry", "grom", "wia", "pod", "alt"]; // soc, lam, jaj – 24k
 // Czy wieża jest mistrzem (ostatni, 4. poziom) – wtedy działa premia lv4
 function tdMaster(w) {
   return w.lv >= TD_TOWERS[w.k].lvMax - 1;
@@ -182,6 +182,7 @@ function tdSkyFire(w) {
     tdSfx("wia");
     return true;
   }
+  if (OGN_FIRE[w.k]) return OGN_FIRE[w.k](w, inR, tx, ty); // Soczewka, Lampiony, Jajo (24k)
   // Pozostałe celują w stwora najbliżej bazy; stwory, które i tak zginą od pocisków w locie (e.pend), na końcu
   const cand = TD.enemies.filter((e) => inR(e)).map((e) => [e.d - e.route.len - ((e.pend || 0) >= e.hp + (e.kubS || 0) ? 1e6 : 0) - (w.k === "pie" && e.pal > 0.4 ? 1e5 : 0), e]);
   if (!cand.length) return false;
@@ -284,6 +285,11 @@ function tdSkyChips(k, lv, sen, rk) {
     add("rate", "⏱", tdNum(v("rate") * tdSenK(sen)) + " s");
     add("rng", "◎", tdRngTxt(v("rng")));
     if (v("ogp")) (add("ogp", "🔥", v("ogp") + "/s"), add("ogs", "⌛", tdNum(v("ogs")) + " s"));
+    if (v("naj")) (add("naj", "☀", "×" + tdNum(v("naj"))), add("grz", "⌛", tdNum(v("grz")) + " s"));
+    if (v("pry")) add("pry", "✳", "+" + v("pry"));
+    if (v("zap")) add("zap", "🏮", v("zap"));
+    if (v("rob") > 1) add("rob", "✚", "po " + v("rob"));
+    if (v("cie")) (add("cie", "🥚", v("cie")), add("smd", "🐉", (v("smn") > 1 ? v("smn") + "×" : "") + v("smd")));
     if (v("skok")) add("skok", "✦", v("skok"));
     if (v("chain")) add("chain", "⚡", "×" + v("chain"));
     if (v("kb")) add("kb", "↩", v("kb"));

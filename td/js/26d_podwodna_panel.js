@@ -77,6 +77,13 @@ const TD_CHIP = {
   ogp: ["obrażeń od ognia", "#FFE9DC"],
   ogs: ["płonie przez", "#FFE9DC"],
   skok: ["podpala obok", "#FFE3EA"],
+  naj: ["po rozgrzaniu", "#FFF1C2"],
+  grz: ["rozgrzewa się", "#DDF3F6"],
+  pry: ["boczne promienie", "#E4E6FA"],
+  zap: ["zapas", "#FFF1C2"],
+  rob: ["zapala naraz", "#E4E6FA"],
+  cie: ["do smoczka", "#FFF1C2"],
+  smd: ["smoczek bije", "#FFE3EA"],
 };
 // Sama wartość, bez słów, które są już w podpisie
 const tdChipVal = (c) => (/^(heavy|near|pierce)$/.test(c.id) ? "tak" : c.v.replace(/^(wieże|przerwa|zasięg|krąg|ciężkie) | cele$/g, ""));
@@ -113,6 +120,14 @@ function tdPanelPos(m, w, h) {
     bot = VH - 50,
     clampY = (y) => Math.max(top, Math.min(bot - h, y));
   if (m.kind === "swap") return [UI_BAR.en - 14, top + 2]; // wymiana ◆: pod licznikiem energii
+  if (m.kolo) {
+    // obok pierścieni, po stronie, gdzie jest więcej miejsca
+    const q = tdTf(),
+      sx = q.mx + m.kolo.x,
+      R = m.kolo.R + 8,
+      prawo = VW - 8 - sx - R >= sx - R - 8;
+    return [Math.max(8, Math.min(VW - 8 - w, prawo ? sx + R : sx - R - w)), clampY(q.my + m.kolo.y - h / 2)];
+  }
   const f = tdTf(),
     X = [f.mx + m.x * f.sc - 30, f.mx + m.x * f.sc + 30],
     Y = [f.my + m.y * f.sc - 50, f.my + m.y * f.sc + 16];
@@ -338,12 +353,12 @@ function tdLaczPasek(c, obr, x, y, w, h) {
   uiMixIco();
   ctx.restore();
   tdDataText(c.t, x + 32, y + 14, TDF(900, 11), TDUI.title, "left", w - 38);
-  tdDataText(obr || !c.l.length ? c.co : "Pasuje: " + c.l.map((q) => TD_TOWERS[q[0]].n).join(", "), x + 32, y + 26.5, TDF(700, 9.5), TDUI.text, "left", w - 38);
+  tdDataText(obr || !c.l.length ? c.co : "Pasuje: " + c.l.map((q) => q[3] || TD_TOWERS[q[0]].n).join(", "), x + 32, y + 26.5, TDF(700, 9.5), TDUI.text, "left", w - 38);
   if (!obr) return;
   const n = c.l.length,
     kw = Math.min(62, (w - 10 - 4 * (n - 1)) / n),
     x0 = x + (w - n * kw - 4 * (n - 1)) / 2;
-  c.l.forEach(([k, s, stan], i) => {
+  c.l.forEach(([k, s, stan, nazwa], i) => {
     const kx = x0 + i * (kw + 4),
       ky = y + 33;
     ctx.fillStyle = "#FFFDF8";
@@ -355,7 +370,7 @@ function tdLaczPasek(c, obr, x, y, w, h) {
     if (stan < 0) ctx.globalAlpha = 0.75;
     tdTower({ k, x: 0, y: 14, lv: 0, anim: 0, cd: 1, stun: 0 });
     ctx.restore();
-    tdDataText(TD_TOWERS[k].n, kx + kw / 2, ky + 33, TDF(800, 8.5), TDUI.title, "center", kw - 4);
+    tdDataText(nazwa || TD_TOWERS[k].n, kx + kw / 2, ky + 33, TDF(800, 8.5), TDUI.title, "center", kw - 4);
     tdDataText(s, kx + kw / 2, ky + 42.5, TDF(800, 8), stan === 0 ? "#C2476B" : stan ? TDUI.sub : TDUI.accD, "center", kw - 4);
   });
 }
@@ -367,11 +382,11 @@ function tdDiver(f, m) {
   const a = Math.min(1, (T - m.t0) / 0.25),
     pop = 1 - Math.pow(1 - a, 3),
     o = m.pick >= 0 ? m.opts[m.pick] : null,
-    flip = !!o && o.x > m.x,
+    flip = !!o && o.x > (m.kolo ? m.kolo.x : m.x),
     s = 0.78 * f.sc * pop;
   if (s <= 0) return;
   ctx.save();
-  ctx.translate(f.mx + m.x * f.sc, f.my + (m.y + 4) * f.sc);
+  ctx.translate(f.mx + (m.kolo ? m.kolo.x : m.x) * f.sc, f.my + (m.kolo ? m.kolo.y + 14 : m.y + 4) * f.sc);
   ctx.scale(flip ? -s : s, s);
   sqNew(0, 0, 1, { happy: T - m.t0 < 0.7 });
   if (TD.L && TD.L.look === "sky") return void ctx.restore(); // na niebie sama myszka – bez hełmu nurka i bąbelków

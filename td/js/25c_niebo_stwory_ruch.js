@@ -122,6 +122,7 @@ function tdHit(e, dmg, pierce, quiet, src) {
     return;
   }
   tdMocPop(e, src);
+  jajGrzej(e); // Smocze jajo (24k)
   kartPop(e);
   if (def.split) for (let i = 0; i < def.split[1]; i++) tdFoeChild(def.split[0], e.route, e.d - 11 * i, def.split[2], { gold: 1, sm: 0.8, off: 7 * (i - 1) });
   if (src) src.kills = (src.kills || 0) + 1;

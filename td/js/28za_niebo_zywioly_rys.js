@@ -55,7 +55,8 @@ const ZY_IKO = {
     ctx.strokeStyle = "#FFFFFF";
     ctx.lineWidth = r * 0.24;
     ctx.beginPath();
-    for (let i = 0; i < 3; i++) (ctx.moveTo(r * 0.8 * Math.cos(i * 1.0472 + 0.5236), r * 0.8 * Math.sin(i * 1.0472 + 0.5236)), ctx.lineTo(-r * 0.8 * Math.cos(i * 1.0472 + 0.5236), -r * 0.8 * Math.sin(i * 1.0472 + 0.5236)));
+    for (let i = 0; i < 3; i++)
+      (ctx.moveTo(r * 0.8 * Math.cos(i * 1.0472 + 0.5236), r * 0.8 * Math.sin(i * 1.0472 + 0.5236)), ctx.lineTo(-r * 0.8 * Math.cos(i * 1.0472 + 0.5236), -r * 0.8 * Math.sin(i * 1.0472 + 0.5236)));
     ctx.stroke();
   },
   // romb z piorunem
@@ -132,29 +133,43 @@ function zyPierscien(w) {
 }
 
 // ---------- menu budowy ----------
-// Pod przyciskami: wycinki okręgu w kolorach żywiołów (wieże tego samego żywiołu stoją obok siebie, TD_TORD)
+// Pod przyciskami: półprzezroczyste pierścienie (układ: tdKola, 27), w każdym pola w kolorach żywiołów
 function zyMenu(f, m) {
-  if (m.kind !== "pad" || !m.luk) return;
-  const [cx, cy, R, kat, flip] = m.luk,
-    x = f.mx + cx * f.sc,
-    y = f.my + cy * f.sc,
-    pol = kat.length > 1 ? (kat[1] - kat[0]) / 2 : 20;
-  ctx.save();
-  m.opts.forEach((o, i) => {
-    const z = ZY_W[o.id],
-      n = m.opts[i + 1] && ZY_W[m.opts[i + 1].id] === z,
-      p = i && ZY_W[m.opts[i - 1].id] === z,
-      a = ((kat[i] - pol + (p ? 0 : 1.2)) * Math.PI) / 180,
-      b = ((kat[i] + pol - (n ? 0 : 1.2)) * Math.PI) / 180;
-    ctx.globalAlpha = z ? 0.5 : 0.4;
-    ctx.fillStyle = z ? ZY[z].c : "#FFFFFF";
+  const K = m.kolo;
+  if (!K) return;
+  const x = f.mx + K.x,
+    y = f.my + K.y;
+  // krąg, na którym stanie wieża; gdy pierścienie musiały się odsunąć – z nitką od ich środka
+  const px = f.mx + m.x,
+    py = f.my + m.y;
+  if (Math.hypot(px - x, py - 10 - y) > 24) {
+    ctx.strokeStyle = "rgba(255,255,255,.85)";
+    ctx.lineWidth = 2.4;
+    ctx.setLineDash([5, 5]);
     ctx.beginPath();
-    ctx.arc(x, y, R * f.sc + 27, flip * a, flip * b, flip < 0);
-    ctx.arc(x, y, R * f.sc - 25, flip * b, flip * a, flip > 0);
-    ctx.closePath();
-    ctx.fill();
-  });
-  ctx.restore();
+    ctx.moveTo(x, y);
+    ctx.lineTo(px, py);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  ctx.strokeStyle = "#FFD45E";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.ellipse(px, py, 20, 14, 0, 0, 6.283);
+  ctx.stroke();
+  for (const { r, pola } of K.kola)
+    for (const { z, a, b } of pola) {
+      const caly = pola.length === 1,
+        q = caly ? 0 : 1.3 / r; // przerwa między polami
+      ctx.beginPath();
+      ctx.arc(x, y, r + TD_KOLA_G, a + q, b - q);
+      ctx.arc(x, y, r - TD_KOLA_G, b - q, a + q, true);
+      ctx.closePath();
+      ctx.globalAlpha = z ? 0.5 : 0.42;
+      ctx.fillStyle = z ? ZY[z].c : "#FFFFFF";
+      ctx.fill();
+    }
+  ctx.globalAlpha = 1;
 }
 // Na przycisku wieży: znaczek żywiołu i strzałka na najbliższą falę
 function zyPrzycisk(id, x, y) {
@@ -225,6 +240,17 @@ function zyOknoDraw() {
     y = (VH - h) / 2 + 8,
     teraz = zyTeraz(),
     kol = (l, cx, cy, m) => {
+      // cztery wieże jednego żywiołu: same obrazki obok siebie
+      if (l.length > 2) {
+        l.forEach((k, i) => {
+          ctx.save();
+          ctx.translate(cx + 13 + 33 * i, cy + 3);
+          ctx.scale(0.42, 0.42);
+          tdTower({ k, x: 0, y: 14, lv: 0, anim: 0, cd: 1, stun: 0 });
+          ctx.restore();
+        });
+        return zyStrzalka(m, cx + 36 + 33 * (l.length - 1), cy, 4.6);
+      }
       const cw = Math.min(82, 160 / l.length);
       l.forEach((k, i) => {
         const px = cx + cw * i;
@@ -242,19 +268,29 @@ function zyOknoDraw() {
   TDui.push({ x: 0, y: 0, w: VW, h: VH, fn: zyZamknij }, { x, y, w, h, fn: null });
   uiWindow(x, y, w, h, "Żywioły", "", zyZamknij);
   tdDataText("Stwory", x + 22, y + 52, TDF(800, 11), TDUI.sub);
-  tdDataText(`Najmocniej (×${tdNum(ZYS.mocno)})`, x + 122, y + 52, TDF(800, 11), "#1F7A4B");
-  tdDataText(`Najsłabiej (×${tdNum(ZYS.slabo)})`, x + 312, y + 52, TDF(800, 11), "#B83468");
+  tdDataText(`Najmocniej (×${tdNum(ZYS.mocno)})`, x + 134, y + 52, TDF(800, 11), "#1F7A4B");
+  tdDataText(`Najsłabiej (×${tdNum(ZYS.slabo)})`, x + 318, y + 52, TDF(800, 11), "#B83468");
   ZY_ST.forEach((z, i) => {
-    const by = y + 58 + 45 * i;
+    const by = y + 57 + 37 * i;
     ctx.fillStyle = ZY[z].cl;
-    rr(x + 14, by, w - 28, 41, 12);
+    rr(x + 14, by, w - 28, 34, 11);
     ctx.fill();
-    if (teraz.includes(z)) ((ctx.strokeStyle = "#F7B84A"), (ctx.lineWidth = 2.5), rr(x + 14, by, w - 28, 41, 12), ctx.stroke());
-    zyIko(z, x + 34, by + 20, 9);
-    tdDataText(ZY[z].N, x + 52, by + (teraz.includes(z) ? 19 : 24), TDF(900, 13), TDUI.title);
-    if (teraz.includes(z)) tdDataText(TD.mode === "wave" ? "ta fala" : "następna", x + 52, by + 32, TDF(700, 10), TDUI.sub);
-    kol(TD_TORD.filter((k) => ZY_W[k] === ZY[z].slab), x + 122, by + 20, 1);
-    kol(TD_TORD.filter((k) => ZY_W[k] === ZY[z].odp), x + 312, by + 20, -1);
+    if (teraz.includes(z)) ((ctx.strokeStyle = "#F7B84A"), (ctx.lineWidth = 2.5), rr(x + 14, by, w - 28, 34, 11), ctx.stroke());
+    zyIko(z, x + 34, by + 17, 8);
+    tdDataText(ZY[z].N, x + 52, by + (teraz.includes(z) ? 16 : 21), TDF(900, 13), TDUI.title);
+    if (teraz.includes(z)) tdDataText(TD.mode === "wave" ? "ta fala" : "następna", x + 52, by + 28, TDF(700, 10), TDUI.sub);
+    kol(
+      TD_TORD.filter((k) => ZY_W[k] === ZY[z].slab),
+      x + 134,
+      by + 17,
+      1,
+    );
+    kol(
+      TD_TORD.filter((k) => ZY_W[k] === ZY[z].odp),
+      x + 318,
+      by + 17,
+      -1,
+    );
   });
   tdDataText("Połączona wieża ma oba żywioły i liczy się lepszy. Altana nie ma żywiołu.", x + w / 2, y + 252, TDF(600, 10.5), TDUI.sub, "center", w - 36);
   tdRada("miej wieże kilku żywiołów. Przy budowie zielona strzałka pokazuje dobrą wieżę.", x + 14, y + h - 58, w - 28);
@@ -390,11 +426,7 @@ SKY_TW.pie = (x0, y0, lv, anim, charge) => {
   skyPieOkno(0, -2.5 - H * 0.5, [5, 5.4, 6.4, 6.6][lv], g, t);
   // drewienka przy piecu
   if (lv >= 1)
-    for (const [x, y] of [
-      [-13, 0],
-      [-13, -3.4],
-      ...(lv >= 2 ? [[-13, -6.8]] : []),
-    ]) {
+    for (const [x, y] of [[-13, 0], [-13, -3.4], ...(lv >= 2 ? [[-13, -6.8]] : [])]) {
       ctx.fillStyle = "#8A5A3C";
       rr(x - 3.4, y - 3, 6.8, 3, 1.4);
       ctx.fill();

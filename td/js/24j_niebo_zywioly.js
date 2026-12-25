@@ -8,12 +8,13 @@ const ZY = {
   woda: { n: "woda", d: "wody", N: "Woda", slab: "grom", odp: "lod", c: "#3E95E0", cl: "#D6EBFF" },
   ziemia: { n: "ziemia", d: "ziemi", N: "Ziemia", slab: "wiatr", odp: "grom", c: "#A0704A", cl: "#F3E2CF" },
   lod: { n: "lód", d: "lodu", N: "Lód", slab: "ogien", odp: "wiatr", c: "#4DBBE6", cl: "#D9F4FD" },
+  // powietrze (dodane 25.12.2026, „zapomnieliśmy o tym żywiole”); klucz „wiatr” jest wspólny dla stworów i wież
+  wiatr: { n: "powietrze", d: "powietrza", N: "Powietrze", slab: "grom", odp: "wiatr", c: "#3DB39A", cl: "#D8F5EC" },
   // tylko wieże
   grom: { n: "grom", d: "gromu", N: "Grom", c: "#E3A81C", cl: "#FFF1C2" },
-  wiatr: { n: "wiatr", d: "wiatru", N: "Wiatr", c: "#3DB39A", cl: "#D8F5EC" },
 };
-const ZY_ST = ["ogien", "woda", "ziemia", "lod"]; // żywioły stworów
-const ZY_W = { kry: "lod", grom: "grom", wia: "wiatr", pod: "wiatr", pie: "ogien" };
+const ZY_ST = ["ogien", "woda", "ziemia", "lod", "wiatr"]; // żywioły stworów
+const ZY_W = { kry: "lod", grom: "grom", wia: "wiatr", pod: "wiatr", pie: "ogien", soc: "ogien", lam: "ogien", jaj: "ogien" };
 let ZYS = {
   mocno: 1.5, // cios w słaby punkt
   slabo: 0.5, // cios w odpornego
@@ -33,19 +34,19 @@ function zyMoc(k, z) {
 }
 // To samo dla całej fali (jeden albo dwa żywioły)
 const zyOcena = (k, zz) => Math.sign(zz.reduce((s, z) => s + zyMoc(k, z), 0));
-// Żywioły fali w (od 1): każda czwórka fal z żywiołem ma wszystkie cztery, w kolejności zależnej od mapy
+// Żywioły fali w (od 1): każda piątka fal z żywiołem ma wszystkie pięć, w kolejności zależnej od mapy
 function zyKolej(L, i) {
   const talia = (q) => {
     const r = tdRng(104729 * (q + 1) + 7919 * (TD_LEVELS.indexOf(L) + 1)), // seed mapy się powtarza, numer nie
       a = ZY_ST.slice();
     for (let t = 0; t < 4; t++) r(); // pierwsze losy z podobnych ziaren są prawie takie same
-    for (let t = 3; t > 0; t--) {
+    for (let t = a.length - 1; t > 0; t--) {
       const l = Math.floor(r() * (t + 1));
       [a[t], a[l]] = [a[l], a[t]];
     }
     return a;
   };
-  return talia(Math.floor(i / 4))[i % 4];
+  return talia(Math.floor(i / ZY_ST.length))[i % ZY_ST.length];
 }
 function zyFala(L, w) {
   if (w < ZYS.od || (w <= L.waves && (w - ZYS.od) % 2)) return [];
@@ -54,7 +55,7 @@ function zyFala(L, w) {
     a = zyKolej(L, i);
   if (w < ZYS.dwa) return [a];
   const b = zyKolej(L, i + 2);
-  return b === a ? [a, ZY_ST[(ZY_ST.indexOf(a) + 1) % 4]] : [a, b];
+  return b === a ? [a, ZY_ST[(ZY_ST.indexOf(a) + 1) % ZY_ST.length]] : [a, b];
 }
 // Fala, na którą gracz się szykuje (w przerwie następna, w czasie fali – ta)
 const zyTeraz = () => (TD.L ? zyFala(TD.L, TD.mode === "wave" ? TD.wave : TD.wave + 1) : []);
@@ -66,7 +67,7 @@ function zyDaj(e) {
 // Mnożnik ciosu; u – odporność nauczona (36). Dwie odporności się nie mnożą, liczy się mocniejsza.
 function zyTraf(e, src, u) {
   const m = src && e.zy ? zyMoc(src.k, e.zy) : 0,
-    k = (e.kruT > 0 ? 1 + ZYS.kru : 1) * (e.pal > 0 && tdDrz("pie3") ? 1.1 : 1); // „Rozgrzane” (33d)
+    k = (e.kruT > 0 ? 1 + ZYS.kru : 1) * (e.pal > 0 && tdDrz("ogn3") ? 1.1 : 1); // „Rozgrzane” (33d)
   if (!m) return u * k;
   if (!(e.zyZ === m && T - e.zyT < 0.25)) ((e.zyZ = m), (e.zyT = T)); // błysk nie zaczyna się od nowa przy każdym ciosie
   if (m > 0 && ZY[e.zy].slab === "wiatr") zyWiatr(e);
@@ -77,14 +78,14 @@ function zyWiatr(e) {
   if (!(e.kruT > 0)) tdFx(e.x, e.y, "#B98A5E", 5);
   e.kruT = ZYS.kruT;
 }
-// Ile z siły wiatru (spowolnienie, cofanie) zostaje na stworze: na lodzie połowa
+// Ile z siły wiatru (spowolnienie, cofanie) zostaje na stworze: na lodzie i powietrzu połowa
 const zyWiatrQ = (w, e) => (zyMoc(w.k, e.zy) < 0 ? ZYS.slabo : 1);
 
 // ---------- ogień Piecyka ----------
 // e.pal – ile s jeszcze płonie, e.palD – obrażenia na sekundę, e.palK – dołożony ogień (moc „Dokładanie”), e.palW – wieża
 const PIE_KROK = 0.5,
   PIE_SKOK = 55; // jak daleko przeskakują iskry
-const pieCzas = (w) => tdStat(w, "ogs") + (drzW(w, "pie1") ? 1 : 0);
+const pieCzas = (w) => tdStat(w, "ogs") + (drzW(w, "ogn1") ? 1 : 0);
 function piePal(e, w, d, s) {
   if (e.hp <= 0) return;
   const dok = tdMoc(w, "dok");
@@ -121,14 +122,14 @@ function zyTick(dt) {
     tdHit(e, e.palD * PIE_KROK, true, true, e.palW); // ogień omija pancerz
     TD_WTOR--;
     if (e.hp <= 0) tdMocPop(e, e.palW); // „Fajerwerk” działa też od ognia
-    if (e.hp <= 0 && drzW(e.palW, "pie2")) {
+    if (e.hp <= 0 && drzW(e.palW, "ogn2")) {
       const o = tdNear(e.x, e.y, 90).filter((q) => q !== e && !(q.pal > 0))[0];
       if (o) (piePal(o, e.palW, e.palD, 2), TD.rings.push({ k: "iskra", x: e.x, y: e.y - 6, x2: o.x, y2: o.y - 6, t: 0, max: 0.3 }));
     }
   }
   // „Wielki piec” (33d)
-  if (tdDrz("pie4") && Math.floor(TD.falT / 12) > Math.floor((TD.falT - dt) / 12)) {
-    const w = TD.towers.filter((q) => drzRod(q, "pie")).sort((a, b) => tdStat(b, "ogp") - tdStat(a, "ogp"))[0];
+  if (tdDrz("ogn4") && Math.floor(TD.falT / 12) > Math.floor((TD.falT - dt) / 12)) {
+    const w = TD.towers.filter((q) => drzRod(q, "ogn")).sort((a, b) => tdStat(b, "ogp") - tdStat(a, "ogp"))[0];
     if (!w) return;
     for (const e of TD.enemies) piePal(e, w, tdStat(w, "ogp"), 2);
     TD.rings.push({ k: "gust", x: w.x, y: w.y - 12, r: 200, t: 0, max: 0.7 });
@@ -139,7 +140,7 @@ function zyTick(dt) {
 // ---------- zapowiedź ----------
 const TD_ZYW = { open: false };
 // Najmocniejsze i najsłabsze żywioły wież na żywioł stwora z
-const zyWieze = (m) => TD_TORD.filter((k) => ZY_W[k] === m).map((k) => TD_TOWERS[k].n);
+const zyWieze = (m) => (m === "ogien" ? ["wieże ognia"] : TD_TORD.filter((k) => ZY_W[k] === m).map((k) => TD_TOWERS[k].n));
 const zyZdanie = (z) => `${ZY[z].N}: najmocniej ${zyWieze(ZY[z].slab).join(" i ")}, najsłabiej ${zyWieze(ZY[z].odp).join(" i ")}.`;
 // woła updateTD: nowa przerwa → napis, za pierwszym razem okienko
 function zyZapowiedz(dt) {

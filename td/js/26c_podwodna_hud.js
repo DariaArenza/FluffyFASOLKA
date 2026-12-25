@@ -91,6 +91,11 @@ function tdDrawShots() {
       ctx.restore();
       continue;
     }
+    if (s.k === "lam") {
+      lamRys(s); // Lampiony (28zb)
+      ctx.restore();
+      continue;
+    }
     ctx.rotate(8 * T);
     if (s.big) ctx.scale(1.7, 1.7);
     ctx.fillStyle = TDC.crysL;
@@ -182,7 +187,9 @@ function tdDynamic(f) {
   prMapa(); // znaczki premii, po fali obrażenia (37)
   weSenne(); // „z z z” przy sennych kręgach (30g)
   weWelna(); // lecące kłębki kota i znak dotknięcia nad oplątaną wieżą (30h)
+  socPromien(); // promień Soczewki (28zb)
   tdDrawShots();
+  smokRys(); // smoczek z jaja (28zb)
   tdDrawMerge(); // tryb łączenia (24e)
   oblRysNad(); // spadający obłok (34d)
   tdSkyFront(); // welon gęstej chmury nad stworami (28d)

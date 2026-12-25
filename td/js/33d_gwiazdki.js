@@ -1,5 +1,5 @@
 // 33d_gwiazdki.js — Little Bean Defense: drzewko stałych Ulepszeń za gwiazdki (lbd-0.9.87; wcześniej sześć kart z procentami – użytkowniczka: „mało i niskiej jakości”).
-// Siedem gałęzi po cztery ulepszenia: sześć wież i myszka. Prawie każde zmienia działanie, a nie samą liczbę. Kupuje się po kolei, od góry w dół.
+// Siedem gałęzi po cztery ulepszenia: pięć wież, wspólna gałąź wież ognia i myszka. Prawie każde zmienia działanie, a nie samą liczbę. Kupuje się po kolei, od góry w dół.
 // Gwiazdki: z map (1–3) i za setną falę (TD_FAR_STARS). Wszystkich jest mniej niż kosztuje całe drzewko, więc gracz wybiera. Oddać je można na ekranie krainy.
 // Okienko na ekranie krainy i zakładka w Poradniku (28i) mają tę samą treść: tdDrzTresc. Zapis: TDS.drz = {id: 1}; dawne ulepszenia (coin, dmg…) nic nie kosztują, więc ich gwiazdki wracają same.
 // Działanie: tdDrz(id) w 24c, 24g, 25, 25b, 27, 33 i funkcje na dole tego pliku. Ikonki – 33f.
@@ -7,6 +7,7 @@ const TD_DRZ = [
   {
     k: "kry",
     n: "Kryształowa",
+    s: "Kryształ",
     c: "#3FA9DC",
     cl: "#DDF1FB",
     u: [
@@ -19,6 +20,7 @@ const TD_DRZ = [
   {
     k: "grom",
     n: "Wieża gromu",
+    s: "Grom",
     c: "#8465D0",
     cl: "#EAE3FA",
     u: [
@@ -65,15 +67,17 @@ const TD_DRZ = [
     ],
   },
   {
-    k: "pie",
-    n: "Piecyk",
+    k: "ogn", // wspólna dla czterech wież ognia (25.12.2026, wcześniej sam Piecyk – klucze pie1…4)
+    w: "pie",
+    n: "Wieże ognia",
+    s: "Ogień",
     c: "#E2683C",
     cl: "#FDE6DA",
     u: [
-      ["Suche drewno", "Stwory podpalone przez Piecyk płoną o sekundę dłużej."],
+      ["Suche drewno", "Stwory podpalone przez wieże ognia płoną o sekundę dłużej."],
       ["Ogień nie gaśnie", "Gdy płonący stwór zniknie, ogień przeskakuje na najbliższego, który nie płonie."],
       ["Rozgrzane", "Płonące stwory dostają o 10% więcej obrażeń od wszystkich wież."],
-      ["Wielki piec", "Gdy masz Piecyk, co 12 s wszystkie stwory na mapie zaczynają płonąć na 2 s."],
+      ["Wielki piec", "Gdy masz wieżę ognia, co 12 s wszystkie stwory na mapie zaczynają płonąć na 2 s."],
     ],
   },
   {
@@ -91,6 +95,8 @@ const TD_DRZ = [
 ];
 const TD_DRZ_COST = [1, 1, 2, 3]; // cena kolejnych ulepszeń w gałęzi (gałąź 7, całość 49)
 const TD_DRZW = { open: false, sel: [0, 0] }; // sel – wybrane pole [gałąź, stopień]
+// dawne ulepszenia Piecyka przechodzą na wieże ognia
+if (TDS.drz) for (let j = 1; j < 5; j++) if (TDS.drz["pie" + j]) ((TDS.drz["ogn" + j] = 1), delete TDS.drz["pie" + j]);
 const tdDrz = (id) => !!(TDS.drz && TDS.drz[id]);
 const tdDrzN = (k) => TD_DRZ_COST.filter((_, j) => tdDrz(k + (j + 1))).length; // ile kupionych w gałęzi
 // Zdobyte gwiazdki: z map i za setne fale; tdDrzFree – jeszcze niewydane
@@ -151,9 +157,9 @@ function tdDrzTresc(x, y, w, bot) {
     ctx.save();
     ctx.translate(cx, y + 31);
     if (d.k === "mysz") (ctx.scale(0.62, 0.62), sqNew(12, 4, 1, {}));
-    else (ctx.scale(0.5, 0.5), tdTower({ k: d.k, x: 0, y: 8, lv: Math.min(2, n), anim: 0, cd: 1, stun: 0 }));
+    else (ctx.scale(0.5, 0.5), tdTower({ k: d.w || d.k, x: 0, y: 8, lv: Math.min(2, n), anim: 0, cd: 1, stun: 0 }));
     ctx.restore();
-    tdDataText(tdFitLine(d.n, cw - 7, 10, 7.5, 900), cx, y + 46, ctx.font, d.c, "center");
+    tdDataText(tdFitLine(d.s || d.n, cw - 7, 10, 7.5, 900), cx, y + 46, ctx.font, d.c, "center");
     // łączniki
     ctx.lineCap = "round";
     for (let j = 0; j < 3; j++) {
@@ -236,7 +242,7 @@ function tdDrzTresc(x, y, w, bot) {
 // ---------- działanie ----------
 // Ulepszenia wież działają też na wieże, które powstały z ich połączenia
 const DRZ_ROD = {};
-const drzRod = (w, k) => w.k === k || (DRZ_ROD[w.k] = DRZ_ROD[w.k] || (TD_TOWERS[w.k].mut ? tdMixFrom(w.k) : [])).includes(k);
+const drzRod = (w, k) => (k === "ogn" && zyW(w.k).includes("ogien")) || w.k === k || (DRZ_ROD[w.k] = DRZ_ROD[w.k] || (TD_TOWERS[w.k].mut ? tdMixFrom(w.k) : [])).includes(k);
 const drzW = (w, id) => !!w && tdDrz(id) && drzRod(w, id.slice(0, -1));
 const tdGromHop = () => TD_GROM_HOP * (tdDrz("grom1") ? 1.5 : 1),
   tdGromJump = () => (tdDrz("grom3") ? 0.85 : TD_GROM_JUMP),

@@ -5,6 +5,8 @@
 const TD_MERGE = 4; // koszt w ◆
 let TD_MERGE_D = 350; // jak blisko muszą stać kręgi (195 było za mało: na pętli i przy stawianiu co drugą nie dało się łączyć – tester, 25.12.2026)
 const TD_MIX = { "grom+kry": "bur", "grom+wia": "tra", "kry+wia": "lod", "pod+wia": "cyk", "alt+kry": "swi", "grom+pod": "mlo", "pie+wia": "mie", "kry+pie": "gej" };
+// Każda wieża ognia łączy się tak samo jak Piecyk (Piecyk musi być pierwszy, bo z niego tdMixFrom bierze składniki)
+Object.assign(TD_MIX, { "soc+wia": "mie", "lam+wia": "mie", "jaj+wia": "mie", "kry+soc": "gej", "kry+lam": "gej", "jaj+kry": "gej" });
 const TD_MIXORD = ["bur", "tra", "lod", "cyk", "swi", "mlo", "mie", "gej", "dal"];
 // Wieże z „Dalekim wzrokiem”: zwykłe połączenie → wieża, która powstaje zamiast niego, gdy altana ma wykupiony „Daleki wzrok” (lv 4).
 // Mają pole only4: istnieją tylko na 4. poziomie, bo łączą się wieże na tym samym poziomie.
@@ -264,9 +266,14 @@ function tdMergeCzemu(w) {
       .map((q) => q.split("+"))
       .filter((q) => q.includes(w.k))
       .map((q) => (q[0] === w.k ? q[1] : q[0]))
+      // jedna wieża na wynik: z czterech wież ognia ta, która stoi obok
+      .filter((k, i, a) => {
+        const te = a.filter((q) => tdMixOf(q, w.k) === tdMixOf(k, w.k));
+        return k === (te.find((q) => obok.some((o) => o.k === q && tdLvN(o) === ma)) || te.find((q) => obok.some((o) => o.k === q)) || te[0]);
+      })
       .map((k) => {
         const o = obok.filter((q) => q.k === k).sort((a, b) => Math.abs(tdLvN(a) - ma) - Math.abs(tdLvN(b) - ma))[0];
-        return o ? [k, "poziom " + (tdLvN(o) + 1), tdLvN(o) === ma ? 1 : 0] : [k, "brak blisko", -1];
+        return o ? [k, "poziom " + (tdLvN(o) + 1), tdLvN(o) === ma ? 1 : 0] : [k, "brak blisko", -1, TD_OGN.includes(k) ? "Wieża ognia" : ""];
       });
   if (!obok.length) return { t: "Nie ma z czym połączyć", co: l.length > 1 ? "Postaw bliżej jedną z tych wież:" : "Postaw bliżej tę wieżę:", l };
   if (!ok) return { t: "Różne poziomy", co: `Ta wieża ma poziom ${ma + 1}. Wyrównaj je:`, l };

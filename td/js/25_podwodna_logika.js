@@ -196,6 +196,7 @@ function tdStartWave() {
   kartFala();
   uczStart(); // 36
   prStart(); // 37
+  ognStart(); // 24k
   TD.queueT = TD.queue.length ? TD.queue[0][1] : 0;
   TD.mode = "wave";
   TD.menu = null;
@@ -248,6 +249,10 @@ function tdArcHit(s, e) {
 function tdUpdShots(dt) {
   // Kryształowe strzały lecą za celem; po trafieniu znikają
   for (const s of TD.shots) {
+    if (s.k === "lam") {
+      s.done = lamLot(s, dt); // lampion sam szuka celu (24k)
+      continue;
+    }
     const e = s.tgt;
     if (!e || e.hp <= 0) {
       s.done = true;
@@ -277,6 +282,7 @@ function tdSim(dt) {
   for (const w of TD.towers) w.anim = Math.max(0, w.anim - 3 * dt);
   tdAuras();
   oblSpadTick(dt); // spadający obłok myszki (34d)
+  smokTick(dt); // smoczki (24k)
   zjTick(dt); // zjawisko mapy (35)
   if (TD.mode !== "wave") return;
   if (TD.queue.length && (TD.queueT -= dt) <= 0) {
