@@ -40,7 +40,7 @@ const TD_DROGA = {
     kr: "złap go!",
     w: 2,
     co: "Złap wiatr i pokaż palcem, dokąd ma wiać. Stwory idące pod wiatr się cofną. Bossów nie rusza.",
-    rada: "Dotknij przycisku „Wiatr”, pociągnij po mapie i puść. Gdy nie zdążysz, wiatr popędzi stwory.",
+    rada: "Dotknij przycisku „Wiatr”, pociągnij po mapie i puść. Gdy nie zdążysz, wiatr popędzi stwory (×1,6).",
   },
   puch: {
     n: "Chmara puchu",

@@ -147,6 +147,8 @@ function tdInfoPanel(m, opt) {
     for (let i = 0; i < list.length; i += 3) rows.push(list.slice(i, i + 3));
   }
   const body = [];
+  ctx.font = TDF(800, 10.5);
+  if (tower && TD.inf && TD.ucz === info.k) body.push(...tdWrap(`Stwory ją znają: mroczne i nowe dostają o ${tdPct(uczTeraz())} mniej obrażeń.`, cw).map((l) => ({ l }))); // 36
   ctx.font = TDF(600, 10.5);
   if (tower && !m.more && !info.up) {
     body.push(...tdWrap(tdShort(info.k), cw).map((l) => ({ l })));

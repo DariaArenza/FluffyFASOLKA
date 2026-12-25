@@ -90,7 +90,7 @@ function tdHit(e, dmg, pierce, quiet, src) {
     return;
   }
   if (src && src.bD) dmg *= src.bD;
-  dmg *= kartTraf(e, src, dmg) * drzTraf(e, src); // „Pierwszy błysk”, „Kruszenie” (33d)
+  dmg *= kartTraf(e, src, dmg) * drzTraf(e, src) * uczTraf(e, src); // „Pierwszy błysk”, „Kruszenie” (33d), stwory znają tę wieżę (36)
   const def = TD_EN[e.t];
   // Meteorowy żuk: poniżej połowy zdrowia pancerz pęka, a żuk przyspiesza
   if (def.pek && !e.pek && e.hp < def.pek[0] * e.max) ((e.pek = 1), (e.sp *= def.pek[1]), tdFx(e.x, e.y, "#8C7BB8", 10));
@@ -105,6 +105,7 @@ function tdHit(e, dmg, pierce, quiet, src) {
     dmg -= k;
     if (e.kubS <= 0) (tdFx(e.x, e.y, "#F5AE8E", 7), tdFx(e.x, e.y, "#FFF6E8", 5)); // pruje się na kłaczki
   }
+  uczLicz(src, Math.min(dmg, e.hp)); // 36
   e.hp -= dmg;
   if (!quiet) e.hit = 0.12;
   if (e.hp > 0 && !def.boss && e.hp < 0.12 * e.max && kar("dob")) e.hp = 0; // „Zamiatanie”

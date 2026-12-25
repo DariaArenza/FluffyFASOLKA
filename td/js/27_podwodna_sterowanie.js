@@ -28,7 +28,7 @@ function tdTowerStats(k, lv, sen, rk) {
     (t.slow ? ` · spowalnia o ${pc(v("slow"))}%` : "") +
     (t.stop ? ` · zatrzymuje na ${tdNum(v("stop"))} s (bossa spowalnia o ${pc(TD_STOP_BOSS)}%)` : "") +
     (t.kb ? ` · cofa o ${v("kb")} (ciężkie o ${Math.round(v("kb") * v("heavy"))}, bossa spowalnia o ${pc(v("hslow"))}%)` : "") +
-    (t.haste ? ` · ${v("rng") >= TD_ALL ? "wszystkie wieże" : "wieże obok"} mają o ${Math.round(100 * v("haste"))}% krótszą przerwę` : "") +
+    (t.haste ? ` · ${v("rng") >= TD_ALL ? "wszystkie wieże oprócz latarni" : "wieże obok"} mają o ${Math.round(100 * v("haste"))}% krótszą przerwę` : "") +
     (t.reach ? ` i o ${Math.round(100 * v("reach"))}% dalszy zasięg` : "") +
     (t.pierce && v("pierce") ? " · przebija pancerz" : "") +
     ` · zasięg ${tdRngTxt(v("rng"))}`
@@ -232,6 +232,7 @@ function tdKey(e) {
   const k = e.code;
   if (TD_DRZW.open) return void (/^(Escape|KeyP|Enter|Space)$/.test(k) && (e.preventDefault(), tdDrzClose())); // Ulepszenia (33d)
   if (TD_RULES.open) return void (e.preventDefault(), tdRulesKey(k)); // Poradnik (28i)
+  if (TD_UCZW.open) return void (/^(Escape|KeyP|Enter|Space)$/.test(k) && (e.preventDefault(), uczZamknij())); // 36
   if (TD_ALBUM.open) return void (/^(Escape|KeyP|Enter|Space)$/.test(k) && (e.preventDefault(), tdAlbumClose())); // nowości (29e)
   if (TD.L && kartKey(k)) return void e.preventDefault(); // karty nagród (34b)
   if (TD_PAUSE.open && k !== "Escape" && k !== "KeyP") return; // Menu (29d)

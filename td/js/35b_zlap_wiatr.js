@@ -3,7 +3,7 @@
 // po mapie i puszcza, a wiatr wieje w tę stronę: stwory idące pod wiatr cofają się wzdłuż drogi, idące z wiatrem – popycha. Kto nie zdąży, ma zwykły podmuch, który popędza stwory.
 // Złapany wiatr: TD.zja.kier = [dx, dy] (długość 1). Dotyk – 99_start (WI_P), klawisze – tdKey (27): W, strzałki, Esc. Przycisk rysuje 26g.
 const WI = {
-  dal: 130, // o tyle najwyżej cofa stwora idącego prosto pod wiatr
+  dal: WI_DAL, // o tyle najwyżej cofa stwora idącego prosto pod wiatr
   przod: 0.5, // z wiatrem popycha o tyle słabiej
   ciez: 0.5, // ciężkie stwory (3 i więcej żyć) przesuwa o tyle słabiej
   v: 1000, // jak szybko czoło wiatru idzie przez mapę

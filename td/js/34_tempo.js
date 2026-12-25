@@ -54,6 +54,7 @@ function tdWezwij() {
 function tdPoFali() {
   qEvt("wave", 1);
   if (TD.inf) tdInfSave();
+  uczPoFali(); // stwory się uczą (36)
   const zl = tdWaveBonus(TD.L, TD.wave) + tdMocMonety() + kartPoFali(), // „Skarbonka” altany (24g), karty (34b)
     en = tdAddEn(TD.inf ? (TD.wave % 5 ? 2 : 4) : 1); // po 20. fali więcej ◆, bo kosztują nimi poziomy 5–7 (33)
   TD.coins += zl;

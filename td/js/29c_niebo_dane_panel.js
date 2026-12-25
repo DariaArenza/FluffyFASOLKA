@@ -208,11 +208,11 @@ function tdDataCalc() {
     ar = TD_EN.kpt.armor;
   return [
     ["🛡", `Pancerz: od każdego trafienia odejmij pancerz, ale zostaje co najmniej ${Math.round(100 * TD_ARM_MIN)}% ciosu. Kryształowa ${ex} − pancerz ${ar} = ${tdNum(tdArmDmg("kpt", ex))}.`],
-    ["=", "Kolejność: obrażenia → premia altany, kart i ulepszeń → minus pancerz → premia wiatraczka → mgła."],
+    ["=", "Kolejność: obrażenia → premia altany, kart i ulepszeń → odporność na znaną wieżę → minus pancerz → premia wiatraczka → mgła."],
     ["◎", "Zasięg i szybkość mają tę samą miarę: stwór o szybkości 30 przechodzi 60 w 2 s."],
-    ["🐌", "Spowolnienia się nie sumują, działa najsilniejsze. Dwie altany też nie, chyba że masz ulepszenie „Razem raźniej”."],
+    ["🐌", "Spowolnienia się nie sumują, działa najsilniejsze. Dwie altany też nie, chyba że masz ulepszenie „Razem raźniej”. Daleka latarnia nie dodaje się nigdy."],
     [">>>", "Droga: wiatr ×1,6 szybkości, wodospad ×2, gęsta chmura ×0,6 (dopóki jej nie rozwiejesz)."],
-    ["↩", `Podmuch cofa jednego stwora najwyżej o ${tdKbMax()} łącznie, potem już tylko rani.`],
+    ["↩", `Wieża Podmuch cofa jednego stwora najwyżej o ${tdKbMax()} łącznie, potem już tylko rani. Złapany wiatr cofa do ${WI_DAL}, ciężkie do ${WI_DAL / 2}.`],
     ["🌊", `Z każdą falą stwory mają więcej zdrowia i są szybsze o ${tdNum(Math.round(1000 * TD_SPW[0]) / 10)}% wartości z 1. fali, a po 20. fali o ${tdNum(Math.round(1000 * TD_SPW[1]) / 10)}%.`],
   ];
 }
@@ -295,6 +295,7 @@ function tdDataFoe(x, y, w, t) {
   ctx.font = TDF(600, 11);
   for (const l of tdWrap(TD_FOE_TXT[t], w)) (tdDataText(l, x, cy, TDF(600, 11), TDUI.text), (cy += 14));
   (tdDataText("Rada: " + TD_FOE_RADA[t], x, cy, TDF(800, 11), "#23855A", "left", w), (cy += 14));
+  if (d.far && !d.boss) (tdDataText("Uczy się: uodparnia się na wieżę, która bije najmocniej.", x, cy, TDF(600, 11), TDUI.text, "left", w), (cy += 14));
   if (d.boss && W1.weak[D.n]) (tdDataText(`Słabsi bossowie w tej fali mają od ${Math.round(s.hp * W1.weak[D.n])} zdrowia.`, x, cy, TDF(600, 11), TDUI.text), (cy += 14));
   let tx = x;
   cy -= 6;

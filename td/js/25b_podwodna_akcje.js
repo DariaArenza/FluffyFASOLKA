@@ -188,6 +188,7 @@ function updateTD(dt) {
   // otwarte okienko opisu stworów (#bestP, `45`) zatrzymuje falę
   if (tdInfoPaused()) return;
   if (TD_KARW.open || kartCzeka()) return; // wybór karty (34b)
+  if (TD_UCZW.open) return; // „Stwory się uczą” (36)
   if (TD_ALBUM.open) return; // karta nowego stwora albo odcinka drogi (29e)
   if (!TD.L) return;
   if (TD.bossIn && (TD.bossIn.t += dt) >= TD_BOSS_T) TD.bossIn = null; // wejście bossa (29f)
@@ -196,6 +197,7 @@ function updateTD(dt) {
   tdVendUpd(dt); // borsuk-nurek (56)
   // przyspieszenie ×2/×4/×6: kilka zwykłych kroków na klatkę (pociski nie przeskakują celów)
   oblCelTick(dt);
+  uczTick(); // 36
   wiTick(); // celowanie wiatrem (35b)
   TD.wstrz = Math.max(0, (TD.wstrz || 0) - dt);
   if (TD.wstrz > 0.22) dt *= 0.15; // mgnienie zatrzymania przy uderzeniu obłoku (34d)
