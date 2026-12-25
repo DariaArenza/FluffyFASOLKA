@@ -269,7 +269,7 @@ function krRysuj() {
 }
 function krPasek() {
   tdBtn(8, 9, 90, 26, "Fasolka", () => openMenu("start"), { ico: "back", fs: 11.5, pole: 3 }); // wyjście do menu Fasolki
-  tdBtn(8, 43, 90, 26, "Poradnik", tdRulesOpen, { ico: "book", fs: 11.5, pole: 3 }); // 28i
+  tdBtn(8, 43, 90, 26, "Księga", tdRulesOpen, { ico: "book", fs: 11.5, pole: 3 }); // 28i
   // Ulepszenia za gwiazdki (33d); kółko z liczbą, gdy jest co wydać
   const wolne = tdDrzFree();
   tdBtn(8, 77, 90, 26, "Ulepszenia", tdDrzOpen, { ico: "star", fs: 11.5, pole: 3 });

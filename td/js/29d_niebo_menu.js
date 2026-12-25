@@ -1,5 +1,5 @@
 // 29d_niebo_menu.js — Little Bean Defense: przycisk „Menu” w prawym górnym rogu (tdMenuBtn) i okienko menu (tdPauseDraw).
-// W Menu: „Graj dalej”, Poradnik (28i), „Ustawienia” (ust = true: podpowiedzi, fale ruszające same – 26g, cztery suwaki głośności), „Resetuj” (ta sama mapa od 1. fali), wybór mapy i wyjście do Fasolki.
+// W Menu: „Graj dalej”, Poradnik (28i), Ulepszenia za gwiazdki (33d), „Ustawienia” (ust = true: podpowiedzi, fale ruszające same – 26g, cztery suwaki głośności), „Resetuj” (ta sama mapa od 1. fali), wybór mapy i wyjście do Fasolki.
 // Otwarte zatrzymuje grę (updateTD w 25b) i przejmuje dotyk (zeruje TDui). Poradnik otwiera się nad nim, po zamknięciu wraca się do menu.
 // ask – co czeka na drugie dotknięcie („Na pewno?”), bo wyjście w trakcie mapy kasuje postęp.
 const TD_PAUSE = { open: false, ask: "", ust: false };
@@ -127,7 +127,7 @@ function tdUstawDraw(ix, cy, w, half) {
   tdBtn(ix + half + 8, cy, half, 34, c ? "Włącz dźwięk" : "Wycisz wszystko", tdVolWszystko, { on: c, soft: 1, ico: "sfx", fs: 13 });
 }
 function tdPauseDraw() {
-  if (!TD_PAUSE.open || TD_RULES.open || TD_ALBUM.open) return;
+  if (!TD_PAUSE.open || TD_RULES.open || TD_DRZW.open || TD_ALBUM.open) return;
   TDui = []; // pod okienkiem nic nie reaguje
   const inMap = !!TD.L,
     ust = TD_PAUSE.ust,
@@ -150,8 +150,12 @@ function tdPauseDraw() {
     tdBtn(ix, cy, w - 32, 36, playing ? "Graj dalej" : "Zamknij menu", tdPauseClose, { primary: 1, ico: playing ? "play" : "close", fs: 16 });
     cy += 46;
   }
-  tdBtn(ix, cy, half, 34, "Poradnik", tdRulesOpen, { ico: "book", fs: 14 });
-  tdBtn(ix + half + 8, cy, half, 34, "Ustawienia", () => ((TD_PAUSE.ust = true), (TD_PAUSE.ask = ""), tdSfx("tap")), { ico: "ust", fs: 14 });
+  tdBtn(ix, cy, third, 34, "Księga", tdRulesOpen, { ico: "book", fs: 14 });
+  tdBtn(ix + third + 8, cy, third, 34, "Ulepszenia", tdDrzOpen, { ico: "star", fs: 14 });
+  const wolne = tdDrzFree(), // kółko z liczbą, gdy jest co wydać (jak na ekranie krainy)
+    kx = ix + 2 * third + 4;
+  if (wolne > 0 && tdDrzMozna()) ((ctx.fillStyle = "#E0567C"), circ(kx, cy + 4, 8.5), tdDataText(String(wolne), kx, cy + 8, TDF(900, 11), "#FFFFFF", "center"));
+  tdBtn(ix + 2 * third + 16, cy, third, 34, "Ustawienia", () => ((TD_PAUSE.ust = true), (TD_PAUSE.ask = ""), tdSfx("tap")), { ico: "ust", fs: 14 });
   cy += 44;
   // wyjścia – na dole, w trakcie mapy z potwierdzeniem drugim dotknięciem
   const leave = (lx, lw, id, ico, label, fn) => tdBtn(lx, cy, lw, 34, ask === id ? "Na pewno?" : label, () => tdPauseLeave(id, fn), { violet: ask === id, soft: 1, ico, fs: 13 });

@@ -1,6 +1,6 @@
 // 28i_niebo_zasady.js — Little Bean Defense: Poradnik, czyli jedno miejsce na wszystkie informacje (24.12.2026, uwaga testerów: „nie wiadomo, gdzie szukać”).
-// Zastąpił osobne Zasady, Album i Dane. Pięć zakładek: Jak grać (strony niżej), Wieże i Stwory (obrazki → karta z liczbami, 29c), Droga (odcinki trasy, 29h).
-// Otwiera go przycisk „Poradnik” w Menu (29d) i na ekranie krainy (31c). Otwarty zatrzymuje grę (updateTD w 25b) i przejmuje dotyk (zeruje TDui).
+// Zastąpił osobne Zasady, Album i Dane. Cztery zakładki: Jak grać (strony niżej), Wieże i Stwory (obrazki → karta z liczbami, 29c), Droga (odcinki trasy, 29h).
+// W grze nazywa się „Księga”. Otwiera go przycisk „Księga” w Menu (29d) i na ekranie krainy (31c). Otwarty zatrzymuje grę (updateTD w 25b) i przejmuje dotyk (zeruje TDui).
 // TD_RULES: tab – zakładka, p – strona w „Jak grać”, card – otwarta karta (klucz wieży, stwora albo odcinka; "" = lista obrazków).
 const TD_RULES = { open: false, tab: 0, p: 0, card: "", mix: 0 }; // mix – w „Wieżach” strona z połączonymi
 const TD_RTABS = [
@@ -8,8 +8,7 @@ const TD_RTABS = [
   ["Wieże", "tower"],
   ["Stwory", "cloud"],
   ["Droga", "map"],
-  ["Ulepszenia", "star"],
-]; // Ulepszenia – 33d
+];
 const tdPct = (f) => Math.round(100 * f) + "%";
 // Krótki opis wież do zbudowania (połączone mają swój w polu s, 24e); bierze go też karta budowy (tdShort, 26d)
 const TD_TSHORT = {
@@ -116,7 +115,7 @@ const TD_RULES_PAGES = [
       ["⬆", "Od 21. fali wieże z 4. poziomu ulepszysz do 7., a każdy poziom to nowa moc. Diamentów dostajesz więcej: 2 za falę, a 4 za co piątą."],
       ["☾", "Przychodzą mroczne stwory: mają więcej zdrowia i mocniejsze sztuczki. Od 36. fali dochodzą zupełnie nowe."],
       ["👑", "W setnej fali czeka Nocny Smok. Ma trzy etapy, a każdy jest groźniejszy."],
-      ["★", `Gwiazdki wydasz w zakładce „Ulepszenia”. Kupione działają na każdej mapie, a karty tylko w jednej grze. Pierwsza pokonana setna fala na mapie daje ${TD_FAR_STARS} gwiazdki.`],
+      ["★", `Gwiazdki wydasz w „Ulepszeniach” (Menu). Kupione działają na każdej mapie, a karty tylko w jednej grze. Pierwsza pokonana setna fala na mapie daje ${TD_FAR_STARS} gwiazdki.`],
     ],
   },
   { t: "Jak liczą się obrażenia", rows: null }, // tdDataCalc (29c)
@@ -173,7 +172,7 @@ function tdRulesDraw() {
   ctx.fillRect(0, 0, VW, VH);
   TDui.push({ x: 0, y: 0, w: VW, h: VH, fn: tdRulesClose }, { x, y, w, h, fn: null });
   uiWindow(x, y, w, h, "", "", tdRulesClose);
-  const bw = (w - 28 - 40 - 24) / 5;
+  const bw = (w - 28 - 40 - 18) / 4;
   TD_RTABS.forEach(([s, ico], i) => tdBtn(x + 14 + (bw + 6) * i, y + 14, bw, 24, s, () => tdRulesTab(i), { violet: R.tab === i, soft: 1, ico, fs: 11 }));
   const ix = x + 16,
     iy = y + 50,
@@ -182,7 +181,7 @@ function tdRulesDraw() {
     tdBtn(ix, iy - 1, 88, 26, "Wszystkie", () => tdRulesCard(""), { soft: 1, ico: "back", fs: 11.5 });
     return void [null, tdDataTower, tdDataFoe, tdDrogaKarta][R.tab](ix, iy, iw, R.card);
   }
-  [tdRulesHow, tdRulesTowers, tdAlbumAll, tdDrogaLista, tdDrzTresc][R.tab](ix, iy, iw, y + h - 12);
+  [tdRulesHow, tdRulesTowers, tdAlbumAll, tdDrogaLista][R.tab](ix, iy, iw, y + h - 12);
 }
 // podpis nad listą obrazków: co się stanie po dotknięciu
 const tdRulesHint = (s, x, y, w) => tdDataText(s, x + w / 2, y + 9, TDF(700, 11.5), TDUI.sub, "center", w);

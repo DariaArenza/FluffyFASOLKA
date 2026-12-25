@@ -1,6 +1,6 @@
 # Little Bean Defense – interfejs i teksty
 
-Stan na lbd-0.9.118. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu.
+Stan na lbd-0.9.119. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu.
 
 ## Wygląd
 - **Prosty przycisk** (wybór użytkowniczki, 25.12.2026, wersja „A fiolet”): jeden płaski kolor, jedna ikona, jeden napis i cienki bok pod spodem. Ma się wyraźnie odcinać od mapy i być mały. Kolory mają stałe znaczenie: turkus – najważniejszy, fiolet – pozostałe i wybrana zakładka, złoto – włączone (prędkość, zapowiedź, kupiec), jasny liliowy – spokojne w okienkach i ładujący się obłok. **Białe tabliczki tylko pokazują** (liczniki, dymki, ceny na mapie).
@@ -13,8 +13,8 @@ Stan na lbd-0.9.118. **Opis stanu, nie historia:** zmianę wpisz w miejsce stare
 - Po każdej zmianie działania popraw **wszystkie opisy i liczby** (prośba użytkowniczki, 25.12.2026): Poradnik (28i, 29c, 29h, 38c), karty wież i stworów, okienka, ulepszenia.
 - **Interfejs nie zasłania mapy.** Okienka w grze są małe, dopasowane do treści, obok kręgu; nigdy na całą szerokość. Środek mapy wolny.
 - **Kartkowanie zamiast przewijania** (prośba użytkowniczki, 25.12.2026): długie treści to książka ze stronami (strzałki i kropki na dole), także po zmianie wyglądu. Odrzucone przewijanie: jest mniej wygodne i się psuje.
-- Jeden przycisk „Menu” w prawym górnym rogu, w nim tylko: „Graj dalej”, Poradnik (z Ulepszeniami), „Ustawienia”, Resetuj, wybór mapy, wyjście (z potwierdzeniem). **Ustawienia** (prośba użytkowniczki, 25.12.2026: „dużo w tym menu wszystkiego”): podpowiedzi, „fale ruszają same” i cały dźwięk. Nowe przełączniki dodawaj do Ustawień, nie do Menu. Odrzucone: zakładki „Gra | Dźwięk” w Menu.
-- **Jedno miejsce na informacje: Poradnik** (Jak grać – w nim strona „Obłok, wiatr i sprytne stwory”, Wieże, Stwory, Droga, Ulepszenia; strona „Wędrowny kupiec”). Testerzy nie wiedzieli, gdzie szukać obrażeń, gdy były trzy osobne okna.
+- Jeden przycisk „Menu” w prawym górnym rogu, w nim tylko: „Graj dalej”, Poradnik, Ulepszenia, „Ustawienia”, Resetuj, wybór mapy, wyjście (z potwierdzeniem). **Ustawienia** (prośba użytkowniczki, 25.12.2026: „dużo w tym menu wszystkiego”): podpowiedzi, „fale ruszają same” i cały dźwięk. Nowe przełączniki dodawaj do Ustawień, nie do Menu. Odrzucone: zakładki „Gra | Dźwięk” w Menu.
+- **Jedno miejsce na informacje: Poradnik, w grze przycisk „Księga”** (nazwa zmieniona na prośbę użytkowniczki, 25.12.2026, bo są tam też wieże i stwory; „Encyklopedia” za długa; w kodzie i kartotekach zostaje „Poradnik”) (Jak grać – w nim strona „Obłok, wiatr i sprytne stwory”, Wieże, Stwory, Droga; strona „Wędrowny kupiec”). Ulepszenia za gwiazdki **nie** są w Poradniku, tylko w osobnym okienku (Menu, ekran krainy, wygrana): to nie porada, więc nazwa myliła (uwaga użytkowniczki, 25.12.2026). Testerzy nie wiedzieli, gdzie szukać obrażeń, gdy były trzy osobne okna.
 - **Każda nowość** (stwór, odcinek drogi, zjawisko, mechanika) ma okienko: co to jest i „Co robić”. Na raz najwyżej trzy. Wyjątek: Latawiec i Chmurak nie mają mocy, więc dostają krótki komunikat (`TD_PROSTE`, 29e), żeby pierwsza gra nie stawała tak często.
 - Każdą podpowiedź uzależniaj od `TD_TIPS` (gracz może je wyłączyć).
 - Liczby w tekstach bierz ze stałych (`tdPct`), żeby zgadzały się po zmianie balansu. Zmienione działanie odcinka: podbij `w` w `TD_DROGA`, okienko pokaże się jeszcze raz.

@@ -1,7 +1,7 @@
 // 33d_gwiazdki.js — Little Bean Defense: drzewko stałych Ulepszeń za gwiazdki (lbd-0.9.87; wcześniej sześć kart z procentami – użytkowniczka: „mało i niskiej jakości”).
 // Dwie strony po sześć gałęzi (25.12.2026; pole st: 1 – druga strona): pojedyncze wieże z myszką oraz całe żywioły. W gałęzi cztery ulepszenia. Prawie każde zmienia działanie, a nie samą liczbę. Kupuje się po kolei, od góry w dół.
 // Gwiazdki: z map (1–3) i za setną falę (TD_FAR_STARS). Wszystkich jest mniej niż kosztuje całe drzewko, więc gracz wybiera. Oddać je można na ekranie krainy.
-// Okienko na ekranie krainy i zakładka w Poradniku (28i) mają tę samą treść: tdDrzTresc. Zapis: TDS.drz = {id: 1}; dawne ulepszenia (coin, dmg…) nic nie kosztują, więc ich gwiazdki wracają same.
+// Jedno okienko (tdDrzOpen): z ekranu krainy (31c), z Menu (29d) i po wygranej (26e). Zapis: TDS.drz = {id: 1}; dawne ulepszenia (coin, dmg…) nic nie kosztują, więc ich gwiazdki wracają same.
 // Działanie: tdDrz(id) w 24c, 24g, 25, 25b, 27, 33 i funkcje na dole tego pliku. Ikonki – 33f.
 const TD_DRZ = [
   {
@@ -194,6 +194,7 @@ function tdDrzReset() {
 }
 function tdDrzOpen() {
   TD_DRZW.open = true;
+  TD.menu = null;
   tdSfx("tap");
 }
 function tdDrzClose() {
