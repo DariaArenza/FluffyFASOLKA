@@ -1,6 +1,6 @@
 # Little Bean Defense – stan i spis ustaleń
 
-Osobna gra w folderze `td/`, otwierana z zakładki Beta Fasolki. Wersja: lbd-0.9.97 (gałąź, próba „Złap wiatr!”); w main lbd-0.9.96.
+Osobna gra w folderze `td/`, otwierana z zakładki Beta Fasolki. Wersja: lbd-0.9.97 (w main), z próbą „Złap wiatr!” na Wietrznej łące.
 
 ## Kartoteki ustaleń
 | Plik | Temat |
