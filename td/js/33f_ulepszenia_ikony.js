@@ -1,4 +1,4 @@
-// 33f_ulepszenia_ikony.js — Little Bean Defense: 24 ikonki drzewka Ulepszeń (33d). Pole 24×24, środek w (12, 12).
+// 33f_ulepszenia_ikony.js — Little Bean Defense: 28 ikonek drzewka Ulepszeń (33d). Pole 24×24, środek w (12, 12).
 // Kształty: ["f", ścieżka] – wypełnienie, ["c", ścieżka] – wycięcie kolorem tła, ["s", ścieżka, grubość] – linia, ["t", …] – linia kolorem tła.
 const DRZ_GW = (x, y, r) => {
     let s = "";
@@ -110,21 +110,21 @@ const DRZ_IKO = {
     ["s", "M16.2 11C16.5 6 12 3 6 4.5M7.8 13C7.5 18 12 21 18 19.5", 3],
     ["s", "M13 16.2C18 16.5 21 12 19.5 7M11 7.8C6 7.5 3 12 4.5 17", 2.2],
   ],
-  pie1: [
+  ogn1: [
     ["s", "M5 17L17 8M7 8L19 17", 4.4],
     ["c", DRZ_KO(5, 17, 1.2)],
     ["c", DRZ_KO(19, 17, 1.2)],
   ],
-  pie2: [
+  ogn2: [
     ["f", "M7.5 20C3 18 3.2 13 6.5 10.5C6.6 12 8 12.2 8.2 9C12 12 13 18 7.5 20Z"],
     ["f", "M17.5 14C14.5 12.5 14.8 9 17 7.2C17.2 8.3 18 8.4 18.2 6C21 8.4 21.4 12.6 17.5 14Z"],
     ["s", "M9 6C11 3.2 14 3 16 4.4", 1.8],
   ],
-  pie3: [
+  ogn3: [
     ["f", "M12 21C4 19 4.5 11 9.5 6.5C9.8 9.4 12.4 9.6 12.6 3C19.5 8 21.5 19 12 21Z"],
     ["t", "M12 12V17.4M9.3 14.7H14.7", 1.9],
   ],
-  pie4: [
+  ogn4: [
     ["f", "M4 21V11C4 1 20 1 20 11V21Z"],
     ["c", "M7.5 21V13C7.5 7 16.5 7 16.5 13V21Z"],
     ["f", "M12 20.5C8 19.5 8.6 15.4 11 13.4C11.2 14.8 12.4 14.8 12.6 12C15.6 14.8 16 19.5 12 20.5Z"],

@@ -1,8 +1,8 @@
 # Little Bean Defense – wieże, ulepszenia, karty i obłok
 
-Stan na lbd-0.9.92. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Liczby każdej wieży są w `td/js/24c_niebo_wieze.js` i `24e_niebo_laczenie.js`; tutaj zasady, wygląd i decyzje.
+Stan na lbd-0.9.105. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Liczby każdej wieży są w `td/js/24c_niebo_wieze.js`, `24k_niebo_ogien.js` i `24e_niebo_laczenie.js`; tutaj zasady, wygląd i decyzje.
 
-## Wieże do budowania (Piecyk: niżej, „Wieże ognia”)
+## Wieże do budowania (cztery wieże ognia: niżej, „Wieże ognia”)
 | Wieża | Rola | Wygląd (zaakceptowany) | Poziom 4: jedna z dwóch dróg |
 |---|---|---|---|
 | Kryształowa `kry` (50) | szybkie strzały w jeden cel najbliżej bazy; bossy ×1,4 (`TD_KRY_BOSS`) | filar **terakota**, złote opaski, nad głowicą unosi się błękitny kryształ | Przebicie pancerza / Podwójny strzał |
@@ -33,7 +33,7 @@ Stan na lbd-0.9.92. **Opis stanu, nie historia:** zmianę wpisz w miejsce stareg
 
 ## Łączenie wież (24e)
 - Dwie wieże na tym samym poziomie, najwyżej 350 od siebie (`TD_MERGE_D`; przy 195 na pętli i przy stawianiu co drugą nie było czego łączyć – tester, 25.12.2026), za 4◆ → jedna nowa na tym poziomie, drugi krąg wolny.
-- Gromu + Kryształowa = Burzowy kryształ; Gromu + Wiatraczek = Trąba powietrzna; Kryształowa + Wiatraczek = Lodowy wiatrak; Podmuch + Wiatraczek = Cyklon; Altana + Kryształowa = Świetlna altana; Gromu + Podmuch = Gromowy młot; Piecyk + Wiatraczek = Smoczy miech (podpala całą grupę); Piecyk + Kryształowa = Gejzer (para rani w kręgu, przez pancerz, i spowalnia). Innych par nie ma. Na karcie wieży liliowy pasek mówi, czemu nie da się połączyć, i pokazuje obrazki pasujących wież: nic pasującego blisko, różne poziomy, brak ◆ albo wieża już połączona (`tdMergeCzemu` 24e, `tdLaczPasek` 26d).
+- Gromu + Kryształowa = Burzowy kryształ; Gromu + Wiatraczek = Trąba powietrzna; Kryształowa + Wiatraczek = Lodowy wiatrak; Podmuch + Wiatraczek = Cyklon; Altana + Kryształowa = Świetlna altana; Gromu + Podmuch = Gromowy młot; każda wieża ognia + Wiatraczek = Smoczy miech (podpala całą grupę); każda wieża ognia + Kryształowa = Gejzer (para rani w kręgu, przez pancerz, i spowalnia). Innych par nie ma. Na karcie wieży liliowy pasek mówi, czemu nie da się połączyć, i pokazuje obrazki pasujących wież: nic pasującego blisko, różne poziomy, brak ◆ albo wieża już połączona (`tdMergeCzemu` 24e, `tdLaczPasek` 26d).
 - **Daleka latarnia:** altana z „Dalekim wzrokiem” + Kryształowa, obie na 4. poziomie. Sięga całej mapy (95 obrażeń co 1,2 s w najsilniejszego), wszystkie wieże oprócz innych latarni strzelają 30% szybciej i 15% dalej. **Latarnie nie rozpędzają się nawzajem** i nie dodają się do altan przy „Razem raźniej” (lbd-0.9.98), bo kilka latarni niszczyło wszystko przy bramie. Liczby latarni nie ograniczamy (użytkowniczka: „ograniczanie nie jest dobrym wyjściem”). Altana z „Dalekim wzrokiem” łączy się **tylko** z Kryształową; kolejnych takich wież nie dodajemy, byłyby za silne (decyzja użytkowniczki).
 - Każda połączona wieża ma opis i liczby w Poradniku i na karcie „Połącz” (uwaga: „brakuje mi opisu, co robią, ile mają DMG”).
 
@@ -62,31 +62,59 @@ Powód: tester nie widział, co wieża dostaje od sąsiadek i kart ani ile bije.
 Co 3. falę jedna z trzech, po 20. co 5 fal; działają do końca gry; inne trzy kosztują 1◆. 28 kart: atak, monety, obrona, ryzyko, od razu. Losowanie zapisuje się z grą, więc wczytanie nie zmienia kart. „Pobliski krąg” dla „Dobrych sąsiadek” i „Samotniczek” to 145 (`KART_SASIAD`; przy 85 na trzech mapach żaden krąg nie miał sąsiada i karta nic nie dawała). Lista i opisy: `TD_KART`.
 
 ## Drzewko Ulepszeń za gwiazdki (33d)
-28 ulepszeń w 7 gałęziach (sześć wież i myszka), kupowane po kolei za 1, 1, 2, 3 gwiazdki (całość 49; na czterech mapach można zdobyć 24). Prawie każde **zmienia działanie**; sześć dawnych kart z samymi liczbami odrzucone („mało ulepszeń i są niskiej jakości”). Kupować można też w trakcie mapy, oddawać tylko na ekranie krainy.
+28 ulepszeń w 7 gałęziach (Kryształowa, Gromu, Wiatraczek, Altana, Podmuch, wspólna gałąź wież ognia i myszka), kupowane po kolei za 1, 1, 2, 3 gwiazdki (całość 49; na czterech mapach można zdobyć 24). Prawie każde **zmienia działanie**; sześć dawnych kart z samymi liczbami odrzucone („mało ulepszeń i są niskiej jakości”). Kupować można też w trakcie mapy, oddawać tylko na ekranie krainy. Nowe gałęzie: jedna na żywioł, a nie na wieżę, bo 7 kolumn to pełna szerokość okienka. Dawne ulepszenia Piecyka przechodzą same na wieże ognia.
 
-## Żywioły (24j, rysunki 28za, lbd-0.9.104)
-Powód: testerzy – gra „za prosta”, wieże biją tym samym. Tabela użytkowniczki, przyjęta:
+## Żywioły (24j, rysunki 28za)
+Powód: testerzy – gra „za prosta”, wieże biją tym samym. Pięć żywiołów stworów; powietrze dodane 25.12.2026 („zapomnieliśmy o tym żywiole”), słabość i odporność powietrza to propozycja, można zmienić:
 
 | Stwór | Słaby na (×1,5) | Odporny na (×0,5) |
 |---|---|---|
-| ogień | lód: Kryształowa | ogień: Piecyk |
+| ogień | lód: Kryształowa | ogień: wieże ognia |
 | woda | grom: Gromu | lód: Kryształowa |
-| ziemia | wiatr: Podmuch, Wiatraczek | grom: Gromu |
-| lód | ogień: Piecyk | wiatr: Podmuch, Wiatraczek |
+| ziemia | powietrze: Podmuch, Wiatraczek | grom: Gromu |
+| lód | ogień: wieże ognia | powietrze: Podmuch, Wiatraczek |
+| powietrze | grom: Gromu | powietrze: Podmuch, Wiatraczek |
 
 - Liczby w `ZYS`, żywioł wieży w `ZY_W`. Altana nie ma żywiołu. Połączona wieża ma oba żywioły składników i liczy się lepszy (`zyMoc`).
-- **Wiatr kruszy ziemię:** stwór przez 3 s dostaje +30% od wszystkich wież, bo sam mnożnik nic nie dawał (Podmuch bije słabo, Wiatraczek wcale). Na lodzie wiatr spowalnia i cofa o połowę słabiej.
-- Które fale: od 4. co druga, po 20. każda, od 41. dwa żywioły naraz (`zyFala`). Wynika z numeru mapy i fali, wczytanie gry tego nie zmienia; każda czwórka takich fal ma wszystkie cztery żywioły. Bossowie do 20. fali i Nocny Smok bez żywiołu.
+- **Wiatr kruszy ziemię:** stwór przez 3 s dostaje +30% od wszystkich wież, bo sam mnożnik nic nie dawał (Podmuch bije słabo, Wiatraczek wcale). Na lodzie i na stworach powietrza wiatr spowalnia i cofa o połowę słabiej.
+- Które fale: od 4. co druga, po 20. każda, od 41. dwa żywioły naraz (`zyFala`). Wynika z numeru mapy i fali, wczytanie gry tego nie zmienia; każda piątka takich fal ma wszystkie pięć żywiołów. Bossowie do 20. fali i Nocny Smok bez żywiołu.
 - Odporność nauczona (36) i żywiołowa się nie mnożą: działa mocniejsza, żeby wieża nie biła prawie zera.
 - Gracz widzi: baner „Przygotuj się: idzie fala ognia!”, znaczek przy liczniku fali, znaczek na stworze, strzałkę przy mocnym i słabym ciosie, zielone i różowe strzałki w menu budowy, pasek na karcie wieży, pierścień w kolorze żywiołu pod wieżą, okienko „Żywioły” (pierwszy raz samo, potem po dotknięciu znaczka). Każdy żywioł ma własny **kształt**, nie tylko kolor.
 
-## Wieże ognia i plan: po cztery na żywioł (użytkowniczka, 25.12.2026)
-„Wykorzystajmy wszystkie, ale niech każda robi coś innego”. **Do gry wchodzą wszystkie cztery wieże ognia**, a potem „tyle samo wież dodamy do ziemi, wody, powietrza itd.”. Szkice: `docs/narzedzia/lbd_szkice_ognia.js` (A, B, C, D), `lbd_szkice_wiez.js` (Deszczowa, Różana, Moździerz – też wchodzą).
-- **Kaflowy piecyk `pie` (70) – jest w grze.** Podpala po kolei te stwory, które jeszcze nie płoną; ogień omija pancerz. Drogi: Iskry (2 stwory obok) / Wielki żar (prawie 2× mocniej i dłużej). Miętowe kafle w białe kwiatki (turkusowe myliły się z Wiatraczkiem), okrągłe drzwiczki z żarem, zakręcony komin, złote nóżki.
-- **Słoneczna soczewka – do zrobienia (propozycja roli):** ciągły promień w najsilniejszego stwora w zasięgu; im dłużej świeci w tego samego, tym mocniej bije. Pogromczyni bossów.
-- **Lampiony – do zrobienia (propozycja roli):** gdy nie ma stworów, wieża zbiera zapas lampionów, a potem wypuszcza wszystkie naraz; powoli lecą i wybuchają ogniem w grupie.
-- **Smocze jajo – do zrobienia (propozycja roli):** grzeje stwory tuż obok, a pokonane stwory ogrzewają jajo; po kilkunastu wykluwa się smoczek, który przelatuje wzdłuż drogi od bazy do portalu i podpala wszystko.
-- Łączenie nowych wież ognia: z Wiatraczkiem Smoczy miech, z Kryształową Gejzer (jak Piecyk). W pasku „czemu nie da się połączyć” pokazywać jedną wieżę na wynik, inaczej obrazki się nie zmieszczą.
-- Drzewko Ulepszeń: jedna gałąź na żywioł, a nie na wieżę (7 kolumn to już pełna szerokość); gałąź Piecyka zmienić na „Wieże ognia”.
-- **Menu budowy (prośba użytkowniczki): pierścienie w kolorach żywiołów**, półprzezroczyste: ogień czerwono-różowy, następny pierścień np. niebieski dla wody itd. Teraz jest jeden łuk na 6 wież z kolorowymi wycinkami (`zyMenu`, `tdArc`). Plan: pierścień 1 (promień ok. 56) – 4 wieże ognia, pierścień 2 (ok. 104) – do 7 wież, pierścień 3 (ok. 152) – do 10; dalej już się nie zmieści na telefonie (375 px wysokości).
-- Odrzucone: misa z płomieniem („zbyt oklepana”). Kolory dobieramy sami, każda wieża ma być wyraźnie inna („mamy tyle kolorów, możemy bawić się wyglądem”).
+## Wieże ognia (24j, 24k, rysunki 28za, 28zb, lbd-0.9.105)
+„Wykorzystajmy wszystkie, ale niech każda robi coś innego” (użytkowniczka, 25.12.2026). Szkice: `docs/narzedzia/lbd_szkice_ognia.js`.
+
+| Wieża | Rola | Wygląd | Poziom 4: drogi |
+|---|---|---|---|
+| Kaflowy piecyk `pie` (70) | podpala po kolei stwory, które jeszcze nie płoną; ogień omija pancerz | miętowe kafle w białe kwiatki (turkusowe myliły się z Wiatraczkiem), okrągłe drzwiczki z żarem, zakręcony komin, złote nóżki | Iskry (2 stwory obok) / Wielki żar |
+| Słoneczna soczewka `soc` (90) | ciągły promień w najsilniejszego stwora (najpierw boss); im dłużej świeci w tego samego, tym mocniej: do ×3–4 po 3–4 s, potem podpala. Pogromczyni bossów | szkic A | Pamięć ciepła (nie stygnie przy zmianie celu) / Pryzmat (dwa boczne promienie za połowę) |
+| Lampiony `lam` (80) | gdy nie ma stworów, zbiera zapas (widać go na wieży), potem wypuszcza wszystkie; lecą powoli i wybuchają w grupie | szkic C | Wielki zapas (12) / Ogniste lampiony |
+| Smocze jajo `jaj` (85) | grzeje stwory tuż obok; każdy pokonany na mapie ogrzewa najbliższe jajo, po 13–18 wylatuje smoczek i leci od bazy do portalu, podpalając wszystko | szkic D, pasek ciepła pod jajem | Bliźnięta / Wielki smok |
+
+| Wieża | 2 | 3 | 5 | 6 | 7 |
+|---|---|---|---|---|---|
+| Soczewka | Topienie pancerza | Szlif (na bossach grzeje 2× szybciej) | Olśnienie | Łamacz osłon | obie drogi naraz |
+| Lampiony | Pełny blask (+50% z pełnego zapasu) | Świetliki (3 iskry obok) | Fajerwerk | Łamacz osłon | obie drogi naraz |
+| Smocze jajo | Ciepłe gniazdo (zostaje 1/3 ciepła) | Duszny żar (spowalnia) | Dobicie | Łamacz osłon | obie drogi naraz |
+
+- Stwory pokonane przez samego smoczka nie grzeją jaja, inaczej smoki latałyby bez przerwy.
+- Łączenie jest wspólne dla wszystkich wież ognia: z Wiatraczkiem Smoczy miech, z Kryształową Gejzer. Pasek „czemu nie da się połączyć” pokazuje jedną wieżę na wynik, inaczej obrazki się nie mieszczą.
+- Odrzucone: misa z płomieniem („zbyt oklepana”).
+
+## Menu budowy: pierścienie żywiołów (27 `TD_KOLA`, rysunek `zyMenu` w 28za)
+- Prośba użytkowniczki: półprzezroczyste pierścienie w kolorach żywiołów. Wewnętrzny (promień 50) czerwono-różowy: cztery wieże ognia. Zewnętrzny (101): lód, grom, powietrze i Altana bez żywiołu, każdy wycinek w swoim kolorze.
+- Mieści się na telefonie (sprawdzone 667×375 i 844×390); karta wieży stoi obok pierścieni i ich nie zasłania.
+- Miejsce na dalsze wieże: trzeci pierścień o promieniu ok. 152 (ok. 14 wież); większy nie zmieści się na telefonie.
+
+## Plan: po cztery wieże na każdy żywioł
+Woda, lód, ziemia, powietrze i grom – „tyle samo wież dodamy do ziemi, wody, powietrza itd.”. Deszczowa, Różana i Moździerz (szkice `docs/narzedzia/lbd_szkice_wiez.js`) wchodzą. Szkice wszystkich: `docs/narzedzia/lbd_szkice_zywiolow.js`. **Propozycja z 25.12.2026 czeka na zgodę użytkowniczki; do tego czasu nie robić tych wież w grze.** Kolory dobieramy sami, każda wieża ma być wyraźnie inna.
+
+| Żywioł | Wieże (pogrubione są już w grze) |
+|---|---|
+| Woda | Deszczowa (moczy krąg; mokry stwór mocniej dostaje od gromu i lodu), Muszla (fala wzdłuż drogi, zmywa osłony), Akwarium (daleki strumień w linii, przebija), Bańki mydlane (unosi stwora, bańka pęka i rani obok) |
+| Lód | **Kryształowa**, Śnieżna kula (zbiera śnieg, zamieć zamraża cały krąg), Lodziarnia (śliskie plamy lodów na drodze), Bałwanek (piąta śnieżka zmienia stwora w wybuchającą bryłę) |
+| Ziemia | Różana (kolczaste kłębki na drodze), Moździerz (rzadko, daleko, w grupę; nie sięga blisko), Muchomor (trucizna zabiera procent zdrowia), Kret (wyskakuje pod największą grupą, podrzuca i ogłusza) |
+| Powietrze | **Wiatraczek**, **Podmuch**, Sterowiec (lata nad całą mapą, zrzuca woreczki na tłum), Dzwonki (dźwięk w kręgu, tym mocniejszy, im większy tłum) |
+| Grom | **Gromu**, Magnes (ściąga stwory w gromadę, zrywa osłony), Słoik z piorunem (ładuje się od strzałów sąsiadek, jedno ogromne uderzenie), Cewki (dwie łączy łuk prądu) |
+
+Do decyzji razem z listą: wieże wody i ziemi nie są dziś mocne na żaden żywioł. Propozycja: woda dodatkowo mocna na ogień, ziemia na powietrze.

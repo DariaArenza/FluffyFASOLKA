@@ -11,7 +11,7 @@ Tu wpisujemy uwagi testerów **na bieżąco** (prośba użytkowniczki, 25.12.202
 | Data | Uwaga | Stan |
 |---|---|---|
 | 25.12.2026 | Gra „za prosta”, brak głębi, wieże biją tym samym | zrobione, lbd-0.9.104 w main: żywioły fal i wież |
-| 25.12.2026 | Brakuje wieżyczek | Piecyk, Smoczy miech i Gejzer w lbd-0.9.104 w main; docelowo po 4 wieże na żywioł |
+| 25.12.2026 | Brakuje wieżyczek | cztery wieże ognia (lbd-0.9.105), Smoczy miech i Gejzer; docelowo po 4 wieże na żywioł |
 | 25.12.2026 | O wiele większy zasięg łączenia wież, bo na pętli i przy stawianiu co drugą nie da się łączyć | zrobione, lbd-0.9.103 w main |
 | 25.12.2026 | Premie za sąsiada (obrażenia, szybkość): nie widać, co wieża dostaje i ile | zrobione, lbd-0.9.103 w main; przy okazji naprawiona karta „Dobre sąsiadki”, która na trzech mapach nie działała |
 | 25.12.2026 | Po fali ma być widać, ile obrażeń zadała każda wieża | zrobione, lbd-0.9.103 w main |
@@ -21,7 +21,7 @@ Tu wpisujemy uwagi testerów **na bieżąco** (prośba użytkowniczki, 25.12.202
 1. **Zrobione: zasięg łączenia 195 → 350.** Odległości kręgów zmierzone na czterech mapach: przy 195 krąg ma średnio 3–4 sąsiadów, przy 350 7–8, a najsłabiej położony co najmniej 3. Samych kręgów nie ruszamy: przestawienie psuje balans i wygląd map. Balans się nie zmienił (`balans.md`).
 2. **Zrobione: premie i obrażenia na widoku:** karta wieży – lista działających premii ze źródłem i liczbą (altana, karty, latarnia), obrażenia po premiach; znaczek premii przy wieży; po fali obrażenia każdej wieży i udział w całości, na karcie obrażenia z ostatniej fali i z całej gry.
 3. **Zrobione: żywioły i Kaflowy piecyk** (lbd-0.9.104 w main).
-4. Pozostałe wieże ognia: Słoneczna soczewka, Lampiony, Smocze jajo (rysunki przyjęte) i menu budowy z pierścieniami w kolorach żywiołów.
-5. Po cztery wieże na każdy następny żywioł, także Deszczowa i Różana. Najpierw lista z rolami i szkice do akceptacji. Szczegóły: `wieze.md`.
+4. **Zrobione: pozostałe wieże ognia**, menu budowy z pierścieniami, żywioł powietrza, wspólna gałąź Ulepszeń (lbd-0.9.105).
+5. Po cztery wieże na wodę, lód, ziemię, powietrze i grom. Lista z rolami i szkice (`docs/narzedzia/lbd_szkice_zywiolow.js`) czekają na zgodę użytkowniczki. Szczegóły: `wieze.md`.
 
-Kroki 1–2 to jedna wersja dla testerów, krok 3 osobna, każda następna wieża osobna.
+Testerzy czekają na pełny pakiet nowości i wejdą, gdy użytkowniczka da znać; do main scalamy gotowe, sprawdzone kroki.

@@ -151,6 +151,24 @@ function tdTowerRows(k) {
       row("Ogień na sekundę", (i) => t.ogp[i]),
       row("Płonie przez", (i) => tdNum(t.ogs[i]) + " s"),
     );
+  if (t.naj)
+    out.push(
+      row("Po rozgrzaniu", (i) => "×" + tdNum(t.naj[i])),
+      row("Rozgrzewa się", (i) => tdNum(t.grz[i]) + " s"),
+      row("Boczne promienie", (i) => t.pry[i] || "–"),
+    );
+  if (t.zap)
+    out.push(
+      row("Krąg rażenia", (i) => t.area[i]),
+      row("Zapas lampionów", (i) => t.zap[i]),
+      row("Zapala naraz", (i) => t.rob[i]),
+    );
+  if (t.cie)
+    out.push(
+      row("Stworów na smoczka", (i) => t.cie[i]),
+      row("Smoczek bije", (i) => t.smd[i]),
+      row("Smoczków naraz", (i) => t.smn[i]),
+    );
   if (t.skok) out.push(row("Podpala też obok", (i) => t.skok[i] || "–"));
   if (k === "bur") out.push(row("…w bossa (×" + tdNum(TD_KRY_BOSS) + ")", (i) => dps(i, TD_KRY_BOSS)));
   if (k === "kry")
@@ -338,6 +356,14 @@ const TD_TILE = {
   "Ogień na sekundę": ["🔥", "ogień na s", "#FFE9DC"],
   "Płonie przez": ["⌛", "płonie przez", "#FFE9DC"],
   "Podpala też obok": ["✦", "podpala obok", "#FFE3EA"],
+  "Po rozgrzaniu": ["☀", "po rozgrzaniu", "#FFF1C2"],
+  "Rozgrzewa się": ["⌛", "rozgrzewa się", "#DDF3F6"],
+  "Boczne promienie": ["✳", "boczne promienie", "#E4E6FA"],
+  "Zapas lampionów": ["🏮", "zapas", "#FFF1C2"],
+  "Zapala naraz": ["✚", "zapala naraz", "#E4E6FA"],
+  "Stworów na smoczka": ["🥚", "stworów na smoczka", "#FFF1C2"],
+  "Smoczek bije": ["🐉", "smoczek bije", "#FFE3EA"],
+  "Smoczków naraz": ["✚", "smoczków naraz", "#E4E6FA"],
   "Trafia stworów": ["⚡", "trafia stworów", "#E4E6FA"],
   "…na sekundę w grupę": ["💥", "na s w grupę", "#FFE9DC"],
   "Przeskakuje najdalej o": ["↷", "przeskok do", "#E4E6FA"],
@@ -382,7 +408,7 @@ function tdMocGain(k, i) {
 function tdDataTower(x, y, w, k) {
   const D = TD_DATA,
     t = TD_TOWERS[k],
-    from = t.mut ? tdMixFrom(k).map((q) => TD_TOWERS[q].n) : null,
+    from = t.mut ? tdMixFrom(k).map((q) => (q === "pie" ? "Dowolna wieża ognia" : TD_TOWERS[q].n)) : null,
     sum = t.cost + t.up.reduce((a, u) => a + u[0], 0),
     rows = tdTowerRows(k),
     bot = y - 50 + Math.min(VH - 16, 336) - 10; // y = góra okienka + 50

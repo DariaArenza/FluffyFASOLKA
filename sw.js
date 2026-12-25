@@ -1,5 +1,5 @@
 // Fasolka – działanie offline. Zmień numer wersji przy każdej aktualizacji gry.
-const VERSION = 'fasolka-2.36.27';
+const VERSION = 'fasolka-2.36.28';
 const FILES = [
   './',
   './index.html',
@@ -143,6 +143,7 @@ const FILES = [
   './td/js/24h_niebo_fale.js',
   './td/js/24i_niebo_postep.js',
   './td/js/24j_niebo_zywioly.js',
+  './td/js/24k_niebo_ogien.js',
   './td/js/24f_niebo_mapa3.js',
   './td/js/24g_niebo_moce.js',
   './td/js/25_podwodna_logika.js',
@@ -173,6 +174,7 @@ const FILES = [
   './td/js/28y_niebo_zwierzaki.js',
   './td/js/28z_niebo_znikanie.js',
   './td/js/28za_niebo_zywioly_rys.js',
+  './td/js/28zb_niebo_ogien_rys.js',
   './td/js/33_fale100.js',
   './td/js/33b_mroczne.js',
   './td/js/33c_nowe_stwory.js',

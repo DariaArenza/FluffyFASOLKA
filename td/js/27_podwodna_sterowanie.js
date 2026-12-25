@@ -4,23 +4,27 @@ function tdTowerStats(k, lv, sen, rk) {
   const t = TD_TOWERS[k],
     v = (key) => tdLvV(k, key, lv, rk) * (key === "rate" ? tdSenK(sen) : 1), // sen – wieża na sennym kręgu
     pc = (f) => Math.round(100 - 100 * f),
-    stats = {
-      kry: () => (v("multi") ? "Dwa strzały naraz. " : "") + `Obrażenia ${v("dmg")} co ${tdNum(v("rate"))} s w jeden cel · zasięg ${v("rng")}` + (v("pierce") ? " · przebija pancerz" : ""),
-      grom: () => `Piorun ${v("dmg")} obrażeń, przeskakuje na ${v("chain")} stwory (każdy następny ${Math.round(100 * tdGromJump())}%) co ${tdNum(v("rate"))} s · zasięg ${v("rng")}`,
-      wia: () =>
-        `Spowalnia wszystkie stwory w zasięgu ${v("rng")} o ${pc(v("slow"))}%, jeszcze ${tdNum(tdWiaLast())} s po wyjściu z zasięgu` +
-        (v("weak") ? ` · +${Math.round(100 * v("weak"))}% obrażeń od wszystkich wież` : ""),
-      pie: () =>
-        `Obrażenia ${v("dmg")} co ${tdNum(v("rate"))} s i ogień: ${v("ogp")} na sekundę przez ${tdNum(v("ogs"))} s, omija pancerz` + (v("skok") ? ` · iskry na ${v("skok")} stwory obok` : "") + ` · zasięg ${v("rng")}`,
-      alt: () =>
-        `Wieże ${v("rng") >= TD_ALL ? "na całej mapie" : "w zasięgu " + v("rng")} mają o ${Math.round(100 * v("haste"))}% krótszą przerwę między strzałami, a Wiatraczek o tyle mocniej spowalnia` +
-        (v("amp") ? ` · +${Math.round(100 * v("amp"))}% obrażeń` : "") +
-        (v("reach") ? ` · +${Math.round(100 * v("reach"))}% zasięgu` : ""),
-      pod: () =>
-        `Obrażenia ${v("dmg")} co ${tdNum(v("rate"))} s · cofa stwora o ${v("kb")} (ciężkie ${v("heavy") ? `cofa o ${Math.round(v("kb") * v("heavy"))}` : `spowalnia o ${pc(v("hslow"))}%`})` +
-        (lv === 3 ? " · także stwory obok" : "") +
-        ` · zasięg ${v("rng")}`,
-    }[k];
+    stats =
+      {
+        kry: () => (v("multi") ? "Dwa strzały naraz. " : "") + `Obrażenia ${v("dmg")} co ${tdNum(v("rate"))} s w jeden cel · zasięg ${v("rng")}` + (v("pierce") ? " · przebija pancerz" : ""),
+        grom: () => `Piorun ${v("dmg")} obrażeń, przeskakuje na ${v("chain")} stwory (każdy następny ${Math.round(100 * tdGromJump())}%) co ${tdNum(v("rate"))} s · zasięg ${v("rng")}`,
+        wia: () =>
+          `Spowalnia wszystkie stwory w zasięgu ${v("rng")} o ${pc(v("slow"))}%, jeszcze ${tdNum(tdWiaLast())} s po wyjściu z zasięgu` +
+          (v("weak") ? ` · +${Math.round(100 * v("weak"))}% obrażeń od wszystkich wież` : ""),
+        pie: () =>
+          `Obrażenia ${v("dmg")} co ${tdNum(v("rate"))} s i ogień: ${v("ogp")} na sekundę przez ${tdNum(v("ogs"))} s, omija pancerz` +
+          (v("skok") ? ` · iskry na ${v("skok")} stwory obok` : "") +
+          ` · zasięg ${v("rng")}`,
+        alt: () =>
+          `Wieże ${v("rng") >= TD_ALL ? "na całej mapie" : "w zasięgu " + v("rng")} mają o ${Math.round(100 * v("haste"))}% krótszą przerwę między strzałami, a Wiatraczek o tyle mocniej spowalnia` +
+          (v("amp") ? ` · +${Math.round(100 * v("amp"))}% obrażeń` : "") +
+          (v("reach") ? ` · +${Math.round(100 * v("reach"))}% zasięgu` : ""),
+        pod: () =>
+          `Obrażenia ${v("dmg")} co ${tdNum(v("rate"))} s · cofa stwora o ${v("kb")} (ciężkie ${v("heavy") ? `cofa o ${Math.round(v("kb") * v("heavy"))}` : `spowalnia o ${pc(v("hslow"))}%`})` +
+          (lv === 3 ? " · także stwory obok" : "") +
+          ` · zasięg ${v("rng")}`,
+      }[k] ||
+      (OGN_TXT[k] && (() => OGN_TXT[k](v))); // 24k
   if (stats) return stats();
   // połączone wieże (24e): zdanie z tego, co mają
   return (
@@ -40,20 +44,51 @@ function tdTowerStats(k, lv, sen, rk) {
 // Pozycje n przycisków na łuku nad (albo pod, przy górnej krawędzi) kręgiem; cały łuk przesuwa się, żeby zmieścić się na ekranie
 function tdArc(x, y, n) {
   const V = tdView(), // widoczny wycinek mapy (kamera)
-    flip = y - V.y0 < (n > 5 ? 155 : n > 4 ? 143 : 110) ? -1 : 1,
-    // menu budowy (6 wież): jeden szeroki łuk, żeby wieże i ceny nie zachodziły na siebie
-    rad = n > 5 ? 82 : n > 4 ? 70 : n > 3 ? 68 : 46,
-    angles = { 1: [-90], 2: [-125, -55], 3: [-150, -90, -30], 4: [-172, -117, -63, -8], 5: [-180, -135, -90, -45, 0], 6: [-180, -144, -108, -72, -36, 0] }[n];
+    flip = y - V.y0 < (n > 4 ? 143 : 110) ? -1 : 1,
+    rad = n > 4 ? 70 : n > 3 ? 68 : 46,
+    angles = { 1: [-90], 2: [-125, -55], 3: [-150, -90, -30], 4: [-172, -117, -63, -8], 5: [-180, -135, -90, -45, 0] }[n];
   const ys = angles.map((deg) => y - 10 + rad * Math.sin((deg * Math.PI) / 180) * flip),
-    // cały łuk przesuwa się też w pionie, żeby kolory żywiołów pasowały do przycisków
     dy = Math.max(0, V.y0 + 40 - Math.min(...ys)) - Math.max(0, Math.max(...ys) - V.y1 + 64),
     pos = angles.map((deg, i) => [x + rad * Math.cos((deg * Math.PI) / 180), Math.max(V.y0 + 40, Math.min(V.y1 - 64, ys[i] + dy))]);
   const lo = Math.min(...pos.map((p) => p[0])),
     hi = Math.max(...pos.map((p) => p[0])),
     shift = lo < V.x0 + 22 ? V.x0 + 22 - lo : hi > V.x1 - 22 ? V.x1 - 22 - hi : 0;
-  const out = pos.map(([px, py]) => [px + shift, py]);
-  out.luk = [x + shift, y - 10 + dy, rad, angles, flip]; // do kolorów pod przyciskami (zyMenu, 28za)
-  return out;
+  return pos.map(([px, py]) => [px + shift, py]);
+}
+// ---------- menu budowy: pierścienie w kolorach żywiołów (prośba użytkowniczki, 25.12.2026) ----------
+// Każdy pierścień: r – promień, zy – żywioły po kolei (null – bez żywiołu). Wieże żywiołu bierze z TD_TORD. Nowy żywioł z wieżami dopisz tutaj.
+// Miejsca w pierścieniu: do 5 przy r 50, do 10 przy r 101, do 14 przy r 152 (najwięcej, co mieści się na telefonie w poziomie).
+const TD_KOLA = [
+  { r: 50, od: -135, zy: ["ogien"] },
+  { r: 101, od: -126, zy: ["lod", "grom", "wiatr", null] },
+];
+const TD_KOLA_G = 24; // połowa grubości pierścienia
+// Układ menu przy kręgu (x, y): { x, y – środek pierścieni, R – promień z pierścieniem, poz: {wieża: [x, y]}, kola: [{ r, pola: [{ z, a, b }] }] } (kąty w radianach)
+function tdKola(x, y) {
+  const V = tdView(),
+    R = TD_KOLA[TD_KOLA.length - 1].r + TD_KOLA_G,
+    karta = (VW > 740 ? 256 : 206) + 24, // obok pierścieni musi zmieścić się karta wieży
+    poz = {},
+    st = Math.PI / 180;
+  let cx = Math.max(V.x0 + R + 6, Math.min(V.x1 - R - 6, x)),
+    cy = Math.max(V.y0 + R + 8, Math.min(V.y1 - R - 12, y - 10));
+  const lewo = V.x0 + R + karta,
+    prawo = V.x1 - R - karta;
+  if (cx > prawo && cx < lewo) cx = cx - prawo < lewo - cx ? prawo : lewo;
+  const kola = TD_KOLA.map((k) => {
+    const L = k.zy.flatMap((z) => TD_TORD.filter((q) => (ZY_W[q] || null) === z).map((q) => [q, z])),
+      krok = 360 / L.length,
+      pola = [];
+    L.forEach(([q, z], i) => {
+      const a = k.od + krok * i;
+      poz[q] = [cx + k.r * Math.cos(a * st), cy + k.r * Math.sin(a * st)];
+      const p = pola[pola.length - 1];
+      if (p && p.z === z) p.b = (a + krok / 2) * st;
+      else pola.push({ z, a: (a - krok / 2) * st, b: (a + krok / 2) * st });
+    });
+    return { r: k.r, pola };
+  });
+  return { x: cx, y: cy, R, poz, kola };
 }
 let TD_LASTK = "kry"; // ostatnio budowana wieża
 // Otwiera menu: kind = pad / tower / swap. Menu z jedną akcją ma ukrytą opcję wybraną od razu.
@@ -61,14 +96,13 @@ let TD_LASTK = "kry"; // ostatnio budowana wieża
 function tdOpen(kind, x, y, ref, quiet) {
   const m = { kind, x, y, ref, opts: [], pick: -1, info: ["", ""], sen: (kind === "pad" || kind === "tower") && tdSen(x, y) };
   if (kind === "pad") {
-    const pos = tdArc(x, y, TD_TORD.length);
-    m.luk = pos.luk;
-    m.opts = TD_TORD.map((id, i) => {
+    m.kolo = tdKola(x, y);
+    m.opts = TD_TORD.map((id) => {
       const t = TD_TOWERS[id];
       return {
         id,
-        x: pos[i][0],
-        y: pos[i][1],
+        x: m.kolo.poz[id][0],
+        y: m.kolo.poz[id][1],
         cost: String(tdCena(id)),
         okf: () => TD.coins >= tdCena(id),
         act: 1,

@@ -1,5 +1,5 @@
 // 28i_niebo_zasady.js — Little Bean Defense: Poradnik, czyli jedno miejsce na wszystkie informacje (24.12.2026, uwaga testerów: „nie wiadomo, gdzie szukać”).
-// Zastąpił osobne Zasady, Album i Dane. Cztery zakładki: Jak grać (strony niżej), Wieże i Stwory (obrazki → karta z liczbami, 29c), Droga (odcinki trasy, 29h).
+// Zastąpił osobne Zasady, Album i Dane. Pięć zakładek: Jak grać (strony niżej), Wieże i Stwory (obrazki → karta z liczbami, 29c), Droga (odcinki trasy, 29h).
 // Otwiera go przycisk „Poradnik” w Menu (29d) i na ekranie krainy (31c). Otwarty zatrzymuje grę (updateTD w 25b) i przejmuje dotyk (zeruje TDui).
 // TD_RULES: tab – zakładka, p – strona w „Jak grać”, card – otwarta karta (klucz wieży, stwora albo odcinka; "" = lista obrazków).
 const TD_RULES = { open: false, tab: 0, p: 0, card: "" };
@@ -17,6 +17,9 @@ const TD_TSHORT = {
   grom: "Piorun przeskakuje na kolejne stwory obok.",
   wia: "Spowalnia stwory w zasięgu, sam nie rani.",
   pie: "Podpala stwory jednego po drugim. Ogień omija pancerz.",
+  soc: "Świeci w najsilniejszego stwora. Im dłużej, tym mocniej.",
+  lam: "Zbiera zapas i wypuszcza wszystkie naraz. Wybuchają w grupie.",
+  jaj: "Grzeje stwory obok, a z ciepłego jaja wylatuje smoczek.",
   alt: "Przyspiesza wieże w zasięgu, wzmacnia Wiatraczek.",
   pod: "Cofa stwora do tyłu, ciężkie tylko spowalnia.",
 };
@@ -58,8 +61,14 @@ const TD_RULES_PAGES = [
     rows: [
       [(x, y) => zyIko("ogien", x, y, 7), `Od ${ZYS.od}. fali co druga fala ma żywioł, a po 20. fali każda. Zapowiedź i znaczek przy liczniku fali mówią, co idzie.`],
       ["▲", `Wieża dobra na dany żywioł bije ×${tdNum(ZYS.mocno)}, a słaba ×${tdNum(ZYS.slabo)}. Podczas budowy pokazują to strzałki: zielona i różowa.`],
-      [(x, y) => zyIko("lod", x, y, 7), `Na ogień: Kryształowa, na wodę: Wieża gromu, na lód: Piecyk. Stwory ognia nie boją się ognia, wody lodu, ziemi gromu, a lodu wiatru.`],
-      [(x, y) => zyIko("ziemia", x, y, 7), `Wiatr kruszy stwory ziemi: przez ${ZYS.kruT} s dostają o ${tdPct(ZYS.kru)} więcej obrażeń od wszystkich wież. Stwory lodu spowalnia i cofa o połowę słabiej.`],
+      [
+        (x, y) => zyIko("lod", x, y, 7),
+        `Na ogień: Kryształowa, na wodę i powietrze: Wieża gromu, na lód: wieże ognia. Stwory ognia nie boją się ognia, wody lodu, ziemi gromu, a lodu i powietrza Wiatraczka i Podmuchu.`,
+      ],
+      [
+        (x, y) => zyIko("ziemia", x, y, 7),
+        `Wiatr kruszy stwory ziemi: przez ${ZYS.kruT} s dostają o ${tdPct(ZYS.kru)} więcej obrażeń od wszystkich wież. Stwory lodu i powietrza spowalnia i cofa o połowę słabiej.`,
+      ],
       ["=", "Połączona wieża ma oba żywioły i liczy się lepszy. Altana i bossowie do 20. fali nie mają żywiołu. Od 41. fali idą dwa żywioły naraz."],
     ],
   },
@@ -204,8 +213,8 @@ function tdRulesTowers(x, y, w) {
       rr(cx - cw / 2 + 2.5, cy, cw - 5, h, 12);
       ctx.fill();
       ctx.save();
-      ctx.translate(cx, cy + (t.mut ? 48 : 40));
-      const s = t.mut ? 0.78 : 1;
+      ctx.translate(cx, cy + (t.mut ? 48 : 36));
+      const s = t.mut ? 0.78 : 0.76;
       ctx.scale(s, s);
       tdTower({ k, x: 0, y: 14, lv: 0, anim: 0, cd: 1, stun: 0 });
       ctx.restore();

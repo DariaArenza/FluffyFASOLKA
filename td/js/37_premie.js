@@ -34,11 +34,16 @@ function prLista(w) {
 // Kafelek karty z liczbą po premiach: [kafelek, poprzedni], żeby narysował się jak „8→10”
 function prKafel(c, w, sen) {
   const t = (id, v) => ({ id: c.id, i: c.i, v: String(v) }),
-    n = c.id === "dmg" ? t("dmg", tdNum(Math.round(10 * tdLvV(w.k, "dmg", w.lv, w.rk) * (w.bD || 1)) / 10))
-      : c.id === "rate" ? t("rate", tdNum(tdLvV(w.k, "rate", w.lv, w.rk) * (w.bC || 1) * tdSenK(sen)) + " s")
-      : c.id === "rng" && tdStat(w, "rng") < TD_ALL ? t("rng", Math.round(tdStat(w, "rng") * (w.bR || 1)))
-      : c.id === "slow" && w.k === "wia" ? t("slow", "−" + Math.round(100 - 100 * tdWiaSlow(w)) + "%")
-      : c;
+    n =
+      c.id === "dmg"
+        ? t("dmg", tdNum(Math.round(10 * tdLvV(w.k, "dmg", w.lv, w.rk) * (w.bD || 1)) / 10))
+        : c.id === "rate"
+          ? t("rate", tdNum(tdLvV(w.k, "rate", w.lv, w.rk) * (w.bC || 1) * tdSenK(sen)) + " s")
+          : c.id === "rng" && tdStat(w, "rng") < TD_ALL
+            ? t("rng", Math.round(tdStat(w, "rng") * (w.bR || 1)))
+            : c.id === "slow" && w.k === "wia"
+              ? t("slow", "−" + Math.round(100 - 100 * tdWiaSlow(w)) + "%")
+              : c;
   return n.v === c.v ? [c, undefined] : [n, c];
 }
 // Znaczki przy wzmocnionej wieży na mapie: niebieskie strzałki – strzela szybciej, różowy miecz – bije mocniej
@@ -57,8 +62,7 @@ function prZnaki(w) {
     ctx.lineWidth = 1.6;
     ctx.lineCap = ctx.lineJoin = "round";
     ctx.beginPath();
-    if (co === "c")
-      for (const y of [-0.4, 2.8]) (ctx.moveTo(-2.7, y), ctx.lineTo(0, y - 2.6), ctx.lineTo(2.7, y));
+    if (co === "c") for (const y of [-0.4, 2.8]) (ctx.moveTo(-2.7, y), ctx.lineTo(0, y - 2.6), ctx.lineTo(2.7, y));
     else (ctx.moveTo(-2.6, 2.6), ctx.lineTo(2.8, -2.8), ctx.moveTo(-2.6, -0.2), ctx.lineTo(0.2, 2.6));
     ctx.stroke();
     ctx.lineCap = "butt";
@@ -95,7 +99,8 @@ function prTick(dt) {
   if (TD.obrT > 0) TD.obrT -= dt;
 }
 // 1234 → „1 234”, 45678 → „45,7 tys.”
-const prLiczba = (n) => (n < 1e4 ? String(Math.round(n)).replace(/(\d)(\d{3})$/, "$1\u00a0$2") : n < 1e6 ? tdNum(Math.round(n / 100) / 10) + "\u00a0tys." : tdNum(Math.round(n / 1e4) / 100) + "\u00a0mln");
+const prLiczba = (n) =>
+  n < 1e4 ? String(Math.round(n)).replace(/(\d)(\d{3})$/, "$1\u00a0$2") : n < 1e6 ? tdNum(Math.round(n / 100) / 10) + "\u00a0tys." : tdNum(Math.round(n / 1e4) / 100) + "\u00a0mln";
 const prSuma = (p) => TD.towers.reduce((s, w) => s + (w[p] || 0), 0);
 // Po fali: liczba pod każdą wieżą (tdDynamic, 26c); zielona z plusem – ile pomogła
 function prMapa() {
