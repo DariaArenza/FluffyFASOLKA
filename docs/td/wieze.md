@@ -79,9 +79,9 @@ Na karcie wieży liliowy pasek mówi, czemu nie da się połączyć, i pokazuje 
 
 ## Premie i obrażenia na widoku (37, 25.12.2026)
 Powód: tester nie widział, co wieża dostaje od sąsiadek i kart ani ile bije.
-- Karta wieży: liczby po premiach („8→14,6”) i lista: źródło i premia („Altana: przerwa −20%”). Przy czterech i więcej wierszach krótki opis znika (jest pod „i”).
+- Karta wieży: liczby po premiach („8→14,6”) i lista: źródło i premia („Altana: przerwa −20%”). Przy czterech i więcej wierszach krótki opis znika (jest pod „i”). Przycisk „Ulepsz” na karcie: `interfejs.md`.
 - Znaczek przy wieży na mapie: niebieski – strzela szybciej, różowy – bije mocniej.
-- Po fali przez 8 s liczba pod każdą wieżą; w przerwie przycisk „Obrażenia” z okienkiem: fala albo cała gra.
+- Po fali przez 8 s liczba pod każdą wieżą; w przerwie przycisk „Obrażenia” (w rzędzie pod licznikami, po 20. fali sama ikona) z okienkiem: fala albo cała gra.
 - Altana i Wiatraczek nie biją, więc zielona „pomoc”: Altana – dodatkowe obrażenia innych wież, Wiatraczek – obrażenia innych wież zadane stworom, które spowalnia.
 - Nowa premia musi zgłosić się przez `prDodaj`.
 

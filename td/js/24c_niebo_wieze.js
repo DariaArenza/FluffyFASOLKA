@@ -13,7 +13,7 @@ const TD_TOWERS = {
   // Kryształowa – szybkie strzały w jeden cel: stwora najbliżej bazy
   kry: {
     n: "Kryształowa",
-    d: "Szybkie kryształowe strzały w jednego stwora – tego, który jest najbliżej bazy. Bossy rani o 40% mocniej.",
+    d: "Szybkie kryształowe strzały w jednego stwora – tego, który jest najbliżej bazy. Bossów rani o 40% mocniej.",
     lvMax: 4,
     cost: 50,
     up: [
@@ -54,7 +54,7 @@ const TD_TOWERS = {
   // Wiatraczek – kręci się i spowalnia wszystkie stwory w zasięgu (nie rani)
   wia: {
     n: "Wiatraczek",
-    d: "Kręci się i wieje pod wiatr – wszystkie stwory w zasięgu idą wolniej. Sam nie rani, pomaga innym wieżom.",
+    d: "Kręci się i wieje pod wiatr – wszystkie stwory w zasięgu idą wolniej. Pomaga innym wieżom, a sam rani dopiero od 3. poziomu.",
     lvMax: 4,
     cost: 65,
     up: [

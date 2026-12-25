@@ -9,7 +9,7 @@ Testerzy: od połowy gry nic się nie dzieje i nie ma na co wydać monet. Najwy�
 - Jeż z kramem na obłoku. Przylatuje w przerwie po fali 23, 28, 33 i dalej co 5 (karty są po 25., 30., 35.), także po setnej. Fale 1–20 się nie zmieniają. Odlatuje, gdy zaczyna się fala.
 - Fali, po której przylatuje, nie da się zakończyć wezwaniem następnej przed czasem, bo gracz by go nie zobaczył. Przy „Fale ruszają same” przerwa trwa wtedy 20 s zamiast 8.
 - Stoi przy górnym brzegu, nie zasłania drogi ani kręgów (skala 0,7, miejsca `KUP_M`; **nowa mapa potrzebuje swojego miejsca**).
-- Otwiera go dotknięcie kramu, przycisk „Kupiec” albo klawisz E. Za pierwszym razem okienko „Co robić”.
+- Otwiera go dotknięcie kramu, przycisk „Kupiec” albo klawisz E. Za pierwszym razem okienko „Co robić”. Komunikat mówi „Dotknij kramu”, a gdy kram jest poza ekranem, „Dotknij „Kupiec” po lewej” (`kupWidac`).
 - 3 losowe towary, **kupuje się jeden na wizytę** (inaczej nie ma wyboru).
 - Oferta i trwające działania zapisują się z grą: wczytanie niczego nie losuje od nowa.
 - Towar, który nic by nie dał, nie trafia do oferty (mgła bez nadchodzącej nauki, farba bez pasującej wieży, paczka bez wolnych kart).

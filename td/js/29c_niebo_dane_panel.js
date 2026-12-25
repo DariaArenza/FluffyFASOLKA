@@ -295,7 +295,7 @@ function tdDataFoe(x, y, w, t) {
   tdDataText(d.n, x + 132, y + 17, TDF(900, 16), TDUI.title);
   const nw = ctx.measureText(d.n).width + 132;
   tdDataText(
-    cnt ? `×${cnt} w tej fali` : first > D.n ? `pojawi się w fali ${first + 1}` : d.child ? "wyrasta z nasionek królowej" : first < 0 ? "nie ma go na tej mapie" : "nie w tej fali",
+    cnt ? `×${cnt} w tej fali` : first > D.n ? `od fali ${first + 1}` : d.child ? "wyrasta z nasionek" : first < 0 ? "nie na tej mapie" : "nie w tej fali",
     x + nw + 10,
     y + 16,
     TDF(800, 11),
@@ -422,10 +422,7 @@ function tdDataTower(x, y, w, k) {
     t = TD_TOWERS[k],
     from = t.mut
       ? tdMixFrom(k).map(
-          (q) =>
-            ({ pie: "Dowolna wieża ognia", des: "Dowolna wieża wody", roz: "Dowolna wieża ziemi", kul: "Kula, Lody albo Bałwanek", ste: "Sterowiec albo Dzwonki", mag: "Magnes, Słoik albo Cewki" })[
-              q
-            ] || TD_TOWERS[q].n,
+          (q) => ({ pie: "Wieża ognia", des: "Wieża wody", roz: "Wieża ziemi", kul: "Kula / Lodziarnia / Bałwan", ste: "Sterowiec / Dzwonki", mag: "Magnes / Słoik / Cewki" })[q] || TD_TOWERS[q].n,
         )
       : null,
     sum = t.cost + t.up.reduce((a, u) => a + u[0], 0),
@@ -433,25 +430,21 @@ function tdDataTower(x, y, w, k) {
     bot = y - 50 + Math.min(VH - 16, 336) - 10; // y = góra okienka + 50
   tdDataText(t.n, x + 100, y + 17, TDF(900, 16), TDUI.title);
   const nw = ctx.measureText(t.n).width + 110; // napis obok mieści się między nazwą a przyciskiem
-  tdDataText(
-    from ? `${from[0]} + ${from[1]} · ${TD_MERGE}◆` : `do 4. poziomu: ${sum} monet i ${TD_MASTER_EN}◆`,
-    x + w - (t.only4 ? 0 : 128),
-    y + 16,
-    TDF(700, 11),
-    TDUI.sub,
-    "right",
-    w - nw - (t.only4 ? 0 : 128),
-  );
+  tdDataText(from ? `${from[0]} + ${from[1]}` : `do 4. poz.: ${sum} monet i ${TD_MASTER_EN}◆`, x + w - (t.only4 ? 0 : 128), y + 16, TDF(700, 11), TDUI.sub, "right", w - nw - (t.only4 ? 0 : 128));
   // przełącznik: karta jednego poziomu / tabela wszystkich (obok nazwy)
   if (!t.only4) tdBtn(x + w - 120, y - 1, 120, 26, D.table ? "Karta wieży" : "Porównaj poziomy", () => ((D.table = !D.table), tdSfx("tap")), { soft: 1, fs: 10.5 });
   let cy = y + 38;
   ctx.font = TDF(600, 11);
   for (const l of tdWrap(t.d, w)) (tdDataText(l, x, cy, TDF(600, 11), TDUI.text), (cy += 14));
   const gold = (gy, s) => {
+    // długi opis łamie się na dwa wiersze, jeśli jest miejsce w okienku
+    ctx.font = TDF(700, 11);
+    let L = tdWrap(s, w - 16);
+    if (gy + 7 + 13 * L.length > bot) L = [s];
     ctx.fillStyle = "#FFE79A";
-    rr(x, gy, w, 20, 8);
+    rr(x, gy, w, 7 + 13 * L.length, 8);
     ctx.fill();
-    tdDataText(s, x + 8, gy + 14, TDF(700, 11), "#7A5410", "left", w - 16);
+    L.forEach((l, i) => tdDataText(l, x + 8, gy + 14 + 13 * i, TDF(700, 11), "#7A5410", "left", w - 16));
   };
   if (D.table && !t.only4) {
     // wiersze ściskają się, żeby tabela i złota ramka zmieściły się w okienku

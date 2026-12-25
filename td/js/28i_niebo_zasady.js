@@ -15,7 +15,7 @@ const tdPct = (f) => Math.round(100 * f) + "%";
 const TD_TSHORT = {
   kry: "Szybkie strzały w stwora, który jest najbliżej bazy.",
   grom: "Piorun przeskakuje na kolejne stwory obok.",
-  wia: "Spowalnia stwory w zasięgu, sam nie rani.",
+  wia: "Spowalnia stwory w zasięgu, rani dopiero od 3. poziomu.",
   pie: "Podpala stwory jednego po drugim. Ogień omija pancerz.",
   soc: "Świeci w najsilniejszego stwora. Im dłużej, tym mocniej.",
   lam: "Zbiera zapas i wypuszcza wszystkie naraz. Wybuchają w grupie.",
@@ -54,9 +54,9 @@ const TD_RULES_PAGES = [
   {
     t: "Budowa i ulepszanie",
     rows: [
-      ["+", "Dotknij kręgu z plusem, wybierz wieżę i dotknij jej jeszcze raz, aby zbudować."],
-      ["⬆", `Dotknij wieży, aby ją ulepszyć. Ma 4 poziomy, a ostatni kosztuje też ${TD_MASTER_EN}◆. Każdy poziom daje nową moc, a na 4. wybierasz jedną z dwóch.`],
-      ["✕", "Sprzedaż oddaje 70% monet, a wieża postawiona w tej przerwie – wszystko. Budować i ulepszać możesz też w czasie fali."],
+      ["+", "Dotknij kręgu z plusem, wybierz wieżę i dotknij „Zbuduj”."],
+      ["⬆", `Dotknij wieży, a na jej karcie „Ulepsz”. Wieża ma 4 poziomy, a ostatni kosztuje też ${TD_MASTER_EN}◆. Każdy poziom daje nową moc, a na 4. wybierasz jedną z dwóch.`],
+      [(x, y) => tdIco("coin", x, y, 1), "Sprzedaż (moneta przy wieży) oddaje 70% monet, a wieża postawiona w tej przerwie – wszystko. Budować i ulepszać możesz też w czasie fali."],
       ["=", `Łączenie: dwie wieże na tym samym poziomie, nawet kilka kręgów od siebie, zamienisz w jedną nową za ${TD_MERGE}◆. Co z czego powstaje, zobaczysz w zakładce „Wieże”.`],
       ["✥", "Karta wieży zasłania mapę? Przesuń ją palcem. Krótkie dotknięcie karty pokazuje pełny opis."],
       ["▲", "Na karcie widać, co wzmacnia wieżę i ile zadała obrażeń. Znaczek przy wieży: niebieski – strzela szybciej, różowy – bije mocniej."],
@@ -65,7 +65,7 @@ const TD_RULES_PAGES = [
   {
     t: "Obłok, wiatr i sprytne stwory",
     rows: [
-      ["☁", "Obłok: ładuje się za pokonane stwory. Gdy jest gotowy, dotknij myszki, przesuń krąg i puść. Trafione stwory stoją 3 s (bossowie 2 s) i tracą trochę zdrowia."],
+      ["☁", "Obłok: ładuje się za pokonane stwory. Gdy jest gotowy, dotknij przycisku „Obłok”, przesuń krąg i puść. Trafione stwory stoją 3 s (bossowie 2 s) i tracą trochę zdrowia."],
       ["~", "Wiatr: na Wietrznej łące przed wielkim podmuchem przez 5 s widać przycisk „Wiatr”. Dotknij go, pociągnij palcem po mapie i puść."],
       ["↩", "Miętowa strzałka: wiatr cofnie stwora. Koralowa: popchnie go naprzód. Ciężkie przesuwa o połowę słabiej, bossów wcale."],
       ["★", `Sprytne stwory: po ${UCZ.od}. fali i potem co ${UCZ.co} fal mroczne i nowe stwory uodparniają się na rodzaj wieży, który bije najmocniej.`],
@@ -215,7 +215,7 @@ function tdRulesHow(x, y, w, bot) {
 // Najważniejsza liczba wieży na obrazek: obrażenia albo to, co robi zamiast nich
 const tdTowBadge = (k) => {
   const t = TD_TOWERS[k];
-  return t.dmg[0] ? "⚔ " + (t.only4 ? t.dmg[3] : `${t.dmg[0]}–${t.dmg[3]}`) : k === "wia" ? "spowalnia" : "wspiera wieże";
+  return t.dmg[0] ? "⚔ " + (t.only4 ? t.dmg[3] : `${t.dmg[0]}–${t.dmg[3]}`) : k === "wia" ? "spowalnia" : "wspiera";
 };
 // Dwie strony: wieże do budowania (trzy rzędy po osiem, tło w kolorze żywiołu, Altana z boku) i połączone
 function tdRulesTowers(x, y, w) {

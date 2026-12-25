@@ -23,8 +23,8 @@ const tdMixFrom = (m) => (Object.keys(TD_MIX).find((q) => TD_MIX[q] === m || TD_
 Object.assign(TD_TOWERS, {
   bur: {
     n: "Burzowy kryształ",
-    d: "Mocny kryształowy strzał, z którego przy trafieniu wyskakuje piorun na stwory obok. Przebija pancerz, a bossy rani o 40% mocniej.",
-    s: "Przebija pancerz, a przy trafieniu piorun skacze na stwory obok. Bossy rani o 40% mocniej.",
+    d: "Mocny kryształowy strzał, z którego przy trafieniu wyskakuje piorun na stwory obok. Przebija pancerz, a bossów rani o 40% mocniej.",
+    s: "Przebija pancerz, a przy trafieniu piorun skacze na stwory obok. Bossów rani o 40% mocniej.",
     up: [
       [95, 0],
       [150, 0],

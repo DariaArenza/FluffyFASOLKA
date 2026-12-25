@@ -109,14 +109,12 @@ function uczZnak(e, x, y, r) {
 function uczWieze() {
   if (TD.ucz && TD.inf) for (const w of TD.towers) if (w.k === TD.ucz) uczTarcza(w.x + 19 * tdTopK(), w.y + 1, 1);
 }
-// Tabliczka pod „Karty” (26g)
+// Przycisk w rzędzie pod licznikami (26g): wieża, którą stwory znają albo której się uczą
 function uczBtn() {
   if (!TD.inf || (TD.mode !== "build" && TD.mode !== "wave")) return;
   const top = uczLista()[0],
-    s = TD.ucz ? `Znają: ${TD_TOWERS[TD.ucz].n}` : top ? `Uczą się: ${TD_TOWERS[top[0]].n}` : "";
-  if (!s) return;
-  ctx.font = TDF(900, 12);
-  tdBtn(8, 82, ctx.measureText(s).width + 42, 28, s, uczOkno, { soft: 1, fs: 12, ico: "nauka" });
+    k = TD.ucz || (top && top[0]);
+  if (k) uiRzadBtn("nauka", "Znają", uczOkno, 0, k);
 }
 UI_ICO.nauka = () => {
   // otwarta książka
@@ -143,7 +141,7 @@ function uczOknoDraw() {
   TDui = [];
   const l = uczLista().slice(0, 4),
     w = Math.min(VW - 24, 440),
-    h = 150 + 24 * Math.max(1, l.length),
+    h = 162 + 21 * Math.max(1, l.length),
     x = (VW - w) / 2,
     y = (VH - h) / 2 + 6,
     tekst = (s, yy, f, c) => {
@@ -172,5 +170,5 @@ function uczOknoDraw() {
     ctx.fill();
     tdDataText(tdPct(f), x + 168 + bw, by + 10, TDF(800, 12), TDUI.text);
   });
-  tdRada("walcz kilkoma rodzajami wież. Zbędną sprzedaj albo połącz z inną.", x + 14, y + h - 40, w - 28);
+  tdRada("walcz kilkoma rodzajami wież. Zbędną sprzedaj albo połącz z inną.", x + 16, y + h - 50, w - 32);
 }

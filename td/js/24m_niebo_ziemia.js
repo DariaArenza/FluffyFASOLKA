@@ -50,7 +50,7 @@ Object.assign(TD_TOWERS, {
   },
   muc: {
     n: "Muchomor",
-    d: "Zatruwa stwora z największym zdrowiem. Trucizna zabiera procent zdrowia, omija pancerz i działa też za zasięgiem, więc jest najlepsza na olbrzymy. Na bossy działa słabiej.",
+    d: "Zatruwa stwora z największym zdrowiem. Trucizna zabiera procent zdrowia, omija pancerz i działa też za zasięgiem, więc jest najlepsza na olbrzymy. Na bossów działa słabiej.",
     lvMax: 4,
     cost: 85,
     up: [

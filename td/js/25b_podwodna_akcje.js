@@ -90,6 +90,7 @@ function tdBuild(x, y, k) {
   if (!tdPay(cost, 0)) return;
   if (gratis) TD.gratis = (TD.gratis || "") + k;
   TD.towers.push({ k, x, y, lv: 0, rk: 0, cd: 0.2, stun: 0, aim: -1.57, anim: 0, spent: cost, fresh: cost, gr: gratis ? TD.wave + 1 : 0 });
+  if (TD.msg && TD.msg.wieza) TD.drogaPo ? tdMsg("Świetnie! Dostaw drugą wieżę i dotknij „Fala 1”", 6) : (TD.msg = null);
   tdFx(x, y - 6, TDC.stoneL, 8);
   tdSfx("build");
   tdSfx({ kry: "kr", grom: "st" }[k] || k); // wieża przedstawia się swoim odgłosem
@@ -134,7 +135,7 @@ function tdSell(w) {
 }
 // Wymiana monet na 1◆ (okienko z licznika energii w HUD); każda kolejna droższa
 function tdSwapEn() {
-  if (TD.en >= TD_EN_MAX) return void (tdSfx("nope"), tdMsg(`Energia pełna (${TD_EN_MAX}◆)`, 1.6));
+  if (TD.en >= TD_EN_MAX) return void (tdSfx("nope"), tdMsg(`Masz już komplet diamentów (${TD_EN_MAX}◆)`, 1.6));
   const cost = tdSwapCost();
   if (!tdPay(cost, 0)) return;
   TD.swapN += 1;

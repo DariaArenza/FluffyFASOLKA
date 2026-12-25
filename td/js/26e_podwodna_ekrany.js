@@ -94,7 +94,7 @@ function tdDrawEnd() {
   ctx.fillStyle = `rgba(30,36,96,${0.4 * Math.min(1, R.t / 0.6)})`;
   ctx.fillRect(0, 0, VW, VH);
   if (R.t < 0.6) return;
-  const w = Math.min(VW - 32, 300),
+  const w = Math.min(VW - 32, R.win ? 336 : 300),
     h = R.win ? 270 : 232,
     x = (VW - w) / 2,
     y = Math.max(60, (VH - h) / 2 - 20);
@@ -161,7 +161,7 @@ function tdDrawEnd() {
     // rada: co innego po każdej przegranej (wg liczby pokonanych fal)
     const tips = [
         "Rada: wieża gromu najlepiej radzi sobie ze stadem latawców.",
-        "Rada: Kryształowa na 4. poziomie przebija pancerz ptaków i wieloryba.",
+        "Rada: Kryształowa z mocą „Przebicie” przebija pancerz ptaków i wieloryba.",
         "Rada: pokonaj Porywacza najpierw – przyspiesza całą grupę.",
         "Rada: Ducha chmur bij, gdy opadnie jego mgła.",
         "Rada: parasol Parasolnika zużyje się najszybciej od wieży gromu.",
@@ -187,23 +187,26 @@ function tdDrawEnd() {
   const by = y + h - 98,
     nast = krNast(TD.lv),
     next = R.win && nast !== undefined,
-    n = next ? 3 : 2,
-    bw = (w - 24 - 8 * (n - 1)) / n;
-  let bx = x + 12;
-  tdBtn(bx, by, bw, 38, "Jeszcze raz", () => tdStart(TD.lv), { violet: 1, ico: next ? "" : "again", fs: 12 });
-  bx += bw + 8;
-  tdBtn(bx, by, bw, 38, "Mapy", tdToSelect, { soft: 1, ico: "map", fs: 12 });
-  bx += bw + 8;
-  if (next) tdBtn(bx, by, bw, 38, "Dalej", () => tdStart(nast), { primary: 1, ico: "play", fs: 12 });
-  // powrót do menu Fasolki
-  // gdy są gwiazdki do wydania – także „Ulepszenia”: po przegranej to najlepszy następny krok
-  const ul = tdDrzMozna(),
-    nn = 1 + (R.win ? 1 : 0) + (ul ? 1 : 0),
-    half = (w - 24 - 8 * (nn - 1)) / nn,
-    fs = nn > 2 ? 11 : 13;
-  if (ul)
-    (tdBtn(x + 12 + (R.win ? half + 8 : 0), by + 46, half, 36, "Ulepszenia", () => tdRulesOpen(4), { soft: 1, ico: nn > 2 ? "" : "star", fs }),
-      krGwiazda(x + 12 + (R.win ? half + 8 : 0) + half - 6, by + 48, 8, 1));
-  if (R.win) tdBtn(x + 12, by + 46, half, 36, R.far ? "Bez końca" : "Do 100. fali", tdInfGo, { violet: 1, ico: nn > 2 ? "" : "auto", fs }); // dalsze fale z tymi samymi wieżami (25b, 33)
-  tdBtn(x + w - 12 - half, by + 46, half, 36, nn > 1 ? "Do Fasolki" : "Wróć do Fasolki", () => openMenu("start"), { soft: 1, ico: nn > 2 ? "" : "home", fs });
+    ul = tdDrzMozna(), // są gwiazdki do wydania: „Ulepszenia” to najlepszy następny krok
+    gw = (bx, bw) => krGwiazda(bx + bw - 6, by + 48, 8, 1),
+    jeszcze = () => tdStart(TD.lv),
+    fasolka = () => openMenu("start");
+  if (R.win) {
+    // dwa duże przyciski mówią, dokąd prowadzą; reszta mniejsza pod spodem
+    const bw = next ? (w - 32) / 2 : w - 24;
+    if (next) tdBtn(x + 12, by, bw, 38, "Następna mapa", () => tdStart(nast), { primary: 1, ico: "play", fs: 13 });
+    tdBtn(x + w - 12 - bw, by, bw, 38, R.far ? "Graj bez końca" : "Graj do 100. fali", tdInfGo, { violet: 1, ico: "auto", fs: 13 }); // dalsze fale z tymi samymi wieżami (25b, 33)
+    const l = [["Jeszcze raz", jeszcze], ["Mapy", tdToSelect], ...(ul ? [["Ulepszenia", () => tdRulesOpen(4)]] : []), ["Do Fasolki", fasolka]],
+      mw = (w - 24 - 6 * (l.length - 1)) / l.length;
+    l.forEach(([s, fn], i) => {
+      tdBtn(x + 12 + (mw + 6) * i, by + 46, mw, 34, s, fn, { soft: 1, fs: 11 });
+      if (s === "Ulepszenia") gw(x + 12 + (mw + 6) * i, mw);
+    });
+    return;
+  }
+  const bw = (w - 32) / 2;
+  tdBtn(x + 12, by, bw, 38, "Jeszcze raz", jeszcze, { violet: 1, ico: "again", fs: 12 });
+  tdBtn(x + 20 + bw, by, bw, 38, "Mapy", tdToSelect, { soft: 1, ico: "map", fs: 12 });
+  if (ul) (tdBtn(x + 12, by + 46, bw, 36, "Ulepszenia", () => tdRulesOpen(4), { soft: 1, ico: "star", fs: 13 }), gw(x + 12, bw));
+  tdBtn(ul ? x + 20 + bw : x + 12, by + 46, ul ? bw : w - 24, 36, ul ? "Do Fasolki" : "Wróć do Fasolki", fasolka, { soft: 1, ico: "home", fs: 13 });
 }

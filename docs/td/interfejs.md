@@ -1,6 +1,6 @@
 # Little Bean Defense – interfejs i teksty
 
-Stan na lbd-0.9.110. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu.
+Stan na lbd-0.9.114. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu.
 
 ## Wygląd
 - Kremowe tabliczki z grubą liliową krawędzią, przeszycie, wstążka z tytułem, tulipany i obłoczki w nagłówku, wypukłe przyciski, rysowane ikony (nie znaki z klawiatury), czcionka Nunito. **Nowe okienka i przyciski rób tylko z funkcji w `26f_niebo_ui.js`.**
@@ -19,6 +19,12 @@ Stan na lbd-0.9.110. **Opis stanu, nie historia:** zmianę wpisz w miejsce stare
 - Okienko „Żywioły”: przy jednym żywiole obrazki wież, przy dwóch same nazwy, bo osiem obrazków się nakładało.
 - Strzałki stworów poza ekranem: najwyżej jedna na bok, z łączną liczbą, różowa przy bossie.
 - Menu budowy to trzy półprzezroczyste pierścienie w kolorach żywiołów (`wieze.md`, „Menu budowy”); dotknięta wieża od razu pokazuje kartę z „Zbuduj”, przy otwarciu jest to ostatnio budowana. Karta wieży: nazwa, „Poziom 3 z 4”, podpisane kafelki z ikonami, krótki opis. Kartę (też przy budowie) można **przesuwać palcem** (prośba użytkowniczki; liliowy uchwyt u góry); zostaje na miejscu do zamknięcia, przy innej wieży wraca obok niej. Krótkie dotknięcie rozwija opis.
+- **Pierwsza gra** (zgoda użytkowniczki 25.12.2026): zaczyna się od „Dotknij kamiennego kręgu”, a okienka „Nowe na drodze!” przychodzą po 1. i 2. fali, najwyżej jedno na przerwę. Odrzucone: okienko z trzema przeszkodami na sam start, zanim gracz postawi wieżę.
+- **Rząd ikon pod licznikami** (Karty, Znają, Obrażenia, Kupiec, znaczki towarów): do 20. fali przyciski z napisami, potem okrągłe ikony w jednym rzędzie; tylko „Kupiec” zachowuje napis. Komunikaty rysują się pod rzędem. Nowy przycisk rób z `uiRzadBtn`. Odrzucona kolumna tabliczek: zasłaniała portal i drogę na telefonie.
+- **Karta wieży ma przycisk „Ulepsz · cena”** od razu; przy 4. poziomie dwa przyciski, po jednym na drogę (podgląd). Sprzedaż to moneta z kwotą; ✕ odrzucony, bo wyglądał jak zamknięcie. Gdy karta nie mieści się na ekranie, znika najpierw opis z mocami, potem przycisk (ulepszyć można strzałką przy wieży).
+- **Łączenie pokazuje kafelki** „druga wieża ▶ wynik”; dotknięty kafelek podaje liczby pod spodem. Odrzucony długi opis tekstem.
+- **Wygrana:** dwa duże przyciski „Następna mapa” i „Graj do 100. fali” („Graj bez końca” po setnej), pod nimi mniejsze: Jeszcze raz, Mapy, Ulepszenia, Do Fasolki. Odrzucone sześć równych przycisków.
+- W tekstach mów „diamenty”, nie „energia”, i nazywaj przycisk tak, jak jest podpisany („Obłok”, „Kupiec”, „Zbuduj”, „Ulepsz”). Długi opis łam na wiersze, nie ściskaj.
 - Kram kupca: dotknięcie kramu, przycisk „Kupiec” albo klawisz E. Działające towary to małe znaczki z liczbą fal; szczegóły w `kupiec.md`.
 - „Fale ruszają same”: następna fala po 8 s, a gdy stoi kupiec i nic jeszcze nie kupiono, po 20 s.
 - Napisy „+monety” blisko siebie sumują się w jeden.

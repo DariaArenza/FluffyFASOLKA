@@ -54,7 +54,7 @@ Testerzy czekają na pełny pakiet nowości i wejdą, gdy użytkowniczka da zna�
 11. Czy podobają Ci się zjawiska na mapach (podmuch, puch, zmienny wiatr, fala snu)? Czy Wietrzna łąka nie jest przez nie za trudna?
 12. Czy „Złap wiatr!” na Wietrznej łące jest fajne? Czy zdążasz i rozumiesz strzałki?
 13. Czy wygodnie celuje się obłokiem? Czy ładuje się za wolno, za szybko czy w sam raz?
-14. Po 20. fali stwory uczą się Twojej najmocniejszej wieży (tabliczka „Znają”). Czy to ciekawe, czy denerwuje?
+14. Po 20. fali stwory uczą się Twojej najmocniejszej wieży (ikona wieży z książką pod licznikami, w okienku „Znają”). Czy to ciekawe, czy denerwuje?
 15. Czy kupujesz u wędrownego kupca? Co najczęściej, a co jest niepotrzebne? Czy ceny są w porządku?
 
 **Na koniec**

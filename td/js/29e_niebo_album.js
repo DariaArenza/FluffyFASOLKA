@@ -31,6 +31,7 @@ function tdAlbumMeet(t) {
 // Woła updateTD: otwiera kartę nowego stwora, gdy nic innego nie jest na ekranie (boss najpierw robi swoje wejście)
 function tdAlbumTick() {
   const A = TD_ALBUM;
+  tdDrogaPo(); // 29h
   if (A.open || !A.q.length || TD.bossIn || TD.menu || TD.merge) return;
   A.foe = A.q.shift();
   A.open = A.foe === "droga" ? "droga" : "foe";

@@ -255,7 +255,7 @@ function kartDraw() {
 function kartBtn() {
   const n = (TD.karty || []).length;
   if (n && (TD.mode === "build" || TD.mode === "wave"))
-    tdBtn(8, 50, 104, 28, `Karty: ${n}`, () => ((TD_KARW.open = true), (TD_KARW.sel = n - 1), (TD.menu = null), tdSfx("tap")), { soft: 1, fs: 12, ico: "karty" });
+    uiRzadBtn("karty", "Karty", () => ((TD_KARW.open = true), (TD_KARW.sel = n - 1), (TD.menu = null), tdSfx("tap")), n);
 }
 function kartTwojeDraw() {
   if (!TD_KARW.open) return;

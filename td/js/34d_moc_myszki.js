@@ -23,7 +23,7 @@ function oblLad(e) {
   TD.obl = Math.max(TD.obl, Math.floor(TD.obl + 1e-6)); // bez błędów zaokrąglenia
   TD.oblT = T; // błysk przycisku
   tdSfx("ready");
-  if (oblRada()) tdMsg("Obłok gotowy! Dotknij myszki i wskaż, gdzie ma spaść", 4);
+  if (oblRada()) tdMsg("Obłok gotowy! Dotknij „Obłok” i wskaż, gdzie ma spaść", 4);
 }
 // Czy pokazywać podpowiedzi o obłoku (do pierwszego uderzenia)
 function oblRada() {

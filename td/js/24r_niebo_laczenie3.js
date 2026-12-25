@@ -53,8 +53,8 @@ Object.assign(TD_TOWERS, {
   },
   bal: {
     n: "Gwiezdny balon",
-    d: "Leci za najsilniejszym stworem po całej mapie i strzela w niego kryształem. Bossy rani o 40% mocniej.",
-    s: "Leci za najsilniejszym stworem po całej mapie i strzela kryształem. Bossy rani o 40% mocniej.",
+    d: "Leci za najsilniejszym stworem po całej mapie i strzela w niego kryształem. Bossów rani o 40% mocniej.",
+    s: "Leci za najsilniejszym stworem po całej mapie i strzela kryształem. Bossów rani o 40% mocniej.",
     up: [
       [95, 0],
       [150, 0],
@@ -138,7 +138,7 @@ Object.assign(TD_MOCE, {
   bal: {
     2: mocKryt(4, 2),
     3: mocZnak(0.12, "Gwiezdny pył"),
-    5: ["bos", 1.35, "Pogromca bossów", "Bossy dostają jeszcze o 35% więcej obrażeń"],
+    5: ["bos", 1.35, "Pogromca bossów", "Bossowie dostają jeszcze o 35% więcej obrażeń"],
     6: mocLam(),
     7: mocKryt(3, 3),
   },
