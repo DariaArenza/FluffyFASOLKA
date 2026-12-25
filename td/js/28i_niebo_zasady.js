@@ -38,6 +38,7 @@ const TD_RULES_PAGES = [
       ["⬆", `Dotknij wieży, aby ją ulepszyć. Ma 4 poziomy, a ostatni kosztuje też ${TD_MASTER_EN}◆. Każdy poziom daje nową moc, a na 4. wybierasz jedną z dwóch.`],
       ["✕", "Sprzedaż oddaje 70% monet, a wieża postawiona w tej przerwie – wszystko. Budować i ulepszać możesz też w czasie fali."],
       ["=", `Łączenie: dwie sąsiednie wieże na tym samym poziomie zamienisz w jedną nową za ${TD_MERGE}◆. Co z czego powstaje, zobaczysz w zakładce „Wieże”.`],
+      ["✥", "Karta wieży zasłania mapę? Przesuń ją palcem. Krótkie dotknięcie karty pokazuje pełny opis."],
     ],
   },
   {

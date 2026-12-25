@@ -61,6 +61,16 @@ cv.addEventListener("pointerdown", (t) => {
     } catch (err) {}
     return;
   }
+  // karta wieży (26d): palec ją przesuwa, a krótkie dotknięcie rozwija opis
+  const karta = kartaHit(x, y);
+  if (karta) {
+    if (KARTA_P.id !== null) return;
+    kartaStart(t.pointerId, x, y, karta);
+    try {
+      cv.setPointerCapture(t.pointerId);
+    } catch (err) {}
+    return;
+  }
   if (!lbdCanDrag() || TD.menu || lbdOnUi(x, y)) {
     const bylo = TD.cel;
     tdTap(x, y);
@@ -86,6 +96,7 @@ cv.addEventListener("pointerdown", (t) => {
 });
 cv.addEventListener("pointermove", (t) => {
   if (VOL_DRAG.kind && t.pointerId === VOL_DRAG.id) return void tdVolMove(lbdPoint(t)[0]);
+  if (t.pointerId === KARTA_P.id) return void kartaRuch(...lbdPoint(t));
   if (t.pointerId === WI_P.id) return void wiDo(...lbdPoint(t));
   if (TD.cel) {
     const [x, y] = lbdPoint(t);
@@ -105,6 +116,7 @@ cv.addEventListener("pointermove", (t) => {
 });
 function lbdUp(t, cancel) {
   if (VOL_DRAG.kind && t.pointerId === VOL_DRAG.id) return void tdVolUp();
+  if (t.pointerId === KARTA_P.id) return void kartaPusc(cancel);
   if (t.pointerId === WI_P.id) {
     WI_P.id = null;
     if (cancel) wiAnuluj();
