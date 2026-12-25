@@ -22,3 +22,30 @@ function tdSave() {
     localStorage.setItem("lbd_td", JSON.stringify(TDS));
   } catch (t) {}
 }
+
+// ---------- pierwsza gra: wieże dochodzą po kolei ----------
+// Dopóki gracz nie wygrał żadnej mapy, na pierwszej ma na start 6 wież (po jednej z żywiołu), a po każdej fali dochodzą następne; po 6. fali są wszystkie.
+// Raz odkryte zostają (TDS.best – ile fal przeszedł). Wiersz = po której fali. Nową wieżę dopisz tutaj, inaczej będzie od razu.
+const TD_ODK = [
+  ["kry", "pie", "grom", "des", "roz", "pod"],
+  ["alt", "wia", "gal"],
+  ["lam", "mus", "moz"],
+  ["kul", "slo", "akw"],
+  ["soc", "muc", "dzw"],
+  ["jaj", "cew", "blw"],
+  ["ban", "kre", "ste", "mag"],
+];
+const odkOd = (k) => Math.max(0, TD_ODK.findIndex((l) => l.includes(k))); // po której fali dochodzi wieża k
+const odkTrwa = () => TD.lv === 0 && !!TD.L && !TDS.won.some(Boolean);
+// Ile fal gracz ma za sobą: w tej grze albo w najlepszej
+const odkFal = () => Math.max(TDS.best[0] || 0, TD.mode === "wave" ? TD.wave - 1 : TD.wave);
+const odkZamk = (k) => odkTrwa() && odkOd(k) > odkFal();
+const odkNowa = (k) => odkTrwa() && TD.wave > 0 && odkOd(k) === odkFal() && odkFal() > (TDS.best[0] || 0); // doszła po ostatniej fali
+// Po fali: „Nowe wieże: …” (woła updateTD, 25b)
+function odkTick() {
+  const n = TD.mode === "wave" ? TD.wave - 1 : TD.wave; // także gdy gracz od razu puścił następną falę
+  if (TD.odkN === n || TD.msg || !odkTrwa()) return;
+  TD.odkN = n;
+  const l = TD_TORD.filter(odkNowa).map((k) => TD_TOWERS[k].n);
+  if (l.length) tdMsg("Nowe wieże: " + zyLaczZ(l), 5);
+}

@@ -19,11 +19,13 @@ try {
       if (b >= w) TD_ALBUM.seen[k] = 1;
   }
 } catch (err) {}
+// Stwory bez mocy: zamiast okienka krótki komunikat, żeby pierwsza gra nie stawała co chwilę
+const TD_PROSTE = { lat: "szybki, ale słaby", chm: "powolny, ale wytrzymały" };
 function tdAlbumMeet(t) {
   const A = TD_ALBUM;
   if (A.seen[t]) return;
   A.seen[t] = 1;
-  if (TD_TIPS) A.q.push(t);
+  if (TD_TIPS) TD_PROSTE[t] ? tdMsg(`Nowy stwór: ${TD_EN[t].n} – ${TD_PROSTE[t]}`, 4) : A.q.push(t);
   try {
     localStorage.setItem("lbd_album", JSON.stringify(A.seen));
   } catch (err) {}

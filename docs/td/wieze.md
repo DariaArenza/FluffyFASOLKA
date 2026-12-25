@@ -214,4 +214,5 @@ Oprócz Wieży gromu.
 ## Menu budowy: pierścienie żywiołów (27 `TD_KOLA`, rysunek `zyMenu` w 28za)
 - Prośba użytkowniczki: półprzezroczyste pierścienie w kolorach żywiołów. Wewnętrzny (promień 50): ogień. Środkowy (101): lód, powietrze i Altana bez żywiołu (9 miejsc). Zewnętrzny (152): woda, grom, ziemia (12 miejsc). Razem 25 wież.
 - Mieści się na telefonie (667×375 i 844×390); karta wieży stoi obok pierścieni. Większego pierścienia nie będzie, bo zajmuje całą wysokość ekranu. Wolne są najwyżej 3 miejsca (1 w środkowym, 2 w zewnętrznym); przy większej liczbie wież trzeba innego układu.
+- W pierwszej grze wieże dochodzą po kolei (`interfejs.md`); nową wieżę dopisz do `TD_ODK` (24i).
 - Po cztery wieże na każdy z sześciu żywiołów: **plan ukończony** (lbd-0.9.107).

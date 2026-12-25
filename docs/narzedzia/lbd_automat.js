@@ -1,7 +1,7 @@
 // Gracz-automat Little Bean Defense: ten kod działa w stronie gry (wkleja go lbd_symulacja.js). Daje window.run(o) – jedną całą grę – i window.cov – ile drogi obejmuje krąg.
 module.exports = OPT=>{ window.OPT=OPT;
-   window.tdFx=()=>{};window.tdText=()=>{};window.tdSfx=()=>{};window.tdCoinFly=()=>{};window.tdMsg=()=>{};
-   const bld=tdBuild;window.tdBuild=(x,y,k)=>{if(window.tdChmPad&&tdChmPad(x,y)){TD.coins-=TD_CHM;tdChmZniknij();}bld(x,y,k)}; // krąg pod chmurą: najpierw ją rozwiewa
+   window.tdFx=()=>{};window.tdText=()=>{};window.tdSfx=()=>{};window.tdCoinFly=()=>{};window.tdMsg=()=>{TD.msg={s:'',t:0,max:1}};
+   const bld=tdBuild;window.tdBuild=(x,y,k)=>{if(typeof tdChmPad!=='undefined'&&tdChmPad(x,y)){TD.coins-=TD_CHM;tdChmZniknij();}bld(x,y,k)}; // krąg pod chmurą: najpierw ją rozwiewa
    window.rnd=s=>{let l=s>>>0||1;return()=>{l=(l+0x6D2B79F5)|0;let t=Math.imul(l^l>>>15,1|l);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
    // długość trasy w zasięgu kręgu
    window.cov=(p,r,R)=>{let s=0;for(let d=0;d<r.len;d+=3){const e={t:'lat',route:r,d,seg:0};tdPosAt(e);if(Math.hypot(e.x-p.x,e.y-p.y+12)<=R)s+=3/(({"+":1.6,"-":.6,b:2,s:.85})[e.k]||1);}return s};
@@ -33,7 +33,7 @@ module.exports = OPT=>{ window.OPT=OPT;
         const n=TD.towers.length, avgLv=n?TD.towers.reduce((s,w)=>s+w.lv,0)/n:9;
         const up=TD.towers.filter(w=>TD_TOWERS[w.k].up[w.lv]).sort((a,b)=>a.lv-b.lv||P.findIndex(p=>p.x===a.x&&p.y===a.y)-P.findIndex(p=>p.x===b.x&&p.y===b.y))[0];
         const wantB=n<P.length&&(n<3||avgLv>=(n<6?.5:.9));
-        if(wantB||(!up&&n<P.length)){const k=PLAN[o.plan](NB++);const p=P.find(q=>!tdTowerAt(q.x,q.y));if(TD.coins<TD_TOWERS[k].cost)return void NB--;tdBuild(p.x,p.y,k);continue;}
+        if(wantB||(!up&&n<P.length)){let k=PLAN[o.plan](NB++);if(OPT.odk)for(let g=0;g<30&&odkOd(k)>TD.wave;g++)k=PLAN[o.plan](NB++);const p=P.find(q=>!tdTowerAt(q.x,q.y));if(TD.coins<TD_TOWERS[k].cost)return void NB--;tdBuild(p.x,p.y,k);continue;}
         if(!up)return; const u=TD_TOWERS[up.k].up[up.lv];
         if(TD.coins<u[0])return; if(TD.en<u[1]){ if(o.skill>0&&TD.coins>=tdSwapCost()+u[0]&&n===P.length){TD.coins-=tdSwapCost();TD.swapN++;tdAddEn(1);continue;} 
            const u2=TD.towers.filter(w=>TD_TOWERS[w.k].up[w.lv]&&!TD_TOWERS[w.k].up[w.lv][1]&&TD.coins>=TD_TOWERS[w.k].up[w.lv][0])[0]; if(u2){tdUpgrade(u2);continue;} if(n<P.length){const k=PLAN[o.plan](NB),p=P.find(q=>!tdTowerAt(q.x,q.y));if(TD.coins>=TD_TOWERS[k].cost){NB++;tdBuild(p.x,p.y,k);continue;}} return;}

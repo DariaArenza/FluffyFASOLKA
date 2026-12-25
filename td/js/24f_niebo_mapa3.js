@@ -258,7 +258,7 @@ const TD_MAPA3 = Object.assign({}, TD_LEVELS[0], {
   A: tpTrasa3(),
   gate: [30, 445],
   base: [494, 304],
-  mouse: [525, 350],
+  mouse: [549, 308], // tak, żeby nie zasłaniała jej wieża z żadnego kręgu
   pads: [[480, 150], [684, 246], [268, 232], [612, 108], [341, 108], [384, 248], [330, 382], [440, 382], skyLoopHole([584, 445], [1, 0], 44, 42, 1), [542, 394], [704, 396]],
   chmura: [704, 396], // krąg pod gęstą chmurą (24g)
   senne: [

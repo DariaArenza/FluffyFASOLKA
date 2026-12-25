@@ -197,6 +197,7 @@ function tdDynamic(f) {
   // wieże, stworzenia i myszka – od tyłu do przodu
   const all = [...TD.towers.map((w) => ({ y: w.y, draw: () => tdTowerMap(w) })), ...TD.enemies.map((e) => ({ y: e.y + 0.5, draw: () => tdEnemyMap(e) })), { y: L.mouse[1] + 0.2, draw: tdGuard }];
   if (TD.kupL) all.push({ y: kupMiejsce()[1] + 12, draw: kupMapa }); // wędrowny kupiec (38b)
+  stworyTlok(); // w gromadzie jeden znaczek na żywioł (26b)
   all.sort((a, b) => a.y - b.y);
   for (const o of all) o.draw();
   uczWieze(); // wieże, które stwory już znają (36)
@@ -222,6 +223,25 @@ function tdDynamic(f) {
 // ---------- interfejs ----------
 // Przycisk w stylu okien gry: jasny, zaokrąglony, z miękkim cieniem. o: {primary, off, on, fs}
 // Menu budowy wokół kręgu / wieży i panel z opisem nad dolnym paskiem
+// Wieża, która dopiero dojdzie (24i): mała kłódka w jej miejscu
+function uiKlodka(x, y) {
+  ctx.fillStyle = "rgba(255,253,248,.72)";
+  circ(x, y, 10);
+  ctx.strokeStyle = ctx.fillStyle = "#8C7DB8";
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.arc(x, y - 1.6, 2.7, Math.PI, 0);
+  ctx.stroke();
+  rr(x - 4.2, y - 1.6, 8.4, 6.6, 1.8);
+  ctx.fill();
+}
+// Plakietka „nowa” na wieży, która doszła po ostatniej fali
+function uiNowa(x, y) {
+  ctx.fillStyle = "#F7B84A";
+  rr(x - 15, y - 26, 30, 12, 6);
+  ctx.fill();
+  tdDataText("nowa", x, y - 16.8, TDF(900, 9), "#5B3A12", "center");
+}
 function tdMenuDraw(f) {
   const m = TD.menu;
   if (!m) return;
@@ -234,6 +254,7 @@ function tdMenuDraw(f) {
       y = f.my + o.y * f.sc,
       picked = i === m.pick,
       last = m.pick < 0 && i === m.def; // jej opis jest na karcie – złota obwódka
+    if (o.zamk) return void (uiKlodka(x, y), TDui.push({ x: x - 21, y: y - 21, w: 42, h: 42, fn: null }));
     ctx.fillStyle = UI.drop;
     circ(x, y + 5, 20.5);
     ctx.fillStyle = picked ? "#D9962E" : UI.edge;
@@ -262,7 +283,7 @@ function tdMenuDraw(f) {
     }
     ctx.restore();
     ctx.globalAlpha = 1;
-    if (m.kind === "pad" && TD_TOWERS[o.id]) zyPrzycisk(o.id, x, y);
+    if (m.kind === "pad" && TD_TOWERS[o.id]) (zyPrzycisk(o.id, x, y), odkNowa(o.id) && uiNowa(x, y));
     if (o.cost) {
       ctx.font = TDF(800, 10);
       ctx.textAlign = "center";

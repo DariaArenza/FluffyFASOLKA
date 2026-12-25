@@ -144,6 +144,7 @@ function tdStart(levelIndex) {
   tdSfx("start");
   rapTd("start");
   tdMsg(seenTip ? L.name + " – postaw wieże i zacznij falę!" : "Dotknij kamiennego kręgu, aby postawić wieżę", seenTip ? 4 : 60);
+  TD.msg.dol = 1; // na dole ekranu, żeby nie leżał na kręgach (26g)
   TD.msg.wieza = 1; // znika po postawieniu wieży (tdBuild, 25b)
 }
 function tdToSelect() {

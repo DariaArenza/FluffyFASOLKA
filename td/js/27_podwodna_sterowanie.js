@@ -102,6 +102,7 @@ function tdOpen(kind, x, y, ref, quiet) {
       const t = TD_TOWERS[id];
       return {
         id,
+        zamk: odkZamk(id), // dojdzie po którejś fali (24i)
         x: m.kolo.poz[id][0],
         y: m.kolo.poz[id][1],
         cost: String(tdCena(id)),
@@ -112,7 +113,7 @@ function tdOpen(kind, x, y, ref, quiet) {
         fn: () => ((TD_LASTK = id), tdBuild(x, y, id)),
       };
     });
-    m.def = Math.max(0, TD_TORD.indexOf(TD_LASTK)); // karta od razu pokazuje ostatnio budowaną wieżę
+    m.def = Math.max(0, TD_TORD.indexOf(odkZamk(TD_LASTK) ? "kry" : TD_LASTK)); // karta od razu pokazuje ostatnio budowaną wieżę
   } else if (kind === "tower") {
     const w = ref,
       t = TD_TOWERS[w.k],

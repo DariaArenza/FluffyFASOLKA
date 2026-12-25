@@ -82,6 +82,22 @@ function tdEnemyMap(e) {
   tdEnemy(e);
   ctx.restore();
 }
+// Tłok na drodze (późne fale): w gromadzie znaczek żywiołu pokazuje jeden stwór na TLOK_R px, a paski zdrowia nie leżą jeden na drugim.
+// Ten, kto miał znaczek przed chwilą, ma pierwszeństwo, żeby nie mrugało. e.tlZ / e.tlP – schowany znaczek / pasek. Woła tdDynamic (26c).
+const TLOK_R = 46;
+function stworyTlok() {
+  const zn = [],
+    pa = [],
+    L = TD.enemies.filter((e) => !TD_EN[e.t].boss);
+  for (const e of L.slice().sort((a, b) => !!a.tlZ - !!b.tlZ || b.d - a.d)) {
+    e.tlZ = !!e.zy && zn.some((q) => q.zy === e.zy && Math.hypot(q.x - e.x, q.y - e.y) < TLOK_R);
+    if (e.zy && !e.tlZ) zn.push(e);
+  }
+  for (const e of L.filter((e) => e.hp < e.max && T - (e.hpT || 0) < TD_HPBAR).sort((a, b) => !!a.tlP - !!b.tlP || b.d - a.d)) {
+    e.tlP = pa.some((q) => Math.abs(q.x - e.x) < 20 && Math.abs(q.y - e.y) < 12);
+    if (!e.tlP) pa.push(e);
+  }
+}
 const TD_HPBAR = 1.3; // ile s po trafieniu widać pasek zdrowia zwykłego stwora
 // Stwór: cień na drodze, rysunek z 28k (SKY_EN), znaki stanu (podmuch, spowolnienie, mgła, obłok myszki), pasek zdrowia
 function tdEnemy(e) {
@@ -127,12 +143,12 @@ function tdEnemy(e) {
     circ(x, y, r);
   }
   if (!icon) zyStwor(e, x, y, r); // żywioł, płomienie (28za)
-  if (!icon) uczZnak(e, x, y, r); // odporny na tę wieżę (36)
+  if (!icon && !e.tlZ) uczZnak(e, x, y, r); // odporny na tę wieżę (36)
   // pasek zdrowia: zwykły stwór pokazuje go tylko chwilę po trafieniu (w stadzie paski się zlewały), boss – cały czas
   if (e.hp !== e.hpS) ((e.hpS = e.hp), (e.hpT = T));
   const boss = !!def.boss,
     vis = boss ? 1 : Math.min(1, (TD_HPBAR - (T - e.hpT)) / 0.4);
-  if (e.hp < e.max && vis > 0) {
+  if (e.hp < e.max && vis > 0 && !e.tlP) {
     ctx.globalAlpha = vis;
     const w = boss ? 48 : 15,
       h = boss ? 6 : 2.6,
