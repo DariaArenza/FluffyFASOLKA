@@ -196,7 +196,7 @@ function tdDrawEnd() {
     const bw = next ? (w - 32) / 2 : w - 24;
     if (next) tdBtn(x + 12, by, bw, 38, "Następna mapa", () => tdStart(nast), { primary: 1, ico: "play", fs: 13 });
     tdBtn(x + w - 12 - bw, by, bw, 38, R.far ? "Graj bez końca" : "Graj do 100. fali", tdInfGo, { violet: 1, ico: "auto", fs: 13 }); // dalsze fale z tymi samymi wieżami (25b, 33)
-    const l = [["Jeszcze raz", jeszcze], ["Mapy", tdToSelect], ...(ul ? [["Ulepszenia", () => tdRulesOpen(4)]] : []), ["Do Fasolki", fasolka]],
+    const l = [["Jeszcze raz", jeszcze], ["Mapy", tdToSelect], ...(ul ? [["Ulepszenia", tdDrzOpen]] : []), ["Do Fasolki", fasolka]],
       mw = (w - 24 - 6 * (l.length - 1)) / l.length;
     l.forEach(([s, fn], i) => {
       tdBtn(x + 12 + (mw + 6) * i, by + 46, mw, 34, s, fn, { soft: 1, fs: 11 });
@@ -207,6 +207,6 @@ function tdDrawEnd() {
   const bw = (w - 32) / 2;
   tdBtn(x + 12, by, bw, 38, "Jeszcze raz", jeszcze, { violet: 1, ico: "again", fs: 12 });
   tdBtn(x + 20 + bw, by, bw, 38, "Mapy", tdToSelect, { soft: 1, ico: "map", fs: 12 });
-  if (ul) (tdBtn(x + 12, by + 46, bw, 36, "Ulepszenia", () => tdRulesOpen(4), { soft: 1, ico: "star", fs: 13 }), gw(x + 12, bw));
+  if (ul) (tdBtn(x + 12, by + 46, bw, 36, "Ulepszenia", tdDrzOpen, { soft: 1, ico: "star", fs: 13 }), gw(x + 12, bw));
   tdBtn(ul ? x + 20 + bw : x + 12, by + 46, ul ? bw : w - 24, 36, ul ? "Do Fasolki" : "Wróć do Fasolki", fasolka, { soft: 1, ico: "home", fs: 13 });
 }

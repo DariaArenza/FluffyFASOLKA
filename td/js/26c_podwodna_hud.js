@@ -402,5 +402,6 @@ function drawTD() {
   kupOknoDraw(); // kram kupca (38c)
   tdPauseDraw(); // okienko Menu (29d)
   tdRulesDraw(); // Poradnik nad wszystkim (28i)
+  tdDrzDraw(); // Ulepszenia (33d)
   tdAlbumDraw(); // nowy stwór albo nowe odcinki drogi (29e)
 }

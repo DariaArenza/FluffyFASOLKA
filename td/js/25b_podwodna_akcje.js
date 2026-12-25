@@ -206,7 +206,7 @@ function tdAuras() {
 function updateTD(dt) {
   if (menuOpen || popupOpen) return;
   if (TD_PAUSE.open) return; // otwarte Menu zatrzymuje grę (29d)
-  if (TD_RULES.open) return; // otwarty Poradnik zatrzymuje grę (28i)
+  if (TD_RULES.open || TD_DRZW.open) return; // otwarty Poradnik (28i) i Ulepszenia (33d) zatrzymują grę
   // otwarte okienko opisu stworów (#bestP, `45`) zatrzymuje falę
   if (tdInfoPaused()) return;
   if (TD_KARW.open || kartCzeka()) return; // wybór karty (34b)
