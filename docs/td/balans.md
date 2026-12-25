@@ -1,6 +1,6 @@
 # Little Bean Defense – balans
 
-Stan na lbd-0.9.108. **Opis stanu, nie historia:** nowy pomiar wpisz w miejsce starego.
+Stan na lbd-0.9.109. **Opis stanu, nie historia:** nowy pomiar wpisz w miejsce starego.
 
 ## Cel trudności
 Przeciętny gracz zwykle wygrywa 20 fal mieszaną obroną, początkujący nie zawsze. Jedna obrona nie może być jedyną dobrą. Gra ma stawiać opór: gdy przeciętny gracz przechodzi mapę bez straty życia, jest nudno (uwaga: „ładna gra, ale nudna, szybko się nudzi”).
@@ -97,7 +97,28 @@ Wieże ognia, wody i ziemi pojedynczo mierzone przed odpornościami (lbd-0.9.106
 | Wszystkie sześć żywiołów | 70 → 100 → 100% | 70 → 80 → 100% |
 | Mieszana z nowych wież | 0 → 20 → 30% | 10 → 20 → 40% |
 
-- Drzewko działa i nie psuje gry. Z wszystkimi żywiołami zostaje 22–23 z 24 żyć, więc te fale są łatwe (zgodnie z uwagą testerów). Mieszana z nowych pada ok. 43. fali. Możliwy powód: jej wieże się nie łączą, a połączenia dają dużo siły późno; sprawdzić po dodaniu łączenia. Liczb późnych fal na razie nie zmieniać.
+- Drzewko działa i nie psuje gry. Z wszystkimi żywiołami zostaje 22–23 z 24 żyć, więc te fale są łatwe (zgodnie z uwagą testerów). Mieszana z nowych pada ok. 43. fali. Przyczyna potwierdzona: jej wieże się nie łączą, a po dodaniu połączeń (niżej) obrona z nowych wież przeżywa te fale dużo częściej. Liczb późnych fal na razie nie zmieniać.
+
+## Sześć nowych połączeń (lbd-0.9.108 → 0.9.109, 25.12.2026, z łączeniem)
+Śnieżna lawina, Zimowa altana, Gwiezdny balon, Grająca karuzela, Kula plazmowa, Burzowy latawiec. Wygrane.
+
+| Obrona, gracz | Wietrzna łąka | Ogród | Wełniana Dolina | Burzowa przełęcz |
+|---|---|---|---|---|
+| Nowe wieże z partnerami do łączenia (`nl`), początkujący, 40 gier | 45 → 83% | 65 → 73% | 55 → 70% | 13 → 60% |
+| to samo, przeciętny, 40 gier | 83 → 83% | 93 → 93% | 98 → 95% | 80 → 73% |
+| Mieszana z nowych i kilku dawnych (`nm`), początkujący, 20 gier | 75 → 95% | 95 → 95% | 85 → 95% | 70 → 75% |
+| to samo, przeciętny, 20 gier | 95 → 100% | 100 → 100% | 100 → 100% | 100 → 100% |
+
+- **Mieszana z samych nowych (`nw`) się nie zmienia:** każde połączenie potrzebuje jednej dawnej wieży. **Ogród nie zrobił się łatwiejszy**, ale mieszana z nowych i dawnych była tam za łatwa już wcześniej (95%, cel 70–85%). Na łące i w Wełnianej `nm` mogła zrobić się trochę łatwiejsza (przy 20 grach różnica 10–20 punktów może być przypadkiem).
+- Fale 21–60, `nl`, przeciętny, 10 gier, ile dotrwało do 60. fali:
+
+| Drzewko | Wietrzna łąka | Ogród | Burzowa przełęcz |
+|---|---|---|---|
+| bez | 10 → 20% | 50 → 60% | 0 → 20% |
+| 23 gwiazdki w „Żywiołach” (jak wyżej) | 40 → 80% | 70 → 90% | 10 → 70% |
+
+- Jedna para na całej mapie, przeciętny, przed → po (kolejność map jak w tabeli). 20 gier: lawina 0/0/5/0 → 40/65/80/60%, plazma 75/50/90/35 → 85/90/90/60%, latawiec 35/40/35/0 → 35/55/60/35%. 12 → 16 gier: Zimowa altana 67/83/83/50 → 81/81/81/63%, balon 92/100/100/50 → 94/94/88/38%, karuzela 67/67/100/67 → 44/81/81/56%.
+- Zimowa altana i karuzela **bez własnych obrażeń** przegrywały z wieżami przed połączeniem (karuzela 25% zamiast 67%), bo znikała jedna wieża, która bije. Dlatego ranią lekko wszystkich w kręgu. Gdy karuzela dalej będzie za słaba na łące, podnieść najpierw `haste`.
 
 ## Fale 21–100: druga połowa jest pusta (testerzy, 25.12.2026)
 - Zrzut testera: setna fala, 20 żyć, 27 806 monet, 20/20◆, 21 kart, kilka Dalekich latarni; „od połowy gry” nic się nie działo.
@@ -116,7 +137,7 @@ Późna fala 45–60 s, mapa ok. 11–16 min przy ×1. Wszystkie stwory wychodz�
 1 za wygraną, 2 za najwyżej 5 straconych żyć, 3 za żadne; pierwsze pokonanie setnej fali na mapie daje jeszcze 3. Wygrana zostaje po 20. fali, dalej jest wyzwanie do setnej, potem gra bez końca (decyzja użytkowniczki).
 
 ## Jak mierzyć
-- `node docs/narzedzia/lbd_symulacja.js '<json>'` (opis w pliku, gracz-automat w `lbd_automat.js`). Plany: `gk`, `g`, `k`, `mix`, `sup`, `roz`, ogień `o`, `os`, `ol`, `oj`, `og`, wszystkie żywioły `wsz`, sam żywioł `og`, `wo`, `zi`, `ld`, `pw`, `gr`, mieszana z nowych `nw`, pojedyncze wieże w opisie pliku; gracze 0 początkujący, 1 przeciętny, 2 dobry. Pole `mods` podmienia pola mapy albo przyjmuje `js`.
+- `node docs/narzedzia/lbd_symulacja.js '<json>'` (opis w pliku, gracz-automat w `lbd_automat.js`). Plany: `gk`, `g`, `k`, `mix`, `sup`, `roz`, ogień `o`, `os`, `ol`, `oj`, `og`, wszystkie żywioły `wsz`, sam żywioł `og`, `wo`, `zi`, `ld`, `pw`, `gr`, mieszana z nowych `nw`, nowe z partnerami do łączenia `nl`, nowe z kilkoma dawnymi `nm`, pojedyncze wieże w opisie pliku; gracze 0 początkujący, 1 przeciętny, 2 dobry. Pole `mods` podmienia pola mapy albo przyjmuje `js`.
 - Porównuj **przed i po w tym samym uruchomieniu**, co najmniej 20 losowań. Osiem planów na dwóch mapach po 20 gier trwa ok. 1 min; mapy można liczyć równolegle (`W`: 2 na proces).
 - Bot stawia wsparcie bez wybierania miejsca, więc zaniża obronę z altaną.
 - `diff` mapy wpływa na skład fal i liczbę bossów: do gwiazdek trudności na karcie służy `cardDiff`. Pola `seed` nie zmieniać (zależą od niego fale i rysunek).
@@ -129,4 +150,4 @@ Późna fala 45–60 s, mapa ok. 11–16 min przy ×1. Wszystkie stwory wychodz�
 - Kręgi po zewnętrznej stronie drogi i daleko od siebie psują balans bardziej niż liczby.
 
 ## Niesprawdzone
-Fale 61–100 z drzewkiem „Żywioły”; Ogród i Wełniana Dolina po 20. fali z drzewkiem; trudność na prawdziwych graczach.
+Fale 61–100 z drzewkiem „Żywioły”; Wełniana Dolina po 20. fali z drzewkiem; trudność na prawdziwych graczach.

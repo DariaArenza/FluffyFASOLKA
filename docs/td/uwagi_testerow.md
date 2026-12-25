@@ -11,7 +11,7 @@ Tu wpisujemy uwagi testerów **na bieżąco** (prośba użytkowniczki, 25.12.202
 | Data | Uwaga | Stan |
 |---|---|---|
 | 25.12.2026 | Gra „za prosta”, brak głębi, wieże biją tym samym | zrobione, lbd-0.9.104 w main: żywioły fal i wież |
-| 25.12.2026 | Brakuje wieżyczek | zrobione, lbd-0.9.107: 25 wież, po cztery na każdy żywioł i Altana, 13 połączonych |
+| 25.12.2026 | Brakuje wieżyczek | zrobione, lbd-0.9.107: 25 wież, po cztery na każdy żywioł i Altana; od lbd-0.9.109 19 połączonych |
 | 25.12.2026 | O wiele większy zasięg łączenia wież, bo na pętli i przy stawianiu co drugą nie da się łączyć | zrobione, lbd-0.9.103 w main |
 | 25.12.2026 | Premie za sąsiada (obrażenia, szybkość): nie widać, co wieża dostaje i ile | zrobione, lbd-0.9.103 w main; przy okazji naprawiona karta „Dobre sąsiadki”, która na trzech mapach nie działała |
 | 25.12.2026 | Po fali ma być widać, ile obrażeń zadała każda wieża | zrobione, lbd-0.9.103 w main |
@@ -25,6 +25,6 @@ Tu wpisujemy uwagi testerów **na bieżąco** (prośba użytkowniczki, 25.12.202
 5. **Zrobione: po cztery wieże wody i ziemi**, druga słabość stworów ognia i powietrza, trzeci pierścień menu (lbd-0.9.106).
 6. **Zrobione: lód, powietrze i grom do czterech wież**, łączenie wody i ziemi, druga strona Ulepszeń, odporność na wodę i ziemię (lbd-0.9.107).
 7. **Zrobione: balans nowych wież** (lbd-0.9.108): słabszy Bałwanek, Lodziarnia i Sterowiec, mocniejsza Muszla, Bańki i Dzwonki. Zapytać testerów: czy obrona z nowych wież nie jest za łatwa (u bota początkujący wygrywa nią 73–100%, najłatwiej na Ogrodzie), czy Lodziarnia i Sterowiec są przydatne, czy w menu z 25 wieżami łatwo znaleźć wieżę, czy słychać wieże w tłumie.
-8. Propozycja ze szkicami, czeka na zgodę użytkowniczki: sześć połączeń nowych wież lodu, powietrza i gromu (`wieze.md`, „Łączenie wież”).
+8. **Zrobione: sześć połączeń nowych wież lodu, powietrza i gromu** (lbd-0.9.109). Teraz łączy się każda wieża. Zapytać testerów: czy widać, że Karuzela rozpędza się od tłumu, i czy Lawina oraz Latawiec są przydatne.
 
 Testerzy czekają na pełny pakiet nowości i wejdą, gdy użytkowniczka da znać; do main scalamy gotowe, sprawdzone kroki.

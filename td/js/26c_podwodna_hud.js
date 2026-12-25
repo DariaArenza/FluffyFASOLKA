@@ -191,6 +191,7 @@ function tdDynamic(f) {
   for (const w of TD.towers) zyPierscien(w); // kolor żywiołu pod wieżą (28za)
   plamyRys(); // plamy lodów (28ze)
   wiryRys(); // wiry piasku (28zg)
+  lawRys(); // śnieżki Lawiny (28zh)
   klebRys(); // kłębki Różanej na drodze (28zd)
   falaRys(); // fale Muszli (28zc)
   // wieże, stworzenia i myszka – od tyłu do przodu
@@ -207,6 +208,7 @@ function tdDynamic(f) {
   tdDrawShots();
   smokRys(); // smoczek z jaja (28zb)
   steRys(); // sterowce (28zf)
+  balRys(); // balony i nitki Kuli plazmowej (28zh)
   tdDrawMerge(); // tryb łączenia (24e)
   oblRysNad(); // spadający obłok (34d)
   tdSkyFront(); // welon gęstej chmury nad stworami (28d)

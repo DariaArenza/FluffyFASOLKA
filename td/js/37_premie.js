@@ -10,7 +10,7 @@ const PR_MAPA_S = 8; // tyle s po fali widać obrażenia pod wieżami
 
 // ---------- premie ----------
 let PR_ZB = null; // wieża, dla której właśnie zbieramy premie: { w, l }
-// co: "c" – przerwa między strzałami × v, "d" – obrażenia × v, "r" – zasięg × v
+// co: "c" – przerwa między strzałami × v, "d" – obrażenia × v, "r" – zasięg × v, "s" – trafienia spowalniają do v
 function prDodaj(w, zrodlo, co, v) {
   if (PR_ZB && PR_ZB.w === w && Math.abs(v - 1) > 0.001) PR_ZB.l.push([zrodlo, co, v]);
 }
@@ -26,7 +26,7 @@ function prLista(w) {
     if (co !== "r" && !prStrzela(w) && !(w.k === "wia" && co === "h")) continue;
     if (co === "h" && w.k !== "wia") continue;
     const p = Math.round(100 * Math.abs(v - 1)),
-      s = co === "c" ? `przerwa ${v < 1 ? "−" : "+"}${p}%` : co === "d" ? `obrażenia +${p}%` : co === "r" ? `zasięg +${p}%` : "mocniej spowalnia";
+      s = co === "c" ? `przerwa ${v < 1 ? "−" : "+"}${p}%` : co === "d" ? `obrażenia +${p}%` : co === "r" ? `zasięg +${p}%` : co === "s" ? `trafienia spowalniają o ${p}%` : "mocniej spowalnia";
     out.set(z, (out.get(z) ? out.get(z) + ", " : "") + s);
   }
   return [...out];

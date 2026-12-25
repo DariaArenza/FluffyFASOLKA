@@ -1,6 +1,6 @@
 # Little Bean Defense – interfejs i teksty
 
-Stan na lbd-0.9.107. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu.
+Stan na lbd-0.9.109. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu.
 
 ## Wygląd
 - Kremowe tabliczki z grubą liliową krawędzią, przeszycie, wstążka z tytułem, tulipany i obłoczki w nagłówku, wypukłe przyciski, rysowane ikony (nie znaki z klawiatury), czcionka Nunito. **Nowe okienka i przyciski rób tylko z funkcji w `26f_niebo_ui.js`.**
@@ -15,7 +15,7 @@ Stan na lbd-0.9.107. **Opis stanu, nie historia:** zmianę wpisz w miejsce stare
 - **Każda nowość** (stwór, odcinek drogi, zjawisko, mechanika) ma okienko: co to jest i „Co robić”. Na raz najwyżej trzy.
 - Każdą podpowiedź uzależniaj od `TD_TIPS` (gracz może je wyłączyć).
 - Liczby w tekstach bierz ze stałych (`tdPct`), żeby zgadzały się po zmianie balansu. Zmienione działanie odcinka: podbij `w` w `TD_DROGA`, okienko pokaże się jeszcze raz.
-- Poradnik „Wieże”: 25 wież na jednej stronie bez przewijania (trzy rzędy po osiem w kolorach żywiołów, Altana wysoka z boku), 13 połączonych na drugiej. Więcej niż 8 w rzędzie jest na telefonie nieczytelne.
+- Poradnik „Wieże”: 25 wież na jednej stronie bez przewijania (trzy rzędy po osiem w kolorach żywiołów, Altana wysoka z boku), 19 połączonych na drugiej (trzy rzędy po siedem; obrażenia dopiero po dotknięciu). Więcej niż 8 w rzędzie jest na telefonie nieczytelne.
 - Okienko „Żywioły”: przy jednym żywiole obrazki wież, przy dwóch same nazwy, bo osiem obrazków się nakładało.
 - Strzałki stworów poza ekranem: najwyżej jedna na bok, z łączną liczbą, różowa przy bossie.
 - Menu budowy to trzy półprzezroczyste pierścienie w kolorach żywiołów (`wieze.md`, „Menu budowy”); dotknięta wieża od razu pokazuje kartę z „Zbuduj”, przy otwarciu jest to ostatnio budowana. Karta wieży: nazwa, „Poziom 3 z 4”, podpisane kafelki z ikonami, krótki opis. Kartę (też przy budowie) można **przesuwać palcem** (prośba użytkowniczki; liliowy uchwyt u góry); zostaje na miejscu do zamknięcia, przy innej wieży wraca obok niej. Krótkie dotknięcie rozwija opis.

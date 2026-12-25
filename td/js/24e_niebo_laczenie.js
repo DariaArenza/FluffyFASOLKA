@@ -267,7 +267,7 @@ function tdMergeCzemu(w) {
       .filter((q) => q.includes(w.k))
       .map((q) => (q[0] === w.k ? q[1] : q[0]))
       .filter((k) => tdMixRes({ k, lv: 3 }, w))
-      // jedna wieża na wynik: z czterech wież ognia, wody albo ziemi ta, która stoi obok
+      // jedna wieża na wynik: z kilku wież tego samego żywiołu ta, która stoi obok
       .filter((k, i, a) => {
         const te = a.filter((q) => tdMixOf(q, w.k) === tdMixOf(k, w.k));
         return k === (te.find((q) => obok.some((o) => o.k === q && tdLvN(o) === ma)) || te.find((q) => obok.some((o) => o.k === q)) || te[0]);
@@ -276,9 +276,8 @@ function tdMergeCzemu(w) {
         const o = obok.filter((q) => q.k === k).sort((a, b) => Math.abs(tdLvN(a) - ma) - Math.abs(tdLvN(b) - ma))[0];
         return o
           ? [k, "poziom " + (tdLvN(o) + 1), tdLvN(o) === ma ? 1 : 0]
-          : [k, "brak blisko", -1, TD_OGN.includes(k) ? "Wieża ognia" : TD_WOD.includes(k) ? "Wieża wody" : TD_ZIE.includes(k) ? "Wieża ziemi" : ""];
+          : [k, "brak blisko", -1, TD_OGN.includes(k) ? "Wieża ognia" : TD_WOD.includes(k) ? "Wieża wody" : TD_ZIE.includes(k) ? "Wieża ziemi" : [LAC_LOD, LAC_POW, LAC_GRO].some((q) => q.includes(k)) ? "np. " + TD_TOWERS[k].n : ""];
       });
-  if (!l.length) return { t: "Ta wieża się nie łączy", co: "Stawiaj ją obok innych, żeby się uzupełniały.", l: [] }; // nowe wieże lodu, powietrza i gromu, dopóki nie mają połączeń
   if (!obok.length) return { t: "Nie ma z czym połączyć", co: l.length > 1 ? "Postaw bliżej jedną z tych wież:" : "Postaw bliżej tę wieżę:", l };
   if (!ok) return { t: "Różne poziomy", co: `Ta wieża ma poziom ${ma + 1}. Wyrównaj je:`, l };
   return TD.en < TD_MERGE ? { t: `Brakuje ${TD_MERGE - TD.en}◆ do połączenia`, co: "Kup je za monety: „+” u góry ekranu.", l: [] } : null;

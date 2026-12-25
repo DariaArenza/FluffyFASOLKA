@@ -165,6 +165,7 @@ function tdMocPrzed(e, src) {
 // Po trafieniu, gdy stwór żyje: znak, spowolnienie, dobicie
 function tdMocPo(e, src) {
   if (TD_WTOR || !src) return;
+  if (src.zim) zimTraf(e, src.zim); // Zimowa altana (24r)
   const zn = tdMoc(src, "znak"),
     ch = tdMoc(src, "chl"),
     db = tdMoc(src, "dob");

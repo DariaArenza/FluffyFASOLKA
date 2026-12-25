@@ -290,6 +290,7 @@ function tdSim(dt) {
   powTick(dt); // sterowce (24o)
   gromTick(dt); // ładowanie słoików (24p)
   wiryTick(dt); // wiry piasku (24q)
+  laczTick(dt); // śnieżki, balony, karuzele (24r)
   zjTick(dt); // zjawisko mapy (35)
   if (TD.mode !== "wave") return;
   if (TD.queue.length && (TD.queueT -= dt) <= 0) {
