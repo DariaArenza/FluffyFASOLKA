@@ -45,6 +45,12 @@ Fale specjalne co 5 (`themes`): Stado latawców, Kryształowa, Porywisty wiatr, 
 - Mroczne wersje (te same rysunki przebarwione, 33b), po kolei: Latawiec 21, Chmurak 23, ptak 25, Balonik 27, Porywacz 29, Zając 31, Parasolnik 33, Duch 37, iskierka 39, Ślimak 42, bossowie 50. Mają mocniejszą wersję tej samej mocy.
 - Nowe: **Kometka** 36 (nic jej nie cofa ani nie spowalnia, oprócz „Silnego ciągu” Wiatraczka i obłoku myszki), **Tęczowy żółw** 46 (tarcza dla sąsiadów), **Księżycowa ćma** 56 (leczy), **Meteorowy żuk** 66 (pancerz 60; po stracie połowy zdrowia pęka i żuk przyspiesza).
 
+## Stwory się uczą (próba, lbd-0.9.99, plik 36)
+- Powód: testerzy – jedna wieża wszystko niszczy, a od połowy gry nie ma co robić i na co wydać monet. Użytkowniczka nie chce ograniczać liczby wież.
+- Po 30. fali i potem co 10 fal mroczne i nowe stwory (pole `far`) uodparniają się na rodzaj wieży, który przez ostatnie 10 fal zadał najwięcej obrażeń: −20%, po każdej następnej nauce o 7 punktów więcej, najwyżej −60% (`UCZ`, 33). Nowa nauka zastępuje starą. Połączona wieża to osobny rodzaj.
+- Widać to wcześniej: tabliczka „Uczą się / Znają” pod kartami, komunikat 3 fale przed, okienko z udziałem wież w obrażeniach, tarcza przy znanej wieży i na trafionym stworze.
+- Odrzucone: stałe −50% od początku (za trudne dla gracza, który nic nie zmienia).
+
 ## Zasady wyglądu
 - Miękko, uroczo, bez konturu, światło z lewej, stwór patrzy w prawo. Od razu widać, kim jest i co robi; stan (kubraczek, mgła, tarcza, parasol) jest widoczny na stworze.
 - **Stwór nie może się mylić z ozdobą ani innym stworem.** Owce Wełnianej Doliny mają loczki i barwy krem–brzoskwinia–róż, bo Chmurak jest gładki i biały.

@@ -172,6 +172,7 @@ function tdDynamic(f) {
   if (TD.vd) all.push({ y: TD.vd.y + 16.3, draw: tdVendDiver }); // borsuk-nurek (56)
   all.sort((a, b) => a.y - b.y);
   for (const o of all) o.draw();
+  uczWieze(); // wieże, które stwory już znają (36)
   weSenne(); // „z z z” przy sennych kręgach (30g)
   weWelna(); // lecące kłębki kota i znak dotknięcia nad oplątaną wieżą (30h)
   tdDrawShots();
@@ -335,6 +336,7 @@ function drawTD() {
   if (TD.mode === "win" || TD.mode === "lose") tdDrawEnd();
   kartDraw(); // wybór karty (34b)
   kartTwojeDraw();
+  uczOknoDraw(); // „Stwory się uczą” (36)
   tdPauseDraw(); // okienko Menu (29d)
   tdRulesDraw(); // Poradnik nad wszystkim (28i)
   tdAlbumDraw(); // nowy stwór albo nowe odcinki drogi (29e)

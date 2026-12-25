@@ -194,6 +194,7 @@ function tdStartWave() {
   TD.autoT = undefined;
   TD.queue = tdScisk(tdWave(TD.L, TD.wave - 1), TD.wave); // krótsza, gęstsza fala (34)
   kartFala();
+  uczStart(); // 36
   TD.queueT = TD.queue.length ? TD.queue[0][1] : 0;
   TD.mode = "wave";
   TD.menu = null;

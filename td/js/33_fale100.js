@@ -285,3 +285,13 @@ function tdFarWin() {
   TD.joy = 99;
   tdSfx("win");
 }
+
+// Złapany wiatr (35b): o tyle najwyżej cofa stwora; tutaj, bo używa tego Poradnik (29c)
+const WI_DAL = 130;
+
+// ---------- stwory się uczą (36) ----------
+// od – po której fali pierwszy raz, co – co ile fal, k – o ile mniej zadaje znana wieża po pierwszej nauce, kr – o ile więcej po każdej następnej, max – najwięcej,
+// zap – ile fal wcześniej zapowiedź
+const UCZ = { od: 30, co: 10, k: 0.2, kr: 0.07, max: 0.6, zap: 3 };
+// O ile mniej zadaje znana wieża po nauce w fali n
+const uczIle = (n) => Math.min(UCZ.max, UCZ.k + UCZ.kr * Math.max(0, Math.round((n - UCZ.od) / UCZ.co)));

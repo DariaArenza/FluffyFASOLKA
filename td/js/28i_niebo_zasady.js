@@ -38,7 +38,16 @@ const TD_RULES_PAGES = [
       ["⬆", `Dotknij wieży, aby ją ulepszyć. Ma 4 poziomy, a ostatni kosztuje też ${TD_MASTER_EN}◆. Każdy poziom daje nową moc, a na 4. wybierasz jedną z dwóch.`],
       ["✕", "Sprzedaż oddaje 70% monet, a wieża postawiona w tej przerwie – wszystko. Budować i ulepszać możesz też w czasie fali."],
       ["=", `Łączenie: dwie sąsiednie wieże na tym samym poziomie zamienisz w jedną nową za ${TD_MERGE}◆. Co z czego powstaje, zobaczysz w zakładce „Wieże”.`],
+    ],
+  },
+  {
+    t: "Obłok, wiatr i sprytne stwory",
+    rows: [
       ["☁", "Obłok: ładuje się za pokonane stwory. Gdy jest gotowy, dotknij myszki, przesuń krąg i puść. Trafione stwory stoją 3 s (bossowie 2 s) i tracą trochę zdrowia."],
+      ["~", "Wiatr: na Wietrznej łące przed wielkim podmuchem przez 5 s widać przycisk „Wiatr”. Dotknij go, pociągnij palcem po mapie i puść."],
+      ["↩", "Miętowa strzałka: wiatr cofnie stwora. Koralowa: popchnie go naprzód. Ciężkie przesuwa o połowę słabiej, bossów wcale."],
+      ["★", `Sprytne stwory: po ${UCZ.od}. fali i potem co ${UCZ.co} fal mroczne i nowe stwory uodparniają się na rodzaj wieży, który bije najmocniej.`],
+      ["%", `Taka wieża zadaje im o ${tdPct(UCZ.k)} mniej obrażeń, a po każdej następnej nauce jeszcze o ${tdPct(UCZ.kr)}, najwyżej o ${tdPct(UCZ.max)}. Walcz różnymi wieżami.`],
     ],
   },
   {
