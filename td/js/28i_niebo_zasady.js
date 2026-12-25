@@ -78,7 +78,7 @@ const TD_RULES_PAGES = [
       ["▲", `Wieża dobra na dany żywioł bije ×${tdNum(ZYS.mocno)}, a słaba ×${tdNum(ZYS.slabo)}. Podczas budowy pokazują to strzałki: zielona i różowa.`],
       [
         (x, y) => zyIko("lod", x, y, 7),
-        "Na stwory ognia: wieże lodu i wody. Na powietrze: gromu i ziemi. Na wodę: gromu, na ziemię: powietrza, na lód: ognia. Odporne są: ogień na ogień, woda na wodę i lód, ziemia na ziemię i grom, a lód i powietrze na powietrze.",
+        "Na stwory ognia: wieże lodu i wody. Na powietrze: gromu i ziemi. Na wodę: gromu, na ziemię: powietrza, na lód: ognia. Odporności pokazuje tabela: Stwory → „Na co wrażliwe”.",
       ],
       [
         (x, y) => zyIko("ziemia", x, y, 7),

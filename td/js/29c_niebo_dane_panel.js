@@ -98,10 +98,10 @@ function tdFoeStats(L, t, n) {
   const d = TD_EN[t];
   return { hp: Math.round(d.hp * tdHpMul(L, t, n)), sp: Math.round(d.sp * tdSpMul(L, n)) };
 }
-// Obrażenia jednego trafienia wieży k (poziom lv) w stwora t, po odjęciu pancerza; bez altany, wiatraczka i mgły
-function tdDataHit(k, lv, t, rk) {
+// Obrażenia jednego trafienia wieży k (poziom lv) w stwora t, po odjęciu pancerza; bez altany, wiatraczka i mgły; m – mnożnik żywiołu
+function tdDataHit(k, lv, t, rk, m) {
   const w = TD_TOWERS[k];
-  return tdArmDmg(t, tdLvV(k, "dmg", lv, rk) * (k === "kry" && TD_EN[t].boss ? TD_KRY_BOSS : 1), !!(w.pierce && w.pierce[lv]));
+  return tdArmDmg(t, (m || 1) * tdLvV(k, "dmg", lv, rk) * (k === "kry" && TD_EN[t].boss ? TD_KRY_BOSS : 1), !!(w.pierce && w.pierce[lv]));
 }
 const tdNum1 = (x) => String(Math.round(10 * x) / 10).replace(".", ",");
 function tdFoeTags(t) {
@@ -282,6 +282,47 @@ function tdDataTable(x, y, w, title, rows, rh, k0, od) {
   });
   return y;
 }
+// Żywioły, z którymi stwór t idzie w fali n (od 0) – ta sama zasada co zyDaj (24j)
+const tdFoeZyw = (L, t, n) => ((TD_EN[t].boss && n + 1 <= L.waves) || t === "smo" ? [] : zyFala(L, n + 1));
+// Pasek „na co jest wrażliwy” w wybranej fali; oddaje swoją wysokość. Żywioł ma fala, nie stwór, więc bez żywiołu mówi, kiedy będzie następny
+function tdFoeWrazl(x, y, w, t, L, n) {
+  const zz = tdFoeZyw(L, t, n);
+  if (!zz.length) {
+    let q = n + 1;
+    while (q < tdDataMax() && !tdFoeZyw(L, t, q).length) q++;
+    const kiedy =
+      t === "smo"
+        ? "Nie ma żywiołu, więc wszystkie wieże biją go tak samo."
+        : TD_EN[t].boss
+          ? `Bossowie do ${L.waves}. fali nie mają żywiołu, więc wszystkie wieże biją ich tak samo.`
+          : "W tej fali bez żywiołu: wszystkie wieże biją tak samo." + (q < tdDataMax() ? ` Najbliższy żywioł: fala ${q + 1} (${tdFoeZyw(L, t, q).map((z) => ZY[z].n).join(" i ")}).` : "");
+    tdDataText(kiedy, x, y + 10, TDF(700, 11), TDUI.sub, "left", w);
+    return 15;
+  }
+  const cw = (w - 6 * (zz.length - 1)) / zz.length;
+  zz.forEach((z, i) => {
+    let px = x + (cw + 6) * i;
+    const cy = y + 12,
+      pisz = (s, f, c) => (tdDataText(s, px, cy + 4, f, c), (px += ctx.measureText(s).width)),
+      lista = (m, l) => {
+        zyStrzalka(m, px + 6, cy, 5);
+        px += 15;
+        if (zz.length < 2) (pisz(m > 0 ? "wrażliwy na wieże:" : "odporny na:", TDF(700, 10.5), TDUI.text), (px += 5));
+        for (const q of l) (zyIko(q, px + 6, cy, 4.8), (px += 15), pisz(ZY[q].d, TDF(900, 11), m > 0 ? "#1F7A4B" : "#B83468"), (px += 6));
+      };
+    ctx.fillStyle = ZY[z].cl;
+    rr(px, y, cw, 24, 9);
+    ctx.fill();
+    zyIko(z, px + 14, cy, 6.2);
+    px += 27;
+    pisz(ZY[z].N, TDF(900, 12), TDUI.title);
+    px += 9;
+    lista(1, ZY[z].slab);
+    px += 3;
+    lista(-1, ZY[z].odp);
+  });
+  return 29;
+}
 function tdDataFoe(x, y, w, t) {
   const D = TD_DATA,
     L = tdDataL(),
@@ -324,8 +365,9 @@ function tdDataFoe(x, y, w, t) {
     tdDataText(String(v), tx + tw / 2, y + 53, TDF(900, 16), TDUI.title, "center");
     tdDataText(lbl, tx + tw / 2, y + 67, TDF(700, 10), TDUI.text, "center", tw - 6);
   });
-  // opis i moce
-  let cy = y + 91;
+  // na co wrażliwy, opis i moce
+  let cy = y + 79;
+  cy += tdFoeWrazl(x, cy, w, t, L, D.n) + 11;
   ctx.font = TDF(600, 11);
   for (const l of tdWrap(TD_FOE_TXT[t], w)) (tdDataText(l, x, cy, TDF(600, 11), TDUI.text), (cy += 14));
   (tdDataText("Rada: " + TD_FOE_RADA[t], x, cy, TDF(800, 11), "#23855A", "left", w), (cy += 14));
@@ -343,16 +385,18 @@ function tdDataFoe(x, y, w, t) {
     tdDataText(g, tx + 8, cy + 12.5, TDF(700, 10), TDUI.violetD);
     tx += gw + 5;
   }
-  // ile trafień do pokonania: liczba trafień i obrażenia jednego (po pancerzu)
+  // ile trafień do pokonania: liczba trafień i obrażenia jednego (z żywiołem fali i po pancerzu; przy dwóch żywiołach nie wiadomo, który ma stwór)
+  const zz = tdFoeZyw(L, t, D.n),
+    zm = (k) => (zz.length === 1 ? { 1: ZYS.mocno, 0: 1, "-1": ZYS.slabo }[zyMoc(k, zz[0])] : 1);
   const rows = ["kry", "grom", "pod"].map((k) => [
     TD_TOWERS[k].n,
     [0, 1, 2, 3].map((lv) => {
-      const hit = d.far ? tdDataHit(k, 3, t, lv) : tdDataHit(k, lv, t); // stwory z późnych fal: poziomy 4–7
+      const hit = d.far ? tdDataHit(k, 3, t, lv, zm(k)) : tdDataHit(k, lv, t, 0, zm(k)); // stwory z późnych fal: poziomy 4–7
       return `${Math.ceil(s.hp / hit - 1e-9)}  (po ${tdNum1(hit)})`;
     }),
   ]);
   cy = tdDataTable(x, cy + 24, w, "Ile trafień go pokona", rows, 20, 0.27, d.far ? 3 : 0);
-  tdDataText("W nawiasie obrażenia jednego trafienia po odjęciu pancerza" + (d.mist ? ", bez mgły." : "."), x + 8, cy + 13, TDF(600, 10), TDUI.sub, "left", w - 16);
+  tdDataText("W nawiasie obrażenia jednego trafienia" + (zz.length === 1 ? " z żywiołem fali" : zz.length ? " bez żywiołu" : "") + ", po odjęciu pancerza" + (d.mist ? ", bez mgły." : "."), x + 8, cy + 13, TDF(600, 10), TDUI.sub, "left", w - 16);
 }
 // Kafelki karty wieży (układ z okienka stworów w Fasolce): nazwa wiersza z tdTowerRows → [ikonka, krótki podpis, tło].
 // Wiersz bez wpisu pokaże się z własną nazwą.

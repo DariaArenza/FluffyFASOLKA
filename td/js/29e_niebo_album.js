@@ -99,27 +99,33 @@ function tdAlbumDraw() {
   ctx.fillRect(0, 0, VW, VH);
   (A.open === "droga" ? tdDrogaNowe : tdAlbumFoe)(A);
 }
-// Trzy strony (A.pg): zwykłe stwory, mroczne i nowe z fal 21–100 (33)
+// Strony (A.pg): zwykłe stwory, mroczne i nowe z fal 21–100 (33), a na końcu tabela wrażliwości na żywioły (zyTabela, 28za)
 const TD_ALB_PG = [
   ["Fale 1–20", (t) => !tdFarFoe(t)],
   ["Mroczne", (t) => !!TD_EN[t].base],
   ["Nowe z późnych fal", (t) => tdFarFoe(t) && !TD_EN[t].base],
 ];
+const TD_ALB_ZYW = 3;
 function tdAlbumAll(x, y, w, bot) {
   const A = TD_ALBUM,
-    all = TD_EORD.filter(TD_ALB_PG[A.pg || 0][1]),
+    zyw = A.pg === TD_ALB_ZYW,
+    all = TD_EORD.filter(TD_ALB_PG[zyw ? 0 : A.pg || 0][1]),
     n = all.length,
     cols = Math.min(7, n),
     cw = Math.min(100, w / cols),
     top = y + 28,
     ch = Math.min(130, (bot - top) / Math.ceil(n / cols));
   let bx = x;
-  TD_ALB_PG.forEach(([s], i) => {
-    const bw = [86, 76, 138][i];
+  [...TD_ALB_PG, ["Na co wrażliwe"]].forEach(([s], i) => {
+    const bw = [80, 72, 132, 112][i];
     tdBtn(bx, y - 3, bw, 23, s, () => ((A.pg = i), tdSfx("tap")), { violet: (A.pg || 0) === i, soft: 1, fs: 11 });
     bx += bw + 6;
   });
-  tdDataText(`Dotknij stwora. Poznane: ${TD_EORD.filter((t) => A.seen[t]).length}/${TD_EORD.length}`, x + w, y + 12, TDF(700, 11.5), TDUI.sub, "right", w - (bx - x) - 6);
+  if (zyw) {
+    zyTabela(x - 14, y - 16, w + 28);
+    return void tdRulesHint("Żywioł ma cała fala. Zobaczysz go w zapowiedzi fali i na karcie stwora.", x, bot - 20, w);
+  }
+  tdDataText(`Poznane: ${TD_EORD.filter((t) => A.seen[t]).length}/${TD_EORD.length}`, x + w, y + 12, TDF(700, 11.5), TDUI.sub, "right", w - (bx - x) - 6);
   all.forEach((t, i) => {
     const row = Math.floor(i / cols),
       inRow = Math.min(cols, n - row * cols), // ostatni, niepełny rząd stoi na środku

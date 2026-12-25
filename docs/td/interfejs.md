@@ -1,6 +1,6 @@
 # Little Bean Defense – interfejs i teksty
 
-Stan na lbd-0.9.120. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu.
+Stan na lbd-0.9.121. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu.
 
 ## Wygląd
 - **Prosty przycisk** (wybór użytkowniczki, 25.12.2026, wersja „A fiolet”): jeden płaski kolor, jedna ikona, jeden napis i cienki bok pod spodem. Ma się wyraźnie odcinać od mapy i być mały. Kolory mają stałe znaczenie: turkus – najważniejszy, fiolet – pozostałe i wybrana zakładka, złoto – włączone (prędkość, zapowiedź, kupiec), jasny liliowy – spokojne w okienkach i ładujący się obłok. **Białe tabliczki tylko pokazują** (liczniki, dymki, ceny na mapie).
