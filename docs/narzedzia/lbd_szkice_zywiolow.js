@@ -1,4 +1,4 @@
-// Szkice wież wody, lodu, ziemi, powietrza i gromu Little Bean Defense do oceny (25.12.2026). To NIE jest kod gry.
+// Szkice wież wody, lodu, ziemi, powietrza i gromu Little Bean Defense zaakceptowane 25.12.2026. To NIE jest kod gry: przy robieniu wieży przenieść rysunek do td/js.
 // Użycie: node docs/narzedzia/lbd_szkice_zywiolow.js folder   → woda.png, lod.png, ziemia.png, powietrze.png, grom.png, razem.png
 // Deszczowa, Różana i Moździerz są brane z lbd_szkice_wiez.js, a Kryształowa, Gromu, Wiatraczek i Podmuch z gry. Role: LISTA.
 const { chromium } = require('playwright'), fs = require('fs'), dir = require('path');

@@ -107,7 +107,7 @@ Powód: testerzy – gra „za prosta”, wieże biją tym samym. Pięć żywio�
 - Miejsce na dalsze wieże: trzeci pierścień o promieniu ok. 152 (ok. 14 wież); większy nie zmieści się na telefonie.
 
 ## Plan: po cztery wieże na każdy żywioł
-Woda, lód, ziemia, powietrze i grom – „tyle samo wież dodamy do ziemi, wody, powietrza itd.”. Deszczowa, Różana i Moździerz (szkice `docs/narzedzia/lbd_szkice_wiez.js`) wchodzą. Szkice wszystkich: `docs/narzedzia/lbd_szkice_zywiolow.js`. **Propozycja z 25.12.2026 czeka na zgodę użytkowniczki; do tego czasu nie robić tych wież w grze.** Kolory dobieramy sami, każda wieża ma być wyraźnie inna.
+Woda, lód, ziemia, powietrze i grom – „tyle samo wież dodamy do ziemi, wody, powietrza itd.”. Deszczowa, Różana i Moździerz (szkice `docs/narzedzia/lbd_szkice_wiez.js`) wchodzą. Szkice wszystkich: `docs/narzedzia/lbd_szkice_zywiolow.js`. **Wszystkie wieże, role i rysunki zaakceptowane przez użytkowniczkę (25.12.2026).** Kolejność: najpierw woda i ziemia (nie mają jeszcze żadnej wieży), potem lód, powietrze i grom. Kolory dobieramy sami, każda wieża ma być wyraźnie inna.
 
 | Żywioł | Wieże (pogrubione są już w grze) |
 |---|---|
@@ -117,4 +117,4 @@ Woda, lód, ziemia, powietrze i grom – „tyle samo wież dodamy do ziemi, wod
 | Powietrze | **Wiatraczek**, **Podmuch**, Sterowiec (lata nad całą mapą, zrzuca woreczki na tłum), Dzwonki (dźwięk w kręgu, tym mocniejszy, im większy tłum) |
 | Grom | **Gromu**, Magnes (ściąga stwory w gromadę, zrywa osłony), Słoik z piorunem (ładuje się od strzałów sąsiadek, jedno ogromne uderzenie), Cewki (dwie łączy łuk prądu) |
 
-Do decyzji razem z listą: wieże wody i ziemi nie są dziś mocne na żaden żywioł. Propozycja: woda dodatkowo mocna na ogień, ziemia na powietrze.
+Zaakceptowane, do zrobienia razem z tymi wieżami: **wieże wody są mocne na ogień, a wieże ziemi na powietrze** (dodatkowo do tabeli żywiołów wyżej, więc stwór ognia i powietrza ma dwie słabości; pole `slab` w `ZY` jest dziś pojedyncze).
