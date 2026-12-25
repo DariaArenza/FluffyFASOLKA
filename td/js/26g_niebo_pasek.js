@@ -141,7 +141,7 @@ function tdHUD() {
     ctx.font = TDF(800, 11);
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
-    ctx.fillText(TD_EN[boss.t].n, bx + 42, by + 14, 92);
+    ctx.fillText(tdFitLine(TD_EN[boss.t].n, 92, 11, 8, 800), bx + 42, by + 14);
     const tx = bx + 140,
       tw = bw - 152;
     ctx.fillStyle = "#DCD2EE";

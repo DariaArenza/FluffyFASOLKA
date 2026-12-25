@@ -190,9 +190,8 @@ function zyPasekTxt(k, w) {
     const na = ZY_ST.filter((z) => zyMocL(l, z) > 0).map((z) => ZY[z].d);
     return na.length ? ["Mocna na stwory " + zyLaczZ(na), 0] : null;
   }
-  const co = m > 0 ? "dobra" : "słaba",
-    naj = skl.filter(([z]) => zyMocL(l, z) === m).map(([z]) => ZY[z].d);
-  return [`Na falę ${zyNr()} ${co}: ${m > 0 ? "mocna na stwory" : "odporne stwory"} ${zyLaczZ(naj.slice(0, 2))}`, m];
+  const naj = skl.filter(([z]) => zyMocL(l, z) === m).map(([z]) => ZY[z].b);
+  return [`Fala ${zyNr()}: ${m > 0 ? "mocna" : "słaba"} na ${zyLaczZ(naj.slice(0, 2))}`, m];
 }
 function zyPasek(p, x, y, w) {
   ctx.fillStyle = p[1] > 0 ? "#DDF4E6" : p[1] ? "#FDE3EC" : TDUI.soft || "#EFE8FA";

@@ -253,8 +253,9 @@ function tdInfoPanel(m, opt) {
   }
   if (h0M() > maxH) ulep = [];
   const h0 = h0M(),
-    laczO = !!lacz && lacz.l.length > 0 && h0 + laczM(lacz.l.length) <= VH - (lacz.l.length > 5 ? 24 : 60), // obrazki pasujących wież, gdy jest miejsce
-    laczH = lacz ? (laczO ? laczM(lacz.l.length) : 38) : 0,
+    laczO = !!lacz && lacz.l.length > 0 && h0 + laczM(lacz.l.length) <= VH - (lacz.l.length > 4 ? 24 : 60), // obrazki pasujących wież, gdy jest miejsce
+    laczT = lacz && !laczO ? laczNazwy(lacz, cw - 38, h0 + 50 <= VH - 24 ? 2 : 1) : [], // bez obrazków: nazwy słowami
+    laczH = lacz ? (laczO ? laczM(lacz.l.length) : 26 + 12 * laczT.length) : 0,
     h = h0 + laczH,
     [x, y] = kartaPos(m, w, h),
     x0 = x + pad,
@@ -354,7 +355,7 @@ function tdInfoPanel(m, opt) {
     senL.forEach((l, i) => ctx.fillText(l, x0 + 32, cy + 13 + 12 * i));
     cy += senH;
   }
-  if (lacz) (tdLaczPasek(lacz, laczO, x0, cy + 2, cw, laczH - 5), (cy += laczH));
+  if (lacz) (tdLaczPasek(lacz, laczO, laczT, x0, cy + 2, cw, laczH - 5), (cy += laczH));
   // następna umiejętność – złota ramka
   if (skill) {
     ctx.fillStyle = "#FFE79A";
@@ -416,10 +417,21 @@ function tdKafle(l, s, n, x, y, fn) {
 }
 
 // Pasek „czemu nie da się połączyć” na karcie wieży: ikonka łączenia, powód, rada i obrazki pasujących wież (obr)
-// Najwyżej pięć obrazków w rzędzie; Kryształowa ma siedem możliwości, więc dwa rzędy
-const laczR = (n) => (n > 5 ? 2 : 1),
-  laczM = (n) => 38 + 50 * laczR(n);
-function tdLaczPasek(c, obr, x, y, w, h) {
+// Dwie kolumny pól: obrazek, a obok nazwa i podpis (odrzucone wąskie kafelki po cztery w rzędzie: nazwy były nieczytelnie ściśnięte)
+const LACZ_H = 29,
+  laczM = (n) => 38 + LACZ_H * Math.ceil(n / 2);
+// „Pasuje: …” w najwyżej ile wierszach: tyle nazw, ile się zmieści; bez pasujących wież sama rada
+function laczNazwy(c, w, ile) {
+  if (!c.l.length) return [c.co];
+  ctx.font = TDF(700, 9.5);
+  let L;
+  for (let n = c.l.length; n; n--) {
+    L = tdWrap("Pasuje: " + c.l.slice(0, n).map((q) => q[3] || TD_TOWERS[q[0]].n).join(", ") + (c.l.length > n ? " i inne" : ""), w);
+    if (L.length <= ile) return L;
+  }
+  return [L.join(" ")];
+}
+function tdLaczPasek(c, obr, txt, x, y, w, h) {
   ctx.fillStyle = "#EFE7FB";
   rr(x, y, w, h, 9);
   ctx.fill();
@@ -431,40 +443,24 @@ function tdLaczPasek(c, obr, x, y, w, h) {
   uiMixIco();
   ctx.restore();
   tdDataText(c.t, x + 32, y + 14, TDF(900, 11), TDUI.title, "left", w - 38);
-  tdDataText(
-    obr || !c.l.length
-      ? c.co
-      : "Pasuje: " +
-          c.l
-            .slice(0, 3)
-            .map((q) => q[3] || TD_TOWERS[q[0]].n)
-            .join(", ") +
-          (c.l.length > 3 ? " i inne" : ""),
-    x + 32,
-    y + 26.5,
-    TDF(700, 9.5),
-    TDUI.text,
-    "left",
-    w - 38,
-  );
+  (obr ? [c.co] : txt).forEach((l, i) => tdDataText(l, x + 32, y + 26.5 + 12 * i, TDF(700, 9.5), TDUI.text, "left", w - 38));
   if (!obr) return;
-  const wR = Math.ceil(c.l.length / laczR(c.l.length)), // ile w pierwszym rzędzie
-    kw = Math.min(62, (w - 10 - 4 * (wR - 1)) / wR);
+  const kw = (w - 14) / 2;
   c.l.forEach(([k, s, stan, nazwa], i) => {
-    const n = i < wR ? wR : c.l.length - wR,
-      kx = x + (w - n * kw - 4 * (n - 1)) / 2 + (i % wR) * (kw + 4),
-      ky = y + 33 + 50 * Math.floor(i / wR);
+    const sam = i === c.l.length - 1 && i % 2 === 0, // ostatnie bez pary stoi na środku
+      kx = sam ? x + (w - kw) / 2 : x + 5 + (i % 2) * (kw + 4),
+      ky = y + 33 + LACZ_H * Math.floor(i / 2);
     ctx.fillStyle = "#FFFDF8";
-    rr(kx, ky, kw, 46, 8);
+    rr(kx, ky, kw, LACZ_H - 3, 7);
     ctx.fill();
     ctx.save();
-    ctx.translate(kx + kw / 2, ky + 15);
-    ctx.scale(0.44, 0.44);
+    ctx.translate(kx + 12, ky + 14);
+    ctx.scale(0.34, 0.34);
     if (stan < 0) ctx.globalAlpha = 0.75;
     tdTower({ k, x: 0, y: 14, lv: 0, anim: 0, cd: 1, stun: 0 });
     ctx.restore();
-    tdDataText(nazwa || TD_TOWERS[k].n, kx + kw / 2, ky + 33, TDF(800, 8.5), TDUI.title, "center", kw - 4);
-    tdDataText(s, kx + kw / 2, ky + 42.5, TDF(800, 8), stan === 0 ? "#C2476B" : stan ? TDUI.sub : TDUI.accD, "center", kw - 4);
+    tdDataText(nazwa || TD_TOWERS[k].n, kx + 23, ky + 11.5, TDF(800, 9), TDUI.title, "left", kw - 26);
+    tdDataText(s, kx + 23, ky + 21.5, TDF(800, 8.5), stan === 0 ? "#C2476B" : stan ? TDUI.sub : TDUI.accD, "left", kw - 26);
   });
 }
 

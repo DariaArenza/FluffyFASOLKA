@@ -173,9 +173,7 @@ function tdDrawEnd() {
         "Rada: nie wzywaj fali przed czasem, gdy tracisz życia.",
       ],
       tip = tips[TD.wave % tips.length];
-    ctx.fillStyle = TDUI.text;
-    ctx.font = TDF(700, 11);
-    ctx.fillText(tip, VW / 2, ly - 12, w - 20);
+    tdDataText(tip, VW / 2, ly - 12, TDF(700, 11), TDUI.text, "center", w - 20);
     // karty z tej gry (34b): widać, co się wybrało
     const K = (TD.karty || []).slice(0, 8);
     K.forEach((id, i) => {

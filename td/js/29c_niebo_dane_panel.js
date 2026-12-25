@@ -254,8 +254,13 @@ function tdDataCalc() {
 // ---------- rysowanie ----------
 // Wieże do zbudowania, a za nimi połączone (24e)
 const tdDataTow = () => [...TD_TORD, ...TD_MIXORD];
+// Napis szerszy niż maxW dostaje mniejszą czcionkę (najwyżej o 35%), zamiast ściskać litery
 function tdDataText(s, x, y, font, color, align, maxW) {
   ctx.font = font;
+  if (maxW) {
+    const sz = ctx.measureText(s).width;
+    if (sz > maxW) ctx.font = font.replace(/([\d.]+)px/, (_, q) => Math.floor(10 * q * Math.max(0.65, maxW / sz)) / 10 + "px");
+  }
   ctx.fillStyle = color;
   ctx.textAlign = align || "left";
   ctx.fillText(s, x, y, maxW);
