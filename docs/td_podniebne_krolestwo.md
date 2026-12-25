@@ -1,6 +1,6 @@
 # Little Bean Defense – stan i spis ustaleń
 
-Osobna gra w folderze `td/`, otwierana z zakładki Beta Fasolki. Wersja: lbd-0.9.96 (na gałęzi roboczej; w main 0.9.92).
+Osobna gra w folderze `td/`, otwierana z zakładki Beta Fasolki. Wersja: lbd-0.9.96 (w main).
 
 ## Kartoteki ustaleń
 | Plik | Temat |
