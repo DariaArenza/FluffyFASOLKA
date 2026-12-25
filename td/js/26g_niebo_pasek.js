@@ -166,6 +166,7 @@ function tdHUD() {
   tdWezwijBtn(y, h); // następna fala przed czasem (34)
   uczBtn(); // „Znają: …” (36)
   kartBtn(); // „Karty: 3” (34b)
+  prBtn(); // „Obrażenia” (37)
   const bx = VW - 118;
   if (TD.mode === "build") {
     const auto = tdAutoOn(),

@@ -106,10 +106,12 @@ function tdHit(e, dmg, pierce, quiet, src) {
     if (e.kubS <= 0) (tdFx(e.x, e.y, "#F5AE8E", 7), tdFx(e.x, e.y, "#FFF6E8", 5)); // pruje się na kłaczki
   }
   uczLicz(src, Math.min(dmg, e.hp)); // 36
+  const hp0 = e.hp;
   e.hp -= dmg;
   if (!quiet) e.hit = 0.12;
   if (e.hp > 0 && !def.boss && e.hp < 0.12 * e.max && kar("dob")) e.hp = 0; // „Zamiatanie”
   if (e.hp > 0) tdMocPo(e, src);
+  prTraf(e, src, hp0 - Math.max(0, e.hp)); // obrażenia wieży (37)
   if (e.hp > 0) return;
   // iskierka z pary: gdy druga żyje, ta wróci – monety dopiero za obie (tdUpdMore)
   if (def.twin && e.tw && e.tw.hp > 0) {

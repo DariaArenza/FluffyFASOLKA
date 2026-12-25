@@ -174,14 +174,16 @@ function tdInfoPanel(m, opt) {
     pad = 11,
     cw = w - 2 * pad;
   // --- układ treści (najpierw liczymy wysokość) ---
-  const rows = [];
+  const rows = [],
+    wz = tower && m.kind === "tower" && !info.up && !act && TD.towers.includes(m.ref) ? m.ref : null, // stojąca wieża: liczby po premiach i obrażenia (37)
+    prem = wz && !(m.more && VW <= 740) ? prWiersze(wz, cw - 12) : [];
   // wąski ekran, pełny opis: bez ikonek (te same liczby są w tekście), żeby karta zmieściła się nad dolnym paskiem
   if (tower && !(m.more && VW <= 740)) {
     // po trzy kafelki w rzędzie; przy ulepszaniu tylko to, co się zmienia
     const old = info.up ? (info.rk ? tdChips(info.k, info.lv, m.sen, info.rk - 1) : tdChips(info.k, Math.min(2, info.lv - 1), m.sen)) : null,
       list = tdChips(info.k, info.lv, m.sen, info.rk)
         .filter((c) => c.id !== "leg")
-        .map((c) => [c, old ? old.find((o) => o.id === c.id) || null : undefined])
+        .map((c) => (wz ? prKafel(c, wz, m.sen) : [c, old ? old.find((o) => o.id === c.id) || null : undefined]))
         .filter(([c, prev]) => !prev || prev.v !== c.v);
     for (let i = 0; i < list.length; i += 3) rows.push(list.slice(i, i + 3));
   }
@@ -190,7 +192,7 @@ function tdInfoPanel(m, opt) {
   if (tower && TD.inf && TD.ucz === info.k) body.push(...tdWrap(`Stwory ją znają: mroczne i nowe dostają o ${tdPct(uczTeraz())} mniej obrażeń.`, cw).map((l) => ({ l }))); // 36
   ctx.font = TDF(600, 10.5);
   if (tower && !m.more && !info.up) {
-    body.push(...tdWrap(tdShort(info.k), cw).map((l) => ({ l })));
+    if (prem.length < 4) body.push(...tdWrap(tdShort(info.k), cw).map((l) => ({ l }))); // przy wielu premiach opis ustępuje im miejsca
     const M = tdMoceDo(info.k, Math.min(3, info.lv) + 1 + (info.rk || 0)); // nazwy zdobytych mocy (24g)
     if (M.length) body.push(...tdWrap("Moce: " + M.map((q) => q[2]).join(", "), cw).map((l, j) => ({ l, gap: j === 0 })));
   }
@@ -203,7 +205,7 @@ function tdInfoPanel(m, opt) {
   const skillL = skill ? tdWrap("⭐ " + skill, cw - 12) : [],
     bodyH = body.length ? body.length * 13 + body.filter((b) => b.gap).length * 4 + 4 : 0,
     lvH = tower ? 20 : 0, // rząd z poziomem
-    h0 = 24 + lvH + rows.length * 34 + bodyH + (skill ? skillL.length * 12 + 10 : 0) + senH + (act ? 36 : 0) + 7,
+    h0 = 24 + lvH + rows.length * 34 + bodyH + (skill ? skillL.length * 12 + 10 : 0) + senH + prPasekH(prem) + (act ? 36 : 0) + 7,
     lacz = tower && !m.more && !info.up && !act && m.kind === "tower" ? tdMergeCzemu(m.ref) : null, // czemu nie da się połączyć (24e)
     laczO = !!lacz && lacz.l.length > 0 && h0 + 88 <= VH - 60, // obrazki pasujących wież, gdy jest miejsce
     laczH = lacz ? (laczO ? 88 : 38) : 0,
@@ -275,6 +277,8 @@ function tdInfoPanel(m, opt) {
     row.forEach(([c, prev], i) => tdChipDraw(x0 + i * (tw + 4), cy, tw, c, prev));
     cy += 34;
   }
+  prPasek(prem, x0, cy, cw); // premie i obrażenia (37)
+  cy += prPasekH(prem);
   // opis
   ctx.textAlign = "left";
   ctx.fillStyle = TDUI.sub;

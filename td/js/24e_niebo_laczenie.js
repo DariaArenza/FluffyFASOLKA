@@ -1,9 +1,9 @@
 // 24e_niebo_laczenie.js — Little Bean Defense: łączenie wież (24.12.2026, pomysł z Podwodnej twierdzy w Fasolce).
-// Dwie sąsiednie wieże na tym samym poziomie za TD_MERGE ◆ zamieniają się w jedną nową na tym poziomie, a drugi krąg się zwalnia.
+// Dwie wieże najwyżej TD_MERGE_D od siebie i na tym samym poziomie za TD_MERGE ◆ zamieniają się w jedną nową na tym poziomie, a drugi krąg się zwalnia.
 // Dane nowych wież dopisują się do TD_TOWERS (pole mut), TD_MIX – co z czego powstaje, działanie – TD_MIX_FIRE (woła tdSkyFire w 24c).
 // Rysunki – 28p. Wybór drugiej wieży: TD.merge, dotknięcie w tdTap (27), podświetlenie w tdDrawMerge (niżej).
-const TD_MERGE = 4, // koszt w ◆
-  TD_MERGE_D = 195; // jak blisko muszą stać kręgi (175 było za mało: na Wietrznej łące dwa sąsiednie kręgi dzieli 190)
+const TD_MERGE = 4; // koszt w ◆
+let TD_MERGE_D = 350; // jak blisko muszą stać kręgi (195 było za mało: na pętli i przy stawianiu co drugą nie dało się łączyć – tester, 25.12.2026)
 const TD_MIX = { "grom+kry": "bur", "grom+wia": "tra", "kry+wia": "lod", "pod+wia": "cyk", "alt+kry": "swi", "grom+pod": "mlo" };
 const TD_MIXORD = ["bur", "tra", "lod", "cyk", "swi", "mlo", "dal"];
 // Wieże z „Dalekim wzrokiem”: zwykłe połączenie → wieża, która powstaje zamiast niego, gdy altana ma wykupiony „Daleki wzrok” (lv 4).
@@ -221,13 +221,13 @@ function tdMergeCzemu(w) {
       .map((q) => (q[0] === w.k ? q[1] : q[0]))
       .map((k) => {
         const o = obok.filter((q) => q.k === k).sort((a, b) => Math.abs(tdLvN(a) - ma) - Math.abs(tdLvN(b) - ma))[0];
-        return o ? [k, "poziom " + (tdLvN(o) + 1), tdLvN(o) === ma ? 1 : 0] : [k, "brak obok", -1];
+        return o ? [k, "poziom " + (tdLvN(o) + 1), tdLvN(o) === ma ? 1 : 0] : [k, "brak blisko", -1];
       });
-  if (!obok.length) return { t: "Nie ma z czym połączyć", co: l.length > 1 ? "Postaw obok jedną z tych wież:" : "Postaw obok tę wieżę:", l };
+  if (!obok.length) return { t: "Nie ma z czym połączyć", co: l.length > 1 ? "Postaw bliżej jedną z tych wież:" : "Postaw bliżej tę wieżę:", l };
   if (!ok) return { t: "Różne poziomy", co: `Ta wieża ma poziom ${ma + 1}. Wyrównaj je:`, l };
   return TD.en < TD_MERGE ? { t: `Brakuje ${TD_MERGE - TD.en}◆ do połączenia`, co: "Kup je za monety: „+” u góry ekranu.", l: [] } : null;
 }
-// Jednorazowa podpowiedź (zapis lbd_mix_tip): pierwszy raz stoją obok siebie dwie wieże, które można połączyć
+// Jednorazowa podpowiedź (zapis lbd_mix_tip): pierwszy raz stoją blisko siebie dwie wieże, które można połączyć
 function tdMergeTip(w) {
   const o = tdMergeNear(w)[0];
   if (!o || !TD_TIPS) return;
@@ -257,6 +257,7 @@ function tdMerge(a, b) {
   a.rk = Math.max(a.rk || 0, b.rk || 0); // poziomy 5–7 (33): zostaje wyższy
   a.spent += b.spent;
   a.kills = (a.kills || 0) + (b.kills || 0);
+  prPolacz(a, b); // obrażenia (37)
   a.fresh = a.freshEn = 0;
   a.cd = 0.4;
   a.stun = a.wel = 0;

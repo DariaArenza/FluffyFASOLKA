@@ -167,5 +167,5 @@ function uczOknoDraw() {
     ctx.fill();
     tdDataText(tdPct(f), x + 168 + bw, by + 10, TDF(800, 12), TDUI.text);
   });
-  tdRada("walcz kilkoma rodzajami wież. Zbędną sprzedaj albo połącz z sąsiednią.", x + 14, y + h - 40, w - 28);
+  tdRada("walcz kilkoma rodzajami wież. Zbędną sprzedaj albo połącz z inną.", x + 14, y + h - 40, w - 28);
 }

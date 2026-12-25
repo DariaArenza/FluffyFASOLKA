@@ -39,7 +39,7 @@ const KART_ROD = {
   r: ["Ryzyko", "#8465D0", "#EAE3FA"],
   n: ["Od razu", "#3FA9DC", "#DDF1FB"],
 };
-const KART_SASIAD = 85; // do tylu px krąg jest „pobliski”
+let KART_SASIAD = 145; // do tylu px krąg jest „pobliski”: każdy krąg ma 1–2 takie. Przy 85 na trzech mapach nie miał żadnego i „Dobre sąsiadki” nic nie dawały
 const kar = (id) => !!TD.karty && TD.karty.includes(id);
 const kartMa = (k) => TD.towers.some((w) => drzRod(w, k));
 const kartSakwa = () => 80 + 12 * TD.wave;
@@ -152,7 +152,9 @@ function kartTick(dt) {
 }
 // Wzmocnienia wież z kart (koniec tdAuras, 25b)
 function kartAuras() {
-  if (TD.odw > 0) for (const w of TD.towers) w.bC *= 0.67;
+  // mnoży pole wieży i zgłasza premię na jej kartę (37)
+  const daj = (w, id, co, v) => ((w[co === "c" ? "bC" : co === "d" ? "bD" : "bR"] *= v), prDodaj(w, TD_KART[id][1], co, v));
+  if (TD.odw > 0) for (const w of TD.towers) daj(w, "wcz", "c", 0.67);
   if (!TD.karty) return;
   const W = TD.towers,
     rodz = new Set(W.map((w) => w.k)).size,
@@ -160,13 +162,13 @@ function kartAuras() {
     walka = TD.mode === "wave";
   for (const w of W) {
     const s = (kar("para") || kar("sam")) && W.some((o) => o !== w && Math.hypot(o.x - w.x, o.y - w.y) <= KART_SASIAD);
-    if (s && kar("para")) w.bC *= 0.8;
-    if (!s && kar("sam")) w.bD *= 1.5;
-    if (w === best) w.bC *= 0.5;
-    if (walka && kar("rozp")) w.bC /= 1 + Math.min(0.4, 0.016 * TD.falT);
-    if (kar("kolek")) w.bD *= 1 + 0.06 * rodz;
-    if (kar("krucha")) w.bD *= 1.4;
-    if (kar("lat") && !TD_TOWERS[w.k].aura) w.bR *= 1.12;
+    if (s && kar("para")) daj(w, "para", "c", 0.8);
+    if (!s && kar("sam")) daj(w, "sam", "d", 1.5);
+    if (w === best) daj(w, "gwiaz", "c", 0.5);
+    if (walka && kar("rozp")) daj(w, "rozp", "c", 1 / (1 + Math.min(0.4, 0.016 * TD.falT)));
+    if (kar("kolek")) daj(w, "kolek", "d", 1 + 0.06 * rodz);
+    if (kar("krucha")) daj(w, "krucha", "d", 1.4);
+    if (kar("lat") && !TD_TOWERS[w.k].aura) daj(w, "lat", "r", 1.12);
   }
 }
 

@@ -156,28 +156,41 @@ function tdAuras() {
   const al = TD.towers.filter((s) => TD_TOWERS[s.k].haste && !(s.stun > 0) && !(s.wel > 0));
   for (const w of TD.towers) {
     let h = 0,
-      hh = [], // przyspieszenia od altan w zasięgu
+      hh = [], // przyspieszenia od altan w zasięgu: [ile, wieża]
       hd = 0, // przyspieszenie od Dalekich latarni
+      zh = null, // skąd przyspieszenie, obrażenia i zasięg (37)
+      za = null,
+      zr = null,
       o = 0, // osłona przed grzmotem i włóczką (24g)
       a = 0,
       r = 0;
     if (!TD_TOWERS[w.k].aura)
       for (const s of al)
         if (s !== w && tdAuraIn(s.k, s.x, s.y, tdStat(s, "rng"), w)) {
-          if (s.k !== "dal") hh.push(tdStat(s, "haste"));
-          else if (w.k !== "dal") hd = Math.max(hd, tdStat(s, "haste"));
+          if (s.k !== "dal") hh.push([tdStat(s, "haste"), s]);
+          else if (w.k !== "dal" && tdStat(s, "haste") > hd) ((hd = tdStat(s, "haste")), (zh = s));
           o = Math.max(o, tdMoc(s, "osl") || 0);
-          a = Math.max(a, tdStat(s, "amp"));
-          r = Math.max(r, tdStat(s, "reach"));
+          if (tdStat(s, "amp") > a) ((a = tdStat(s, "amp")), (za = s));
+          if (tdStat(s, "reach") > r) ((r = tdStat(s, "reach")), (zr = s));
         }
-    hh.sort((p, q) => q - p);
-    h = Math.max(hd, (hh[0] || 0) + (tdDrz("alt3") ? 0.5 * (hh[1] || 0) : 0)); // „Razem raźniej” (33d)
+    hh.sort((p, q) => q[0] - p[0]);
+    h = hh.length ? hh[0][0] + (tdDrz("alt3") && hh[1] ? 0.5 * hh[1][0] : 0) : 0; // „Razem raźniej” (33d)
+    if (h >= hd) zh = hh.length ? hh[0][1] : null;
+    else h = hd;
     w.bC = (1 - h) * (h && tdDrz("alt4") && TD.mode === "wave" && TD.falT < 8 ? 0.5 : 1); // „Natchnienie”
     w.bO = o;
     w.bD = 1 + a;
     w.bR = 1 + r;
     w.bH = h; // Wiatraczek: o tyle mocniej spowalnia (tdWiaSlow, 24c)
     w.buf = h > 0; // do rysowania poświaty
+    // komu dopisać pomoc (prTraf, 37) i lista na kartę wieży
+    w.zrC = zh;
+    w.zrCh = 1 - w.bC;
+    w.zrD = za;
+    w.zrDk = w.bD;
+    if (zh) (prDodaj(w, TD_TOWERS[zh.k].n, "c", w.bC), prDodaj(w, TD_TOWERS[zh.k].n, "h", 1 + h));
+    if (za) prDodaj(w, TD_TOWERS[za.k].n, "d", w.bD);
+    if (zr) prDodaj(w, TD_TOWERS[zr.k].n, "r", w.bR);
   }
   kartAuras(); // karty (34b)
 }
@@ -189,6 +202,7 @@ function updateTD(dt) {
   if (tdInfoPaused()) return;
   if (TD_KARW.open || kartCzeka()) return; // wybór karty (34b)
   if (TD_UCZW.open) return; // „Stwory się uczą” (36)
+  if (TD_OBRW.open) return; // „Obrażenia wież” (37)
   if (TD_ALBUM.open) return; // karta nowego stwora albo odcinka drogi (29e)
   if (!TD.L) return;
   if (TD.bossIn && (TD.bossIn.t += dt) >= TD_BOSS_T) TD.bossIn = null; // wejście bossa (29f)
@@ -198,6 +212,7 @@ function updateTD(dt) {
   // przyspieszenie ×2/×4/×6: kilka zwykłych kroków na klatkę (pociski nie przeskakują celów)
   oblCelTick(dt);
   uczTick(); // 36
+  prTick(dt); // 37
   wiTick(); // celowanie wiatrem (35b)
   TD.wstrz = Math.max(0, (TD.wstrz || 0) - dt);
   if (TD.wstrz > 0.22) dt *= 0.15; // mgnienie zatrzymania przy uderzeniu obłoku (34d)

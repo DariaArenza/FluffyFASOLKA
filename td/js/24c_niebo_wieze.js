@@ -150,6 +150,7 @@ function tdSkyFire(w) {
     for (const e of list) {
       tdSlow(e, f, tdWiaLast(), tdMoc(w, "kol")); // wiatr trzyma jeszcze chwilę po wyjściu z zasięgu
       if (wk) tdZnak(e, wk, 0.4);
+      if (e.slow > 0) ((e.wiaW = w), (e.wiaT = TD.falT)); // komu dopisać pomoc (37)
     }
     tdMocWia(w, list);
     drzWia(w, list, (w.strz || 0) + 1); // drzewko Ulepszeń (33d)
