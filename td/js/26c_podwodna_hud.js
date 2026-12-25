@@ -180,6 +180,7 @@ function tdDynamic(f) {
   tdSkyFront(); // welon gęstej chmury nad stworami (28d)
   skyCloudShadows(); // cienie płynących chmur (28g)
   zjGora(); // zjawisko mapy: smugi, płatki, puch, „z z z” (35)
+  wiRysuj(); // strzałki przy celowaniu wiatrem (35b)
   przGora(); // klucz ptaków, chmurka przy brzegu (29g)
 }
 // ---------- interfejs ----------

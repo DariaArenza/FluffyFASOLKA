@@ -51,6 +51,16 @@ cv.addEventListener("pointerdown", (t) => {
     } catch (err) {}
   };
   if (TD.cel && !lbdOnUi(x, y)) return void (OBL_P.id === null && (palec(0), oblWskaz(x, y)));
+  if (TD.wce && !lbdOnUi(x, y)) {
+    // ten palec pokazuje, dokąd ma wiać (35b)
+    if (WI_P.id !== null) return;
+    WI_P.id = t.pointerId;
+    wiOd(x, y);
+    try {
+      cv.setPointerCapture(t.pointerId);
+    } catch (err) {}
+    return;
+  }
   if (!lbdCanDrag() || TD.menu || lbdOnUi(x, y)) {
     const bylo = TD.cel;
     tdTap(x, y);
@@ -76,6 +86,7 @@ cv.addEventListener("pointerdown", (t) => {
 });
 cv.addEventListener("pointermove", (t) => {
   if (VOL_DRAG.kind && t.pointerId === VOL_DRAG.id) return void tdVolMove(lbdPoint(t)[0]);
+  if (t.pointerId === WI_P.id) return void wiDo(...lbdPoint(t));
   if (TD.cel) {
     const [x, y] = lbdPoint(t);
     if (t.pointerId === OBL_P.id) {
@@ -94,6 +105,12 @@ cv.addEventListener("pointermove", (t) => {
 });
 function lbdUp(t, cancel) {
   if (VOL_DRAG.kind && t.pointerId === VOL_DRAG.id) return void tdVolUp();
+  if (t.pointerId === WI_P.id) {
+    WI_P.id = null;
+    if (cancel) wiAnuluj();
+    else (wiDo(...lbdPoint(t)), wiPusc());
+    return;
+  }
   if (t.pointerId === OBL_P.id) {
     OBL_P.id = null;
     if (!cancel && !OBL_P.btn) oblPusc(...lbdPoint(t));
