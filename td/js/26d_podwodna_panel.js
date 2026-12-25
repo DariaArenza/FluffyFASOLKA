@@ -164,7 +164,11 @@ function tdInfoPanel(m, opt) {
   const skillL = skill ? tdWrap("⭐ " + skill, cw - 12) : [],
     bodyH = body.length ? body.length * 13 + body.filter((b) => b.gap).length * 4 + 4 : 0,
     lvH = tower ? 20 : 0, // rząd z poziomem
-    h = 24 + lvH + rows.length * 34 + bodyH + (skill ? skillL.length * 12 + 10 : 0) + senH + (act ? 36 : 0) + 7,
+    h0 = 24 + lvH + rows.length * 34 + bodyH + (skill ? skillL.length * 12 + 10 : 0) + senH + (act ? 36 : 0) + 7,
+    lacz = tower && !m.more && !info.up && !act && m.kind === "tower" ? tdMergeCzemu(m.ref) : null, // czemu nie da się połączyć (24e)
+    laczO = !!lacz && lacz.l.length > 0 && h0 + 88 <= VH - 60, // obrazki pasujących wież, gdy jest miejsce
+    laczH = lacz ? (laczO ? 88 : 38) : 0,
+    h = h0 + laczH,
     [x, y] = tdPanelPos(m, w, h),
     x0 = x + pad,
     ty = y + 18;
@@ -251,6 +255,7 @@ function tdInfoPanel(m, opt) {
     senL.forEach((l, i) => ctx.fillText(l, x0 + 32, cy + 13 + 12 * i));
     cy += senH;
   }
+  if (lacz) (tdLaczPasek(lacz, laczO, x0, cy + 2, cw, laczH - 5), (cy += laczH));
   // następna umiejętność – złota ramka
   if (skill) {
     ctx.fillStyle = "#FFE79A";
@@ -258,6 +263,7 @@ function tdInfoPanel(m, opt) {
     ctx.fill();
     ctx.fillStyle = "#7A5410";
     ctx.font = TDF(700, 9.5);
+    ctx.textAlign = "left";
     skillL.forEach((l, i) => ctx.fillText(l, x0 + 6, cy + 13 + 12 * i));
   }
   if (act) {
@@ -265,6 +271,41 @@ function tdInfoPanel(m, opt) {
     const fs = ctx.measureText(opt.btn).width > cw - 14 ? 10.5 : 12;
     tdBtn(x0, y + h - 39, cw, 30, opt.btn, () => ((m.pick = m.opts.indexOf(opt)), tdDoPick()), opt.ok ? { primary: 1, fs } : { off: 1, fs });
   }
+}
+
+// Pasek „czemu nie da się połączyć” na karcie wieży: ikonka łączenia, powód, rada i obrazki pasujących wież (obr)
+function tdLaczPasek(c, obr, x, y, w, h) {
+  ctx.fillStyle = "#EFE7FB";
+  rr(x, y, w, h, 9);
+  ctx.fill();
+  ctx.fillStyle = TDUI.violet;
+  circ(x + 16, y + 16.5, 11);
+  ctx.save();
+  ctx.translate(x + 16, y + 16.5);
+  ctx.scale(0.62, 0.62);
+  uiMixIco();
+  ctx.restore();
+  tdDataText(c.t, x + 32, y + 14, TDF(900, 11), TDUI.title, "left", w - 38);
+  tdDataText(obr || !c.l.length ? c.co : "Pasuje: " + c.l.map((q) => TD_TOWERS[q[0]].n).join(", "), x + 32, y + 26.5, TDF(700, 9.5), TDUI.text, "left", w - 38);
+  if (!obr) return;
+  const n = c.l.length,
+    kw = Math.min(62, (w - 10 - 4 * (n - 1)) / n),
+    x0 = x + (w - n * kw - 4 * (n - 1)) / 2;
+  c.l.forEach(([k, s, stan], i) => {
+    const kx = x0 + i * (kw + 4),
+      ky = y + 33;
+    ctx.fillStyle = "#FFFDF8";
+    rr(kx, ky, kw, 46, 8);
+    ctx.fill();
+    ctx.save();
+    ctx.translate(kx + kw / 2, ky + 15);
+    ctx.scale(0.44, 0.44);
+    if (stan < 0) ctx.globalAlpha = 0.75;
+    tdTower({ k, x: 0, y: 14, lv: 0, anim: 0, cd: 1, stun: 0 });
+    ctx.restore();
+    tdDataText(TD_TOWERS[k].n, kx + kw / 2, ky + 33, TDF(800, 8.5), TDUI.title, "center", kw - 4);
+    tdDataText(s, kx + kw / 2, ky + 42.5, TDF(800, 8), stan === 0 ? "#C2476B" : stan ? TDUI.sub : TDUI.accD, "center", kw - 4);
+  });
 }
 
 // Wiewiórka-nurek w szklanym hełmie: wyskakuje pośrodku łuku z wieżami, gdy budujesz na pustym kręgu.

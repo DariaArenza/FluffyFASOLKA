@@ -32,8 +32,8 @@ Stan na lbd-0.9.92. **Opis stanu, nie historia:** zmianę wpisz w miejsce stareg
 | Podmuch | Zdarcie osłon | Przelot (rani mijanych) | Dobicie | Zadyszka (−40% na 1,5 s) | obie drogi naraz |
 
 ## Łączenie wież (24e)
-- Dwie wieże na tym samym poziomie, najwyżej 175 od siebie, za 4◆ → jedna nowa na tym poziomie, drugi krąg wolny.
-- Gromu + Kryształowa = Burzowy kryształ; Gromu + Wiatraczek = Trąba powietrzna; Kryształowa + Wiatraczek = Lodowy wiatrak; Podmuch + Wiatraczek = Cyklon; Altana + Kryształowa = Świetlna altana; Gromu + Podmuch = Gromowy młot. Innych par nie ma.
+- Dwie wieże na tym samym poziomie, najwyżej 195 od siebie (175 było za mało: na Wietrznej łące Podmuch i Gromu dzieliło 190 i nie dało się ich połączyć), za 4◆ → jedna nowa na tym poziomie, drugi krąg wolny.
+- Gromu + Kryształowa = Burzowy kryształ; Gromu + Wiatraczek = Trąba powietrzna; Kryształowa + Wiatraczek = Lodowy wiatrak; Podmuch + Wiatraczek = Cyklon; Altana + Kryształowa = Świetlna altana; Gromu + Podmuch = Gromowy młot. Innych par nie ma. Na karcie wieży liliowy pasek mówi, czemu nie da się połączyć, i pokazuje obrazki pasujących wież: nic pasującego blisko, różne poziomy, brak ◆ albo wieża już połączona (`tdMergeCzemu` 24e, `tdLaczPasek` 26d).
 - **Daleka latarnia:** altana z „Dalekim wzrokiem” + Kryształowa, obie na 4. poziomie. Sięga całej mapy (95 obrażeń co 1,2 s w najsilniejszego), wszystkie wieże oprócz innych latarni strzelają 30% szybciej i 15% dalej. **Latarnie nie rozpędzają się nawzajem** i nie dodają się do altan przy „Razem raźniej” (lbd-0.9.98), bo kilka latarni niszczyło wszystko przy bramie. Liczby latarni nie ograniczamy (użytkowniczka: „ograniczanie nie jest dobrym wyjściem”). Altana z „Dalekim wzrokiem” łączy się **tylko** z Kryształową; kolejnych takich wież nie dodajemy, byłyby za silne (decyzja użytkowniczki).
 - Każda połączona wieża ma opis i liczby w Poradniku i na karcie „Połącz” (uwaga: „brakuje mi opisu, co robią, ile mają DMG”).
 
