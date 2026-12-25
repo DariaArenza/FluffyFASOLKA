@@ -31,4 +31,4 @@ Każda wieża i każdy znikający stwór ma własny (`SFX`, `tdSfx`). Strzały K
 - Przyczyną nie była głośność, tylko za dużo źródeł naraz. Każdą nutę i szum licz raz do bufora (`noteAt`, `noiseHit`); **nie wracaj do generatorów na żywo**. Najwyżej 16 odgłosów naraz.
 - Pomiar: `node docs/narzedzia/lbd_dzwiek.js`. Teraz: muzyka 5–6% rdzenia, walka 15%, szczyt 0,22 (musi być < 1).
 - Przeglądarka blokuje dźwięk do pierwszego dotknięcia. `audioSession = "playback"`, żeby iPhone z wyciszeniem też grał. Oba nie są potwierdzone na prawdziwym iPhonie; pytać testerów także o trzeszczenie.
-- Menu → zakładka „Dźwięk”: cztery osobne suwaki z wyciszaniem na ikonce (Muzyka `mus`, Wieże i stwory `sfx`, Szum wiatru `wia`, Ptaki i tło mapy `amb`) i „Wycisz wszystko”; 70% to głośność wzorcowa. Wiatr przejął ustawienie dawnego wspólnego suwaka „Wiatr i tło”.
+- Menu → „Ustawienia”: cztery osobne suwaki z wyciszaniem na ikonce (Muzyka `mus`, Wieże i stwory `sfx`, Szum wiatru `wia`, Ptaki i tło mapy `amb`) i „Wycisz wszystko”; 70% to głośność wzorcowa. Wiatr przejął ustawienie dawnego wspólnego suwaka „Wiatr i tło”.

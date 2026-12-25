@@ -295,6 +295,23 @@ const UI_ICO = {
       1.4,
     );
   },
+  ust() {
+    // trzy suwaki: ustawienia
+    for (const [y, x] of [
+      [-5, 3],
+      [0.5, -3.5],
+      [6, 2],
+    ]) {
+      uiLine(
+        [
+          [-7.5, y],
+          [7.5, y],
+        ],
+        1.8,
+      );
+      circ(x, y, 2.6);
+    }
+  },
   wia() {
     // trzy smugi wiatru: głośność szumu
     ctx.lineWidth = 2.1;
