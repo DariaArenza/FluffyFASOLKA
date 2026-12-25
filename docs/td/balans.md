@@ -1,6 +1,6 @@
 # Little Bean Defense – balans
 
-Stan na lbd-0.9.107. **Opis stanu, nie historia:** nowy pomiar wpisz w miejsce starego.
+Stan na lbd-0.9.108. **Opis stanu, nie historia:** nowy pomiar wpisz w miejsce starego.
 
 ## Cel trudności
 Przeciętny gracz zwykle wygrywa 20 fal mieszaną obroną, początkujący nie zawsze. Jedna obrona nie może być jedyną dobrą. Gra ma stawiać opór: gdy przeciętny gracz przechodzi mapę bez straty życia, jest nudno (uwaga: „ładna gra, ale nudna, szybko się nudzi”).
@@ -52,40 +52,52 @@ Różnice mieszczą się w przypadku: wiatr niczego nie psuje, ale też wyraźni
 Różnice mieszczą się w przypadku. Bot sam stawia wieże blisko, więc zysk gracza na pętli może być większy. Większy promień sąsiada też nic nie zmienił (mieszana 95–100 → 90–100%).
 
 ## Żywioły i wieże (25.12.2026, z łączeniem, 20 gier na komórkę)
-Przeciętny gracz, wygrane. „→” to zmiana lbd-0.9.106 → 0.9.107 (nowe odporności, łączenie wody i ziemi, kolejność żywiołów na Ogrodzie).
+Przeciętny gracz, wygrane. „→” to zmiana lbd-0.9.107 → 0.9.108 (tylko te obrony zawierają zmienione wieże; reszta z lbd-0.9.107).
 
 | Obrona | Wietrzna łąka | Ogród | Wełniana Dolina | Burzowa przełęcz |
 |---|---|---|---|---|
-| Mieszana z pięciu dawnych wież | 100 → 100% | 95 → 85% | 100 → 100% | 100 → 100% |
-| Wszystkie sześć żywiołów | 95 → 100% | 95 → 100% | 100 → 100% | 100 → 100% |
-| Mieszana z nowych wież | 100% | 100% | 100% | 100% |
-| Tylko ogień | 90 → 90% | **90 → 60%** | 5 → 5% | 55 → 55% |
-| Tylko woda | 55 → 45% | 75 → 25% | 85 → 30% | 50 → 15% |
-| Tylko ziemia | 75 → 25% | **90 → 70%** | 80 → 75% | 100 → 35% |
-| Tylko lód | 95% | 75% | 95% | 75% |
-| Tylko powietrze | 35% | 85% | 55% | 20% |
+| Mieszana z pięciu dawnych wież | 100% | 85% | 100% | 100% |
+| Wszystkie sześć żywiołów | 100% | 100% | 100% | 100% |
+| Mieszana z nowych wież (przed ostatnią drobną podwyżką) | 100% | 100% | 100% | 95% |
+| Tylko ogień | 90% | 60% | 5% | 55% |
+| Tylko woda | 45 → 40% | 25 → 60% | 30 → 60% | 15 → 30% |
+| Tylko ziemia | 25% | 70% | 75% | 35% |
+| Tylko lód | 95 → 75% | 75 → 65% | 95 → 70% | 75 → 40% |
+| Tylko powietrze | 35 → 20% | 85 → 85% | 55 → 55% | 20 → 15% |
 | Tylko grom | 30% | 70% | 85% | 75% |
 
-Jedna wieża na wszystkich kręgach (nowe po strojeniu):
+Jedna wieża na wszystkich kręgach (Lodziarnia, Bałwanek, Sterowiec, Dzwonki, Muszla i Bańki: lbd-0.9.108, reszta z lbd-0.9.107):
 
 | Wieża | Wietrzna łąka | Ogród | Wełniana Dolina | Burzowa przełęcz |
 |---|---|---|---|---|
 | Śnieżna kula | 10% | 0% | 30% | 0% |
-| Lodziarnia | 35% | 30% | 10% | 0% |
-| Bałwanek | 25% | 5% | 90% | 50% |
-| Sterowiec | 10% | 25% | 10% | 0% |
-| Dzwonki | 10% | 55% | 35% | 0% |
+| Lodziarnia | 0% | 5% | 0% | 0% |
+| Bałwanek | 25% | 0% | 60% | 20% |
+| Sterowiec | 0% | 5% | 0% | 0% |
+| Dzwonki | 35% | 65% | 50% | 0% |
+| Muszla | 30% | 55% | 45% | 55% |
+| Bańki mydlane | 40% | 15% | 60% | 40% |
 | Magnes | 30% | 85% | 55% | 15% |
 | Słoik (co trzecia, reszta Gromu) | 10% | 15% | 45% | 55% |
 | Cewki | 5% | 15% | 25% | 5% |
 
 Wieże ognia, wody i ziemi pojedynczo mierzone przed odpornościami (lbd-0.9.106): najwyżej 80%, każda tylko na jednej–dwóch mapach.
 
-- Początkujący (łąka, Ogród, Wełniana, Burzowa): mieszana z dawnych 55 / 40 / 55 / 80%, wszystkie żywioły 100 / 75 / 70 / 95%, mieszana z nowych 100 / 100 / 100 / 90%. **Mieszana z nowych jest dla początkującego za łatwa**; jeśli testerzy to potwierdzą, osłabić najpierw Bałwanka i Lodziarnię.
+- Początkujący (łąka, Ogród, Wełniana, Burzowa): mieszana z dawnych 55 / 40 / 55 / 80%, wszystkie żywioły 100 / 75 / 70 / 95%, **mieszana z nowych 98 / 100 / 93 / 90 → 93 / 100 / 88 / 73%** (40 gier na mapę, lbd-0.9.107 → 0.9.108). Cel 70–85% osiągnięty tylko na Burzowej.
+- **Czemu mieszana z nowych jest łatwa:** Sterowiec zadawał 37–46% wszystkich obrażeń (nie ma zasięgu, więc złe miejsce mu nie szkodzi), Bałwanek tylko 3–7%, a reszta trzyma tłum razem. Osłabione: Bałwanek, Lodziarnia i Sterowiec, najwięcej na 3. i 4. poziomie. Dalej nie warto: Burzowa spada poniżej 70% (przegrywa się tam wcześnie, w 8.–15. fali), zanim łąka i Ogród (przegrywa się w 20.) drgną.
+- Sprawdzone i odrzucone: słabsze działanie na bossy (bez skutku), Słoik −35% (prawie bez skutku), mocniejsze cięcia Bałwanka i Lodziarni (Burzowa 56–64%). Potrzeba by ok. 30% więcej zdrowia stworów, a to zabrałoby wygrane dawnym obronom. Gdy testerzy też uznają Ogród za łatwy, najpierw obniżyć tam monety na start (310) i zmierzyć, ile stracą dawne obrony (początkujący ma nimi 40%).
 - **Ogród:** żywioł 20. fali (bossowie) decyduje o wyniku. Ustalona kolejność `zyK` z ogniem na końcu obniżyła sam ogień z 90 do 60%; samo przestawianie środka nie działało (80–95%). Ziemię obniżyła odporność. Osłabianie smoczka i `hpMul` 2,5 odrzucone (to drugie zabierało początkującym: 27%).
-- Obrona z jednego żywiołu jest teraz na większości map ryzykowna (cel). Sama woda na Burzowej (15%) i samo powietrze (20%) są najsłabsze, bo obie wieże mają pomagać innym; Bałwanek na Wełnianej (90%) i Magnes na Ogrodzie (85%) są najmocniejsze i do obserwacji.
+- Obrona z jednego żywiołu ma być ryzykowna (cel). **Woda była za słaba** (przegrywała w 8.–10. fali): Muszla i Bańki dostały ok. +10–15%. Samo powietrze na Burzowej (15%) zostaje słabe: jego wieże spowalniają i cofają, a nie ranią. Podniesienie Dzwonków do 7–8 dawało samym Dzwonkom 65% na łące i 90% na Ogrodzie, więc zostało 6; mocniejszy Podmuch nic nie dał.
+- Do obserwacji: Magnes na Ogrodzie (85%) za mocny; Lodziarnia i Sterowiec same prawie nie wygrywają (0–5%), mają stać z innymi. Jeśli testerzy uznają je za bezużyteczne, oddać siłę najpierw Lodziarni.
 - Sterowiec wybierał z początku największą grupę na całej mapie i ciągle był w drodze (0% wygranych). Pomogło ważenie odległości i szybkość 95 → 125.
-- Do 60. fali (4 gry, dobry gracz, bez drzewka, łąka): 0 z 4, przegrane najwcześniej w 42. (nowe) i 54. fali (wszystkie). Bot się nie przebudowuje, więc to za mało, żeby zmieniać liczby.
+- **Fale 21–60 z drzewkiem „Żywioły”** (przeciętny gracz, 10 gier; ile gier dotrwało do 60. fali: bez drzewka → 23 gwiazdki: ogień, grom, lód i dwa z powietrza → cała strona za 42, dziś nie do zdobycia, bo gwiazdek jest 24):
+
+| Obrona | Wietrzna łąka | Burzowa przełęcz |
+|---|---|---|
+| Wszystkie sześć żywiołów | 70 → 100 → 100% | 70 → 80 → 100% |
+| Mieszana z nowych wież | 0 → 20 → 30% | 10 → 20 → 40% |
+
+- Drzewko działa i nie psuje gry. Z wszystkimi żywiołami zostaje 22–23 z 24 żyć, więc te fale są łatwe (zgodnie z uwagą testerów). Mieszana z nowych pada ok. 43. fali. Możliwy powód: jej wieże się nie łączą, a połączenia dają dużo siły późno; sprawdzić po dodaniu łączenia. Liczb późnych fal na razie nie zmieniać.
 
 ## Fale 21–100: druga połowa jest pusta (testerzy, 25.12.2026)
 - Zrzut testera: setna fala, 20 żyć, 27 806 monet, 20/20◆, 21 kart, kilka Dalekich latarni; „od połowy gry” nic się nie działo.
@@ -117,4 +129,4 @@ Późna fala 45–60 s, mapa ok. 11–16 min przy ×1. Wszystkie stwory wychodz�
 - Kręgi po zewnętrznej stronie drogi i daleko od siebie psują balans bardziej niż liczby.
 
 ## Niesprawdzone
-Fale 21–100 z drzewkiem Ulepszeń; trudność na prawdziwych graczach.
+Fale 61–100 z drzewkiem „Żywioły”; Ogród i Wełniana Dolina po 20. fali z drzewkiem; trudność na prawdziwych graczach.

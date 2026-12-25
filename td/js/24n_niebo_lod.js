@@ -34,11 +34,11 @@ Object.assign(TD_TOWERS, {
       [85, 0],
       [135, TD_MASTER_EN],
     ],
-    dmg: [10, 15, 22, 29, 31],
+    dmg: [10, 14, 18, 24, 26],
     rng: [110, 115, 120, 127, 127],
     rate: [3, 2.9, 2.8, 2.8, 2.7],
     area: [26, 27, 28, 30, 30], // promień plamy
-    slow: [0.66, 0.64, 0.62, 0.6, 0.45],
+    slow: [0.68, 0.67, 0.66, 0.65, 0.5],
     pln: [3, 3, 3, 6, 3], // ile plam najwyżej leży
     plr: [1, 1, 1, 2, 1], // ile gałek naraz
     pls: [8, 8, 8, 8, 9], // ile s leży plama
@@ -57,7 +57,7 @@ Object.assign(TD_TOWERS, {
       [100, 0],
       [150, TD_MASTER_EN],
     ],
-    dmg: [5, 8, 12, 17, 15],
+    dmg: [5, 7, 10, 14, 13],
     rng: [112, 117, 122, 129, 129],
     rate: [0.6, 0.58, 0.55, 0.52, 0.52],
     ile: [5, 5, 5, 5, 3], // po ilu śnieżkach bryła

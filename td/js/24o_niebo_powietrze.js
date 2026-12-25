@@ -14,7 +14,7 @@ Object.assign(TD_TOWERS, {
       [125, 0],
       [180, TD_MASTER_EN],
     ],
-    dmg: [15, 22, 32, 50, 31],
+    dmg: [14, 19, 26, 38, 24],
     rng: Array(5).fill(TD_ALL),
     rate: [1.7, 1.6, 1.5, 1.5, 1.5],
     area: [34, 36, 38, 50, 38],
@@ -34,7 +34,7 @@ Object.assign(TD_TOWERS, {
       [100, 0],
       [150, TD_MASTER_EN],
     ],
-    dmg: [5, 7, 10, 14, 14],
+    dmg: [6, 8, 11, 15, 15],
     rng: [104, 109, 114, 121, 121],
     rate: [1.1, 1.05, 1, 0.95, 0.95],
     tlu: [0.08, 0.08, 0.08, 0.17, 0.08], // o tyle więcej za każdego następnego stwora

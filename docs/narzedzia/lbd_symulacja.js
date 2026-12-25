@@ -5,6 +5,7 @@
 // plans: gk, g, k, o, os, ol, oj (sam Piecyk, Soczewka, Lampiony, Jajo), og (cztery wieże ognia), woda wd, wm, wa, wb (sama Deszczowa, Muszla, Akwarium, Bańki), wo (cztery), ziemia zr, zm, zc, zk (sama Różana, Moździerz, Muchomor, Kret), zi (cztery), lód lk, lg, lb, ld (Śnieżna kula, Lodziarnia, Bałwanek, cztery), powietrze ps, pd, pw (Sterowiec, Dzwonki, cztery), grom gm, gs, gc, gr (Magnes, Słoik z Wieżą gromu, Cewki, cztery), nw (mieszana z nowych), wsz (wszystkie sześć żywiołów), now (bez wody i ziemi), mix, sup, roz (wszystkie żywioły), mad (wieża pod zapowiedzianą falę); skills: 0 początkujący, 1 przeciętny, 2 dobry; N – ile losowań; W – ile przeglądarek naraz
 // loss:1 – 1000 żyć i średnia liczba straconych (dokładniejsze niż % wygranych przy porównaniach); hist:1 – straty w każdej fali; geo:1 – długość trasy i zasięg kręgów
 // merge:1 – łączy wieże, br:1 – druga droga 4. poziomu, inf:1 – dalej po wygranej, do setnej fali (wygrana = setna fala); log:1 – stan gry co 10 fal; js – kod wykonany przed grą, np. "TD_FAR_HP=[0.05,0.001]" (też w mods)
+// max – z inf:1: gra kończy się po tej fali, a „wygrane” to gry, które do niej dotrwały; drzewko Ulepszeń: js np. "for(const k of ['ogn','prd'])for(let j=1;j<5;j++)TDS.drz[k+j]=1" (gałęzie w 33d)
 // bezObl:1 – bot nie używa obłoku myszki; wiatr:1 – bot łapie wiatr na Wietrznej łące (35b)
 // czas:1 – średni czas fali [s] i użycia obłoku na falę: fale 1–7, 8–14, 15–20, 21+
 // Wynik: 80%(6ż)[f20] = wygrane, średnio zostaje 6 żyć, przegrane średnio w fali 20.
@@ -34,7 +35,7 @@ const geo = (lv) => {
 };
 function opis(R) {
   if (O.loss) return avg(R, (r) => r.hist.reduce((a, x) => a + x, 0)).toFixed(1);
-  const w = R.filter((r) => r.win), l = R.filter((r) => !r.win);
+  const ok = (r) => r.win || (O.max && r.w >= O.max && r.lives > 0), w = R.filter(ok), l = R.filter((r) => !ok(r));
   return `${Math.round((100 * w.length) / R.length)}%` + (w.length ? `(${Math.round(avg(w, (r) => r.lives))}ż)` : '') + (l.length ? `[f${avg(l, (r) => r.w).toFixed(0)}]` : '') + (R.some((r) => r.stall) ? 'STALL' : '');
 }
 (async () => {
