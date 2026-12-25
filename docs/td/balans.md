@@ -1,6 +1,6 @@
 # Little Bean Defense – balans
 
-Stan na lbd-0.9.122. **Opis stanu, nie historia:** nowy pomiar wpisz w miejsce starego.
+Stan na lbd-0.9.123 (liczby z 0.9.122, później zmieniły się tylko opisy). **Opis stanu, nie historia:** nowy pomiar wpisz w miejsce starego.
 
 ## Cel trudności
 Przeciętny gracz zwykle wygrywa 20 fal mieszaną obroną, początkujący nie zawsze. Jedna obrona nie może być jedyną dobrą. Gra ma stawiać opór: gdy przeciętny gracz przechodzi mapę bez straty życia, jest nudno (uwaga: „ładna gra, ale nudna, szybko się nudzi”).
@@ -20,7 +20,9 @@ Przeciętny gracz zwykle wygrywa 20 fal mieszaną obroną, początkujący nie za
 - Odcinki: wiatr ×1,6, wodospad ×2, gęsta chmura ×0,6 (zasłania krąg, rozwianie 25 monet), senne kręgi −25%, kubraczek 15% (boss 5%).
 - Zjawiska (`ZJ`, 35): pierwsze po 14 s fali, potem co 24 s, zapowiedź 2,5 s (podmuch: po 12 s, co 22 s, zapowiedź 5 s). Podmuch: stwory biegną ×1,6, w jednym miejscu ok. 3 s. Puch: unosi 1–3 najdalsze stwory o 70 dalej. Fala snu: 8 s, wieże na sennych kręgach jeszcze o 35% wolniej.
 
-## Ostatni pomiar: zjawiska (24.12.2026)
+## Pomiar zjawisk (24.12.2026)
+Sprzed żywiołów, nowych wież i większego zasięgu łączenia: pokazuje tylko, ile zmienia zjawisko. Aktualne wygrane: niżej, „Stały żywioł każdego stwora”.
+
 Wygrane z 20 gier, bot bez Ulepszeń za gwiazdki, karty na chybił trafił. W komórce: bez zjawiska → ze zjawiskiem.
 
 | Mapa | Kryształowa + Gromu | Mieszana | Ze wsparciem |
