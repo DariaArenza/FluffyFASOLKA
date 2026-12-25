@@ -41,6 +41,16 @@ Burzowa przełęcz (bez nowego zjawiska): przeciętny, mieszana 60%. Do setnej f
 
 Różnice mieszczą się w przypadku: wiatr niczego nie psuje, ale też wyraźnie nie pomaga. Gdy testerzy uznają go za za słaby, podnieść `WI.dal`.
 
+## Zasięg łączenia 195 → 350 i sąsiad 85 → 145 (25.12.2026, przeciętny gracz, z łączeniem, 20 gier)
+| Mapa | Kryształowa + Gromu | Mieszana | Ze wsparciem |
+|---|---|---|---|
+| Wietrzna łąka | 90 → 85% | 100 → 100% | 65 → 70% |
+| Ogród dmuchawców | 85 → 95% | 95 → 100% | 95 → 90% |
+| Wełniana Dolina | 70 → 70% | 95 → 95% | 75 → 75% |
+| Burzowa przełęcz | 65 → 75% | 90 → 95% | 75 → 90% |
+
+Różnice mieszczą się w przypadku. Bot sam stawia wieże blisko, więc zysk gracza na pętli może być większy. Większy promień sąsiada też nic nie zmienił (mieszana 95–100 → 90–100%).
+
 ## Fale 21–100: druga połowa jest pusta (testerzy, 25.12.2026)
 - Zrzut testera: setna fala, 20 żyć, 27 806 monet, 20/20◆, 21 kart, kilka Dalekich latarni; „od połowy gry” nic się nie działo.
 - Pomiar: ok. 60.–70. fali wszystkie wieże mają 7. poziom, a w jednej sprawdzonej grze w setnej fali leżało 45 tys. monet. W 60. fali stwory dochodzą średnio do 30–53% drogi bez kart, a z 12 kartami do 13–24%. Z pięcioma latarniami i 12 kartami do 4–22%. Bez drzewka Ulepszeń.

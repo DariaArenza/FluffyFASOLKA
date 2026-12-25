@@ -32,7 +32,7 @@ Stan na lbd-0.9.92. **Opis stanu, nie historia:** zmianę wpisz w miejsce stareg
 | Podmuch | Zdarcie osłon | Przelot (rani mijanych) | Dobicie | Zadyszka (−40% na 1,5 s) | obie drogi naraz |
 
 ## Łączenie wież (24e)
-- Dwie wieże na tym samym poziomie, najwyżej 195 od siebie (175 było za mało: na Wietrznej łące Podmuch i Gromu dzieliło 190 i nie dało się ich połączyć), za 4◆ → jedna nowa na tym poziomie, drugi krąg wolny.
+- Dwie wieże na tym samym poziomie, najwyżej 350 od siebie (`TD_MERGE_D`; przy 195 na pętli i przy stawianiu co drugą nie było czego łączyć – tester, 25.12.2026), za 4◆ → jedna nowa na tym poziomie, drugi krąg wolny.
 - Gromu + Kryształowa = Burzowy kryształ; Gromu + Wiatraczek = Trąba powietrzna; Kryształowa + Wiatraczek = Lodowy wiatrak; Podmuch + Wiatraczek = Cyklon; Altana + Kryształowa = Świetlna altana; Gromu + Podmuch = Gromowy młot. Innych par nie ma. Na karcie wieży liliowy pasek mówi, czemu nie da się połączyć, i pokazuje obrazki pasujących wież: nic pasującego blisko, różne poziomy, brak ◆ albo wieża już połączona (`tdMergeCzemu` 24e, `tdLaczPasek` 26d).
 - **Daleka latarnia:** altana z „Dalekim wzrokiem” + Kryształowa, obie na 4. poziomie. Sięga całej mapy (95 obrażeń co 1,2 s w najsilniejszego), wszystkie wieże oprócz innych latarni strzelają 30% szybciej i 15% dalej. **Latarnie nie rozpędzają się nawzajem** i nie dodają się do altan przy „Razem raźniej” (lbd-0.9.98), bo kilka latarni niszczyło wszystko przy bramie. Liczby latarni nie ograniczamy (użytkowniczka: „ograniczanie nie jest dobrym wyjściem”). Altana z „Dalekim wzrokiem” łączy się **tylko** z Kryształową; kolejnych takich wież nie dodajemy, byłyby za silne (decyzja użytkowniczki).
 - Każda połączona wieża ma opis i liczby w Poradniku i na karcie „Połącz” (uwaga: „brakuje mi opisu, co robią, ile mają DMG”).
@@ -50,8 +50,24 @@ Stan na lbd-0.9.92. **Opis stanu, nie historia:** zmianę wpisz w miejsce stareg
 - Gracz wskazuje kręgiem, gdzie spadnie; gra zwalnia wtedy do ×0,25. Zasięg 78, stwory stoją 3 s, bossowie 2 s, zabiera 6% zdrowia, bossom 1,5%. Zatrzymuje też Kometkę.
 - Powód: w czasie fali gracz tylko patrzył. Celowanie palcem na prawdziwym telefonie **niesprawdzone**, pytać testerów.
 
+## Premie i obrażenia na widoku (37, 25.12.2026)
+Powód: tester nie widział, co wieża dostaje od sąsiadek i kart ani ile bije.
+- Karta wieży: liczby po premiach („8→14,6”) i lista: źródło i premia („Altana: przerwa −20%”). Przy czterech i więcej wierszach krótki opis znika (jest pod „i”).
+- Znaczek przy wieży na mapie: niebieski – strzela szybciej, różowy – bije mocniej.
+- Po fali przez 8 s liczba pod każdą wieżą; w przerwie przycisk „Obrażenia” z okienkiem: fala albo cała gra.
+- Altana i Wiatraczek nie biją, więc zielona „pomoc”: Altana – dodatkowe obrażenia innych wież, Wiatraczek – obrażenia innych wież zadane stworom, które spowalnia.
+- Nowa premia musi zgłosić się przez `prDodaj`.
+
 ## Karty nagród (34b)
-Co 3. falę jedna z trzech, po 20. co 5 fal; działają do końca gry; inne trzy kosztują 1◆. 28 kart: atak, monety, obrona, ryzyko, od razu. Losowanie zapisuje się z grą, więc wczytanie nie zmienia kart. Lista i opisy: `TD_KART`.
+Co 3. falę jedna z trzech, po 20. co 5 fal; działają do końca gry; inne trzy kosztują 1◆. 28 kart: atak, monety, obrona, ryzyko, od razu. Losowanie zapisuje się z grą, więc wczytanie nie zmienia kart. „Pobliski krąg” dla „Dobrych sąsiadek” i „Samotniczek” to 145 (`KART_SASIAD`; przy 85 na trzech mapach żaden krąg nie miał sąsiada i karta nic nie dawała). Lista i opisy: `TD_KART`.
 
 ## Drzewko Ulepszeń za gwiazdki (33d)
 24 ulepszenia w 6 gałęziach (pięć wież i myszka), kupowane po kolei za 1, 1, 2, 3 gwiazdki (całość 42; na czterech mapach można zdobyć 24). Prawie każde **zmienia działanie**; sześć dawnych kart z samymi liczbami odrzucone („mało ulepszeń i są niskiej jakości”). Kupować można też w trakcie mapy, oddawać tylko na ekranie krainy.
+
+## Żywioły i nowe wieże – żywioły przyjęte, wieże czekają na wybór (25.12.2026)
+Powód: testerzy – gra „za prosta”, wieże biją tym samym, brakuje wieżyczek. **Kodu gry jeszcze nie ma**; szkice rysuje `docs/narzedzia/lbd_szkice_wiez.js`. Kolejność prac: `uwagi_testerow.md`.
+- Tabela użytkowniczki (przyjęta: „pasują mi żywioły”): ogień – słaby na lód, odporny na ogień; woda – słaba na grom, odporna na lód; ziemia – słaba na wiatr, odporna na grom; lód – słaby na ogień, odporny na wiatr. Na próbę ×1,5 i ×0,5.
+- Wieże: Kryształowa = lód, Gromu = grom, Podmuch i Wiatraczek = wiatr, wieża ognia = ogień, Altana bez żywiołu.
+- Wiatr na ziemię: sam mnożnik nic nie da, bo Podmuch ma na 1. poziomie ok. 4 obrażeń na sekundę (Kryształowa 16), a Wiatraczek 0. Zamiast tego stwór ziemi trafiony wiatrem kruszy się: przez 3 s dostaje +30% od wszystkich wież.
+- Wieża ognia: misa z płomieniem **odrzucona** („zbyt oklepana”); nowe pomysły (`docs/narzedzia/lbd_szkice_ognia.js`, czekają na wybór): Słoneczna soczewka, Kaflowy piecyk, Lampiony, Smocze jajo. Wybrane: Deszczowa i Różana („super”), Moździerz odłożony. Kolory dobieramy sami, każda wieża ma być wyraźnie inna („mamy tyle kolorów, możemy bawić się wyglądem”). Role: Deszczowa (zmywa odporność i wzmacnia grom), Różana (kolce na drodze, zbierają się też w przerwie), Moździerz (wybuch w największą grupę, nie sięga blisko siebie).
+- Menu budowy: łuk mieści dziś 5 wież; 6 zmieści się w szerszym łuku, od 7 trzeba dwóch rzędów.

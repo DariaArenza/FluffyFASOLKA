@@ -1,6 +1,6 @@
 # Little Bean Defense – stan i spis ustaleń
 
-Osobna gra w folderze `td/`, otwierana z zakładki Beta Fasolki. Wersja: lbd-0.9.102 (gałąź, nie scalać, dopóki testerzy testują: cichszy wiatr z osobnym suwakiem, przesuwana karta wieży); w main lbd-0.9.100, z próbami „Złap wiatr!” (Wietrzna łąka) i „Stwory się uczą” (fale 21+).
+Osobna gra w folderze `td/`, otwierana z zakładki Beta Fasolki. Wersja: w main lbd-0.9.102; na gałęzi `claude/youthful-gauss-olruta` lbd-0.9.103 (dalsze łączenie, premie i obrażenia wież); z próbami „Złap wiatr!” (Wietrzna łąka) i „Stwory się uczą” (fale 21+).
 
 ## Kartoteki ustaleń
 | Plik | Temat |
@@ -15,6 +15,7 @@ Osobna gra w folderze `td/`, otwierana z zakładki Beta Fasolki. Wersja: lbd-0.9
 | `docs/td/dzwiek.md` | muzyka, dźwięki otoczenia, technika |
 | `docs/td/interfejs.md` | wygląd okienek, zasady tekstów, telefon, zapis |
 | `docs/td/swiat_i_historia.md` | krainy, fabuła, ekran krainy |
+| `docs/td/uwagi_testerow.md` | **uwagi testerów na bieżąco**, wnioski na przyszłe mapy, plan poprawek |
 | `docs/mapa/lbd.md` | który plik kodu co robi |
 
 **Jak je prowadzić (prośba użytkowniczki, 24.12.2026):** kartoteka mówi, jak jest **teraz**. Nowe ustalenie wpisz od razu we właściwe miejsce, a stare, nieaktualne zdanie usuń. Nie dopisuj dziennika na końcu; historia jest w gicie. Zapisuj też **powód** i to, co **odrzucono**, żeby nie dochodzić do tego samego od nowa. Jedna rzecz w jednym miejscu, w innych plikach tylko odnośnik. Liczby sprawdzaj w kodzie.

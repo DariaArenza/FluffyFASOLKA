@@ -173,6 +173,7 @@ function tdDynamic(f) {
   all.sort((a, b) => a.y - b.y);
   for (const o of all) o.draw();
   uczWieze(); // wieże, które stwory już znają (36)
+  prMapa(); // znaczki premii, po fali obrażenia (37)
   weSenne(); // „z z z” przy sennych kręgach (30g)
   weWelna(); // lecące kłębki kota i znak dotknięcia nad oplątaną wieżą (30h)
   tdDrawShots();
@@ -337,6 +338,7 @@ function drawTD() {
   kartDraw(); // wybór karty (34b)
   kartTwojeDraw();
   uczOknoDraw(); // „Stwory się uczą” (36)
+  prOknoDraw(); // „Obrażenia wież” (37)
   tdPauseDraw(); // okienko Menu (29d)
   tdRulesDraw(); // Poradnik nad wszystkim (28i)
   tdAlbumDraw(); // nowy stwór albo nowe odcinki drogi (29e)

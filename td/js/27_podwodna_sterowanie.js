@@ -110,7 +110,7 @@ function tdOpen(kind, x, y, ref, quiet) {
         info: { t: `Ulepsz: ${t.n}`, k: w.k, lv: w.lv, rk: (w.rk || 0) + 1, up: 1 },
         fn: () => tdRkBuy(w),
       });
-    // łączenie z sąsiednią wieżą (24e)
+    // łączenie z drugą wieżą (24e)
     if (mix.length) {
       const near = tdMergeNear(w),
         res = [...new Set(near.map((o) => `${TD_TOWERS[o.k].n} → ${TD_TOWERS[tdMixRes(w, o)].n}: ${tdMixShort(tdMixRes(w, o), tdLvN(w), m.sen, Math.max(w.rk || 0, o.rk || 0))}.`))];
@@ -124,10 +124,10 @@ function tdOpen(kind, x, y, ref, quiet) {
         act: 1,
         btn: "Połącz · " + TD_MERGE + "◆",
         info: {
-          t: "Połącz z sąsiednią",
+          t: "Połącz z drugą wieżą",
           x: near.length
             ? `Dwie wieże zamienią się w jedną nową, a drugi krąg będzie wolny. ${res.join(" ")}`
-            : `Obok stoi pasująca: ${TD_TOWERS[mix[0].k].n}. Obie muszą mieć ten sam poziom (ta ${tdLvN(w) + 1}, tamta ${tdLvN(mix[0]) + 1}).`,
+            : `Blisko stoi pasująca: ${TD_TOWERS[mix[0].k].n}. Obie muszą mieć ten sam poziom (ta ${tdLvN(w) + 1}, tamta ${tdLvN(mix[0]) + 1}).`,
         },
         fn: () => tdMergeStart(w),
       });
@@ -233,6 +233,7 @@ function tdKey(e) {
   if (TD_DRZW.open) return void (/^(Escape|KeyP|Enter|Space)$/.test(k) && (e.preventDefault(), tdDrzClose())); // Ulepszenia (33d)
   if (TD_RULES.open) return void (e.preventDefault(), tdRulesKey(k)); // Poradnik (28i)
   if (TD_UCZW.open) return void (/^(Escape|KeyP|Enter|Space)$/.test(k) && (e.preventDefault(), uczZamknij())); // 36
+  if (TD_OBRW.open) return void (/^(Escape|KeyP|Enter|Space)$/.test(k) && (e.preventDefault(), prZamknij())); // 37
   if (TD_ALBUM.open) return void (/^(Escape|KeyP|Enter|Space)$/.test(k) && (e.preventDefault(), tdAlbumClose())); // nowości (29e)
   if (TD.L && kartKey(k)) return void e.preventDefault(); // karty nagród (34b)
   if (TD_PAUSE.open && k !== "Escape" && k !== "KeyP") return; // Menu (29d)

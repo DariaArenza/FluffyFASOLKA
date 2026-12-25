@@ -165,7 +165,7 @@ function tdDrawEnd() {
         "Rada: pokonaj Porywacza najpierw – przyspiesza całą grupę.",
         "Rada: Ducha chmur bij, gdy opadnie jego mgła.",
         "Rada: parasol Parasolnika zużyje się najszybciej od wieży gromu.",
-        "Rada: dwie sąsiednie wieże na tym samym poziomie można połączyć.",
+        "Rada: dwie wieże na tym samym poziomie, które stoją dość blisko, można połączyć.",
         "Rada: dobieraj karty do wież, które już masz.",
         "Rada: obłok myszki rzucaj tam, gdzie stwory idą w tłoku i blisko wież.",
         "Rada: nie wzywaj fali przed czasem, gdy tracisz życia.",
