@@ -1,6 +1,6 @@
 # Little Bean Defense – wieże, ulepszenia, karty i obłok
 
-Stan na lbd-0.9.110. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Liczby każdej wieży są w `td/js/24c_niebo_wieze.js`, `24k_niebo_ogien.js`, `24l_niebo_woda.js`, `24m_niebo_ziemia.js`, `24n_niebo_lod.js`, `24o_niebo_powietrze.js`, `24p_niebo_grom.js`, `24e_niebo_laczenie.js`, `24q_niebo_laczenie2.js` i `24r_niebo_laczenie3.js`; tutaj zasady, wygląd i decyzje.
+Stan na lbd-0.9.111. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Liczby każdej wieży są w `td/js/24c_niebo_wieze.js`, `24k_niebo_ogien.js`, `24l_niebo_woda.js`, `24m_niebo_ziemia.js`, `24n_niebo_lod.js`, `24o_niebo_powietrze.js`, `24p_niebo_grom.js`, `24e_niebo_laczenie.js`, `24q_niebo_laczenie2.js` i `24r_niebo_laczenie3.js`; tutaj zasady, wygląd i decyzje.
 
 ## Wieże do budowania (pozostałe wieże: niżej, każdy żywioł osobno)
 | Wieża | Rola | Wygląd (zaakceptowany) | Poziom 4: jedna z dwóch dróg |
@@ -40,7 +40,7 @@ Stan na lbd-0.9.110. **Opis stanu, nie historia:** zmianę wpisz w miejsce stare
 | Składniki | Wynik | Co robi | 4. poziom |
 |---|---|---|---|
 | Śnieżna kula / Lodziarnia / Bałwanek + Podmuch | Śnieżna lawina `law` | śnieżka toczy się drogą naprzeciw stworom, po każdym trafionym rośnie i bije mocniej (do 8 razy) | toczy się dalej, szybciej rośnie |
-| Śnieżna kula / Lodziarnia / Bałwanek + Altana | Zimowa altana `zim` | wieże obok strzelają szybciej, a ich trafienia bolą o 10–20% bardziej i spowalniają; lekko rani cały krąg | dużo mocniejszy szron |
+| Śnieżna kula / Lodziarnia / Bałwanek + Altana | Zimowa altana `zim` | wieże obok strzelają szybciej, a ich trafienia bolą o 5–10% bardziej i spowalniają; lekko rani cały krąg | dużo mocniejszy szron |
 | Sterowiec / Dzwonki + Kryształowa | Gwiezdny balon `bal` | leci za najsilniejszym stworem po całej mapie i strzela kryształem; bossy ×1,4 | przebija pancerz |
 | Sterowiec / Dzwonki + Altana | Grająca karuzela `krz` | przyspiesza wieże obok, za każdego stwora w kręgu mocniej (do 10, boss za trzy, razem do 50%); muzyka lekko rani cały krąg | tłum rozpędza ją mocniej |
 | Magnes / Słoik / Cewki + Kryształowa | Kula plazmowa `plz` | trzyma 2–4 stwory na nitkach prądu; przez 4 s siła rośnie do ×2,5–3; omija pancerz | jedna nitka więcej |
@@ -57,6 +57,7 @@ Stan na lbd-0.9.110. **Opis stanu, nie historia:** zmianę wpisz w miejsce stare
 
 - **Lekkie obrażenia Zimowej altany i Karuzeli** nie były w szkicach. Same przyspieszające przegrywały z dwiema wieżami przed połączeniem (Karuzela 25% wygranych zamiast 67%), a połączenie ma się opłacać.
 - Zimowa altana i Karuzela nie sumują się z inną altaną, także przy „Razem raźniej” (pole `sama`). Altana z „Dalekim wzrokiem” dalej łączy się tylko z Kryształową.
+- **Osłabione w lbd-0.9.111** (zgoda użytkowniczki 25.12.2026): Gwiezdny balon −25% obrażeń (34/51/73/104), Zimowa altana: przyspieszenie 15–23% zamiast 20–30%, szron 5–10% zamiast 10–20%. Powód i odrzucone warianty: `balans.md`, „Osłabienie Balonu i Zimowej altany”.
 - Na mapie balon lata, a na kręgu zostaje przystań z gwiazdą (jak maszt Sterowca). Karuzela kręci się i świeci tym mocniej, im większy tłum.
 
 Na karcie wieży liliowy pasek mówi, czemu nie da się połączyć, i pokazuje obrazki pasujących wież: nic pasującego blisko, różne poziomy, brak ◆ albo wieża już połączona. Jeden obrazek na wynik, najwyżej pięć w rzędzie (Kryształowa ma siedem możliwości, więc dwa rzędy) (`tdMergeCzemu` 24e, `tdLaczPasek` 26d).
