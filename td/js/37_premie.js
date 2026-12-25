@@ -156,7 +156,7 @@ function prPasek(l, x, y, w) {
 // Przycisk pod „Karty” i „Uczą się”, tylko w przerwie (26g)
 function prBtn() {
   if (TD.mode !== "build" || !TD.wave || !TD.towers.length) return;
-  tdBtn(8, 50 + ((TD.karty || []).length || TD.inf ? 32 : 0) + (TD.inf ? 32 : 0), 104, 28, "Obrażenia", prOkno, { soft: 1, fs: 12, ico: "obr" });
+  tdBtn(8, 50 + ((TD.karty || []).length ? 32 : 0) + (uczNapis() ? 32 : 0), 104, 28, "Obrażenia", prOkno, { soft: 1, fs: 12, ico: "obr" });
 }
 UI_ICO.obr = () => {
   // trzy słupki

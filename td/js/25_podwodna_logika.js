@@ -142,6 +142,7 @@ function tdStart(levelIndex) {
   tdSfx("start");
   rapTd("start");
   tdMsg(seenTip ? L.name + " – postaw wieże i zacznij falę!" : "Dotknij kamiennego kręgu, aby postawić wieżę", 4);
+  TD.msg.wieza = 1; // znika po postawieniu wieży (tdBuild, 25b)
 }
 function tdToSelect() {
   TD_ALBUM.q = [];
@@ -211,8 +212,8 @@ function tdStartWave() {
   tdMsg(
     tip
       ? oblGotowa()
-        ? "Obłok gotowy! Dotknij myszki i wskaż, gdzie ma spaść"
-        : "Pokonane stwory ładują obłok myszki. Pasek jest pod nią"
+        ? "Obłok gotowy! Dotknij „Obłok” i wskaż, gdzie ma spaść"
+        : "Pokonane stwory ładują Twój obłok (prawy dolny róg)"
       : TD.wave === TD.L.waves
         ? "Ostatnia fala!"
         : th
@@ -333,6 +334,6 @@ function tdSim(dt) {
   TD.welna = [];
   for (const w of TD.towers) w.stun = w.wel = 0;
   tdGraSave(); // zapis trwającej gry (33e)
-  tdMsg(`Fala pokonana! +${zl} monet` + ", " + (enGot ? `+${enGot}◆` : `energia pełna (${TD_EN_MAX}◆)`) + (TD.routeB ? `. Następna: ${TD.L.fork.names[TD.sw]}` : ""), TD.routeB ? 4 : 2.6);
+  tdMsg(`Fala pokonana! +${zl} monet` + ", " + (enGot ? `+${enGot}◆` : `diamenty pełne (${TD_EN_MAX}◆)`) + (TD.routeB ? `. Następna: ${TD.L.fork.names[TD.sw]}` : ""), TD.routeB ? 4 : 2.6);
   tdSfx("clear");
 }

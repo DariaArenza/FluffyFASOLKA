@@ -186,7 +186,7 @@ function tdOpen(kind, x, y, ref, quiet) {
         t: "Sprzedaj wieżę",
         x:
           (back === w.spent ? `Postawiona w tej przerwie – odzyskasz wszystkie ${back} monet` : `Odzyskasz ${back} monet`) +
-          (backEn ? ` i ${backEn}◆.` : tdMaster(w) ? ". Energia ◆ nie wraca." : ".") +
+          (backEn ? ` i ${backEn}◆.` : tdMaster(w) ? ". Diamenty ◆ nie wracają." : ".") +
           (back === w.spent ? "" : " Krąg znów będzie wolny."),
       },
       fn: () => tdSell(w),
@@ -195,7 +195,7 @@ function tdOpen(kind, x, y, ref, quiet) {
     const [title, text, btn, okf, fn] = {
       swap: [
         "Kup diamenty za monety",
-        `Kup 1◆ za ${tdSwapCost()} monet. Każda kolejna wymiana w tej grze kosztuje o ${TD_SWAP_UP} więcej.` + (TD.en >= TD_EN_MAX ? ` Energia pełna (${TD_EN_MAX}◆).` : ""),
+        `Kup 1◆ za ${tdSwapCost()} monet. Każda kolejna wymiana w tej grze kosztuje o ${TD_SWAP_UP} więcej.` + (TD.en >= TD_EN_MAX ? ` Masz już komplet (${TD_EN_MAX}◆).` : ""),
         `Kup 1◆ · ${tdSwapCost()}`,
         () => TD.coins >= tdSwapCost() && TD.en < TD_EN_MAX,
         tdSwapEn,

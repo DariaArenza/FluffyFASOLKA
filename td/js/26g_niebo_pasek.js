@@ -232,7 +232,18 @@ function tdSpeedBtn(x, y, w, h) {
 function tdWaveBtn(x, y, w, h) {
   const build = TD.mode === "build" && (TD.inf || TD.wave < TD.L.waves),
     open = build && !!TD.prevOpen;
-  if (build) tdPreviewCalc();
+  const napis = tdFarMax() ? `Fala ${TD.wave}/${tdFarMax()}` : `Fala ${TD.wave} · ∞`;
+  let nw = 0,
+    bw = 0;
+  if (build) {
+    // tabliczka rośnie, gdy numer fali i plakietka nie mieszczą się obok siebie („Fala 99/100” z koroną)
+    tdPreviewCalc();
+    ctx.font = TDF(900, 11);
+    nw = ctx.measureText(TD.preview.n).width;
+    bw = Math.max(22, nw + (TD.preview.th ? 26 : 12));
+    ctx.font = TDF(900, 13);
+    w = Math.max(w, 48 + ctx.measureText(napis).width + 7 + bw + 7);
+  }
   tdBtn(x, y, w, h, "", build ? () => ((TD.menu = null), (TD.prevOpen = !open), tdSfx("ready")) : null, { violet: open });
   const c1 = open ? "#fff" : TDUI.title,
     c2 = open ? "#EFE6FF" : TDUI.sub;
@@ -242,7 +253,7 @@ function tdWaveBtn(x, y, w, h) {
   ctx.textAlign = "left";
   ctx.fillStyle = c1;
   ctx.font = TDF(900, 13);
-  ctx.fillText(tdFarMax() ? `Fala ${TD.wave}/${tdFarMax()}` : `Fala ${TD.wave} · ∞`, x + 48, y + 16);
+  ctx.fillText(napis, x + 48, y + 16);
   ctx.fillStyle = c2;
   ctx.font = TDF(700, 10);
   ctx.fillText(build ? "kto nadchodzi?" : TD.mode === "wave" ? `wrogów: ${TD.enemies.length + TD.queue.length}` : "koniec", x + 48, y + 28.5);
@@ -251,9 +262,7 @@ function tdWaveBtn(x, y, w, h) {
   const th = TD.preview.th,
     boss = TD.preview.list.some(([t]) => TD_EN[t].boss);
   ctx.font = TDF(900, 11);
-  const nw = ctx.measureText(TD.preview.n).width,
-    bw = Math.max(22, nw + (th ? 26 : 12)),
-    bx = x + w - bw - 7,
+  const bx = x + w - bw - 7,
     by = y + 13.5;
   ctx.fillStyle = th ? "#E0567C" : TDUI.acc;
   rr(bx, y + 5, bw, 17, 8.5);

@@ -187,7 +187,7 @@ function zyPasekTxt(k, w) {
     m = w ? Math.sign(zz.reduce((s, z) => s + zyMocL(zyWM(w), z), 0)) : zyOcena(k, zz);
   if (!m) return null;
   const wia = k === "wia",
-    s = m > 0 ? (wia ? "kruszy stwory" : `bije ×${tdNum(ZYS.mocno)}`) : wia ? "spowalnia o połowę słabiej" : `bije ×${tdNum(ZYS.slabo)}`;
+    s = m > 0 ? (wia ? "kruszy stwory" : `bije ×${tdNum(ZYS.mocno)}`) : wia ? "spowalnia ×0,5" : `bije ×${tdNum(ZYS.slabo)}`;
   return [`Na falę ${kto}: ${s}`, m];
 }
 function zyPasek(p, x, y, w) {

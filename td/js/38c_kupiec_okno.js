@@ -167,6 +167,14 @@ function kupKey(k) {
   kupZamknij();
 }
 // ---------- pasek ----------
+// Czy cały kram jest na ekranie (mapa bywa przesunięta)
+function kupWidac() {
+  const f = tdTf(),
+    [x, y] = kupMiejsce(),
+    sx = f.mx + x * f.sc,
+    sy = f.my + y * f.sc;
+  return sx > 30 && sx < VW - 30 && sy > 40 && sy < VH - 60;
+}
 // Wysokość dymka z komunikatem (26g) i zapowiedzi żywiołu (28za): pod kramem, gdy inaczej by go zasłonił
 function kupDymekY() {
   if (!TD.L || !TD.kupL) return 52;
@@ -192,7 +200,7 @@ UI_ICO.kram = () => {
 // Pod innymi przyciskami z lewej (26g): „Kupiec” w przerwie i znaczki tego, co działa, z liczbą fal
 function kupPasek() {
   if (!TD.inf || (TD.mode !== "build" && TD.mode !== "wave")) return;
-  let y = TD.mode === "build" && TD.towers.length ? 146 : 114;
+  let y = 50 + ((TD.karty || []).length ? 32 : 0) + (uczNapis() ? 32 : 0) + (TD.mode === "build" && TD.towers.length ? 32 : 0);
   if (kupWizyta() && !kupKupione()) {
     tdBtn(8, y, 104, 28, "Kupiec", () => (tdCamTo(...kupMiejsce()), kupOtworz()), { on: 1, fs: 12, ico: "kram" });
     y += 34;

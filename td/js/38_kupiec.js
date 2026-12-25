@@ -170,7 +170,7 @@ function kupTick(dt) {
       try {
         if (TD_TIPS && !localStorage.getItem("lbd_kup")) return kupPoznaj();
       } catch (err) {}
-      tdMsg("Przyleciał wędrowny kupiec! Dotknij kramu", 3);
+      tdMsg("Przyleciał wędrowny kupiec! " + (kupWidac() ? "Dotknij kramu" : "Dotknij „Kupiec” po lewej"), 3);
     }
   } else if (TD.kupL) {
     if (!TD.kupL.od) ((TD.kupL = { t: 0, od: 1 }), tdSfx("kupo"));
