@@ -236,66 +236,75 @@ function zyBaner() {
   ctx.restore();
   TDui.push({ x, y, w, h: 44, fn: zyOkno });
 }
-// Tabela „kto na co jest wrażliwy”: okienko „Żywioły” (w encyklopedii jest zyTabelaStw)
-function zyTabela(x, y, w) {
-  // wieże żywiołów zz: znaczek żywiołu i obrazki obok siebie; przy dwóch żywiołach (osiem wież) zamiast obrazków nazwa, bo obrazki by się nakładały
-  const teraz = zyFala(TD.L || TD_LEVELS[0], TD.L ? zyNr() : 1),
-    kol = (zz, cx, cy, m, sz) => {
-      const L = zz.map(zyLista),
-        n = L.reduce((s, l) => s + l.length, 0),
-        krok = Math.min(30, (sz - 16 - 17 * zz.length) / n);
-      let px = cx;
-      zz.forEach((z, j) => {
-        zyIko(z, px + 5, cy, 4.8);
-        if (n > 5) {
-          const s = ZY[z].N;
-          tdDataText(s, px + 13, cy + 4, TDF(800, zz.length > 2 ? 10 : 11.5), TDUI.title); // trzy żywioły (ziemia) mniejszą czcionką
-          px += 13 + ctx.measureText(s).width + (zz.length > 2 ? 5 : 8);
-          return;
-        }
-        px += 13 + krok / 2;
-        L[j].forEach((k) => {
-          ctx.save();
-          ctx.translate(px, cy + 3);
-          ctx.scale(0.4, 0.4);
-          tdTower({ k, x: 0, y: 14, lv: 0, anim: 0, cd: 1, stun: 0 });
-          ctx.restore();
-          px += krok;
-        });
-        px += 4 - krok / 2;
+// Okienko „Żywioły” ma dwa widoki: „ta fala” (zyTaFala) i „wszystkie” (zyTabela). Wszędzie ten sam układ: znaczek z nazwą żywiołu, bez obrazków wież
+// Żywioły wież zz ze znaczkiem i nazwą; dwa – jeden pod drugim, trzeci obok (wys – odstęp wierszy, 0 – wszystko w jednym rzędzie)
+function zyNazwy(zz, x, cy, wys, c) {
+  let px = x;
+  zz.forEach((z, i) => {
+    const kx = wys ? x + (i > 1 ? 66 : 0) : px,
+      ky = wys && zz.length > 1 ? cy + wys * ((i % 2) - 0.5) : cy;
+    zyIko(z, kx + 7, ky, 5);
+    tdDataText(ZY[z].N, kx + 18, ky + 4, TDF(800, 11.5), c);
+    px += 28 + ctx.measureText(ZY[z].N).width;
+  });
+}
+function zyNaglowki(xn, xm, xs, y, l) {
+  tdDataText(l, xn, y, TDF(800, 11), TDUI.sub);
+  tdDataText("Biją je mocno", xm, y, TDF(800, 11), "#1F7A4B");
+  tdDataText("Biją je słabo", xs, y, TDF(800, 11), "#B83468");
+}
+// Tylko najbliższa fala: u góry gotowa odpowiedź, niżej stwory fali. L – główne żywioły fali (0–3)
+const ZY_WIE = 50; // wysokość wiersza
+function zyTaFala(L, x, y, w) {
+  const naj = zyNajlepsze(zyTeraz()),
+    t = naj.length ? `Na falę ${zyNr()} najlepsze są wieże:` : `Na falę ${zyNr()}: miej wieże różnych żywiołów`;
+  ctx.fillStyle = "#DDF4E6";
+  rr(x + 14, y + 42, w - 28, 40, 12);
+  ctx.fill();
+  tdDataText(t, x + 28, y + 67, TDF(900, 13.5), "#1F7A4B");
+  let px = x + 40 + ctx.measureText(t).width;
+  naj.forEach((z) => {
+    zyIko(z, px + 9, y + 62, 7.5);
+    tdDataText(ZY[z].N, px + 25, y + 67, TDF(900, 14.5), TDUI.title);
+    px += 40 + ctx.measureText(ZY[z].N).width;
+  });
+  if (!L.length) return;
+  const xm = x + 240,
+    xs = x + 346,
+    typy = [...new Set(tdWave(TD.L, zyNr() - 1).map((q) => q[0]))];
+  zyNaglowki(x + 24, xm, xs, y + 99, "Stwory w tej fali");
+  L.forEach((z, i) => {
+    const by = y + 105 + (ZY_WIE + 5) * i,
+      cy = by + ZY_WIE / 2;
+    ctx.fillStyle = ZY[z].cl;
+    rr(x + 14, by, w - 28, ZY_WIE, 12);
+    ctx.fill();
+    typy
+      .filter((t) => zyWFali(t, zyNr()) === z)
+      .slice(0, 3)
+      .forEach((t, j) => {
+        const b = TD_EN[t].boss;
+        tdFoeIcon(t, x + 36 + 33 * j, cy + (b ? 6 : { par: 7, bal: 4 }[tdRodz(t)] || 3), b ? 0.45 : tdFarFoe(t) ? 0.72 : t === "par" ? 0.8 : 0.92);
       });
-      if (n < 3) {
-        // mało wież: zmieszczą się nazwy
-        tdDataText(
-          L.flat()
-            .map((k) => TD_TOWERS[k].n)
-            .join(", "),
-          px + 12,
-          cy + 3.5,
-          TDF(800, 9.5),
-          TDUI.text,
-          "left",
-          cx + sz - px - 12,
-        );
-      }
-      if (zz.length < 3) zyStrzalka(m, px + 3, cy, 4.6);
-    };
-  tdDataText("Stwory", x + 22, y + 52, TDF(800, 11), TDUI.sub);
-  tdDataText(`Najmocniej (×${tdNum(ZYS.mocno)})`, x + 128, y + 52, TDF(800, 11), "#1F7A4B");
-  tdDataText(`Najsłabiej (×${tdNum(ZYS.slabo)})`, x + 334, y + 52, TDF(800, 11), "#B83468");
+    zyIko(z, x + 138, cy, 7);
+    tdDataText(ZY[z].N, x + 153, cy + 4.5, TDF(900, 13), TDUI.title);
+    zyNazwy(ZY[z].slab, xm, cy, 21, "#1F7A4B");
+    zyNazwy(ZY[z].odp, xs, cy, 21, "#B83468");
+  });
+}
+// Wszystkie żywioły (w encyklopedii jest zyTabelaStw)
+function zyTabela(x, y, w) {
+  zyNaglowki(x + 24, x + 130, x + 292, y + 54, "Stwory");
   ZY_ST.forEach((z, i) => {
-    const by = y + 57 + 37 * i;
+    const by = y + 60 + 38 * i;
     ctx.fillStyle = ZY[z].cl;
     rr(x + 14, by, w - 28, 34, 11);
     ctx.fill();
-    if (teraz.includes(z)) ((ctx.strokeStyle = "#F7B84A"), (ctx.lineWidth = 2.5), rr(x + 14, by, w - 28, 34, 11), ctx.stroke());
-    zyIko(z, x + 34, by + 17, 8);
-    tdDataText(ZY[z].N, x + 52, by + (teraz.includes(z) ? 16 : 21), TDF(900, 13), TDUI.title);
-    if (teraz.includes(z)) tdDataText(TD.mode === "wave" ? "w tej fali" : "następna fala", x + 52, by + 28, TDF(700, 10), TDUI.sub);
-    kol(ZY[z].slab, x + 128, by + 17, 1, 198);
-    kol(ZY[z].odp, x + 334, by + 17, -1, w - 352);
+    zyIko(z, x + 34, by + 17, 7.5);
+    tdDataText(ZY[z].N, x + 50, by + 21.5, TDF(900, 13), TDUI.title);
+    zyNazwy(ZY[z].slab, x + 130, by + 17, 0, "#1F7A4B");
+    zyNazwy(ZY[z].odp, x + 292, by + 17, 0, "#B83468");
   });
-  tdDataText("Połączona wieża ma oba żywioły i liczy się lepszy. Altana nie ma żywiołu.", x + w / 2, y + 252, TDF(600, 10.5), TDUI.sub, "center", w - 36);
 }
 // Encyklopedia: przy każdym żywiole wszystkie jego stwory (niepoznane jako cienie) oraz mocne i słabe wieże („Co i jak?” → Stwory → „Na co wrażliwe”)
 function zyTabelaStw(x, y, w) {
@@ -362,16 +371,21 @@ function zyOknoDraw() {
   if (!TD_ZYW.open) return;
   if (!TD.L) return void (TD_ZYW.open = false);
   TDui = [];
-  const w = Math.min(VW - 24, 500),
-    h = 322,
+  const L = zyGlowne(zyTeraz()),
+    all = TD_ZYW.all,
+    tr = all ? 252 : L.length ? 103 + (ZY_WIE + 5) * L.length : 86, // gdzie kończy się treść
+    w = Math.min(VW - 24, 500),
+    h = tr + 58,
     x = (VW - w) / 2,
     y = (VH - h) / 2 + 8;
   ctx.fillStyle = "rgba(46,42,85,.45)";
   ctx.fillRect(0, 0, VW, VH);
   TDui.push({ x: 0, y: 0, w: VW, h: VH, fn: zyZamknij }, { x, y, w, h, fn: null });
   uiWindow(x, y, w, h, "Żywioły", "", zyZamknij);
-  zyTabela(x, y, w);
-  tdRada("miej wieże kilku żywiołów. Przy budowie zielona strzałka pokazuje dobrą wieżę.", x + 14, y + h - 58, w - 28);
+  if (all) zyTabela(x, y, w);
+  else zyTaFala(L, x, y, w);
+  tdDataText("Ten sam znaczek ma przycisk wieży, gdy budujesz.", x + 24, y + tr + 30, TDF(700, 11), TDUI.text, "left", w - 200);
+  tdBtn(x + w - 164, y + tr + 10, 150, 32, all ? "Tylko ta fala" : "Wszystkie żywioły", () => ((TD_ZYW.all = !all), tdSfx("tap")), { fs: 12 });
 }
 
 // ---------- Piecyk ----------

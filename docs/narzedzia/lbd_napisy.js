@@ -115,11 +115,12 @@ function wStronie() {
     }
     // okienka w grze
     await p.evaluate(() => { gra(0, 44, 1); const K = tdDataTow(); tdPads().forEach((q, i) => { tdBuild(q.x, q.y, "kry"); const w = TD.towers[TD.towers.length - 1]; if (w) { w.k = K[(i * 5) % K.length]; w.lv = 3; w.obrF = 123456 * (i + 1); w.obrW = 9876543 * (i + 1); w.pomF = 9999; w.pomW = 99999; } }); TD.karty = Object.keys(TD_KART).filter((k) => TD_KART[k][0] !== "n"); TD.kartN = 99; TD.ucz = "roz"; tdAuras(); });
-    for (const [n, k] of Object.entries({ hud: "", menu: "tdPauseOpen()", ustawienia: "tdPauseOpen();TD_PAUSE.ust=true", obrazenia: "TD_OBRW.open=true", obrazeniaCale: "TD_OBRW.open=true;TD_OBRW.cala=true", ucza: "TD_UCZW.open=true", zywioly: "zyOkno()", kupiec: "kupOtworz()", kupiecNowy: "KUP_O.open='nowy'" })) await spr(n, "zamknij();" + k);
+    for (const [n, k] of Object.entries({ hud: "", menu: "tdPauseOpen()", ustawienia: "tdPauseOpen();TD_PAUSE.ust=true", obrazenia: "TD_OBRW.open=true", obrazeniaCale: "TD_OBRW.open=true;TD_OBRW.cala=true", ucza: "TD_UCZW.open=true", zywioly: "zyOkno()", zywiolyWszystkie: "zyOkno();TD_ZYW.all=true", kupiec: "kupOtworz()", kupiecNowy: "KUP_O.open='nowy'" })) await spr(n, "zamknij();" + k);
     for (let i = 0; i < L.kart.length; i++) await spr("Twoje karty " + i, "zamknij();TD_KARW.open=true;TD_KARW.sel=a", i);
     for (let i = 0; i < 25; i++) await spr("wybór karty", "zamknij();TD.karty=[];TD.kartN=0;TD.kartS=a*977+1;TD_KARW.t=9;TD_KARW.n=-1", i);
     for (let w = 20; w < 100; w += 5) await spr("kram f" + w, "zamknij();TD.kartN=99;TD.wave=a;TD.kup=null;kupOtworz()", w);
     for (let w = 0; w < 100; w += 1) await spr("zapowiedź żywiołów f" + w, "zamknij();TD.kup=null;TD.kartN=99;TD.wave=a;TD.inf=a>19;TD.mode='build';TD.zyB=4;TD.msg=null", w);
+    for (let w = 0; w < 100; w += 1) await spr("okienko Żywioły f" + w, "zamknij();TD.kup=null;TD.kartN=99;TD.wave=a;TD.inf=a>19;TD.mode='build';TD.msg=null;zyOkno()", w);
     for (const [n, k] of Object.entries({ wygrana: "gra(0,20);tdEnd(true)", przegrana: "gra(1,9);tdEnd(false)", przegrana100: "gra(2,57,1);tdEnd(false)", setna: "gra(3,100,1);TD.mode='wave';tdFarWin()" })) await spr(n, k + ";for(let i=0;i<30;i++){T+=.1;if(TD.res)TD.res.t+=.1}");
     // losowe klikanie: łapie stany, których nie ma wyżej
     for (const lv of [0, 1, 2, 3]) for (const [f, inf] of [[0, 0], [18, 0], [40, 1]]) {

@@ -206,7 +206,7 @@ function zyTick(dt) {
 }
 
 // ---------- zapowiedź ----------
-const TD_ZYW = { open: false };
+const TD_ZYW = { open: false, all: false }; // all – widok „Wszystkie żywioły”
 // Najmocniejsze i najsłabsze żywioły wież na żywioł stwora z
 const zyLista = (m) => TD_TORD.filter((k) => ZY_W[k] === m);
 // Wieże żywiołu m słowami: jedna albo dwie z nazwy, cztery – „wieże wody”
@@ -227,6 +227,7 @@ function zyZapowiedz(dt) {
 }
 function zyOkno() {
   TD_ZYW.open = true;
+  TD_ZYW.all = false;
   TD.menu = TD.merge = null;
   try {
     localStorage.setItem("lbd_zyw", "1");
