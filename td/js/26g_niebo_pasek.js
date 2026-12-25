@@ -124,7 +124,6 @@ function tdHUD() {
     ctx.fillRect(B.plus - 1.4, my - 5, 2.8, 10);
     TDui.push({ x: B.en - 14, y: 4, w: B.x + B.w - B.en + 16, h: 42, fn: () => (TD.menu && TD.menu.kind === "swap" ? (TD.menu = null) : tdOpen("swap", 0, 0, null)) });
   }
-  tdSwapTip(); // „Diamenty kupisz za monety”
   tdMenuBtn(); // „Menu”: dźwięk, zasady, dane, wyjście (29d)
   // --- pasek zdrowia bossa (Burzowy wieloryb), w wolnym miejscu między licznikami a „Menu” ---
   const boss = TD.enemies.find((e) => TD_EN[e.t].boss && e.hp > 0);
@@ -166,10 +165,13 @@ function tdHUD() {
   tdWaveBtn(8, y, 158, h);
   tdSpeedBtn(VW - 184, y, 58, h);
   tdWezwijBtn(y, h); // następna fala przed czasem (34)
-  uczBtn(); // „Znają: …” (36)
-  kartBtn(); // „Karty: 3” (34b)
+  // rząd przycisków pod licznikami: każdy dopisuje się na końcu
+  UI_RZAD.x = 8;
+  kartBtn(); // „Karty” (34b)
+  uczBtn(); // „Znają” (36)
   prBtn(); // „Obrażenia” (37)
   kupPasek(); // „Kupiec” i znaczki jego towarów (38c)
+  tdSwapTip(); // „Diamenty kupisz za monety”
   const bx = VW - 118;
   if (TD.mode === "build") {
     const auto = tdAutoOn(),
@@ -193,6 +195,50 @@ function tdHUD() {
     ctx.globalAlpha = 1;
   }
 }
+// Rząd małych przycisków pod licznikami, żeby kolumna nie zasłaniała mapy: x – gdzie stanie następny
+const UI_RZAD = { x: 8, y: 50 };
+// Do 20. fali przycisk ma napis, potem jest ich więcej i zostaje okrągła ikona; lb – liczba w kółeczku, k – wieża zamiast ikony
+function uiRzadBtn(ico, napis, fn, lb, k) {
+  const R = UI_RZAD;
+  if (!TD.inf) {
+    const s = napis + (lb ? ": " + lb : "");
+    ctx.font = TDF(800, 12);
+    const w = ctx.measureText(s).width + 42;
+    tdBtn(R.x, R.y, w, 28, s, fn, { soft: 1, fs: 12, ico });
+    R.x += w + 6;
+    return;
+  }
+  const cx = R.x + 16,
+    cy = R.y + 15;
+  uiRzadKolo(cx, cy, UI.soft);
+  if (k) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(0.4, 0.4);
+    tdTower({ k, x: 0, y: 16, lv: 0, anim: 0, cd: 1, stun: 0 });
+    ctx.restore();
+    uiRzadLb(cx, cy, "", TDUI.violet);
+    uiIco(ico, cx + 11, cy + 9.5, 0.55, "#fff");
+  } else {
+    uiIco(ico, cx, cy, 1, TDUI.text);
+    if (lb) uiRzadLb(cx, cy, lb, TDUI.violet);
+  }
+  TDui.push({ x: cx - 19, y: cy - 18, w: 38, h: 38, fn });
+  R.x += 38;
+}
+function uiRzadKolo(cx, cy, tlo) {
+  ctx.fillStyle = UI.drop;
+  circ(cx, cy + 3, 15.5);
+  ctx.fillStyle = "#FFFDF8";
+  circ(cx, cy, 15.5);
+  ctx.fillStyle = tlo;
+  circ(cx, cy, 13);
+}
+function uiRzadLb(cx, cy, s, c) {
+  ctx.fillStyle = c;
+  circ(cx + 11, cy + 9.5, 7);
+  if (s) tdDataText(s, cx + 11, cy + 13.3, TDF(900, 10.5), "#FFFFFF", "center");
+}
 // Dwa wiersze na przycisku z medalionem po prawej
 function uiDwa(a, b, x, y, w, c1, c2) {
   const tx = x + (w - 50) / 2 + 1;
@@ -204,12 +250,15 @@ function uiDwa(a, b, x, y, w, c1, c2) {
   ctx.font = TDF(700, 10.5);
   ctx.fillText(b, tx, y + 28.5, w - 58);
 }
+// Napis zaczynający się w x schodzi pod rząd przycisków, gdy by na niego wchodził
+const uiPodRzad = (x, y) => (TD.L && y < 88 && x < UI_RZAD.x + 2 && UI_RZAD.x > 8 ? 88 : y);
 // Dymek z komunikatem u góry ekranu (y – inne miejsce)
 function uiDymek(s, y) {
   y = y || 52;
   ctx.font = TDF(800, 13);
   const w = Math.min(VW - 24, ctx.measureText(s).width + 40),
     x = (VW - w) / 2;
+  y = uiPodRzad(x, y);
   uiSlab(x, y, w, 31, 15.5, { line: 0 });
   uiStitch(x + 4, y + 4, w - 8, 23, 11.5, "#D2C4EE");
   ctx.fillStyle = TDUI.title;

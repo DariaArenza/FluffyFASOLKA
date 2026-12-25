@@ -90,7 +90,7 @@ function tdBuild(x, y, k) {
   if (!tdPay(cost, 0)) return;
   if (gratis) TD.gratis = (TD.gratis || "") + k;
   TD.towers.push({ k, x, y, lv: 0, rk: 0, cd: 0.2, stun: 0, aim: -1.57, anim: 0, spent: cost, fresh: cost, gr: gratis ? TD.wave + 1 : 0 });
-  if (TD.msg && TD.msg.wieza) TD.msg = null;
+  if (TD.msg && TD.msg.wieza) TD.drogaPo ? tdMsg("Świetnie! Dostaw drugą wieżę i dotknij „Fala 1”", 6) : (TD.msg = null);
   tdFx(x, y - 6, TDC.stoneL, 8);
   tdSfx("build");
   tdSfx({ kry: "kr", grom: "st" }[k] || k); // wieża przedstawia się swoim odgłosem

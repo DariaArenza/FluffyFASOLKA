@@ -109,17 +109,12 @@ function uczZnak(e, x, y, r) {
 function uczWieze() {
   if (TD.ucz && TD.inf) for (const w of TD.towers) if (w.k === TD.ucz) uczTarcza(w.x + 19 * tdTopK(), w.y + 1, 1);
 }
-// Napis na tabliczce; pusty, gdy stwory jeszcze nikogo nie znają
-function uczNapis() {
-  if (!TD.inf || (TD.mode !== "build" && TD.mode !== "wave")) return "";
-  const top = uczLista()[0];
-  return TD.ucz ? `Znają: ${TD_TOWERS[TD.ucz].n}` : top ? `Uczą się: ${TD_TOWERS[top[0]].n}` : "";
-}
+// Przycisk w rzędzie pod licznikami (26g): wieża, którą stwory znają albo której się uczą
 function uczBtn() {
-  const s = uczNapis();
-  if (!s) return;
-  ctx.font = TDF(900, 12);
-  tdBtn(8, (TD.karty || []).length ? 82 : 50, ctx.measureText(s).width + 42, 28, s, uczOkno, { soft: 1, fs: 12, ico: "nauka" });
+  if (!TD.inf || (TD.mode !== "build" && TD.mode !== "wave")) return;
+  const top = uczLista()[0],
+    k = TD.ucz || (top && top[0]);
+  if (k) uiRzadBtn("nauka", "Znają", uczOkno, 0, k);
 }
 UI_ICO.nauka = () => {
   // otwarta książka

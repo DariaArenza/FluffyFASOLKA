@@ -119,7 +119,7 @@ function tdFitLine(text, maxW, fs, min, weight) {
 function tdPanelPos(m, w, h) {
   const top = 48,
     bot = VH - 50,
-    clampY = (y) => Math.max(top, Math.min(bot - h, y));
+    clampY = (y) => (h > bot - top ? Math.max(4, Math.min(top, VH - 8 - h)) : Math.max(top, Math.min(bot - h, y))); // za wysoka na środek: sięga na dolny pasek
   if (m.kind === "swap") return [UI_BAR.en - 14, top + 2]; // wymiana ◆: pod licznikiem energii
   if (m.kolo) {
     // obok pierścieni, po stronie, gdzie jest więcej miejsca
@@ -189,7 +189,9 @@ function tdInfoPanel(m, opt) {
   const info = opt ? opt.info : m.info,
     tower = info.k !== undefined,
     act = opt && opt.act,
-    w = tower && m.more && VW > 740 ? (info.rk || info.lv > 0 ? 330 : 256) : 206,
+    kaf = (!tower && info.lacz && info.lacz.length && info.lacz) || null, // kafelki „Połącz”
+    kafN = kaf ? (kaf.length > 4 ? 3 : 2) : 0, // ile w rzędzie
+    w = kaf ? 22 + 104 * kafN - 4 : tower && m.more && VW > 740 ? (info.rk || info.lv > 0 ? 330 : 256) : 206,
     pad = 11,
     cw = w - 2 * pad;
   // --- układ treści (najpierw liczymy wysokość) ---
@@ -211,22 +213,46 @@ function tdInfoPanel(m, opt) {
   if (tower && TD.inf && TD.ucz === info.k) body.push(...tdWrap(`Stwory ją znają: mroczne i nowe dostają o ${tdPct(uczTeraz())} mniej obrażeń.`, cw).map((l) => ({ l }))); // 36
   ctx.font = TDF(600, 10.5);
   if (tower && !m.more && !info.up) {
-    if (prem.length < 4) body.push(...tdWrap(tdShort(info.k), cw).map((l) => ({ l }))); // przy wielu premiach opis ustępuje im miejsca
+    if (prem.length < 4) body.push(...tdWrap(tdShort(info.k), cw).map((l) => ({ l, op: 1 }))); // przy wielu premiach opis ustępuje im miejsca
     const M = tdMoceDo(info.k, Math.min(3, info.lv) + 1 + (info.rk || 0)); // nazwy zdobytych mocy (24g)
-    if (M.length) body.push(...tdWrap("Moce: " + M.map((q) => q[2]).join(", "), cw).map((l, j) => ({ l, gap: j === 0 })));
+    if (M.length) body.push(...tdWrap("Moce: " + M.map((q) => q[2]).join(", "), cw).map((l, j) => ({ l, op: 1, gap: j === 0 })));
   }
   if (!tower || m.more) (tower ? tdTowerFull(info.k, info.lv, m.sen, info.rk) : [info.x]).forEach((p, i) => body.push(...tdWrap(p, cw).map((l, j) => ({ l, gap: i > 0 && j === 0 }))));
+  const kafS = kaf ? Math.min(m.kaf || 0, kaf.length - 1) : 0;
+  if (kaf) tdWrap(`${TD_TOWERS[kaf[kafS].na].n}: ${kaf[kafS].s}`, cw).forEach((l, j) => body.push({ l, gap: j === 0, moc: 1 }));
+  // stojąca wieża, nic nie wybrane: ulepszenie od razu na karcie; przy dwóch drogach 4. poziomu dwa przyciski do podglądu
+  let ulep = wz ? m.opts.filter((o) => o.id === "up") : [];
   const skill = tower && !m.more ? tdNextSkill(info.k, info.lv, info.up, info.rk) : "";
   ctx.font = TDF(700, 9.5);
   const senT = m.sen && (tower || !act) ? tdSenTxt(info.k) : "", // senny krąg (mapa 3): granatowy pasek „z z z”
     senL = senT ? tdWrap(senT, cw - 38) : [],
     senH = senT ? senL.length * 12 + 10 : 0;
   const skillL = skill ? tdWrap("⭐ " + skill, cw - 12) : [],
-    bodyH = body.length ? body.length * 13 + body.filter((b) => b.gap).length * 4 + 4 : 0,
+    bodyM = () => (body.length ? body.length * 13 + body.filter((b) => b.gap).length * 4 + 4 : 0),
     lvH = tower ? 20 : 0, // rząd z poziomem
-    zyP = tower && !info.up ? zyPasekTxt(info.k, m.kind === "tower" ? m.ref : null) : null, // „Na falę ognia: bije ×1,5” (28za)
-    h0 = 24 + lvH + (zyP ? 21 : 0) + rows.length * 34 + bodyH + (skill ? skillL.length * 12 + 10 : 0) + senH + prPasekH(prem) + (act ? 36 : 0) + 7,
-    lacz = tower && !m.more && !info.up && !act && m.kind === "tower" ? tdMergeCzemu(m.ref) : null, // czemu nie da się połączyć (24e)
+    zyP = tower && !info.up ? zyPasekTxt(info.k, m.kind === "tower" ? m.ref : null) : null; // „Na falę ognia: bije ×1,5” (28za)
+  let bodyH = bodyM();
+  const lacz = tower && !m.more && !info.up && !act && m.kind === "tower" ? tdMergeCzemu(m.ref) : null, // czemu nie da się połączyć (24e)
+    maxH = VH - 12 - (lacz ? 38 : 0);
+  const h0M = () =>
+    24 +
+    lvH +
+    (zyP ? 21 : 0) +
+    rows.length * 34 +
+    bodyH +
+    (skill ? skillL.length * 12 + 10 : 0) +
+    senH +
+    prPasekH(prem) +
+    (act || ulep.length ? 36 : 0) +
+    (kaf ? KAF_H * Math.ceil(kaf.length / kafN) + 3 : 0) +
+    7;
+  // karta wyższa niż ekran: najpierw znika opis i nazwy mocy (są pod „i”), potem przycisk ulepszenia (jest przy kręgu)
+  if (h0M() > maxH && !m.more) {
+    body.splice(0, body.length, ...body.filter((b) => !b.op));
+    bodyH = bodyM();
+  }
+  if (h0M() > maxH) ulep = [];
+  const h0 = h0M(),
     laczO = !!lacz && lacz.l.length > 0 && h0 + laczM(lacz.l.length) <= VH - (lacz.l.length > 5 ? 24 : 60), // obrazki pasujących wież, gdy jest miejsce
     laczH = lacz ? (laczO ? laczM(lacz.l.length) : 38) : 0,
     h = h0 + laczH,
@@ -304,9 +330,14 @@ function tdInfoPanel(m, opt) {
   ctx.textAlign = "left";
   ctx.fillStyle = TDUI.sub;
   ctx.font = TDF(600, 10.5);
+  if (kaf) (tdKafle(kaf, kafS, kafN, x0, cy + 2, (i) => ((m.kaf = i), tdSfx("tap"))), (cy += KAF_H * Math.ceil(kaf.length / kafN) + 3));
+  ctx.textAlign = "left";
+  ctx.fillStyle = TDUI.sub;
+  ctx.font = TDF(600, 10.5);
   let ly = cy + 9;
   for (const b of body) {
     if (b.gap) ly += 4;
+    if (b.moc) ((ctx.fillStyle = TDUI.title), (ctx.font = TDF(800, 10.5)));
     ctx.fillText(b.l, x0, ly);
     ly += 13;
   }
@@ -339,6 +370,49 @@ function tdInfoPanel(m, opt) {
     const fs = ctx.measureText(opt.btn).width > cw - 14 ? 10.5 : 12;
     tdBtn(x0, y + h - 39, cw, 30, opt.btn, () => ((m.pick = m.opts.indexOf(opt)), tdDoPick()), opt.ok ? { primary: 1, fs } : { off: 1, fs });
   }
+  ulep.forEach((o, i) => {
+    const jeden = ulep.length === 1,
+      bw = (cw - 6 * (ulep.length - 1)) / ulep.length,
+      n = m.opts.indexOf(o);
+    tdBtn(
+      x0 + (bw + 6) * i,
+      y + h - 39,
+      bw,
+      30,
+      jeden ? o.btn : o.ico + " " + TD_TOWERS[info.k].way[i],
+      () => ((m.pick = n), jeden ? tdDoPick() : tdSfx("tap")),
+      o.ok || !jeden ? { primary: 1, fs: jeden ? 12 : 10.5 } : { off: 1, fs: 12 },
+    );
+  });
+}
+// Kafelki „Połącz”: z czym → co powstanie; wybrany (s) ma złotą obwódkę, a jego liczby są pod spodem. n – ile w rzędzie
+const KAF_H = 54;
+function tdKafle(l, s, n, x, y, fn) {
+  l.forEach((q, i) => {
+    const kx = x + 104 * (i % n),
+      ky = y + KAF_H * Math.floor(i / n);
+    ctx.fillStyle = i === s ? "#FFF1C2" : "#EFE7FB";
+    rr(kx, ky, 100, KAF_H - 5, 9);
+    ctx.fill();
+    if (i === s) {
+      ctx.strokeStyle = "#F0B341";
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+    }
+    for (const [k, px] of [
+      [q.z, 26],
+      [q.na, 74],
+    ]) {
+      ctx.save();
+      ctx.translate(kx + px, ky + 19);
+      ctx.scale(0.4, 0.4);
+      tdTower({ k, x: 0, y: 14, lv: 0, anim: 0, cd: 1, stun: 0 });
+      ctx.restore();
+    }
+    uiIco("play", kx + 50, ky + 17, 0.55, TDUI.violet);
+    tdDataText(TD_TOWERS[q.na].n, kx + 50, ky + 43, TDF(800, 10), TDUI.title, "center", 94);
+    TDui.push({ x: kx, y: ky, w: 100, h: KAF_H - 5, fn: () => fn(i) });
+  });
 }
 
 // Pasek „czemu nie da się połączyć” na karcie wieży: ikonka łączenia, powód, rada i obrazki pasujących wież (obr)

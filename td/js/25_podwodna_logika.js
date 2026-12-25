@@ -137,11 +137,13 @@ function tdStart(levelIndex) {
     seenTip = !TD_TIPS || !!localStorage.getItem("lbd_td_tip");
     if (TD_TIPS) localStorage.setItem("lbd_td_tip", "1");
   } catch (err) {}
-  tdDrogaMeet(L); // nowe odcinki drogi: okienko z opisem (29h)
+  // nowe odcinki drogi: okienko z opisem (29h); w pierwszej grze dopiero po falach, żeby zacząć od wieży, a nie od czytania
+  if (seenTip) tdDrogaMeet(L);
+  else ((TD_ALBUM.q = []), (TD.drogaPo = 1));
   tdCamTo(L.gate[0], L.gate[1]); // widok zaczyna się przy wejściu wrogów
   tdSfx("start");
   rapTd("start");
-  tdMsg(seenTip ? L.name + " – postaw wieże i zacznij falę!" : "Dotknij kamiennego kręgu, aby postawić wieżę", 4);
+  tdMsg(seenTip ? L.name + " – postaw wieże i zacznij falę!" : "Dotknij kamiennego kręgu, aby postawić wieżę", seenTip ? 4 : 60);
   TD.msg.wieza = 1; // znika po postawieniu wieży (tdBuild, 25b)
 }
 function tdToSelect() {

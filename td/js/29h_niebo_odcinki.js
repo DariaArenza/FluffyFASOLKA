@@ -94,9 +94,15 @@ function tdDrogaMeet(L) {
     .slice(0, 3);
   if (TD_DR.nowe.length) TD_ALBUM.q.unshift("droga");
 }
+// Pierwsza gra: okienka o drodze w przerwach po fali 1, 2… (TD.drogaPo – po której, ustawia tdStart)
+function tdDrogaPo() {
+  if (!(TD.drogaPo <= TD.wave) || TD.mode !== "build") return;
+  TD.drogaPo = Infinity;
+  tdDrogaMeet(TD.L);
+}
 function tdDrogaOk() {
   for (const k of TD_DR.nowe) TD_DR.seen[k] = TD_DROGA[k].w || 1;
-  if (TD.L) tdDrogaMeet(TD.L);
+  if (TD.L) TD.drogaPo === undefined ? tdDrogaMeet(TD.L) : (TD.drogaPo = TD.wave + 1); // pierwsza gra: najwyżej jedno okienko na przerwę
   try {
     localStorage.setItem("lbd_droga", JSON.stringify(TD_DR.seen));
   } catch (err) {}

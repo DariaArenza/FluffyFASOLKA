@@ -154,7 +154,10 @@ function tdOpen(kind, x, y, ref, quiet) {
     // łączenie z drugą wieżą (24e)
     if (mix.length) {
       const near = tdMergeNear(w),
-        res = [...new Set(near.map((o) => `${TD_TOWERS[o.k].n} → ${TD_TOWERS[tdMixRes(w, o)].n}: ${tdMixShort(tdMixRes(w, o), tdLvN(w), m.sen, Math.max(w.rk || 0, o.rk || 0))}.`))];
+        // co z czym: jeden kafelek na wynik (26d)
+        lacz = near
+          .map((o) => ({ z: o.k, na: tdMixRes(w, o), s: tdMixShort(tdMixRes(w, o), tdLvN(w), m.sen, Math.max(w.rk || 0, o.rk || 0)) }))
+          .filter((q, i, a) => a.findIndex((p) => p.na === q.na) === i);
       m.opts.push({
         id: "mix",
         ico: "mix",
@@ -166,8 +169,9 @@ function tdOpen(kind, x, y, ref, quiet) {
         btn: "Połącz · " + TD_MERGE + "◆",
         info: {
           t: "Połącz z drugą wieżą",
+          lacz,
           x: near.length
-            ? `Dwie wieże zamienią się w jedną nową, a drugi krąg będzie wolny. ${res.join(" ")}`
+            ? "Dwie wieże zamienią się w jedną, a drugi krąg będzie wolny."
             : `Blisko stoi pasująca: ${TD_TOWERS[mix[0].k].n}. Obie muszą mieć ten sam poziom (ta ${tdLvN(w) + 1}, tamta ${tdLvN(mix[0]) + 1}).`,
         },
         fn: () => tdMergeStart(w),
@@ -176,7 +180,7 @@ function tdOpen(kind, x, y, ref, quiet) {
     const p = pos[slot];
     m.opts.push({
       id: "sell",
-      ico: "✕",
+      ico: "mon",
       x: p[0],
       y: p[1],
       cost: "+" + back,

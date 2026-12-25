@@ -220,7 +220,7 @@ function zyBaner() {
   ctx.font = TDF(700, 11.5);
   const w = Math.max(w1, ctx.measureText(t2).width) + 68 + (l.length > 1 ? 24 : 0),
     x = VW / 2 - w / 2,
-    y = kupDymekY(),
+    y = uiPodRzad(x, kupDymekY()),
     tx = x + 48 + (l.length > 1 ? 24 : 0);
   uiSlab(x, y, w, 44, 16, { th: 3 });
   ctx.fillStyle = ZY[l[0]].cl;

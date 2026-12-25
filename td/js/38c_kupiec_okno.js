@@ -197,33 +197,27 @@ UI_ICO.kram = () => {
   rr(-7, 3, 14, 4, 1);
   ctx.fill();
 };
-// Pod innymi przyciskami z lewej (26g): „Kupiec” w przerwie i znaczki tego, co działa, z liczbą fal
+// Na końcu rzędu przycisków (26g): „Kupiec” w przerwie i znaczki tego, co działa, z liczbą fal
 function kupPasek() {
   if (!TD.inf || (TD.mode !== "build" && TD.mode !== "wave")) return;
-  let y = 50 + ((TD.karty || []).length ? 32 : 0) + (uczNapis() ? 32 : 0) + (TD.mode === "build" && TD.towers.length ? 32 : 0);
+  const R = UI_RZAD;
   if (kupWizyta() && !kupKupione()) {
-    tdBtn(8, y, 104, 28, "Kupiec", () => (tdCamTo(...kupMiejsce()), kupOtworz()), { on: 1, fs: 12, ico: "kram" });
-    y += 34;
+    tdBtn(R.x, R.y, 84, 28, "Kupiec", () => (tdCamTo(...kupMiejsce()), kupOtworz()), { on: 1, fs: 12, ico: "kram" });
+    R.x += 90;
   }
   const l = [
     ["koc", TD.kocN > 0 && TD.kocD, () => `Miękki koc: jeszcze ${TD.kocN} razy, do ${TD.kocD}. fali`],
     ["boc", TD.bocD, () => `Bocian pomaga do ${TD.bocD}. fali, raz w każdej`],
     ["mgla", TD.mglaD, () => `Mgła zapomnienia: do ${TD.mglaD}. fali stwory niczego się nie uczą`],
   ].filter((q) => q[1] && kupTrwa(q[1]));
-  l.forEach(([id, d, s], i) => {
-    const cx = 23 + 38 * i,
-      cy = y + 15;
-    ctx.fillStyle = UI.drop;
-    circ(cx, cy + 3, 15.5);
-    ctx.fillStyle = "#FFFDF8";
-    circ(cx, cy, 15.5);
-    ctx.fillStyle = KUP_T[id].cl;
-    circ(cx, cy, 13);
+  l.forEach(([id, d, s]) => {
+    const cx = R.x + 16,
+      cy = R.y + 15;
+    uiRzadKolo(cx, cy, KUP_T[id].cl);
     kupTowar(id, cx, cy, 0.34);
-    ctx.fillStyle = KUP_T[id].c;
-    circ(cx + 12, cy + 10, 7);
-    tdDataText(kupZostalo(d), cx + 12, cy + 13.8, TDF(900, 10.5), "#FFFFFF", "center");
-    TDui.push({ x: cx - 18, y: cy - 17, w: 37, h: 36, fn: () => (tdMsg(s(), 3), tdSfx("tap")) });
+    uiRzadLb(cx, cy, kupZostalo(d), KUP_T[id].c);
+    TDui.push({ x: cx - 19, y: cy - 18, w: 38, h: 38, fn: () => (tdMsg(s(), 3), tdSfx("tap")) });
+    R.x += 38;
   });
 }
 // ---------- Poradnik (28i): strona przed „Jak liczą się obrażenia” ----------

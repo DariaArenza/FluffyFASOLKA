@@ -252,7 +252,8 @@ function tdMenuDraw(f) {
       ctx.scale(0.62, 0.62);
       tdTower({ k: o.id, x: 0, y: 14, lv: 0, anim: 0, cd: 1, stun: 0 });
     } else if (o.ico === "mix") uiMixIco();
-    else if (o.ico === "✕") uiIco("close", 0, 0, 1, TDUI.text);
+    else if (o.ico === "mon")
+      tdIco("coin", 0, -2, 1.25); // sprzedaż (✕ wszędzie indziej zamyka okienko)
     else {
       ctx.fillStyle = TDUI.text;
       ctx.font = TDF(800, 16);
