@@ -75,7 +75,7 @@ const TD_RULES_PAGES = [
   {
     t: "Żywioły",
     rows: [
-      [(x, y) => zyIko("ogien", x, y, 7), "Każdy stwór ma swój stały żywioł: pokazuje go znaczek przy stworze i jego karta. Znaczki przy liczniku fali mówią, kogo będzie najwięcej."],
+      [(x, y) => zyIko("ogien", x, y, 7), "Każdy stwór ma swój stały żywioł: pokazuje go jego karta i zapowiedź fali. Znaczki przy liczniku fali w lewym dolnym rogu mówią, kogo jest najwięcej."],
       ["▲", `Stwór podatny na wieżę dostaje ${zyPct(1)} obrażeń, a odporny ${zyPct(-1)}. Podczas budowy zielona strzałka: dobra na najbliższą falę, różowa: słaba.`],
       [
         (x, y) => zyIko("lod", x, y, 7),

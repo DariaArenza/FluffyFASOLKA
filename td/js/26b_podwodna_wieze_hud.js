@@ -82,8 +82,8 @@ function tdEnemyMap(e) {
   tdEnemy(e);
   ctx.restore();
 }
-// Tłok na drodze (późne fale): w gromadzie znaczek żywiołu pokazuje jeden stwór na TLOK_R px, a paski zdrowia nie leżą jeden na drugim.
-// Ten, kto miał znaczek przed chwilą, ma pierwszeństwo, żeby nie mrugało. e.tlZ / e.tlP – schowany znaczek / pasek. Woła tdDynamic (26c).
+// Tłok na drodze (późne fale): w gromadzie strzałkę po ciosie pokazuje jeden stwór na TLOK_R px, a paski zdrowia nie leżą jeden na drugim.
+// Ten, kto miał strzałkę przed chwilą, ma pierwszeństwo, żeby nie mrugało. e.tlZ / e.tlP – schowana strzałka / pasek. Woła tdDynamic (26c).
 const TLOK_R = 46;
 function stworyTlok() {
   const zn = [],
