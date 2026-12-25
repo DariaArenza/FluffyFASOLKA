@@ -175,13 +175,11 @@ const LAW_SP = 80, // szybkość śnieżki
 
 // Przyspieszenie, które daje altana s (tdAuras, 25b); karuzela – z tłumem w.tl
 const tdHaste = (s) => (s.k === "krz" ? Math.min(KRZ_MAX, tdStat(s, "haste") + (s.tl || 0) * tdStat(s, "tlk")) : tdStat(s, "haste"));
-// Wiatr w połączonej wieży też kruszy stwory ziemi (24j)
-const lacKrusz = (w, e) => e.zy === "ziemia" && zyWiatr(e);
 // Krąg altany rani wszystkich naraz
 function lacKrag(w, inR, k) {
   const list = TD.enemies.filter(inR);
   if (!list.length) return false;
-  for (const e of list) (k === "dzwk" && lacKrusz(w, e), tdHit(e, tdStat(w, "dmg"), false, true, w));
+  for (const e of list) (k === "dzwk" && zyWiatr(e), tdHit(e, tdStat(w, "dmg"), false, true, w));
   TD.rings.push({ k, x: w.x, y: w.y - 12, r: tdStat(w, "rng") * (w.bR || 1), t: 0, max: 0.8 });
   w.anim = 1;
   return true;
@@ -237,7 +235,7 @@ Object.assign(OGN_FIRE, {
       { x, y } = c;
     for (const e of gr) {
       const tyl = Math.min(...gr.filter((o) => o.route === e.route).map((o) => o.d));
-      lacKrusz(w, e);
+      zyWiatr(e);
       tdHit(e, tdStat(w, "dmg"), false, false, w);
       if (e.hp <= 0) continue;
       if (TD_EN[e.t].boss) tdSlow(e, tdStat(w, "hslow"), 1.5);
@@ -299,7 +297,7 @@ function laczTick(dt) {
     for (const e of tdNear(f.x, f.y, LAW_R + LAW_RN * Math.min(LAW_MAX, f.n))) {
       if (f.byly.has(e)) continue;
       f.byly.add(e);
-      lacKrusz(f.w, e);
+      zyWiatr(e);
       tdHit(e, tdStat(f.w, "dmg") * lawSila(f), false, false, f.w);
       f.n++;
       tdFx(e.x, e.y, "#FFFFFF", 5);

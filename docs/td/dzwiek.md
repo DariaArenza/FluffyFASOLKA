@@ -1,6 +1,6 @@
 # Little Bean Defense – muzyka i dźwięki
 
-Stan na lbd-0.9.109. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Kod: `29`, `29b`, `35`.
+Stan na lbd-0.9.110. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Kod: `29`, `29b`, `35`.
 
 ## Muzyka
 | Gdzie | Melodia | `song` |

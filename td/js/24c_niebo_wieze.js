@@ -171,7 +171,7 @@ function tdSkyFire(w) {
     const f = tdWiaSlow(w),
       wk = tdStat(w, "weak");
     for (const e of list) {
-      if (zyMoc(w.k, e.zy) > 0) zyWiatr(e); // stwór ziemi się kruszy (24j)
+      zyWiatr(e); // stwór ziemi się kruszy (24j)
       tdSlow(e, 1 - (1 - f) * zyWiatrQ(w, e), tdWiaLast(), tdMoc(w, "kol")); // wiatr trzyma jeszcze chwilę po wyjściu z zasięgu
       if (wk) tdZnak(e, wk, 0.4);
       if (e.slow > 0) ((e.wiaW = w), (e.wiaT = TD.falT)); // komu dopisać pomoc (37)

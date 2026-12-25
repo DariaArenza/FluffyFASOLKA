@@ -97,13 +97,14 @@ function zyTraf(e, src, u) {
     k = (e.kruT > 0 ? 1 + ZYS.kru : 1) * (zyMokry(e, src) ? 1 + e.mokF : 1) * (e.pal > 0 && tdDrz("ogn3") ? 1.1 : 1); // „Rozgrzane” (33d)
   if (!m) return u * k;
   if (!(e.zyZ === m && T - e.zyT < 0.25)) ((e.zyZ = m), (e.zyT = T)); // błysk nie zaczyna się od nowa przy każdym ciosie
-  if (m > 0 && e.zy === "ziemia") zyWiatr(e);
+  if (m > 0) zyWiatr(e);
   return k * (m > 0 ? ZYS.mocno * u : Math.min(ZYS.slabo, u));
 }
 // Mokry stwór (Deszczowa, 24l) dostaje więcej od wież gromu i lodu
 const zyMokry = (e, src) => e.mok > 0 && !!src && zyW(src.k).some((q) => q === "grom" || q === "lod");
-// Wiatr kruszy stwora ziemi
+// Wiatr kruszy stwora ziemi, tylko jego: burza piaskowa jest mocna też na powietrze, ale go nie kruszy
 function zyWiatr(e) {
+  if (e.zy !== "ziemia") return;
   if (!(e.kruT > 0)) tdFx(e.x, e.y, "#B98A5E", 5);
   e.kruT = ZYS.kruT;
 }

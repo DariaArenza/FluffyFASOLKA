@@ -26,5 +26,6 @@ Tu wpisujemy uwagi testerów **na bieżąco** (prośba użytkowniczki, 25.12.202
 6. **Zrobione: lód, powietrze i grom do czterech wież**, łączenie wody i ziemi, druga strona Ulepszeń, odporność na wodę i ziemię (lbd-0.9.107).
 7. **Zrobione: balans nowych wież** (lbd-0.9.108): słabszy Bałwanek, Lodziarnia i Sterowiec, mocniejsza Muszla, Bańki i Dzwonki. Zapytać testerów: czy obrona z nowych wież nie jest za łatwa (u bota początkujący wygrywa nią 73–100%, najłatwiej na Ogrodzie), czy Lodziarnia i Sterowiec są przydatne, czy w menu z 25 wieżami łatwo znaleźć wieżę, czy słychać wieże w tłumie.
 8. **Zrobione: sześć połączeń nowych wież lodu, powietrza i gromu** (lbd-0.9.109). Teraz łączy się każda wieża. Zapytać testerów: czy widać, że Karuzela rozpędza się od tłumu, i czy Lawina oraz Latawiec są przydatne.
+9. **Do zrobienia przed wejściem testerów:** osłabić obronę mieszaną z nowych i dawnych wież (początkujący 95% na łące i Ogrodzie, cel 70–85%). Monety na start sprawdzone i odrzucone (`balans.md`). Uwagi o sześciu połączeniach zbieramy dopiero z całym pakietem, za jednym razem (użytkowniczka, 25.12.2026).
 
 Testerzy czekają na pełny pakiet nowości i wejdą, gdy użytkowniczka da znać; do main scalamy gotowe, sprawdzone kroki.
