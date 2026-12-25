@@ -193,9 +193,10 @@ function updateTD(dt) {
   tdVendUpd(dt); // borsuk-nurek (56)
   // przyspieszenie ×2/×4/×6: kilka zwykłych kroków na klatkę (pociski nie przeskakują celów)
   oblCelTick(dt);
+  wiTick(); // celowanie wiatrem (35b)
   TD.wstrz = Math.max(0, (TD.wstrz || 0) - dt);
   if (TD.wstrz > 0.22) dt *= 0.15; // mgnienie zatrzymania przy uderzeniu obłoku (34d)
-  if (TD.cel)
+  if (TD.cel || TD.wce)
     tdSim(OBL_WOLNO * dt); // w czasie celowania gra zwalnia
   else if (TD.mode === "wave") {
     if (TD.speed > 1) rapTd("fast", dt);

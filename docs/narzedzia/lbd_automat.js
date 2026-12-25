@@ -35,6 +35,9 @@ module.exports = OPT=>{ window.OPT=OPT;
        while(TD.mode==='wave'){ tdSim(1/60); TD.rings=[]; t+=1/60; if(t>500){stall=true;TD.mode='stall';break;}
          if(((t*60)|0)%15===0){ 
            for(const w of TD.towers)if(w.wel>0&&w.welMax-w.wel>=[3,1.5,.8][o.skill])tdUntie(w); // rozplątuje wieżę po chwili (Kot Kłębuś)
+           // wiatr (35b, opcja wiatr:1): dobry gracz wybiera najlepszy z 8 kierunków, przeciętny łapie co drugi i czasem się myli, początkujący nie łapie
+           if(OPT.wiatr&&o.skill>0&&typeof wiMozna!=='undefined'&&wiMozna()&&TD.zja.p>-3.5&&TD.zja.bot!==TD.zja.n){ TD.zja.bot=TD.zja.n; if(o.skill===2||rr()<.5){ let b=null,bs=-1e9;
+             for(let i=0;i<8;i++){const k=[Math.cos(i*.7854),Math.sin(i*.7854)];let s=o.skill===1?rr()*6:0;for(const e of TD.enemies)s-=wiRuch(e,k)*(e.d/e.route.len>.5?2:1);if(s>bs)bs=s,b=k;} window.WN=(window.WN||0)+1; wiDmuchnij(b); } }
            // obłok (34d): dobry gracz celuje w najgęstsze miejsce (blisko bazy ważniejsze), przeciętny pudłuje o kilkadziesiąt px i czeka, początkujący nie używa
            if(TD.obl>=1&&!TD.spad&&o.skill>0&&!OPT.bezObl&&(o.skill===2||rr()<.12)){ let b=null,bs=0;
              for(const e of TD.enemies){ if(e.d<60)continue; let s=0; for(const q of oblCele(e.x,e.y))s+=(TD_EN[q.t].boss?3:1)*(q.route.len-q.d<150?2:1); if(s>bs)bs=s,b=e; }

@@ -43,7 +43,7 @@ function oblCeluj() {
     const n = oblIle();
     return void (tdSfx("nope"), tdMsg(n === 1 ? "Obłok się ładuje: pokonaj jeszcze jednego stwora" : `Obłok się ładuje: do pokonania zostało ${n}`, 1.6));
   }
-  TD.menu = TD.merge = null;
+  TD.menu = TD.merge = TD.wce = null;
   TD.cel = { x: 0, y: 0, sx: VW / 2, sy: VH / 2 };
   oblMiejsce();
   tdSfx("tap");

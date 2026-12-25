@@ -238,6 +238,7 @@ function tdKey(e) {
   if (tdInfoPaused()) return void (k === "Escape" && (e.preventDefault(), tdInfoClose()));
   if (!TD.L && !TD_PAUSE.open && krKey(k)) return void e.preventDefault(); // ekran krainy (31c)
   if (TD.cel && !TD_PAUSE.open && oblKey(k)) return void e.preventDefault(); // celowanie obłokiem (34d)
+  if (TD.wce && !TD_PAUSE.open && wiKey(k)) return void e.preventDefault(); // celowanie wiatrem (35b)
   if (k === "Escape" || k === "KeyP") {
     e.preventDefault();
     if (TD.merge) TD.merge = null;
@@ -253,6 +254,7 @@ function tdKey(e) {
     else tdStartWave();
   }
   if (k === "KeyM") oblCeluj();
+  if (k === "KeyW") wiCeluj();
   if (k === "KeyN") tdWezwij();
   if (k === "KeyF") tdSpeedNext();
 }

@@ -16,7 +16,7 @@ Przeciętny gracz zwykle wygrywa 20 fal mieszaną obroną, początkujący nie za
 - Ogród ma mniej zdrowia stworów i więcej monet, bo trzeba obsadzić dwie drogi.
 - Wspólne: `TD_MOC_OD` [0,4; 12] – pierwsze fale łagodniejsze, pełne zdrowie od 12. fali; `TD_FAR_HP` [0,08; 0,006] – wzrost po 20. fali; boss ×0,6 (`bossMul`).
 - Odcinki: wiatr ×1,6, wodospad ×2, gęsta chmura ×0,6 (zasłania krąg, rozwianie 25 monet), senne kręgi −25%, kubraczek 15% (boss 5%).
-- Zjawiska (`ZJ`, 35): pierwsze po 14 s fali, potem co 24 s, zapowiedź 2,5 s. Podmuch: stwory biegną ×1,6, w jednym miejscu ok. 3 s. Puch: unosi 1–3 najdalsze stwory o 70 dalej. Fala snu: 8 s, wieże na sennych kręgach jeszcze o 35% wolniej.
+- Zjawiska (`ZJ`, 35): pierwsze po 14 s fali, potem co 24 s, zapowiedź 2,5 s (podmuch: po 12 s, co 22 s, zapowiedź 5 s). Podmuch: stwory biegną ×1,6, w jednym miejscu ok. 3 s. Puch: unosi 1–3 najdalsze stwory o 70 dalej. Fala snu: 8 s, wieże na sennych kręgach jeszcze o 35% wolniej.
 
 ## Ostatni pomiar: zjawiska (24.12.2026)
 Wygrane z 20 gier, bot bez Ulepszeń za gwiazdki, karty na chybił trafił. W komórce: bez zjawiska → ze zjawiskiem.
@@ -32,6 +32,20 @@ Wygrane z 20 gier, bot bez Ulepszeń za gwiazdki, karty na chybił trafił. W ko
 
 Przy 20 grach różnice do ok. 25 punktów mogą być przypadkiem, więc `hpMul` zostało bez zmian. Wietrzna łąka mogła zrobić się odrobinę trudniejsza; jeśli testerzy to potwierdzą, zmniejszyć najpierw `ZJ.podmuch.k`.
 Burzowa przełęcz (bez nowego zjawiska): przeciętny, mieszana 60%. Do setnej fali bot dochodzi w ok. 25–60% gier (mało prób).
+
+## Złapany wiatr (25.12.2026, Wietrzna łąka, 20 gier na komórkę)
+| Gracz | Obrona | lbd-0.9.96 | nowa, bez łapania | z łapaniem |
+|---|---|---|---|---|
+| przeciętny | Kryształowa + Gromu / mieszana / ze wsparciem | 45 / 75 / 45% | 55 / 80 / 55% | 55 / 90 / 50% |
+| dobry | te same | 60 / 100 / 90% | 75 / 95 / 80% | 65 / 100 / 85% |
+
+Różnice mieszczą się w przypadku: wiatr niczego nie psuje, ale też wyraźnie nie pomaga. Gdy testerzy uznają go za za słaby, podnieść `WI.dal`.
+
+## Fale 21–100: druga połowa jest pusta (testerzy, 25.12.2026)
+- Zrzut testera: setna fala, 20 żyć, 27 806 monet, 20/20◆, 21 kart, kilka Dalekich latarni; „od połowy gry” nic się nie działo.
+- Pomiar: ok. 60.–70. fali wszystkie wieże mają 7. poziom, a w jednej sprawdzonej grze w setnej fali leżało 45 tys. monet. W 60. fali stwory dochodzą średnio do 30–53% drogi bez kart, a z 12 kartami do 13–24%. Z pięcioma latarniami i 12 kartami do 4–22%. Bez drzewka Ulepszeń.
+- Ograniczenie Dalekiej latarni do jednej: użytkowniczka uważa, że ograniczanie to nie jest dobre wyjście; pyta testerów. Skrócenie wyzwania do 50 fal: bez decyzji.
+- Fale u konkurencji: Bloons TD 6 – 40 / 60 / 80 / 100 zależnie od trudności; Kingdom Rush – średnio ok. 15 na mapę (od 7 do 19 w sprawdzonych).
 
 ## Tempo
 Późna fala 45–60 s, mapa ok. 11–16 min przy ×1. Wszystkie stwory wychodzą w 18–24 s, bossowie w środku fali, ostatnie stwory po 6 s przyspieszają. Następną falę można wezwać przed czasem (premia 10 + 2 za stwora, najwyżej 40), gdy poprzednia cała wyszła i nie ma w niej bossa. Prędkość ×1, ×2, ×4, ×6.

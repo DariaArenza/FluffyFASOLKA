@@ -177,10 +177,10 @@ function tdHUD() {
     uiIco("play", bx + 84, by + h - 27, 1.25, "#fff");
     uiDwa(`Fala ${TD.wave + 1}`, auto ? `za ${left} s` : "zaczynaj!", bx, by, 110, "#fff", "#E3F8FB");
   } else if (TD.mode === "wave")
-    oblBtn(bx, y, 110, h); // moc myszki (34d)
+    (oblBtn(bx, y, 110, h), wiBtn(bx, y - 62, 110, h)); // moc myszki (34d), złapanie wiatru (35b)
   else tdBtn(bx, y, 110, h, "Koniec gry", null, { off: 1, fs: 12 });
   // --- komunikat w dymku ---
-  if (oblPodp()) return;
+  if (oblPodp() || wiPodp()) return;
   if (TD.msg && !TD.menu) {
     const m = TD.msg;
     ctx.globalAlpha = Math.max(0, Math.min(1, m.t / 0.3, (m.max - m.t) / 0.2 + 0.2));

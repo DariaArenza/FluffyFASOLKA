@@ -7,10 +7,16 @@ Testerzy uznali Burzową przełęcz za najciekawszą („duża immersja”). Pow
 
 | Mapa | Zjawisko | Zapowiedź | Co się dzieje | Wpływ |
 |---|---|---|---|---|
-| Wietrzna łąka | wielki podmuch (`podmuch`) | wiatrak przyspiesza | fala wiatru idzie od lewej: kładzie trawę i tulipany, kręci wiatraczkami, niesie smugi, płatki i listki | stwory biegną ×1,6 |
+| Wietrzna łąka | wielki podmuch (`podmuch`) | wiatrak przyspiesza | fala wiatru idzie od lewej: kładzie trawę i tulipany, kręci wiatraczkami, niesie smugi, płatki i listki | stwory biegną ×1,6; gracz może wiatr złapać i skierować (niżej) |
 | Ogród dmuchawców | chmara puchu (`puch`) | dmuchawce pęcznieją przez falę i drżą | 120 nasionek z cieniami wylatuje ze szklarni i dmuchawców; dmuchawce łysieją i odrastają | puch unosi do 3 stworów na parasolikach, kawałek dalej |
 | Wełniana Dolina | fala snu (`sen`) | wielka owca bierze głęboki wdech | jasne pierścienie od owcy, „z z z” i obłoczki płyną przez mapę, owce zasypiają po kolei, latarnie przygasają | wieże na sennych kręgach jeszcze wolniejsze |
 | Burzowa przełęcz | zmienny wiatr, pioruny, deszcz (32, 32d) | rękawy, strzałka na latarni i dzwonki pokazują kierunek | co 14 s wiatr się odwraca; co 13 s piorun na zmianę w pień, latarnię i łapacz | z wiatrem stwory biegną ×1,6; pioruny to tylko obraz |
+
+**„Złap wiatr!” – próba na Wietrznej łące (lbd-0.9.97, 25.12.2026)**
+- Powód: testerzy mówią, że gra szybko się nudzi i nie wiadomo, czemu wybrać ją zamiast Bloons. Pomysł na wyróżnik: **„pogoda jest Twoją bronią”**; użytkowniczka zgodziła się na próbę. Jeśli się spodoba, każda kraina może dostać własną moc.
+- W zapowiedzi podmuchu (5 s prawdziwego czasu, także przy ×6) nad obłokiem jest przycisk „Wiatr”. Gra zwalnia jak przy obłoku, gracz ciągnie palcem po mapie i puszcza. Miętowe strzałki: stwór się cofnie, koralowe: wiatr go popchnie.
+- Stwory idące pod wiatr cofają się wzdłuż drogi (do ok. 130), z wiatrem idą szybciej, na odcinkach w poprzek nic się nie dzieje. Ciężkie o połowę słabiej; bossów i stworów, których nic nie cofa, nie rusza. Kto nie zdąży, ma zwykły podmuch.
+- Osobny przycisk, bo samo przeciągnięcie przesuwa mapę.
 
 **Jak zrobić zjawisko nowej mapy**
 - Pole mapy `zjaw`, stałe w `ZJ` i kod w `35_zjawiska.js` (albo `zjaw: null` i własny plik, jak burza). Mapa zbudowana na danych mapy 1 dziedziczy jej `zjaw`, więc zawsze ustaw to pole.

@@ -1,7 +1,7 @@
 // 28u_niebo_ruch3.js — Little Bean Defense, mapy w widoku 3/4: ruch wody i ozdób (woła skyTopDyn w 28r, przed stworami).
 // Wszystko kołysze się na jednym, wolnym wietrze (tpWiatr) i mało – najwięcej ruchu ma woda i stwory. Przy CALM wszystko stoi.
 // Części ruchome nie są w warstwie stałej: dmuchawce i krzew z "r" (skyTopStatic je pomija), korona drzewa, puch altanki i szklarni.
-const tpWiatr = (t, x) => Math.sin(0.9 * t - x * 0.006) + 0.35 * Math.sin(2.1 * t - x * 0.01) + zjWiatr(x) * (4.6 + 0.7 * Math.sin(7 * t + x * 0.02)); // wielki podmuch (35)
+const tpWiatr = (t, x) => Math.sin(0.9 * t - x * 0.006) + 0.35 * Math.sin(2.1 * t - x * 0.01) + zjWiatrX(x) * (4.6 + 0.7 * Math.sin(7 * t + x * 0.02)); // wielki podmuch (35)
 function skyTopDyn() {
   const t = CALM ? 0 : T;
   tpWlasne("woda", t) || tpKaskadaDyn(t);

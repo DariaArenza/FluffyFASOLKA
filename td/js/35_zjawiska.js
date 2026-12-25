@@ -3,9 +3,10 @@
 // Zegar chodzi tylko w czasie fali i przechodzi na następną falę; zaczęte zjawisko kończy się też w przerwie. Woła go tdSim (25).
 // TD.zja = { c – ile s do zapowiedzi, p – ile s trwa (od -zap do trw) albo null, n – ile już było, kat – dodatkowy obrót wiatraka }.
 // Wpływ na grę: podmuch – zjSpeed (tdEnemySpeed), puch – zjPuchTick i e.pch, sen – zjSenK (tdSim). Bossów zjawiska nie ruszają.
+// Podmuch można złapać i skierować (35b): zapowiedź mierzy wtedy prawdziwy czas i stoi w czasie celowania, TD.zja.kier – kierunek złapanego wiatru.
 // Przy CALM działają tak samo, ale bez lecących rzeczy: zostaje napis i nieruchome znaki.
 const ZJ = {
-  podmuch: { n: "Wielki podmuch nadchodzi!", od: 14, co: 24, zap: 2.5, trw: 6, k: 1.6 }, // k – ile razy szybciej idą stwory
+  podmuch: { n: "Nadchodzi podmuch! Dotknij „Wiatr” i pokaż, dokąd ma wiać", od: 12, co: 22, zap: 5, trw: 6, k: 1.6 }, // k – ile razy szybciej idą stwory
   puch: { n: "Dmuchawce zaraz się rozsypią!", od: 14, co: 24, zap: 2.5, trw: 5, ile: 3, dal: 70, lot: 1.6 }, // ile – najwięcej uniesionych stworów, dal – o ile dalej wylądują, lot – ile s lecą
   sen: { n: "Wielka owca wzdycha przez sen…", od: 14, co: 24, zap: 2.5, trw: 8, k: 0.35 }, // k – o tyle jeszcze wolniej strzelają wieże na sennych kręgach
 };
@@ -26,20 +27,37 @@ function zjTick(dt) {
     if (z.n++ < 2 || CALM) tdMsg(d.n, 2.2);
     return void tdSfx("z0_" + TD.L.zjaw);
   }
-  const bylo = z.p;
-  z.p += dt;
+  const bylo = z.p,
+    pod = TD.L.zjaw === "podmuch";
+  if (pod && z.p < 0) {
+    if (TD.mode !== "wave") return void ((z.p = null), (z.c = 6)); // fala się skończyła: wiatr wróci w następnej
+    if (!TD.wce) z.p += dt / (TD.speed || 1);
+  } else z.p += dt;
+  if (pod && z.kier) {
+    wiPchaj(dt);
+    if (z.p >= WI.trw) {
+      if (z.ile) tdMsg(`Wiatr cofnął stwory: ${z.ile}`, 1.6);
+      z.p = z.kier = null;
+      z.c = d.co;
+    }
+    return;
+  }
   if (bylo < 0 && z.p >= 0) tdSfx("z_" + TD.L.zjaw);
   if (TD.L.zjaw === "podmuch") z.kat += dt * 3.4 * zjGl((z.p + d.zap) / d.zap) * zjGl((d.trw - z.p) / 1.6);
   if (TD.L.zjaw === "puch" && z.p > 0.8 && !z.uni) ((z.uni = 1), zjUnies(d));
   if (z.p >= d.trw) ((z.p = null), (z.c = d.co));
 }
 // Podmuch idzie przez mapę od lewej: czoło 520 jednostek na sekundę, w każdym miejscu wieje ok. 3 s. Siła 0…1 w miejscu x
-function zjWiatr(x) {
+function zjWiatr(x, y) {
   if (!zjJest("podmuch")) return 0;
+  if (TD.zja.kier) return wiMoc(x, y === undefined ? 270 : y);
   const p = TD.zja.p - (x + 60) / 520;
   return zjGl(p / 0.45) * zjGl((3 - p) / 0.8);
 }
+// To samo ze znakiem: w prawo dodatnie, w lewo ujemne (tpWiatr, 28u)
+const zjWiatrX = (x) => zjWiatr(x) * (wiKier() ? wiKier()[0] : 1);
 function zjSpeed(e) {
+  if (wiKier()) return wiChod(e);
   return TD_EN[e.t].boss || e.cis > 0 ? 1 : 1 + (ZJ.podmuch.k - 1) * zjWiatr(e.x);
 }
 // Puch unosi najdalej idące stwory ze środka trasy: nie bossów, nie w skoku i nie tuż przy bazie
@@ -87,6 +105,7 @@ function zjZiemia() {
   if (!TD.zja || TD.zja.p === null) return;
   const p = TD.zja.p;
   if (zjJest("podmuch")) {
+    const [wx, wy] = wiKier() || [1, 0];
     for (const [k, c] of [
       [0, TS.fol[1][1]],
       [1, "rgba(246,255,214,.95)"],
@@ -99,12 +118,12 @@ function zjZiemia() {
         ctx.globalAlpha = q;
         ctx.beginPath();
         for (const [x, y, h] of zjTrawa()) {
-          const s = zjWiatr(x);
+          const s = zjWiatr(x, y);
           if (s < 0.05 || s > 0.6 !== q > 0.5) continue;
           const g = CALM ? 0.7 : s * (0.8 + 0.2 * Math.sin(9 * T + x * 0.05));
           for (const o of [-3, 0, 3]) {
             ctx.moveTo(x + o - k, y - k);
-            ctx.quadraticCurveTo(x + o + 2 * g, y - h * 0.7, x + o + h * g, y - h * (1 - 0.45 * g));
+            ctx.quadraticCurveTo(x + o + 2 * g * wx, y - h * 0.7, x + o + h * g * wx, y - h * (1 - 0.45 * g * (1 + wy)));
           }
         }
         ctx.stroke();
@@ -148,10 +167,22 @@ const ZJ_ZR = [
 // nad stworami (tdDynamic, 26c)
 function zjGora() {
   if (!TD.zja || TD.zja.p === null) return;
-  const p = TD.zja.p,
+  const k = wiKier(),
+    p = TD.zja.p * (k ? 1.7 : 1),
     d = zjD();
+  if (k && !TD.zja.rys) {
+    // złapany wiatr: ten sam rysunek obrócony w jego stronę
+    TD.zja.rys = 1;
+    ctx.save();
+    wiObrot(k);
+    zjGora();
+    ctx.restore();
+    TD.zja.rys = 0;
+    return;
+  }
   if (zjJest("podmuch")) {
     if (CALM) {
+      if (p < 0) return;
       for (const [x, y] of [
         [250, 210],
         [560, 330],

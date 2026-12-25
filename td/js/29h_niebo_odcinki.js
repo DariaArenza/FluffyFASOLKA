@@ -37,9 +37,10 @@ const TD_DROGA = {
   // zjawiska map (35)
   podmuch: {
     n: "Wielki podmuch",
-    kr: "biegną ×1,6",
-    co: "Co pół minuty fali wiatr przechodzi przez całą mapę i popędza stwory. Bossów nie rusza.",
-    rada: "Gdy wiatrak przyspiesza, trzymaj obłok w pogotowiu. Broń kilku miejsc, nie jednego.",
+    kr: "złap go!",
+    w: 2,
+    co: "Złap wiatr i pokaż palcem, dokąd ma wiać. Stwory idące pod wiatr się cofną. Bossów nie rusza.",
+    rada: "Dotknij przycisku „Wiatr”, pociągnij po mapie i puść. Gdy nie zdążysz, wiatr popędzi stwory.",
   },
   puch: {
     n: "Chmara puchu",
