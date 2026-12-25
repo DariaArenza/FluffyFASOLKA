@@ -99,7 +99,7 @@ Object.assign(OGN_FIRE, {
       u = tdStat(w, "usy");
     for (const e of list) {
       tdHit(e, d, false, true, w);
-      if (zyMoc(w.k, e.zy) > 0) zyWiatr(e);
+      zyWiatr(e);
       if (u && e.hp > 0) tdSlow(e, 1 - u * zyWiatrQ(w, e), 1.3);
     }
     TD.rings.push({ k: "dzwk", x: w.x, y: w.y - 20 * tdTopK(), r: tdStat(w, "rng") * (w.bR || 1), t: 0, max: 0.8, b: w.krM > 1 });

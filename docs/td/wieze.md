@@ -1,6 +1,6 @@
 # Little Bean Defense – wieże, ulepszenia, karty i obłok
 
-Stan na lbd-0.9.109. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Liczby każdej wieży są w `td/js/24c_niebo_wieze.js`, `24k_niebo_ogien.js`, `24l_niebo_woda.js`, `24m_niebo_ziemia.js`, `24n_niebo_lod.js`, `24o_niebo_powietrze.js`, `24p_niebo_grom.js`, `24e_niebo_laczenie.js`, `24q_niebo_laczenie2.js` i `24r_niebo_laczenie3.js`; tutaj zasady, wygląd i decyzje.
+Stan na lbd-0.9.110. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Liczby każdej wieży są w `td/js/24c_niebo_wieze.js`, `24k_niebo_ogien.js`, `24l_niebo_woda.js`, `24m_niebo_ziemia.js`, `24n_niebo_lod.js`, `24o_niebo_powietrze.js`, `24p_niebo_grom.js`, `24e_niebo_laczenie.js`, `24q_niebo_laczenie2.js` i `24r_niebo_laczenie3.js`; tutaj zasady, wygląd i decyzje.
 
 ## Wieże do budowania (pozostałe wieże: niżej, każdy żywioł osobno)
 | Wieża | Rola | Wygląd (zaakceptowany) | Poziom 4: jedna z dwóch dróg |
@@ -106,7 +106,7 @@ Powód: testerzy – gra „za prosta”, wieże biją tym samym. Pięć żywio�
 
 - Stwór może mieć kilka słabości i odporności (`slab` i `odp` w `ZY` to listy). Odporność wody na wodę i ziemi na ziemię: zgoda użytkowniczki 25.12.2026, bo same wieże wody albo ziemi wygrywały zbyt często. Skutek w `balans.md`.
 - Liczby w `ZYS`, żywioł wieży w `ZY_W`. Altana nie ma żywiołu. Połączona wieża ma oba żywioły składników i liczy się lepszy (`zyMoc`).
-- **Wiatr kruszy ziemię:** stwór przez 3 s dostaje +30% od wszystkich wież, bo sam mnożnik nic nie dawał (Podmuch bije słabo, Wiatraczek wcale). Na lodzie i na stworach powietrza wiatr spowalnia i cofa o połowę słabiej.
+- **Wiatr kruszy ziemię** (tylko stwory ziemi; warunek jest w jednym miejscu, `zyWiatr`; do lbd-0.9.109 Piaskowa burza kruszyła przez pomyłkę też stwory powietrza)**:** stwór przez 3 s dostaje +30% od wszystkich wież, bo sam mnożnik nic nie dawał (Podmuch bije słabo, Wiatraczek wcale). Na lodzie i na stworach powietrza wiatr spowalnia i cofa o połowę słabiej.
 - Które fale: od 4. co druga, po 20. każda, od 41. dwa żywioły naraz (`zyFala`). Wynika z numeru mapy i fali, wczytanie gry tego nie zmienia; mapa może mieć kolejność ustaloną z góry (`zyK`, dziś tylko Ogród); każda piątka takich fal ma wszystkie pięć żywiołów. Bossowie do 20. fali i Nocny Smok bez żywiołu.
 - Odporność nauczona (36) i żywiołowa się nie mnożą: działa mocniejsza, żeby wieża nie biła prawie zera.
 - Gracz widzi: baner „Przygotuj się: idzie fala ognia!”, znaczek przy liczniku fali, znaczek na stworze, strzałkę przy mocnym i słabym ciosie, zielone i różowe strzałki w menu budowy, pasek na karcie wieży, pierścień w kolorze żywiołu pod wieżą, okienko „Żywioły” (pierwszy raz samo, potem po dotknięciu znaczka). Każdy żywioł ma własny **kształt**, nie tylko kolor.

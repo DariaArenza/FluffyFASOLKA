@@ -145,7 +145,7 @@ function wiryTick(dt) {
     if (q.t < 0.5 * q.n) continue;
     q.n++;
     for (const e of l) {
-      if (zyMoc(q.w.k, e.zy) > 0) zyWiatr(e);
+      zyWiatr(e); // stwór ziemi się kruszy (24j)
       tdHit(e, tdStat(q.w, "dmg"), false, true, q.w);
     }
   }

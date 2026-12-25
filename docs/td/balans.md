@@ -1,6 +1,6 @@
 # Little Bean Defense – balans
 
-Stan na lbd-0.9.109. **Opis stanu, nie historia:** nowy pomiar wpisz w miejsce starego.
+Stan na lbd-0.9.110. **Opis stanu, nie historia:** nowy pomiar wpisz w miejsce starego.
 
 ## Cel trudności
 Przeciętny gracz zwykle wygrywa 20 fal mieszaną obroną, początkujący nie zawsze. Jedna obrona nie może być jedyną dobrą. Gra ma stawiać opór: gdy przeciętny gracz przechodzi mapę bez straty życia, jest nudno (uwaga: „ładna gra, ale nudna, szybko się nudzi”).
@@ -85,7 +85,7 @@ Wieże ognia, wody i ziemi pojedynczo mierzone przed odpornościami (lbd-0.9.106
 
 - Początkujący (łąka, Ogród, Wełniana, Burzowa): mieszana z dawnych 55 / 40 / 55 / 80%, wszystkie żywioły 100 / 75 / 70 / 95%, **mieszana z nowych 98 / 100 / 93 / 90 → 93 / 100 / 88 / 73%** (40 gier na mapę, lbd-0.9.107 → 0.9.108). Cel 70–85% osiągnięty tylko na Burzowej.
 - **Czemu mieszana z nowych jest łatwa:** Sterowiec zadawał 37–46% wszystkich obrażeń (nie ma zasięgu, więc złe miejsce mu nie szkodzi), Bałwanek tylko 3–7%, a reszta trzyma tłum razem. Osłabione: Bałwanek, Lodziarnia i Sterowiec, najwięcej na 3. i 4. poziomie. Dalej nie warto: Burzowa spada poniżej 70% (przegrywa się tam wcześnie, w 8.–15. fali), zanim łąka i Ogród (przegrywa się w 20.) drgną.
-- Sprawdzone i odrzucone: słabsze działanie na bossy (bez skutku), Słoik −35% (prawie bez skutku), mocniejsze cięcia Bałwanka i Lodziarni (Burzowa 56–64%). Potrzeba by ok. 30% więcej zdrowia stworów, a to zabrałoby wygrane dawnym obronom. Gdy testerzy też uznają Ogród za łatwy, najpierw obniżyć tam monety na start (310) i zmierzyć, ile stracą dawne obrony (początkujący ma nimi 40%).
+- Sprawdzone i odrzucone: słabsze działanie na bossy (bez skutku), Słoik −35% (prawie bez skutku), mocniejsze cięcia Bałwanka i Lodziarni (Burzowa 56–64%). Potrzeba by ok. 30% więcej zdrowia stworów, a to zabrałoby wygrane dawnym obronom. Obniżenie monet na Ogrodzie też nie działa (niżej: „Ogród: monety na start”).
 - **Ogród:** żywioł 20. fali (bossowie) decyduje o wyniku. Ustalona kolejność `zyK` z ogniem na końcu obniżyła sam ogień z 90 do 60%; samo przestawianie środka nie działało (80–95%). Ziemię obniżyła odporność. Osłabianie smoczka i `hpMul` 2,5 odrzucone (to drugie zabierało początkującym: 27%).
 - Obrona z jednego żywiołu ma być ryzykowna (cel). **Woda była za słaba** (przegrywała w 8.–10. fali): Muszla i Bańki dostały ok. +10–15%. Samo powietrze na Burzowej (15%) zostaje słabe: jego wieże spowalniają i cofają, a nie ranią. Podniesienie Dzwonków do 7–8 dawało samym Dzwonkom 65% na łące i 90% na Ogrodzie, więc zostało 6; mocniejszy Podmuch nic nie dał.
 - Do obserwacji: Magnes na Ogrodzie (85%) za mocny; Lodziarnia i Sterowiec same prawie nie wygrywają (0–5%), mają stać z innymi. Jeśli testerzy uznają je za bezużyteczne, oddać siłę najpierw Lodziarni.
@@ -106,10 +106,11 @@ Wieże ognia, wody i ziemi pojedynczo mierzone przed odpornościami (lbd-0.9.106
 |---|---|---|---|---|
 | Nowe wieże z partnerami do łączenia (`nl`), początkujący, 40 gier | 45 → 83% | 65 → 73% | 55 → 70% | 13 → 60% |
 | to samo, przeciętny, 40 gier | 83 → 83% | 93 → 93% | 98 → 95% | 80 → 73% |
-| Mieszana z nowych i kilku dawnych (`nm`), początkujący, 20 gier | 75 → 95% | 95 → 95% | 85 → 95% | 70 → 75% |
+| Mieszana z nowych i kilku dawnych (`nm`), początkujący, 40 gier (Ogród i Burzowa „przed”: 20) | 80 → 95% | 95 → 95% | 78 → 88% | 70 → 80% |
+| Mieszana z pięciu dawnych (`mix`, bez nowych połączeń), początkujący, 40 gier | 63 → 63% | 45% | 58 → 58% | – |
 | to samo, przeciętny, 20 gier | 95 → 100% | 100 → 100% | 100 → 100% | 100 → 100% |
 
-- **Mieszana z samych nowych (`nw`) się nie zmienia:** każde połączenie potrzebuje jednej dawnej wieży. **Ogród nie zrobił się łatwiejszy**, ale mieszana z nowych i dawnych była tam za łatwa już wcześniej (95%, cel 70–85%). Na łące i w Wełnianej `nm` mogła zrobić się trochę łatwiejsza (przy 20 grach różnica 10–20 punktów może być przypadkiem).
+- **Mieszana z samych nowych (`nw`) się nie zmienia:** każde połączenie potrzebuje jednej dawnej wieży. **Ogród nie zrobił się łatwiejszy**, ale mieszana z nowych i dawnych była tam za łatwa już wcześniej (95%, cel 70–85%). Na łące i w Wełnianej `nm` jest łatwiejsza (po ok. 10–15 punktów, obie mapy w tę samą stronę; pojedynczo to granica przypadku). **Łąka 95% to za dużo** (cel 70–85%), Wełniana 88% tuż nad celem. Dawne obrony bez zmian. Poprawka kruszenia w Piaskowej burzy (lbd-0.9.110) nie zmieniła tych wyników.
 - Fale 21–60, `nl`, przeciętny, 10 gier, ile dotrwało do 60. fali:
 
 | Drzewko | Wietrzna łąka | Ogród | Burzowa przełęcz |
@@ -119,6 +120,21 @@ Wieże ognia, wody i ziemi pojedynczo mierzone przed odpornościami (lbd-0.9.106
 
 - Jedna para na całej mapie, przeciętny, przed → po (kolejność map jak w tabeli). 20 gier: lawina 0/0/5/0 → 40/65/80/60%, plazma 75/50/90/35 → 85/90/90/60%, latawiec 35/40/35/0 → 35/55/60/35%. 12 → 16 gier: Zimowa altana 67/83/83/50 → 81/81/81/63%, balon 92/100/100/50 → 94/94/88/38%, karuzela 67/67/100/67 → 44/81/81/56%.
 - Zimowa altana i karuzela **bez własnych obrażeń** przegrywały z wieżami przed połączeniem (karuzela 25% zamiast 67%), bo znikała jedna wieża, która bije. Dlatego ranią lekko wszystkich w kręgu. Gdy karuzela dalej będzie za słaba na łące, podnieść najpierw `haste`.
+
+## Ogród: monety na start (lbd-0.9.110, 25.12.2026, z łączeniem)
+Początkujący, 40 gier; w nawiasie średnia fala porażki. `coins` w grze **zostaje 310**.
+
+| Obrona | 310 | 270 | 230 | 190 | 170 | 150 |
+|---|---|---|---|---|---|---|
+| Mieszana z nowych i dawnych (`nm`) | 95% (19) | 98% (18) | 98% (18) | 90% (7) | 90% (12) | 63% (6) |
+| Mieszana z dawnych (`mix`) | 45% (12) | 48% (13) | 45% (11) | 40% (8) | 35% (9) | 38% (8) |
+| Kryształowa + Gromu (`gk`) | 45% (17) | – | – | – | 40% (14) | – |
+| Ze wsparciem (`sup`) | 38% (8) | – | – | – | 8% (6) | – |
+
+- Przeciętny, 20 gier, 310 → 170: `nm` 100 → 100%, `mix` 85 → 80%.
+- **Odrzucone:** do 230 monet nic się nie zmienia; niżej gracz przegrywa już w 6.–9. fali, a obrona ze wsparciem prawie znika.
+- Odrzucone też słabsze stwory na początku i mocniejsze pod koniec: `hpMul` 2,0 i `hpq` 0,055 / 0,07 daje `nm` 95 / 93%, `mix` 43 / 35%.
+- Wniosek: `nm` jest za mocna sama w sobie (łąka też 95%), więc szukać w sile wież albo połączeń, nie w ustawieniach mapy. Najpierw sprawdzić, które wieże zadają w `nm` najwięcej obrażeń.
 
 ## Fale 21–100: druga połowa jest pusta (testerzy, 25.12.2026)
 - Zrzut testera: setna fala, 20 żyć, 27 806 monet, 20/20◆, 21 kart, kilka Dalekich latarni; „od połowy gry” nic się nie działo.
