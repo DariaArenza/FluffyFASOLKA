@@ -137,6 +137,7 @@ function prWiersze(w, maxW) {
   const pisz = (s, c) => tdWrap(s, maxW).forEach((l) => out.push([l, c]));
   if (w.obrW >= 1) pisz(`Obrażenia: ${prLiczba(w.obrF || 0)} ${f}, ${prLiczba(w.obrW)} w grze`, "#B83468");
   if (w.pomW >= 1) pisz(`Pomoc: +${prLiczba(w.pomF || 0)} ${f}, +${prLiczba(w.pomW)} w grze`, "#23855A");
+  if (w.farZ && kupTrwa(w.farD)) pisz(`Farba: bije też żywiołem ${ZY[w.farZ].d} do ${w.farD}. fali`, "#A8641A");
   for (const [z, s] of prLista(w)) pisz(`▲ ${z}: ${s}`, "#2A6DB5");
   return out;
 }

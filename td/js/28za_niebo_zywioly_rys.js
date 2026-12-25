@@ -121,7 +121,7 @@ function zyStwor(e, x, y, r) {
 // Pod wieżą: półprzezroczysty pierścień w kolorze żywiołu, połączona wieża ma dwa – jeden za drugim (prośba użytkowniczki, 25.12.2026)
 function zyPierscien(w) {
   const k = tdTopK();
-  zyW(w.k).forEach((z, i) => {
+  zyWM(w).forEach((z, i) => {
     ctx.globalAlpha = 0.6;
     ctx.strokeStyle = ZY[z].c;
     ctx.lineWidth = 3;
@@ -180,10 +180,11 @@ function zyPrzycisk(id, x, y) {
 
 // ---------- karta wieży ----------
 // Pasek „na następną falę”: [tekst, 1 / -1] albo null
-function zyPasekTxt(k) {
+// w – wieża na mapie (z farbą kupca) albo null
+function zyPasekTxt(k, w) {
   const zz = zyTeraz(),
     kto = zz.map((z) => ZY[z].d).join(" i "),
-    m = zyOcena(k, zz);
+    m = w ? Math.sign(zz.reduce((s, z) => s + zyMocL(zyWM(w), z), 0)) : zyOcena(k, zz);
   if (!m) return null;
   const wia = k === "wia",
     s = m > 0 ? (wia ? "kruszy stwory" : `bije ×${tdNum(ZYS.mocno)}`) : wia ? "spowalnia o połowę słabiej" : `bije ×${tdNum(ZYS.slabo)}`;
@@ -219,7 +220,7 @@ function zyBaner() {
   ctx.font = TDF(700, 11.5);
   const w = Math.max(w1, ctx.measureText(t2).width) + 68 + (l.length > 1 ? 24 : 0),
     x = VW / 2 - w / 2,
-    y = 52,
+    y = kupDymekY(),
     tx = x + 48 + (l.length > 1 ? 24 : 0);
   uiSlab(x, y, w, 44, 16, { th: 3 });
   ctx.fillStyle = ZY[l[0]].cl;

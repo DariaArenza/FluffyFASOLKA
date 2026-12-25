@@ -6,7 +6,10 @@
 // Stałe UCZ są w 33, bo używa ich już Poradnik (28i).
 const TD_UCZW = { open: false };
 // Po której fali będzie najbliższa nauka
-const uczKiedy = () => Math.max(UCZ.od, UCZ.co * Math.ceil((TD.mode === "wave" ? TD.wave : TD.wave + 1) / UCZ.co));
+function uczKiedy() {
+  const n = Math.max(UCZ.od, UCZ.co * Math.ceil((TD.mode === "wave" ? TD.wave : TD.wave + 1) / UCZ.co));
+  return n <= TD.mglaD ? n + UCZ.co : n; // „Mgła zapomnienia” kupca (38)
+}
 const uczZna = (e, src) => !!src && !!TD.ucz && !!TD.inf && src.k === TD.ucz && !!TD_EN[e.t].far;
 // O ile mniej zadaje teraz znana wieża (ostatnia nauka była po fali podzielnej przez UCZ.co)
 const uczTeraz = () => uczIle(UCZ.co * Math.floor((TD.mode === "wave" ? TD.wave - 1 : TD.wave) / UCZ.co));
@@ -37,11 +40,13 @@ function uczPoFali() {
   TD.szkF = {};
   const top = Object.keys(s).sort((a, b) => s[b] - s[a])[0];
   if (!top || TD.wave < UCZ.od - UCZ.zap) return;
-  if (TD.wave % UCZ.co === 0) {
+  if (TD.wave % UCZ.co === 0 && TD.wave <= TD.mglaD)
+    TD.szk = {}; // mgła: w tej nauce nic nie zapamiętały
+  else if (TD.wave % UCZ.co === 0) {
     TD.uczM = [TD.ucz === top ? `Stwory dalej znają: ${TD_TOWERS[top].n}` : `Stwory nauczyły się: ${TD_TOWERS[top].n} (−${tdPct(uczIle(TD.wave))} obrażeń)`, 4];
     TD.ucz = top;
     TD.szk = {};
-  } else if (TD.wave % UCZ.co === UCZ.co - UCZ.zap) {
+  } else if (TD.wave % UCZ.co === UCZ.co - UCZ.zap && !(TD.wave + UCZ.zap <= TD.mglaD)) {
     TD.uczM = [`Za ${UCZ.zap} fale stwory uodpornią się na: ${TD_TOWERS[top].n}`, 4];
     try {
       if (TD_TIPS && !localStorage.getItem("lbd_ucz")) TD_UCZW.auto = true;

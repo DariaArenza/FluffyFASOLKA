@@ -255,6 +255,7 @@ function tdTap(x, y) {
     TD.merge = null;
     return void (b ? tdMerge(a, b) : tdMsg("Łączenie anulowane", 1.2));
   }
+  if (kupFarbaTap(mx, my)) return; // wybór wieży do pomalowania (38c)
   // oplątana wieża (Kot Kłębuś): dotknięcie najpierw ją rozplątuje
   const opl = TD.towers.find((w) => w.wel > 0 && towerHit(w));
   if (opl) return ((TD.menu = null), void tdUntie(opl));
@@ -265,6 +266,7 @@ function tdTap(x, y) {
   if (TD.chm && ((Math.abs(mx - L.chmura[0]) < 28 && my > L.chmura[1] - 24 && my < L.chmura[1] + 32) || (!TD.menu && tdDrogaAt(mx, my) === "chmura")))
     return void tdOpen("chm", L.chmura[0], L.chmura[1], null);
   for (const p of tdPads()) if (!tdTowerAt(p.x, p.y) && Math.abs(mx - p.x) < 24 && my > p.y - 28 && my < p.y + 12) return void tdOpen("pad", p.x, p.y, p);
+  if (kupTrafiony(mx, my)) return void ((TD.menu = null), kupOtworz()); // kram (38c)
   // samo dotknięcie odcinka drogi mówi, co on robi (29h)
   if (!TD.menu) tdDrogaSay(mx, my);
   TD.menu = null;
@@ -276,6 +278,7 @@ function tdKey(e) {
   if (TD_ZYW.open) return void (/^(Escape|KeyP|Enter|Space)$/.test(k) && (e.preventDefault(), zyZamknij())); // 24j
   if (TD_UCZW.open) return void (/^(Escape|KeyP|Enter|Space)$/.test(k) && (e.preventDefault(), uczZamknij())); // 36
   if (TD_OBRW.open) return void (/^(Escape|KeyP|Enter|Space)$/.test(k) && (e.preventDefault(), prZamknij())); // 37
+  if (KUP_O.open) return void (e.preventDefault(), kupKey(k)); // kram kupca (38c)
   if (TD_ALBUM.open) return void (/^(Escape|KeyP|Enter|Space)$/.test(k) && (e.preventDefault(), tdAlbumClose())); // nowości (29e)
   if (TD.L && kartKey(k)) return void e.preventDefault(); // karty nagród (34b)
   if (TD_PAUSE.open && k !== "Escape" && k !== "KeyP") return; // Menu (29d)
@@ -286,12 +289,13 @@ function tdKey(e) {
   if (k === "Escape" || k === "KeyP") {
     e.preventDefault();
     if (TD.merge) TD.merge = null;
+    else if (TD.farP) TD.farP = 0;
     else if (TD.menu) TD.menu = null;
     else TD_PAUSE.open ? tdPauseClose() : tdPauseOpen(); // Menu (29d)
     return;
   }
   if (!TD.L) return;
-  if (k === "KeyE" && tdVendReady()) return (e.preventDefault(), void tdVendDeal()); // handel z borsukiem (56)
+  if (k === "KeyE" && kupWizyta()) return (e.preventDefault(), kupOtworz()); // wędrowny kupiec (38c)
   if (k === "Space" || k === "Enter") {
     e.preventDefault();
     if (TD.menu && TD.menu.pick >= 0) tdDoPick();

@@ -276,7 +276,20 @@ function tdMergeCzemu(w) {
         const o = obok.filter((q) => q.k === k).sort((a, b) => Math.abs(tdLvN(a) - ma) - Math.abs(tdLvN(b) - ma))[0];
         return o
           ? [k, "poziom " + (tdLvN(o) + 1), tdLvN(o) === ma ? 1 : 0]
-          : [k, "brak blisko", -1, TD_OGN.includes(k) ? "Wieża ognia" : TD_WOD.includes(k) ? "Wieża wody" : TD_ZIE.includes(k) ? "Wieża ziemi" : [LAC_LOD, LAC_POW, LAC_GRO].some((q) => q.includes(k)) ? "np. " + TD_TOWERS[k].n : ""];
+          : [
+              k,
+              "brak blisko",
+              -1,
+              TD_OGN.includes(k)
+                ? "Wieża ognia"
+                : TD_WOD.includes(k)
+                  ? "Wieża wody"
+                  : TD_ZIE.includes(k)
+                    ? "Wieża ziemi"
+                    : [LAC_LOD, LAC_POW, LAC_GRO].some((q) => q.includes(k))
+                      ? "np. " + TD_TOWERS[k].n
+                      : "",
+            ];
       });
   if (!obok.length) return { t: "Nie ma z czym połączyć", co: l.length > 1 ? "Postaw bliżej jedną z tych wież:" : "Postaw bliżej tę wieżę:", l };
   if (!ok) return { t: "Różne poziomy", co: `Ta wieża ma poziom ${ma + 1}. Wyrównaj je:`, l };
@@ -313,6 +326,7 @@ function tdMerge(a, b) {
   a.spent += b.spent;
   a.kills = (a.kills || 0) + (b.kills || 0);
   prPolacz(a, b); // obrażenia (37)
+  kupPolacz(a, b); // farba kupca (38)
   a.fresh = a.freshEn = 0;
   a.cd = 0.4;
   a.stun = a.wel = 0;

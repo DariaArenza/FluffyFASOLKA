@@ -139,7 +139,6 @@ function tdStart(levelIndex) {
   } catch (err) {}
   tdDrogaMeet(L); // nowe odcinki drogi: okienko z opisem (29h)
   tdCamTo(L.gate[0], L.gate[1]); // widok zaczyna się przy wejściu wrogów
-  tdVendPlan(); // borsuk-nurek w jednej z przerw (56)
   tdSfx("start");
   rapTd("start");
   tdMsg(seenTip ? L.name + " – postaw wieże i zacznij falę!" : "Dotknij kamiennego kręgu, aby postawić wieżę", 4);
@@ -194,6 +193,7 @@ function tdStartWave() {
   TD.autoT = undefined;
   TD.queue = tdScisk(tdWave(TD.L, TD.wave - 1), TD.wave); // krótsza, gęstsza fala (34)
   kartFala();
+  kupStart(); // 38
   uczStart(); // 36
   prStart(); // 37
   ognStart(); // 24k
@@ -203,7 +203,6 @@ function tdStartWave() {
   TD.menu = null;
   TD.falT = 0; // ile trwa fala
   TD.tarcza = tdDrz("mysz3") ? 1 : 0;
-  tdVendBye(0); // borsuk odpływa, gdy zaczyna się fala (56)
   TD.gateFx = 1;
   for (const w of TD.towers) w.fresh = w.freshEn = 0;
   tdFx(TD.L.gate[0], TD.L.gate[1] - 16, "#BDEFFF", 14, true);
@@ -301,6 +300,7 @@ function tdSim(dt) {
   drzTick(dt);
   kartTick(dt); // karty (34b)
   zyTick(dt); // ogień i kruszenie (24j)
+  kupBocian(dt); // bocian kupca (38)
   // „Grom z nieba”, „Huragan” (33d)
   buWiatrUpd(dt); // Burzowa przełęcz (32)
   tdUpdEnemies(dt);
@@ -319,7 +319,7 @@ function tdSim(dt) {
     w.podw = 0;
   }
   tdUpdShots(dt);
-  if (TD.queue.length || TD.enemies.length || TD.seeds.length) return;
+  if (TD.queue.length || TD.enemies.length || TD.seeds.length || TD.bocL) return;
   if (TD.wave === TD.L.waves && !TD.inf) return void (qEvt("wave", 1), tdEnd(true));
   if (TD.inf && TD.wave === TD_FAR) return void (qEvt("wave", 1), tdFarWin()); // setna fala (33)
   const { zl, en: enGot } = tdPoFali(); // premia za falę (34)
@@ -330,7 +330,6 @@ function tdSim(dt) {
   TD.back = [];
   TD.joy = 1;
   TD.shine = 1; // kryształ w bazie rozbłyska (tdSkyBase, 28n)
-  TD.wave === TD.vdW && tdVendCome(); // w tej przerwie podpływa borsuk (56)
   TD.welna = [];
   for (const w of TD.towers) w.stun = w.wel = 0;
   tdGraSave(); // zapis trwającej gry (33e)

@@ -105,7 +105,7 @@ const TD_RULES_PAGES = [
       [(x, y) => uiIco("karty", x, y, 1, TDUI.violet), "Po co 3. fali wybierasz jedną z trzech kart. Działa do końca tej gry. Po 20. fali karty są co 5 fal."],
       ["↻", "Żadna karta nie pasuje? Za 1◆ wylosujesz trzy inne. „Pokaż mapę” chowa karty, żeby spokojnie pomyśleć."],
       ["▶", "Gdy wszystkie stwory fali już wyszły, możesz od razu wezwać następną. Im więcej stworów zostało, tym więcej monet."],
-      ["👑", "Fali z bossem nie da się skrócić: najpierw pokonaj bossa."],
+      ["👑", "Fali z bossem nie da się skrócić: najpierw pokonaj bossa. Fali, po której przylatuje kupiec, też nie."],
       ["➤", "Ostatnie stwory fali idą coraz szybciej, więc pilnuj końca drogi."],
     ],
   },

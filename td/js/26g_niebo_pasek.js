@@ -31,11 +31,13 @@ function tdTipsSet() {
   } catch (err) {}
   tdSfx("tap");
 }
+const TD_AUTO_K = 20; // gdy stoi kupiec, jest więcej czasu
+const tdAutoS = () => (kupWizyta() && !kupKupione() ? TD_AUTO_K : TD_AUTO_S);
 const tdAutoOn = () => TD_AUTO && TD.mode === "build" && TD.wave > 0 && (TD.inf || TD.wave < TD.L.waves);
 function tdAutoTick(dt) {
-  if (!tdAutoOn()) return void (TD.autoT = TD_AUTO_S);
-  if (TD.menu) return;
-  TD.autoT = (TD.autoT === undefined ? TD_AUTO_S : TD.autoT) - dt;
+  if (!tdAutoOn()) return void (TD.autoT = tdAutoS());
+  if (TD.menu || TD.farP) return;
+  TD.autoT = (TD.autoT === undefined ? tdAutoS() : TD.autoT) - dt;
   if (TD.autoT <= 0) tdStartWave();
 }
 // Jednorazowy dymek pod licznikiem ◆ (zapis lbd_en_tip): diamenty kupuje się za monety – testerzy sami na to nie wpadali.
@@ -167,15 +169,16 @@ function tdHUD() {
   uczBtn(); // „Znają: …” (36)
   kartBtn(); // „Karty: 3” (34b)
   prBtn(); // „Obrażenia” (37)
+  kupPasek(); // „Kupiec” i znaczki jego towarów (38c)
   const bx = VW - 118;
   if (TD.mode === "build") {
     const auto = tdAutoOn(),
-      left = Math.max(1, Math.ceil(TD.autoT === undefined ? TD_AUTO_S : TD.autoT));
+      left = Math.max(1, Math.ceil(TD.autoT === undefined ? tdAutoS() : TD.autoT));
     // napis i medalion ze strzałką; gdy fale ruszają same, obwódka pokazuje odliczanie
     const by = y - bob + bob * Math.sin(5 * T);
     tdBtn(bx, by, 110, h, "", tdStartWave, { primary: 1 });
     TDui.push({ x: bx + 57, y: by - 17, w: 53, h: 53, fn: tdStartWave });
-    uiMedal(bx + 83, by + h - 27, 26, auto ? 1 - (TD.autoT === undefined ? 1 : TD.autoT / TD_AUTO_S) : 1, "#FFC43D", TDUI.acc, "#D3EFF3");
+    uiMedal(bx + 83, by + h - 27, 26, auto ? 1 - Math.min(1, TD.autoT === undefined ? 1 : TD.autoT / tdAutoS()) : 1, "#FFC43D", TDUI.acc, "#D3EFF3");
     uiIco("play", bx + 84, by + h - 27, 1.25, "#fff");
     uiDwa(`Fala ${TD.wave + 1}`, auto ? `za ${left} s` : "zaczynaj!", bx, by, 110, "#fff", "#E3F8FB");
   } else if (TD.mode === "wave")
@@ -183,10 +186,10 @@ function tdHUD() {
   else tdBtn(bx, y, 110, h, "Koniec gry", null, { off: 1, fs: 12 });
   // --- komunikat w dymku ---
   if (oblPodp() || wiPodp()) return;
-  if (TD.msg && !TD.menu) {
+  if (TD.msg && !TD.menu && !KUP_O.open) {
     const m = TD.msg;
     ctx.globalAlpha = Math.max(0, Math.min(1, m.t / 0.3, (m.max - m.t) / 0.2 + 0.2));
-    uiDymek(m.s);
+    uiDymek(m.s, kupDymekY());
     ctx.globalAlpha = 1;
   }
 }

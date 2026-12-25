@@ -420,7 +420,14 @@ function tdMocGain(k, i) {
 function tdDataTower(x, y, w, k) {
   const D = TD_DATA,
     t = TD_TOWERS[k],
-    from = t.mut ? tdMixFrom(k).map((q) => ({ pie: "Dowolna wieża ognia", des: "Dowolna wieża wody", roz: "Dowolna wieża ziemi", kul: "Kula, Lody albo Bałwanek", ste: "Sterowiec albo Dzwonki", mag: "Magnes, Słoik albo Cewki" })[q] || TD_TOWERS[q].n) : null,
+    from = t.mut
+      ? tdMixFrom(k).map(
+          (q) =>
+            ({ pie: "Dowolna wieża ognia", des: "Dowolna wieża wody", roz: "Dowolna wieża ziemi", kul: "Kula, Lody albo Bałwanek", ste: "Sterowiec albo Dzwonki", mag: "Magnes, Słoik albo Cewki" })[
+              q
+            ] || TD_TOWERS[q].n,
+        )
+      : null,
     sum = t.cost + t.up.reduce((a, u) => a + u[0], 0),
     rows = tdTowerRows(k),
     bot = y - 50 + Math.min(VH - 16, 336) - 10; // y = góra okienka + 50

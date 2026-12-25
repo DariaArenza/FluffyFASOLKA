@@ -92,7 +92,6 @@ Object.assign(TD_MOCE, {
   },
 });
 Object.assign(TD_OBIE, { kb: 1, luk: 1, lin: 1, gru: 1, cel: 1 });
-const TD_GRO = ["grom", "mag", "slo", "cew"]; // wieże gromu
 const SLO_R = 165, // z jak daleka strzały ładują słoik
   SLO_SAM = 0.5, // tyle ładunku na sekundę zbiera sam
   SLO_OBOK = 0.25; // mały rozprysk obok trafionego

@@ -33,7 +33,7 @@ Testerzy uznali Burzową przełęcz za najciekawszą („duża immersja”). Pow
 - Bez nagłych błysków i rzeczy, które wyglądają jak stwór lub przeszkoda.
 
 ## Przeloty (29g)
-Klucz jasnych ptaków z cieniem, cień chmury, chmurka przy brzegu; na Wełnianej Dolinie obłoczek-owieczka (pole `przeloty`). Jeden naraz, co 20–40 s, blado, bez dźwięku, nigdy przy bossie, chmurka nigdy nad drogą. Pomysły na później: jaskółki (Wietrzna łąka), mały ptaszek (Ogród), kłębki z komina (Wełniana).
+Klucz jasnych ptaków z cieniem, cień chmury, chmurka przy brzegu; na Wełnianej Dolinie obłoczek-owieczka (pole `przeloty`). Jeden naraz, co 20–40 s, blado, bez dźwięku, nigdy przy bossie, chmurka nigdy nad drogą. Pomysły na później: jaskółki (Wietrzna łąka), mały ptaszek (Ogród), kłębki z komina (Wełniana). Kupiec przylatuje i odlatuje na obłoku (38), to nie jest przelot; przy „Mniej ruchu” od razu stoi na miejscu.
 
 ## „Mniej ruchu” (`CALM`)
 Każda animacja musi je sprawdzać. Działanie gry zostaje takie samo; zamiast ruchu są nieruchome znaki i napis (np. smugi wiatru stoją, „z z z” wiszą, puch nie leci, ale uniesione stwory mają parasolik). Bez błysków i drżenia ekranu.

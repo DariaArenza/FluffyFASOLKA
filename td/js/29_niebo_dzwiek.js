@@ -298,6 +298,7 @@ const SFX_GAP = {
     x_pus: 0.12,
     tarcza: 0.6,
     lecz: 0.6,
+    boc: 0.8,
   },
   sfxLast = {};
 let sfxHeat = 0, // ile odgłosów zagrało przed chwilą: im więcej, tym każdy cichszy
@@ -499,6 +500,23 @@ const SFX = {
     [1568, 2093, 2637].forEach((f, i) => n(f, 0.7, 0.012, "sine", 0, 0.85 + 0.1 * i));
   },
   lose: (n) => [440, 392, 330, 262].forEach((f, i) => n(f, 0.6, 0.045, "triangle", 0, 0.2 * i, 0.03)),
+  // --- wędrowny kupiec (38) ---
+  // przylot: dwa dzwoneczki przy kramie i wesoły, pogwizdywany motyw; odlot – ten sam motyw w dół, ciszej
+  kup: (n, z) => (
+    [0, 0.13].forEach((a) => (n(2093, 0.3, 0.02, "sine", 0, a), n(3136, 0.16, 0.007, "sine", 0, a))),
+    [659, 784, 988, 784, 1175].forEach((f, i) => n(f, i > 3 ? 0.4 : 0.15, 0.034, "triangle", 0, 0.34 + 0.13 * i, 0.012)),
+    z(0.9, 700, 0.016, 1300, 0, 0.3)
+  ),
+  kupo: (n, z) => ([988, 784, 659].forEach((f, i) => n(f, 0.18, 0.024, "triangle", 0, 0.12 * i, 0.012)), z(0.7, 1300, 0.018, 600, 0.1, 0.2)),
+  // zakup: monety na ladzie i dzwoneczek
+  kupk: (n) => ([988, 1319, 1175].forEach((f, i) => n(f, 0.12, 0.03, "triangle", 0, 0.07 * i)), n(1760, 0.45, 0.028, "sine", 0, 0.26), n(2637, 0.4, 0.014, "sine", 0, 0.32)),
+  // bocian: klekot i szum skrzydeł
+  boc: (n, z) => (
+    [0, 0.06, 0.115, 0.165, 0.21, 0.25].forEach((a) => (z(0.025, 1900, 0.03, 1200, a), n(720, 0.035, 0.016, "triangle", 560, a))),
+    [0.32, 0.62, 0.92].forEach((a) => z(0.24, 500, 0.026, 1100, a, 0.09))
+  ),
+  // koc: miękkie „puf” i ciepła nuta
+  koc: (n, z) => (z(0.28, 480, 0.055, 210, 0, 0.03), n(392, 0.35, 0.032, "sine", 523, 0.05, 0.03)),
   // --- przyciski ---
   tap: (n) => n(660, 0.06, 0.025, "sine", 880),
   ready: (n) => (n(1568, 0.25, 0.018), n(2093, 0.3, 0.013, "sine", 0, 0.07)),

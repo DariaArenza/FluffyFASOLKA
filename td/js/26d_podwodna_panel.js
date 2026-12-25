@@ -224,7 +224,7 @@ function tdInfoPanel(m, opt) {
   const skillL = skill ? tdWrap("⭐ " + skill, cw - 12) : [],
     bodyH = body.length ? body.length * 13 + body.filter((b) => b.gap).length * 4 + 4 : 0,
     lvH = tower ? 20 : 0, // rząd z poziomem
-    zyP = tower && !info.up ? zyPasekTxt(info.k) : null, // „Na falę ognia: bije ×1,5” (28za)
+    zyP = tower && !info.up ? zyPasekTxt(info.k, m.kind === "tower" ? m.ref : null) : null, // „Na falę ognia: bije ×1,5” (28za)
     h0 = 24 + lvH + (zyP ? 21 : 0) + rows.length * 34 + bodyH + (skill ? skillL.length * 12 + 10 : 0) + senH + prPasekH(prem) + (act ? 36 : 0) + 7,
     lacz = tower && !m.more && !info.up && !act && m.kind === "tower" ? tdMergeCzemu(m.ref) : null, // czemu nie da się połączyć (24e)
     laczO = !!lacz && lacz.l.length > 0 && h0 + laczM(lacz.l.length) <= VH - (lacz.l.length > 5 ? 24 : 60), // obrazki pasujących wież, gdy jest miejsce
@@ -357,7 +357,22 @@ function tdLaczPasek(c, obr, x, y, w, h) {
   uiMixIco();
   ctx.restore();
   tdDataText(c.t, x + 32, y + 14, TDF(900, 11), TDUI.title, "left", w - 38);
-  tdDataText(obr || !c.l.length ? c.co : "Pasuje: " + c.l.slice(0, 3).map((q) => q[3] || TD_TOWERS[q[0]].n).join(", ") + (c.l.length > 3 ? " i inne" : ""), x + 32, y + 26.5, TDF(700, 9.5), TDUI.text, "left", w - 38);
+  tdDataText(
+    obr || !c.l.length
+      ? c.co
+      : "Pasuje: " +
+          c.l
+            .slice(0, 3)
+            .map((q) => q[3] || TD_TOWERS[q[0]].n)
+            .join(", ") +
+          (c.l.length > 3 ? " i inne" : ""),
+    x + 32,
+    y + 26.5,
+    TDF(700, 9.5),
+    TDUI.text,
+    "left",
+    w - 38,
+  );
   if (!obr) return;
   const wR = Math.ceil(c.l.length / laczR(c.l.length)), // ile w pierwszym rzędzie
     kw = Math.min(62, (w - 10 - 4 * (wR - 1)) / wR);

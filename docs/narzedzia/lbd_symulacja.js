@@ -7,6 +7,7 @@
 // merge:1 – łączy wieże, br:1 – druga droga 4. poziomu, inf:1 – dalej po wygranej, do setnej fali (wygrana = setna fala); log:1 – stan gry co 10 fal; js – kod wykonany przed grą, np. "TD_FAR_HP=[0.05,0.001]" (też w mods)
 // max – z inf:1: gra kończy się po tej fali, a „wygrane” to gry, które do niej dotrwały; drzewko Ulepszeń: js np. "for(const k of ['ogn','prd'])for(let j=1;j<5;j++)TDS.drz[k+j]=1" (gałęzie w 33d)
 // bezObl:1 – bot nie używa obłoku myszki; wiatr:1 – bot łapie wiatr na Wietrznej łące (35b)
+// kup – wędrowny kupiec (38), też w mods: 0 – bot nie kupuje, 1 – kupuje przed ulepszaniem wież, 2 – z tego, co zostanie; kupT – tylko ten towar (np. "koc")
 // czas:1 – średni czas fali [s] i użycia obłoku na falę: fale 1–7, 8–14, 15–20, 21+
 // Wynik: 80%(6ż)[f20] = wygrane, średnio zostaje 6 żyć, przegrane średnio w fali 20.
 const { chromium } = require('playwright'), os = require('os'), path = require('path').join(__dirname, '../../td/index.html');
@@ -25,7 +26,7 @@ async function pageFor(b, c, mod) {
   });
   await p.goto('file://' + path + (c.q || ''));
   if (mod.js || O.js) await p.evaluate((c) => (0, eval)(c), [O.js, mod.js].filter(Boolean).join(';')); // np. zmiana TD_FAR_HP
-  await p.evaluate(automat, { br: O.br || 0, merge: O.merge || 0, inf: O.inf || 0, log: O.log || 0, bezObl: O.bezObl || 0, wiatr: O.wiatr || 0, max: O.max, kubX: mod.kubX });
+  await p.evaluate(automat, { br: O.br || 0, merge: O.merge || 0, inf: O.inf || 0, log: O.log || 0, bezObl: O.bezObl || 0, wiatr: O.wiatr || 0, max: O.max, kubX: mod.kubX, kup: mod.kup === undefined ? O.kup || 0 : mod.kup, kupT: mod.kupT });
   return p;
 }
 const geo = (lv) => {
@@ -56,7 +57,7 @@ function opis(R) {
     for (let j; (j = jobs.shift()); ) {
       const { c, mod, sw } = j.row, key = (c.q || '') + JSON.stringify(mod);
       if (key !== last) { if (p) await p.close(); p = await pageFor(b, c, mod); last = key; }
-      const { st, kubX, js, ...m } = mod;
+      const { st, kubX, js, kup, kupT, ...m } = mod;
       if (O.loss) m.lives = 1000;
       const r = await p.evaluate(({ o, from, n }) => { window.NM = 0; const R = Array.from({ length: n }, (_, i) => run({ ...o, seed: from + i + 1 })); return { R, nm: window.NM }; }, { o: { lv: c.lv, plan: j.cell.plan, skill: j.cell.skill, sw, mod: m }, from: j.from, n: j.n });
       r.R.forEach((x, i) => (j.cell.R[j.from + i] = x));

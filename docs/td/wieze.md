@@ -106,7 +106,7 @@ Powód: testerzy – gra „za prosta”, wieże biją tym samym. Pięć żywio�
 | powietrze | wieże gromu i ziemi | wieże powietrza |
 
 - Stwór może mieć kilka słabości i odporności (`slab` i `odp` w `ZY` to listy). Odporność wody na wodę i ziemi na ziemię: zgoda użytkowniczki 25.12.2026, bo same wieże wody albo ziemi wygrywały zbyt często. Skutek w `balans.md`.
-- Liczby w `ZYS`, żywioł wieży w `ZY_W`. Altana nie ma żywiołu. Połączona wieża ma oba żywioły składników i liczy się lepszy (`zyMoc`).
+- Liczby w `ZYS`, żywioł wieży w `ZY_W`. Altana nie ma żywiołu. Połączona wieża ma oba żywioły składników i liczy się lepszy (`zyMoc`). Farba kupca dodaje wieży na 5 fal jeszcze jeden żywioł (`zyWM`, `kupiec.md`).
 - **Wiatr kruszy ziemię** (tylko stwory ziemi; warunek jest w jednym miejscu, `zyWiatr`; do lbd-0.9.109 Piaskowa burza kruszyła przez pomyłkę też stwory powietrza)**:** stwór przez 3 s dostaje +30% od wszystkich wież, bo sam mnożnik nic nie dawał (Podmuch bije słabo, Wiatraczek wcale). Na lodzie i na stworach powietrza wiatr spowalnia i cofa o połowę słabiej.
 - Które fale: od 4. co druga, po 20. każda, od 41. dwa żywioły naraz (`zyFala`). Wynika z numeru mapy i fali, wczytanie gry tego nie zmienia; mapa może mieć kolejność ustaloną z góry (`zyK`, dziś tylko Ogród); każda piątka takich fal ma wszystkie pięć żywiołów. Bossowie do 20. fali i Nocny Smok bez żywiołu.
 - Odporność nauczona (36) i żywiołowa się nie mnożą: działa mocniejsza, żeby wieża nie biła prawie zera.

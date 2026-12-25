@@ -269,6 +269,7 @@ function tdUpdEnemies(dt) {
         tdSfx("tarcza");
         continue;
       }
+      if (kupKoc(e)) continue; // „Miękki koc” kupca (38)
       TD.lives = Math.max(0, TD.lives - def.lives * (kar("krucha") ? 2 : 1));
       TD.lost += def.lives;
       rapTd("leak", e.t);

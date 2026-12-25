@@ -242,7 +242,11 @@ Object.assign(OGN_FIRE, {
       // ostatni w gromadzie też cofa się o połowę, żeby samotny stwór coś poczuł
       else tdKnock(e, Math.max(0.5 * tdStat(w, "kb"), Math.min(e.d - tyl, tdStat(w, "kb"))) * (tdHeavy(e) ? tdStat(w, "heavy") : 1), w);
     }
-    TD.rings.push({ k: "poryw", x, y, r, t: 0, max: 0.6 }, { k: "beam", x: tx - 14 * tdTopK(), y: w.y - 30 * tdTopK(), x2: x, y2: y, t: 0, max: 0.4, c: "grom" }, { k: "slam", x, y, r: 0.7 * r, t: 0, max: 0.5 });
+    TD.rings.push(
+      { k: "poryw", x, y, r, t: 0, max: 0.6 },
+      { k: "beam", x: tx - 14 * tdTopK(), y: w.y - 30 * tdTopK(), x2: x, y2: y, t: 0, max: 0.4, c: "grom" },
+      { k: "slam", x, y, r: 0.7 * r, t: 0, max: 0.5 },
+    );
     w.aim = Math.atan2(y - ty, x - tx);
     w.anim = 1;
     tdSfx("ltw");
@@ -339,11 +343,11 @@ Object.assign(OGN_TXT, {
     `Śnieżka co ${tdNum(v("rate"))} s toczy się ${v("toc")} drogi naprzeciw stworom: ${v("dmg")} obrażeń, po każdym trafionym o ${tdPct(v("ros"))} więcej (najwyżej ${LAW_MAX} razy) · zasięg ${v("rng")}`,
   zim: (v) =>
     `Wieże w zasięgu ${v("rng")} mają o ${tdPct(v("haste"))} krótszą przerwę między strzałami, a ich trafienia bolą o ${tdPct(v("amp"))} bardziej i spowalniają o ${Math.round(100 - 100 * v("slow"))}% na ${tdNum(ZIM_S)} s · sama rani wszystkich w kręgu: ${v("dmg")} co ${tdNum(v("rate"))} s · nie sumuje się z inną altaną`,
-  bal: (v) => `Lata nad całą mapą za najsilniejszym stworem · kryształ co ${tdNum(v("rate"))} s: ${v("dmg")} obrażeń, w bossa ${Math.round(v("dmg") * TD_KRY_BOSS)}` + (v("pierce") ? " · przebija pancerz" : ""),
+  bal: (v) =>
+    `Lata nad całą mapą za najsilniejszym stworem · kryształ co ${tdNum(v("rate"))} s: ${v("dmg")} obrażeń, w bossa ${Math.round(v("dmg") * TD_KRY_BOSS)}` + (v("pierce") ? " · przebija pancerz" : ""),
   krz: (v) =>
     `Wieże w zasięgu ${v("rng")} mają o ${tdPct(v("haste"))} krótszą przerwę między strzałami i jeszcze o ${tdNum(100 * v("tlk"))}% za każdego stwora w kręgu (najwyżej ${KRZ_TL}, boss liczy się za trzy, razem do ${tdPct(KRZ_MAX)}) · muzyka rani wszystkich w kręgu: ${v("dmg")} co ${tdNum(v("rate"))} s · nie sumuje się z inną altaną`,
-  plz: (v) =>
-    `${v("nit")} nitki prądu: ${v("dmg")} obrażeń co ${tdNum(v("rate"))} s, a po ${tdNum(v("wzt"))} s trzymania ${tdNum(v("wzm"))} razy więcej · przebija pancerz · zasięg ${v("rng")}`,
+  plz: (v) => `${v("nit")} nitki prądu: ${v("dmg")} obrażeń co ${tdNum(v("rate"))} s, a po ${tdNum(v("wzt"))} s trzymania ${tdNum(v("wzm"))} razy więcej · przebija pancerz · zasięg ${v("rng")}`,
   ltw: (v) =>
     `Co ${tdNum(v("rate"))} s ściąga stwory z kręgu ${v("area")} w jedną gromadę (najwyżej o ${v("kb")}, ciężkie o połowę mniej) i uderza piorunem: ${v("dmg")} obrażeń każdemu · zasięg ${v("rng")}`,
 });

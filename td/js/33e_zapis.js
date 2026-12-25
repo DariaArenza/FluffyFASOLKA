@@ -10,7 +10,35 @@ function tdGraCzyt() {
   } catch (err) {}
 }
 tdGraCzyt();
-const TD_GRA_POLA = ["wave", "lives", "coins", "en", "lost", "swapN", "inf", "infOld", "speed", "welN", "chm", "gratis", "napiw", "karty", "kartN", "kartS", "kartR", "obl", "ucz", "szk"];
+const TD_GRA_POLA = [
+  "wave",
+  "lives",
+  "coins",
+  "en",
+  "lost",
+  "swapN",
+  "inf",
+  "infOld",
+  "speed",
+  "welN",
+  "chm",
+  "gratis",
+  "napiw",
+  "karty",
+  "kartN",
+  "kartS",
+  "kartR",
+  "obl",
+  "ucz",
+  "szk",
+  "kup",
+  "kocD",
+  "kocN",
+  "bocD",
+  "mglaD",
+  "drogW",
+  "drogZ",
+];
 let tdGraS = "", // ostatnio zapisany stan, żeby nie pisać tego samego
   tdGraT = 0;
 function tdGraPisz() {

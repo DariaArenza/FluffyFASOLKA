@@ -94,7 +94,6 @@ Object.assign(TD_MOCE, {
   },
 });
 Object.assign(TD_OBIE, { pln: 1, plr: 1, pls: 1, ile: -1, bry: 1 });
-const TD_LOD = ["kry", "kul", "gal", "blw"]; // wieże lodu
 const KUL_CZEKA = 2, // tyle s pełna kula czeka na większą grupę
   PLA_PO = 1.6, // tyle s po zejściu z plamy stwór się jeszcze ślizga
   GAL_LOT = 0.5,

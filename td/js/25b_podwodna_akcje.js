@@ -212,12 +212,13 @@ function updateTD(dt) {
   if (TD_ZYW.open) return; // „Żywioły” (24j)
   if (TD_UCZW.open) return; // „Stwory się uczą” (36)
   if (TD_OBRW.open) return; // „Obrażenia wież” (37)
+  if (KUP_O.open) return; // kram kupca (38c)
   if (TD_ALBUM.open) return; // karta nowego stwora albo odcinka drogi (29e)
   if (!TD.L) return;
   if (TD.bossIn && (TD.bossIn.t += dt) >= TD_BOSS_T) TD.bossIn = null; // wejście bossa (29f)
   przUpd(dt); // przelatujące ptaki i chmury (29g)
   tdAlbumTick();
-  tdVendUpd(dt); // borsuk-nurek (56)
+  kupTick(dt); // wędrowny kupiec (38)
   // przyspieszenie ×2/×4/×6: kilka zwykłych kroków na klatkę (pociski nie przeskakują celów)
   oblCelTick(dt);
   uczTick(); // 36

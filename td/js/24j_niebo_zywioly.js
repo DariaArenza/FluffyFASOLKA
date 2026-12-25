@@ -53,9 +53,10 @@ let ZYS = {
 const ZY_PAM = {};
 const zyW = (k) => ZY_PAM[k] || (ZY_PAM[k] = [...new Set((TD_TOWERS[k].mut ? tdMixFrom(k) : [k]).map((q) => ZY_W[q]).filter(Boolean))]);
 // 1 – wieża k jest mocna na żywioł z, -1 – słaba, 0 – zwyczajnie
-function zyMoc(k, z) {
+const zyMoc = (k, z) => zyMocL(zyW(k), z);
+// l – lista żywiołów; wieża na mapie: zyWM(w), razem z farbą kupca (38)
+function zyMocL(l, z) {
   if (!z) return 0;
-  const l = zyW(k);
   return ZY[z].slab.some((q) => l.includes(q)) ? 1 : l.length && l.every((q) => ZY[z].odp.includes(q)) ? -1 : 0;
 }
 // To samo dla całej fali (jeden albo dwa żywioły)
@@ -76,6 +77,7 @@ function zyKolej(L, i) {
   return talia(Math.floor(i / ZY_ST.length))[i % ZY_ST.length];
 }
 function zyFala(L, w) {
+  if (L === TD.L && w === TD.drogW && TD.drogZ) return [TD.drogZ]; // „Fałszywy drogowskaz” kupca (38)
   if (w < ZYS.od || (w <= L.waves && (w - ZYS.od) % 2)) return [];
   const pocz = Math.floor((L.waves - ZYS.od) / 2) + 1,
     i = w <= L.waves ? (w - ZYS.od) / 2 : pocz + w - L.waves - 1,
@@ -93,7 +95,7 @@ function zyDaj(e) {
 }
 // Mnożnik ciosu; u – odporność nauczona (36). Dwie odporności się nie mnożą, liczy się mocniejsza.
 function zyTraf(e, src, u) {
-  const m = src && e.zy ? zyMoc(src.k, e.zy) : 0,
+  const m = src && e.zy ? zyMocL(zyWM(src), e.zy) : 0,
     k = (e.kruT > 0 ? 1 + ZYS.kru : 1) * (zyMokry(e, src) ? 1 + e.mokF : 1) * (e.pal > 0 && tdDrz("ogn3") ? 1.1 : 1); // „Rozgrzane” (33d)
   if (!m) return u * k;
   if (!(e.zyZ === m && T - e.zyT < 0.25)) ((e.zyZ = m), (e.zyT = T)); // błysk nie zaczyna się od nowa przy każdym ciosie
@@ -101,7 +103,7 @@ function zyTraf(e, src, u) {
   return k * (m > 0 ? ZYS.mocno * u : Math.min(ZYS.slabo, u));
 }
 // Mokry stwór (Deszczowa, 24l) dostaje więcej od wież gromu i lodu
-const zyMokry = (e, src) => e.mok > 0 && !!src && zyW(src.k).some((q) => q === "grom" || q === "lod");
+const zyMokry = (e, src) => e.mok > 0 && !!src && zyWM(src).some((q) => q === "grom" || q === "lod");
 // Wiatr kruszy stwora ziemi, tylko jego: burza piaskowa jest mocna też na powietrze, ale go nie kruszy
 function zyWiatr(e) {
   if (e.zy !== "ziemia") return;
@@ -109,7 +111,7 @@ function zyWiatr(e) {
   e.kruT = ZYS.kruT;
 }
 // Ile z siły wiatru (spowolnienie, cofanie) zostaje na stworze: na lodzie i powietrzu połowa
-const zyWiatrQ = (w, e) => (zyMoc(w.k, e.zy) < 0 ? ZYS.slabo : 1);
+const zyWiatrQ = (w, e) => (zyMocL(zyWM(w), e.zy) < 0 ? ZYS.slabo : 1);
 
 // ---------- ogień Piecyka ----------
 // e.pal – ile s jeszcze płonie, e.palD – obrażenia na sekundę, e.palK – dołożony ogień (moc „Dokładanie”), e.palW – wieża

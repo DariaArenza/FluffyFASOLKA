@@ -25,9 +25,9 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | `24k_niebo_ogien.js` | Soczewka `soc`, Lampiony `lam`, Smocze jajo `jaj`: dane, moce i działanie (`OGN_FIRE`, `ognStart`, `lamLot`, `jajGrzej`, `jajWykluj`, `smokTick`), lista wież ognia `TD_OGN`, opisy `OGN_TXT`. Ładuje się po 24j |
 | `24l_niebo_woda.js` | Deszczowa `des`, Muszla `mus`, Akwarium `akw`, Bańki `ban`: dane, moce, działanie (`OGN_FIRE`, `akwLinia`, `banLot`, `banPeka`, `wodaTick`; stan `TD.fale`, `TD.banki`, pola stwora mok, mokF, mokW, ban), lista `TD_WOD`. `TD_STATY` – liczby nowych wież na chipy, kafelki i tabele (26d, 29c). Pociski `TD_LOT[k]` (24k) |
 | `24m_niebo_ziemia.js` | Różana `roz`, Moździerz `moz`, Muchomor `muc`, Kret `kre`: dane, moce, działanie (`klebTick`, `bomLot`, `truj`, `trujPop`, `ziemiaTick`; stan `TD.klebki`), lista `TD_ZIE` |
-| `24n_niebo_lod.js` | Śnieżna kula `kul`, Lodziarnia `gal`, Bałwanek `blw`: dane, moce, działanie (`lodTick`; stan `TD.plamy`, pola stwora sni, sniT; pocisk `snk`), lista `TD_LOD`, `tdZa(e, t)` – gdzie stwór będzie za t s. Klucze mocy bez polskich liter |
-| `24o_niebo_powietrze.js` | Sterowiec `ste` (statki w `w.lot`, cel `steCel`, szybkość `STE_SP`), Dzwonki `dzw`; `powTick`, lista `TD_POW` |
-| `24p_niebo_grom.js` | Magnes `mag`, Słoik `slo` (ładunek `w.lad`, `sloLad` woła tdFire w 25, `SLO_R`), Cewki `cew` (`cewPary`, `cewOdl`); `gromTick`, lista `TD_GRO` |
+| `24n_niebo_lod.js` | Śnieżna kula `kul`, Lodziarnia `gal`, Bałwanek `blw`: dane, moce, działanie (`lodTick`; stan `TD.plamy`, pola stwora sni, sniT; pocisk `snk`), `tdZa(e, t)` – gdzie stwór będzie za t s. Klucze mocy bez polskich liter |
+| `24o_niebo_powietrze.js` | Sterowiec `ste` (statki w `w.lot`, cel `steCel`, szybkość `STE_SP`), Dzwonki `dzw`; `powTick` |
+| `24p_niebo_grom.js` | Magnes `mag`, Słoik `slo` (ładunek `w.lad`, `sloLad` woła tdFire w 25, `SLO_R`), Cewki `cew` (`cewPary`, `cewOdl`); `gromTick` |
 | `24q_niebo_laczenie2.js` | połączenia wody i ziemi: `chb`, `fon`, `pia` (wiry `TD.wiry`, `wiryTick`), `ogr`; dopisuje się do TD_MIXORD. Ładuje się po 24p |
 | `24r_niebo_laczenie3.js` | połączenia nowych wież lodu, powietrza i gromu: `law` (śnieżki `TD.lawy`), `zim` (`zimTraf` z tdMocPo, pole wieży zim z tdAuras), `bal` (balon w `w.bln`, `balCel`; najmocniejsza wieża obrony mieszanej, zob. `docs/td/balans.md`), `krz` (tłum `w.tl`, `tdHaste`), `plz` (nitki `w.nici`, `plzSila`), `ltw`; `laczTick`, listy `LAC_LOD`, `LAC_POW`, `LAC_GRO`, pole `sama`. Działanie w OGN_FIRE. Ładuje się po 24q |
 | `24d_niebo_mapa2.js` | mapa 2 „Ogród dmuchawców” (widok 3/4, mięta, zwrotnica): układ ozdób i brzegu (TP_M2), trasy, kręgi, fale. |
@@ -80,7 +80,8 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | `28t_niebo_droga3.js` | mapy w widoku 3/4: nawierzchnia drogi, która mówi, co się dzieje, i kaskada. |
 | `28u_niebo_ruch3.js` | mapy w widoku 3/4: ruch wody i ozdób (woła skyTopDyn w 28r, przed stworami). |
 | `28v_niebo_mapa1.js` | nowa mapa 1 „Wietrzna łąka” (stara nazywała się „Podniebne wyspy”) w widoku 3/4 (jedno duże pole, styl laka – zieleń pierwotnej mapy 1): układ, trasa, kręgi. |
-| `28w_niebo_ozdoby5.js` | nowa mapa 1: ozdoby pod widok 3/4 (jak 28s: elipsy w podstawach, światło z lewej u góry, barwy z OZ i TS). |
+| `28w_niebo_ozdoby5.js` | mapa 1, ozdoby cz. 1 (wiatrak, balon, łuk, kryształy): pod widok 3/4 (jak 28s: elipsy w podstawach, światło z lewej u góry, barwy z OZ i TS). |
+| `28wb_niebo_ozdoby5b.js` | mapa 1, ozdoby cz. 2: tulipany, wiatraczki, płotek; tu ozdoby z obu części trafiają do SKY_DECO, DM_SH (cienie) i TP_RUCH (ruch). |
 | `28x_niebo_zwrotnica.js` | rysunek zwrotnicy (tdDrawFork, woła tdDynamic w 26c). Obraca się sama po każdej fali – tdForkTurn w 25 (fale nieparzyste górą, parzyste dołem). |
 | `28y_niebo_zwierzaki.js` | mapy 3/4: drobne życie na planszy – motyle (mapa 1) i ważka nad kaskadą (mapa 2). |
 
@@ -157,8 +158,11 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | `35b_zlap_wiatr.js` | „Złap wiatr!” (próba, tylko `zjaw: "podmuch"`): stałe `WI`, celowanie `TD.wce` (wiCeluj, wiOd / wiDo / wiPusc, wiAnuluj, wiKey – klawisz W i strzałki), wiDmuchnij(k) → `TD.zja.kier`, wiRuch(e, k) – w którą stronę i jak mocno wiatr rusza stwora, wiPchaj (woła zjTick, 35), rysunki wiRysuj (26c), wiObrot, przycisk wiBtn i podpowiedź wiPodp (26g). Dotyk – 99_start (WI_P) |
 | `36_uczenie.js` | „Stwory się uczą” (próba, fale 21+): `TD.ucz` – znany rodzaj wieży, `TD.szk` – obrażenia od ostatniej nauki (oba w zapisie), `TD.szkF` – z trwającej fali; uczTraf i uczLicz (woła tdHit), uczPoFali (tdPoFali), uczTick (updateTD), okienko uczOkno / uczOknoDraw (`TD_UCZW`), tabliczka uczBtn, tarcze uczWieze i uczZnak. Stałe `UCZ`, uczIle i `WI_DAL` są w 33, bo używa ich Poradnik |
 | `37_premie.js` | Co wzmacnia wieżę i ile zadała obrażeń: `prDodaj` (zgłaszają tdAuras i kartAuras), `prLista` (premie na kartę), `prKafel` (liczby „8→10”), `prZnaki` i `prMapa` (znaczki, liczby pod wieżami po fali), `prTraf` (woła tdHit) – `w.obrF/obrW` obrażenia w fali i w grze, `w.pomF/pomW` pomoc innym; okienko „Obrażenia wież” `TD_OBRW`, `prBtn` |
+| `38_kupiec.js` | Wędrowny kupiec, działanie: liczby `KUP`, towary `KUP_T`, `kupFala` (po których falach), `kupOferta` (losowana raz, w zapisie), `kupCena`, `kupBierz(id, p)`, miejsca na mapach `KUP_M` (nowa mapa musi mieć swoje), `kupTick`. Stan `TD.kup`, kocD / kocN, bocD, mglaD, drogW / drogZ, farba w wieży `w.farZ / farD` (`zyWM(w)` – żywioły wieży razem z farbą, `kupPolacz` przy łączeniu). Wołają go 24j (żywioł fali), 25c (`kupKoc`), 25 (`kupBocian`), 36 (mgła), 34 (po fali kupca nie ma wzywania następnej przed czasem) |
+| `38b_kupiec_rys.js` | rysunki kupca: jeż, kram, obłok (`kupRys`, `kupMapa`), towary `kupTowar`, bocian `bocRys` |
+| `38c_kupiec_okno.js` | okienko kramu `KUP_O` (`kupOknoDraw`, `kupKartaRys`), „Co robić” za pierwszym razem (zapis `lbd_kup`), wybór wieży do farby (`kupFarbaTap`), przycisk „Kupiec” i znaczki działających towarów `kupPasek`, klawisz E, strona w Poradniku |
 
-- Narzędzia w `docs/narzedzia/` (nie ładują się w grze): `lbd_symulacja.js` z `lbd_automat.js` (balans; `max` – do której fali), `lbd_szkice_*.js` (szkice wież), `lbd_szkic_kupca.js` (jeż z kramem, projekt: `docs/td/kupiec.md`).
+- Narzędzia w `docs/narzedzia/` (nie ładują się w grze): `lbd_symulacja.js` z `lbd_automat.js` (balans; `max` – do której fali), `lbd_szkice_*.js` (szkice wież).
 - Prędkość gry: TD_SPD i tdSpeedNext (26g). Fale 1–20 liczy tdWave (24h); `TD.inf` włącza zasady z 33.
 
 - Kolejność map w krainie (i przycisk „Dalej” po wygranej, krNast w 31c) bierze się z KR_M, nie z numerów w TD_LEVELS; numerów nie zmieniaj, bo zapis gracza trzyma według nich wyniki.

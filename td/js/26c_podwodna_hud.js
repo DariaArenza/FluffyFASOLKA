@@ -196,7 +196,7 @@ function tdDynamic(f) {
   falaRys(); // fale Muszli (28zc)
   // wieże, stworzenia i myszka – od tyłu do przodu
   const all = [...TD.towers.map((w) => ({ y: w.y, draw: () => tdTowerMap(w) })), ...TD.enemies.map((e) => ({ y: e.y + 0.5, draw: () => tdEnemyMap(e) })), { y: L.mouse[1] + 0.2, draw: tdGuard }];
-  if (TD.vd) all.push({ y: TD.vd.y + 16.3, draw: tdVendDiver }); // borsuk-nurek (56)
+  if (TD.kupL) all.push({ y: kupMiejsce()[1] + 12, draw: kupMapa }); // wędrowny kupiec (38b)
   all.sort((a, b) => a.y - b.y);
   for (const o of all) o.draw();
   uczWieze(); // wieże, które stwory już znają (36)
@@ -210,6 +210,8 @@ function tdDynamic(f) {
   steRys(); // sterowce (28zf)
   balRys(); // balony i nitki Kuli plazmowej (28zh)
   tdDrawMerge(); // tryb łączenia (24e)
+  kupFarbaRys(); // którą wieżę pomalować (38c)
+  kupBocRys(); // bocian ze stworem (38b)
   oblRysNad(); // spadający obłok (34d)
   tdSkyFront(); // welon gęstej chmury nad stworami (28d)
   skyCloudShadows(); // cienie płynących chmur (28g)
@@ -365,7 +367,6 @@ function drawTD() {
   tdHurtFx(); // różowe brzegi przy utracie życia (28g)
   tdHUD();
   tdCoinFx(f); // monetki lecące do licznika (28g)
-  tdVendUI(); // dymek i przycisk „Dobij targu” (56)
   tdBossRibbon();
   zyBaner(); // „idzie fala ognia” (28za)
   tdMenuDraw(f);
@@ -375,6 +376,7 @@ function drawTD() {
   uczOknoDraw(); // „Stwory się uczą” (36)
   zyOknoDraw(); // „Żywioły” (28za)
   prOknoDraw(); // „Obrażenia wież” (37)
+  kupOknoDraw(); // kram kupca (38c)
   tdPauseDraw(); // okienko Menu (29d)
   tdRulesDraw(); // Poradnik nad wszystkim (28i)
   tdAlbumDraw(); // nowy stwór albo nowe odcinki drogi (29e)

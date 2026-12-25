@@ -44,7 +44,12 @@ module.exports = OPT=>{ window.OPT=OPT;
      const hist=[],log=[],wt=[],ob=[]; let UZ=0; let tot=0,stall=false;
      const ix=w=>P.findIndex(p=>p.x===w.x&&p.y===w.y);
      const mix=()=>{ if(OPT.merge)for(const w of TD.towers.slice()) if(TD.towers.includes(w)&&w.lv>=1&&TD.en>=TD_MERGE){const q=tdMergeNear(w)[0]; if(q){ix(w)<ix(q)?tdMerge(w,q):tdMerge(q,w);window.NM=(window.NM||0)+1;}} };
-     while(TD.mode==='build'){ while(typeof kartCzeka!=="undefined"&&kartCzeka()){const O=kartOferta();kartBierz(O[Math.floor(rr()*O.length)]);} buy(); mix(); buy(); rk(); tdStartWave(); if(OPT.log&&TD.wave%10===0)log.push(`${TD.wave}: ${TD.lives}ż ${TD.coins}m ${TD.en}◆ wież ${TD.towers.length} rangi ${TD.towers.map(w=>w.rk||0).join('')} stworów ${TD.queue.length}`); let t=0; const l0=TD.lives;
+     // wędrowny kupiec (38), opcja kup: 1 – kupuje losowy towar, na który go stać, zanim ulepszy wieże; 2 – dopiero z tego, co zostało po ulepszeniach
+     const kupuj=()=>{ if(typeof kupWizyta==='undefined'||!kupWizyta()||kupKupione())return; kupBot=true; const K=kupOferta(),l=K.l.filter(q=>TD.coins>=kupCena(q)&&(!OPT.kupT||OPT.kupT===q)); if(!l.length)return;
+       const id=l[Math.floor(rr()*l.length)],moc=z=>TD.towers.reduce((s,w)=>s+zyMocL(zyWM(w),z)*(w.obrW||1),0);
+       const p=id==='drog'?K.zz.slice().sort((a,b)=>moc(b)-moc(a))[0]:id==='far'?TD.towers.filter(kupMaluj).sort((a,b)=>(b.obrF||0)-(a.obrF||0))[0]:0; // żywioł, na który ma najwięcej wież; maluje najmocniejszą
+       if(kupBierz(id,p)){window.KU=window.KU||{};KU[id]=(KU[id]||0)+1;} };
+     while(TD.mode==='build'){ while(typeof kartCzeka!=="undefined"&&kartCzeka()){const O=kartOferta();kartBierz(O[Math.floor(rr()*O.length)]);} if(OPT.kup===1)kupuj(); buy(); mix(); buy(); rk(); if(OPT.kup)kupuj(); tdStartWave(); if(OPT.log&&TD.wave%10===0)log.push(`${TD.wave}: ${TD.lives}ż ${TD.coins}m ${TD.en}◆ wież ${TD.towers.length} rangi ${TD.towers.map(w=>w.rk||0).join('')} stworów ${TD.queue.length}`); let t=0; const l0=TD.lives;
        while(TD.mode==='wave'){ tdSim(1/60); TD.rings=[]; t+=1/60; if(t>500){stall=true;TD.mode='stall';break;}
          if(((t*60)|0)%15===0){ 
            for(const w of TD.towers)if(w.wel>0&&w.welMax-w.wel>=[3,1.5,.8][o.skill])tdUntie(w); // rozplątuje wieżę po chwili (Kot Kłębuś)

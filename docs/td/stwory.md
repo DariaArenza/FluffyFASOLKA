@@ -49,6 +49,7 @@ Fale specjalne co 5 (`themes`): Stado latawców, Kryształowa, Porywisty wiatr, 
 - Powód: testerzy – jedna wieża wszystko niszczy, a od połowy gry nie ma co robić i na co wydać monet. Użytkowniczka nie chce ograniczać liczby wież.
 - Po 30. fali i potem co 10 fal mroczne i nowe stwory (pole `far`) uodparniają się na rodzaj wieży, który przez ostatnie 10 fal zadał najwięcej obrażeń: −20%, po każdej następnej nauce o 7 punktów więcej, najwyżej −60% (`UCZ`, 33). Nowa nauka zastępuje starą. Połączona wieża to osobny rodzaj.
 - Widać to wcześniej: tabliczka „Uczą się / Znają” pod kartami, komunikat 3 fale przed, okienko z udziałem wież w obrażeniach, tarcza przy znanej wieży i na trafionym stworze.
+- „Mgła zapomnienia” kupca kasuje znaną wieżę i przez 5 fal wstrzymuje naukę (`kupiec.md`).
 - Odrzucone: stałe −50% od początku (za trudne dla gracza, który nic nie zmienia).
 
 ## Zasady wyglądu

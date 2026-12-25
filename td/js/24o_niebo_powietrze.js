@@ -62,7 +62,6 @@ Object.assign(TD_MOCE, {
   },
 });
 Object.assign(TD_OBIE, { stt: 1, tlu: 1, usy: 1 });
-const TD_POW = ["wia", "pod", "ste", "dzw"]; // wieże powietrza
 const STE_SP = 125, // szybkość sterowca
   STE_DAL = 110, // tyle drogi waży tyle, co jeden stwór mniej w grupie
   STE_WYS = 52, // jak wysoko leci nad drogą (rysunek)

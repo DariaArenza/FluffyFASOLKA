@@ -1,6 +1,6 @@
 // 00_baza.js — Little Bean Defense: płótno, skalowanie i zastępniki rzeczy, których silnik TD (skopiowany z Fasolki) używał z innych plików Fasolki.
 // Ekran poziomy 640×360, mapa przesuwana palcem (kamera TDcam w 26). Zapis w kluczach "lbd_…" – nigdy "fasolka_…".
-const GAME_VERSION = "lbd-0.9.111";
+const GAME_VERSION = "lbd-0.9.112";
 const $ = (id) => document.getElementById(id);
 var T = 0,
   CALM = 0;
@@ -83,24 +83,6 @@ function tip(t, l) {
   e.style.opacity = 1;
   clearTimeout(tipT);
   tipT = setTimeout(() => (e.style.opacity = 0), l || 2600);
-}
-// ser – prosty klinek (w Fasolce drawCheese z js/12)
-function drawCheese(x, y, s) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(s || 1, s || 1);
-  ctx.fillStyle = "#F6C94A";
-  ctx.beginPath();
-  ctx.moveTo(-9, 6);
-  ctx.lineTo(9, 6);
-  ctx.lineTo(9, -3);
-  ctx.lineTo(-9, 1);
-  ctx.closePath();
-  ctx.fill();
-  ctx.fillStyle = "#E3A92E";
-  circ(-2, 3, 1.6);
-  circ(4, 1, 1.2);
-  ctx.restore();
 }
 // Myszka-fasolka – pierwotny wygląd z Fasolki (drawMouse w js/13, BODY z js/06, oko i rumieniec z drawFace w js/28),
 // na razie w klasycznej białej skórce (MSKIN – kolory „biala” z js/21). Skórki będą wspólne z Fasolką, więc kształtu nie zmieniamy.
@@ -199,19 +181,7 @@ function sqNew(x, y) {
   P.y = y - 40;
   drawMouse();
 }
-// borsuk-nurek (js/56 Fasolki) i okienko stworów (js/45) – nie kopiowane
-function tdVendPlan() {
-  TD.vdW = -1;
-}
-function tdVendCome() {}
-function tdVendBye() {}
-function tdVendUpd() {}
-function tdVendDiver() {}
-function tdVendUI() {}
-function tdVendReady() {
-  return false;
-}
-function tdVendDeal() {}
+// okienko stworów (js/45 Fasolki) – nie kopiowane
 function tdInfoPaused() {
   return false;
 }

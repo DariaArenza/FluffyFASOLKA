@@ -36,7 +36,7 @@ const tdSpiesz = (e) => 1 + Math.min(TD_EN[e.t].boss ? 0.4 : 1, 0.08 * Math.max(
 // ---------- następna fala przed czasem ----------
 // Można ją wezwać, gdy cała fala już wyszła i nie ma w niej bossa. Premia rośnie z liczbą stworów, które zostały na mapie.
 const tdWezwijOk = () =>
-  TD.mode === "wave" && !TD.queue.length && TD.enemies.length > 0 && !TD.enemies.some((e) => TD_EN[e.t].boss) && (TD.inf ? TD.wave !== TD_FAR : TD.wave < TD.L.waves) && TD.wave !== TD.vdW;
+  TD.mode === "wave" && !TD.queue.length && TD.enemies.length > 0 && !TD.enemies.some((e) => TD_EN[e.t].boss) && (TD.inf ? TD.wave !== TD_FAR : TD.wave < TD.L.waves) && !(TD.inf && kupFala(TD.wave)); // po tej fali przylatuje kupiec (38)
 const tdWezwijZl = () => Math.min(40, 10 + 2 * TD.enemies.length) * (kar("wcz") ? 2 : 1);
 function tdWezwij() {
   if (!tdWezwijOk()) return;
