@@ -147,6 +147,7 @@ function tdSwapEn() {
 // ---------- altana (aura) ----------
 // Liczy wzmocnienia każdej wieży od altan w zasięgu: bC – mnożnik czasu między strzałami, bD – obrażeń.
 // Altany się nie sumują – działa najsilniejsza.
+// Daleka latarnia nie przyspiesza innych latarni i nie dodaje się do altan („Razem raźniej”): inaczej kilka latarni rozpędzało się nawzajem (testerzy, 0.9.98).
 // Środek koła altany leży na kręgu (y), a wież strzelających 12 px wyżej – tak samo rysuje je tdDrawRange (26c).
 const tdRngY = (k, y) => (TD_TOWERS[k].aura ? y : y - 12);
 // Czy altana rodzaju k z miejsca (x, y) i zasięgiem r obejmuje krąg p
@@ -156,19 +157,21 @@ function tdAuras() {
   for (const w of TD.towers) {
     let h = 0,
       hh = [], // przyspieszenia od altan w zasięgu
+      hd = 0, // przyspieszenie od Dalekich latarni
       o = 0, // osłona przed grzmotem i włóczką (24g)
       a = 0,
       r = 0;
     if (!TD_TOWERS[w.k].aura)
       for (const s of al)
         if (s !== w && tdAuraIn(s.k, s.x, s.y, tdStat(s, "rng"), w)) {
-          hh.push(tdStat(s, "haste"));
+          if (s.k !== "dal") hh.push(tdStat(s, "haste"));
+          else if (w.k !== "dal") hd = Math.max(hd, tdStat(s, "haste"));
           o = Math.max(o, tdMoc(s, "osl") || 0);
           a = Math.max(a, tdStat(s, "amp"));
           r = Math.max(r, tdStat(s, "reach"));
         }
     hh.sort((p, q) => q - p);
-    h = (hh[0] || 0) + (tdDrz("alt3") ? 0.5 * (hh[1] || 0) : 0); // „Razem raźniej” (33d)
+    h = Math.max(hd, (hh[0] || 0) + (tdDrz("alt3") ? 0.5 * (hh[1] || 0) : 0)); // „Razem raźniej” (33d)
     w.bC = (1 - h) * (h && tdDrz("alt4") && TD.mode === "wave" && TD.falT < 8 ? 0.5 : 1); // „Natchnienie”
     w.bO = o;
     w.bD = 1 + a;

@@ -44,6 +44,9 @@ Różnice mieszczą się w przypadku: wiatr niczego nie psuje, ale też wyraźni
 ## Fale 21–100: druga połowa jest pusta (testerzy, 25.12.2026)
 - Zrzut testera: setna fala, 20 żyć, 27 806 monet, 20/20◆, 21 kart, kilka Dalekich latarni; „od połowy gry” nic się nie działo.
 - Pomiar: ok. 60.–70. fali wszystkie wieże mają 7. poziom, a w jednej sprawdzonej grze w setnej fali leżało 45 tys. monet. W 60. fali stwory dochodzą średnio do 30–53% drogi bez kart, a z 12 kartami do 13–24%. Z pięcioma latarniami i 12 kartami do 4–22%. Bez drzewka Ulepszeń.
+- **Pięć latarni, pełne drzewko (Kryształowa, Grom, Altana) i karty (lbd-0.9.98):** odtworzona sytuacja ze zrzutu, stwory ginęły po 1% drogi w 60. fali. Przyczyna: premie mnożyły się, a latarnie przyspieszały siebie nawzajem. Średni odcinek drogi przed → po naprawie (`tdAuras`), w nawiasie obrona mieszana: 60. fala 1–2 → 2–6% (5–17%), 80. fala 3–14 → 5–22% (15–43%), 100. fala 15–28 → 26–40% (38–49%).
+- Nie działa: promień słabnący z odległością (różnica 1–3 punkty). Zdrowie późnych fal ×2 naprawia latarnie, ale obronie mieszanej zabiera w setnej fali 54–100 żyć, więc odrzucone.
+- Fale do ok. 60. dalej są bardzo łatwe dla gracza z drzewkiem i kartami: do rozwiązania osobno.
 - Ograniczenie Dalekiej latarni do jednej: użytkowniczka uważa, że ograniczanie to nie jest dobre wyjście; pyta testerów. Skrócenie wyzwania do 50 fal: bez decyzji.
 - Fale u konkurencji: Bloons TD 6 – 40 / 60 / 80 / 100 zależnie od trudności; Kingdom Rush – średnio ok. 15 na mapę (od 7 do 19 w sprawdzonych).
 

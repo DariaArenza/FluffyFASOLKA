@@ -118,8 +118,8 @@ Object.assign(TD_TOWERS, {
   // z altany z „Dalekim wzrokiem” (TD_FARMIX); tablice mają cztery wartości, choć działa tylko ostatnia
   dal: {
     n: "Daleka latarnia",
-    d: "Jej promień sięga całej mapy i trafia najsilniejszego stwora. Wszystkie wieże na mapie strzelają szybciej i dalej.",
-    s: "Strzela w najsilniejszego stwora na całej mapie. Wszystkie wieże strzelają szybciej i o 15% dalej.",
+    d: "Jej promień sięga całej mapy i trafia najsilniejszego stwora. Wszystkie wieże na mapie strzelają szybciej i dalej, oprócz innych latarni.",
+    s: "Strzela w najsilniejszego stwora na całej mapie. Wszystkie wieże oprócz innych latarni strzelają szybciej i o 15% dalej.",
     only4: 1,
     up: [],
     dmg: Array(4).fill(95),
