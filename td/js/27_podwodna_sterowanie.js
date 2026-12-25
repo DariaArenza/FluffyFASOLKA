@@ -24,7 +24,7 @@ function tdTowerStats(k, lv, sen, rk) {
           (lv === 3 ? " · także stwory obok" : "") +
           ` · zasięg ${v("rng")}`,
       }[k] ||
-      (OGN_TXT[k] && (() => OGN_TXT[k](v))); // 24k
+      (OGN_TXT[k] && (() => OGN_TXT[k](v))); // ogień (24k), woda (24l), ziemia (24m)
   if (stats) return stats();
   // połączone wieże (24e): zdanie z tego, co mają
   return (
@@ -61,6 +61,7 @@ function tdArc(x, y, n) {
 const TD_KOLA = [
   { r: 50, od: -135, zy: ["ogien"] },
   { r: 101, od: -126, zy: ["lod", "grom", "wiatr", null] },
+  { r: 152, od: -157.5, zy: ["woda", "ziemia"] },
 ];
 const TD_KOLA_G = 24; // połowa grubości pierścienia
 // Układ menu przy kręgu (x, y): { x, y – środek pierścieni, R – promień z pierścieniem, poz: {wieża: [x, y]}, kola: [{ r, pola: [{ z, a, b }] }] } (kąty w radianach)
@@ -107,7 +108,7 @@ function tdOpen(kind, x, y, ref, quiet) {
         okf: () => TD.coins >= tdCena(id),
         act: 1,
         btn: "Zbuduj · " + (tdCena(id) || "za darmo"),
-        info: { t: /owa$/.test(t.n) ? t.n + " wieża" : t.n, k: id, lv: 0 },
+        info: { t: /(owa|żana)$/.test(t.n) ? t.n + " wieża" : t.n, k: id, lv: 0 },
         fn: () => ((TD_LASTK = id), tdBuild(x, y, id)),
       };
     });

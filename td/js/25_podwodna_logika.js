@@ -197,6 +197,7 @@ function tdStartWave() {
   uczStart(); // 36
   prStart(); // 37
   ognStart(); // 24k
+  klebPelno(); // 24m
   TD.queueT = TD.queue.length ? TD.queue[0][1] : 0;
   TD.mode = "wave";
   TD.menu = null;
@@ -249,8 +250,8 @@ function tdArcHit(s, e) {
 function tdUpdShots(dt) {
   // Kryształowe strzały lecą za celem; po trafieniu znikają
   for (const s of TD.shots) {
-    if (s.k === "lam") {
-      s.done = lamLot(s, dt); // lampion sam szuka celu (24k)
+    if (TD_LOT[s.k]) {
+      s.done = TD_LOT[s.k](s, dt); // lampion, bańka, bomba (24k, 24l, 24m)
       continue;
     }
     const e = s.tgt;
@@ -283,6 +284,8 @@ function tdSim(dt) {
   tdAuras();
   oblSpadTick(dt); // spadający obłok myszki (34d)
   smokTick(dt); // smoczki (24k)
+  wodaTick(dt); // fale Muszli, bańki, schnięcie (24l)
+  ziemiaTick(dt); // kłębki Różanej, trucizna (24m)
   zjTick(dt); // zjawisko mapy (35)
   if (TD.mode !== "wave") return;
   if (TD.queue.length && (TD.queueT -= dt) <= 0) {

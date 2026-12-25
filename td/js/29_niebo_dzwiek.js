@@ -257,6 +257,17 @@ const SFX_GAP = {
     lamb: 0.12,
     jaj: 1.6,
     smok: 0.5,
+    des: 1.4,
+    mus: 0.5,
+    akw: 0.25,
+    ban: 0.2,
+    banp: 0.1,
+    roz: 0.6,
+    rozk: 0.1,
+    moz: 0.25,
+    mozb: 0.15,
+    muc: 0.25,
+    kre: 0.4,
     para: 0.2,
     wia: 2.6,
     gust: 0.5,
@@ -315,6 +326,25 @@ const SFX = {
   // Smocze jajo: trzask w gnieździe; smoczek: pisk i długi zionący płomień
   jaj: (n, z) => (z(0.03, 2600, 0.018, 1500), z(0.03, 3200, 0.014, 1900, 0.09), z(0.18, 420, 0.022, 240, 0.02, 0.05)),
   smok: (n, z) => (n(523, 0.16, 0.04, "triangle", 1047), n(784, 0.22, 0.034, "triangle", 1175, 0.14), z(0.8, 620, 0.05, 260, 0.2, 0.15)),
+  // Deszczowa: cichy szelest deszczu i dwie krople
+  des: (n, z) => (z(0.55, 2400, 0.018, 1700, 0, 0.12), n(1175, 0.1, 0.012, "sine", 1568, 0.12), n(988, 0.1, 0.01, "sine", 1319, 0.31)),
+  // Muszla: szum fali, który narasta i opada
+  mus: (n, z) => (z(0.5, 500, 0.045, 1500, 0, 0.18), z(0.55, 1500, 0.03, 420, 0.4, 0.08), n(musTone(1), 0.6, 0.014, "sine", 0, 0.05, 0.15)),
+  // Akwarium: krótki plusk strumienia
+  akw: (n, z) => (z(0.2, 1100, 0.045, 2300, 0, 0.03), n(520, 0.12, 0.022, "sine", 880, 0.02)),
+  // Bańki: miękkie „blup” w górę; pęknięcie – małe „pyk”
+  ban: (n) => (n(392, 0.13, 0.03, "sine", 784), n(587, 0.12, 0.018, "sine", 988, 0.09)),
+  banp: (n, z) => (n(988, 0.06, 0.028, "sine", 1568), z(0.05, 2600, 0.016, 1500)),
+  // Różana: szelest liści; ukłucie – drobne trzaśnięcie
+  roz: (n, z) => (z(0.12, 2000, 0.02, 1100, 0, 0.03), z(0.1, 1600, 0.014, 900, 0.1, 0.03)),
+  rozk: (n, z) => (z(0.04, 2400, 0.024, 1200), n(440, 0.07, 0.02, "triangle", 294)),
+  // Moździerz: głuche „pum” i miękki wybuch
+  moz: (n, z) => (n(196, 0.16, 0.06, "triangle", 110), z(0.12, 520, 0.045, 240, 0, 0.01)),
+  mozb: (n, z) => (z(0.4, 460, 0.075, 170, 0, 0.012), n(165, 0.26, 0.05, "triangle", 90)),
+  // Muchomor: „puf” zarodników i bulgot
+  muc: (n, z) => (z(0.28, 800, 0.032, 420, 0, 0.05), n(262, 0.1, 0.02, "sine", 349, 0.08), n(220, 0.1, 0.018, "sine", 311, 0.18)),
+  // Kret: sypie się ziemia, wyskok i stuknięcie kasku
+  kre: (n, z) => (z(0.3, 420, 0.055, 700, 0, 0.05), n(294, 0.16, 0.036, "triangle", 587, 0.08), n(784, 0.08, 0.016, "sine", 698, 0.24)),
   // Gejzer: bulgot i syk pary
   para: (n, z) => (n(190, 0.12, 0.05, "sine", 340), z(0.45, 2600, 0.035, 5200, 0.05, 0.05)),
   // Altana (tylko przy budowie): dzwoneczki na wietrze

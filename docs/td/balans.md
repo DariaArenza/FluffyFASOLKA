@@ -1,6 +1,6 @@
 # Little Bean Defense – balans
 
-Stan na lbd-0.9.105. **Opis stanu, nie historia:** nowy pomiar wpisz w miejsce starego.
+Stan na lbd-0.9.106. **Opis stanu, nie historia:** nowy pomiar wpisz w miejsce starego.
 
 ## Cel trudności
 Przeciętny gracz zwykle wygrywa 20 fal mieszaną obroną, początkujący nie zawsze. Jedna obrona nie może być jedyną dobrą. Gra ma stawiać opór: gdy przeciętny gracz przechodzi mapę bez straty życia, jest nudno (uwaga: „ładna gra, ale nudna, szybko się nudzi”).
@@ -51,20 +51,32 @@ Różnice mieszczą się w przypadku: wiatr niczego nie psuje, ale też wyraźni
 
 Różnice mieszczą się w przypadku. Bot sam stawia wieże blisko, więc zysk gracza na pętli może być większy. Większy promień sąsiada też nic nie zmienił (mieszana 95–100 → 90–100%).
 
-## Żywioły i wieże ognia (25.12.2026, przeciętny gracz, z łączeniem, wygrane przed → po)
-Przed: lbd-0.9.104, 20 gier; po: lbd-0.9.105, 12–15 gier.
+## Żywioły i wieże ognia, wody i ziemi (25.12.2026, z łączeniem, 20 gier na komórkę)
+Przeciętny gracz. „→” to zmiana lbd-0.9.105 → 0.9.106.
 
-| Mapa | Mieszana (bez ognia) | Wszystkie żywioły | Same Kryształowe | Same Gromu | Same Soczewki | Same Lampiony | Same Jaja | Tylko wieże ognia |
-|---|---|---|---|---|---|---|---|---|
-| Wietrzna łąka | 100 → 100% | 100 → 100% | 25 → 33% | 0 → bez pomiaru | 0% | 0% | 47% | 93% |
-| Ogród dmuchawców | 95 → 93% | 100 → 100% | 0 → 13% | 0 → 7% | 7% | 87% | 87% | 100% |
-| Wełniana Dolina | 85 → 100% | 80 → 100% | 5 → 60% | 0 → 0% | 0% | 0% | 13% | 7% |
-| Burzowa przełęcz | 90 → 100% | 95 → 100% | 5 → 7% | 0 → bez pomiaru | 0% | 20% | 0% | 67% |
+| Obrona | Wietrzna łąka | Ogród | Wełniana Dolina | Burzowa przełęcz |
+|---|---|---|---|---|
+| Mieszana (bez ognia, wody i ziemi) | 100 → 100% | 95 → 95% | 100 → 100% | 100 → 100% |
+| Wszystkie sześć żywiołów | 95% | 95% | 100% | 100% |
+| Tylko ogień (cztery wieże) | 90 → 90% | 100 → 90% | 5 → 5% | 70 → 55% |
+| Tylko woda (cztery wieże) | 55% | 75% | 85% | 50% |
+| Tylko ziemia (cztery wieże) | 75% | 90% | 80% | 100% |
+| Same Lampiony | 0 → 0% | **90 → 35%** | 0 → 0% | 20 → 10% |
+| Same Jaja | 45 → 10% | **85 → 40%** | 10 → 0% | 0 → 0% |
+| Same Deszczowe | 0% | 5% | 0% | 0% |
+| Same Muszle | 25% | 65% | 70% | 60% |
+| Same Akwaria | 20% | 70% | 60% | 0% |
+| Same Bańki | 35% | 45% | 55% | 45% |
+| Same Różane | 80% | 5% | 20% | 80% |
+| Same Moździerze | 25% | 80% | 30% | 15% |
+| Same Muchomory | 35% | 0% | 40% | 70% |
+| Same Krety | 5% | 40% | 35% | 5% |
 
-- „Wszystkie żywioły” po zmianie to obrona z nowymi wieżami ognia. Początkujący z nimi: łąka i Ogród ok. 87%, mieszana bez nich 53% i 27–47%.
-- Mieszana wygrywa zawsze, jeden rodzaj zwykle rzadko. **Wyjątek: Ogród** (dwie krótkie drogi, dużo monet na start), tam same Lampiony, Jaja albo tylko ogień wystarczają. Podniesienie `hpMul` 2,0 → 2,3 pomogło mało; 2,5 (58–83%) odrzucone, bo początkujący z mieszaną spadał do 27%. Same Kryształowe na Wełnianej: tylko jeden z pięciu żywiołów jest na nie odporny.
-- Do setnej fali (3 gry, dobry gracz, łąka): wszystkie żywioły 2 z 3, tylko ogień 0 z 3 (przegrywa ok. 29. fali), więc w wyzwaniu jeden żywioł nie wystarcza.
-- Pierwsze liczby Jaja były za mocne (same Jaja 87% i 100%); osłabiony smoczek i 18 zamiast 16 stworów na wyklucie. Gdy ogień dalej będzie za silny, zmniejszyć najpierw `smd` Jaja i `dmg` Lampionów (24k).
+- Początkujący: wszystkie sześć żywiołów 85 / 75 / 70 / 95% (łąka, Ogród, Wełniana, Burzowa); mieszana 55 / 35 / 55 / 80%. Nowe wieże pomagają początkującym.
+- Żadna wieża sama nie wygrywa wszędzie; najwyżej 80% na jednej mapie. Deszczowa celowo jest słaba sama, bo pomaga gromowi i lodowi.
+- **Ogród:** pomogło zmniejszenie `dmg` Lampionów (10 → 9 na 1. poziomie) i grzania obok Jaja (`dmg` 3 → 2), bo to ono wygrywało na krótkich drogach. Osłabianie smoczka (`smd`, `ogp`, `cie`) nic nie dawało (75–90%), więc zostało tylko lekkie `smd`.
+- Tylko ogień i tylko ziemia dalej wygrywają na Ogrodzie w 90%, ale to już cztery różne wieże. Na wodę i ziemię nie ma odpornych stworów; dodanie ich to najlepszy następny krok (czeka na zgodę). `hpMul` 2,5 na Ogrodzie odrzucone: początkujący z mieszaną spadał do 27%.
+- Do setnej fali (4 gry, dobry gracz, łąka): wszystkie żywioły 3 z 4, sama woda i sama ziemia 0 z 4 (przegrywają ok. 17. i 71. fali), więc w wyzwaniu jeden żywioł nie wystarcza.
 
 ## Fale 21–100: druga połowa jest pusta (testerzy, 25.12.2026)
 - Zrzut testera: setna fala, 20 żyć, 27 806 monet, 20/20◆, 21 kart, kilka Dalekich latarni; „od połowy gry” nic się nie działo.

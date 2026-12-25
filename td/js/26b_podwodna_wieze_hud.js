@@ -91,7 +91,14 @@ function tdEnemy(e) {
     wob = Math.sin(6 * T + e.ph),
     icon = !!e.icon, // obrazek w zapowiedzi fali i w Zasadach
     x = e.x + (e.k === "b" ? 2 * Math.sin(7 * T + e.ph) : 0),
-    y = e.y + e.off - (def.fly && !icon ? def.fly + 1.5 * Math.sin(2.5 * T + e.ph) : 0) - (e.jmp > 0 ? skyJump(e) : 0) - (e.pch > 0 ? zjLot(e) : 0);
+    y =
+      e.y +
+      e.off -
+      (def.fly && !icon ? def.fly + 1.5 * Math.sin(2.5 * T + e.ph) : 0) -
+      (e.jmp > 0 ? skyJump(e) : 0) -
+      (e.pch > 0 ? zjLot(e) : 0) -
+      (e.ban > 0 ? banLift(e) : 0) -
+      (e.pod > 0 ? 22 * Math.sin(Math.PI * 2 * e.pod) : 0);
   if (!icon && e.k !== "b") {
     ctx.fillStyle = "rgba(30,26,90,.2)";
     ell(x, e.y + e.off + tdLift(type) + r * 0.35, r * 0.8, r * 0.24);
@@ -108,8 +115,12 @@ function tdEnemy(e) {
   if (e.slow > 0) skyEnSlow(x, y, r, e.ph);
   if (e.heal) skyEnHeal(x, y, r, e.ph);
   if (e.mist > 0) skyEnMist(e, x, y, r);
-  if (e.ice > 0) skyEnIce(e, x, y, r);
+  if (e.ban > 0)
+    banStwor(e, x, y, r); // wisi w bańce (28zc)
+  else if (e.ice > 0) skyEnIce(e, x, y, r);
   else if (e.freeze > 0) skyEnFreeze(e, x, y, r);
+  if (e.mok > 0) mokStwor(x, y, r, e.ph); // 28zc
+  if (e.tru > 0) truStwor(x, y, r, e.ph); // 28zd
   if (e.hit > 0) {
     ctx.fillStyle = `rgba(255,255,255,${3 * e.hit})`;
     circ(x, y, r);

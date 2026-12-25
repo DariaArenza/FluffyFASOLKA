@@ -92,7 +92,7 @@ function tdBuild(x, y, k) {
   TD.towers.push({ k, x, y, lv: 0, rk: 0, cd: 0.2, stun: 0, aim: -1.57, anim: 0, spent: cost, fresh: cost, gr: gratis ? TD.wave + 1 : 0 });
   tdFx(x, y - 6, TDC.stoneL, 8);
   tdSfx("build");
-  tdSfx({ kry: "kr", grom: "st", wia: "wia", alt: "alt", pod: "pod", pie: "pie", soc: "soc", lam: "lam", jaj: "jaj" }[k]); // wieża przedstawia się swoim odgłosem
+  tdSfx({ kry: "kr", grom: "st" }[k] || k); // wieża przedstawia się swoim odgłosem
   rapTd("build", k);
   tdMergeTip(tdTowerAt(x, y));
 }

@@ -3,6 +3,7 @@
 //   soc – ciągły promień w najsilniejszego stwora, tym mocniejszy, im dłużej świeci w tego samego (na bossy),
 //   lam – w ciszy zbiera zapas, potem wypuszcza wszystkie lampiony naraz: lecą powoli i wybuchają w grupie,
 //   jaj – grzeje stwory tuż obok, a pokonane stwory ogrzewają jajo; wykluty smoczek leci drogą od bazy do portalu.
+// OGN_FIRE, OGN_TXT i TD_LOT służą też wieżom wody i ziemi (24l, 24m).
 // Woła: tdSkyFire (24c) – OGN_FIRE, tdUpdShots (25) – lamLot, tdHit (25c) – jajGrzej, tdSim (25) – smokTick, tdStartWave (25) – ognStart.
 // Pola wieży: soc – cel, grzS (ile s świeci), prom (stwory pod promieniem), promT; lam – zap; jaj – cie. Rysunki: 28zb.
 Object.assign(TD_TOWERS, {
@@ -40,7 +41,7 @@ Object.assign(TD_TOWERS, {
       [100, 0],
       [150, TD_MASTER_EN],
     ],
-    dmg: [10, 15, 22, 25, 34],
+    dmg: [9, 13, 19, 22, 30],
     rng: [122, 127, 132, 139, 139],
     rate: [1.7, 1.6, 1.5, 1.4, 1.4],
     area: [30, 32, 34, 38, 38],
@@ -63,11 +64,11 @@ Object.assign(TD_TOWERS, {
       [105, 0],
       [160, TD_MASTER_EN],
     ],
-    dmg: [3, 5, 8, 11, 11],
+    dmg: [2, 4, 6, 9, 9],
     rng: [84, 88, 92, 98, 98],
     rate: [0.5, 0.5, 0.5, 0.5, 0.5],
     cie: [18, 17, 16, 15, 15], // po ilu pokonanych stworach wykluwa się smoczek
-    smd: [10, 15, 22, 32, 60], // obrażenia smoczka
+    smd: [8, 12, 18, 27, 50], // obrażenia smoczka
     smn: [1, 1, 1, 2, 1], // ile smoczków naraz
     ogp: [6, 9, 13, 17, 26],
     ogs: [2, 2, 2.5, 3, 4],
@@ -172,6 +173,7 @@ const OGN_FIRE = {
   },
 };
 // ---------- lampion w locie ----------
+// Pociski z własnym lotem: rodzaj → funkcja (s, dt), zwraca true, gdy pocisk zniknął (woła tdUpdShots, 25); ban, bom – 24l, 24m
 // Zwraca true, gdy lampion już zniknął
 function lamLot(s, dt) {
   if ((s.wait -= dt) > 0) return false;
@@ -210,6 +212,7 @@ function lamLot(s, dt) {
   tdSfx("lamb");
   return true;
 }
+const TD_LOT = { lam: lamLot };
 // ---------- smoczek ----------
 // Pokonany stwór ogrzewa najbliższe jajo
 function jajGrzej(e) {

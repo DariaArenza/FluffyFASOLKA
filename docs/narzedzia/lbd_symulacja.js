@@ -2,7 +2,7 @@
 // Użycie: node docs/narzedzia/lbd_symulacja.js '<json>', np. '{"N":6,"cases":[{"n":"M3","lv":2,"mods":[{"hpMul":1.4}]}]}'
 // cases: n – nazwa, q – dopisek adresu, lv – numer mapy od 0, mods – zmienione pola mapy (każdy wpis to osobna próba)
 //   w mods także: tw – statystyki wież {"grom":{"dmg":[16,24,35,50]}}, kb – Kryształowa na bossy, st – stałe z 24 {"TD_SEN":0.2,"TD_KUB":0.3}, kubX – gdzie na dywaniku (x) stwór dostaje kubraczek
-// plans: gk, g, k, o, os, ol, oj (sam Piecyk, Soczewka, Lampiony, Jajo), og (cztery wieże ognia), now (wszystkie żywioły z nowymi wieżami ognia), mix, sup, roz (wszystkie żywioły), mad (wieża pod zapowiedzianą falę); skills: 0 początkujący, 1 przeciętny, 2 dobry; N – ile losowań; W – ile przeglądarek naraz
+// plans: gk, g, k, o, os, ol, oj (sam Piecyk, Soczewka, Lampiony, Jajo), og (cztery wieże ognia), woda wd, wm, wa, wb (sama Deszczowa, Muszla, Akwarium, Bańki), wo (cztery), ziemia zr, zm, zc, zk (sama Różana, Moździerz, Muchomor, Kret), zi (cztery), wsz (wszystkie sześć żywiołów), now (bez wody i ziemi), mix, sup, roz (wszystkie żywioły), mad (wieża pod zapowiedzianą falę); skills: 0 początkujący, 1 przeciętny, 2 dobry; N – ile losowań; W – ile przeglądarek naraz
 // loss:1 – 1000 żyć i średnia liczba straconych (dokładniejsze niż % wygranych przy porównaniach); hist:1 – straty w każdej fali; geo:1 – długość trasy i zasięg kręgów
 // merge:1 – łączy wieże, br:1 – druga droga 4. poziomu, inf:1 – dalej po wygranej, do setnej fali (wygrana = setna fala); log:1 – stan gry co 10 fal; js – kod wykonany przed grą, np. "TD_FAR_HP=[0.05,0.001]" (też w mods)
 // bezObl:1 – bot nie używa obłoku myszki; wiatr:1 – bot łapie wiatr na Wietrznej łące (35b)

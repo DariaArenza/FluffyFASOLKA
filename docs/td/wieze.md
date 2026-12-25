@@ -1,8 +1,8 @@
 # Little Bean Defense – wieże, ulepszenia, karty i obłok
 
-Stan na lbd-0.9.105. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Liczby każdej wieży są w `td/js/24c_niebo_wieze.js`, `24k_niebo_ogien.js` i `24e_niebo_laczenie.js`; tutaj zasady, wygląd i decyzje.
+Stan na lbd-0.9.106. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Liczby każdej wieży są w `td/js/24c_niebo_wieze.js`, `24k_niebo_ogien.js`, `24l_niebo_woda.js`, `24m_niebo_ziemia.js` i `24e_niebo_laczenie.js`; tutaj zasady, wygląd i decyzje.
 
-## Wieże do budowania (cztery wieże ognia: niżej, „Wieże ognia”)
+## Wieże do budowania (wieże ognia, wody i ziemi: niżej, osobne części)
 | Wieża | Rola | Wygląd (zaakceptowany) | Poziom 4: jedna z dwóch dróg |
 |---|---|---|---|
 | Kryształowa `kry` (50) | szybkie strzały w jeden cel najbliżej bazy; bossy ×1,4 (`TD_KRY_BOSS`) | filar **terakota**, złote opaski, nad głowicą unosi się błękitny kryształ | Przebicie pancerza / Podwójny strzał |
@@ -69,19 +69,20 @@ Powód: testerzy – gra „za prosta”, wieże biją tym samym. Pięć żywio�
 
 | Stwór | Słaby na (×1,5) | Odporny na (×0,5) |
 |---|---|---|
-| ogień | lód: Kryształowa | ogień: wieże ognia |
+| ogień | lód: Kryształowa; woda: wieże wody | ogień: wieże ognia |
 | woda | grom: Gromu | lód: Kryształowa |
 | ziemia | powietrze: Podmuch, Wiatraczek | grom: Gromu |
 | lód | ogień: wieże ognia | powietrze: Podmuch, Wiatraczek |
-| powietrze | grom: Gromu | powietrze: Podmuch, Wiatraczek |
+| powietrze | grom: Gromu; ziemia: wieże ziemi | powietrze: Podmuch, Wiatraczek |
 
+- Stwór może mieć kilka słabości (`slab` w `ZY` to lista). Na wodę i ziemię żaden stwór nie jest dziś odporny, dlatego obrona z samych wież wody albo ziemi wygrywa częściej niż z samego ognia; odporność czeka na decyzję użytkowniczki.
 - Liczby w `ZYS`, żywioł wieży w `ZY_W`. Altana nie ma żywiołu. Połączona wieża ma oba żywioły składników i liczy się lepszy (`zyMoc`).
 - **Wiatr kruszy ziemię:** stwór przez 3 s dostaje +30% od wszystkich wież, bo sam mnożnik nic nie dawał (Podmuch bije słabo, Wiatraczek wcale). Na lodzie i na stworach powietrza wiatr spowalnia i cofa o połowę słabiej.
 - Które fale: od 4. co druga, po 20. każda, od 41. dwa żywioły naraz (`zyFala`). Wynika z numeru mapy i fali, wczytanie gry tego nie zmienia; każda piątka takich fal ma wszystkie pięć żywiołów. Bossowie do 20. fali i Nocny Smok bez żywiołu.
 - Odporność nauczona (36) i żywiołowa się nie mnożą: działa mocniejsza, żeby wieża nie biła prawie zera.
 - Gracz widzi: baner „Przygotuj się: idzie fala ognia!”, znaczek przy liczniku fali, znaczek na stworze, strzałkę przy mocnym i słabym ciosie, zielone i różowe strzałki w menu budowy, pasek na karcie wieży, pierścień w kolorze żywiołu pod wieżą, okienko „Żywioły” (pierwszy raz samo, potem po dotknięciu znaczka). Każdy żywioł ma własny **kształt**, nie tylko kolor.
 
-## Wieże ognia (24j, 24k, rysunki 28za, 28zb, lbd-0.9.105)
+## Wieże ognia (24j, 24k, rysunki 28za, 28zb)
 „Wykorzystajmy wszystkie, ale niech każda robi coś innego” (użytkowniczka, 25.12.2026). Szkice: `docs/narzedzia/lbd_szkice_ognia.js`.
 
 | Wieża | Rola | Wygląd | Poziom 4: drogi |
@@ -101,20 +102,53 @@ Powód: testerzy – gra „za prosta”, wieże biją tym samym. Pięć żywio�
 - Łączenie jest wspólne dla wszystkich wież ognia: z Wiatraczkiem Smoczy miech, z Kryształową Gejzer. Pasek „czemu nie da się połączyć” pokazuje jedną wieżę na wynik, inaczej obrazki się nie mieszczą.
 - Odrzucone: misa z płomieniem („zbyt oklepana”).
 
+## Wieże wody (24l, rysunki 28zc)
+Szkice: `docs/narzedzia/lbd_szkice_zywiolow.js`. Żywioł mocny na stwory ognia.
+
+| Wieża | Rola | Wygląd | Poziom 4: drogi |
+|---|---|---|---|
+| Deszczowa `des` (75) | pada na cały krąg i moczy; mokry stwór przez 3 s dostaje 20–35% więcej od wież gromu i lodu. Sama bije słabo, ma stać obok nich | kobaltowy filar, złota obręcz z konewką, krople | Ulewa (prawie dwa razy częściej) / Do suchej nitki (+60%) |
+| Muszla `mus` (95) | co 4–4,6 s fala płynie drogą naprzeciw stworom, rani po kolei, zmywa mgłę, tarcze i kubraczki | koralowa muszla z perłą na fali | Długa fala / Przypływ (spycha lekkie stwory) |
+| Akwarium `akw` (80) | strumień w prostej linii tam, gdzie trafi najwięcej stworów; daleki zasięg | kula z wodą i złotą rybką, szklana rurka | Długi strumień / Dwie rybki (dwa strumienie) |
+| Bańki mydlane `ban` (85) | bańka unosi stwora (nie idzie, ale można go bić), pęka i rani obok; ciężkiego uniesie tylko wielka, bossa żadna | morski kociołek z pianą i różowym kółkiem | Wielka bańka / Dwie bańki |
+
+| Wieża | 2 | 3 | 5 | 6 | 7 |
+|---|---|---|---|---|---|
+| Deszczowa | Kałuże (mokre 2 s dłużej) | Zimny deszcz (spowalnia) | Przemoczenie (+12% od wszystkich) | Łamacz osłon | obie drogi naraz |
+| Muszla | Mokry piasek (spowalnia) | Perła (pierwszy trafiony ×3) | Dobicie | Łamacz osłon | obie drogi naraz |
+| Akwarium | Mocny strzał (co 4. ×2,5) | Rozpęd (+15% za każdego następnego, do 60%) | Dobicie | Łamacz osłon | obie drogi naraz |
+| Bańki mydlane | Śliskie mydło (spowalnia) | Drobne bańki (3 małe po 40%) | Mydło w oczach (+15% od wszystkich) | Łamacz osłon | obie drogi naraz |
+
+## Wieże ziemi (24m, rysunki 28zd)
+Żywioł mocny na stwory powietrza.
+
+| Wieża | Rola | Wygląd | Poziom 4: drogi |
+|---|---|---|---|
+| Różana `roz` (70) | rozkłada na drodze kolczaste kłębki; w przerwie zbiera zapas, więc dobrze postawić ją wcześnie | złoty filar, krzak róż | Gęsty krzew (dwa razy więcej kłębków) / Twarde kolce |
+| Moździerz `moz` (100) | rzadko, daleko, w największą grupę; nie sięga blisko (75, różowy krąg na mapie) | bambusowa lufa z nasionami | Wielka bomba / Trzy bomby |
+| Muchomor `muc` (85) | trucizna zabiera 3–5% pełnego zdrowia na sekundę przez 5 s, omija pancerz i działa za zasięgiem; na bossa ×0,35. Najwyżej 60% zdrowia stwora, bossowi 25% (`TRU_MAX`) | czerwony kapelusz w kropki, mali towarzysze | Zarodniki (trzy naraz) / Mocny jad (8%) |
+| Kret `kre` (95) | kopie pod drogą, wyskakuje pod największą grupą, podrzuca, rani i ogłusza 0,7–1,3 s; bossa tylko spowalnia | kopiec, kret w kasku z lampką | Wielki kopiec / Dwa krety |
+
+| Wieża | 2 | 3 | 5 | 6 | 7 |
+|---|---|---|---|---|---|
+| Różana | Zadrapanie (spowalnia) | Pękające kłębki (40% obok) | Dobicie | Łamacz osłon | obie drogi naraz |
+| Moździerz | Wstrząs (spowalnia) | Odłamki (40% dalej) | Huk (+15% od wszystkich) | Łamacz osłon | obie drogi naraz |
+| Muchomor | Rozsiewanie (trucizna przechodzi dalej) | Mdłości (spowalnia) | Dobicie | Łamacz osłon | obie drogi naraz |
+| Kret | Zdarcie osłon | Piach w oczach (+12% od wszystkich) | Znaleziony skarb (25 monet za falę) | Łamacz osłon | obie drogi naraz |
+
+- Wieże wody i ziemi **na razie z niczym się nie łączą i nie mają gałęzi Ulepszeń**: czeka na zgodę użytkowniczki. Karta wieży mówi „Ta wieża się nie łączy”.
+- Liczby na kartach i w Poradniku biorą się z listy `TD_STATY`; nowa wieża dopisuje tam swoje.
+
 ## Menu budowy: pierścienie żywiołów (27 `TD_KOLA`, rysunek `zyMenu` w 28za)
-- Prośba użytkowniczki: półprzezroczyste pierścienie w kolorach żywiołów. Wewnętrzny (promień 50) czerwono-różowy: cztery wieże ognia. Zewnętrzny (101): lód, grom, powietrze i Altana bez żywiołu, każdy wycinek w swoim kolorze.
-- Mieści się na telefonie (sprawdzone 667×375 i 844×390); karta wieży stoi obok pierścieni i ich nie zasłania.
-- Miejsce na dalsze wieże: trzeci pierścień o promieniu ok. 152 (ok. 14 wież); większy nie zmieści się na telefonie.
+- Prośba użytkowniczki: półprzezroczyste pierścienie w kolorach żywiołów. Wewnętrzny (promień 50): cztery wieże ognia. Środkowy (101): lód, grom, powietrze i Altana bez żywiołu. Zewnętrzny (152): u góry woda, na dole ziemia. Każdy wycinek w swoim kolorze.
+- Mieści się na telefonie (sprawdzone 667×375 i 844×390 na każdym kręgu Ogrodu); karta wieży stoi obok pierścieni. Większego pierścienia już nie będzie, bo zajmuje całą wysokość ekranu.
+- Miejsce na następne wieże: w zewnętrznym do ok. 14, w środkowym do 10 (jest 5). Lód, powietrze i grom potrzebują 7 nowych miejsc.
 
 ## Plan: po cztery wieże na każdy żywioł
-Woda, lód, ziemia, powietrze i grom – „tyle samo wież dodamy do ziemi, wody, powietrza itd.”. Deszczowa, Różana i Moździerz (szkice `docs/narzedzia/lbd_szkice_wiez.js`) wchodzą. Szkice wszystkich: `docs/narzedzia/lbd_szkice_zywiolow.js`. **Wszystkie wieże, role i rysunki zaakceptowane przez użytkowniczkę (25.12.2026).** Kolejność: najpierw woda i ziemia (nie mają jeszcze żadnej wieży), potem lód, powietrze i grom. Kolory dobieramy sami, każda wieża ma być wyraźnie inna.
+Woda, lód, ziemia, powietrze i grom – „tyle samo wież dodamy do ziemi, wody, powietrza itd.”. Szkice wszystkich: `docs/narzedzia/lbd_szkice_zywiolow.js`. **Wszystkie wieże, role i rysunki zaakceptowane przez użytkowniczkę (25.12.2026).** Ogień, woda i ziemia gotowe; następne: lód, powietrze i grom. Kolory dobieramy sami, każda wieża ma być wyraźnie inna.
 
 | Żywioł | Wieże (pogrubione są już w grze) |
 |---|---|
-| Woda | Deszczowa (moczy krąg; mokry stwór mocniej dostaje od gromu i lodu), Muszla (fala wzdłuż drogi, zmywa osłony), Akwarium (daleki strumień w linii, przebija), Bańki mydlane (unosi stwora, bańka pęka i rani obok) |
 | Lód | **Kryształowa**, Śnieżna kula (zbiera śnieg, zamieć zamraża cały krąg), Lodziarnia (śliskie plamy lodów na drodze), Bałwanek (piąta śnieżka zmienia stwora w wybuchającą bryłę) |
-| Ziemia | Różana (kolczaste kłębki na drodze), Moździerz (rzadko, daleko, w grupę; nie sięga blisko), Muchomor (trucizna zabiera procent zdrowia), Kret (wyskakuje pod największą grupą, podrzuca i ogłusza) |
 | Powietrze | **Wiatraczek**, **Podmuch**, Sterowiec (lata nad całą mapą, zrzuca woreczki na tłum), Dzwonki (dźwięk w kręgu, tym mocniejszy, im większy tłum) |
 | Grom | **Gromu**, Magnes (ściąga stwory w gromadę, zrywa osłony), Słoik z piorunem (ładuje się od strzałów sąsiadek, jedno ogromne uderzenie), Cewki (dwie łączy łuk prądu) |
-
-Zaakceptowane, do zrobienia razem z tymi wieżami: **wieże wody są mocne na ogień, a wieże ziemi na powietrze** (dodatkowo do tabeli żywiołów wyżej, więc stwór ognia i powietrza ma dwie słabości; pole `slab` w `ZY` jest dziś pojedyncze).

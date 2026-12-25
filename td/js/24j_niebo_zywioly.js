@@ -3,18 +3,36 @@
 // Wieża ma jeden żywioł, połączona – oba swoich składników i liczy się lepszy (zyMoc). Bossowie do 20. fali i Nocny Smok są bez żywiołu.
 // Woła: tdFoeNew (25c) – zyDaj, tdHit (25c) – zyTraf, tdSkyFire (24c) – zyWiatr i zyWiatrQ, tdSim (25) – zyTick, updateTD (25b) – zyZapowiedz,
 // rysunki – 26b (zyStwor, zyPierscien), 26c (zyMenu, zyBaner, zyOknoDraw), 26d (zyPasek), 26g (zyPrzyFali).
+// slab – żywioły wież mocnych na tego stwora, odp – na który jest odporny
 const ZY = {
-  ogien: { n: "ogień", d: "ognia", N: "Ogień", slab: "lod", odp: "ogien", c: "#F0587A", cl: "#FFD9E0" },
-  woda: { n: "woda", d: "wody", N: "Woda", slab: "grom", odp: "lod", c: "#3E95E0", cl: "#D6EBFF" },
-  ziemia: { n: "ziemia", d: "ziemi", N: "Ziemia", slab: "wiatr", odp: "grom", c: "#A0704A", cl: "#F3E2CF" },
-  lod: { n: "lód", d: "lodu", N: "Lód", slab: "ogien", odp: "wiatr", c: "#4DBBE6", cl: "#D9F4FD" },
+  ogien: { n: "ogień", d: "ognia", N: "Ogień", slab: ["lod", "woda"], odp: "ogien", c: "#F0587A", cl: "#FFD9E0" },
+  woda: { n: "woda", d: "wody", N: "Woda", slab: ["grom"], odp: "lod", c: "#3E95E0", cl: "#D6EBFF" },
+  ziemia: { n: "ziemia", d: "ziemi", N: "Ziemia", slab: ["wiatr"], odp: "grom", c: "#A0704A", cl: "#F3E2CF" },
+  lod: { n: "lód", d: "lodu", N: "Lód", slab: ["ogien"], odp: "wiatr", c: "#4DBBE6", cl: "#D9F4FD" },
   // powietrze (dodane 25.12.2026, „zapomnieliśmy o tym żywiole”); klucz „wiatr” jest wspólny dla stworów i wież
-  wiatr: { n: "powietrze", d: "powietrza", N: "Powietrze", slab: "grom", odp: "wiatr", c: "#3DB39A", cl: "#D8F5EC" },
+  wiatr: { n: "powietrze", d: "powietrza", N: "Powietrze", slab: ["grom", "ziemia"], odp: "wiatr", c: "#3DB39A", cl: "#D8F5EC" },
   // tylko wieże
   grom: { n: "grom", d: "gromu", N: "Grom", c: "#E3A81C", cl: "#FFF1C2" },
 };
 const ZY_ST = ["ogien", "woda", "ziemia", "lod", "wiatr"]; // żywioły stworów
-const ZY_W = { kry: "lod", grom: "grom", wia: "wiatr", pod: "wiatr", pie: "ogien", soc: "ogien", lam: "ogien", jaj: "ogien" };
+const ZY_W = {
+  kry: "lod",
+  grom: "grom",
+  wia: "wiatr",
+  pod: "wiatr",
+  pie: "ogien",
+  soc: "ogien",
+  lam: "ogien",
+  jaj: "ogien",
+  des: "woda",
+  mus: "woda",
+  akw: "woda",
+  ban: "woda",
+  roz: "ziemia",
+  moz: "ziemia",
+  muc: "ziemia",
+  kre: "ziemia",
+};
 let ZYS = {
   mocno: 1.5, // cios w słaby punkt
   slabo: 0.5, // cios w odpornego
@@ -30,7 +48,7 @@ const zyW = (k) => ZY_PAM[k] || (ZY_PAM[k] = [...new Set((TD_TOWERS[k].mut ? tdM
 function zyMoc(k, z) {
   if (!z) return 0;
   const l = zyW(k);
-  return l.includes(ZY[z].slab) ? 1 : l.length && l.every((q) => q === ZY[z].odp) ? -1 : 0;
+  return ZY[z].slab.some((q) => l.includes(q)) ? 1 : l.length && l.every((q) => q === ZY[z].odp) ? -1 : 0;
 }
 // To samo dla całej fali (jeden albo dwa żywioły)
 const zyOcena = (k, zz) => Math.sign(zz.reduce((s, z) => s + zyMoc(k, z), 0));
@@ -67,12 +85,14 @@ function zyDaj(e) {
 // Mnożnik ciosu; u – odporność nauczona (36). Dwie odporności się nie mnożą, liczy się mocniejsza.
 function zyTraf(e, src, u) {
   const m = src && e.zy ? zyMoc(src.k, e.zy) : 0,
-    k = (e.kruT > 0 ? 1 + ZYS.kru : 1) * (e.pal > 0 && tdDrz("ogn3") ? 1.1 : 1); // „Rozgrzane” (33d)
+    k = (e.kruT > 0 ? 1 + ZYS.kru : 1) * (zyMokry(e, src) ? 1 + e.mokF : 1) * (e.pal > 0 && tdDrz("ogn3") ? 1.1 : 1); // „Rozgrzane” (33d)
   if (!m) return u * k;
   if (!(e.zyZ === m && T - e.zyT < 0.25)) ((e.zyZ = m), (e.zyT = T)); // błysk nie zaczyna się od nowa przy każdym ciosie
-  if (m > 0 && ZY[e.zy].slab === "wiatr") zyWiatr(e);
+  if (m > 0 && e.zy === "ziemia") zyWiatr(e);
   return k * (m > 0 ? ZYS.mocno * u : Math.min(ZYS.slabo, u));
 }
+// Mokry stwór (Deszczowa, 24l) dostaje więcej od wież gromu i lodu
+const zyMokry = (e, src) => e.mok > 0 && !!src && zyW(src.k).some((q) => q === "grom" || q === "lod");
 // Wiatr kruszy stwora ziemi
 function zyWiatr(e) {
   if (!(e.kruT > 0)) tdFx(e.x, e.y, "#B98A5E", 5);
@@ -140,8 +160,10 @@ function zyTick(dt) {
 // ---------- zapowiedź ----------
 const TD_ZYW = { open: false };
 // Najmocniejsze i najsłabsze żywioły wież na żywioł stwora z
-const zyWieze = (m) => (m === "ogien" ? ["wieże ognia"] : TD_TORD.filter((k) => ZY_W[k] === m).map((k) => TD_TOWERS[k].n));
-const zyZdanie = (z) => `${ZY[z].N}: najmocniej ${zyWieze(ZY[z].slab).join(" i ")}, najsłabiej ${zyWieze(ZY[z].odp).join(" i ")}.`;
+const zyLista = (m) => TD_TORD.filter((k) => ZY_W[k] === m);
+// Wieże żywiołu m słowami: jedna albo dwie z nazwy, cztery – „wieże wody”
+const zyWieze = (m) => (zyLista(m).length > 2 ? ["wieże " + ZY[m].d] : zyLista(m).map((k) => TD_TOWERS[k].n));
+const zyLaczZ = (a) => (a.length > 1 ? a.slice(0, -1).join(", ") + " i " + a[a.length - 1] : a[0]);
 // woła updateTD: nowa przerwa → napis, za pierwszym razem okienko
 function zyZapowiedz(dt) {
   if (TD.mode !== "build") return;

@@ -8,6 +8,9 @@ module.exports = OPT=>{ window.OPT=OPT;
    if(OPT.kubX!==undefined)window.tdKubD=(L,r)=>{for(let i=1;i<r.pts.length;i++){const a=r.pts[i-1],b=r.pts[i];if(Math.abs(a.y-304)<3&&Math.abs(b.y-304)<3&&a.x<=OPT.kubX&&b.x>=OPT.kubX)return a.d+OPT.kubX-a.x;}return null};
    const PLAN={ // kolejka typów wg numeru wieży
      gk:i=>['kry','grom'][i%2], g:()=>'grom', k:()=>'kry', o:()=>'pie', os:()=>'soc', ol:()=>'lam', oj:()=>'jaj', og:i=>['pie','lam','soc','jaj'][i%4], // same wieże ognia
+     wd:()=>'des', wm:()=>'mus', wa:()=>'akw', wb:()=>'ban', wo:i=>['akw','ban','mus','des'][i%4], // same wieże wody
+     zr:()=>'roz', zm:()=>'moz', zc:()=>'muc', zk:()=>'kre', zi:i=>['roz','moz','muc','kre'][i%4], // same wieże ziemi
+     wsz:i=>['kry','akw','grom','moz','wia','lam','alt','muc','des','kre','soc'][i%11], // po trochu z każdego żywiołu, z nowymi wieżami wody i ziemi
      now:i=>['kry','lam','grom','soc','wia','jaj','alt','grom','pod','pie','kry'][i%11], // roz z nowymi wieżami ognia
      roz:i=>['kry','pie','grom','wia','pie','kry','alt','grom','pod','pie','kry'][i%11], // różnorodna obrona ze wszystkich żywiołów
      mad:i=>{const z=zyFala(TD.L,TD.wave+1)[0]||zyFala(TD.L,TD.wave+2)[0];const n=TD.towers.length;if(n%5===3)return 'wia';if(n%5===4)return 'alt';return ({ogien:'kry',woda:'grom',ziemia:'grom',lod:'pie'})[z]||['kry','pie','grom'][i%3];}, // patrzy na zapowiedź

@@ -23,6 +23,8 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | `24c_niebo_wieze.js` | wieże Kryształowa, Gromu, Wiatraczek, Altana, Podmuch, Piecyk; kolejność `TD_TORD`, `tdSkyFire`. Pozostałe wieże ognia: 24k. |
 | `24j_niebo_zywioly.js` | żywioły: `ZY`, `ZYS` (liczby), `ZY_W` (żywioł wieży), `zyFala(L, w)`, `zyMoc(k, z)`, `zyTraf` (mnożnik, woła tdHit), kruszenie, ogień Piecyka (`piePal`, `pieTraf`, `zyTick`; pola stwora pal, palD, palW), zapowiedź i stan okienka |
 | `24k_niebo_ogien.js` | Soczewka `soc`, Lampiony `lam`, Smocze jajo `jaj`: dane, moce i działanie (`OGN_FIRE`, `ognStart`, `lamLot`, `jajGrzej`, `jajWykluj`, `smokTick`), lista wież ognia `TD_OGN`, opisy `OGN_TXT`. Ładuje się po 24j |
+| `24l_niebo_woda.js` | Deszczowa `des`, Muszla `mus`, Akwarium `akw`, Bańki `ban`: dane, moce, działanie (`OGN_FIRE`, `akwLinia`, `banLot`, `banPeka`, `wodaTick`; stan `TD.fale`, `TD.banki`, pola stwora mok, mokF, mokW, ban), lista `TD_WOD`. `TD_STATY` – liczby nowych wież na chipy, kafelki i tabele (26d, 29c). Pociski `TD_LOT[k]` (24k) |
+| `24m_niebo_ziemia.js` | Różana `roz`, Moździerz `moz`, Muchomor `muc`, Kret `kre`: dane, moce, działanie (`klebTick`, `bomLot`, `truj`, `trujPop`, `ziemiaTick`; stan `TD.klebki`), lista `TD_ZIE` |
 | `24d_niebo_mapa2.js` | mapa 2 „Ogród dmuchawców” (widok 3/4, mięta, zwrotnica): układ ozdób i brzegu (TP_M2), trasy, kręgi, fale. |
 | `24e_niebo_laczenie.js` | łączenie wież (24.12.2026, pomysł z Podwodnej twierdzy w Fasolce). Wieże z altany z „Dalekim wzrokiem”: `TD_FARMIX`, `tdMixRes`, pole `only4`. |
 | `24f_niebo_mapa3.js` | mapa 3 „Wełniana Dolina” (widok 3/4, lawenda, owieczki i włóczka): trasa, układ ozdób (TP_M3), kręgi. |
@@ -86,7 +88,9 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | `28l_niebo_stwory2.js` | stwory z 24.12.2026 (dopisane do SKY_EN z 28k, POP_MAX i SKY_POP z 28z) |
 | `28p_niebo_laczenie_rys.js` | rysunki połączonych wież (SKY_TW: bur, tra, lod, cyk, swi, mlo, dal – dane w 24e), ozdoba 4. poziomu (skyMasterGlow, skyCrown), nowe efekty na mapie (SKY_RING, woła tdDrawShots w 26c) i ikonka „Połącz” (uiMixIco). |
 | `28za_niebo_zywioly_rys.js` | rysunki żywiołów: znaczki `zyIko`, strzałki `zyStrzalka`, znaki na stworze `zyStwor`, pierścień pod wieżą `zyPierscien`, pierścienie menu budowy `zyMenu`, baner, okienko „Żywioły”; wieże SKY_TW: pie, mie, gej; efekty iskra, zion, para. Ładuje się po 28p |
-| `28zb_niebo_ogien_rys.js` | rysunki soc, lam, jaj (SKY_TW), promień `socPromien`, lampion w locie `lamRys`, smoczek `smokRys` |
+| `28zb_niebo_ogien_rys.js` | rysunki soc, lam, jaj (SKY_TW), promień `socPromien`, lampion w locie `lamRys`, smoczek `smokRys`; pociski rysuje `TD_LOT_RYS[k]` |
+| `28zc_niebo_woda_rys.js` | rysunki wież wody (SKY_TW), pędzle wspólne z ziemią (`WZ`, `wzWieza`, `WZ_PAL`), fala `falaRys`, bańka `banStwor`, krople na stworze `mokStwor`, efekty SKY_RING desz, stru, pluk, banl |
+| `28zd_niebo_ziemia_rys.js` | rysunki wież ziemi, kłębki `klebRys`, bomba, trucizna `truStwor`, efekty SKY_RING kolc, bum, zaro, kret. Ładuje się po 28zc |
 | `28z_niebo_znikanie.js` | jak znika pokonany stwór (rings k: "pop", dodaje tdHit w 25, rysuje tdDrawShots w 26c). |
 
 ## Kraina Wiatru – ekran wyboru map i ramka
