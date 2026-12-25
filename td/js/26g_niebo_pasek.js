@@ -161,6 +161,7 @@ function tdHUD() {
   tdWezwijBtn(y, h); // następna fala przed czasem (34)
   // rząd przycisków pod licznikami: każdy dopisuje się na końcu
   UI_RZAD.x = 8;
+  zyKoloBtn(); // „Co bije co”, pod rzędem (28za)
   kartBtn(); // „Karty” (34b)
   uczBtn(); // „Znają” (36)
   prBtn(); // „Obrażenia” (37)
@@ -226,8 +227,8 @@ function uiRzadLb(cx, cy, s, c) {
   circ(cx + 11, cy + 9.5, 7);
   if (s) tdDataText(s, cx + 11, cy + 13.3, TDF(900, 10.5), c === "#FFD768" ? "#5E3F06" : "#FFFFFF", "center");
 }
-// Napis zaczynający się w x schodzi pod rząd przycisków, gdy by na niego wchodził
-const uiPodRzad = (x, y) => (TD.L && y < 80 && x < UI_RZAD.x + 2 && UI_RZAD.x > 8 ? 80 : y);
+// Napis zaczynający się w x schodzi pod rząd przycisków i pod „Co bije co” (UI_RZAD.kolo – prawy brzeg), gdy by na nie wchodził
+const uiPodRzad = (x, y) => (TD.L && y < 108 && x < UI_RZAD.kolo + 2 ? 108 : TD.L && y < 80 && x < UI_RZAD.x + 2 && UI_RZAD.x > 8 ? 80 : y);
 // Dymek z komunikatem u góry ekranu; y – inne miejsce, dol – między przyciskami na dole, a gdy się nie mieści, tuż nad nimi
 function uiDymek(s, y, dol) {
   y = y || 48;
@@ -286,18 +287,20 @@ function tdPreviewCalc() {
     TD.preview = { w: TD.wave, th: wv.theme, n: wv.length, list: TD_EORD.filter((t) => n[t]).map((t) => [t, n[t]]) };
   }
 }
-// Zapowiedź następnej fali – mały dymek nad licznikiem fali: małe stworzenia i ich liczba (dotknięcie chowa)
+// Zapowiedź następnej fali – mały dymek nad licznikiem fali: małe stworzenia i ich liczba (dotknięcie chowa), na dole przycisk „Żywioły” (24j)
 function tdWavePreview(x0, y) {
   tdPreviewCalc();
   // 3 stwory w rzędzie (przy ponad dziewięciu 5); kolejne rzędy rosną w górę
   const list = TD.preview.list,
     rows = Math.ceil(list.length / (list.length > 9 ? 5 : 3)), // późne fale mają nawet kilkanaście rodzajów
     inRow = Math.ceil(list.length / rows),
-    step = 57;
-  y -= 32 + 28 * (rows - 1); // y – dolny brzeg dymku
+    step = 57,
+    hz = zyGlowne(zyTeraz()).length ? 32 : 0, // miejsce na przycisk „Żywioły”
+    h = 32 + 28 * (rows - 1) + hz;
+  y -= h; // y – dolny brzeg dymku
   ctx.font = TDF(700, 12);
-  const w = 12 + inRow * step;
-  uiSlab(x0, y, w, 32 + 28 * (rows - 1), 14);
+  const w = Math.max(12 + inRow * step, hz ? 112 : 0);
+  uiSlab(x0, y, w, h, 14);
   ctx.textAlign = "left";
   ctx.textBaseline = "middle";
   const th = TD.preview.th;
@@ -327,5 +330,6 @@ function tdWavePreview(x0, y) {
     if (zy) zyIko(zy, x - 11, ry + 8, 3);
   });
   ctx.textBaseline = "alphabetic";
-  TDui.push({ x: x0, y: y - (th ? 24 : 0), w, h: 32 + 28 * (rows - 1) + (th ? 24 : 0), fn: () => (TD.prevOpen = false) });
+  TDui.push({ x: x0, y: y - (th ? 24 : 0), w, h: h + (th ? 24 : 0), fn: () => (TD.prevOpen = false) });
+  if (hz) tdBtn(x0 + 6, y + h - 32, w - 12, 25, "Żywioły", () => zyOkno(), { fs: 12 });
 }

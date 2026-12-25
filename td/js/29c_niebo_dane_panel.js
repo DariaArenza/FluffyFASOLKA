@@ -38,7 +38,7 @@ const TD_FOE_TXT = {
   smo: "Boss setnej fali. Ma trzy etapy: grzmi, potem woła pomocników i rozdaje tarcze, a na końcu się rozpędza.",
 };
 const TD_FOE_RADA = {
-  lat: "Postaw wieżę gromu: jest na nią wrażliwy, a piorun rani kilka naraz.",
+  lat: "Postaw wieżę gromu: jest na nią podatny, a piorun rani kilka naraz.",
   chm: "Wieże powietrza go kruszą i wtedy wszystkie wieże biją go mocniej.",
   kpt: "Podpal go: ogień omija pancerz. Dobre są też mocne ciosy i przebicie.",
   por: "Pokonaj go najpierw. Pomoże wieża z dużym zasięgiem.",
@@ -325,18 +325,18 @@ function tdZywTresc(zz, n, m, s, f) {
   });
   return kon;
 }
-// Na co wrażliwy jest stwór t (ZY_S, 24j); oddaje swoją wysokość
+// Na co podatny jest stwór t (ZY_S, 24j); oddaje swoją wysokość
 function tdFoeWrazl(x, y, w, t) {
   const z = zyStwora(t);
   if (!z) return (tdDataText("Nie ma żywiołu, więc wszystkie wieże biją go tak samo.", x, y + 10, TDF(700, 11), TDUI.sub, "left", w), 15);
-  tdZywPasek(x, y, w, 24, [z], "Żywioł: " + ZY[z].n, [`wrażliwy na (×${tdNum(ZYS.mocno)}):`, ZY[z].slab], [`odporny na (×${tdNum(ZYS.slabo)}):`, ZY[z].odp], "b");
+  tdZywPasek(x, y, w, 24, [z], "Żywioł: " + ZY[z].n, [`podatny na (${zyPct(1)}):`, ZY[z].slab], [`odporny na (${zyPct(-1)}):`, ZY[z].odp], "b");
   return 29;
 }
 // Na które stwory wieża k jest mocna i słaba
 function tdTowerZyw(x, y, w, k) {
   const zz = zyW(k);
   if (!zz.length) return tdDataText("Nie ma żywiołu: pomaga tak samo wieżom każdego żywiołu.", x, y + 13, TDF(700, 11), TDUI.sub, "left", w);
-  tdZywPasek(x, y, w, 20, zz, zz.map((z) => ZY[z].N).join(" + "), [`mocna na stwory (×${tdNum(ZYS.mocno)}):`, zyNa(k, 1)], [`słaba na (×${tdNum(ZYS.slabo)}):`, zyNa(k, -1)]);
+  tdZywPasek(x, y, w, 20, zz, zz.map((z) => ZY[z].N).join(" + "), [`mocna na stwory (${zyPct(1)}):`, zyNa(k, 1)], [`słaba na (${zyPct(-1)}):`, zyNa(k, -1)]);
 }
 function tdDataFoe(x, y, w, t) {
   const D = TD_DATA,
@@ -380,7 +380,7 @@ function tdDataFoe(x, y, w, t) {
     tdDataText(String(v), tx + tw / 2, y + 53, TDF(900, 16), TDUI.title, "center");
     tdDataText(lbl, tx + tw / 2, y + 67, TDF(700, 10), TDUI.text, "center", tw - 6);
   });
-  // na co wrażliwy, opis i moce
+  // na co podatny, opis i moce
   let cy = y + 79;
   cy += tdFoeWrazl(x, cy, w, t) + 11;
   ctx.font = TDF(600, 11);

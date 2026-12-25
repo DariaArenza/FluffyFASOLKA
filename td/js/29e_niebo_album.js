@@ -116,7 +116,7 @@ function tdAlbumAll(x, y, w, bot) {
     top = y + 28,
     ch = Math.min(130, (bot - top) / Math.ceil(n / cols));
   let bx = x;
-  [...TD_ALB_PG, ["Na co wrażliwe"]].forEach(([s], i) => {
+  [...TD_ALB_PG, ["Na co podatne"]].forEach(([s], i) => {
     const bw = [80, 72, 132, 112][i];
     tdBtn(bx, y - 3, bw, 23, s, () => ((A.pg = i), tdSfx("tap")), { violet: (A.pg || 0) === i, soft: 1, fs: 11 });
     bx += bw + 6;
