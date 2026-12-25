@@ -179,23 +179,27 @@ function zyPrzycisk(id, x, y) {
 }
 
 // ---------- karta wieży ----------
-// Pasek „na tę falę”: [tekst, 1 / -1] albo null. Stwory fali mają różne żywioły, więc liczy się średnia
+// Pasek „na tę falę”: [tekst, 1 / 0 / -1] albo null. Stwory fali mają różne żywioły, więc liczy się średnia
 // w – wieża na mapie (z farbą kupca) albo null
 function zyPasekTxt(k, w) {
   const l = w ? zyWM(w) : zyW(k),
     skl = zyTeraz(),
     m = zyOcena(l, skl);
-  if (!m) return null;
+  if (!m) {
+    // na tę falę zwyczajna: na co jest mocna w ogóle
+    const na = ZY_ST.filter((z) => zyMocL(l, z) > 0).map((z) => ZY[z].d);
+    return na.length ? ["Mocna na stwory " + zyLaczZ(na), 0] : null;
+  }
   const co = m > 0 ? "dobra" : "słaba",
     naj = skl.filter(([z]) => zyMocL(l, z) === m).map(([z]) => ZY[z].d);
   return [`Na falę ${zyNr()} ${co}: ${m > 0 ? "mocna na stwory" : "odporne stwory"} ${zyLaczZ(naj.slice(0, 2))}`, m];
 }
 function zyPasek(p, x, y, w) {
-  ctx.fillStyle = p[1] > 0 ? "#DDF4E6" : "#FDE3EC";
+  ctx.fillStyle = p[1] > 0 ? "#DDF4E6" : p[1] ? "#FDE3EC" : TDUI.soft || "#EFE8FA";
   rr(x, y + 1, w, 17, 7);
   ctx.fill();
-  zyStrzalka(p[1], x + 10, y + 9.5, 5.4);
-  tdDataText(p[0], x + 20, y + 13, TDF(800, 9.5), p[1] > 0 ? "#1F7A4B" : "#B83468", "left", w - 26);
+  if (p[1]) zyStrzalka(p[1], x + 10, y + 9.5, 5.4);
+  tdDataText(p[0], x + (p[1] ? 20 : 8), y + 13, TDF(800, 9.5), p[1] > 0 ? "#1F7A4B" : p[1] ? "#B83468" : TDUI.title, "left", w - (p[1] ? 26 : 16));
 }
 
 // ---------- fala ----------
@@ -331,20 +335,29 @@ function zyTabelaStw(x, y, w) {
     wie(ZY[z].odp, xs, "#B83468");
   });
 }
-// Krótko pod stworem: zielona strzałka i na co wrażliwy, różowa i na co odporny (lista stworów i „Nowy stwór!”, 29e). cx – środek
-function zyKrotko(t, cx, cy, r) {
+// Na dole karty na liście stworów (29e): domena stwora, czyli jego żywioł – znaczek z nazwą w kolorze żywiołu (pomysł użytkowniczki, 25.12.2026).
+// Odrzucone: rząd małych znaczków ze strzałkami („nie widać, gdzie co jest i dlaczego są”). Na co stwór jest wrażliwy, mówi jego karta i strona „Na co wrażliwe”
+const ZY_DOM = 23; // wysokość pola
+function zyDomena(t, x, y, w) {
   const z = zyStwora(t);
+  ctx.fillStyle = z ? ZY[z].cl : "#EFEAF6";
+  rr(x, y, w, ZY_DOM, 9);
+  ctx.fill();
+  if (!z) return tdDataText("bez żywiołu", x + w / 2, y + 15, TDF(800, 10), TDUI.sub, "center", w - 6);
+  ctx.font = TDF(900, 10);
+  const x0 = x + (w - ctx.measureText(ZY[z].N).width - 15) / 2; // „Powietrze” musi się zmieścić w najwęższej karcie
+  zyIko(z, x0 + 5, y + ZY_DOM / 2, 4.6);
+  tdDataText(ZY[z].N, x0 + 15, y + 15, TDF(900, 10), TDUI.title);
+}
+// W okienku „Nowy stwór!” (29e): dwa wiersze słowami
+function zyWrazlTxt(t, x, y, w) {
+  const z = ZY[zyStwora(t)];
   if (!z) return;
-  const q = [[1], ...ZY[z].slab, [-1], ...ZY[z].odp];
-  if (q.length > 5) r *= 0.92; // ziemia ma najwięcej znaczków
-  const k = 2.8 * r,
-    x0 = cx - (k * (q.length - 1) + 0.6 * k) / 2; // środek pierwszego znaczka
-  let px = x0;
-  q.forEach((v, i) => {
-    if (Array.isArray(v)) (i && (px += 0.6 * k), zyStrzalka(v[0], px, cy, r * 1.05));
-    else zyIko(v, px, cy, r);
-    px += k;
-  });
+  const nazwy = (l) => l.map((q) => ZY[q].n).join(", ");
+  zyStrzalka(1, x + 6, y - 3.5, 4.6);
+  tdDataText("Wrażliwość: " + nazwy(z.slab), x + 15, y, TDF(800, 10), "#1F7A4B", "left", w - 15);
+  zyStrzalka(-1, x + 6, y + 11.5, 4.6);
+  tdDataText("Odporność: " + nazwy(z.odp), x + 15, y + 15, TDF(800, 9), "#B83468", "left", w - 15);
 }
 function zyOknoDraw() {
   if (!TD_ZYW.open) return;

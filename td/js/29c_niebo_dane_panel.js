@@ -38,37 +38,37 @@ const TD_FOE_TXT = {
   smo: "Boss setnej fali. Ma trzy etapy: grzmi, potem woła pomocników i rozdaje tarcze, a na końcu się rozpędza.",
 };
 const TD_FOE_RADA = {
-  lat: "Postaw wieżę gromu, bo rani kilka stworów naraz.",
-  chm: "Ulepsz wieże, zamiast stawiać dużo słabych.",
-  kpt: "Najlepsze są mocne ciosy albo przebicie pancerza.",
+  lat: "Postaw wieżę gromu: jest na nią wrażliwy, a piorun rani kilka naraz.",
+  chm: "Wieże powietrza go kruszą i wtedy wszystkie wieże biją go mocniej.",
+  kpt: "Podpal go: ogień omija pancerz. Dobre są też mocne ciosy i przebicie.",
   por: "Pokonaj go najpierw. Pomoże wieża z dużym zasięgiem.",
-  duch: "Spowolnij go, żeby wieże strzelały także po zniknięciu mgły.",
+  duch: "Spowolnij go i bij gromem, gdy opadnie mgła.",
   bal: "Trzymaj w pobliżu wieżę gromu na latawce.",
   par: "Częste strzały i piorun najszybciej zużyją parasol.",
-  zaj: "Rozstaw wieże w kilku miejscach drogi, a nie w jednym.",
+  zaj: "Rozstaw wieże powietrza i inne w kilku miejscach drogi, a nie w jednym.",
   sli: "Pokonaj go, zanim nadejdzie reszta.",
-  isk: "Pokonaj obie szybko. Monety dostaniesz dopiero za parę.",
+  isk: "Pokonaj obie szybko, najlepiej lodem albo wodą. Monety są za parę.",
   pus: "Wystarczy każda szybka wieża blisko bazy.",
-  kro: "Przyda się wieża, która rani wiele stworów naraz.",
+  kro: "Dzwonki wietrzne ranią ją i wszystkie Siewki naraz.",
   kot: "Dotknij oplątanej wieży, aby ją rozplątać.",
   boss: "Rozstaw wieże dalej od siebie, żeby nie ogłuszył wszystkich.",
   mlat: "Zamiast Podmuchu użyj wieży gromu, bo rani kilka stworów naraz.",
   mchm: "Przyda się wieża, która rani kilka stworów naraz.",
-  mkpt: "Użyj przebicia pancerza albo bardzo mocnych ciosów.",
+  mkpt: "Podpal go: ogień omija pancerz. Pomoże też przebicie pancerza.",
   mbal: "Pokonaj go daleko od bazy, żeby zdążyć z latawcami.",
   mpor: "Pokonaj go najpierw, zanim rozpędzi całą grupę.",
   mzaj: "Postaw mocne wieże także blisko bazy.",
   mpar: "Trąba powietrzna i pioruny najszybciej zużyją parasol.",
-  mduch: "Bij go mocno w przerwach między mgłami.",
-  misk: "Pokonaj obie prawie jednocześnie, najlepiej piorunem.",
+  mduch: "Bij go gromem w przerwach między mgłami.",
+  misk: "Pokonaj obie prawie jednocześnie, najlepiej lodem albo wodą.",
   msli: "Pokonaj go pierwszego, bo inaczej wyleczy resztę.",
   mboss: "Mocne wieże postaw daleko od siebie i od drogi.",
   mkro: "Trąba powietrzna poradzi sobie z siewkami.",
   mkot: "Szybko dotykaj oplątanych wież.",
-  kom: "Zostaw na nią obłok i celuj trochę przed nią. Pomogą szybkie strzały.",
+  kom: "Zostaw na nią obłok i celuj trochę przed nią. Pomoże Kryształowa.",
   zol: "Pokonaj go najpierw, bo wciąż odnawia tarcze.",
   cma: "Bij ją najpierw albo rań wszystkie stwory naraz.",
-  zuk: "Zacznij od przebicia pancerza, a przy bazie zostaw zapas mocy.",
+  zuk: "Skrusz go wieżą powietrza i przebij pancerz, a przy bazie zostaw zapas.",
   smo: "Wydaj wszystkie monety przed setną falą i zachowaj obłok na ostatni etap.",
 };
 // Ile fal pokazuje karta stwora: 100, gdy mapa jest wygrana albo stwór żyje tylko w późnych falach
@@ -123,7 +123,7 @@ function tdFoeTags(t) {
   if (d.noSlow) a.push("nie da się spowolnić ani zatrzymać");
   if (d.fazy) a.push("nowy etap przy 2/3 i 1/3 zdrowia");
   if (d.noCloud) a.push("gęsta chmura go nie spowalnia");
-  a.push(d.noKb ? "Podmuch go nie cofa" : tdHeavy({ t }) ? (tdDrz("pod3") && !d.boss ? "ciężki: Podmuch cofa go mniej" : "ciężki: Podmuch tylko spowalnia") : "Podmuch go cofa");
+  a.push(d.noKb ? "Podmuch go nie cofa" : tdHeavy({ t }) ? (tdDrz("pod3") && !d.boss ? "ciężki: Podmuch cofa go mniej" : "ciężki: Podmuch tylko spowalnia") : zyMoc("pod", zyStwora(t)) < 0 ? "Podmuch cofa go o połowę słabiej" : "Podmuch go cofa");
   return a;
 }
 // Wiersze tabeli wieży k: [nazwa, [4 wartości]]
@@ -282,29 +282,40 @@ function tdDataTable(x, y, w, title, rows, rh, k0, od) {
   });
   return y;
 }
-// Pasek „na co jest wrażliwy”: żywioł stwora (ZY_S, 24j), mocne i słabe wieże z obrazkami; oddaje swoją wysokość
+// Pasek żywiołu na karcie stwora i wieży: zz – żywioły, n – napis, m i s – [podpis, lista żywiołów] ze strzałką zieloną i różową
+function tdZywPasek(x, y, w, h, zz, n, m, s) {
+  const cy = y + h / 2,
+    pisz = (q, f, c) => (tdDataText(q, px, cy + 4, f, c), (px += ctx.measureText(q).width));
+  ctx.fillStyle = ZY[zz[0]].cl;
+  rr(x, y, w, h, 9);
+  ctx.fill();
+  let px = x + 14;
+  zz.forEach((z) => (zyIko(z, px, cy, 5.6), (px += 18)));
+  px -= 5;
+  pisz(n, TDF(900, 12), TDUI.title);
+  px += 12;
+  [m, s].forEach(([q, l], i) => {
+    if (!l.length) return;
+    zyStrzalka(i ? -1 : 1, px + 6, cy, 5);
+    px += 15;
+    pisz(q, TDF(700, 10.5), TDUI.text);
+    px += 5;
+    for (const z of l) (zyIko(z, px + 6, cy, 4.8), (px += 15), pisz(ZY[z].d, TDF(900, 11), i ? "#B83468" : "#1F7A4B"), (px += 6));
+    px += 5;
+  });
+}
+// Na co wrażliwy jest stwór t (ZY_S, 24j); oddaje swoją wysokość
 function tdFoeWrazl(x, y, w, t) {
   const z = zyStwora(t);
   if (!z) return (tdDataText("Nie ma żywiołu, więc wszystkie wieże biją go tak samo.", x, y + 10, TDF(700, 11), TDUI.sub, "left", w), 15);
-  const cy = y + 12,
-    pisz = (s, f, c) => (tdDataText(s, px, cy + 4, f, c), (px += ctx.measureText(s).width)),
-    lista = (m, s, l) => {
-      zyStrzalka(m, px + 6, cy, 5);
-      px += 15;
-      (pisz(s, TDF(700, 10.5), TDUI.text), (px += 5));
-      for (const q of l) (zyIko(q, px + 6, cy, 4.8), (px += 15), pisz(ZY[q].d, TDF(900, 11), m > 0 ? "#1F7A4B" : "#B83468"), (px += 7));
-    };
-  let px = x + 27;
-  ctx.fillStyle = ZY[z].cl;
-  rr(x, y, w, 24, 9);
-  ctx.fill();
-  zyIko(z, x + 14, cy, 6.2);
-  pisz("Żywioł: " + ZY[z].n, TDF(900, 12), TDUI.title);
-  px += 14;
-  lista(1, `wrażliwy na wieże (×${tdNum(ZYS.mocno)}):`, ZY[z].slab);
-  px += 6;
-  lista(-1, `odporny na (×${tdNum(ZYS.slabo)}):`, ZY[z].odp);
+  tdZywPasek(x, y, w, 24, [z], "Żywioł: " + ZY[z].n, [`wrażliwy na wieże (×${tdNum(ZYS.mocno)}):`, ZY[z].slab], [`odporny na (×${tdNum(ZYS.slabo)}):`, ZY[z].odp]);
   return 29;
+}
+// Na które stwory wieża k jest mocna i słaba
+function tdTowerZyw(x, y, w, k) {
+  const zz = zyW(k);
+  if (!zz.length) return tdDataText("Nie ma żywiołu: pomaga tak samo wieżom każdego żywiołu.", x, y + 13, TDF(700, 11), TDUI.sub, "left", w);
+  tdZywPasek(x, y, w, 20, zz, zz.map((z) => ZY[z].N).join(" + "), [`mocna na stwory (×${tdNum(ZYS.mocno)}):`, zyNa(k, 1)], [`słaba na (×${tdNum(ZYS.slabo)}):`, zyNa(k, -1)]);
 }
 function tdDataFoe(x, y, w, t) {
   const D = TD_DATA,
@@ -481,35 +492,36 @@ function tdDataTower(x, y, w, k) {
   const N = rows[0][1].length,
     lv = Math.min(D.lv, N - 1),
     bw = (w - 5 * (N - 1)) / N;
-  cy = y + 58;
+  cy = y + 56;
   for (let i = 0; i < N; i++)
-    tdBtn(x + i * (bw + 5), cy, bw, 24, N === 5 && i > 2 ? `Poziom 4 ${t.wayI[i - 3]}` : "Poziom " + (t.only4 ? 4 : i + 1), () => ((D.lv = i), tdSfx("tap")), { violet: i === lv, soft: 1, fs: 10.5 });
+    tdBtn(x + i * (bw + 5), cy, bw, 21, N === 5 && i > 2 ? `Poziom 4 ${t.wayI[i - 3]}` : "Poziom " + (t.only4 ? 4 : i + 1), () => ((D.lv = i), tdSfx("tap")), { violet: i === lv, soft: 1, fs: 10.5 });
   // kafelki: ikonka z wartością i podpis
-  cy += 34;
+  tdTowerZyw(x, cy + 27, w, k);
+  cy += 51;
   const tw = (w - 20) / 5;
   rows.forEach(([n, v], i) => {
     const [ico, lbl, col] = tdTile(n),
       tx = x + (i % 5) * (tw + 5),
-      ty = cy + 43 * Math.floor(i / 5),
+      ty = cy + 39 * Math.floor(i / 5),
       off = v[lv] === "–",
       up = lv > 0 && i > 0 && String(v[lv]) !== String(v[Math.min(lv, 3) - 1]); // zmienione na tym poziomie – na zielono
     ctx.globalAlpha = off ? 0.5 : 1;
     ctx.fillStyle = col;
-    rr(tx, ty, tw, 38, 10);
+    rr(tx, ty, tw, 36, 10);
     ctx.fill();
-    tdDataText(ico + " " + v[lv], tx + tw / 2, ty + 18, TDF(900, 13), up && !off ? "#23855A" : TDUI.title, "center", tw - 8);
-    tdDataText(lbl, tx + tw / 2, ty + 31, TDF(700, 9.5), TDUI.text, "center", tw - 6);
+    tdDataText(ico + " " + v[lv], tx + tw / 2, ty + 17, TDF(900, 13), up && !off ? "#23855A" : TDUI.title, "center", tw - 8);
+    tdDataText(lbl, tx + tw / 2, ty + 30, TDF(700, 9.5), TDUI.text, "center", tw - 6);
     ctx.globalAlpha = 1;
   });
   // co daje ten poziom
-  cy += 43 * Math.ceil(rows.length / 5) + 3;
+  cy += 39 * Math.ceil(rows.length / 5) + 1;
+  ctx.font = TDF(600, 10.5);
+  const co = tdWrap((lv || t.only4 ? (lv > 2 || t.only4 ? "" : "★ " + tdMocGain(k, lv) + ". ") : "") + tdLvGain(k, lv), w - 20).slice(0, 3),
+    ch = 20 + 12 * co.length;
   ctx.fillStyle = "#E3F5E1";
-  rr(x, cy, w, 56, 10);
+  rr(x, cy, w, ch, 10);
   ctx.fill();
   tdDataText(lv ? `Co daje poziom ${Math.min(lv, 3) + 1}` + (t.way && lv > 2 ? `: ${t.way[lv - 3]}` : "") : t.only4 ? "Jak ją zdobyć" : "Poziom 1", x + 10, cy + 15, TDF(800, 11), "#23855A");
-  ctx.font = TDF(600, 10.5);
-  tdWrap((lv || t.only4 ? (lv > 2 || t.only4 ? "" : "★ " + tdMocGain(k, lv) + ". ") : "") + tdLvGain(k, lv), w - 20)
-    .slice(0, 3)
-    .forEach((l, i) => tdDataText(l, x + 10, cy + 28 + 12 * i, TDF(600, 10.5), TDUI.text));
-  gold(cy + 62, lv > 2 || t.only4 ? "✓ " + (lv === 4 ? t.lv4b : t.lv4) + " · " + tdMocGain(k, 3) : "⭐ Na 4. poziomie: " + tdLv4Txt(t));
+  co.forEach((l, i) => tdDataText(l, x + 10, cy + 28 + 12 * i, TDF(600, 10.5), TDUI.text));
+  gold(cy + ch + 5, lv > 2 || t.only4 ? "✓ " + (lv === 4 ? t.lv4b : t.lv4) + " · " + tdMocGain(k, 3) : "⭐ Na 4. poziomie: " + tdLv4Txt(t));
 }

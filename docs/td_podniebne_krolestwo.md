@@ -1,6 +1,6 @@
 # Little Bean Defense – stan i spis ustaleń
 
-Osobna gra w folderze `td/`, otwierana z zakładki Beta Fasolki. Wersja: lbd-0.9.117 (25.12.2026: 25 wież, po cztery na każdy z sześciu żywiołów i Altana, 19 połączonych, Ulepszenia na dwóch stronach); z próbami „Złap wiatr!” (Wietrzna łąka) i „Stwory się uczą” (fale 21+).
+Osobna gra w folderze `td/`, otwierana z zakładki Beta Fasolki. Wersja: lbd-0.9.123 (25.12.2026: cztery mapy, 25 wież, po cztery na każdy z sześciu żywiołów i Altana, 19 połączonych; każdy stwór ma stały żywioł; Ulepszenia na dwóch stronach; wędrowny kupiec); z próbami „Złap wiatr!” (Wietrzna łąka) i „Stwory się uczą” (fale 21+).
 
 ## Kartoteki ustaleń
 | Plik | Temat |
@@ -9,8 +9,8 @@ Osobna gra w folderze `td/`, otwierana z zakładki Beta Fasolki. Wersja: lbd-0.9
 | `docs/td/mapy.md` | cztery mapy, decyzje, następna mapa, **jak dodać mapę** |
 | `docs/td/ozdoby.md` | ozdoby każdej mapy, co odrzucone, pomysły odłożone |
 | `docs/td/animacje.md` | zjawiska map, ruch, przeloty, „Mniej ruchu”, płynność |
-| `docs/td/stwory.md` | stwory i bossowie: liczby, moce, wygląd |
-| `docs/td/wieze.md` | wieże, poziomy, łączenie, energia, obłok, karty, drzewko Ulepszeń |
+| `docs/td/stwory.md` | stwory i bossowie: żywioł, liczby, moce, wygląd |
+| `docs/td/wieze.md` | wieże, **żywioły (kto na co wrażliwy)**, poziomy, łączenie, energia, obłok, karty, drzewko Ulepszeń |
 | `docs/td/kupiec.md` | wędrowny kupiec po 20. fali: zasady, towary, ceny, wygląd, pomiar |
 | `docs/td/balans.md` | trudność, liczby map, pomiary, jak mierzyć |
 | `docs/td/dzwiek.md` | muzyka, dźwięki otoczenia, technika |

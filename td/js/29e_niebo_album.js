@@ -20,7 +20,7 @@ try {
   }
 } catch (err) {}
 // Stwory bez mocy: zamiast okienka krótki komunikat, żeby pierwsza gra nie stawała co chwilę
-const TD_PROSTE = { lat: "szybki, ale słaby", chm: "powolny, ale wytrzymały" };
+const TD_PROSTE = { lat: "szybki, ale słaby. Bij go gromem albo ziemią", chm: "powolny, ale wytrzymały. Bij go wieżami powietrza" };
 function tdAlbumMeet(t) {
   const A = TD_ALBUM;
   if (A.seen[t]) return;
@@ -136,8 +136,8 @@ function tdAlbumAll(x, y, w, bot) {
     ctx.fillStyle = ok ? (b ? "#FFE9C7" : "#EFE8FA") : "#EDEAF3";
     rr(cx - cw / 2 + 2.5, cy, cw - 5, ch - 7, 13);
     ctx.fill();
-    const my = cy + (ch - 34) / 2 - 4;
-    if (ok) tdFoeIcon(t, cx, my + ({ kro: 7, par: 3, bal: 3, smo: 12 }[tdRodz(t)] || 0), t === "smo" ? 0.72 : b ? 0.8 : 1.5);
+    const my = cy + (ch - 7 - ZY_DOM - 24) / 2 + 3;
+    if (ok) tdFoeIcon(t, cx, my + ({ kro: 7, par: 3, bal: 3, smo: 12 }[tdRodz(t)] || 0), t === "smo" ? 0.68 : tdRodz(t) === "kro" ? 0.62 : b ? 0.74 : tdRodz(t) === "par" ? 1.25 : 1.4);
     else {
       const k = b ? 64 : 120;
       ctx.drawImage(tdSil(t, "#C9C1DB"), cx - k / 2, my - k * 0.575 + ({ kro: 7, smo: 12 }[tdRodz(t)] || 0), k, k);
@@ -146,8 +146,8 @@ function tdAlbumAll(x, y, w, bot) {
     ctx.font = TDF(800, 10.5);
     ctx.textAlign = "center";
     const L = tdWrap(ok ? TD_EN[t].n : "?", cw - 10);
-    L.forEach((l, j) => ctx.fillText(l, cx, cy + ch - 28 - 11 * (L.length - 1 - j), cw - 8));
-    if (ok) zyKrotko(t, cx, cy + ch - 17, 3.9);
+    L.forEach((l, j) => ctx.fillText(l, cx, cy + ch - ZY_DOM - 17 - 11 * (L.length - 1 - j), cw - 8));
+    if (ok) zyDomena(t, cx - cw / 2 + 6, cy + ch - ZY_DOM - 11, cw - 12);
     if (ok) TDui.push({ x: cx - cw / 2, y: cy, w: cw, h: ch - 6, fn: () => tdRulesCard(t) });
   });
 }
@@ -168,11 +168,7 @@ function tdAlbumFoe(A) {
   ctx.fillStyle = "rgba(255,255,255,.6)";
   circ(x + 74, y + 90, 40);
   tdFoeIcon(t, x + 80, y + 100 + ({ kro: 10, par: 8, smo: 16 }[tdRodz(t)] || 3), t === "smo" ? 1.15 : d.boss ? 1.45 : tdFarFoe(t) && !d.base ? 2.4 : 3);
-  // na co wrażliwy i odporny, pod obrazkiem
-  if (zyStwora(t)) {
-    tdDataText("Wrażliwy · odporny", x + 80, y + 168, TDF(800, 10), TDUI.sub, "center");
-    zyKrotko(t, x + 80, y + 182, 5);
-  }
+  zyWrazlTxt(t, x + 16, y + 170, 132); // pod obrazkiem
   ctx.textAlign = "left";
   ctx.fillStyle = TDUI.title;
   ctx.font = TDF(900, 18);
