@@ -46,17 +46,33 @@ function ozLinia(c, w, f) {
   f();
   ctx.stroke();
 }
-// olbrzymi dmuchawiec w szklarni (szkło lekko go chłodzi)
-function ozDmuch() {
-  ozLinia(TS.stem[2], 5.5, () => {
-    ctx.moveTo(1, -6);
-    ctx.quadraticCurveTo(4, -20, 0, -36);
+// Olbrzymi dmuchawiec w szklarni i krzewy przed nim. Całość jest ruchoma (28u), w rysunku stałym jej nie ma:
+// łodyga podzielona na część stałą i ruchomą rozjeżdżała się na wietrze i wyglądała na złamaną (uwaga użytkowniczki, 25.12.2026).
+// w – wychylenie, q – wielkość kwiatu (rośnie przed „puchem”, 35), s – skala do obrazków w pamięci
+function ozDmuch(w, q, s) {
+  const x = -2.1 * w;
+  for (const [c, l, d] of [
+    [TS.stem[2], 5.5, 0],
+    [TS.stem[1], 2.6, -1],
+  ])
+    ozLinia(c, l, () => {
+      ctx.moveTo(1 + d, -5);
+      ctx.quadraticCurveTo(3 + d, -24, x + d, -44);
+    });
+  ctx.save();
+  ctx.translate(x, -48);
+  ctx.rotate(-0.05 * w);
+  ctx.scale(q, q);
+  dmSprite("ozDmuchK", s, [-28, -28, 28, 28], () => dmHead(0, 0, 22));
+  ctx.restore();
+  dmSprite("ozDmuchP", s, [-34, -26, 40, 6], () => {
+    ctx.beginPath();
+    ctx.rect(-47, -40, 94, 27);
+    ctx.ellipse(0, -13, 47, 17, 0, 0, Math.PI);
+    ctx.clip(); // cienie krzewów nie wychodzą poza szkło
+    dmIn(-6, 0, 0.5, 0, () => tpKrz(2, 3));
+    dmIn(12, 1, 0.42, 0, () => tpKrz(2, 7));
   });
-  ozLinia(TS.stem[1], 2.6, () => {
-    ctx.moveTo(0, -6);
-    ctx.quadraticCurveTo(3, -20, -1, -36);
-  });
-  dmHead(0, -48, 22);
 }
 // przednie żebra i obręcz kopuły
 function ozZebra() {
@@ -75,7 +91,8 @@ function ozZebra() {
         ctx.moveTo(x, y);
         ctx.bezierCurveTo(x, y - H * 0.72, x * 0.62, y0 - H - 5, 0, y0 - H - 7);
       });
-  ozLinia(OZ.stL, 2.2, () => ctx.ellipse(0, y0 - 38, 43.5, 12, 0, 0.12, Math.PI - 0.12));
+  ozLinia(OZ.stL, 2.2, () => ctx.ellipse(0, y0 - 38, 42.4, 12, 0, 0.12, Math.PI - 0.12));
+  ozLinia(OZ.stL, 3.6, () => ctx.ellipse(0, y0 + 0.4, R, r, 0, 0, Math.PI)); // dolna obręcz przykrywa końce żeber
 }
 // Szklarnia: kopuła ze szkła, w środku olbrzymi dmuchawiec – bohater mapy
 function ozSzklarnia() {
@@ -105,17 +122,14 @@ function ozSzklarnia() {
   dome();
   ctx.fill();
   for (const k of [0.75, 1.57, 2.39]) rib(k, "rgba(255,255,255,.55)", 1.6, false);
-  // wnętrze: niska zieleń i dmuchawiec
-  dmIn(-20, -8, 0.6, 0, () => tpKrz(1, 2));
-  dmIn(21, -7, 0.6, 0, () => tpKrz(1, 5));
+  // wnętrze: niska zieleń z tyłu; dmuchawiec i krzewy przed nim – ozDmuch (28u)
   ctx.save();
   ctx.beginPath();
-  ctx.rect(-10, -24, 20, 22);
-  ctx.clip();
-  ozDmuch();
-  ctx.restore(); // dół łodygi; reszta się kołysze (28u)
-  dmIn(-6, 0, 0.5, 0, () => tpKrz(2, 3));
-  dmIn(12, 1, 0.42, 0, () => tpKrz(2, 7));
+  dome();
+  ctx.clip(); // krzewy i ich cienie nie wychodzą poza szkło
+  dmIn(-20, -8, 0.6, 0, () => tpKrz(1, 2));
+  dmIn(21, -7, 0.6, 0, () => tpKrz(1, 5));
+  ctx.restore();
   // szkło z przodu: błękitny cień z prawej, odblask z lewej, żebra i obręcze
   ctx.save();
   ctx.beginPath();
@@ -228,7 +242,7 @@ function ozMisa(x, y, s) {
     ctx.fill();
     ctx.fillStyle = OZ.stL;
     ell(0, -15, 13, 4.2);
-    dmIn(0, -14, 0.38, 0, () => tpKrz(2, 4));
+    dmIn(0, -14, 0.38, 0, () => tpKrz(2, 4, 1));
   });
 }
 // Fontanna-dmuchawiec: z misy tryska kula z wody jak puch

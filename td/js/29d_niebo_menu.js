@@ -1,11 +1,12 @@
 // 29d_niebo_menu.js — Little Bean Defense: przycisk „Menu” w prawym górnym rogu (tdMenuBtn) i okienko menu (tdPauseDraw).
-// W jednym miejscu: muzyka, dźwięki, wiatr i tło mapy, fale ruszające same (26g), Poradnik (28i), „Resetuj” (ta sama mapa od 1. fali), wybór mapy i wyjście do Fasolki.
+// Dwie zakładki (TD_PAUSE.tab): 0 „Gra” i 1 „Dźwięk” – cztery suwaki głośności i „Wycisz wszystko”. W „Gra”: podpowiedzi, fale ruszające same (26g), Poradnik (28i), „Resetuj” (ta sama mapa od 1. fali), wybór mapy i wyjście do Fasolki.
 // Otwarte zatrzymuje grę (updateTD w 25b) i przejmuje dotyk (zeruje TDui). Poradnik otwiera się nad nim, po zamknięciu wraca się do menu.
 // ask – co czeka na drugie dotknięcie („Na pewno?”), bo wyjście w trakcie mapy kasuje postęp.
-const TD_PAUSE = { open: false, ask: "" };
+const TD_PAUSE = { open: false, ask: "", tab: 0 };
 function tdPauseOpen() {
   TD_PAUSE.open = true;
   TD_PAUSE.ask = "";
+  TD_PAUSE.tab = 0;
   TD.menu = null;
   tdSfx("tap");
 }
@@ -92,8 +93,33 @@ function tdVolUp() {
   // ściągnięty do zera: ikonka ma potem przywrócić głośność sprzed ściągania
   if (lbdOff(k)) ((LBD_VOL[k] = VOL_DRAG.v0), lbdVolApply(k, false));
   if (k === "sfx") tdSfx("coin");
-  if (k === "amb") tdSfx("z0_podmuch");
+  if (k === "wia") tdSfx("z0_podmuch");
+  if (k === "amb") tdSfx("t_dzwonek");
   VOL_DRAG.kind = "";
+}
+// ---------- zakładka „Dźwięk” ----------
+const VOL_KOL = [
+    ["mus", "Muzyka"],
+    ["sfx", "Wieże i stwory"],
+    ["wia", "Szum wiatru"],
+    ["amb", "Ptaki i tło mapy"],
+  ],
+  volCisza = () => VOL_KOL.every(([k]) => lbdOff(k));
+let VOL_BYLO = ""; // co grało przed „Wycisz wszystko” – włączenie przywraca tylko to
+function tdVolWszystko() {
+  const cisza = volCisza();
+  if (!cisza) VOL_BYLO = VOL_KOL.map((v) => v[0]).filter((k) => !lbdOff(k)).join();
+  for (const [k] of VOL_KOL) {
+    if (lbdOff(k) !== cisza || (cisza && VOL_BYLO && !VOL_BYLO.includes(k))) continue;
+    lbdOffSet(k, !cisza);
+    lbdVolApply(k, cisza);
+  }
+  tdSfx("tap");
+}
+function tdPauseDzwiek(ix, cy, w, half) {
+  VOL_KOL.forEach(([k, l], i) => tdVolRow(ix + (i % 2) * (half + 8), cy + (i > 1 ? 54 : 0), half, k, l, lbdOff(k)));
+  const c = volCisza();
+  tdBtn(ix, cy + 112, w - 32, 34, c ? "Włącz dźwięk" : "Wycisz wszystko", tdVolWszystko, { on: c, soft: 1, ico: "sfx", fs: 13 });
 }
 function tdPauseDraw() {
   if (!TD_PAUSE.open || TD_RULES.open || TD_ALBUM.open) return;
@@ -101,7 +127,7 @@ function tdPauseDraw() {
   const inMap = !!TD.L,
     playing = inMap && (TD.mode === "build" || TD.mode === "wave"),
     w = Math.min(VW - 16, 476),
-    h = inMap ? 322 : 254,
+    h = inMap ? 304 : 250, // ta sama w obu zakładkach, żeby okienko nie skakało
     x = (VW - w) / 2,
     y = (VH - h) / 2 + 6,
     ix = x + 16,
@@ -112,17 +138,17 @@ function tdPauseDraw() {
   TDui.push({ x: 0, y: 0, w: VW, h: VH, fn: tdPauseClose }, { x, y, w, h, fn: () => (TD_PAUSE.ask = "") });
   uiWindow(x, y, w, h, "Menu", inMap ? TD.L.name : "", tdPauseClose);
   let cy = y + (inMap ? 54 : 50);
-  if (inMap) {
-    tdBtn(ix, cy, w - 32, 40, playing ? "Graj dalej" : "Zamknij menu", tdPauseClose, { primary: 1, ico: playing ? "play" : "close", fs: 16 });
-    cy += 52;
-  }
-  const third = (w - 48) / 3;
   [
-    ["mus", "Muzyka"],
-    ["sfx", "Dźwięki"],
-    ["amb", "Wiatr i tło"],
-  ].forEach(([k, l], i) => tdVolRow(ix + i * (third + 8), cy, third, k, l, lbdOff(k)));
-  cy += 52;
+    ["Gra", inMap ? "play" : "map"],
+    ["Dźwięk", "sfx"],
+  ].forEach(([l, ico], i) => tdBtn(ix + i * (half + 8), cy, half, 30, l, () => ((TD_PAUSE.tab = i), (TD_PAUSE.ask = ""), tdSfx("tap")), { violet: TD_PAUSE.tab === i, soft: 1, ico, fs: 13 }));
+  cy += 42;
+  if (TD_PAUSE.tab) return void tdPauseDzwiek(ix, cy + (inMap ? 12 : 0), w, half);
+  const third = (w - 48) / 3;
+  if (inMap) {
+    tdBtn(ix, cy, w - 32, 36, playing ? "Graj dalej" : "Zamknij menu", tdPauseClose, { primary: 1, ico: playing ? "play" : "close", fs: 16 });
+    cy += 46;
+  }
   tdPauseSwitch(ix, cy, half, "bulb", ["Podpowiedzi", "w grze"], TD_TIPS, tdTipsSet);
   tdPauseSwitch(ix + half + 8, cy, half, "auto", ["Fale ruszają", `same po ${TD_AUTO_S} s`], TD_AUTO, tdAutoSet);
   cy += 48;

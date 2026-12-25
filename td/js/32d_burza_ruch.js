@@ -112,7 +112,8 @@ function buWiatrNaDrodze(t) {
     ctx.beginPath();
     ctx.rect(x0 + 7, y - TP.w / 2, x1 - x0 - 14, TP.w);
     ctx.clip();
-    // smuga: cienki ogon, szeroka głowa zakończona zawijasem; płynie i za brzegiem płyt zaczyna od nowa
+    // smuga: cienki ogon, szeroka głowa zakończona zawijasem; płynie i za brzegiem płyt zaczyna od nowa.
+    // Rośnie od brzegu i gaśnie przed końcem płyt – ucięta w połowie wyglądała jak błąd
     const sz = x1 - x0,
       ob = sz + 86,
       dl =
@@ -124,17 +125,22 @@ function buWiatrNaDrodze(t) {
               [0.17, 11, 34, -1],
             ]
           : [
-              [0.5, -9, 46, 1],
-              [0.9, 8, 62, -1],
+              [0.4, -9, 46, 1],
+              [0.95, 8, 62, -1],
+              [1.5, -7, 40, 1], // trzy, żeby krótkie płyty nigdy nie były puste
             ];
-    for (const [u, o, l, m] of dl)
+    for (const [u, o, dlug, m] of dl)
       for (const [c, d] of [
         ["rgba(62,96,176,.55)", 1.7],
         ["#FFFFFF", 0],
       ]) {
         const p = (sz * u + 34 * t) % ob,
           hx = W > 0 ? x0 + p : x1 - p,
-          Y = y + o + d;
+          l = Math.min(dlug, p - 9),
+          Y = y + o + d,
+          a = Math.min(1, (p - 14) / 18, (sz - 18 - p) / 22);
+        if (a <= 0) continue;
+        ctx.globalAlpha = sila * a;
         ctx.fillStyle = c;
         ctx.beginPath();
         ctx.moveTo(hx - l * W, Y);

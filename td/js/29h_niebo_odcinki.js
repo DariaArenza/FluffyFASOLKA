@@ -212,7 +212,7 @@ const DR_RYS = {
   sen() {
     TP = { w: 42, sen: [-40, 40, 99], dywan: [999, 999, 999] };
     weDroga(DR_PROSTA(-60, 60));
-    weZzz(20, -22, 0, 1.3);
+    weZzz(22, -13, 0, 0.9); // większe wychodziło poza ramkę obrazka
   },
   dywan() {
     TP = { w: 42, sen: [999, 999, -999], dywan: [-38, 38, 0] };

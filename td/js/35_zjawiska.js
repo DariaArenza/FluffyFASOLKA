@@ -337,7 +337,7 @@ function zjSzum(o) {
 // woła loop (99_start) co klatkę
 function zjTlo() {
   if (!AC || AC.state !== "running") return;
-  const k = !ambOff && TD.L && skyIsTop() && ZJ_TLO[TD.L.sky.styl] ? TD.L.sky.styl : "",
+  const k = !(ambOff && wiaOff) && TD.L && skyIsTop() && ZJ_TLO[TD.L.sky.styl] ? TD.L.sky.styl : "",
     G = ZJ_GRA,
     t = AC.currentTime;
   if (k !== G.k) {
@@ -353,7 +353,7 @@ function zjTlo() {
       G.g.gain.value = 0;
       G.g.gain.setTargetAtTime(1, t, 0.8);
       G.s.connect(G.g);
-      G.g.connect(ambBus);
+      G.g.connect(wiaBus);
       G.s.start(t);
     }
   }

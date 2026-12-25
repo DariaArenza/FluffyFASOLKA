@@ -115,7 +115,8 @@ function ozWiatrak() {
   ctx.fill();
   ctx.fillStyle = OZ.rf;
   for (const x of [-7, -2.2, 2.6]) {
-    ctx.fillRect(x, -19 + Math.abs(x + 0.2) * 0.4, 3.8, 23);
+    const g = -19 + Math.abs(x + 0.2) * 0.4;
+    ctx.fillRect(x, g, 3.8, 4.2 - g); // deski kończą się równo na progu
   }
   ctx.fillStyle = DM.core;
   circ(4.8, -6, 1.4);

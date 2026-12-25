@@ -269,7 +269,34 @@ const UI_ICO = {
     }
   },
   amb() {
-    // trzy smugi wiatru: głośność wiatru i tła mapy
+    // ptaszek: głośność tła mapy
+    ctx.beginPath();
+    ctx.moveTo(-8, -3.5);
+    ctx.quadraticCurveTo(-3, 0, 0.5, -3.2);
+    ctx.arc(3.4, -3.4, 3.2, Math.PI, -0.25);
+    ctx.lineTo(9, -2.4);
+    ctx.lineTo(6.4, -1.4);
+    ctx.quadraticCurveTo(5.6, 5.2, -0.6, 5.2);
+    ctx.quadraticCurveTo(-6, 4.6, -8, -3.5);
+    ctx.fill();
+    ctx.lineWidth = 1.4;
+    uiLine(
+      [
+        [0, 5],
+        [0, 8],
+      ],
+      1.4,
+    );
+    uiLine(
+      [
+        [2.6, 4.6],
+        [2.6, 8],
+      ],
+      1.4,
+    );
+  },
+  wia() {
+    // trzy smugi wiatru: głośność szumu
     ctx.lineWidth = 2.1;
     for (const [x, y, x2, r, d] of [
       [-8, -2, 2, 2.9, -1],

@@ -96,7 +96,7 @@ const TD_RULES_PAGES = [
       [(x, y) => tdIco("en", x, y - 4, 1), `Diamenty: +1 za każdą falę, najwyżej ${TD_EN_MAX}. Potrzebujesz ich od 4. poziomu wieży i na łączenie wież.`],
       ["+", `Diament kupisz też za monety: dotknij „+” przy liczniku u góry. Pierwszy kosztuje ${TD_SWAP} monet, każdy następny o ${TD_SWAP_UP} więcej.`],
       ["❤", "Życia widać w lewym górnym rogu. Same nie wracają, ale przywracają je niektóre karty nagród."],
-      ["☰", "„Menu” zatrzymuje grę. Głośność muzyki, dźwięków oraz wiatru ustawisz tam osobno. „Resetuj” zaczyna mapę od nowa i zabiera zebrane karty."],
+      ["☰", "„Menu” zatrzymuje grę. W zakładce „Dźwięk” ustawisz osobno muzykę, wieże, szum wiatru i tło mapy. „Resetuj” zaczyna mapę od nowa i zabiera zebrane karty."],
     ],
   },
   {
