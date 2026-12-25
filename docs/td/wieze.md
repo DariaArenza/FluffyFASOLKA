@@ -55,3 +55,11 @@ Co 3. falę jedna z trzech, po 20. co 5 fal; działają do końca gry; inne trzy
 
 ## Drzewko Ulepszeń za gwiazdki (33d)
 24 ulepszenia w 6 gałęziach (pięć wież i myszka), kupowane po kolei za 1, 1, 2, 3 gwiazdki (całość 42; na czterech mapach można zdobyć 24). Prawie każde **zmienia działanie**; sześć dawnych kart z samymi liczbami odrzucone („mało ulepszeń i są niskiej jakości”). Kupować można też w trakcie mapy, oddawać tylko na ekranie krainy.
+
+## Żywioły i nowe wieże – propozycja, czeka na wybór (25.12.2026)
+Powód: testerzy – gra „za prosta”, wieże biją tym samym, brakuje wieżyczek. **Kodu gry jeszcze nie ma**; szkice rysuje `docs/narzedzia/lbd_szkice_wiez.js`. Robić osobnymi commitami, bo lbd-0.9.102 ma być scalona wcześniej i osobno.
+- Tabela użytkowniczki: ogień – słaby na lód, odporny na ogień; woda – słaba na grom, odporna na lód; ziemia – słaba na wiatr, odporna na grom; lód – słaby na ogień, odporny na wiatr. Na próbę ×1,5 i ×0,5.
+- Wieże: Kryształowa = lód, Gromu = grom, Podmuch i Wiatraczek = wiatr, wieża ognia = ogień, Altana bez żywiołu.
+- Wiatr na ziemię (propozycja): sam mnożnik nic nie da, bo Podmuch ma na 1. poziomie ok. 4 obrażeń na sekundę (Kryształowa 16), a Wiatraczek 0. Zamiast tego stwór ziemi trafiony wiatrem kruszy się: przez 3 s dostaje +30% od wszystkich wież.
+- Do wyboru: kolor wieży ognia (mak, kobalt, miód, limonka); role: Deszczowa (zmywa odporność i wzmacnia grom), Różana (kolce na drodze, zbierają się też w przerwie), Moździerz (wybuch w największą grupę, nie sięga blisko siebie).
+- Menu budowy: łuk mieści dziś 5 wież; 6 zmieści się w szerszym łuku, od 7 trzeba dwóch rzędów.
