@@ -1,5 +1,5 @@
 // 33d_gwiazdki.js — Little Bean Defense: drzewko stałych Ulepszeń za gwiazdki (lbd-0.9.87; wcześniej sześć kart z procentami – użytkowniczka: „mało i niskiej jakości”).
-// Siedem gałęzi po cztery ulepszenia: pięć wież, wspólna gałąź wież ognia i myszka. Prawie każde zmienia działanie, a nie samą liczbę. Kupuje się po kolei, od góry w dół.
+// Dwie strony po sześć gałęzi (25.12.2026; pole st: 1 – druga strona): pojedyncze wieże z myszką oraz całe żywioły. W gałęzi cztery ulepszenia. Prawie każde zmienia działanie, a nie samą liczbę. Kupuje się po kolei, od góry w dół.
 // Gwiazdki: z map (1–3) i za setną falę (TD_FAR_STARS). Wszystkich jest mniej niż kosztuje całe drzewko, więc gracz wybiera. Oddać je można na ekranie krainy.
 // Okienko na ekranie krainy i zakładka w Poradniku (28i) mają tę samą treść: tdDrzTresc. Zapis: TDS.drz = {id: 1}; dawne ulepszenia (coin, dmg…) nic nie kosztują, więc ich gwiazdki wracają same.
 // Działanie: tdDrz(id) w 24c, 24g, 25, 25b, 27, 33 i funkcje na dole tego pliku. Ikonki – 33f.
@@ -67,7 +67,20 @@ const TD_DRZ = [
     ],
   },
   {
-    k: "ogn", // wspólna dla czterech wież ognia (25.12.2026, wcześniej sam Piecyk – klucze pie1…4)
+    k: "mysz",
+    n: "Myszka",
+    c: "#C95FB4",
+    cl: "#F8E1F3",
+    u: [
+      ["Pełny koszyk", "Każdą mapę zaczynasz z 50 monetami i 1◆ więcej."],
+      ["Drugi obłok", "Gotowy obłok ładuje się dalej: w zapasie możesz mieć dwa."],
+      ["Tarcza kryształu", "W każdej fali pierwszy stwór, który dojdzie do bazy, nie zabiera żyć (oprócz bossa)."],
+      ["Deszcz gwiazd", "Tam, gdzie spadnie obłok, spadają też gwiazdy: zabierają stworom jeszcze 15% zdrowia, a bossom 4%."],
+    ],
+  },
+  {
+    k: "ogn",
+    st: 1, // wspólna dla czterech wież ognia (25.12.2026, wcześniej sam Piecyk – klucze pie1…4)
     w: "pie",
     n: "Wieże ognia",
     s: "Ogień",
@@ -81,20 +94,83 @@ const TD_DRZ = [
     ],
   },
   {
-    k: "mysz",
-    n: "Myszka",
-    c: "#C95FB4",
-    cl: "#F8E1F3",
+    k: "wod",
+    st: 1,
+    w: "mus",
+    n: "Wieże wody",
+    s: "Woda",
+    c: "#3E8FD8",
+    cl: "#DCEBFB",
     u: [
-      ["Pełny koszyk", "Każdą mapę zaczynasz z 50 monetami i 1◆ więcej."],
-      ["Drugi obłok", "Gotowy obłok ładuje się dalej: w zapasie możesz mieć dwa."],
-      ["Tarcza kryształu", "W każdej fali pierwszy stwór, który dojdzie do bazy, nie zabiera żyć (oprócz bossa)."],
-      ["Deszcz gwiazd", "Tam, gdzie spadnie obłok, spadają też gwiazdy: zabierają stworom jeszcze 15% zdrowia, a bossom 4%."],
+      ["Mokre łapki", "Każde trafienie wieżą wody moczy stwora: przez 2 s dostaje o 15% więcej od wież gromu i lodu."],
+      ["Ciężkie futro", "Mokre stwory idą o 10% wolniej."],
+      ["Kropla do kropli", "Wieże wody zadają mokrym stworom o 30% więcej obrażeń."],
+      ["Wielka fala", "Gdy masz wieżę wody, co 20 s fala płynie całą drogą od bazy do portalu i zmywa osłony."],
+    ],
+  },
+  {
+    k: "zie",
+    st: 1,
+    w: "moz",
+    n: "Wieże ziemi",
+    s: "Ziemia",
+    c: "#A0704A",
+    cl: "#F3E4D2",
+    u: [
+      ["Grząska ziemia", "Pierwsze trafienie wieżą ziemi zatrzymuje stwora na pół sekundy."],
+      ["Urodzaj", "Po każdej fali dostajesz 3 monety za każdą wieżę ziemi."],
+      ["Na olbrzymy", "Wieże ziemi zadają ciężkim stworom i bossom o 20% więcej obrażeń."],
+      ["Trzęsienie", "Gdy masz wieżę ziemi, co 15 s ziemia drży: rani wszystkie stwory na mapie i zatrzymuje je na 0,4 s."],
+    ],
+  },
+  {
+    k: "mro",
+    st: 1,
+    w: "kul",
+    n: "Wieże lodu",
+    s: "Lód",
+    c: "#2FA3CF",
+    cl: "#D9F4FD",
+    u: [
+      ["Zimne łapki", "Trafienie wieżą lodu spowalnia stwora o 15% na 1,5 s."],
+      ["Kruchy lód", "Zatrzymane stwory dostają o 20% więcej obrażeń od wszystkich wież."],
+      ["Dłuższy mróz", "Wieże lodu zatrzymują stwory o 0,3 s dłużej."],
+      ["Śnieżyca", "Gdy masz wieżę lodu, co 20 s śnieżyca zatrzymuje wszystkie stwory na mapie na sekundę."],
+    ],
+  },
+  {
+    k: "pow",
+    st: 1,
+    w: "ste",
+    n: "Wieże powietrza",
+    s: "Powietrze",
+    c: "#2E9E86",
+    cl: "#D8F5EC",
+    u: [
+      ["Szeroki wiatr", "Wieże powietrza mają zasięg większy o 15%."],
+      ["Porwane osłony", "Wieże powietrza zrywają stworom mgłę, tarcze i kubraczki."],
+      ["Rozbujane", "Stwór trafiony wieżą powietrza przez 2 s dostaje o 10% więcej obrażeń od wszystkich wież."],
+      ["Pod górkę", "Gdy masz wieżę powietrza, przez pierwsze 10 s fali stwory idą o 25% wolniej."],
+    ],
+  },
+  {
+    k: "prd",
+    st: 1,
+    w: "slo",
+    n: "Wieże gromu",
+    s: "Grom",
+    c: "#D08F12",
+    cl: "#FFF1C2",
+    u: [
+      ["Iskrzenie", "Co 5. trafienie wieży gromu daje iskrę, która rani jeszcze jednego stwora obok za połowę obrażeń."],
+      ["Zdrętwienie", "Co 8. trafienie wieży gromu zatrzymuje stwora na 0,4 s."],
+      ["Podwójny ładunek", "Co 5. strzał wieży gromu jest dwa razy mocniejszy."],
+      ["Burza", "Gdy masz wieżę gromu, co 12 s pioruny uderzają w trzy najsilniejsze stwory na mapie."],
     ],
   },
 ];
-const TD_DRZ_COST = [1, 1, 2, 3]; // cena kolejnych ulepszeń w gałęzi (gałąź 7, całość 49)
-const TD_DRZW = { open: false, sel: [0, 0] }; // sel – wybrane pole [gałąź, stopień]
+const TD_DRZ_COST = [1, 1, 2, 3]; // cena kolejnych ulepszeń w gałęzi (gałąź 7, całość 84)
+const TD_DRZW = { open: false, sel: [0, 0], str: 0 }; // sel – wybrane pole [gałąź, stopień], str – strona
 // dawne ulepszenia Piecyka przechodzą na wieże ognia
 if (TDS.drz) for (let j = 1; j < 5; j++) if (TDS.drz["pie" + j]) ((TDS.drz["ogn" + j] = 1), delete TDS.drz["pie" + j]);
 const tdDrz = (id) => !!(TDS.drz && TDS.drz[id]);
@@ -140,14 +216,26 @@ function tdDrzDraw() {
 // Drzewko po lewej, po prawej karta wybranego ulepszenia
 function tdDrzTresc(x, y, w, bot) {
   const pw = 176,
-    cw = (w - pw - 10) / TD_DRZ.length,
-    R = 16.5,
-    hy = y + 50,
+    kart = { y, h: bot - y - 34 },
+    lista = TD_DRZ.filter((d) => (d.st || 0) === TD_DRZW.str),
+    cw = (w - pw - 10) / lista.length;
+  ["Wieże i myszka", "Żywioły"].forEach((s, i) => {
+    const bw = (w - pw - 10) / 2;
+    tdBtn(x + bw * i + 2, y - 3, bw - 4, 23, s, () => ((TD_DRZW.str = i), (TD_DRZW.sel = [TD_DRZ.findIndex((d) => (d.st || 0) === i), 0]), tdSfx("tap")), {
+      violet: TD_DRZW.str === i,
+      soft: 1,
+      fs: 11,
+    });
+  });
+  y += 25;
+  const R = 16.5,
+    hy = y + 48,
     step = (bot - hy - 2 * R - 5) / 3,
     free = tdDrzFree(),
     S = TD_DRZW.sel;
-  TD_DRZ.forEach((d, i) => {
-    const cx = x + cw * (i + 0.5),
+  lista.forEach((d, li) => {
+    const i = TD_DRZ.indexOf(d),
+      cx = x + cw * (li + 0.5),
       n = tdDrzN(d.k),
       ny = (j) => hy + R + 1 + step * j;
     ctx.fillStyle = d.cl;
@@ -213,7 +301,8 @@ function tdDrzTresc(x, y, w, bot) {
     cost = TD_DRZ_COST[j],
     px = x + w - pw,
     cx = px + pw / 2,
-    kh = bot - y - 34;
+    kh = kart.h;
+  y = kart.y;
   ctx.fillStyle = "#F4EFFA";
   rr(px, y, pw, kh, 14);
   ctx.fill();
@@ -242,7 +331,9 @@ function tdDrzTresc(x, y, w, bot) {
 // ---------- działanie ----------
 // Ulepszenia wież działają też na wieże, które powstały z ich połączenia
 const DRZ_ROD = {};
-const drzRod = (w, k) => (k === "ogn" && zyW(w.k).includes("ogien")) || w.k === k || (DRZ_ROD[w.k] = DRZ_ROD[w.k] || (TD_TOWERS[w.k].mut ? tdMixFrom(w.k) : [])).includes(k);
+const DRZ_ZYW = { ogn: "ogien", wod: "woda", zie: "ziemia", mro: "lod", pow: "wiatr", prd: "grom" }; // gałęzie całych żywiołów
+const drzZyw = (k, z) => zyW(k).includes(DRZ_ZYW[z]);
+const drzRod = (w, k) => (DRZ_ZYW[k] ? drzZyw(w.k, k) : w.k === k) || (DRZ_ROD[w.k] = DRZ_ROD[w.k] || (TD_TOWERS[w.k].mut ? tdMixFrom(w.k) : [])).includes(k);
 const drzW = (w, id) => !!w && tdDrz(id) && drzRod(w, id.slice(0, -1));
 const tdGromHop = () => TD_GROM_HOP * (tdDrz("grom1") ? 1.5 : 1),
   tdGromJump = () => (tdDrz("grom3") ? 0.85 : TD_GROM_JUMP),
@@ -254,6 +345,30 @@ const tdCena = (k) => (tdGratis(k) ? (k === "kry" ? 0 : TD_TOWERS[k].cost / 2) :
 // Trafienie wieżą src: mnożnik obrażeń i zdjęty pancerz
 function drzTraf(e, src) {
   if (TD_WTOR || !src) return 1;
+  return drzBlysk(e, src) * drzZywiol(e, src);
+}
+// Gałęzie żywiołów: mnożnik obrażeń i to, co robi trafienie
+function drzZywiol(e, src) {
+  let m = tdDrz("mro2") && e.freeze > 0 ? 1.2 : 1;
+  if (e.mok > 0 && drzW(src, "wod3")) m *= 1.3;
+  if (drzW(src, "wod1") && !(e.mok > 0 && e.mokF > 0.15)) ((e.mokF = 0.15), (e.mokW = src), (e.mok = Math.max(e.mok || 0, 2)));
+  if (tdHeavy(e) && drzW(src, "zie3")) m *= 1.2;
+  if (!e.grzaz && drzW(src, "zie1")) ((e.grzaz = 1), tdStop(e, 0.5), (e.ice = 0));
+  if (drzW(src, "mro1")) tdSlow(e, 0.85, 1.5);
+  if (drzW(src, "pow2")) tdZdarcie(e);
+  if (drzW(src, "pow3")) tdZnak(e, 0.1, 2);
+  if (drzRod(src, "prd") && (tdDrz("prd1") || tdDrz("prd2"))) {
+    src.prN = (src.prN || 0) + 1;
+    if (tdDrz("prd2") && src.prN % 8 === 0) (tdStop(e, 0.4), (e.ice = 0));
+    const o = tdDrz("prd1") && src.prN % 5 === 0 && tdNear(e.x, e.y, 80).filter((q) => q !== e)[0];
+    if (o) (TD.rings.push({ k: "beam", x: e.x, y: e.y, x2: o.x, y2: o.y, t: 0, max: 0.25, c: "grom" }), tdWtor(o, 0.5 * drzSila(src), src));
+  }
+  return m;
+}
+// Obrażenia jednego ciosu wieży do mocy drzewka; słoik uderza rzadko, więc liczy się ćwierć
+const drzSila = (w) => tdStat(w, "dmg") * (w.k === "slo" ? 0.25 : 1);
+const drzNaj = (z) => TD.towers.filter((q) => drzRod(q, z)).sort((a, b) => drzSila(b) - drzSila(a))[0];
+function drzBlysk(e, src) {
   if (drzW(src, "kry3")) e.krusz = (e.krusz || 0) + 1;
   if (!drzW(src, "kry1") || e.blysk) return 1;
   e.blysk = 1;
@@ -282,6 +397,10 @@ function drzNapiwek(e) {
   TD.napiw = (TD.napiw || 0) + 1;
   return TD.napiw % 3 ? 0 : 1;
 }
+// Szybkość stwora: „Ciężkie futro” i „Pod górkę” (tdEnemySpeed, 25c)
+const drzSzyb = (e) => (e.mok > 0 && tdDrz("wod2") ? 0.9 : 1) * (tdDrz("pow4") && TD.mode === "wave" && TD.falT < 10 && TD.towers.some((q) => drzRod(q, "pow")) ? 0.75 : 1);
+// „Urodzaj”: monety po fali
+const drzMonety = () => (tdDrz("zie2") ? 3 * TD.towers.filter((q) => drzRod(q, "zie")).length : 0);
 // Moce całej mapy w czasie fali (tdSim, 25)
 function drzTick(dt) {
   const t0 = TD.falT || 0,
@@ -293,6 +412,36 @@ function drzTick(dt) {
     if (e) {
       TD.rings.push({ k: "beam", x: e.x + 14, y: e.y - 190, x2: e.x, y2: e.y, t: 0, max: 0.4, c: "grom" }, { k: "slam", x: e.x, y: e.y, r: 30, t: 0, max: 0.5 });
       tdWtor(e, 4 * tdStat(w, "dmg"), w);
+      tdSfx("slam");
+    }
+  }
+  const zyw = TD.enemies.filter((q) => q.hp > 0);
+  if (!zyw.length) return;
+  if (tdDrz("wod4") && co(20)) {
+    const w = drzNaj("wod");
+    if (w) for (const R of new Set(zyw.map((e) => e.route))) (TD.fale = TD.fale || []).push({ w, route: R, d: R.len, kon: 0, x: TD.L.base[0], y: TD.L.base[1], a: 0, byly: new Set(), sila: 2 });
+    if (w) tdSfx("mus");
+  }
+  if (tdDrz("zie4") && co(15)) {
+    const w = drzNaj("zie");
+    if (w) {
+      for (const e of zyw) (tdWtor(e, drzSila(w), w), e.hp > 0 && (tdStop(e, 0.4), (e.ice = 0)), TD.rings.push({ k: "slam", x: e.x, y: e.y, r: 20, t: 0, max: 0.5 }));
+      tdSfx("slam");
+    }
+  }
+  if (tdDrz("mro4") && co(20)) {
+    const w = drzNaj("mro");
+    if (w) {
+      for (const e of zyw) (tdStop(e, 1), tdFx(e.x, e.y, "#FFFFFF", 4));
+      TD.rings.push({ k: "zamc", x: w.x, y: w.y - 12, r: 260, t: 0, max: 1 });
+      tdSfx("kul");
+    }
+  }
+  if (tdDrz("prd4") && co(12)) {
+    const w = drzNaj("prd");
+    if (w) {
+      for (const e of zyw.sort((a, b) => b.hp - a.hp).slice(0, 3))
+        (TD.rings.push({ k: "beam", x: e.x + 14, y: e.y - 190, x2: e.x, y2: e.y, t: 0, max: 0.4, c: "grom" }, { k: "slam", x: e.x, y: e.y, r: 26, t: 0, max: 0.5 }), tdWtor(e, 2 * drzSila(w), w));
       tdSfx("slam");
     }
   }

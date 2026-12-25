@@ -1,6 +1,6 @@
 # Little Bean Defense – balans
 
-Stan na lbd-0.9.106. **Opis stanu, nie historia:** nowy pomiar wpisz w miejsce starego.
+Stan na lbd-0.9.107. **Opis stanu, nie historia:** nowy pomiar wpisz w miejsce starego.
 
 ## Cel trudności
 Przeciętny gracz zwykle wygrywa 20 fal mieszaną obroną, początkujący nie zawsze. Jedna obrona nie może być jedyną dobrą. Gra ma stawiać opór: gdy przeciętny gracz przechodzi mapę bez straty życia, jest nudno (uwaga: „ładna gra, ale nudna, szybko się nudzi”).
@@ -51,32 +51,41 @@ Różnice mieszczą się w przypadku: wiatr niczego nie psuje, ale też wyraźni
 
 Różnice mieszczą się w przypadku. Bot sam stawia wieże blisko, więc zysk gracza na pętli może być większy. Większy promień sąsiada też nic nie zmienił (mieszana 95–100 → 90–100%).
 
-## Żywioły i wieże ognia, wody i ziemi (25.12.2026, z łączeniem, 20 gier na komórkę)
-Przeciętny gracz. „→” to zmiana lbd-0.9.105 → 0.9.106.
+## Żywioły i wieże (25.12.2026, z łączeniem, 20 gier na komórkę)
+Przeciętny gracz, wygrane. „→” to zmiana lbd-0.9.106 → 0.9.107 (nowe odporności, łączenie wody i ziemi, kolejność żywiołów na Ogrodzie).
 
 | Obrona | Wietrzna łąka | Ogród | Wełniana Dolina | Burzowa przełęcz |
 |---|---|---|---|---|
-| Mieszana (bez ognia, wody i ziemi) | 100 → 100% | 95 → 95% | 100 → 100% | 100 → 100% |
-| Wszystkie sześć żywiołów | 95% | 95% | 100% | 100% |
-| Tylko ogień (cztery wieże) | 90 → 90% | 100 → 90% | 5 → 5% | 70 → 55% |
-| Tylko woda (cztery wieże) | 55% | 75% | 85% | 50% |
-| Tylko ziemia (cztery wieże) | 75% | 90% | 80% | 100% |
-| Same Lampiony | 0 → 0% | **90 → 35%** | 0 → 0% | 20 → 10% |
-| Same Jaja | 45 → 10% | **85 → 40%** | 10 → 0% | 0 → 0% |
-| Same Deszczowe | 0% | 5% | 0% | 0% |
-| Same Muszle | 25% | 65% | 70% | 60% |
-| Same Akwaria | 20% | 70% | 60% | 0% |
-| Same Bańki | 35% | 45% | 55% | 45% |
-| Same Różane | 80% | 5% | 20% | 80% |
-| Same Moździerze | 25% | 80% | 30% | 15% |
-| Same Muchomory | 35% | 0% | 40% | 70% |
-| Same Krety | 5% | 40% | 35% | 5% |
+| Mieszana z pięciu dawnych wież | 100 → 100% | 95 → 85% | 100 → 100% | 100 → 100% |
+| Wszystkie sześć żywiołów | 95 → 100% | 95 → 100% | 100 → 100% | 100 → 100% |
+| Mieszana z nowych wież | 100% | 100% | 100% | 100% |
+| Tylko ogień | 90 → 90% | **90 → 60%** | 5 → 5% | 55 → 55% |
+| Tylko woda | 55 → 45% | 75 → 25% | 85 → 30% | 50 → 15% |
+| Tylko ziemia | 75 → 25% | **90 → 70%** | 80 → 75% | 100 → 35% |
+| Tylko lód | 95% | 75% | 95% | 75% |
+| Tylko powietrze | 35% | 85% | 55% | 20% |
+| Tylko grom | 30% | 70% | 85% | 75% |
 
-- Początkujący: wszystkie sześć żywiołów 85 / 75 / 70 / 95% (łąka, Ogród, Wełniana, Burzowa); mieszana 55 / 35 / 55 / 80%. Nowe wieże pomagają początkującym.
-- Żadna wieża sama nie wygrywa wszędzie; najwyżej 80% na jednej mapie. Deszczowa celowo jest słaba sama, bo pomaga gromowi i lodowi.
-- **Ogród:** pomogło zmniejszenie `dmg` Lampionów (10 → 9 na 1. poziomie) i grzania obok Jaja (`dmg` 3 → 2), bo to ono wygrywało na krótkich drogach. Osłabianie smoczka (`smd`, `ogp`, `cie`) nic nie dawało (75–90%), więc zostało tylko lekkie `smd`.
-- Tylko ogień i tylko ziemia dalej wygrywają na Ogrodzie w 90%, ale to już cztery różne wieże. Na wodę i ziemię nie ma odpornych stworów; dodanie ich to najlepszy następny krok (czeka na zgodę). `hpMul` 2,5 na Ogrodzie odrzucone: początkujący z mieszaną spadał do 27%.
-- Do setnej fali (4 gry, dobry gracz, łąka): wszystkie żywioły 3 z 4, sama woda i sama ziemia 0 z 4 (przegrywają ok. 17. i 71. fali), więc w wyzwaniu jeden żywioł nie wystarcza.
+Jedna wieża na wszystkich kręgach (nowe po strojeniu):
+
+| Wieża | Wietrzna łąka | Ogród | Wełniana Dolina | Burzowa przełęcz |
+|---|---|---|---|---|
+| Śnieżna kula | 10% | 0% | 30% | 0% |
+| Lodziarnia | 35% | 30% | 10% | 0% |
+| Bałwanek | 25% | 5% | 90% | 50% |
+| Sterowiec | 10% | 25% | 10% | 0% |
+| Dzwonki | 10% | 55% | 35% | 0% |
+| Magnes | 30% | 85% | 55% | 15% |
+| Słoik (co trzecia, reszta Gromu) | 10% | 15% | 45% | 55% |
+| Cewki | 5% | 15% | 25% | 5% |
+
+Wieże ognia, wody i ziemi pojedynczo mierzone przed odpornościami (lbd-0.9.106): najwyżej 80%, każda tylko na jednej–dwóch mapach.
+
+- Początkujący (łąka, Ogród, Wełniana, Burzowa): mieszana z dawnych 55 / 40 / 55 / 80%, wszystkie żywioły 100 / 75 / 70 / 95%, mieszana z nowych 100 / 100 / 100 / 90%. **Mieszana z nowych jest dla początkującego za łatwa**; jeśli testerzy to potwierdzą, osłabić najpierw Bałwanka i Lodziarnię.
+- **Ogród:** żywioł 20. fali (bossowie) decyduje o wyniku. Ustalona kolejność `zyK` z ogniem na końcu obniżyła sam ogień z 90 do 60%; samo przestawianie środka nie działało (80–95%). Ziemię obniżyła odporność. Osłabianie smoczka i `hpMul` 2,5 odrzucone (to drugie zabierało początkującym: 27%).
+- Obrona z jednego żywiołu jest teraz na większości map ryzykowna (cel). Sama woda na Burzowej (15%) i samo powietrze (20%) są najsłabsze, bo obie wieże mają pomagać innym; Bałwanek na Wełnianej (90%) i Magnes na Ogrodzie (85%) są najmocniejsze i do obserwacji.
+- Sterowiec wybierał z początku największą grupę na całej mapie i ciągle był w drodze (0% wygranych). Pomogło ważenie odległości i szybkość 95 → 125.
+- Do 60. fali (4 gry, dobry gracz, bez drzewka, łąka): 0 z 4, przegrane najwcześniej w 42. (nowe) i 54. fali (wszystkie). Bot się nie przebudowuje, więc to za mało, żeby zmieniać liczby.
 
 ## Fale 21–100: druga połowa jest pusta (testerzy, 25.12.2026)
 - Zrzut testera: setna fala, 20 żyć, 27 806 monet, 20/20◆, 21 kart, kilka Dalekich latarni; „od połowy gry” nic się nie działo.
@@ -95,8 +104,8 @@ Późna fala 45–60 s, mapa ok. 11–16 min przy ×1. Wszystkie stwory wychodz�
 1 za wygraną, 2 za najwyżej 5 straconych żyć, 3 za żadne; pierwsze pokonanie setnej fali na mapie daje jeszcze 3. Wygrana zostaje po 20. fali, dalej jest wyzwanie do setnej, potem gra bez końca (decyzja użytkowniczki).
 
 ## Jak mierzyć
-- `node docs/narzedzia/lbd_symulacja.js '<json>'` (opis w pliku, gracz-automat w `lbd_automat.js`). Plany: `gk`, `g`, `k`, `mix`, `sup`, `roz`, ogień `o`, `os`, `ol`, `oj`, `og`, wszystkie żywioły z nim `now`; gracze 0 początkujący, 1 przeciętny, 2 dobry. Pole `mods` podmienia pola mapy albo przyjmuje `js`.
-- Porównuj **przed i po w tym samym uruchomieniu**, co najmniej 20 losowań. 18 zestawów po 20 gier trwa ok. 3 min.
+- `node docs/narzedzia/lbd_symulacja.js '<json>'` (opis w pliku, gracz-automat w `lbd_automat.js`). Plany: `gk`, `g`, `k`, `mix`, `sup`, `roz`, ogień `o`, `os`, `ol`, `oj`, `og`, wszystkie żywioły `wsz`, sam żywioł `og`, `wo`, `zi`, `ld`, `pw`, `gr`, mieszana z nowych `nw`, pojedyncze wieże w opisie pliku; gracze 0 początkujący, 1 przeciętny, 2 dobry. Pole `mods` podmienia pola mapy albo przyjmuje `js`.
+- Porównuj **przed i po w tym samym uruchomieniu**, co najmniej 20 losowań. Osiem planów na dwóch mapach po 20 gier trwa ok. 1 min; mapy można liczyć równolegle (`W`: 2 na proces).
 - Bot stawia wsparcie bez wybierania miejsca, więc zaniża obronę z altaną.
 - `diff` mapy wpływa na skład fal i liczbę bossów: do gwiazdek trudności na karcie służy `cardDiff`. Pola `seed` nie zmieniać (zależą od niego fale i rysunek).
 

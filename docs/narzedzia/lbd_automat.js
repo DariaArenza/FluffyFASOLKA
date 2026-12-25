@@ -10,6 +10,10 @@ module.exports = OPT=>{ window.OPT=OPT;
      gk:i=>['kry','grom'][i%2], g:()=>'grom', k:()=>'kry', o:()=>'pie', os:()=>'soc', ol:()=>'lam', oj:()=>'jaj', og:i=>['pie','lam','soc','jaj'][i%4], // same wieże ognia
      wd:()=>'des', wm:()=>'mus', wa:()=>'akw', wb:()=>'ban', wo:i=>['akw','ban','mus','des'][i%4], // same wieże wody
      zr:()=>'roz', zm:()=>'moz', zc:()=>'muc', zk:()=>'kre', zi:i=>['roz','moz','muc','kre'][i%4], // same wieże ziemi
+     lk:()=>'kul', lg:()=>'gal', lb:()=>'blw', ld:i=>['kry','blw','kul','gal'][i%4], // same wieże lodu
+     ps:()=>'ste', pd:()=>'dzw', pw:i=>['ste','dzw','wia','pod'][i%4], // same wieże powietrza
+     gm:()=>'mag', gs:i=>['grom','grom','slo'][i%3], gc:()=>'cew', gr:i=>['grom','cew','slo','mag'][i%4], // same wieże gromu (gs – słoik z sąsiadkami)
+     nw:i=>['blw','ste','cew','dzw','gal','slo','moz','kul','akw','mag','lam'][i%11], // mieszana z nowych wież
      wsz:i=>['kry','akw','grom','moz','wia','lam','alt','muc','des','kre','soc'][i%11], // po trochu z każdego żywiołu, z nowymi wieżami wody i ziemi
      now:i=>['kry','lam','grom','soc','wia','jaj','alt','grom','pod','pie','kry'][i%11], // roz z nowymi wieżami ognia
      roz:i=>['kry','pie','grom','wia','pie','kry','alt','grom','pod','pie','kry'][i%11], // różnorodna obrona ze wszystkich żywiołów

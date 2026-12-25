@@ -60,8 +60,8 @@ function tdArc(x, y, n) {
 // Miejsca w pierścieniu: do 5 przy r 50, do 10 przy r 101, do 14 przy r 152 (najwięcej, co mieści się na telefonie w poziomie).
 const TD_KOLA = [
   { r: 50, od: -135, zy: ["ogien"] },
-  { r: 101, od: -126, zy: ["lod", "grom", "wiatr", null] },
-  { r: 152, od: -157.5, zy: ["woda", "ziemia"] },
+  { r: 101, od: -110, zy: ["lod", null, "wiatr"] },
+  { r: 152, od: -135, zy: ["woda", "grom", "ziemia"] },
 ];
 const TD_KOLA_G = 24; // połowa grubości pierścienia
 // Układ menu przy kręgu (x, y): { x, y – środek pierścieni, R – promień z pierścieniem, poz: {wieża: [x, y]}, kola: [{ r, pola: [{ z, a, b }] }] } (kąty w radianach)

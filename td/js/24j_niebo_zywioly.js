@@ -3,14 +3,14 @@
 // Wieża ma jeden żywioł, połączona – oba swoich składników i liczy się lepszy (zyMoc). Bossowie do 20. fali i Nocny Smok są bez żywiołu.
 // Woła: tdFoeNew (25c) – zyDaj, tdHit (25c) – zyTraf, tdSkyFire (24c) – zyWiatr i zyWiatrQ, tdSim (25) – zyTick, updateTD (25b) – zyZapowiedz,
 // rysunki – 26b (zyStwor, zyPierscien), 26c (zyMenu, zyBaner, zyOknoDraw), 26d (zyPasek), 26g (zyPrzyFali).
-// slab – żywioły wież mocnych na tego stwora, odp – na który jest odporny
+// slab – żywioły wież mocnych na tego stwora, odp – na które jest odporny
 const ZY = {
-  ogien: { n: "ogień", d: "ognia", N: "Ogień", slab: ["lod", "woda"], odp: "ogien", c: "#F0587A", cl: "#FFD9E0" },
-  woda: { n: "woda", d: "wody", N: "Woda", slab: ["grom"], odp: "lod", c: "#3E95E0", cl: "#D6EBFF" },
-  ziemia: { n: "ziemia", d: "ziemi", N: "Ziemia", slab: ["wiatr"], odp: "grom", c: "#A0704A", cl: "#F3E2CF" },
-  lod: { n: "lód", d: "lodu", N: "Lód", slab: ["ogien"], odp: "wiatr", c: "#4DBBE6", cl: "#D9F4FD" },
+  ogien: { n: "ogień", d: "ognia", N: "Ogień", slab: ["lod", "woda"], odp: ["ogien"], c: "#F0587A", cl: "#FFD9E0" },
+  woda: { n: "woda", d: "wody", N: "Woda", slab: ["grom"], odp: ["lod", "woda"], c: "#3E95E0", cl: "#D6EBFF" },
+  ziemia: { n: "ziemia", d: "ziemi", N: "Ziemia", slab: ["wiatr"], odp: ["grom", "ziemia"], c: "#A0704A", cl: "#F3E2CF" },
+  lod: { n: "lód", d: "lodu", N: "Lód", slab: ["ogien"], odp: ["wiatr"], c: "#4DBBE6", cl: "#D9F4FD" },
   // powietrze (dodane 25.12.2026, „zapomnieliśmy o tym żywiole”); klucz „wiatr” jest wspólny dla stworów i wież
-  wiatr: { n: "powietrze", d: "powietrza", N: "Powietrze", slab: ["grom", "ziemia"], odp: "wiatr", c: "#3DB39A", cl: "#D8F5EC" },
+  wiatr: { n: "powietrze", d: "powietrza", N: "Powietrze", slab: ["grom", "ziemia"], odp: ["wiatr"], c: "#3DB39A", cl: "#D8F5EC" },
   // tylko wieże
   grom: { n: "grom", d: "gromu", N: "Grom", c: "#E3A81C", cl: "#FFF1C2" },
 };
@@ -32,6 +32,14 @@ const ZY_W = {
   moz: "ziemia",
   muc: "ziemia",
   kre: "ziemia",
+  kul: "lod",
+  gal: "lod",
+  blw: "lod",
+  ste: "wiatr",
+  dzw: "wiatr",
+  mag: "grom",
+  slo: "grom",
+  cew: "grom",
 };
 let ZYS = {
   mocno: 1.5, // cios w słaby punkt
@@ -48,12 +56,13 @@ const zyW = (k) => ZY_PAM[k] || (ZY_PAM[k] = [...new Set((TD_TOWERS[k].mut ? tdM
 function zyMoc(k, z) {
   if (!z) return 0;
   const l = zyW(k);
-  return ZY[z].slab.some((q) => l.includes(q)) ? 1 : l.length && l.every((q) => q === ZY[z].odp) ? -1 : 0;
+  return ZY[z].slab.some((q) => l.includes(q)) ? 1 : l.length && l.every((q) => ZY[z].odp.includes(q)) ? -1 : 0;
 }
 // To samo dla całej fali (jeden albo dwa żywioły)
 const zyOcena = (k, zz) => Math.sign(zz.reduce((s, z) => s + zyMoc(k, z), 0));
 // Żywioły fali w (od 1): każda piątka fal z żywiołem ma wszystkie pięć, w kolejności zależnej od mapy
 function zyKolej(L, i) {
+  if (L.zyK && i < L.zyK.length) return L.zyK[i]; // mapa z ustaloną kolejnością pierwszych 20 fal (Ogród)
   const talia = (q) => {
     const r = tdRng(104729 * (q + 1) + 7919 * (TD_LEVELS.indexOf(L) + 1)), // seed mapy się powtarza, numer nie
       a = ZY_ST.slice();

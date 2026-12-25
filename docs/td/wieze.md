@@ -1,8 +1,8 @@
 # Little Bean Defense – wieże, ulepszenia, karty i obłok
 
-Stan na lbd-0.9.106. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Liczby każdej wieży są w `td/js/24c_niebo_wieze.js`, `24k_niebo_ogien.js`, `24l_niebo_woda.js`, `24m_niebo_ziemia.js` i `24e_niebo_laczenie.js`; tutaj zasady, wygląd i decyzje.
+Stan na lbd-0.9.107. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Liczby każdej wieży są w `td/js/24c_niebo_wieze.js`, `24k_niebo_ogien.js`, `24l_niebo_woda.js`, `24m_niebo_ziemia.js`, `24n_niebo_lod.js`, `24o_niebo_powietrze.js`, `24p_niebo_grom.js`, `24e_niebo_laczenie.js` i `24q_niebo_laczenie2.js`; tutaj zasady, wygląd i decyzje.
 
-## Wieże do budowania (wieże ognia, wody i ziemi: niżej, osobne części)
+## Wieże do budowania (pozostałe wieże: niżej, każdy żywioł osobno)
 | Wieża | Rola | Wygląd (zaakceptowany) | Poziom 4: jedna z dwóch dróg |
 |---|---|---|---|
 | Kryształowa `kry` (50) | szybkie strzały w jeden cel najbliżej bazy; bossy ×1,4 (`TD_KRY_BOSS`) | filar **terakota**, złote opaski, nad głowicą unosi się błękitny kryształ | Przebicie pancerza / Podwójny strzał |
@@ -33,7 +33,10 @@ Stan na lbd-0.9.106. **Opis stanu, nie historia:** zmianę wpisz w miejsce stare
 
 ## Łączenie wież (24e)
 - Dwie wieże na tym samym poziomie, najwyżej 350 od siebie (`TD_MERGE_D`; przy 195 na pętli i przy stawianiu co drugą nie było czego łączyć – tester, 25.12.2026), za 4◆ → jedna nowa na tym poziomie, drugi krąg wolny.
-- Gromu + Kryształowa = Burzowy kryształ; Gromu + Wiatraczek = Trąba powietrzna; Kryształowa + Wiatraczek = Lodowy wiatrak; Podmuch + Wiatraczek = Cyklon; Altana + Kryształowa = Świetlna altana; Gromu + Podmuch = Gromowy młot; każda wieża ognia + Wiatraczek = Smoczy miech (podpala całą grupę); każda wieża ognia + Kryształowa = Gejzer (para rani w kręgu, przez pancerz, i spowalnia). Innych par nie ma. Na karcie wieży liliowy pasek mówi, czemu nie da się połączyć, i pokazuje obrazki pasujących wież: nic pasującego blisko, różne poziomy, brak ◆ albo wieża już połączona (`tdMergeCzemu` 24e, `tdLaczPasek` 26d).
+- Gromu + Kryształowa = Burzowy kryształ; Gromu + Wiatraczek = Trąba powietrzna; Kryształowa + Wiatraczek = Lodowy wiatrak; Podmuch + Wiatraczek = Cyklon; Altana + Kryształowa = Świetlna altana; Gromu + Podmuch = Gromowy młot; każda wieża ognia + Wiatraczek = Smoczy miech (podpala całą grupę); każda wieża ognia + Kryształowa = Gejzer (para rani w kręgu, przez pancerz, i spowalnia). Innych par nie ma oprócz czterech poniżej.
+- **Woda i ziemia (24q, zgoda użytkowniczki 25.12.2026):** każda wieża wody albo ziemi, tak jak ognia. Woda + Gromu = **Burzowa chmura** (trzy pioruny, deszcz moczy i rani resztę); woda + Kryształowa = **Lodowa fontanna** (tryska i moczy, a mokrych już zatrzymuje); ziemia + Podmuch = **Piaskowa burza** (wir stoi na drodze, rani i spowalnia); ziemia + Altana = **Zaczarowany ogród** (przyspiesza wieże obok, a pnącza łapią stwory).
+- Śnieżna kula, Lodziarnia, Bałwanek, Sterowiec, Dzwonki, Magnes, Słoik i Cewki z niczym się nie łączą; karta mówi „Ta wieża się nie łączy”. Łączenie dla nich: tylko propozycja, czeka na zgodę.
+Na karcie wieży liliowy pasek mówi, czemu nie da się połączyć, i pokazuje obrazki pasujących wież: nic pasującego blisko, różne poziomy, brak ◆ albo wieża już połączona (`tdMergeCzemu` 24e, `tdLaczPasek` 26d).
 - **Daleka latarnia:** altana z „Dalekim wzrokiem” + Kryształowa, obie na 4. poziomie. Sięga całej mapy (95 obrażeń co 1,2 s w najsilniejszego), wszystkie wieże oprócz innych latarni strzelają 30% szybciej i 15% dalej. **Latarnie nie rozpędzają się nawzajem** i nie dodają się do altan przy „Razem raźniej” (lbd-0.9.98), bo kilka latarni niszczyło wszystko przy bramie. Liczby latarni nie ograniczamy (użytkowniczka: „ograniczanie nie jest dobrym wyjściem”). Altana z „Dalekim wzrokiem” łączy się **tylko** z Kryształową; kolejnych takich wież nie dodajemy, byłyby za silne (decyzja użytkowniczki).
 - Każda połączona wieża ma opis i liczby w Poradniku i na karcie „Połącz” (uwaga: „brakuje mi opisu, co robią, ile mają DMG”).
 
@@ -62,23 +65,26 @@ Powód: tester nie widział, co wieża dostaje od sąsiadek i kart ani ile bije.
 Co 3. falę jedna z trzech, po 20. co 5 fal; działają do końca gry; inne trzy kosztują 1◆. 28 kart: atak, monety, obrona, ryzyko, od razu. Losowanie zapisuje się z grą, więc wczytanie nie zmienia kart. „Pobliski krąg” dla „Dobrych sąsiadek” i „Samotniczek” to 145 (`KART_SASIAD`; przy 85 na trzech mapach żaden krąg nie miał sąsiada i karta nic nie dawała). Lista i opisy: `TD_KART`.
 
 ## Drzewko Ulepszeń za gwiazdki (33d)
-28 ulepszeń w 7 gałęziach (Kryształowa, Gromu, Wiatraczek, Altana, Podmuch, wspólna gałąź wież ognia i myszka), kupowane po kolei za 1, 1, 2, 3 gwiazdki (całość 49; na czterech mapach można zdobyć 24). Prawie każde **zmienia działanie**; sześć dawnych kart z samymi liczbami odrzucone („mało ulepszeń i są niskiej jakości”). Kupować można też w trakcie mapy, oddawać tylko na ekranie krainy. Nowe gałęzie: jedna na żywioł, a nie na wieżę, bo 7 kolumn to pełna szerokość okienka. Dawne ulepszenia Piecyka przechodzą same na wieże ognia.
+- **Dwie strony** (zgoda użytkowniczki 25.12.2026), bo 6–7 kolumn to pełna szerokość okienka: „Wieże i myszka” (Kryształowa, Gromu, Wiatraczek, Altana, Podmuch, myszka) i „Żywioły” (ogień, woda, ziemia, lód, powietrze, grom). Gałąź żywiołu działa na wszystkie jego wieże, także na dawną (np. lód także na Kryształową) i na połączone z tego żywiołu.
+- 48 ulepszeń w 12 gałęziach, kupowane po kolei za 1, 1, 2, 3 gwiazdki. Całość 84, na czterech mapach można zdobyć 24, więc gracz wybiera; kolejne mapy dołożą gwiazdek.
+- Prawie każde **zmienia działanie**; sześć dawnych kart z samymi liczbami odrzucone („mało ulepszeń i są niskiej jakości”). Ostatnie w każdej gałęzi żywiołu działa na całą mapę (np. Wielka fala, Trzęsienie, Śnieżyca), ale tylko gdy stoi wieża tego żywiołu.
+- Kupować można też w trakcie mapy, oddawać tylko na ekranie krainy. Dawne ulepszenia Piecyka przechodzą same na wieże ognia.
 
 ## Żywioły (24j, rysunki 28za)
 Powód: testerzy – gra „za prosta”, wieże biją tym samym. Pięć żywiołów stworów; powietrze dodane 25.12.2026 („zapomnieliśmy o tym żywiole”), słabość i odporność powietrza to propozycja, można zmienić:
 
 | Stwór | Słaby na (×1,5) | Odporny na (×0,5) |
 |---|---|---|
-| ogień | lód: Kryształowa; woda: wieże wody | ogień: wieże ognia |
-| woda | grom: Gromu | lód: Kryształowa |
-| ziemia | powietrze: Podmuch, Wiatraczek | grom: Gromu |
-| lód | ogień: wieże ognia | powietrze: Podmuch, Wiatraczek |
-| powietrze | grom: Gromu; ziemia: wieże ziemi | powietrze: Podmuch, Wiatraczek |
+| ogień | wieże lodu i wody | wieże ognia |
+| woda | wieże gromu | wieże lodu i wody |
+| ziemia | wieże powietrza | wieże gromu i ziemi |
+| lód | wieże ognia | wieże powietrza |
+| powietrze | wieże gromu i ziemi | wieże powietrza |
 
-- Stwór może mieć kilka słabości (`slab` w `ZY` to lista). Na wodę i ziemię żaden stwór nie jest dziś odporny, dlatego obrona z samych wież wody albo ziemi wygrywa częściej niż z samego ognia; odporność czeka na decyzję użytkowniczki.
+- Stwór może mieć kilka słabości i odporności (`slab` i `odp` w `ZY` to listy). Odporność wody na wodę i ziemi na ziemię: zgoda użytkowniczki 25.12.2026, bo same wieże wody albo ziemi wygrywały zbyt często. Skutek w `balans.md`.
 - Liczby w `ZYS`, żywioł wieży w `ZY_W`. Altana nie ma żywiołu. Połączona wieża ma oba żywioły składników i liczy się lepszy (`zyMoc`).
 - **Wiatr kruszy ziemię:** stwór przez 3 s dostaje +30% od wszystkich wież, bo sam mnożnik nic nie dawał (Podmuch bije słabo, Wiatraczek wcale). Na lodzie i na stworach powietrza wiatr spowalnia i cofa o połowę słabiej.
-- Które fale: od 4. co druga, po 20. każda, od 41. dwa żywioły naraz (`zyFala`). Wynika z numeru mapy i fali, wczytanie gry tego nie zmienia; każda piątka takich fal ma wszystkie pięć żywiołów. Bossowie do 20. fali i Nocny Smok bez żywiołu.
+- Które fale: od 4. co druga, po 20. każda, od 41. dwa żywioły naraz (`zyFala`). Wynika z numeru mapy i fali, wczytanie gry tego nie zmienia; mapa może mieć kolejność ustaloną z góry (`zyK`, dziś tylko Ogród); każda piątka takich fal ma wszystkie pięć żywiołów. Bossowie do 20. fali i Nocny Smok bez żywiołu.
 - Odporność nauczona (36) i żywiołowa się nie mnożą: działa mocniejsza, żeby wieża nie biła prawie zera.
 - Gracz widzi: baner „Przygotuj się: idzie fala ognia!”, znaczek przy liczniku fali, znaczek na stworze, strzałkę przy mocnym i słabym ciosie, zielone i różowe strzałki w menu budowy, pasek na karcie wieży, pierścień w kolorze żywiołu pod wieżą, okienko „Żywioły” (pierwszy raz samo, potem po dotknięciu znaczka). Każdy żywioł ma własny **kształt**, nie tylko kolor.
 
@@ -136,19 +142,52 @@ Szkice: `docs/narzedzia/lbd_szkice_zywiolow.js`. Żywioł mocny na stwory ognia.
 | Muchomor | Rozsiewanie (trucizna przechodzi dalej) | Mdłości (spowalnia) | Dobicie | Łamacz osłon | obie drogi naraz |
 | Kret | Zdarcie osłon | Piach w oczach (+12% od wszystkich) | Znaleziony skarb (25 monet za falę) | Łamacz osłon | obie drogi naraz |
 
-- Wieże wody i ziemi **na razie z niczym się nie łączą i nie mają gałęzi Ulepszeń**: czeka na zgodę użytkowniczki. Karta wieży mówi „Ta wieża się nie łączy”.
 - Liczby na kartach i w Poradniku biorą się z listy `TD_STATY`; nowa wieża dopisuje tam swoje.
 
+## Wieże lodu (24n, rysunki 28ze)
+Oprócz Kryształowej. Role i rysunki wszystkich wież poniżej zaakceptowane 25.12.2026, szkice: `docs/narzedzia/lbd_szkice_zywiolow.js`.
+
+| Wieża | Rola | Wygląd | Poziom 4: drogi |
+|---|---|---|---|
+| Śnieżna kula `kul` (90) | zbiera śnieg, potem zamieć rani i zatrzymuje cały krąg (bossa tylko spowalnia). Pełna czeka do 2 s na trzy stwory albo ciężkiego | szklana kula z domkiem i choinkami, czerwona podstawa | Zamieć trzyma dużo dłużej / Prawie dwa razy częściej |
+| Lodziarnia `gal` (70) | gałki zostawiają na drodze śliskie plamy: ranią przy wejściu i mocno spowalniają, także chwilę po zejściu | wafel z trzema gałkami, plama obok | Po dwie gałki, dwa razy więcej plam / Dużo mocniejsze spowolnienie |
+| Bałwanek `blw` (80) | szybkie śnieżki w jednego stwora; piąta robi z niego bryłę, która pęka i zatrzymuje wszystkich obok | bałwanek w cylindrze, zielony szalik | Wielka bryła / Bryła już po trzech śnieżkach |
+
+| Wieża | 2 | 3 | 5 | 6 | 7 |
+|---|---|---|---|---|---|
+| Śnieżna kula | Kruchy lód (+12% od wszystkich) | Szron (spowalnia po zamieci) | Dobicie | Łamacz osłon | obie drogi naraz |
+| Lodziarnia | Ostra posypka (plama rani co sekundę) | Poślizg (pierwsze wejście: stoi 0,4 s) | Dobicie | Łamacz osłon | obie drogi naraz |
+| Bałwanek | Zimno w łapki (spowalnia) | Sople (4 z bryły) | Dobicie | Łamacz osłon | obie drogi naraz |
+
+## Wieże powietrza (24o, rysunki 28zf)
+Oprócz Wiatraczka i Podmuchu.
+
+| Wieża | Rola | Wygląd | Poziom 4: drogi |
+|---|---|---|---|
+| Sterowiec `ste` (110) | lata nad **całą mapą** (bez zasięgu) i zrzuca woreczki na największy tłum; bliższą grupę woli od dalekiej (`steCel`, `STE_DAL`) | żółto-czerwony balon; na kręgu zostaje maszt z chorągiewką i woreczkami | Ciężkie worki / Dwa sterowce |
+| Dzwonki `dzw` (80) | dźwięk rani cały krąg, tym mocniej, im większy tłum (najwyżej 10 stworów) | kolorowe rurki w morskiej obręczy ze złotymi dzwonkami | Tłum wzmacnia dwa razy bardziej / Kołysanka (−30% szybkości) |
+
+| Wieża | 2 | 3 | 5 | 6 | 7 |
+|---|---|---|---|---|---|
+| Sterowiec | Piasek w butach (spowalnia) | Rozsypany piasek (40% dalej) | Piasek w oczach (+12% od wszystkich) | Łamacz osłon | obie drogi naraz |
+| Dzwonki | Gong (co 4. ×2) | Dzwoni w uszach (+12% od wszystkich) | Dobicie | Łamacz osłon | obie drogi naraz |
+
+## Wieże gromu (24p, rysunki 28zf)
+Oprócz Wieży gromu.
+
+| Wieża | Rola | Wygląd | Poziom 4: drogi |
+|---|---|---|---|
+| Magnes `mag` (85) | ściąga stwory z kręgu do ostatniego w gromadzie, zrywa osłony, rani trochę. Ma stać przy wieży, która bije w grupę | czerwona podkowa z jasnymi końcami, śrubki | Ściąga z większego kręgu i dalej / Ściągnięte stoją 0,8 s |
+| Słoik z piorunem `slo` (90) | ładuje się od strzałów sąsiadek (do 165), potem jedno ogromne uderzenie w najsilniejszego. **Sam nie działa** | słoik z chmurką, **niebieski** ładunek rośnie w środku (złoty zlewał się z piorunem) | Trzy pioruny naraz / Jeden, prawie dwa razy mocniejszy |
+| Cewki `cew` (80) | dwie takie wieże (do 240–280 od siebie) łączy łuk, który rani każdego pod nim; sama daje tylko małą iskrę | miedziana cewka z kulą, obok mała | Gruby łuk / Łuki do trzech cewek |
+
+| Wieża | 2 | 3 | 5 | 6 | 7 |
+|---|---|---|---|---|---|
+| Magnes | Opiłki (spowalnia) | Namagnesowanie (+15% od wszystkich) | Wybuch | Przebicie (omija pancerz) | obie drogi naraz |
+| Słoik | Resztka prądu (zostaje 30%) | Porażenie (0,6 s) | Wybuch | Łamacz osłon | obie drogi naraz |
+| Cewki | Naelektryzowanie (+10% od wszystkich) | Kopnięcie (pierwsze wejście pod łuk: 0,5 s) | Wybuch | Łamacz osłon | obie drogi naraz |
+
 ## Menu budowy: pierścienie żywiołów (27 `TD_KOLA`, rysunek `zyMenu` w 28za)
-- Prośba użytkowniczki: półprzezroczyste pierścienie w kolorach żywiołów. Wewnętrzny (promień 50): cztery wieże ognia. Środkowy (101): lód, grom, powietrze i Altana bez żywiołu. Zewnętrzny (152): u góry woda, na dole ziemia. Każdy wycinek w swoim kolorze.
-- Mieści się na telefonie (sprawdzone 667×375 i 844×390 na każdym kręgu Ogrodu); karta wieży stoi obok pierścieni. Większego pierścienia już nie będzie, bo zajmuje całą wysokość ekranu.
-- Miejsce na następne wieże: w zewnętrznym do ok. 14, w środkowym do 10 (jest 5). Lód, powietrze i grom potrzebują 7 nowych miejsc.
-
-## Plan: po cztery wieże na każdy żywioł
-Woda, lód, ziemia, powietrze i grom – „tyle samo wież dodamy do ziemi, wody, powietrza itd.”. Szkice wszystkich: `docs/narzedzia/lbd_szkice_zywiolow.js`. **Wszystkie wieże, role i rysunki zaakceptowane przez użytkowniczkę (25.12.2026).** Ogień, woda i ziemia gotowe; następne: lód, powietrze i grom. Kolory dobieramy sami, każda wieża ma być wyraźnie inna.
-
-| Żywioł | Wieże (pogrubione są już w grze) |
-|---|---|
-| Lód | **Kryształowa**, Śnieżna kula (zbiera śnieg, zamieć zamraża cały krąg), Lodziarnia (śliskie plamy lodów na drodze), Bałwanek (piąta śnieżka zmienia stwora w wybuchającą bryłę) |
-| Powietrze | **Wiatraczek**, **Podmuch**, Sterowiec (lata nad całą mapą, zrzuca woreczki na tłum), Dzwonki (dźwięk w kręgu, tym mocniejszy, im większy tłum) |
-| Grom | **Gromu**, Magnes (ściąga stwory w gromadę, zrywa osłony), Słoik z piorunem (ładuje się od strzałów sąsiadek, jedno ogromne uderzenie), Cewki (dwie łączy łuk prądu) |
+- Prośba użytkowniczki: półprzezroczyste pierścienie w kolorach żywiołów. Wewnętrzny (promień 50): ogień. Środkowy (101): lód, powietrze i Altana bez żywiołu (9 miejsc). Zewnętrzny (152): woda, grom, ziemia (12 miejsc). Razem 25 wież.
+- Mieści się na telefonie (667×375 i 844×390); karta wieży stoi obok pierścieni. Większego pierścienia nie będzie, bo zajmuje całą wysokość ekranu. Wolne są najwyżej 3 miejsca (1 w środkowym, 2 w zewnętrznym); przy większej liczbie wież trzeba innego układu.
+- Po cztery wieże na każdy z sześciu żywiołów: **plan ukończony** (lbd-0.9.107).

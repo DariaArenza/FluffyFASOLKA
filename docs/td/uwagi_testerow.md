@@ -11,7 +11,7 @@ Tu wpisujemy uwagi testerów **na bieżąco** (prośba użytkowniczki, 25.12.202
 | Data | Uwaga | Stan |
 |---|---|---|
 | 25.12.2026 | Gra „za prosta”, brak głębi, wieże biją tym samym | zrobione, lbd-0.9.104 w main: żywioły fal i wież |
-| 25.12.2026 | Brakuje wieżyczek | cztery wieże ognia, cztery wody i cztery ziemi (lbd-0.9.106), Smoczy miech i Gejzer; docelowo po 4 wieże na żywioł |
+| 25.12.2026 | Brakuje wieżyczek | zrobione, lbd-0.9.107: 25 wież, po cztery na każdy żywioł i Altana, 13 połączonych |
 | 25.12.2026 | O wiele większy zasięg łączenia wież, bo na pętli i przy stawianiu co drugą nie da się łączyć | zrobione, lbd-0.9.103 w main |
 | 25.12.2026 | Premie za sąsiada (obrażenia, szybkość): nie widać, co wieża dostaje i ile | zrobione, lbd-0.9.103 w main; przy okazji naprawiona karta „Dobre sąsiadki”, która na trzech mapach nie działała |
 | 25.12.2026 | Po fali ma być widać, ile obrażeń zadała każda wieża | zrobione, lbd-0.9.103 w main |
@@ -23,7 +23,8 @@ Tu wpisujemy uwagi testerów **na bieżąco** (prośba użytkowniczki, 25.12.202
 3. **Zrobione: żywioły i Kaflowy piecyk** (lbd-0.9.104 w main).
 4. **Zrobione: pozostałe wieże ognia**, menu budowy z pierścieniami, żywioł powietrza, wspólna gałąź Ulepszeń (lbd-0.9.105).
 5. **Zrobione: po cztery wieże wody i ziemi**, druga słabość stworów ognia i powietrza, trzeci pierścień menu (lbd-0.9.106).
-6. Lód, powietrze i grom do czterech wież (role i szkice zaakceptowane 25.12.2026). Szczegóły: `wieze.md`.
-7. Czeka na zgodę użytkowniczki: łączenie wież wody i ziemi, ich Ulepszenia, stwory odporne na wodę i ziemię.
+6. **Zrobione: lód, powietrze i grom do czterech wież**, łączenie wody i ziemi, druga strona Ulepszeń, odporność na wodę i ziemię (lbd-0.9.107).
+7. Zapytać testerów: czy obrona z nowych wież nie jest za łatwa (u bota początkujący wygrywa nią 90–100%), czy w menu z 25 wieżami łatwo znaleźć wieżę, czy słychać wieże w tłumie.
+8. Propozycja, czeka na zgodę użytkowniczki: łączenie nowych wież lodu, powietrza i gromu.
 
 Testerzy czekają na pełny pakiet nowości i wejdą, gdy użytkowniczka da znać; do main scalamy gotowe, sprawdzone kroki.

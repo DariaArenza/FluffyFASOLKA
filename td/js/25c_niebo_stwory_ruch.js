@@ -150,7 +150,7 @@ function tdEnemySpeed(e) {
   if (e.freeze > 0) return 0;
   if (e.jmp > 0) return TD_EN[e.t].jump[1] / TD_EN[e.t].jump[2]; // w skoku nic go nie spowalnia
   if (e.pch > 0) return ZJ.puch.dal / ZJ.puch.lot; // niesie go puch (35)
-  let sp = e.sp * tdSpiesz(e) * zjSpeed(e); // ostatnie się spieszą (34), wielki podmuch (35)
+  let sp = e.sp * tdSpiesz(e) * zjSpeed(e) * drzSzyb(e); // ostatnie się spieszą (34), wielki podmuch (35)
   if (e.d > 0.75 * e.route.len && kar("miod")) sp *= 0.7;
   if (e.slow > 0) sp *= e.slowF;
   const cis = e.cis > 0; // „Pod wiatr” (24g): nic nie przyspiesza

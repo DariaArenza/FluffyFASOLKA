@@ -169,10 +169,12 @@ function tdTowerRows(k) {
       row("Smoczek bije", (i) => t.smd[i]),
       row("Smoczków naraz", (i) => t.smn[i]),
     );
-  // wieże wody i ziemi (24l, 24m)
-  if (/^(woda|ziemia)$/.test(ZY_W[k])) {
+  // wieże żywiołów z OGN_FIRE, które mają opis w OGN_TXT (24l–24p); ogień ma swoje wiersze wyżej
+  if (!t.mut && OGN_TXT[k] && ZY_W[k] !== "ogien") {
     if (t.area) out.push(row("Krąg rażenia", (i) => t.area[i]));
-    if (t.stop) out.push(row("Zatrzymuje na", (i) => tdNum(t.stop[i]) + " s"));
+    if (t.slow) out.push(row("Spowalnia", (i) => pc(t.slow[i])));
+    if (t.kb) out.push(row("Cofa o", (i) => t.kb[i]));
+    if (t.stop) out.push(row("Zatrzymuje na", (i) => (t.stop[i] ? tdNum(t.stop[i]) + " s" : "–")));
   }
   for (const s of TD_STATY) if (t[s.k]) out.push(row(s.n, (i) => (t[s.k][i] ? s.f(t[s.k][i]) : "–")));
   if (t.skok) out.push(row("Podpala też obok", (i) => t.skok[i] || "–"));
@@ -214,7 +216,8 @@ function tdTowerRows(k) {
   if (t.mut) {
     if (t.area) out.push(row("Krąg rażenia", (i) => t.area[i]));
     if (k === "lod") out.push(row("Stwory obok dostają", (i) => tdNum1(t.dmg[i] * TD_LOD_NEAR)));
-    if (t.chain) out.push(row("Piorun w stwory obok", (i) => `${t.chain[i] - 1} × ${tdNum1(t.dmg[i] * TD_BUR_ARC)}`));
+    if (k === "chb") out.push(row("Trafia stworów", (i) => t.chain[i]));
+    else if (t.chain) out.push(row("Piorun w stwory obok", (i) => `${t.chain[i] - 1} × ${tdNum1(t.dmg[i] * TD_BUR_ARC)}`));
     if (t.slow) out.push(row("Spowalnia", (i) => pc(t.slow[i])));
     if (t.stop)
       out.push(
@@ -415,7 +418,7 @@ function tdMocGain(k, i) {
 function tdDataTower(x, y, w, k) {
   const D = TD_DATA,
     t = TD_TOWERS[k],
-    from = t.mut ? tdMixFrom(k).map((q) => (q === "pie" ? "Dowolna wieża ognia" : TD_TOWERS[q].n)) : null,
+    from = t.mut ? tdMixFrom(k).map((q) => ({ pie: "Dowolna wieża ognia", des: "Dowolna wieża wody", roz: "Dowolna wieża ziemi" })[q] || TD_TOWERS[q].n) : null,
     sum = t.cost + t.up.reduce((a, u) => a + u[0], 0),
     rows = tdTowerRows(k),
     bot = y - 50 + Math.min(VH - 16, 336) - 10; // y = góra okienka + 50
