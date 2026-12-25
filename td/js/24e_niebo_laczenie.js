@@ -363,7 +363,7 @@ function tdDrawMerge() {
     ring(b, `rgba(160,120,240,${0.6 + 0.4 * p})`);
     const s = TD_TOWERS[tdMixRes(a, b)].n,
       tw = ctx.measureText(s).width + 18;
-    uiSlab(b.x - tw / 2, b.y + 14, tw, 20, 10, { th: 2 });
+    uiSlab(b.x - tw / 2, b.y + 14, tw, 20, 10);
     ctx.fillStyle = TDUI.violetD;
     ctx.textAlign = "center";
     ctx.fillText(s, b.x, b.y + 28);

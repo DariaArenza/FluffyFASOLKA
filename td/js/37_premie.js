@@ -200,7 +200,7 @@ function prOknoDraw() {
   ctx.fillRect(0, 0, VW, VH);
   TDui.push({ x: 0, y: 0, w: VW, h: VH, fn: prZamknij }, { x, y, w, h, fn: null });
   uiWindow(x, y, w, h, "Obrażenia wież", "", prZamknij);
-  [`Fala ${TD.wave}`, "Cała gra"].forEach((s, i) => tdBtn(x + 18 + 112 * i, y + 36, 106, 24, s, () => ((TD_OBRW.cala = !!i), tdSfx("tap")), { on: TD_OBRW.cala === !!i, soft: 1, fs: 12 }));
+  [`Fala ${TD.wave}`, "Cała gra"].forEach((s, i) => tdBtn(x + 18 + 112 * i, y + 36, 106, 24, s, () => ((TD_OBRW.cala = !!i), tdSfx("tap")), { violet: TD_OBRW.cala === !!i, soft: 1, fs: 12 }));
   l.forEach((t, i) => {
     const by = y + 68 + rh * i,
       bx = x + 158,

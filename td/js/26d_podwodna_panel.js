@@ -243,7 +243,7 @@ function tdInfoPanel(m, opt) {
     (skill ? skillL.length * 12 + 10 : 0) +
     senH +
     prPasekH(prem) +
-    (act || ulep.length ? 36 : 0) +
+    (act || ulep.length ? 31 : 0) +
     (kaf ? KAF_H * Math.ceil(kaf.length / kafN) + 3 : 0) +
     7;
   // karta wyższa niż ekran: najpierw znika opis i nazwy mocy (są pod „i”), potem przycisk ulepszenia (jest przy kręgu)
@@ -260,7 +260,7 @@ function tdInfoPanel(m, opt) {
     x0 = x + pad,
     ty = y + 18;
   // --- karta ---
-  uiSlab(x, y, w, h, 14);
+  uiSlab(x, y, w, h, 14, { rama: 1 });
   ctx.fillStyle = "#D3C6EE"; // uchwyt: kartę można przesunąć palcem
   rr(x + w / 2 - 13, y + 3.5, 26, 3, 1.5);
   ctx.fill();
@@ -367,8 +367,8 @@ function tdInfoPanel(m, opt) {
   }
   if (act) {
     ctx.font = TDF(800, 12);
-    const fs = ctx.measureText(opt.btn).width > cw - 14 ? 10.5 : 12;
-    tdBtn(x0, y + h - 39, cw, 30, opt.btn, () => ((m.pick = m.opts.indexOf(opt)), tdDoPick()), opt.ok ? { primary: 1, fs } : { off: 1, fs });
+    const fs = 12; // za długi napis zmniejsza sam przycisk (26f)
+    tdBtn(x0, y + h - 34, cw, 25, opt.btn, () => ((m.pick = m.opts.indexOf(opt)), tdDoPick()), opt.ok ? { primary: 1, fs } : { off: 1, fs });
   }
   ulep.forEach((o, i) => {
     const jeden = ulep.length === 1,
@@ -376,9 +376,9 @@ function tdInfoPanel(m, opt) {
       n = m.opts.indexOf(o);
     tdBtn(
       x0 + (bw + 6) * i,
-      y + h - 39,
+      y + h - 34,
       bw,
-      30,
+      25,
       jeden ? o.btn : o.ico + " " + TD_TOWERS[info.k].way[i],
       () => ((m.pick = n), jeden ? tdDoPick() : tdSfx("tap")),
       o.ok || !jeden ? { primary: 1, fs: jeden ? 12 : 10.5 } : { off: 1, fs: 12 },

@@ -1,239 +1,109 @@
-// 26f_niebo_ui.js — Little Bean Defense: wspólny wygląd interfejsu – tabliczki (uiSlab), okienka ze wstążką (uiWindow),
-// przyciski (tdBtn), ikony (uiIco, tdIco). Wszystkie okienka i paski korzystają z tych funkcji – wygląd zmieniaj tutaj.
-// Styl: motyw z Fasolki w wersji podniebnej – kremowa tabliczka z przeszyciem, wstążka z tytułem, a przy niej obłoczki i tulipany (uiRibbon, uiSprig); jeden mocny kolor na ekran (turkus = główny przycisk).
+// 26f_niebo_ui.js — Little Bean Defense: wspólny wygląd interfejsu – tabliczki (uiPlaska, uiSlab), przyciski (tdBtn), tekst z monetą i diamentem (uiTekst),
+// ikony (uiIco, tdIco). Okienka z kamienną ramą – 26fb. Wszystkie okienka i paski korzystają z tych funkcji – wygląd zmieniaj tutaj.
+// Styl „prosty fiolet” (wybór użytkowniczki, 25.12.2026): przycisk to jeden płaski kolor, jedna ikona i jeden napis; bez obwódek, połysku i cieni pod literami.
+// Turkus = najważniejszy, fiolet = pozostałe, złoto = włączone, jasny liliowy = spokojne w okienkach. Białe tabliczki tylko pokazują.
 const UI = {
-  face: "#FFFDF8", // wierzch tabliczki
-  edge: "#B9A4E3", // gruba krawędź pod spodem
+  face: "#FFFFFF", // wierzch tabliczki
+  edge: "#A696CC", // bok pod spodem
   line: "#E6DBF8", // cienka ramka w środku
-  soft: "#EDE5FA", // spokojne przyciski i wiersze
-  drop: "rgba(58,46,110,.2)", // cień na mapie
+  soft: "#ECE5F8", // spokojne przyciski i wiersze
+  drop: "rgba(60,45,120,.32)", // cień na mapie
 };
-// Tabliczka: cień, krawędź (th – grubość), wierzch i cienka ramka w środku
-function uiSlab(x, y, w, h, r, o) {
-  o = o || {};
-  const th = o.th === undefined ? 3 : o.th;
-  ctx.fillStyle = UI.drop;
-  rr(x - 1, y + th + 1, w + 2, h + 1.5, r + 1);
+// Płaska tabliczka z cienkim bokiem pod spodem
+function uiPlaska(x, y, w, h, r, c, bok, th) {
+  ctx.fillStyle = bok;
+  rr(x, y + (th || 2.4), w, h, r);
   ctx.fill();
-  ctx.fillStyle = o.edge || UI.edge;
-  rr(x, y + th, w, h, r);
-  ctx.fill();
-  ctx.fillStyle = o.fill || UI.face;
-  rr(x, y, w, h, r);
-  ctx.fill();
-  if (o.line === 0) return;
-  ctx.strokeStyle = o.line || UI.line;
-  ctx.lineWidth = 1.2;
-  rr(x + 2.6, y + 2.6, w - 5.2, h - 5.2, Math.max(2, r - 2.6));
-  ctx.stroke();
-}
-// Okrągły medalion paska gry: biały krążek, obwódka z postępem q (0–1) i wypełniony środek; ikonę dorysowuje ten, kto woła (26g, 34d)
-function uiMedal(cx, cy, R, q, ring, fill, tor) {
-  ctx.fillStyle = "rgba(58,46,110,.2)";
-  circ(cx, cy + 4.5, R + 0.5);
-  ctx.fillStyle = "#6A4FB3";
-  circ(cx, cy + 2.5, R);
-  ctx.fillStyle = "#FFFDF8";
-  circ(cx, cy, R);
-  const gr = 0.18 * R,
-    luk = (c, a) => {
-      ctx.strokeStyle = c;
-      ctx.beginPath();
-      ctx.arc(cx, cy, R - gr, -1.571, -1.571 + 6.283 * a);
-      ctx.stroke();
-    };
-  ctx.lineWidth = gr;
-  ctx.lineCap = "round";
-  luk(tor || "#E4DAF7", 1);
-  if (q > 0.01) luk(ring, Math.min(1, q));
-  ctx.lineCap = "butt";
-  ctx.fillStyle = fill;
-  circ(cx, cy, R - 1.85 * gr);
-}
-// Przeszycie: przerywana linia jak szew na materiale (motyw z okienek Fasolki)
-function uiStitch(x, y, w, h, r, c) {
-  ctx.save();
-  ctx.strokeStyle = c;
-  ctx.lineWidth = 1.4;
-  ctx.lineCap = "butt";
-  ctx.setLineDash([5, 3.5]);
-  rr(x, y, w, h, r);
-  ctx.stroke();
-  ctx.restore();
-}
-// Ozdoba przy końcu wstążki: obłoczek, a z niego dwa tulipany z listkami; d = -1 lewa strona, 1 prawa
-function uiSprig(x, y, d, s) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(d * s, s);
-  ctx.lineCap = "round";
-  const leaf = (lx, ly, a, l, c) => {
-    ctx.save();
-    ctx.translate(lx, ly);
-    ctx.rotate(a);
-    ctx.fillStyle = c;
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.quadraticCurveTo(-4.2, -l * 0.5, 0, -l);
-    ctx.quadraticCurveTo(4.2, -l * 0.5, 0, 0);
-    ctx.fill();
-    ctx.restore();
-  };
-  const tulip = (bx, by, a, l, c1, c2, c3) => {
-    ctx.save();
-    ctx.translate(bx, by);
-    ctx.rotate(a);
-    ctx.strokeStyle = "#5FA878";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.lineTo(0, -l);
-    ctx.stroke();
-    ctx.translate(0, -l);
-    // boczne płatki, potem środkowy
-    ctx.fillStyle = c2;
-    ctx.beginPath();
-    ctx.moveTo(0, 1.5);
-    ctx.bezierCurveTo(-7, 1, -6.5, -6, -5, -11);
-    ctx.quadraticCurveTo(-1.5, -8.5, 0, -5);
-    ctx.quadraticCurveTo(1.5, -8.5, 5, -11);
-    ctx.bezierCurveTo(6.5, -6, 7, 1, 0, 1.5);
-    ctx.fill();
-    ctx.fillStyle = c1;
-    ctx.beginPath();
-    ctx.moveTo(0, 1.5);
-    ctx.bezierCurveTo(-5.5, 0, -4, -7.5, 0, -11.5);
-    ctx.bezierCurveTo(4, -7.5, 5.5, 0, 0, 1.5);
-    ctx.fill();
-    ctx.fillStyle = c3;
-    ell(-1.3, -5.5, 0.9, 2.6, 0.15);
-    ctx.restore();
-  };
-  leaf(2, 2, 1.05, 18, "#5FA878");
-  tulip(5, 2, 0.72, 13, "#FFB59A", "#F2937F", "#FFD9C8");
-  leaf(0, 2, 0.05, 19, "#7CC092");
-  tulip(1, 2, 0.26, 19, "#F9A3BC", "#E57C9E", "#FFD3E0");
-  // obłoczek zakrywa łodyżki
-  ctx.fillStyle = "#BFD9F5";
-  circ(-5, 5.5, 5.5);
-  circ(2.5, 3.5, 7);
-  circ(10.5, 6, 5);
-  rr(-10.5, 5, 26, 7, 3.5);
-  ctx.fill();
-  ctx.fillStyle = "#F4FAFF";
-  circ(-5, 4, 5);
-  circ(2.5, 2, 6.5);
-  circ(10.5, 4.6, 4.5);
-  rr(-10, 3.6, 25, 5.6, 2.8);
-  ctx.fill();
-  ctx.restore();
-}
-// Wstążka z zagiętymi końcami i przeszyciem: cx – środek, y – góra, w×h – przód; sub – mniejszy napis pod spodem
-function uiRibbon(cx, y, w, h, title, sub, o) {
-  o = o || {};
-  const c = o.head || "#7E5FCB",
-    tail = o.deep || "#5F45A6",
-    fold = o.fold || "#46317F",
-    x = cx - w / 2,
-    t = 20, // ile końce wystają na boki
-    dy = 7;
-  for (const d of [-1, 1]) {
-    const e = d < 0 ? x : x + w;
-    ctx.fillStyle = tail;
-    ctx.beginPath();
-    ctx.moveTo(e - d * 14, y + dy);
-    ctx.lineTo(e + d * t, y + dy);
-    ctx.lineTo(e + d * (t - 9), y + dy + h / 2);
-    ctx.lineTo(e + d * t, y + dy + h);
-    ctx.lineTo(e - d * 14, y + dy + h);
-    ctx.fill();
-    ctx.fillStyle = fold;
-    ctx.beginPath();
-    ctx.moveTo(e, y + h - 3);
-    ctx.lineTo(e - d * 14, y + h + dy);
-    ctx.lineTo(e - d * 14, y + h - 3);
-    ctx.fill();
-    uiSprig(e + d * (t - 5), y + h * 0.42, d, o.s || 0.9);
-  }
   ctx.fillStyle = c;
-  rr(x, y, w, h, 7);
+  rr(x, y, w, h, r);
   ctx.fill();
-  uiStitch(x + 3.5, y + 3.5, w - 7, h - 7, 4.5, "rgba(255,255,255,.5)");
-  ctx.fillStyle = "#fff";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.font = TDF(900, o.fs || 18);
-  ctx.fillText(title, cx, y + h / 2 + (sub ? -7 : 1), w - 16);
-  if (sub) {
-    ctx.fillStyle = "#EFE6FF";
-    ctx.font = TDF(700, 11.5);
-    ctx.fillText(sub, cx, y + h / 2 + 13, w - 16);
-  }
-  ctx.textBaseline = "alphabetic";
 }
-// Okienko: kremowa tabliczka z przeszyciem i wstążką z tytułem u góry; sub – mały napis pod wstążką, close – co robi krzyżyk.
-// Wstążka wystaje 9 px (ozdoby ok. 25 px) nad okienko; treść zaczyna się od ok. y + 50. Bez tytułu (zakładki w Danych) – bez wstążki.
-function uiWindow(x, y, w, h, title, sub, close, o) {
-  uiSlab(x, y, w, h, 22, { th: 5, line: 0 });
-  uiStitch(x + 6, y + 6, w - 12, h - 12, 16, "#D2C4EE");
-  if (title) {
-    ctx.font = TDF(900, 18);
-    uiRibbon(x + w / 2, y - 9, Math.max(116, ctx.measureText(title).width + 36), 33, title, "", o);
-    if (sub) {
-      ctx.fillStyle = TDUI.sub;
-      ctx.font = TDF(700, 11);
-      ctx.fillText(sub, x + w / 2, y + 44, w - 120);
+// Biała tabliczka: liczniki, dymki, plakietki. o.rama – karta w kamiennej ramie (karta wieży)
+function uiSlab(x, y, w, h, r, o) {
+  if (o && o.rama) uiRama(x - 4, y - 5, w + 8, h + 9, r + 3, 6, 4);
+  else uiPlaska(x, y, w, h, r, UI.face, UI.drop);
+}
+// Okrągły portret z obwódką postępu q (0–1): biały krążek, środek fill; rysunek dodaje ten, kto woła (pasek bossa, 26g)
+function uiMedal(cx, cy, R, q, ring, fill) {
+  ctx.fillStyle = UI.drop;
+  circ(cx, cy + 2.4, R);
+  ctx.fillStyle = "#FFFFFF";
+  circ(cx, cy, R);
+  ctx.strokeStyle = ring;
+  ctx.lineWidth = 0.14 * R;
+  ctx.beginPath();
+  ctx.arc(cx, cy, 0.84 * R, -1.571, -1.571 + 6.283 * Math.min(1, q));
+  ctx.stroke();
+  ctx.fillStyle = fill;
+  circ(cx, cy, 0.7 * R);
+}
+// Napis, w którym ¤ to rysowana moneta, a ◆ diament (cena zawsze z walutą). Zwraca szerokość; draw = 0 – tylko mierzy.
+// Czcionkę ustaw wcześniej, fs – jej wielkość; x – lewy brzeg, y – środek wiersza
+function uiTekst(s, x, y, fs, draw) {
+  let w = 0;
+  for (const q of s.split(/(¤|◆)/)) {
+    if (q === "¤" || q === "◆") {
+      if (draw) tdIco(q === "¤" ? "coin" : "en", x + w + 0.76 * fs, y, fs / 15.5);
+      w += 1.38 * fs;
+    } else if (q) {
+      if (draw) ((ctx.textAlign = "left"), (ctx.textBaseline = "middle"), ctx.fillText(q, x + w, y + 0.8), (ctx.textBaseline = "alphabetic"));
+      w += ctx.measureText(q).width;
     }
   }
-  ctx.textAlign = "left";
-  if (close) tdBtn(x + w - 46, y + 10, 32, 28, "", close, { soft: 1, ico: "close" });
+  return w;
 }
-// Przycisk. o: primary / violet / soft / on / off – kolor; ico – ikona przed napisem (nazwa z UI_ICO); fs – rozmiar napisu
+// Kółko z liczbą na przycisku (ile stworów w fali, ile obłoków)
+function uiKropka(x, y, s, c) {
+  ctx.fillStyle = c || "#FFD768";
+  circ(x, y, 9);
+  tdDataText(s, x, y + 4, TDF(900, s.length > 2 ? 9.5 : 11.5), c ? "#fff" : "#5E3F06", "center", 16);
+}
+// Przycisk. o: primary / violet / soft / on / off – kolor (bez niczego fioletowy); ico – ikona przed napisem (nazwa z UI_ICO); fs – rozmiar napisu;
+// q – pasek postępu 0–1 (ładowanie, odliczanie); lewo – odstęp treści od lewej zamiast środka; pole – o ile px z każdej strony powiększyć pole dotyku.
+// Przycisk wyższy niż 30 px albo szerszy niż 220 rysuje się mniejszy, na środku swojego miejsca; dotyk działa na całym.
 let UI_PRESS = { x: -99, y: -99, t: -9 }; // ostatnie dotknięcie: przycisk na chwilę się wciska
+const UI_KOL = {
+  off: ["#E4DFEA", "#C9C1D4", "#8F86A3"],
+  primary: ["#1F93A8", "#14707F", "#FFFFFF"],
+  on: ["#FFD768", "#C9962F", "#5E3F06"],
+  violet: ["#6A51B8", "#4C3891", "#FFFFFF"],
+  soft: ["#ECE5F8", "#CFC3E8", "#4A3490"],
+};
 function tdBtn(x, y, w, h, label, fn, o) {
   o = o || {};
-  const rad = Math.min(h / 2, 14),
-    fill = o.off ? "#E9E3F4" : o.primary ? TDUI.acc : o.violet ? TDUI.violet : o.on ? "#FFF1C2" : o.soft ? UI.soft : UI.face,
-    edge = o.off ? "#D3C9E6" : o.primary ? "#26798A" : o.violet ? "#5F45A6" : o.on ? "#E0BE6A" : UI.edge,
-    col = o.off ? TDUI.sub : o.primary || o.violet ? "#fff" : TDUI.text,
-    held = fn && !o.off && T - UI_PRESS.t < 0.13 && UI_PRESS.x >= x && UI_PRESS.x <= x + w && UI_PRESS.y >= y && UI_PRESS.y <= y + h,
-    dy = held ? 2 : 0;
-  ctx.fillStyle = edge;
-  rr(x, y + 3, w, h, rad);
-  ctx.fill();
-  ctx.fillStyle = fill;
-  rr(x, y + dy, w, h, rad);
-  ctx.fill();
-  // kolorowy przycisk: u góry jaśniejszy, u dołu ciemniejszy
-  if (!o.off && (o.primary || o.violet)) {
-    const g = ctx.createLinearGradient(0, y + dy, 0, y + dy + h);
-    g.addColorStop(0, "rgba(255,255,255,.2)");
-    g.addColorStop(0.55, "rgba(255,255,255,0)");
-    g.addColorStop(1, "rgba(50,30,110,.16)");
-    ctx.fillStyle = g;
-    ctx.fill();
+  const [bg, bok, col] = UI_KOL[o.off ? "off" : o.primary ? "primary" : o.on ? "on" : o.violet || !o.soft ? "violet" : "soft"],
+    p = o.pole || 0,
+    held = fn && !o.off && T - UI_PRESS.t < 0.13 && UI_PRESS.x >= x - p && UI_PRESS.x <= x + w + p && UI_PRESS.y >= y - p && UI_PRESS.y <= y + h + p,
+    vw = Math.min(w, 220),
+    vh = Math.min(h, 30),
+    vx = x + (w - vw) / 2,
+    vy = y + (h - vh) / 2 + (held ? 1.6 : 0),
+    r = Math.min(vh / 2, 10);
+  uiPlaska(vx, vy, vw, vh, r, bg, bok, held ? 0.8 : 2.4);
+  if (o.q > 0) {
+    // postęp: ciemniejsza część od lewej
+    ctx.save();
+    rr(vx, vy, vw, vh, r);
+    ctx.clip();
+    ctx.fillStyle = o.primary ? "rgba(0,60,75,.32)" : "rgba(106,81,184,.28)";
+    ctx.fillRect(vx, vy, vw * Math.min(1, o.q), vh);
+    ctx.restore();
   }
-  // jaśniejszy pasek u góry – tabliczka wygląda na wypukłą
-  if (!o.off) {
-    ctx.fillStyle = o.primary || o.violet ? "rgba(255,255,255,.2)" : "rgba(255,255,255,.75)";
-    rr(x + 5, y + dy + 2.5, w - 10, Math.min(5, h * 0.16), 2.5);
-    ctx.fill();
-  }
-  const cy = y + dy + h / 2 + 0.5,
-    fs = o.fs || 13,
-    is = o.ico ? fs / 13 : 0,
-    gap = o.ico && label ? 6 : 0;
+  const cy = vy + vh / 2,
+    gap = o.ico && label ? 5 : 0;
+  let fs = Math.min(o.fs || 13, 14) + 0.5;
+  const is = o.ico ? (label ? fs / 14 : 0.82) : 0,
+    iw = 16 * is,
+    max = vw - 10 - iw - gap;
   ctx.font = TDF(800, fs);
-  ctx.textBaseline = "middle";
-  const iw = o.ico ? 16 * is : 0,
-    tw = label ? Math.min(ctx.measureText(label).width, w - 12 - iw - gap) : 0,
-    x0 = x + (w - tw - iw - gap) / 2;
+  let tw = label ? uiTekst(label, 0, 0, fs) : 0;
+  while (tw > max && fs > 8) ((fs -= 0.5), (ctx.font = TDF(800, fs)), (tw = uiTekst(label, 0, 0, fs)));
+  const x0 = o.lewo ? vx + o.lewo : vx + (vw - tw - iw - gap) / 2;
   if (o.ico) uiIco(o.ico, x0 + iw / 2, cy, is, col);
+  ctx.font = TDF(800, fs);
   ctx.fillStyle = col;
-  ctx.textAlign = "left";
-  if (label) ctx.fillText(label, x0 + iw + gap, cy + 0.5, tw + 0.5);
-  ctx.textBaseline = "alphabetic";
-  if (!o.off && fn) TDui.push({ x, y, w, h: h + 3, fn });
+  if (label) uiTekst(label, x0 + iw + gap, cy, fs, 1);
+  if (!o.off && fn) TDui.push({ x: x - p, y: y - p, w: w + 2 * p, h: h + 2 * p, fn });
 }
 // ---------- ikony przycisków: rysowane wokół (0, 0), pole 16×16, jeden kolor ----------
 const UI_ICO = {
@@ -570,3 +440,4 @@ function tdIco(kind, x, y, s) {
 }
 // Zaokrąglona czcionka z plików td/font (licencja OFL); do czasu wczytania gra używa systemowej
 if (document.fonts) for (const w of [600, 800, 900]) document.fonts.load(w + " 14px Nunito", "Aaąćęłńóśźż").catch(() => {});
+if (document.fonts) document.fonts.load('800 19px "Baloo 2"', "Aaąćęłńóśźż").catch(() => {});

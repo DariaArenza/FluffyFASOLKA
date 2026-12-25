@@ -222,7 +222,7 @@ function zyBaner() {
     x = VW / 2 - w / 2,
     y = uiPodRzad(x, kupDymekY()),
     tx = x + 48 + (l.length > 1 ? 24 : 0);
-  uiSlab(x, y, w, 44, 16, { th: 3 });
+  uiSlab(x, y, w, 44, 16);
   ctx.fillStyle = ZY[l[0]].cl;
   rr(x + 5, y + 5, tx - x - 12, 34, 12);
   ctx.fill();

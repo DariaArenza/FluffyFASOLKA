@@ -22,7 +22,7 @@ function tdPauseLeave(where, fn) {
 }
 // Przycisk z napisem, żeby od razu było wiadomo, gdzie szukać wyjścia i ustawień
 function tdMenuBtn() {
-  tdBtn(VW - 98, 9, 90, 34, "Menu", tdPauseOpen, { violet: 1, ico: "menu", fs: 15 });
+  tdBtn(VW - 78, 9, 70, 26, "Menu", tdPauseOpen, { ico: "menu", fs: 12, pole: 6 });
 }
 // Wiersz z przełącznikiem: ikonka, nazwa, suwak wł./wył.
 function tdPauseSwitch(x, y, w, ico, label, on, fn) {

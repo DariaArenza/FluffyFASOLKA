@@ -268,27 +268,27 @@ function krRysuj() {
   krPasek();
 }
 function krPasek() {
-  tdBtn(8, 9, 98, 34, "Fasolka", () => openMenu("start"), { ico: "back", fs: 14 }); // wyjście do menu Fasolki
-  tdBtn(8, 50, 98, 32, "Poradnik", tdRulesOpen, { ico: "book", fs: 13, soft: 1 }); // 28i
+  tdBtn(8, 9, 90, 26, "Fasolka", () => openMenu("start"), { ico: "back", fs: 11.5, pole: 3 }); // wyjście do menu Fasolki
+  tdBtn(8, 43, 90, 26, "Poradnik", tdRulesOpen, { ico: "book", fs: 11.5, pole: 3 }); // 28i
   // Ulepszenia za gwiazdki (33d); kółko z liczbą, gdy jest co wydać
   const wolne = tdDrzFree();
-  tdBtn(8, 89, 98, 32, "Ulepszenia", tdDrzOpen, { ico: "star", fs: 11.5, soft: 1 });
-  if (wolne > 0 && tdDrzMozna()) ((ctx.fillStyle = "#E0567C"), circ(103, 91, 9), tdDataText(String(wolne), 103, 95, TDF(900, 11), "#FFFFFF", "center"));
-  tdBtn(VW - 172, VH - 42, 116, 32, "Kraina Snu", () => krOtworz(KR_SEN), { ico: "cloud", fs: 13, soft: 1 });
-  const w = 214,
+  tdBtn(8, 77, 90, 26, "Ulepszenia", tdDrzOpen, { ico: "star", fs: 11.5, pole: 3 });
+  if (wolne > 0 && tdDrzMozna()) ((ctx.fillStyle = "#E0567C"), circ(97, 79, 8.5), tdDataText(String(wolne), 97, 83, TDF(900, 11), "#FFFFFF", "center"));
+  tdBtn(VW - 138, VH - 36, 94, 26, "Kraina Snu", () => krOtworz(KR_SEN), { ico: "cloud", fs: 11.5, pole: 4 });
+  const w = 176,
     x = (VW - w) / 2,
     g = KR_M.reduce((s, m) => s + ((m.lv !== undefined && TDS.stars[m.lv]) || 0), 0);
-  uiSlab(x, 9, w, 34, 17);
+  uiSlab(x, 9, w, 26, 13);
   ctx.fillStyle = TDUI.title;
-  ctx.font = TDF(900, 17);
+  ctx.font = TDF(900, 13.5);
   ctx.textAlign = "left";
   ctx.textBaseline = "middle";
-  ctx.fillText("Kraina Wiatru", x + 18, 27);
-  krGwiazda(x + w - 63, 26, 7.5, 1);
+  ctx.fillText("Kraina Wiatru", x + 14, 23);
+  krGwiazda(x + w - 52, 22, 6.2, 1);
   ctx.fillStyle = TDUI.title;
-  ctx.font = TDF(800, 13);
+  ctx.font = TDF(800, 12);
   ctx.textAlign = "right";
-  ctx.fillText(`${g}/${3 * KR_M.length}`, x + w - 16, 27);
+  ctx.fillText(`${g}/${3 * KR_M.length}`, x + w - 13, 23);
   ctx.textBaseline = "alphabetic";
   ctx.textAlign = "center";
   ctx.fillStyle = TDUI.sub;
@@ -298,11 +298,11 @@ function krPasek() {
   const max = KR_W - krSzer();
   for (const m of [-1, 1]) {
     if (m < 0 ? KR.cx < 4 : KR.cx > max - 4) continue;
-    const ax = m < 0 ? 28 : VW - 28,
-      ay = VH - 26;
-    ctx.fillStyle = "#6556B0";
-    circ(ax, ay + 2, 13);
-    ctx.fillStyle = TDUI.violet;
+    const ax = m < 0 ? 24 : VW - 24,
+      ay = VH - 23;
+    ctx.fillStyle = UI_KOL.violet[1];
+    circ(ax, ay + 2.4, 13);
+    ctx.fillStyle = UI_KOL.violet[0];
     circ(ax, ay, 13);
     ozLinia("#FFF", 3, () => {
       ctx.moveTo(ax - 2.4 * m, ay - 5.4);

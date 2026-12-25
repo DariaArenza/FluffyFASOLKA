@@ -255,17 +255,17 @@ function tdMenuDraw(f) {
       picked = i === m.pick,
       last = m.pick < 0 && i === m.def; // jej opis jest na karcie – złota obwódka
     if (o.zamk) return void (uiKlodka(x, y), TDui.push({ x: x - 21, y: y - 21, w: 42, h: 42, fn: null }));
-    ctx.fillStyle = UI.drop;
-    circ(x, y + 5, 20.5);
-    ctx.fillStyle = picked ? "#D9962E" : UI.edge;
-    circ(x, y + 3, 20);
-    ctx.fillStyle = picked ? "#FFE79A" : o.ok ? UI.face : "#E4DEF2";
+    ctx.fillStyle = picked ? "#C9962F" : UI.drop;
+    circ(x, y + 2.6, 20);
+    ctx.fillStyle = picked ? "#FFD768" : o.ok ? UI.face : "#E4DEF2";
     circ(x, y, 20);
-    ctx.strokeStyle = picked || last ? "#F7B84A" : UI.line;
-    ctx.lineWidth = picked || last ? 2 : 1.4;
-    ctx.beginPath();
-    ctx.arc(x, y, 17.6, 0, 6.283);
-    ctx.stroke();
+    if (last) {
+      ctx.strokeStyle = "#F7B84A";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(x, y, 18.4, 0, 6.283);
+      ctx.stroke();
+    }
     ctx.save();
     ctx.translate(x, y);
     ctx.globalAlpha = o.ok ? 1 : 0.8; // za droga – lekko przygaszona, ale dobrze widoczna
@@ -286,13 +286,14 @@ function tdMenuDraw(f) {
     if (m.kind === "pad" && TD_TOWERS[o.id]) (zyPrzycisk(o.id, x, y), odkNowa(o.id) && uiNowa(x, y));
     if (o.cost) {
       ctx.font = TDF(800, 10);
-      ctx.textAlign = "center";
-      const w = Math.max(30, ctx.measureText(o.cost).width + 14);
-      ctx.fillStyle = o.ok ? TDUI.violet : "#B9ACD2"; // za droga – szara cena
-      rr(x - w / 2, y + 13, w, 15, 7.5);
+      // monety i diamenty w dwóch wierszach, żeby ceny sąsiednich przycisków na siebie nie wchodziły
+      const cl = o.cost.split("¤+").map((s, i, l) => (i < l.length - 1 ? s + "¤" : s)),
+        w = Math.max(30, ...cl.map((s) => uiTekst(s, 0, 0, 10) + 11));
+      ctx.fillStyle = o.ok ? UI_KOL.violet[0] : "#B9ACD2"; // za droga – szara cena
+      rr(x - w / 2, y + 13, w, 3 + 12 * cl.length, 7.5);
       ctx.fill();
       ctx.fillStyle = "#fff";
-      ctx.fillText(o.cost, x, y + 23.5);
+      cl.forEach((s, i) => uiTekst(s, x - uiTekst(s, 0, 0, 10) / 2, y + 20.4 + 12 * i, 10, 1));
     }
     TDui.push({ x: x - 21, y: y - 21, w: 42, h: 42, fn: () => tdPick(i) });
   });

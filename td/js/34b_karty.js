@@ -179,7 +179,7 @@ function kartRys(id, x, y, w, h) {
     [rn, c, cl] = KART_ROD[rod],
     ph = 84,
     cx = x + w / 2;
-  uiSlab(x, y, w, h, 18, { th: 4, line: 0 });
+  uiSlab(x, y, w, h, 18);
   ctx.fillStyle = cl;
   rr(x + 7, y + 7, w - 14, ph, 13);
   ctx.fill();

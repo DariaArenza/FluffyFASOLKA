@@ -304,37 +304,24 @@ function oblMysz(x, y) {
 }
 
 // ---------- przycisk w prawym dolnym rogu ----------
-// Tabliczka z napisem i okrągły medalion z obłokiem; obwódka medalionu to pasek ładowania
+// Ładuje się: „Obłok za 8” i pasek postępu na przycisku; gotowy: fiolet z gwiazdką (albo z liczbą obłoków) i lekka poświata
 function oblBtn(x, y, w, h) {
-  const g = oblGotowa(),
-    cel = !!TD.cel,
+  const g = oblGotowa();
+  if (TD.cel) return tdBtn(x, y, w, h, "Anuluj", oblCeluj, { soft: 1, ico: "close", fs: 12.5, pole: 6 });
+  if (!g) return tdBtn(x, y, w, h, `Obłok za ${oblIle()}`, oblCeluj, { soft: 1, ico: "cloud", fs: 11.5, pole: 6, q: TD.obl % 1 });
+  const p = CALM ? 0.5 : 0.5 + 0.5 * Math.sin(4 * T),
     blysk = CALM ? 0 : Math.max(0, 1 - (T - (TD.oblT || -9)) / 0.6),
-    p = CALM ? 0.5 : 0.5 + 0.5 * Math.sin(4 * T),
-    R = 26 + 3 * blysk,
-    cx = x + w - 27,
-    cy = y + h - 27,
-    q = TD.obl >= oblMax() ? 1 : TD.obl % 1; // postęp do następnego
-  tdBtn(x, y, w, h, "", oblCeluj, cel ? { soft: 1 } : g ? { violet: 1 } : {});
-  // medalion wystaje nad tabliczkę
-  TDui.push({ x: cx - R, y: cy - R, w: 2 * R, h: 2 * R, fn: oblCeluj });
-  if (g && !cel) {
-    ctx.fillStyle = `rgba(255,214,94,${0.3 + 0.25 * p})`;
-    circ(cx, cy, R + 4 + 2 * p);
-  }
-  uiMedal(cx, cy, R, q, q >= 1 ? "#FFC43D" : "#9C7FE3", cel ? "#FBE3EB" : g ? "#8F73D6" : "#EDE5FA");
-  if (cel) uiIco("close", cx, cy, 1, TDUI.warn);
-  else {
-    skyEnPuff(cx, cy + 1, 13, g ? "#FFFFFF" : "#CDBFEC", g ? "#CFC0F4" : "#B7A6DF");
-    if (g) ((ctx.fillStyle = "#FFD95E"), tdStar(cx, cy, 5));
-  }
-  const napis = (a, b, c1, c2) => uiDwa(a, b, x, y, w, c1, c2);
-  if (cel) napis("Anuluj", "obłok", TDUI.warn, TDUI.sub);
-  else if (g) napis("Obłok", TD.obl >= 2 ? "gotowe 2" : "gotowy!", "#fff", "#F0E8FF");
-  else napis("Obłok", `jeszcze ${oblIle()}`, TDUI.title, TDUI.sub);
+    d = 3 + 1.5 * p + 3 * blysk;
+  ctx.fillStyle = `rgba(255,214,94,${0.45 + 0.25 * p})`;
+  rr(x - d, y - d, w + 2 * d, h + 2 * d + 2, 10 + d);
+  ctx.fill();
+  tdBtn(x, y, w, h, "Obłok", oblCeluj, { ico: "cloud", fs: 13, lewo: 9, pole: 6 });
+  if (TD.obl >= 2) uiKropka(x + w - 14, y + h / 2, "2");
+  else ((ctx.fillStyle = "#FFD95E"), tdStar(x + w - 14, y + h / 2, 6.5));
 }
 // Podpowiedź w czasie celowania
 function oblPodp() {
   if (!TD.cel) return false;
-  uiDymek("Przesuń krąg i puść, aby uderzyć", VH - 44); // na dole, żeby nie zasłaniał celu
+  uiDymek("Przesuń krąg i puść, aby uderzyć", VH - 34, 1); // na dole, żeby nie zasłaniał celu
   return true;
 }

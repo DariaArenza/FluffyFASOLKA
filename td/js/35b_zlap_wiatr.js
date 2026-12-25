@@ -164,27 +164,8 @@ function wiObrot(k) {
 // Przycisk nad obłokiem; obwódka pokazuje, ile czasu zostało
 function wiBtn(x, y, w, h) {
   if (!wiMozna()) return;
-  const cel = !!TD.wce,
-    p = CALM ? 0.5 : 0.5 + 0.5 * Math.sin(7 * T),
-    cx = x + w - 27,
-    cy = y + h - 27;
-  tdBtn(x, y, w, h, "", wiCeluj, cel ? { soft: 1 } : { primary: 1 });
-  TDui.push({ x: cx - 26, y: cy - 26, w: 52, h: 52, fn: wiCeluj });
-  if (!cel) {
-    ctx.fillStyle = `rgba(255,255,255,${0.35 + 0.3 * p})`;
-    circ(cx, cy, 30 + 2 * p);
-  }
-  uiMedal(cx, cy, 26, -TD.zja.p / ZJ.podmuch.zap, "#FFC43D", cel ? "#FBE3EB" : TDUI.acc, "#D3EFF3");
-  if (cel) uiIco("close", cx, cy, 1, TDUI.warn);
-  else {
-    ctx.save();
-    ctx.translate(cx - 2, cy);
-    ctx.scale(0.62, 0.62);
-    zjSmuga(8, 4, 30, 1, 1, 4.4);
-    zjSmuga(2, 13, 20, -1, 1, 4.4);
-    ctx.restore();
-  }
-  cel ? uiDwa("Anuluj", "wiatr", x, y, w, TDUI.warn, TDUI.sub) : uiDwa("Wiatr", "złap go!", x, y, w, "#fff", "#E3F8FB");
+  // pasek na przycisku pokazuje, ile czasu zostało
+  tdBtn(x, y, w, h, TD.wce ? "Anuluj" : "Wiatr", wiCeluj, TD.wce ? { soft: 1, ico: "close", fs: 12.5, pole: 5 } : { primary: 1, ico: "amb", fs: 12, pole: 5, q: 1 + TD.zja.p / ZJ.podmuch.zap });
 }
 // Podpowiedź w czasie celowania; true – zajęła miejsce dymka
 function wiPodp() {
@@ -195,6 +176,6 @@ function wiPodp() {
     const r = TD.enemies.map((e) => wiRuch(e, k));
     s = `Cofnie: ${r.filter((q) => q <= -0.1).length} · popchnie: ${r.filter((q) => q >= 0.1).length}`;
   }
-  uiDymek(s, VH - 44);
+  uiDymek(s, VH - 34, 1);
   return true;
 }

@@ -174,7 +174,7 @@ function tdRulesDraw() {
   TDui.push({ x: 0, y: 0, w: VW, h: VH, fn: tdRulesClose }, { x, y, w, h, fn: null });
   uiWindow(x, y, w, h, "", "", tdRulesClose);
   const bw = (w - 28 - 40 - 24) / 5;
-  TD_RTABS.forEach(([s, ico], i) => tdBtn(x + 14 + (bw + 6) * i, y + 10, bw, 30, s, () => tdRulesTab(i), { violet: R.tab === i, soft: 1, ico, fs: 11.5 }));
+  TD_RTABS.forEach(([s, ico], i) => tdBtn(x + 14 + (bw + 6) * i, y + 14, bw, 24, s, () => tdRulesTab(i), { violet: R.tab === i, soft: 1, ico, fs: 11 }));
   const ix = x + 16,
     iy = y + 50,
     iw = w - 32;
@@ -205,8 +205,8 @@ function tdRulesHow(x, y, w, bot) {
     L.forEach((l, j) => tdDataText(l, x + 44, cy + 4 + (fs + 2.5) * (j - (L.length - 1) / 2), TDF(600, fs), TDUI.text));
   });
   const by = bot - 32;
-  if (R.p > 0) tdBtn(x, by, 44, 28, "", () => tdRulesPage(-1), { soft: 1, ico: "back" });
-  if (R.p < n - 1) tdBtn(x + w - 44, by, 44, 28, "", () => tdRulesPage(1), { primary: 1, ico: "play" });
+  if (R.p > 0) tdBtn(x, by + 2, 38, 24, "", () => tdRulesPage(-1), { ico: "back", pole: 5 });
+  if (R.p < n - 1) tdBtn(x + w - 40, by + 2, 38, 24, "", () => tdRulesPage(1), { primary: 1, ico: "play", pole: 5 });
   for (let i = 0; i < n; i++) {
     ctx.fillStyle = i === R.p ? TDUI.violet : "#DCD3EE";
     circ(x + w / 2 + (i - (n - 1) / 2) * 14, by + 14, i === R.p ? 4.5 : 3.5);

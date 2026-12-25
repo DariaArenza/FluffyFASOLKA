@@ -225,7 +225,7 @@ function tdChmZniknij() {
   TD.chm = 0;
   TD.skyR = null; // droga bez chmury – warstwa stała rysuje się od nowa (klucz w tdStatic, 26a)
 }
-// Kłęby na zasłoniętym kręgu i plakietka z ceną
+// Kłęby na zasłoniętym kręgu i plakietka z ceną i monetą (sama liczba nie mówiła, czym się płaci)
 function tdDrawChm() {
   if (!TD.chm) return;
   const [x, y] = TD.L.chmura,
@@ -235,10 +235,10 @@ function tdDrawChm() {
   skyPuff(x + b * 0.5, y + 11, 0.5);
   ctx.font = TDF(800, 10);
   const s = "Rozwiej " + TD_CHM,
-    w = ctx.measureText(s).width + 12;
-  uiSlab(x - w / 2, y + 14, w, 15, 7, { th: 1.5 });
+    w = ctx.measureText(s).width + 26; // 14 px na monetę
+  uiSlab(x - w / 2, y + 14, w, 15, 7);
   ctx.fillStyle = TDUI.violetD;
-  ctx.textAlign = "center";
-  ctx.fillText(s, x, y + 25);
   ctx.textAlign = "left";
+  ctx.fillText(s, x - w / 2 + 6, y + 25);
+  tdIco("coin", x + w / 2 - 11, y + 21.3, 0.66);
 }
