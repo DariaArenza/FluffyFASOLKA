@@ -3,7 +3,7 @@
 // Dane nowych wież dopisują się do TD_TOWERS (pole mut), TD_MIX – co z czego powstaje, działanie – TD_MIX_FIRE (woła tdSkyFire w 24c).
 // Rysunki – 28p. Wybór drugiej wieży: TD.merge, dotknięcie w tdTap (27), podświetlenie w tdDrawMerge (niżej).
 const TD_MERGE = 4, // koszt w ◆
-  TD_MERGE_D = 175; // jak blisko muszą stać kręgi
+  TD_MERGE_D = 195; // jak blisko muszą stać kręgi (175 było za mało: na Wietrznej łące dwa sąsiednie kręgi dzieli 190)
 const TD_MIX = { "grom+kry": "bur", "grom+wia": "tra", "kry+wia": "lod", "pod+wia": "cyk", "alt+kry": "swi", "grom+pod": "mlo" };
 const TD_MIXORD = ["bur", "tra", "lod", "cyk", "swi", "mlo", "dal"];
 // Wieże z „Dalekim wzrokiem”: zwykłe połączenie → wieża, która powstaje zamiast niego, gdy altana ma wykupiony „Daleki wzrok” (lv 4).
@@ -208,6 +208,19 @@ const tdLvN = (w) => Math.min(3, w.lv); // obie wersje 4. poziomu (lv 3 i 4) to 
 // Sąsiednie wieże pasujące rodzajem (bez względu na poziom) i te, z którymi można połączyć od razu
 const tdMergeAround = (w) => (tdCanMerge(w) ? TD.towers.filter((o) => o !== w && tdMixOf(o.k, w.k) && Math.hypot(o.x - w.x, o.y - w.y) <= TD_MERGE_D) : []);
 const tdMergeNear = (w) => tdMergeAround(w).filter((o) => tdLvN(o) === tdLvN(w));
+// Dlaczego wieży nie da się teraz połączyć, na kartę wieży (26d); "" – da się
+function tdMergeCzemu(w) {
+  const n = (k) => TD_TOWERS[k].n;
+  if (TD_TOWERS[w.k].mut) return "Łączenie: ta wieża jest już połączona.";
+  const obok = tdMergeAround(w),
+    z = Object.keys(TD_MIX)
+      .map((q) => q.split("+"))
+      .filter((q) => q.includes(w.k))
+      .map((q) => n(q[0] === w.k ? q[1] : q[0]));
+  if (!obok.length) return `Łączenie: pasuje ${z.join(", ")}. Żadna nie stoi dość blisko.`;
+  if (!tdMergeNear(w).length) return `Łączenie: ${n(obok[0].k)} obok ma poziom ${tdLvN(obok[0]) + 1}, a ta ${tdLvN(w) + 1}. Wyrównaj poziomy.`;
+  return TD.en < TD_MERGE ? `Łączenie: brakuje ${TD_MERGE - TD.en}◆. Kupisz je przyciskiem „+” u góry.` : "";
+}
 // Jednorazowa podpowiedź (zapis lbd_mix_tip): pierwszy raz stoją obok siebie dwie wieże, które można połączyć
 function tdMergeTip(w) {
   const o = tdMergeNear(w)[0];

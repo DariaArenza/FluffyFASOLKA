@@ -155,6 +155,10 @@ function tdInfoPanel(m, opt) {
     const M = tdMoceDo(info.k, Math.min(3, info.lv) + 1 + (info.rk || 0)); // nazwy zdobytych mocy (24g)
     if (M.length) body.push(...tdWrap("Moce: " + M.map((q) => q[2]).join(", "), cw).map((l, j) => ({ l, gap: j === 0 })));
   }
+  if (tower && !m.more && !info.up && m.kind === "tower") {
+    const c = tdMergeCzemu(m.ref); // 24e
+    if (c) body.push(...tdWrap(c, cw).map((l, j) => ({ l, gap: j === 0 })));
+  }
   if (!tower || m.more) (tower ? tdTowerFull(info.k, info.lv, m.sen, info.rk) : [info.x]).forEach((p, i) => body.push(...tdWrap(p, cw).map((l, j) => ({ l, gap: i > 0 && j === 0 }))));
   const skill = tower && !m.more ? tdNextSkill(info.k, info.lv, info.up, info.rk) : "";
   ctx.font = TDF(700, 9.5);
