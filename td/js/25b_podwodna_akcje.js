@@ -224,7 +224,7 @@ function updateTD(dt) {
   oblCelTick(dt);
   uczTick(); // 36
   odkTick(); // nowe wieże w pierwszej grze (24i)
-  zyZapowiedz(dt); // „idzie fala ognia” (24j)
+  zyZapowiedz(dt); // zapowiedź żywiołów fali (24j)
   prTick(dt); // 37
   wiTick(); // celowanie wiatrem (35b)
   TD.wstrz = Math.max(0, (TD.wstrz || 0) - dt);

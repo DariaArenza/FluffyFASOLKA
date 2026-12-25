@@ -30,7 +30,8 @@ Tu wpisujemy uwagi testerów **na bieżąco** (prośba użytkowniczki, 25.12.202
 10. **Zrobione: sprawdzenie gry przed wejściem testerów** (lbd-0.9.111, 25.12.2026), bez błędów. Cztery mapy, wszystkie 44 wieże na każdym poziomie z rysowaniem i kartami, wybrane fale od 2. do 105., losowe dotknięcia, zapis i wczytanie, wyjście w środku fali. Niesprawdzone, bo wymagają prawdziwego telefonu: dźwięk, płynność, wygoda palca.
 11. **Zrobione: wędrowny kupiec** po 23. fali i dalej co 5 (lbd-0.9.112, `kupiec.md`), odpowiedź na pustą drugą połowę gry.
 12. **Zrobione: przegląd przed testerami** (lbd-0.9.115): zbędna chmurka na Burzowej przełęczy, napis na starcie, myszka zasłonięta wieżą, mniej znaczków w tłumie, wieże po kolei w pierwszej grze, mniej okienek.
-13. **Teraz: testerzy** (wejdą na znak użytkowniczki), pytania niżej. Co dalej z falami 21–100 (Dalekie latarnie, 50 zamiast 100 fal), zdecydujemy po odpowiedziach.
+13. **Zrobione: stały żywioł każdego stwora**, encyklopedia stworów z domeną i odświeżone opisy wież i rady (lbd-0.9.122–0.9.123).
+14. **Teraz: testerzy** (wejdą na znak użytkowniczki), pytania niżej. Co dalej z falami 21–100 (Dalekie latarnie, 50 zamiast 100 fal), zdecydujemy po odpowiedziach.
 
 Testerzy czekają na pełny pakiet nowości i wejdą, gdy użytkowniczka da znać; do main scalamy gotowe, sprawdzone kroki.
 
@@ -51,7 +52,7 @@ Testerzy czekają na pełny pakiet nowości i wejdą, gdy użytkowniczka da zna�
 
 **Nowości na mapach**
 
-10. Czy żywioły są zrozumiałe: wiesz, jaka wieża jest dobra na nadchodzącą falę?
+10. Każdy stwór ma swój żywioł. Czy wiesz, na co jest wrażliwy i jaka wieża jest dobra na nadchodzącą falę? Czy pierwsze fale nie są przez to za trudne?
 11. Czy podobają Ci się zjawiska na mapach (podmuch, puch, zmienny wiatr, fala snu)? Czy Wietrzna łąka nie jest przez nie za trudna?
 12. Czy „Złap wiatr!” na Wietrznej łące jest fajne? Czy zdążasz i rozumiesz strzałki?
 13. Czy wygodnie celuje się obłokiem? Czy ładuje się za wolno, za szybko czy w sam raz?

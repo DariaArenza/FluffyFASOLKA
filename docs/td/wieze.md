@@ -1,6 +1,6 @@
 # Little Bean Defense – wieże, ulepszenia, karty i obłok
 
-Stan na lbd-0.9.111. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Liczby każdej wieży są w `td/js/24c_niebo_wieze.js`, `24k_niebo_ogien.js`, `24l_niebo_woda.js`, `24m_niebo_ziemia.js`, `24n_niebo_lod.js`, `24o_niebo_powietrze.js`, `24p_niebo_grom.js`, `24e_niebo_laczenie.js`, `24q_niebo_laczenie2.js` i `24r_niebo_laczenie3.js`; tutaj zasady, wygląd i decyzje.
+Stan na lbd-0.9.123. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Liczby każdej wieży są w `td/js/24c_niebo_wieze.js`, `24k_niebo_ogien.js`, `24l_niebo_woda.js`, `24m_niebo_ziemia.js`, `24n_niebo_lod.js`, `24o_niebo_powietrze.js`, `24p_niebo_grom.js`, `24e_niebo_laczenie.js`, `24q_niebo_laczenie2.js` i `24r_niebo_laczenie3.js`; tutaj zasady, wygląd i decyzje.
 
 ## Wieże do budowania (pozostałe wieże: niżej, każdy żywioł osobno)
 | Wieża | Rola | Wygląd (zaakceptowany) | Poziom 4: jedna z dwóch dróg |
@@ -118,7 +118,9 @@ Powód: testerzy – gra „za prosta”, wieże biją tym samym. Pięć żywio�
 - **Woda i ziemia są odporne też na ogień** (lbd-0.9.122; woda za to nie jest już odporna na lód): bez tego sam ogień wygrywał 80–100% gier na każdej mapie. Pomiary i odrzucone warianty: `balans.md`.
 - Odrzucone: żywioł całej fali (do lbd-0.9.121) – ten sam stwór raz był z lodu, raz z ognia, więc nie dało się go nauczyć.
 - Odporność nauczona (36) i żywiołowa się nie mnożą: działa mocniejsza, żeby wieża nie biła prawie zera.
-- **Encyklopedia stworów** = „Co i jak?” → Stwory: pod każdym stworem zielona strzałka z tym, na co jest wrażliwy, i różowa z tym, na co odporny (`zyKrotko`); strona „Na co wrażliwe” zbiera stwory żywiołami (`zyTabelaStw`, 28za); karta ma pasek „Żywioł: …” (`tdFoeWrazl`, 29c), a „Ile trafień” liczy żywioł. To samo krótko w okienku „Nowy stwór!”.
+- **Encyklopedia stworów** = „Co i jak?” → Stwory: na dole karty każdego stwora jest jego **domena**, czyli znaczek z nazwą żywiołu w jego kolorze (`zyDomena`, 28za; pomysł użytkowniczki 25.12.2026). Odrzucone: rząd małych znaczków ze strzałkami („nie widać, gdzie co jest i dlaczego są”). Na co stwór jest wrażliwy: po dotknięciu na karcie (`tdFoeWrazl`, 29c; „Ile trafień” liczy żywioł), na stronie „Na co wrażliwe” (`zyTabelaStw`) i słowami w okienku „Nowy stwór!” (`zyWrazlTxt`).
+- **Karta wieży w „Co i jak?”** ma pasek „Grom · mocna na stwory: … · słaba na: …” (`tdTowerZyw`, 29c), a karta przy budowie, gdy wieża jest na najbliższą falę zwyczajna, pokazuje „Mocna na stwory …” (`zyPasekTxt`).
+- Rady przy stworach i po przegranej nazywają właściwe żywioły (`TD_FOE_RADA`, 29c; `tips`, 26e). Po zmianie tabeli żywiołów sprawdź je oraz `TD_PROSTE` (29e).
 - Fala ma różne żywioły, więc liczy się **średnia** (`zySklad` – jaką część zdrowia ma każdy żywioł, `zyOcena`): od ×1,12 zielona strzałka przy budowie, do ×0,92 różowa (`ZYS.warto`).
 - Gracz widzi: baner od 4. fali („Fala 8: głównie stwory powietrza i ziemi. Najmocniej biją: …”), znaczki do trzech głównych żywiołów przy liczniku fali, znaczek na stworze i w zapowiedzi fali, strzałkę przy mocnym i słabym ciosie, zielone i różowe strzałki w menu budowy, pasek na karcie wieży, pierścień w kolorze żywiołu pod wieżą, okienko „Żywioły” (pierwszy raz samo, potem po dotknięciu znaczka). Każdy żywioł ma własny **kształt**, nie tylko kolor.
 

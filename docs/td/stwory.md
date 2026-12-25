@@ -1,31 +1,31 @@
 # Little Bean Defense – stwory i bossowie
 
-Stan na lbd-0.9.122. Żywioł każdego stwora i na co jest wrażliwy: `wieze.md`, „Żywioły”. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Dane w `TD_EN` (24) i `TD_MROK` / `TD_NOWE` (33). Uwaga: `34_tempo.js` przy starcie gry przelicza szybkość i zdrowie, więc liczby w 24 i 33 są sprzed przeliczenia; niżej podane są te, które działają w grze (bez mnożnika fali i mapy).
+Stan na lbd-0.9.123. Na co jest wrażliwy każdy żywioł: `wieze.md`, „Żywioły”. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Dane w `TD_EN` (24) i `TD_MROK` / `TD_NOWE` (33). Uwaga: `34_tempo.js` przy starcie gry przelicza szybkość i zdrowie, więc liczby w 24 i 33 są sprzed przeliczenia; niżej podane są te, które działają w grze (bez mnożnika fali i mapy).
 
 ## Zwykłe stwory
-| Stwór | Zdrowie | Szybkość | Życia | Co robi | Wygląd |
-|---|---|---|---|---|---|
-| Latawiec `lat` | 8 | 63 | 1 | stado, szybki | żółty ptaszek, koralowe płócienne skrzydła, ogonek z kokardek |
-| Chmurak `chm` | 33 | 38 | 2 | wytrzymały | gładka, biała owieczka z chmurki, liliowa buzia |
-| Kryształowy ptak `kpt` | 28 | 49 | 2 | pancerz 4; gęsta chmura go nie spowalnia | błękitny kryształ |
-| Porywacz `por` | 20 | 46 | 1 | co 5 s przyspiesza stwory obok ×1,5 na 2 s | miętowy duszek na wirującym lejku |
-| Duch chmur `duch` | 79 | 36 | 4 | co 10 s mgła na 3 s: 40% mniej obrażeń | fioletowy, kapie z niego deszcz |
-| Balonik `bal` | 27 | 41 | 2 | po pęknięciu 3 Latawce | różowy balon z koszem |
-| Parasolnik `par` | 37 | 40 | 2 | parasol przyjmuje 6 ciosów za stwory do 75 za nim | parasol |
-| Zając wietrzny `zaj` | 24 | 43 | 1 | co 5 s skok o 85 | zając |
-| Ślimak obłoczny `sli` | 71 | 31 | 3 | mgiełka leczy 5% na sekundę (nie bossów, nie ślimaki) | różowy ślimak z obłoczkiem |
-| Bliźniaczka iskierka `isk` | 19 | 49 | 1 | pokonana wraca po 2,5 s, dopóki żyje siostra; monety za parę | różowa i żółta gwiazdka |
-| Siewka `pus` | 10 | 52 | 1 | tylko z nasionek Królowej | nasionko |
+| Stwór | Zdrowie | Szybkość | Życia | Co robi | Wygląd | Żywioł |
+|---|---|---|---|---|---|---|
+| Latawiec `lat` | 8 | 63 | 1 | stado, szybki | żółty ptaszek, koralowe płócienne skrzydła, ogonek z kokardek | powietrze |
+| Chmurak `chm` | 33 | 38 | 2 | wytrzymały | gładka, biała owieczka z chmurki, liliowa buzia | ziemia |
+| Kryształowy ptak `kpt` | 28 | 49 | 2 | pancerz 4; gęsta chmura go nie spowalnia | błękitny kryształ | lód |
+| Porywacz `por` | 20 | 46 | 1 | co 5 s przyspiesza stwory obok ×1,5 na 2 s | miętowy duszek na wirującym lejku | powietrze |
+| Duch chmur `duch` | 79 | 36 | 4 | co 10 s mgła na 3 s: 40% mniej obrażeń | fioletowy, kapie z niego deszcz | woda |
+| Balonik `bal` | 27 | 41 | 2 | po pęknięciu 3 Latawce | różowy balon z koszem | powietrze |
+| Parasolnik `par` | 37 | 40 | 2 | parasol przyjmuje 6 ciosów za stwory do 75 za nim | parasol | woda |
+| Zając wietrzny `zaj` | 24 | 43 | 1 | co 5 s skok o 85 | zając | ziemia |
+| Ślimak obłoczny `sli` | 71 | 31 | 3 | mgiełka leczy 5% na sekundę (nie bossów, nie ślimaki) | różowy ślimak z obłoczkiem | woda |
+| Bliźniaczka iskierka `isk` | 19 | 49 | 1 | pokonana wraca po 2,5 s, dopóki żyje siostra; monety za parę | różowa i żółta gwiazdka | ogień |
+| Siewka `pus` | 10 | 52 | 1 | tylko z nasionek Królowej | nasionko | ziemia |
 
 3 i więcej żyć = „ciężki”: Podmuch go nie cofa.
 
 ## Bossowie
-| Boss | Mapa | Moc |
-|---|---|---|
-| Burzowy wieloryb `boss` | Wietrzna łąka i Burzowa przełęcz | pancerz 3; co 6 s grzmot ogłusza wieże; chmura na grzbiecie świeci sekundę wcześniej |
-| Królowa dmuchawców `kro` | Ogród dmuchawców | pancerz 2; co 5 s 2 nasionka, z których wyrastają Siewki |
-| Kot Kłębuś `kot` | Wełniana Dolina | pancerz 2; co 7 s rzuca kłębkiem w najdroższą wieżę w zasięgu 130: nie działa 6 s, dotknięcie rozplątuje ją od razu |
-| Nocny Smok `smo` | setna fala każdej mapy | pancerz 20, trzy etapy |
+| Boss | Mapa | Moc | Żywioł |
+|---|---|---|---|
+| Burzowy wieloryb `boss` | Wietrzna łąka i Burzowa przełęcz | pancerz 3; co 6 s grzmot ogłusza wieże; chmura na grzbiecie świeci sekundę wcześniej | woda |
+| Królowa dmuchawców `kro` | Ogród dmuchawców | pancerz 2; co 5 s 2 nasionka, z których wyrastają Siewki | ziemia |
+| Kot Kłębuś `kot` | Wełniana Dolina | pancerz 2; co 7 s rzuca kłębkiem w najdroższą wieżę w zasięgu 130: nie działa 6 s, dotknięcie rozplątuje ją od razu | ogień |
+| Nocny Smok `smo` | setna fala każdej mapy | pancerz 20, trzy etapy | brak |
 
 - Wieloryb jest na dwóch mapach świadomie („w sumie wieloryb mi pasuje”); nowego bossa łąki nie robimy.
 - Boss zapowiada moc sekundę wcześniej widocznym gestem. Wchodzi z cieniem sunącym przez mapę i wstążką z imieniem (29f). Leci w środku fali, nie na końcu.
@@ -66,5 +66,5 @@ Fale specjalne co 5 (`themes`): Stado latawców, Kryształowa, Porywisty wiatr, 
 - **Nocny Smok (33c), wybrany przez użytkowniczkę:** smoczek z boku leży na sierpie księżyca i na nim leci; duża głowa z rogami do tyłu, małe skrzydło nietoperza, **ogon spiczasty** (bez gwiazdy). Księżyc rozbłyska przed grzmotem i zmienia barwę w etapach (żółty, pomarańczowy, różowy). Odrzucone: wielki smok-jaszczurka z długim pyskiem („mega dziwny”), smoczek przodem („frontem stoi, a wszystko jest bokiem”), jasne okrągłe skrzydła („jak motyl”), długi smok chmurkowy, pulchny z latarenką na ogonie. Wniosek: stwór idzie bokiem, prosty pulchny kształt, duża głowa, mało drobnych części.
 
 ## Nowy stwór – co dopisać
-`TD_EN` + `TD_EORD` (24) albo 33; rysunek `SKY_EN`; znikanie `SKY_POP` / `POP_MAX`; `WE_KUB` (30g, kubraczek na Wełnianej Dolinie; mroczny bierze go ze zwykłej wersji); `TD_TOP_EN`; dźwięk `x_…`; opis `TD_FOE_TXT` i rada `TD_FOE_RADA` (29c); pole `extra` lub `first` mapy.
+`TD_EN` + `TD_EORD` (24) albo 33; rysunek `SKY_EN`; znikanie `SKY_POP` / `POP_MAX`; `WE_KUB` (30g, kubraczek na Wełnianej Dolinie; mroczny bierze go ze zwykłej wersji); `TD_TOP_EN`; dźwięk `x_…`; opis `TD_FOE_TXT` i rada `TD_FOE_RADA` (29c); żywioł `ZY_S` (24j); pole `extra` lub `first` mapy.
 Pułapka: stwór, który wraca po pokonaniu, musi przejąć licznik cofania (`kbSum`), inaczej fala może się nigdy nie skończyć.

@@ -66,7 +66,7 @@ function tdFoeNew(type, mul) {
       welCd: def.weln ? def.weln[0] * 0.6 : 0,
       off: tdRodz(type) === "lat" ? (Math.random() - 0.5) * 10 : 0, // stado nie leci gęsiego
     };
-  zyDaj(e); // żywioł fali (24j)
+  zyDaj(e); // żywioł stwora (24j)
   tdPosAt(e);
   return e;
 }
@@ -174,7 +174,7 @@ const TD_KB_MAX = 160;
 // w – wieża, która cofa („Oszołomienie”, 33d)
 function tdKnock(e, d, w) {
   if (TD_EN[e.t].noKb || e.jmp > 0 || e.kbImm > 0 || (e.kbSum || 0) >= tdKbMax()) return;
-  if (w) d *= zyWiatrQ(w, e); // lód odporny na wiatr (24j)
+  if (w) d *= zyWiatrQ(w, e); // lód i powietrze odporne na wiatr (24j)
   d = Math.min(d, tdKbMax() - (e.kbSum || 0), e.d);
   e.kbSum = (e.kbSum || 0) + d;
   e.d -= d;

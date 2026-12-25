@@ -77,6 +77,8 @@ const ZY_PAM = {};
 const zyW = (k) => ZY_PAM[k] || (ZY_PAM[k] = [...new Set((TD_TOWERS[k].mut ? tdMixFrom(k) : [k]).map((q) => ZY_W[q]).filter(Boolean))]);
 // 1 – wieża k jest mocna na żywioł z, -1 – słaba, 0 – zwyczajnie
 const zyMoc = (k, z) => zyMocL(zyW(k), z);
+// Na stwory których żywiołów wieża k jest mocna (m = 1) albo słaba (-1)
+const zyNa = (k, m) => ZY_ST.filter((z) => zyMoc(k, z) === m);
 // l – lista żywiołów; wieża na mapie: zyWM(w), razem z farbą kupca (38)
 function zyMocL(l, z) {
   if (!z) return 0;

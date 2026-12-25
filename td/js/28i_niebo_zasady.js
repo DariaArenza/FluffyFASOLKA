@@ -47,7 +47,7 @@ const TD_RULES_PAGES = [
       ["❤", "Każdy stwór, który dojdzie do bazy, zabiera życia. Gdy się skończą – przegrana."],
       ["▶", "W przerwie budujesz wieże. Potem dotknij „Fala”, a przyjdzie kolejna fala."],
       ["🏆", `Przetrwaj wszystkie fale, a mapa jest wygrana. Gwiazdki: 1 za wygraną, 2 za najwyżej ${TD_STAR2} straconych żyć, 3 za żadne.`],
-      ["🔭", "Dotknij licznika fali w lewym dolnym rogu, aby zobaczyć, kto nadchodzi."],
+      ["🔭", "Dotknij licznika fali w lewym dolnym rogu, aby zobaczyć, kto nadchodzi i jakiego jest żywiołu."],
     ],
   },
   {
@@ -78,7 +78,7 @@ const TD_RULES_PAGES = [
       ["▲", `Wieża mocna na stwora bije ×${tdNum(ZYS.mocno)}, a słaba ×${tdNum(ZYS.slabo)}. Podczas budowy zielona strzałka: dobra na najbliższą falę, różowa: słaba.`],
       [
         (x, y) => zyIko("lod", x, y, 7),
-        "Na stwory ognia: wieże lodu i wody. Na powietrze: gromu i ziemi. Na wodę: gromu, na ziemię: powietrza, na lód: ognia. Odporności pokazuje tabela: Stwory → „Na co wrażliwe”.",
+        "Na stwory ognia: wieże lodu i wody. Na powietrze: gromu i ziemi. Na wodę: gromu, na ziemię: powietrza, na lód: ognia. Odporności pokazuje tabela: Stwory → „Na co wrażliwe”, a karta wieży mówi, na co jest mocna.",
       ],
       [
         (x, y) => zyIko("ziemia", x, y, 7),

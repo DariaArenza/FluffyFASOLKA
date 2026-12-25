@@ -391,7 +391,7 @@ function drawTD() {
   tdHUD();
   tdCoinFx(f); // monetki lecące do licznika (28g)
   tdBossRibbon();
-  zyBaner(); // „idzie fala ognia” (28za)
+  zyBaner(); // zapowiedź żywiołów fali (28za)
   tdMenuDraw(f);
   if (TD.mode === "win" || TD.mode === "lose") tdDrawEnd();
   kartDraw(); // wybór karty (34b)
