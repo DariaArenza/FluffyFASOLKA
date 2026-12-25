@@ -24,7 +24,7 @@ Tu wpisujemy uwagi testerów **na bieżąco** (prośba użytkowniczki, 25.12.202
 4. **Zrobione: pozostałe wieże ognia**, menu budowy z pierścieniami, żywioł powietrza, wspólna gałąź Ulepszeń (lbd-0.9.105).
 5. **Zrobione: po cztery wieże wody i ziemi**, druga słabość stworów ognia i powietrza, trzeci pierścień menu (lbd-0.9.106).
 6. **Zrobione: lód, powietrze i grom do czterech wież**, łączenie wody i ziemi, druga strona Ulepszeń, odporność na wodę i ziemię (lbd-0.9.107).
-7. Zapytać testerów: czy obrona z nowych wież nie jest za łatwa (u bota początkujący wygrywa nią 90–100%), czy w menu z 25 wieżami łatwo znaleźć wieżę, czy słychać wieże w tłumie.
-8. Propozycja, czeka na zgodę użytkowniczki: łączenie nowych wież lodu, powietrza i gromu.
+7. **Zrobione: balans nowych wież** (lbd-0.9.108): słabszy Bałwanek, Lodziarnia i Sterowiec, mocniejsza Muszla, Bańki i Dzwonki. Zapytać testerów: czy obrona z nowych wież nie jest za łatwa (u bota początkujący wygrywa nią 73–100%, najłatwiej na Ogrodzie), czy Lodziarnia i Sterowiec są przydatne, czy w menu z 25 wieżami łatwo znaleźć wieżę, czy słychać wieże w tłumie.
+8. Propozycja ze szkicami, czeka na zgodę użytkowniczki: sześć połączeń nowych wież lodu, powietrza i gromu (`wieze.md`, „Łączenie wież”).
 
 Testerzy czekają na pełny pakiet nowości i wejdą, gdy użytkowniczka da znać; do main scalamy gotowe, sprawdzone kroki.
