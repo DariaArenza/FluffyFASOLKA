@@ -22,6 +22,6 @@ Tu wpisujemy uwagi testerów **na bieżąco** (prośba użytkowniczki, 25.12.202
 2. **Zrobione: premie i obrażenia na widoku:** karta wieży – lista działających premii ze źródłem i liczbą (altana, karty, latarnia), obrażenia po premiach; znaczek premii przy wieży; po fali obrażenia każdej wieży i udział w całości, na karcie obrażenia z ostatniej fali i z całej gry.
 3. **Zrobione: żywioły i Kaflowy piecyk** (lbd-0.9.104 w main).
 4. **Zrobione: pozostałe wieże ognia**, menu budowy z pierścieniami, żywioł powietrza, wspólna gałąź Ulepszeń (lbd-0.9.105).
-5. Po cztery wieże na wodę, lód, ziemię, powietrze i grom. Lista z rolami i szkice (`docs/narzedzia/lbd_szkice_zywiolow.js`) czekają na zgodę użytkowniczki. Szczegóły: `wieze.md`.
+5. Po cztery wieże na wodę, lód, ziemię, powietrze i grom. Lista, role i szkice (`docs/narzedzia/lbd_szkice_zywiolow.js`) zaakceptowane 25.12.2026; najpierw woda i ziemia. Szczegóły: `wieze.md`.
 
 Testerzy czekają na pełny pakiet nowości i wejdą, gdy użytkowniczka da znać; do main scalamy gotowe, sprawdzone kroki.
