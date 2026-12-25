@@ -236,7 +236,7 @@ function tdDrawChm() {
   ctx.font = TDF(800, 10);
   const s = "Rozwiej " + TD_CHM,
     w = ctx.measureText(s).width + 26; // 14 px na monetę
-  uiSlab(x - w / 2, y + 14, w, 15, 7, { th: 1.5 });
+  uiSlab(x - w / 2, y + 14, w, 15, 7);
   ctx.fillStyle = TDUI.violetD;
   ctx.textAlign = "left";
   ctx.fillText(s, x - w / 2 + 6, y + 25);

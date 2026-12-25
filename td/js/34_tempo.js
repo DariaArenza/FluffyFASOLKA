@@ -63,8 +63,7 @@ function tdPoFali() {
 }
 function tdWezwijBtn(y, h) {
   if (!tdWezwijOk() || TD.cel || TD.wce) return; // w czasie celowania jest tu podpowiedź (34d)
-  const w = 126,
-    x = VW - 192 - w;
-  tdBtn(x, y, w, h, `Fala ${TD.wave + 1}  +${tdWezwijZl()}`, tdWezwij, { primary: 1, ico: "play", fs: 13 });
-  tdIco("coin", x + w - 14, y + 5, 0.9);
+  const w = 112,
+    x = VW - 163 - w;
+  tdBtn(x, y, w, h, `Fala ${TD.wave + 1} · +${tdWezwijZl()}¤`, tdWezwij, { primary: 1, ico: "play", fs: 12, pole: 5 });
 }

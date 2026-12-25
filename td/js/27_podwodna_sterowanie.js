@@ -105,10 +105,10 @@ function tdOpen(kind, x, y, ref, quiet) {
         zamk: odkZamk(id), // dojdzie po którejś fali (24i)
         x: m.kolo.poz[id][0],
         y: m.kolo.poz[id][1],
-        cost: String(tdCena(id)),
+        cost: tdCena(id) + "¤",
         okf: () => TD.coins >= tdCena(id),
         act: 1,
-        btn: "Zbuduj · " + (tdCena(id) || "za darmo"),
+        btn: "Zbuduj · " + (tdCena(id) ? tdCena(id) + "¤" : "za darmo"),
         info: { t: /(owa|żana)$/.test(t.n) ? t.n + " wieża" : t.n, k: id, lv: 0 },
         fn: () => ((TD_LASTK = id), tdBuild(x, y, id)),
       };
@@ -132,10 +132,10 @@ function tdOpen(kind, x, y, ref, quiet) {
         ico: ways.length > 1 ? t.wayI[i] : "⬆",
         x: pos[slot][0],
         y: pos[slot++][1],
-        cost: up[0] + (up[1] ? "+" + up[1] + "◆" : ""),
+        cost: up[0] + "¤" + (up[1] ? "+" + up[1] + "◆" : ""),
         okf: () => TD.coins >= up[0] && TD.en >= up[1],
         act: 1,
-        btn: "Ulepsz · " + up[0] + (up[1] ? " +" + up[1] + "◆" : ""),
+        btn: "Ulepsz · " + up[0] + "¤" + (up[1] ? " + " + up[1] + "◆" : ""),
         info: { t: ways.length > 1 ? "Poziom 4: " + t.way[i] : `Ulepsz: ${t.n}`, k: w.k, lv: w.lv + 1 + i, up: 1 },
         fn: () => tdUpgrade(w, i),
       });
@@ -145,10 +145,10 @@ function tdOpen(kind, x, y, ref, quiet) {
         ico: "⬆",
         x: pos[slot][0],
         y: pos[slot++][1],
-        cost: rk[0] + "+" + rk[1] + "◆",
+        cost: rk[0] + "¤+" + rk[1] + "◆",
         okf: () => TD.coins >= rk[0] && TD.en >= rk[1],
         act: 1,
-        btn: `Ulepsz · ${rk[0]} +${rk[1]}◆`,
+        btn: `Ulepsz · ${rk[0]}¤ + ${rk[1]}◆`,
         info: { t: `Ulepsz: ${t.n}`, k: w.k, lv: w.lv, rk: (w.rk || 0) + 1, up: 1 },
         fn: () => tdRkBuy(w),
       });
@@ -184,9 +184,9 @@ function tdOpen(kind, x, y, ref, quiet) {
       ico: "mon",
       x: p[0],
       y: p[1],
-      cost: "+" + back,
+      cost: "+" + back + "¤",
       act: 1,
-      btn: "Sprzedaj · " + back,
+      btn: "Sprzedaj · " + back + "¤",
       info: {
         t: "Sprzedaj wieżę",
         x:
@@ -201,14 +201,14 @@ function tdOpen(kind, x, y, ref, quiet) {
       swap: [
         "Kup diamenty za monety",
         `Kup 1◆ za ${tdSwapCost()} monet. Każda kolejna wymiana w tej grze kosztuje o ${TD_SWAP_UP} więcej.` + (TD.en >= TD_EN_MAX ? ` Masz już komplet (${TD_EN_MAX}◆).` : ""),
-        `Kup 1◆ · ${tdSwapCost()}`,
+        `Kup 1◆ za ${tdSwapCost()}¤`,
         () => TD.coins >= tdSwapCost() && TD.en < TD_EN_MAX,
         tdSwapEn,
       ],
       chm: [
         "Gęsta chmura",
         "Spowalnia stwory na drodze, ale zasłania krąg. Gdy ją rozwiejesz, postawisz tu wieżę, a chmura zniknie też z drogi.",
-        `Rozwiej za ${TD_CHM} monet`,
+        `Rozwiej · ${TD_CHM}¤`,
         () => TD.coins >= TD_CHM,
         tdChmGo,
       ],

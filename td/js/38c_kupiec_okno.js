@@ -87,7 +87,7 @@ function kupKartaRys(id, x, y, w, h) {
     c = kupCena(id),
     stac = TD.coins >= c,
     ph = 82;
-  uiSlab(x, y, w, h, 16, { th: 4, line: 0 });
+  uiSlab(x, y, w, h, 16);
   ctx.save();
   ctx.fillStyle = t.cl;
   rr(x + 6, y + 6, w - 12, ph, 12);
@@ -105,11 +105,11 @@ function kupKartaRys(id, x, y, w, h) {
   const kup = (s, by, fn) => {
     tdBtn(x + 10, by, w - 20, 27, s, stac ? fn : () => tdSfx("nope"), stac ? { primary: 1, fs: 12.5 } : { off: 1, fs: 12.5 });
   };
-  if (id !== "drog") return kup(`Kup · ${c} monet`, y + h - 34, () => kupKlik(id));
+  if (id !== "drog") return kup(`Kup · ${c}¤`, y + h - 34, () => kupKlik(id));
   TD.kup.zz.forEach((z, i) => {
     const by = y + h - 88 + 41 * i;
     // odstęp z przodu: miejsce na znaczek żywiołu
-    kup(`\u2003${ZY[z].N} · ${c}`, by, () => kupKlik(id, z));
+    kup(`\u2003${ZY[z].N} · ${c}¤`, by, () => kupKlik(id, z));
     zyIko(z, x + 25, by + 13.5, 7);
     tdDataText(kupIle(z), x + w / 2, by + 38, TDF(700, 9), TDUI.sub, "center", w - 12);
   });
@@ -202,7 +202,7 @@ function kupPasek() {
   if (!TD.inf || (TD.mode !== "build" && TD.mode !== "wave")) return;
   const R = UI_RZAD;
   if (kupWizyta() && !kupKupione()) {
-    tdBtn(R.x, R.y, 84, 28, "Kupiec", () => (tdCamTo(...kupMiejsce()), kupOtworz()), { on: 1, fs: 12, ico: "kram" });
+    tdBtn(R.x, R.y, 84, 25, "Kupiec", () => (tdCamTo(...kupMiejsce()), kupOtworz()), { on: 1, fs: 11.5, ico: "kram", pole: 3 });
     R.x += 90;
   }
   const l = [
