@@ -130,7 +130,7 @@ function oblTraf(x, y) {
   if (cele.length && kar("serce") && !TD.serF) {
     // karta „Miękki obłok” (34b): raz na falę
     TD.serF = 1;
-    if (TD.lives < TD.L.lives) (TD.lives += 1), tdText(x, y - 34, "+1 życie", "#FFC2D6");
+    if (TD.lives < TD.L.lives) ((TD.lives += 1), tdText(x, y - 34, "+1 życie", "#FFC2D6"));
   }
   for (const e of cele) {
     const boss = TD_EN[e.t].boss;
@@ -206,7 +206,12 @@ function oblRysNad() {
       ctx.lineCap = "round";
       ctx.strokeStyle = "rgba(255,255,255,.75)";
       ctx.lineWidth = 3;
-      for (const [dx, l] of [[-30, 46], [-11, 70], [11, 60], [30, 42]]) {
+      for (const [dx, l] of [
+        [-30, 46],
+        [-11, 70],
+        [11, 60],
+        [30, 42],
+      ]) {
         ctx.beginPath();
         ctx.moveTo(s.x + dx, s.y - h - 34);
         ctx.lineTo(s.x + dx, s.y - h - 34 - l * p);
@@ -230,7 +235,10 @@ SKY_RING.obl = (g, p) => {
   }
   ctx.fillStyle = `rgba(226,214,255,${0.4 * a})`;
   circ(g.x, g.y, g.r * o);
-  for (const [k, w, c] of [[1, 7, "255,255,255"], [0.72, 4, "255,226,122"]]) {
+  for (const [k, w, c] of [
+    [1, 7, "255,255,255"],
+    [0.72, 4, "255,226,122"],
+  ]) {
     ctx.strokeStyle = `rgba(${c},${a})`;
     ctx.lineWidth = w * a + 0.5;
     ctx.beginPath();
@@ -317,7 +325,7 @@ function oblBtn(x, y, w, h) {
   if (cel) uiIco("close", cx, cy, 1, TDUI.warn);
   else {
     skyEnPuff(cx, cy + 1, 13, g ? "#FFFFFF" : "#CDBFEC", g ? "#CFC0F4" : "#B7A6DF");
-    if (g) (ctx.fillStyle = "#FFD95E"), tdStar(cx, cy, 5);
+    if (g) ((ctx.fillStyle = "#FFD95E"), tdStar(cx, cy, 5));
   }
   const napis = (a, b, c1, c2) => uiDwa(a, b, x, y, w, c1, c2);
   if (cel) napis("Anuluj", "obłok", TDUI.warn, TDUI.sub);

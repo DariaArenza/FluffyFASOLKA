@@ -1,6 +1,6 @@
 # Little Bean Defense – wieże, ulepszenia, karty i obłok
 
-Stan na lbd-0.9.91. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Liczby każdej wieży są w `td/js/24c_niebo_wieze.js` i `24e_niebo_laczenie.js`; tutaj zasady, wygląd i decyzje.
+Stan na lbd-0.9.92. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Liczby każdej wieży są w `td/js/24c_niebo_wieze.js` i `24e_niebo_laczenie.js`; tutaj zasady, wygląd i decyzje.
 
 ## Pięć wież
 | Wieża | Rola | Wygląd (zaakceptowany) | Poziom 4: jedna z dwóch dróg |

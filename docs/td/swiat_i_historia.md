@@ -1,6 +1,6 @@
 # Little Bean Defense – świat, krainy i historia
 
-Stan na lbd-0.9.91. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Szczegóły map: `mapy.md`. Świat → kraina (biom) → 5 map. Każda kraina: jeden temat, jedna rodzina kolorów, jedna zasada wracająca na wszystkich mapach.
+Stan na lbd-0.9.92. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Szczegóły map: `mapy.md`. Świat → kraina (biom) → 5 map. Każda kraina: jeden temat, jedna rodzina kolorów, jedna zasada wracająca na wszystkich mapach.
 
 ## Krainy (zatwierdzone 24.12.2026)
 | | Kraina | Zasada na drodze | Ramka dookoła mapy |

@@ -15,7 +15,8 @@ function tdTower(w) {
   if (master) skyMasterGlow(x, y, w.lv === 4);
   SKY_TW[w.k](x, y, lv, w.anim, charge, w);
   // kropki poziomu; mistrz (4. poziom) ma złotą koronkę
-  if (master) skyCrown(x, y, w.lv === 4, w), w.rk && skyRanga(x, y, w.rk); // rk – poziomy 5–7 (33)
+  if (master)
+    (skyCrown(x, y, w.lv === 4, w), w.rk && skyRanga(x, y, w.rk)); // rk – poziomy 5–7 (33)
   else {
     ctx.fillStyle = "#FFE79A";
     for (let i = 0; i < lv; i++) circ(x - 3 * (lv - 1) + 6 * i, y + 5, 1.8);
@@ -72,7 +73,8 @@ function tdStar(x, y, r) {
 const TD_TOP_EN = { lat: 1.15, chm: 1.15, kpt: 1.38, por: 1.15, duch: 1.15, boss: 1.15, bal: 1.2, par: 1.2, zaj: 1.25, sli: 1.2, isk: 1.25, pus: 1.15, kro: 1.15, kot: 1.15 };
 const tdEnK = (t) => (skyIsTop() ? TD_TOP_EN[t] : 1);
 function tdEnemyMap(e) {
-  const k = tdEnK(e.t) * (e.sm || 1), y = e.y + tdLift(e.t);
+  const k = tdEnK(e.t) * (e.sm || 1),
+    y = e.y + tdLift(e.t);
   ctx.save();
   ctx.translate(e.x, y);
   ctx.scale(k, k);
@@ -113,7 +115,7 @@ function tdEnemy(e) {
     circ(x, y, r);
   }
   // pasek zdrowia: zwykły stwór pokazuje go tylko chwilę po trafieniu (w stadzie paski się zlewały), boss – cały czas
-  if (e.hp !== e.hpS) (e.hpS = e.hp), (e.hpT = T);
+  if (e.hp !== e.hpS) ((e.hpS = e.hp), (e.hpT = T));
   const boss = !!def.boss,
     vis = boss ? 1 : Math.min(1, (TD_HPBAR - (T - e.hpT)) / 0.4);
   if (e.hp < e.max && vis > 0) {

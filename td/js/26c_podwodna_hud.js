@@ -8,7 +8,8 @@ function tdDrawRange() {
       k = m.kind === "tower" ? m.ref.k : opt && TD_TOWERS[opt.id] ? opt.id : null; // wieża, której koło widać
     // wieża: zasięg na bieżącym poziomie (przy wybranym ulepszeniu – na następnym)
     if (m.kind === "tower") range = (opt && opt.id === "up" ? tdLvV(k, "rng", opt.info.lv, opt.info.rk) : tdStat(m.ref, "rng")) * (m.ref.bR || 1) || 0;
-    else if (k) range = TD_TOWERS[k].rng[0] * (TD_TOWERS[k].aura ? 1 : 1 + Math.max(0, ...TD.towers.map((s) => (TD_TOWERS[s.k].reach && tdAuraIn(s.k, s.x, s.y, tdStat(s, "rng"), m) ? tdStat(s, "reach") : 0))));
+    else if (k)
+      range = TD_TOWERS[k].rng[0] * (TD_TOWERS[k].aura ? 1 : 1 + Math.max(0, ...TD.towers.map((s) => (TD_TOWERS[s.k].reach && tdAuraIn(s.k, s.x, s.y, tdStat(s, "rng"), m) ? tdStat(s, "reach") : 0))));
     if (range >= TD_ALL) {
       // cała mapa: lekka mgiełka na całym widoku i świecące kręgi pod wieżami, którym altana pomaga
       const V = tdView();
@@ -254,16 +255,26 @@ function tdWrap(text, maxW) {
 function tdOffMarks(f) {
   if (TD.mode !== "wave") return void (TD.mark = null);
   // na szerokim ekranie strzałki z góry i z dołu stoją przy samej krawędzi, w przerwach między tabliczkami paska
-  const sz = VW > 600, pas = sz && !TD.enemies.some((e) => TD_EN[e.t].boss && e.hp > 0), // u góry pośrodku bywa pasek bossa
-    x0 = 20, x1 = VW - 20, y0 = pas ? 20 : 66, y1 = sz ? VH - 24 : VH - 68, cx = VW / 2, cy = VH / 2,
+  const sz = VW > 600,
+    pas = sz && !TD.enemies.some((e) => TD_EN[e.t].boss && e.hp > 0), // u góry pośrodku bywa pasek bossa
+    x0 = 20,
+    x1 = VW - 20,
+    y0 = pas ? 20 : 66,
+    y1 = sz ? VH - 24 : VH - 68,
+    cx = VW / 2,
+    cy = VH / 2,
     G = [null, null, null, null], // prawo, dół, lewo, góra
     M = TD.mark || (TD.mark = []);
   for (const e of TD.enemies) {
     if (!(e.hp > 0) || e.x == null) continue;
-    const sx = e.x * f.sc + f.mx, sy = (e.y - 8) * f.sc + f.my;
+    const sx = e.x * f.sc + f.mx,
+      sy = (e.y - 8) * f.sc + f.my;
     if (sx > -6 && sx < VW + 6 && sy > 30 && sy < VH - 44) continue;
-    const dx = sx - cx, dy = sy - cy, bok = Math.abs(dx) / (x1 - cx) > Math.abs(dy) / (y1 - cy),
-      i = bok ? (dx > 0 ? 0 : 2) : dy > 0 ? 1 : 3, g = G[i] || (G[i] = { n: 0, s: 0, boss: 0 });
+    const dx = sx - cx,
+      dy = sy - cy,
+      bok = Math.abs(dx) / (x1 - cx) > Math.abs(dy) / (y1 - cy),
+      i = bok ? (dx > 0 ? 0 : 2) : dy > 0 ? 1 : 3,
+      g = G[i] || (G[i] = { n: 0, s: 0, boss: 0 });
     g.n++;
     g.s += bok ? sy : sx;
     if (TD_EN[e.t].boss) g.boss = 1;
@@ -274,10 +285,15 @@ function tdOffMarks(f) {
       [lo, hi] = bok ? [92, VH - 92] : !sz ? [x0 + 40, x1 - 40] : i === 1 ? [180, VW - 250] : [270, VW - 125],
       c = Math.max(lo, Math.min(hi, g.s / g.n)),
       p = (M[i] = M[i] === undefined ? c : M[i] + (c - M[i]) * 0.08),
-      x = i === 0 ? x1 : i === 2 ? x0 : p, y = i === 1 ? y1 : i === 3 ? y0 : p;
+      x = i === 0 ? x1 : i === 2 ? x0 : p,
+      y = i === 1 ? y1 : i === 3 ? y0 : p;
     ctx.save();
     ctx.translate(x, y);
-    for (const [col, d] of [["rgba(50,40,100,.25)", 2], ["#FFFFFF", 0], [g.boss ? "#D94F86" : TDUI.violet, 0]]) {
+    for (const [col, d] of [
+      ["rgba(50,40,100,.25)", 2],
+      ["#FFFFFF", 0],
+      [g.boss ? "#D94F86" : TDUI.violet, 0],
+    ]) {
       const r = col === "#FFFFFF" ? 14 : 12;
       ctx.fillStyle = col;
       ctx.save();

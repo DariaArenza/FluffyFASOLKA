@@ -1,6 +1,6 @@
 # Little Bean Defense – balans
 
-Stan na lbd-0.9.91. **Opis stanu, nie historia:** nowy pomiar wpisz w miejsce starego.
+Stan na lbd-0.9.92. **Opis stanu, nie historia:** nowy pomiar wpisz w miejsce starego.
 
 ## Cel trudności
 Przeciętny gracz zwykle wygrywa 20 fal mieszaną obroną, początkujący nie zawsze. Jedna obrona nie może być jedyną dobrą. Gra ma stawiać opór: gdy przeciętny gracz przechodzi mapę bez straty życia, jest nudno (uwaga: „ładna gra, ale nudna, szybko się nudzi”).

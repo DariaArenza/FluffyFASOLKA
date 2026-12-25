@@ -56,7 +56,6 @@ function tdBG() {
   tdSkyBG(tdTf()); // niebo (28)
 }
 
-
 function tdChevron(x, y, ang, s, color) {
   ctx.save();
   ctx.translate(x, y);

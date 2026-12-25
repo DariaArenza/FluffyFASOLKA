@@ -54,7 +54,7 @@ function lbdAudioInit() {
     if (navigator.audioSession) navigator.audioSession.type = "playback";
   } catch (err) {}
   try {
-    AC = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: "playback" }) /* większy bufor – bez trzasków, gdy telefon ma dużo pracy */;
+    AC = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: "playback" }); /* większy bufor – bez trzasków, gdy telefon ma dużo pracy */
     lbdAudioGraph();
   } catch (err) {
     AC = null;
@@ -116,8 +116,11 @@ function lbdAudioGraph() {
     return g;
   };
   sfxBus = bus(sfxOff ? 0 : lbdGain("sfx"), 0.12, rev);
-  musBus = bus(0, // głośność podnosi łagodnie musFadeIn (29b)
-    0.2, echo);
+  musBus = bus(
+    0, // głośność podnosi łagodnie musFadeIn (29b)
+    0.2,
+    echo,
+  );
 }
 // Pierwsze dotknięcie włącza dźwięk; po powrocie do karty wznawia go (gdy obie rzeczy wyłączone – nic nie uruchamia)
 function lbdAudioWake() {
@@ -206,17 +209,23 @@ function noteAt(f, t, d, v, type, f2, bus, atk) {
 function noiseHit(t, d, f, v, bus, f2, atk) {
   if (!AC || v < 0.0002) return;
   const buf = lbdBuf(["z", d, f, f2 || 0, atk || 0].join(), d, (x, sr) => {
-    let b0, a1, a2, x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+    let b0,
+      a1,
+      a2,
+      x1 = 0,
+      x2 = 0,
+      y1 = 0,
+      y2 = 0;
     for (let i = 0; i < x.length; i++) {
       if (i % 32 === 0) {
         const w = (6.283185307 * (f2 ? f * Math.pow(f2 / f, i / x.length) : f)) / sr,
           al = Math.sin(w) / 2,
           a0 = 1 + al;
-        (b0 = al / a0), (a1 = (-2 * Math.cos(w)) / a0), (a2 = (1 - al) / a0);
+        ((b0 = al / a0), (a1 = (-2 * Math.cos(w)) / a0), (a2 = (1 - al) / a0));
       }
       const r = 2 * Math.random() - 1,
         y = b0 * (r - x2) - a1 * y1 - a2 * y2;
-      (x2 = x1), (x1 = r), (y2 = y1), (y1 = y);
+      ((x2 = x1), (x1 = r), (y2 = y1), (y1 = y));
       x[i] = y;
     }
     lbdEnv(x, sr, atk || 0.004);
@@ -344,7 +353,12 @@ const SFX = {
   nope: (n) => (n(262, 0.12, 0.045, "triangle", 233), n(208, 0.18, 0.045, "triangle", 185, 0.1)),
   // --- przebieg gry ---
   // obłok myszki: spada z „wsss”, po 0,3 s miękko uderza, potem dzwoneczki
-  power: (n, z) => (z(0.32, 2200, 0.05, 600, 0, 0.1), n(150, 0.35, 0.11, "sine", 62, 0.3), z(0.45, 900, 0.07, 260, 0.3), [784, 988, 1175, 1568].forEach((f, i) => n(f, 0.4, 0.028, "sine", 0, 0.36 + 0.06 * i))),
+  power: (n, z) => (
+    z(0.32, 2200, 0.05, 600, 0, 0.1),
+    n(150, 0.35, 0.11, "sine", 62, 0.3),
+    z(0.45, 900, 0.07, 260, 0.3),
+    [784, 988, 1175, 1568].forEach((f, i) => n(f, 0.4, 0.028, "sine", 0, 0.36 + 0.06 * i))
+  ),
   start: (n) => [392, 523, 659].forEach((f, i) => n(f, 0.5, 0.04, "triangle", 0, 0.09 * i)),
   // początek fali: róg z daleka
   wave: (n) => (n(294, 0.5, 0.055, "triangle", 0, 0, 0.05), n(440, 0.8, 0.05, "triangle", 0, 0.24, 0.05)),

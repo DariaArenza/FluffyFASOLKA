@@ -1,6 +1,6 @@
 # Little Bean Defense – stwory i bossowie
 
-Stan na lbd-0.9.91. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Dane w `TD_EN` (24) i `TD_MROK` / `TD_NOWE` (33). Uwaga: `34_tempo.js` przy starcie gry przelicza szybkość i zdrowie, więc liczby w 24 i 33 są sprzed przeliczenia; niżej podane są te, które działają w grze (bez mnożnika fali i mapy).
+Stan na lbd-0.9.92. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Dane w `TD_EN` (24) i `TD_MROK` / `TD_NOWE` (33). Uwaga: `34_tempo.js` przy starcie gry przelicza szybkość i zdrowie, więc liczby w 24 i 33 są sprzed przeliczenia; niżej podane są te, które działają w grze (bez mnożnika fali i mapy).
 
 ## Zwykłe stwory
 | Stwór | Zdrowie | Szybkość | Życia | Co robi | Wygląd |
@@ -58,5 +58,5 @@ Fale specjalne co 5 (`themes`): Stado latawców, Kryształowa, Porywisty wiatr, 
 - **Meteorowy żuk:** gładkie pokrywy, rozwidlony róg, sześć nóżek; po pęknięciu pancerza otwiera pokrywy i wystawia skrzydełka („idea otwartych skrzydeł jest fajna”). Odrzucone: głaz na grzbiecie, okrągłe kratery („krosty”), gwiazdki z paskiem („dziwne”), pomarańczowy odwłok.
 
 ## Nowy stwór – co dopisać
-`TD_EN` + `TD_EORD` (24) albo 33; rysunek `SKY_EN`; znikanie `SKY_POP` / `POP_MAX`; `WE_KUB` (kubraczek na Wełnianej Dolinie); `TD_TOP_EN`; dźwięk `x_…`; opis `TD_FOE_TXT` i rada `TD_FOE_RADA` (29c); pole `extra` lub `first` mapy.
+`TD_EN` + `TD_EORD` (24) albo 33; rysunek `SKY_EN`; znikanie `SKY_POP` / `POP_MAX`; `WE_KUB` (30g, kubraczek na Wełnianej Dolinie; mroczny bierze go ze zwykłej wersji); `TD_TOP_EN`; dźwięk `x_…`; opis `TD_FOE_TXT` i rada `TD_FOE_RADA` (29c); pole `extra` lub `first` mapy.
 Pułapka: stwór, który wraca po pokonaniu, musi przejąć licznik cofania (`kbSum`), inaczej fala może się nigdy nie skończyć.

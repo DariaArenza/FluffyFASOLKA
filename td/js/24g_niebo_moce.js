@@ -20,12 +20,16 @@ const TD_MOCE = {
   kry: {
     2: mocKryt(4, 2.5),
     3: ["ryk", 0.5, "Rykoszet", "Kryształ odbija się od trafionego stwora w następnego, za połowę obrażeń"],
-    5: mocDob(), 6: mocLam(), 7: mocObie(),
+    5: mocDob(),
+    6: mocLam(),
+    7: mocObie(),
   },
   grom: {
     2: mocZnak(0.1),
     3: ["por", [4, 0.5], "Porażenie", "Co 4. piorun zatrzymuje pierwszego trafionego stwora na 0,5 s"],
-    5: mocWyb(), 6: mocLam(), 7: mocObie(),
+    5: mocWyb(),
+    6: mocLam(),
+    7: mocObie(),
   },
   wia: {
     2: ["cis", 1, "Pod wiatr", "W zasięgu nic nie przyspiesza stworów: ani wiatr na drodze, ani Porywacz"],
@@ -44,7 +48,9 @@ const TD_MOCE = {
   pod: {
     2: mocZdz(),
     3: ["przel", 0.6, "Przelot", "Cofany stwór rani wszystkich, przez których przelatuje"],
-    5: mocDob(), 6: mocChl(0.6), 7: mocObie(),
+    5: mocDob(),
+    6: mocChl(0.6),
+    7: mocObie(),
   },
   // połączone wieże
   bur: { 2: mocKryt(4, 2), 3: mocZnak(0.12), 5: mocDob(), 6: mocZdz(), 7: mocWyb() },
@@ -118,7 +124,7 @@ const tdKrytTeraz = (w) => {
   const c = tdMoc(w, "kryt");
   return c && (w.strz || 0) % c[0] === c[0] - 1 ? c[1] : 1;
 };
-// Przed trafieniem (tdHit, 25): zwraca, czy cios przebija pancerz
+// Przed trafieniem (tdHit, 25c): zwraca, czy cios przebija pancerz
 function tdMocPrzed(e, src) {
   if (TD_WTOR || !src) return false;
   const lam = tdMoc(src, "lam");
@@ -133,7 +139,7 @@ function tdMocPo(e, src) {
     db = tdMoc(src, "dob");
   if (zn) tdZnak(e, zn[0], zn[1]);
   if (ch) tdSlow(e, ch[0], ch[1]);
-  if (db && !TD_EN[e.t].boss && e.hp < db * e.max) (e.hp = 0), tdFx(e.x, e.y, "#FFE79A", 6);
+  if (db && !TD_EN[e.t].boss && e.hp < db * e.max) ((e.hp = 0), tdFx(e.x, e.y, "#FFE79A", 6));
 }
 // Pokonany stwór wybucha
 const TD_WYB_R = 40;
@@ -147,7 +153,9 @@ function tdMocPop(e, src) {
 function tdMocRyk(s, e) {
   const r = !s.ryk && s.src && tdMoc(s.src, "ryk");
   if (!r) return;
-  const o = tdNear(e.x, e.y, 80).filter((q) => q !== e).sort((a, b) => Math.hypot(a.x - e.x, a.y - e.y) - Math.hypot(b.x - e.x, b.y - e.y))[0];
+  const o = tdNear(e.x, e.y, 80)
+    .filter((q) => q !== e)
+    .sort((a, b) => Math.hypot(a.x - e.x, a.y - e.y) - Math.hypot(b.x - e.x, b.y - e.y))[0];
   if (o) tdShot({ k: "kr", ryk: 1, x: e.x, y: e.y, tgt: o, src: s.src, sp: 300, dmg: r * s.dmg, pc: s.pc });
 }
 // Wiatraczek (woła tdSkyFire co 0,25 s dla stworów w zasięgu)

@@ -1,7 +1,7 @@
 // 28c_niebo_droga.js — Little Bean Defense, Podniebne Królestwo: warstwa stała mapy nieba (tdSkyStatic – woła ją tdDrawStatic w 26a
 // zamiast podwodnej): morze chmur, wyspy (28b), skalne kolumny pod schodami, droga z kremowych płyt z zaokrąglonymi rogami,
 // mostki tam, gdzie zawijas przecina drogę (późniejsza część trasy idzie górą), białe strzałki „>>>”, kręgi pod wieże.
-// Wodospad, wiatr, chmura, portal i baza – 28d.
+// Wodospad, wiatr, chmura – 28d, portal i baza – 28n.
 
 // Trasa zagęszczona co ~3 px: x, y, przebyta droga d, rodzaj k, kierunek ang, br – mostek
 // Mapa ze zwrotnicą: najpierw cała trasa A, potem z trasy B tylko kawałek między rozwidleniem a złączeniem (cut – początek nowego kawałka)
@@ -28,7 +28,9 @@ function skyRoadOf(P) {
     d += len;
   }
   // mostek: miejsce, gdzie trasa wraca nad swój wcześniejszy kawałek
-  for (const a of S) for (const b of S) if (b.d < a.d - 80 && Math.abs(a.x - b.x) < 25 && Math.hypot(a.x - b.x, a.y - b.y) < 25) {
+  for (const a of S)
+    for (const b of S)
+      if (b.d < a.d - 80 && Math.abs(a.x - b.x) < 25 && Math.hypot(a.x - b.x, a.y - b.y) < 25) {
         a.br = 1;
         break;
       }
@@ -82,7 +84,10 @@ function skySlabs(run, cap) {
     hash = (t, k) => ((t * 2654435761 + k * 40503) % 997) / 997;
   // odcienie płyt: każdy pas osobno, płyty 18 px, prawy pas przesunięty o pół płyty
   for (const part of plain)
-    for (const [lane, sh] of [[-1, 0], [1, 9]]) {
+    for (const [lane, sh] of [
+      [-1, 0],
+      [1, 9],
+    ]) {
       const half = skyOffRun(part, lane * 5.4);
       let tile = null;
       const flush = () => tile && tile.length > 1 && skyStroke(tile, 10, tile.col, 0, "butt");
@@ -111,7 +116,10 @@ function skySlabs(run, cap) {
     if (s.k === "s" || skyCobOn(s)) continue;
     const c = Math.cos(s.ang + Math.PI / 2),
       n = Math.sin(s.ang + Math.PI / 2);
-    for (const [lane, sh] of [[-1, 0], [1, 9]]) {
+    for (const [lane, sh] of [
+      [-1, 0],
+      [1, 9],
+    ]) {
       const dd = (Math.round(s.d) + sh) % 18;
       if (dd > 2) continue;
       const t = Math.round((s.d + sh) / 18),
@@ -146,7 +154,10 @@ function skySlabs(run, cap) {
       n = Math.sin(part[0].ang + Math.PI / 2);
     for (const s of part) {
       if (Math.round(s.d) % 8 > 2) continue;
-      for (const [dy, col, w] of [[1.6, SKY.roadE, 2.6], [-0.8, SKY.roadL, 1.4]]) {
+      for (const [dy, col, w] of [
+        [1.6, SKY.roadE, 2.6],
+        [-0.8, SKY.roadL, 1.4],
+      ]) {
         ctx.strokeStyle = col;
         ctx.lineWidth = w;
         ctx.beginPath();
@@ -271,7 +282,7 @@ function tdSkyStatic(f) {
     skyRail(run, -1);
     skyRail(run, 1);
   }
-  for (const run of gaps) skyRail(run, -1), skyRail(run, 1);
+  for (const run of gaps) (skyRail(run, -1), skyRail(run, 1));
   skyFallStatic(); // wodospad na wierzchu drogi – przykrywa końce płyt (28d)
   skyCloudBack(true); // kłęby chmury na przednim brzegu drogi (28d)
   for (const p of tdPads()) tdSkyPad(p.x, p.y);

@@ -9,7 +9,9 @@ const weOddech = (t, f, spi) => 0.5 + 0.5 * Math.sin((spi ? 1.15 : 1.7) * t + f)
 // mrugnięcie: krótko, co kilka sekund
 const weMruga = (t, f) => t > 0 && (t + f * 1.9) % (4.2 + (f % 3) * 0.7) < 0.14;
 function weOwcaRuch(t, w, it, i) {
-  const o = WE_OWCE[it[0]], b = weOddech(t, i, o.spi), [hx, hy] = weGlowaXY(o);
+  const o = WE_OWCE[it[0]],
+    b = weOddech(t, i, o.spi),
+    [hx, hy] = weGlowaXY(o);
   weCien(4, 25);
   if (o.lustro) ctx.scale(-1, 1);
   ctx.save();
@@ -24,7 +26,9 @@ function weOwcaRuch(t, w, it, i) {
   ctx.restore();
 }
 Object.keys(WE_OWCE).forEach((k) => (TP_RUCH[k] = weOwcaRuch));
-const weObrazek = (box) => (t, w, it, i) => { if (it[6]) dmSprite("we" + it[0] + i, it[3], box, () => SKY_DECO[it[0]](it[4] || 0)); };
+const weObrazek = (box) => (t, w, it, i) => {
+  if (it[6]) dmSprite("we" + it[0] + i, it[3], box, () => SKY_DECO[it[0]](it[4] || 0));
+};
 Object.assign(TP_RUCH, {
   // wielka owca: tułów oddycha, łączka z tulipanami unosi się z nim i kołysze na wietrze, głowa leży na nóżkach
   owca: (t, w, it, i) => {
@@ -41,7 +45,8 @@ Object.assign(TP_RUCH, {
     dmSprite("weOg", it[3], [-106, -72, 96, 18], weOlbrzymGlowa);
   },
   owPas: (t, w, it, i) => {
-    const b = weOddech(t, i, 0), gryzie = t > 0 && t % 7 > 4.6 ? Math.abs(Math.sin(5 * t)) : 0; // skubie, potem chwilę odpoczywa
+    const b = weOddech(t, i, 0),
+      gryzie = t > 0 && t % 7 > 4.6 ? Math.abs(Math.sin(5 * t)) : 0; // skubie, potem chwilę odpoczywa
     weCien(2, 27);
     ctx.save();
     ctx.scale(1, 1 + 0.024 * b);
@@ -52,16 +57,31 @@ Object.assign(TP_RUCH, {
     ctx.rotate(-0.32 + 0.05 * gryzie);
     dmSprite("wePg", it[3], [-22, -24, 22, 16], wePasieGlowa);
     ctx.restore();
-    for (const [x, h] of [[-37, 8], [-34, 6], [-6, 6]]) ozLinia("#7466C2", 1.8, () => { ctx.moveTo(x, 3); ctx.quadraticCurveTo(x, -h * 0.5, x - 2, 3 - h); });
+    for (const [x, h] of [
+      [-37, 8],
+      [-34, 6],
+      [-6, 6],
+    ])
+      ozLinia("#7466C2", 1.8, () => {
+        ctx.moveTo(x, 3);
+        ctx.quadraticCurveTo(x, -h * 0.5, x - 2, 3 - h);
+      });
   },
   // oczko: rozchodzące się kręgi i migające błyski, owce stoją obok (osobne ozdoby)
   oczko: (t) => {
     for (let k = 0; k < 2; k++) {
       const p = (0.16 * t + 0.35 + k / 2) % 1;
-      ctx.strokeStyle = `rgba(255,246,234,${0.95 * (1 - p)})`; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.ellipse(12, 3, 3 + 13 * p, 0.8 + 3.4 * p, 0, 0, 6.283); ctx.stroke();
+      ctx.strokeStyle = `rgba(255,246,234,${0.95 * (1 - p)})`;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.ellipse(12, 3, 3 + 13 * p, 0.8 + 3.4 * p, 0, 0, 6.283);
+      ctx.stroke();
     }
-    [[-12, 3.6, 1.6], [24, 1.4, 1.3], [-23, 0.6, 1.5]].forEach(([x, y, r], k) => {
+    [
+      [-12, 3.6, 1.6],
+      [24, 1.4, 1.3],
+      [-23, 0.6, 1.5],
+    ].forEach(([x, y, r], k) => {
       ctx.globalAlpha = 0.55 + 0.45 * Math.sin(1.6 * t + k * 2.1 + 1);
       weGwiazdka(x, y, r * 1.7, "#FFFFFF");
     });

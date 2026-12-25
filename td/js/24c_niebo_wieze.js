@@ -165,9 +165,20 @@ function tdSkyFire(w) {
     dmg = tdStat(w, "dmg"); // premię altany (bD) dolicza tdHit
   w.aim = Math.atan2(target.y - ty, target.x - tx);
   w.anim = 1;
-  if (TD_MIX_FIRE[w.k]) return TD_MIX_FIRE[w.k](w, target, tx, ty, cand.map((c) => c[1])), true; // połączona wieża (24e)
+  if (TD_MIX_FIRE[w.k])
+    return (
+      TD_MIX_FIRE[w.k](
+        w,
+        target,
+        tx,
+        ty,
+        cand.map((c) => c[1]),
+      ),
+      true
+    ); // połączona wieża (24e)
   if (w.k === "kry") {
-    for (const [, o] of cand.slice(0, tdStat(w, "multi") || 1)) tdShot({ k: "kr", big: w.krM > 1, x: tx, y: ty - 6, tgt: o, src: w, sp: 320, dmg: dmg * (TD_EN[o.t].boss ? TD_KRY_BOSS : 1), pc: !!tdStat(w, "pierce") });
+    for (const [, o] of cand.slice(0, tdStat(w, "multi") || 1))
+      tdShot({ k: "kr", big: w.krM > 1, x: tx, y: ty - 6, tgt: o, src: w, sp: 320, dmg: dmg * (TD_EN[o.t].boss ? TD_KRY_BOSS : 1), pc: !!tdStat(w, "pierce") });
     tdSfx("kr");
   } else if (w.k === "grom") {
     // Piorun: przeskakuje na najbliższego jeszcze nietrafionego stwora (do TD_GROM_HOP px)
@@ -180,7 +191,7 @@ function tdSkyFire(w) {
       for (const e of TD.enemies) {
         if (e.hp <= 0 || list.includes(e)) continue;
         const d = Math.hypot(e.x - cur.x, e.y - cur.y);
-        if (d < nd) (nd = d), (nx = e);
+        if (d < nd) ((nd = d), (nx = e));
       }
       if (!nx) break;
       list.push(nx);
@@ -191,7 +202,7 @@ function tdSkyFire(w) {
       d = dmg;
     for (const e of list) {
       TD.rings.push({ k: "beam", x: px, y: py, x2: e.x, y2: e.y, t: 0, max: 0.3, c: "grom" });
-      (px = e.x), (py = e.y);
+      ((px = e.x), (py = e.y));
       tdHit(e, d, false, false, w);
       d *= tdGromJump();
     }
@@ -210,8 +221,7 @@ function tdSkyFire(w) {
       if (tdHeavy(e) && tdStat(w, "heavy") && !TD_EN[e.t].boss) {
         if (tdStat(w, "heavy") < 0.5) tdSlow(e, tdStat(w, "hslow"), 1.5); // samo „Nikt za ciężki” (33d): cofa mniej, ale dalej spowalnia
         tdKnock(e, kb * tdStat(w, "heavy"), w);
-      }
-      else if (tdHeavy(e)) tdSlow(e, tdStat(w, "hslow"), 1.5);
+      } else if (tdHeavy(e)) tdSlow(e, tdStat(w, "hslow"), 1.5);
       else tdKnock(e, kb, w);
       if (pr && e.d < d0) for (const o of TD.enemies) if (o !== e && o.hp > 0 && o.route === e.route && o.d >= e.d && o.d < d0) tdWtor(o, pr * dmg, w);
     }

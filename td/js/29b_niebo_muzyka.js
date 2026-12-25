@@ -198,8 +198,7 @@ function musStep(ph, boss) {
   const up = S.n === 6 ? [0, 1, 2, 4, 2, 1] : [0, 1, 2, 3, 4, 3, 2, 1];
   musHarp(mF(b ? c.harp[[0, 2, 1, 2][i % 4]] : c.harp[up[i]]), t, 0.02 * m.harp * (i % 2 ? 0.75 : 1));
   // akompaniament: miękkie akordy na słabe części. Nuty RÓWNO razem – rozłożone co 12 ms brzmiały jak „prrrt”
-  if (S.n === 8 ? i === 2 || i === 6 : i === 2 || i === 5)
-    c.pad.slice(0, 3).forEach((p) => noteAt(mF(p + 12), t, 0.24, 0.015 * m.strum, "sine", 0, musBus, 0.018));
+  if (S.n === 8 ? i === 2 || i === 6 : i === 2 || i === 5) c.pad.slice(0, 3).forEach((p) => noteAt(mF(p + 12), t, 0.24, 0.015 * m.strum, "sine", 0, musBus, 0.018));
   // bas: miękki, pryma i kwinta na zmianę
   const bn = i === 0 ? c.bass : i === half ? c.bass + 7 : b && i % 2 === 0 ? c.bass + 12 : 0;
   if (bn) {

@@ -2,6 +2,8 @@
 
 Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td/font/`. Pliki ładują się po kolei z `td/index.html`; nowy plik dopisz tam, w `FILES` w `sw.js` i tutaj. Silnik jest kopią Podwodnej twierdzy – plików Fasolki nie zmieniaj. Zapis w kluczach `lbd_…`.
 
+**Porządek w kodzie:** jeden plik = jeden temat, najlepiej do ok. 500 linii. Zapis ujednolica Prettier: `npx prettier@3 --config td/.prettierrc.json --write "td/js/*.js"` (uruchom po większej zmianie). Nieużywane funkcje usuwaj, historia jest w gicie.
+
 ## Podstawa i start
 | Plik | Co zawiera |
 |---|---|
@@ -13,9 +15,11 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 ## Dane: mapy, wieże, stwory, fale
 | Plik | Co zawiera |
 |---|---|
-| `24_podwodna_dane.js` | dane cz. 1: barwy pyłu (TDC), energia ◆, wrogowie (stwory); wieże – 24c_niebo_wieze.js, mapy i fale – 24b_podwodna_mapy.js Wymiar bieżącej mapy: pole w/h w TD_LEVELS (nowe mapy 960×540, stare z Fasolki 360×640) – ustawia tdStart. |
+| `24_podwodna_dane.js` | dane cz. 1: barwy pyłu (TDC), energia ◆, wrogowie (stwory); wieże – 24c_niebo_wieze.js, mapy – 24b_podwodna_mapy.js, fale – 24h_niebo_fale.js Wymiar bieżącej mapy: pole w/h w TD_LEVELS (nowe mapy 960×540, stare z Fasolki 360×640) – ustawia tdStart. |
 | `24a_niebo_trasa.js` | budowa trasy z zaokrąglonymi rogami i zawijasami (pętlami). |
-| `24b_podwodna_mapy.js` | dane cz. 2: mapy (TD_LEVELS; stare podwodne mapy usunięte 6.12.2026 – są w historii gita), czapki-nagrody (TD_HATS), fale (tdWave, TD_THEMES, bossowie tdBossCount/tdCrowdBoss, premia tdWaveBonus) i zapis postępu TDS. Cz. 1 (paleta, wieże, wrogowie) – 24_podwodna_dane.js. |
+| `24b_podwodna_mapy.js` | lista map (TD_LEVELS) z ukrytą starą mapą 1, czapki-nagrody (TD_HATS); dane pozostałych map: 28v, 24d, 24f, 32 |
+| `24h_niebo_fale.js` | skład fal 1–20 (tdWave), fale specjalne (TD_THEMES), bossowie (tdBossCount, tdCrowdBoss), premia za falę (tdWaveBonus), generator losowy tdRng |
+| `24i_niebo_postep.js` | zapis postępu (TDS, tdSave), odblokowywanie map (tdUnlFix, tdLvOpen) |
 | `24c_niebo_wieze.js` | pięć wież lokacji (krok 5, 7.12.2026). |
 | `24d_niebo_mapa2.js` | mapa 2 „Ogród dmuchawców” (widok 3/4, mięta, zwrotnica): układ ozdób i brzegu (TP_M2), trasy, kręgi, fale. |
 | `24e_niebo_laczenie.js` | łączenie wież (24.12.2026, pomysł z Podwodnej twierdzy w Fasolce). Wieże z altany z „Dalekim wzrokiem”: `TD_FARMIX`, `tdMixRes`, pole `only4`. |
@@ -25,7 +29,8 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 ## Logika i sterowanie
 | Plik | Co zawiera |
 |---|---|
-| `25_podwodna_logika.js` | logika cz. 1: stan gry (TD), trasy, ruch wrogów, wieże i pociski, fale (tdSim). Dalej – 25b_podwodna_akcje.js TD.mode: "select" wybór mapy, "build" przerwa między falami, "wave" trwa fala, "win" / "lose" koniec. |
+| `25_podwodna_logika.js` | stan gry (TD, `TD.mode`), trasy i zwrotnica, start mapy (tdStart) i fali (tdStartWave), napisy i pył, wieże i pociski, przebieg klatki (tdSim) |
+| `25c_niebo_stwory_ruch.js` | logika stworów: tdSpawn, tdFoeChild, tdFoeNew, obrażenia tdHit, prędkość tdEnemySpeed, tdSlow, cofanie tdKnock, ruch i moce tdUpdEnemies / tdUpdMore, włóczka Kota (tdUpdWelna, tdUntie) |
 | `25b_podwodna_akcje.js` | logika cz. 2: koniec gry i nagrody (tdEnd), akcje gracza (budowa, ulepszanie, sprzedaż, wymiana monet na energię), aura altany (tdAuras; wspólne z rysowaniem koła: `tdRngY`, `tdAuraIn`) i główna aktualizacja updateTD. |
 | `27_podwodna_sterowanie.js` | dotyk i klawiatura (tdTap, tdKey), menu budowy i ulepszeń, opis w menu gry. Dźwięki – 29, muzyka – 29b. |
 
@@ -53,7 +58,8 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | `28_niebo_tlo.js` | paleta SKY, niebo z chmurami w tle (tdSkyBG – obraz tła z paralaksą, wołane z tdBG w 26 zamiast podwodnego tła) i morze chmur u dołu mapy. |
 | `28b_niebo_wyspy.js` | pływające wyspy (widok 3/4, flat-lay jak we wzorze) |
 | `28c_niebo_droga.js` | warstwa stała mapy nieba (tdSkyStatic – woła ją tdDrawStatic w 26a zamiast podwodnej): morze chmur, wyspy (28b), skalne kolumny pod schodami, droga z kremowych płyt z zaokrąglonymi rogami, mostki tam, gdzie zawijas przecina drogę (późniejsza część trasy idzie górą), białe strzałki „>>>”, kręgi pod wieże. |
-| `28d_niebo_obiekty.js` | wodospad (odcinek „b”), wiatr „>>>” („+”), gęsta chmura („-”), portal wejścia (tdSkyGate) i łuk z kryształem – baza (tdSkyBase). |
+| `28d_niebo_obiekty.js` | rzeczy na drodze: wodospad („b”), wiatr („+”), gęsta chmura („-”) |
+| `28n_niebo_brama_baza.js` | kremowy łuk (skyArch), portal wejścia (tdSkyGate), baza z kryształem (tdSkyBase) |
 | `28e_niebo_ozdoby.js` | ozdoby, część 1. Same rysunki; rozstawienie w scenach – pole sky.deco mapy. |
 | `28f_niebo_ozdoby_b.js` | ozdoby, część 2 (dalszy ciąg 28e): ruiny, altana, kryształy, balon oraz rozstawienie z pola sky.deco mapy. |
 | `28g_niebo_zycie.js` | mapa nieba: życie na mapie i czytelność (7.12.2026) |
@@ -82,7 +88,8 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 ## Kraina Wiatru – ekran wyboru map i ramka
 | Plik | Co zawiera |
 |---|---|
-| `31_kraina_rysunek.js` | rysunki krainy: taras (krLad), chmury (krChmura, krOblok, krZwiewna), Pałac Wiatrów, wieża burzowa, domek i pomost przystani, latawce, schody, ścieżka, włóczka. |
+| `31_kraina_rysunek.js` | rysunki krainy cz. 1: taras (krLad), chmury (krChmura, krOblok, krZwiewna), schody, ścieżka, włóczka |
+| `31e_kraina_budowle.js` | budowle ekranu krainy: pałac (krPalac), wieża burzowa (krWiezaB), latawce, domek, pomost |
 | `31b_kraina_wiatru.js` | układ krainy 1920×540: punkty map `KR_M` (nowa mapa: dopisz jej `lv`), obłoczki zamkniętych map (`ch`), tarasy i ozdoby. Dwie nieruchome warstwy: krTyl i krPrzod. |
 | `31c_kraina_ekran.js` | ekran (krRysuj, woła drawTD w 26c): warstwy z pamięci (krWarstwy), ruch (krRuch), punkty, karta mapy (krKarta), rozsuwanie obłoczków (`TDS.kr` – ile otwartych map gracz widział), dotyk i klawisze. Przycisk „Kraina Snu” otwiera kartę Wełnianej Doliny. |
 | `31d_kraina_ramka.js` | ramka z chmur (krRamka) na ekranie krainy i dookoła map z polem `sky.ramka` = lista miejsc, gdzie ma być cieńsza (`[x, y, promień, ile razy]`). Sama omija drogę, kręgi, bramę, bazę i myszkę (krPrzeszkody). Po bokach widok sięga o `KR_RM` dalej (tdCamClamp, 26). |
@@ -111,7 +118,8 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 |---|---|
 | `32_burza_mapa.js` | barwy (TP_ST.burzaM), układ ozdób (TP_BU), trasa (buTrasa), kręgi, fale i zmienny wiatr: `TD.wiatr`, buWiatrUpd (woła tdSim, 25), buWiatrK (prędkość na płytach „w”, tdEnemySpeed), `BU_W` do rysowania. Co ile sekund wiatr się odwraca – pole mapy `wiatr`. |
 | `32b_burza_gory.js` | góry ulepione z jednej bryły (buBryla liczy je raz, ok. 0,6 s na komputerze), dalekie szczyty, potok, kałuże, snop światła, liście, zwisające pędy. |
-| `32c_burza_ozdoby.js` | ozdoby: latarnia, skalne okno z dzwonkami, łapacz piorunów, parasol z chmurką, drzewo na wietrze (42 klatki korony w pamięci BU_DRZ), pień, słój, rękaw, schodki. |
+| `32c_burza_ozdoby.js` | ozdoby cz. 1: latarnia, skalne okno z dzwonkami, łapacz piorunów, błyskawice |
+| `32f_burza_ozdoby2.js` | ozdoby cz. 2: parasol, drzewo na wietrze (42 klatki korony w pamięci BU_DRZ), pień, słój, rękaw, schodki; wpis wszystkich do SKY_DECO |
 | `32d_burza_ruch.js` | ruch: smugi wiatru, woda, ozdoby (TP_RUCH), deszcz, burzowe chmury nad ramką (`sky.ramkaPo`), pioruny co BU_PIO sekund w trzy cele (tylko obraz); ziemia i płyty (TP_WLASNE.burzaM, tu też nowe warstwy `powietrze` i `nad`). |
 | `32e_kraina_brama.js` | brama (wir w chmurach) i baza (okruch Kryształowego Serca) wszystkich map Krainy Wiatru – wołają je tdGate i tdBase (26a), gdy mapa jest w KR_M (buKraina). Lampki na stopniu = wygrane mapy krainy (buOkruchy). Wełniana Dolina i stara mapa 1 mają nadal rysunki z 28d. |
 
@@ -130,7 +138,7 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | `34d_moc_myszki.js` | „Obłok”, celowana moc myszki: TD.obl – naładowanie (1 = gotowy, zapisywane w 33e), oblNa – ile stworów na jedno uderzenie, oblLad (woła tdHit), celowanie TD.cel: oblCeluj / oblWskaz / oblPusc / oblAnuluj / oblKey, oblUderz(x, y) → TD.spad → oblTraf. Rysunki: krąg, spadający obłok, SKY_RING.obl, pasek pod myszką (oblMysz), przycisk (oblBtn). Stałe na górze: OBL_R zasięg, OBL_S / OBL_SB postój stwora / bossa, OBL_D / OBL_DB zabrane zdrowie. Dotyk – 99_start (OBL_P) |
 | `35_zjawiska.js` | zjawiska map (pole mapy `zjaw`: "podmuch", "puch", "sen" albo null) i tło dźwiękowe. Stałe `ZJ`, stan `TD.zja`, zegar zjTick (woła tdSim, 25), wpływ na grę: zjSpeed, zjUnies (`e.pch` – stwór niesiony puchem), zjSenK; rysunki zjZiemia (28u) i zjGora (26c), ruch ozdób zjKat, zjPuchS, zjSpi, zjWdech, zjLatarnia. Dźwięk: tło `ZJ_TLO` według stylu mapy i zjTlo (woła loop, 99), grzmot z piorunem |
 
-- Prędkość gry: TD_SPD i tdSpeedNext (26g). Fale 1–20 liczy dalej stary kod w 24b; `TD.inf` włącza zasady z 33.
+- Prędkość gry: TD_SPD i tdSpeedNext (26g). Fale 1–20 liczy tdWave (24h); `TD.inf` włącza zasady z 33.
 
 - Kolejność map w krainie (i przycisk „Dalej” po wygranej, krNast w 31c) bierze się z KR_M, nie z numerów w TD_LEVELS; numerów nie zmieniaj, bo zapis gracza trzyma według nich wyniki.
 - Prośba „Połóż telefon bokiem”: `#obroc` w `td/index.html`, lbdObroc w `99_start.js`. Dźwięk: próba od razu po wczytaniu, potem pierwsze dotknięcie; `navigator.audioSession = "playback"`, żeby iPhone z wyciszeniem też grał (29).

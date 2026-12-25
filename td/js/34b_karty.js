@@ -32,7 +32,13 @@ const TD_KART = {
   diam: ["n", "Garść diamentów", "Od razu dostajesz 5◆.", () => TD.en <= TD_EN_MAX - 5],
   zycia: ["n", "Zapasowe serca", "Od razu dostajesz 4 życia."],
 };
-const KART_ROD = { a: ["Atak", "#E5668E", "#FCE3EB"], m: ["Monety", "#DE8F2C", "#FDEED6"], o: ["Obrona", "#2FA68C", "#DCF4EE"], r: ["Ryzyko", "#8465D0", "#EAE3FA"], n: ["Od razu", "#3FA9DC", "#DDF1FB"] };
+const KART_ROD = {
+  a: ["Atak", "#E5668E", "#FCE3EB"],
+  m: ["Monety", "#DE8F2C", "#FDEED6"],
+  o: ["Obrona", "#2FA68C", "#DCF4EE"],
+  r: ["Ryzyko", "#8465D0", "#EAE3FA"],
+  n: ["Od razu", "#3FA9DC", "#DDF1FB"],
+};
 const KART_SASIAD = 85; // do tylu px krąg jest „pobliski”
 const kar = (id) => !!TD.karty && TD.karty.includes(id);
 const kartMa = (k) => TD.towers.some((w) => drzRod(w, k));
@@ -79,10 +85,10 @@ function kartInne() {
 }
 
 // ---------- działanie ----------
-// Trafienie wieżą src: mnożnik obrażeń (tdHit, 25)
+// Trafienie wieżą src: mnożnik obrażeń (tdHit, 25c)
 function kartTraf(e, src, dmg) {
   if (TD_WTOR || !src || !TD.karty) return 1;
-  if (kar("ogien") && drzRod(src, "grom")) (e.ogn = 3), (e.ognD = Math.max(e.ognD || 0, dmg / 12)), (e.ognW = src);
+  if (kar("ogien") && drzRod(src, "grom")) ((e.ogn = 3), (e.ognD = Math.max(e.ognD || 0, dmg / 12)), (e.ognW = src));
   if (kar("szron") && drzRod(src, "kry")) tdSlow(e, 0.75, 1);
   return kar("wiel") && e.hp > 0.7 * e.max ? 1.35 : 1;
 }
@@ -100,7 +106,7 @@ function kartSpawn(e) {
   if (!TD.karty || TD_EN[e.t].boss) return;
   if (kar("umowa")) e.hp = e.max = Math.round(1.2 * e.max);
   if (kar("prysz") && TD.spN <= 8) e.hp = Math.ceil(e.hp / 2);
-  if (kar("zloty") && TD.spN >= 4 && !TD.zlF) (TD.zlF = 1), (e.zl = 1), (e.gold = TD_EN[e.t].gold + 30);
+  if (kar("zloty") && TD.spN >= 4 && !TD.zlF) ((TD.zlF = 1), (e.zl = 1), (e.gold = TD_EN[e.t].gold + 30));
 }
 // Początek fali (tdStartWave, 25)
 function kartFala() {
@@ -184,7 +190,13 @@ function kartRys(id, x, y, w, h) {
   circ(x + 28, y + ph + 26, 44);
   circ(x + w - 26, y + ph + 32, 58);
   ctx.globalAlpha = 0.5;
-  for (const [a, b, r] of [[24, 26, 4], [w - 26, 22, 5], [w - 40, 60, 3.2], [36, 62, 3]]) tdStar(x + a, y + b, r);
+  for (const [a, b, r] of [
+    [24, 26, 4],
+    [w - 26, 22, 5],
+    [w - 40, 60, 3.2],
+    [36, 62, 3],
+  ])
+    tdStar(x + a, y + b, r);
   ctx.restore();
   ctx.fillStyle = "rgba(70,50,120,.14)";
   circ(cx, y + 7 + ph / 2 + 3, 32);
@@ -207,7 +219,7 @@ function kartRys(id, x, y, w, h) {
 function kartDraw() {
   if (TD_ALBUM.open || TD_PAUSE.open || !kartCzeka()) return void (TD_KARW.n = -1);
   const K = TD_KARW;
-  if (K.n !== TD.kartN) (K.n = TD.kartN), (K.t = T), (K.peek = false), (TD.menu = TD.merge = null), tdSfx("ready");
+  if (K.n !== TD.kartN) ((K.n = TD.kartN), (K.t = T), (K.peek = false), (TD.menu = TD.merge = null), tdSfx("ready"));
   if (K.peek) return void tdBtn(VW / 2 - 80, VH - 88, 160, 34, "Wybierz kartę", () => ((K.peek = false), (TD.menu = null), tdSfx("tap")), { primary: 1, fs: 14 });
   TDui = []; // pod kartami nic nie reaguje
   ctx.fillStyle = "rgba(46,42,85,.55)";
@@ -240,7 +252,8 @@ function kartDraw() {
 // Przycisk z liczbą kart pod licznikami i okienko „Twoje karty”
 function kartBtn() {
   const n = (TD.karty || []).length;
-  if (n && (TD.mode === "build" || TD.mode === "wave")) tdBtn(8, 50, 104, 28, `Karty: ${n}`, () => ((TD_KARW.open = true), (TD_KARW.sel = n - 1), (TD.menu = null), tdSfx("tap")), { soft: 1, fs: 12, ico: "karty" });
+  if (n && (TD.mode === "build" || TD.mode === "wave"))
+    tdBtn(8, 50, 104, 28, `Karty: ${n}`, () => ((TD_KARW.open = true), (TD_KARW.sel = n - 1), (TD.menu = null), tdSfx("tap")), { soft: 1, fs: 12, ico: "karty" });
 }
 function kartTwojeDraw() {
   if (!TD_KARW.open) return;
@@ -263,7 +276,7 @@ function kartTwojeDraw() {
       cx = x + w / 2 + ((i % 9) - (wr - 1) / 2) * 47,
       cy = y + 66 + 48 * Math.floor(i / 9),
       c = KART_ROD[TD_KART[id][0]][1];
-    if (id === sel) (ctx.fillStyle = "#F0B341"), circ(cx, cy, 22);
+    if (id === sel) ((ctx.fillStyle = "#F0B341"), circ(cx, cy, 22));
     ctx.fillStyle = "#FFFFFF";
     circ(cx, cy, 20);
     ctx.fillStyle = c;
@@ -278,7 +291,7 @@ function kartTwojeDraw() {
 }
 // Klawisze 1–3; true – okienko kart zabiera klawisz
 function kartKey(k) {
-  if (TD_KARW.open) return /^(Escape|KeyP|Enter|Space)$/.test(k) && (TD_KARW.open = false), true;
+  if (TD_KARW.open) return (/^(Escape|KeyP|Enter|Space)$/.test(k) && (TD_KARW.open = false), true);
   if (!kartCzeka() || TD_ALBUM.open || TD_PAUSE.open) return false;
   const i = +k.replace(/Digit|Numpad/, "") - 1,
     id = kartOferta()[i];

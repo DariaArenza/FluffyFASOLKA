@@ -1,6 +1,6 @@
 # Little Bean Defense – animacje, zjawiska i płynność
 
-Stan na lbd-0.9.91. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu.
+Stan na lbd-0.9.92. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu.
 
 ## Najważniejsza zasada: na mapie coś się wydarza
 Testerzy uznali Burzową przełęcz za najciekawszą („duża immersja”). Powód: jedno zjawisko obejmuje całą mapę, zmienia się w czasie, **widać je po wielu ozdobach naraz, wpływa na stwory lub wieże i je słychać**. Osobno ruszające się ozdoby tego nie dają. Dlatego **każda mapa ma własne zjawisko** (użytkowniczka: „zjawiska mi pasują, wszystko wcielmy”), a nowa nie powtarza cudzego.

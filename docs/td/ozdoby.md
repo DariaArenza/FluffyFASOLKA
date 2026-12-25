@@ -1,6 +1,6 @@
 # Little Bean Defense – ozdoby map („biżuteria”)
 
-Stan na lbd-0.9.91. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Ogólne zasady (proporcje, kompozycja, budowa ozdoby) są w `docs/zasady_grafiki_map.md`; tutaj konkretne ozdoby każdej mapy i decyzje o nich.
+Stan na lbd-0.9.92. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Ogólne zasady (proporcje, kompozycja, budowa ozdoby) są w `docs/zasady_grafiki_map.md`; tutaj konkretne ozdoby każdej mapy i decyzje o nich.
 
 ## Co już jest – nie powtarzać bez zmian
 | Mapa | Bohater | Duże sceny | Mniejsze |

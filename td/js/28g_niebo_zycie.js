@@ -119,17 +119,17 @@ function tdTapFx() {
     ctx.strokeStyle = `rgba(255,255,255,${0.9 * (1 - p)})`;
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.arc(q.x, q.y, (CALM ? 8 : 4 + 12 * p), 0, 6.283);
+    ctx.arc(q.x, q.y, CALM ? 8 : 4 + 12 * p, 0, 6.283);
     ctx.stroke();
     ctx.strokeStyle = `rgba(140,120,220,${0.5 * (1 - p)})`;
     ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.arc(q.x, q.y, (CALM ? 10 : 6 + 14 * p), 0, 6.283);
+    ctx.arc(q.x, q.y, CALM ? 10 : 6 + 14 * p, 0, 6.283);
     ctx.stroke();
   }
 }
 
-// ---------- 4. utrata życia: różowe brzegi ekranu (kryształ w bazie błyska – tdSkyBase w 28d) ----------
+// ---------- 4. utrata życia: różowe brzegi ekranu (kryształ w bazie błyska – tdSkyBase w 28n) ----------
 function tdHurtFx() {
   const h = TD.hurt || 0;
   if (h <= 0) return;

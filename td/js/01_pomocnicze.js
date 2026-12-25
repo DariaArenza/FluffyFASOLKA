@@ -1,10 +1,7 @@
 // 01_pomocnicze.js — funkcje skopiowane z Fasolki (bez zmian), których używa silnik TD
 // Źródła: js/01 (rng, rr, circ, ell), js/12 (rope), js/12b (stoneL), js/18c (shard, shipHull, shipLantern), js/23 (barrelShape, mouseSkull, pirateFlag), js/38 (glMixAny), js/30 (glHex)
 function rng(t) {
-  return (
-    (t = (Math.abs(Math.floor(t)) % 2147483646) + 1),
-    () => (t = (16807 * t) % 2147483647) / 2147483647
-  );
+  return ((t = (Math.abs(Math.floor(t)) % 2147483646) + 1), () => (t = (16807 * t) % 2147483647) / 2147483647);
 }
 function rr(t, l, e, c, o) {
   ((o = Math.max(0, Math.min(o, e / 2, c / 2))),

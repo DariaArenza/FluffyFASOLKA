@@ -113,12 +113,13 @@ cv.addEventListener(
     if (!TD.L) return void (krWolny() && krPrzesun(-(t.deltaX || t.deltaY) / S));
     if (lbdCanDrag()) tdCamDrag(-(t.shiftKey ? t.deltaY : t.deltaX) / S, -(t.shiftKey ? 0 : t.deltaY) / S);
   },
-  { passive: false }
+  { passive: false },
 );
 addEventListener("keydown", (t) => tdKey(t));
 requestAnimationFrame(loop);
 // Prośba o obrócenie telefonu: na starcie i po każdym powrocie do pionu; znika po 8 s albo od razu po obróceniu
-let obrT = 0, obrBylo;
+let obrT = 0,
+  obrBylo;
 function lbdObroc() {
   const e = $("obroc");
   obrBylo = ROT;

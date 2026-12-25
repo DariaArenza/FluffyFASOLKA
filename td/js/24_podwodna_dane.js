@@ -1,4 +1,4 @@
-// 24_podwodna_dane.js — Little Bean Defense, dane cz. 1: barwy pyłu (TDC), energia ◆, wrogowie (stwory); wieże – 24c_niebo_wieze.js, mapy i fale – 24b_podwodna_mapy.js
+// 24_podwodna_dane.js — Little Bean Defense, dane cz. 1: barwy pyłu (TDC), energia ◆, wrogowie (stwory); wieże – 24c_niebo_wieze.js, mapy – 24b_podwodna_mapy.js, fale – 24h_niebo_fale.js
 // Wymiar bieżącej mapy: pole w/h w TD_LEVELS (nowe mapy 960×540, stare z Fasolki 360×640) – ustawia tdStart.
 // Mapa w skali 1:1, widok przesuwany palcem (kamera TDcam, tdTf w 26_podwodna_wyglad.js).
 let TD_W = 960,
@@ -68,4 +68,3 @@ function tdHpMul(L, t, n) {
   const late = Math.max(0, n - 8);
   return inf * L.hpMul * TD_MOC_HP(n) * (1 + 0.17 * n + (L.hpq || TD_HPQ) * late * late);
 }
-

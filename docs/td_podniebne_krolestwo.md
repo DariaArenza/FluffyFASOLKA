@@ -1,6 +1,6 @@
 # Little Bean Defense – stan i spis ustaleń
 
-Osobna gra w folderze `td/`, otwierana z zakładki Beta Fasolki. Wersja: lbd-0.9.91 (na gałęzi roboczej; w main jest 0.9.90, którą testują testerzy).
+Osobna gra w folderze `td/`, otwierana z zakładki Beta Fasolki. Wersja: lbd-0.9.92 (w main).
 
 ## Kartoteki ustaleń
 | Plik | Temat |
@@ -34,8 +34,6 @@ Osobna gra w folderze `td/`, otwierana z zakładki Beta Fasolki. Wersja: lbd-0.9
 - Po zmianie w `td/` podbić wersję w trzech miejscach (zob. `CLAUDE.md`).
 
 ## Do decyzji i na później
-- **Scalenie 0.9.91** (zjawiska i dźwięki otoczenia): dopiero po testach 0.9.90 i za zgodą użytkowniczki.
-- Senne kręgi 25%, kubraczek 15% (boss 5%): propozycja, żeby tak zostawić, czeka na decyzję.
 - Mapa 4 „Podniebna przystań”: po poprawkach od testerów.
 - Pomysły na później: osobne wieże krain, wędrowny kupiec, wyzwania na mapach (np. bez jednej wieży), sąsiedztwo wież poza kartami.
-- **Pytać testerów:** czy wygodnie celuje się obłokiem palcem, czy ładuje się w dobrym tempie, czy muzyka trzeszczy i na jakim telefonie, czy gra jest płynna podczas zjawisk, na której mapie i fali przegrywają.
+- **Pytać testerów (0.9.92):** czy zjawiska map się podobają i czy Wietrzna łąka nie jest za trudna, czy wygodnie celuje się obłokiem palcem, czy ładuje się w dobrym tempie, czy muzyka trzeszczy i na jakim telefonie, czy gra jest płynna podczas zjawisk, na której mapie i fali przegrywają.

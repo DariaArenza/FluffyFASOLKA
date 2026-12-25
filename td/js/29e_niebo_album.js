@@ -8,7 +8,15 @@ try {
   else {
     // kto już grał przed albumem, zna stwory z fal, które przeszedł
     const b = Math.max(...TDS.best);
-    for (const [k, w] of [["lat", 1], ["chm", 3], ["kpt", 5], ["por", 8], ["boss", 10], ["duch", 11]]) if (b >= w) TD_ALBUM.seen[k] = 1;
+    for (const [k, w] of [
+      ["lat", 1],
+      ["chm", 3],
+      ["kpt", 5],
+      ["por", 8],
+      ["boss", 10],
+      ["duch", 11],
+    ])
+      if (b >= w) TD_ALBUM.seen[k] = 1;
   }
 } catch (err) {}
 function tdAlbumMeet(t) {
@@ -89,7 +97,11 @@ function tdAlbumDraw() {
   (A.open === "droga" ? tdDrogaNowe : tdAlbumFoe)(A);
 }
 // Trzy strony (A.pg): zwykłe stwory, mroczne i nowe z fal 21–100 (33)
-const TD_ALB_PG = [["Fale 1–20", (t) => !tdFarFoe(t)], ["Mroczne", (t) => !!TD_EN[t].base], ["Nowe z późnych fal", (t) => tdFarFoe(t) && !TD_EN[t].base]];
+const TD_ALB_PG = [
+  ["Fale 1–20", (t) => !tdFarFoe(t)],
+  ["Mroczne", (t) => !!TD_EN[t].base],
+  ["Nowe z późnych fal", (t) => tdFarFoe(t) && !TD_EN[t].base],
+];
 function tdAlbumAll(x, y, w, bot) {
   const A = TD_ALBUM,
     all = TD_EORD.filter(TD_ALB_PG[A.pg || 0][1]),

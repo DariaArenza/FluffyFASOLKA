@@ -4,42 +4,78 @@
 // Okienko na ekranie krainy i zakładka w Poradniku (28i) mają tę samą treść: tdDrzTresc. Zapis: TDS.drz = {id: 1}; dawne ulepszenia (coin, dmg…) nic nie kosztują, więc ich gwiazdki wracają same.
 // Działanie: tdDrz(id) w 24c, 24g, 25, 25b, 27, 33 i funkcje na dole tego pliku. Ikonki – 33f.
 const TD_DRZ = [
-  { k: "kry", n: "Kryształowa", c: "#3FA9DC", cl: "#DDF1FB", u: [
-    ["Pierwszy błysk", "Pierwsze trafienie Kryształowej w każdego stwora zadaje podwójne obrażenia."],
-    ["Kryształ na start", "Pierwszą Kryształową na każdej mapie budujesz za darmo."],
-    ["Kruszenie", "Każde trafienie Kryształowej na stałe zdejmuje stworowi 1 punkt pancerza."],
-    ["Kryształowy deszcz", "Co 10. strzał Kryształowej rani wszystkie stwory w jej zasięgu."],
-  ] },
-  { k: "grom", n: "Wieża gromu", c: "#8465D0", cl: "#EAE3FA", u: [
-    ["Długa iskra", "Piorun przeskakuje o połowę dalej, więc trafia też rozproszone stwory."],
-    ["Jeszcze jeden", "Piorun trafia o jednego stwora więcej."],
-    ["Mocna iskra", "Każdy przeskok zachowuje 85% siły zamiast 70%."],
-    ["Grom z nieba", "Gdy masz wieżę gromu, co 8 s piorun uderza w najsilniejszego stwora na mapie, 4 razy mocniej niż ona."],
-  ] },
-  { k: "wia", n: "Wiatraczek", c: "#E5668E", cl: "#FCE3EB", u: [
-    ["Długi powiew", "Stwory idą wolniej jeszcze 3 s po wyjściu z zasięgu (zamiast 1,5 s)."],
-    ["Ściana wiatru", "Stwór, który pierwszy raz wejdzie w zasięg, zatrzymuje się na pół sekundy."],
-    ["Zawrót głowy", "Stwory w zasięgu Wiatraczka dostają o 10% więcej obrażeń od wszystkich wież."],
-    ["Trąba", "Co 12 s Wiatraczek cofa wszystkie stwory w zasięgu."],
-  ] },
-  { k: "alt", n: "Altana", c: "#DE8F2C", cl: "#FDEED6", u: [
-    ["Altana za pół ceny", "Pierwszą altanę na każdej mapie budujesz za połowę monet."],
-    ["Napiwki", "Co 3. stwór pokonany w zasięgu altany daje dodatkową monetę."],
-    ["Razem raźniej", "Druga altana w zasięgu też pomaga: dodaje połowę swojego przyspieszenia."],
-    ["Natchnienie", "Przez pierwsze 8 s fali wieże przy altanie strzelają dwa razy szybciej."],
-  ] },
-  { k: "pod", n: "Podmuch", c: "#2FA68C", cl: "#DCF4EE", u: [
-    ["Głęboki wdech", "Tego samego stwora można cofnąć łącznie o 240, a nie o 160."],
-    ["Oszołomienie", "Cofnięty stwór stoi jeszcze pół sekundy, zanim ruszy dalej."],
-    ["Nikt za ciężki", "Podmuch cofa też ciężkie stwory (oprócz bossów), o jedną czwartą zwykłej drogi."],
-    ["Huragan", "Gdy masz Podmuch, co 15 s wiatr cofa wszystkie stwory na mapie."],
-  ] },
-  { k: "mysz", n: "Myszka", c: "#C95FB4", cl: "#F8E1F3", u: [
-    ["Pełny koszyk", "Każdą mapę zaczynasz z 50 monetami i 1◆ więcej."],
-    ["Drugi obłok", "Gotowy obłok ładuje się dalej: w zapasie możesz mieć dwa."],
-    ["Tarcza kryształu", "W każdej fali pierwszy stwór, który dojdzie do bazy, nie zabiera żyć (oprócz bossa)."],
-    ["Deszcz gwiazd", "Tam, gdzie spadnie obłok, spadają też gwiazdy: zabierają stworom jeszcze 15% zdrowia, a bossom 4%."],
-  ] },
+  {
+    k: "kry",
+    n: "Kryształowa",
+    c: "#3FA9DC",
+    cl: "#DDF1FB",
+    u: [
+      ["Pierwszy błysk", "Pierwsze trafienie Kryształowej w każdego stwora zadaje podwójne obrażenia."],
+      ["Kryształ na start", "Pierwszą Kryształową na każdej mapie budujesz za darmo."],
+      ["Kruszenie", "Każde trafienie Kryształowej na stałe zdejmuje stworowi 1 punkt pancerza."],
+      ["Kryształowy deszcz", "Co 10. strzał Kryształowej rani wszystkie stwory w jej zasięgu."],
+    ],
+  },
+  {
+    k: "grom",
+    n: "Wieża gromu",
+    c: "#8465D0",
+    cl: "#EAE3FA",
+    u: [
+      ["Długa iskra", "Piorun przeskakuje o połowę dalej, więc trafia też rozproszone stwory."],
+      ["Jeszcze jeden", "Piorun trafia o jednego stwora więcej."],
+      ["Mocna iskra", "Każdy przeskok zachowuje 85% siły zamiast 70%."],
+      ["Grom z nieba", "Gdy masz wieżę gromu, co 8 s piorun uderza w najsilniejszego stwora na mapie, 4 razy mocniej niż ona."],
+    ],
+  },
+  {
+    k: "wia",
+    n: "Wiatraczek",
+    c: "#E5668E",
+    cl: "#FCE3EB",
+    u: [
+      ["Długi powiew", "Stwory idą wolniej jeszcze 3 s po wyjściu z zasięgu (zamiast 1,5 s)."],
+      ["Ściana wiatru", "Stwór, który pierwszy raz wejdzie w zasięg, zatrzymuje się na pół sekundy."],
+      ["Zawrót głowy", "Stwory w zasięgu Wiatraczka dostają o 10% więcej obrażeń od wszystkich wież."],
+      ["Trąba", "Co 12 s Wiatraczek cofa wszystkie stwory w zasięgu."],
+    ],
+  },
+  {
+    k: "alt",
+    n: "Altana",
+    c: "#DE8F2C",
+    cl: "#FDEED6",
+    u: [
+      ["Altana za pół ceny", "Pierwszą altanę na każdej mapie budujesz za połowę monet."],
+      ["Napiwki", "Co 3. stwór pokonany w zasięgu altany daje dodatkową monetę."],
+      ["Razem raźniej", "Druga altana w zasięgu też pomaga: dodaje połowę swojego przyspieszenia."],
+      ["Natchnienie", "Przez pierwsze 8 s fali wieże przy altanie strzelają dwa razy szybciej."],
+    ],
+  },
+  {
+    k: "pod",
+    n: "Podmuch",
+    c: "#2FA68C",
+    cl: "#DCF4EE",
+    u: [
+      ["Głęboki wdech", "Tego samego stwora można cofnąć łącznie o 240, a nie o 160."],
+      ["Oszołomienie", "Cofnięty stwór stoi jeszcze pół sekundy, zanim ruszy dalej."],
+      ["Nikt za ciężki", "Podmuch cofa też ciężkie stwory (oprócz bossów), o jedną czwartą zwykłej drogi."],
+      ["Huragan", "Gdy masz Podmuch, co 15 s wiatr cofa wszystkie stwory na mapie."],
+    ],
+  },
+  {
+    k: "mysz",
+    n: "Myszka",
+    c: "#C95FB4",
+    cl: "#F8E1F3",
+    u: [
+      ["Pełny koszyk", "Każdą mapę zaczynasz z 50 monetami i 1◆ więcej."],
+      ["Drugi obłok", "Gotowy obłok ładuje się dalej: w zapasie możesz mieć dwa."],
+      ["Tarcza kryształu", "W każdej fali pierwszy stwór, który dojdzie do bazy, nie zabiera żyć (oprócz bossa)."],
+      ["Deszcz gwiazd", "Tam, gdzie spadnie obłok, spadają też gwiazdy: zabierają stworom jeszcze 15% zdrowia, a bossom 4%."],
+    ],
+  },
 ];
 const TD_DRZ_COST = [1, 1, 2, 3]; // cena kolejnych ulepszeń w gałęzi (gałąź 7, całość 42)
 const TD_DRZW = { open: false, sel: [0, 0] }; // sel – wybrane pole [gałąź, stopień]
@@ -73,7 +109,10 @@ function tdDrzClose() {
 function tdDrzDraw() {
   if (!TD_DRZW.open) return;
   TDui = []; // pod okienkiem nic nie reaguje
-  const w = 560, h = 330, x = (VW - w) / 2, y = (VH - h) / 2 + 9;
+  const w = 560,
+    h = 330,
+    x = (VW - w) / 2,
+    y = (VH - h) / 2 + 9;
   ctx.fillStyle = "rgba(46,42,85,.45)";
   ctx.fillRect(0, 0, VW, VH);
   TDui.push({ x: 0, y: 0, w: VW, h: VH, fn: tdDrzClose }, { x, y, w, h, fn: null });
@@ -82,17 +121,25 @@ function tdDrzDraw() {
 }
 // Drzewko po lewej, po prawej karta wybranego ulepszenia
 function tdDrzTresc(x, y, w, bot) {
-  const pw = 176, cw = (w - pw - 10) / 6, R = 16.5, hy = y + 50, step = (bot - hy - 2 * R - 5) / 3, free = tdDrzFree(), S = TD_DRZW.sel;
+  const pw = 176,
+    cw = (w - pw - 10) / 6,
+    R = 16.5,
+    hy = y + 50,
+    step = (bot - hy - 2 * R - 5) / 3,
+    free = tdDrzFree(),
+    S = TD_DRZW.sel;
   TD_DRZ.forEach((d, i) => {
-    const cx = x + cw * (i + 0.5), n = tdDrzN(d.k), ny = (j) => hy + R + 1 + step * j;
+    const cx = x + cw * (i + 0.5),
+      n = tdDrzN(d.k),
+      ny = (j) => hy + R + 1 + step * j;
     ctx.fillStyle = d.cl;
     rr(cx - cw / 2 + 2, y, cw - 4, bot - y, 13);
     ctx.fill();
     // obrazek wieży albo myszki i nazwa
     ctx.save();
     ctx.translate(cx, y + 31);
-    if (d.k === "mysz") ctx.scale(0.62, 0.62), sqNew(12, 4, 1, {});
-    else ctx.scale(0.5, 0.5), tdTower({ k: d.k, x: 0, y: 8, lv: Math.min(2, n), anim: 0, cd: 1, stun: 0 });
+    if (d.k === "mysz") (ctx.scale(0.62, 0.62), sqNew(12, 4, 1, {}));
+    else (ctx.scale(0.5, 0.5), tdTower({ k: d.k, x: 0, y: 8, lv: Math.min(2, n), anim: 0, cd: 1, stun: 0 }));
     ctx.restore();
     tdDataText(tdFitLine(d.n, cw - 7, 10, 7.5, 900), cx, y + 46, ctx.font, d.c, "center");
     // łączniki
@@ -106,8 +153,12 @@ function tdDrzTresc(x, y, w, bot) {
       ctx.stroke();
     }
     for (let j = 0; j < 4; j++) {
-      const cy = ny(j), have = n > j, next = n === j, ok = next && free >= TD_DRZ_COST[j], sel = S[0] === i && S[1] === j;
-      if (sel) (ctx.fillStyle = TDUI.violet), circ(cx, cy, R + 3.4), (ctx.fillStyle = "#FFFFFF"), circ(cx, cy, R + 1.6);
+      const cy = ny(j),
+        have = n > j,
+        next = n === j,
+        ok = next && free >= TD_DRZ_COST[j],
+        sel = S[0] === i && S[1] === j;
+      if (sel) ((ctx.fillStyle = TDUI.violet), circ(cx, cy, R + 3.4), (ctx.fillStyle = "#FFFFFF"), circ(cx, cy, R + 1.6));
       ctx.fillStyle = "rgba(70,50,120,.16)";
       circ(cx, cy + 2, R);
       ctx.fillStyle = have ? "#F0B341" : next ? d.c : "#E3DCEF";
@@ -137,7 +188,14 @@ function tdDrzTresc(x, y, w, bot) {
     }
   });
   // --- karta wybranego ---
-  const d = TD_DRZ[S[0]], j = S[1], n = tdDrzN(d.k), have = n > j, cost = TD_DRZ_COST[j], px = x + w - pw, cx = px + pw / 2, kh = bot - y - 34;
+  const d = TD_DRZ[S[0]],
+    j = S[1],
+    n = tdDrzN(d.k),
+    have = n > j,
+    cost = TD_DRZ_COST[j],
+    px = x + w - pw,
+    cx = px + pw / 2,
+    kh = bot - y - 34;
   ctx.fillStyle = "#F4EFFA";
   rr(px, y, pw, kh, 14);
   ctx.fill();
@@ -189,11 +247,11 @@ function drzStrzal(w) {
   if (!drzW(w, "kry4") || w.strz % 10) return;
   const r = tdStat(w, "rng") * (w.bR || 1);
   TD.rings.push({ k: "gust", x: w.x, y: w.y - 12, r, t: 0, max: 0.6 });
-  for (const e of tdNear(w.x, w.y - 12, r)) tdFx(e.x, e.y, TDC.crysL, 3), tdWtor(e, tdStat(w, "dmg"), w);
+  for (const e of tdNear(w.x, w.y - 12, r)) (tdFx(e.x, e.y, TDC.crysL, 3), tdWtor(e, tdStat(w, "dmg"), w));
 }
 // Wiatraczek, co 0,25 s; n – który to raz
 function drzWia(w, list, n) {
-  if (tdDrz("wia2")) for (const e of list) if (!e.sciana) (e.sciana = 1), tdStop(e, 0.5);
+  if (tdDrz("wia2")) for (const e of list) if (!e.sciana) ((e.sciana = 1), tdStop(e, 0.5));
   if (tdDrz("wia3")) for (const e of list) tdZnak(e, 0.1, 0.4);
   if (!tdDrz("wia4") || n % 48) return;
   for (const e of list) if (!TD_EN[e.t].boss) tdKnock(e, 45);
@@ -221,7 +279,7 @@ function drzTick(dt) {
     }
   }
   if (tdDrz("pod4") && co(15) && TD.towers.some((q) => drzRod(q, "pod"))) {
-    for (const e of TD.enemies) if (e.hp > 0 && !TD_EN[e.t].boss) tdKnock(e, 50), TD.rings.push({ k: "gej", x: e.x, y: e.y, r: 18, t: 0, max: 0.6 });
+    for (const e of TD.enemies) if (e.hp > 0 && !TD_EN[e.t].boss) (tdKnock(e, 50), TD.rings.push({ k: "gej", x: e.x, y: e.y, r: 18, t: 0, max: 0.6 }));
     tdSfx("pod");
   }
 }

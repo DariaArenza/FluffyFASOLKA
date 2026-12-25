@@ -1,12 +1,12 @@
 # Little Bean Defense – mapy
 
-Stan na lbd-0.9.91. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Ozdoby: `ozdoby.md`, ruch i zjawiska: `animacje.md`, liczby: `balans.md`, dźwięk: `dzwiek.md`, ogólny wygląd: `docs/zasady_grafiki_map.md`.
+Stan na lbd-0.9.92. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Ozdoby: `ozdoby.md`, ruch i zjawiska: `animacje.md`, liczby: `balans.md`, dźwięk: `dzwiek.md`, ogólny wygląd: `docs/zasady_grafiki_map.md`.
 
 | | Wietrzna łąka | Ogród dmuchawców | Burzowa przełęcz | Wełniana Dolina |
 |---|---|---|---|---|
 | Miejsce | Kraina Wiatru 1 | Kraina Wiatru 2 | Kraina Wiatru 3 | Kraina Snu |
 | Numer w `TD_LEVELS` | 0 | 1 | 3 | 2 |
-| Dane | `28v` (fale, monety z `24b`) | `24d` | `32` | `24f` |
+| Dane | `28v` (monety i pola z `24b`) | `24d` | `32` | `24f` |
 | Otwiera się | od razu | po łące | po ogrodzie | po ogrodzie |
 | Styl (`TP_ST`) | `laka` | `mieta` | `burzaM` | `hala` |
 | Ziemia | ciepła zieleń | mięta | ciemna leśna zieleń, ku dołowi cieplejsza | lawenda |
@@ -38,7 +38,7 @@ Stara mapa 1 „Podniebne wyspy” (widok z boku) jest ukryta pod `td/index.html
 ## Wełniana Dolina
 - Motyw: wełna i włóczka, nastrój bajkowy i lekki. **Bez nocy:** mapa nocą odrzucona, bo nie pasuje do krainy powietrza; dlatego zjawiskiem jest fala snu w dzień.
 - Ziemia i krzewy w jednym kolorze (miętowe łąki na lawendzie: „za dużo się dzieje”).
-- Senne kafelki usypiają wieże na trzech oznaczonych kręgach (−25%), dywanik daje stworom kubraczek (15% zdrowia, boss 5%). Wiatraczek i altana na sennych kręgach nic nie tracą, bo nie strzelają. Odrzucone: wersja, w której przysypiały stwory (pomagała graczowi).
+- Senne kafelki usypiają wieże na trzech oznaczonych kręgach (−25%), dywanik daje stworom kubraczek (15% zdrowia, boss 5%). **Liczby zatwierdzone przez użytkowniczkę, zostają.** Wiatraczek i altana na sennych kręgach nic nie tracą, bo nie strzelają. Odrzucone: wersja, w której przysypiały stwory (pomagała graczowi).
 - Pole `senne`: każdy taki krąg musi być też w `pads`. Karta ma `cardDiff: 3`, a `diff` zostaje 1.
 
 ## Następna: Podniebna przystań (Kraina Wiatru 4) – wstrzymana do końca poprawek od testerów

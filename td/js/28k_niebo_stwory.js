@@ -360,7 +360,22 @@ const SKY_EN = {
       [-6, -18, 1],
       [6, -17, 0.8],
     ])
-      skyEnPoly(ready ? "#FFF6C0" : "#FFD54F", [x + 1 * s, y - 4 * s, x - 3 * s, y + 3 * s, x - 0.4 * s, y + 2.4 * s, x - 2 * s, y + 9 * s, x + 4 * s, y + 0.4 * s, x + 1.2 * s, y + 0.8 * s, x + 3.4 * s, y - 4 * s]);
+      skyEnPoly(ready ? "#FFF6C0" : "#FFD54F", [
+        x + 1 * s,
+        y - 4 * s,
+        x - 3 * s,
+        y + 3 * s,
+        x - 0.4 * s,
+        y + 2.4 * s,
+        x - 2 * s,
+        y + 9 * s,
+        x + 4 * s,
+        y + 0.4 * s,
+        x + 1.2 * s,
+        y + 0.8 * s,
+        x + 3.4 * s,
+        y - 4 * s,
+      ]);
   },
 };
 // ---------- znaki stanu ----------

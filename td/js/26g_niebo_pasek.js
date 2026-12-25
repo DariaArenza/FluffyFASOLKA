@@ -58,7 +58,11 @@ function tdSwapTip() {
   if (!TD.swTip) TD.swTip = T;
   const u = T - TD.swTip;
   if (u > TD_SWAP_TIP) return tdSwapTipEnd();
-  const B = UI_BAR, w = 216, h = 46, x = B.x + B.w - w + 8, y = B.y + B.h + 8 + (CALM ? 0 : 1.2 * Math.sin(3 * u)) /* tuż pod licznikiem: zasłania „+” kręgu, żeby nie mylił się z tym od diamentów */;
+  const B = UI_BAR,
+    w = 216,
+    h = 46,
+    x = B.x + B.w - w + 8,
+    y = B.y + B.h + 8 + (CALM ? 0 : 1.2 * Math.sin(3 * u)); /* tuż pod licznikiem: zasłania „+” kręgu, żeby nie mylił się z tym od diamentów */
   ctx.save();
   ctx.globalAlpha = Math.min(1, u / 0.25, (TD_SWAP_TIP - u) / 0.4);
   uiSlab(x, y, w, h, 14);
@@ -150,7 +154,7 @@ function tdHUD() {
     ctx.fillStyle = boss.hp / boss.max > 0.35 ? TDUI.violet : TDUI.warn;
     rr(tx, by + 9, Math.max(9, (tw * boss.hp) / boss.max), 9, 4.5);
     ctx.fill();
-    if (TD_EN[boss.t].fazy) (ctx.fillStyle = "#FFFDF8"), ctx.fillRect(tx + tw / 3 - 1, by + 9, 2, 9), ctx.fillRect(tx + (2 * tw) / 3 - 1, by + 9, 2, 9); // etapy Nocnego Smoka
+    if (TD_EN[boss.t].fazy) ((ctx.fillStyle = "#FFFDF8"), ctx.fillRect(tx + tw / 3 - 1, by + 9, 2, 9), ctx.fillRect(tx + (2 * tw) / 3 - 1, by + 9, 2, 9)); // etapy Nocnego Smoka
     ctx.textBaseline = "alphabetic";
   }
   // --- dolne rogi, środek mapy wolny ---
@@ -172,8 +176,8 @@ function tdHUD() {
     uiMedal(bx + 83, by + h - 27, 26, auto ? 1 - (TD.autoT === undefined ? 1 : TD.autoT / TD_AUTO_S) : 1, "#FFC43D", TDUI.acc, "#D3EFF3");
     uiIco("play", bx + 84, by + h - 27, 1.25, "#fff");
     uiDwa(`Fala ${TD.wave + 1}`, auto ? `za ${left} s` : "zaczynaj!", bx, by, 110, "#fff", "#E3F8FB");
-  }
-  else if (TD.mode === "wave") oblBtn(bx, y, 110, h); // moc myszki (34d)
+  } else if (TD.mode === "wave")
+    oblBtn(bx, y, 110, h); // moc myszki (34d)
   else tdBtn(bx, y, 110, h, "Koniec gry", null, { off: 1, fs: 12 });
   // --- komunikat w dymku ---
   if (oblPodp()) return;
@@ -238,16 +242,20 @@ function tdWaveBtn(x, y, w, h) {
   ctx.font = TDF(700, 10);
   ctx.fillText(build ? "kto nadchodzi?" : TD.mode === "wave" ? `wrogów: ${TD.enemies.length + TD.queue.length}` : "koniec", x + 48, y + 28.5);
   if (!build) return;
-  const th = TD.preview.th, boss = TD.preview.list.some(([t]) => TD_EN[t].boss);
+  const th = TD.preview.th,
+    boss = TD.preview.list.some(([t]) => TD_EN[t].boss);
   ctx.font = TDF(900, 11);
-  const nw = ctx.measureText(TD.preview.n).width, bw = Math.max(22, nw + (th ? 26 : 12)), bx = x + w - bw - 7, by = y + 13.5;
+  const nw = ctx.measureText(TD.preview.n).width,
+    bw = Math.max(22, nw + (th ? 26 : 12)),
+    bx = x + w - bw - 7,
+    by = y + 13.5;
   ctx.fillStyle = th ? "#E0567C" : TDUI.acc;
   rr(bx, y + 5, bw, 17, 8.5);
   ctx.fill();
   if (th) {
     // boss – korona, fala specjalna – gwiazdka
     if (boss) skyEnPoly("#FFE79A", [bx + 6, by + 4, bx + 5, by - 3.5, bx + 8.4, by - 0.4, bx + 11, by - 5, bx + 13.6, by - 0.4, bx + 17, by - 3.5, bx + 16, by + 4]);
-    else (ctx.fillStyle = "#FFE79A"), tdStar(bx + 11, by + 0.4, 5.6);
+    else ((ctx.fillStyle = "#FFE79A"), tdStar(bx + 11, by + 0.4, 5.6));
   }
   ctx.fillStyle = "#fff";
   ctx.textAlign = "center";
