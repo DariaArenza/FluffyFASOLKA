@@ -29,7 +29,7 @@ const TD_DROGA = {
     rada: "Postaw tam Wiatraczek albo altanę, bo nic nie tracą.",
   },
   dywan: {
-    n: "Dywanik z włóczki",
+    n: "Dywanik",
     kr: `osłona ${tdPct(TD_KUB)}`,
     co: `Stwór dostaje kubraczek, który pochłania obrażenia równe ${tdPct(TD_KUB)} jego zdrowia (u bossa ${tdPct(TD_KUB_BOSS)}).`,
     rada: "Broń też drogi przed dywanikiem, zanim stwór się ubierze.",

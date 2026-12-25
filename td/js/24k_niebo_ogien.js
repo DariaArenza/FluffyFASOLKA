@@ -9,7 +9,7 @@
 Object.assign(TD_TOWERS, {
   soc: {
     n: "Słoneczna soczewka",
-    d: "Świeci ciągłym promieniem w najsilniejszego stwora w zasięgu. Im dłużej świeci w tego samego, tym mocniej bije, a w pełni rozgrzany promień go podpala. Najlepsza na bossy.",
+    d: "Świeci ciągłym promieniem w najsilniejszego stwora w zasięgu. Im dłużej świeci w tego samego, tym mocniej bije, a w pełni rozgrzany promień go podpala. Najlepsza na bossów.",
     lvMax: 4,
     cost: 90,
     up: [

@@ -161,7 +161,7 @@ function tdDrawEnd() {
     // rada: co innego po każdej przegranej (wg liczby pokonanych fal)
     const tips = [
         "Rada: wieża gromu najlepiej radzi sobie ze stadem latawców.",
-        "Rada: Kryształowa na 4. poziomie przebija pancerz ptaków i wieloryba.",
+        "Rada: Kryształowa z mocą „Przebicie” przebija pancerz ptaków i wieloryba.",
         "Rada: pokonaj Porywacza najpierw – przyspiesza całą grupę.",
         "Rada: Ducha chmur bij, gdy opadnie jego mgła.",
         "Rada: parasol Parasolnika zużyje się najszybciej od wieży gromu.",
