@@ -232,16 +232,10 @@ function zyBaner() {
   ctx.restore();
   TDui.push({ x, y, w, h: 44, fn: zyOkno });
 }
-function zyOknoDraw() {
-  if (!TD_ZYW.open) return;
-  if (!TD.L) return void (TD_ZYW.open = false);
-  TDui = [];
-  const w = Math.min(VW - 24, 500),
-    h = 322,
-    x = (VW - w) / 2,
-    y = (VH - h) / 2 + 8,
-    teraz = zyTeraz(),
-    // wieże żywiołów zz: znaczek żywiołu i obrazki obok siebie; przy dwóch żywiołach (osiem wież) zamiast obrazków nazwa, bo obrazki by się nakładały
+// Tabela „kto na co jest wrażliwy”: okienko „Żywioły” i strona w „Co i jak?” → Stwory (29e)
+function zyTabela(x, y, w) {
+  // wieże żywiołów zz: znaczek żywiołu i obrazki obok siebie; przy dwóch żywiołach (osiem wież) zamiast obrazków nazwa, bo obrazki by się nakładały
+  const teraz = zyTeraz(),
     kol = (zz, cx, cy, m, sz) => {
       const L = zz.map(zyLista),
         n = L.reduce((s, l) => s + l.length, 0),
@@ -282,10 +276,6 @@ function zyOknoDraw() {
       }
       zyStrzalka(m, px + 3, cy, 4.6);
     };
-  ctx.fillStyle = "rgba(46,42,85,.45)";
-  ctx.fillRect(0, 0, VW, VH);
-  TDui.push({ x: 0, y: 0, w: VW, h: VH, fn: zyZamknij }, { x, y, w, h, fn: null });
-  uiWindow(x, y, w, h, "Żywioły", "", zyZamknij);
   tdDataText("Stwory", x + 22, y + 52, TDF(800, 11), TDUI.sub);
   tdDataText(`Najmocniej (×${tdNum(ZYS.mocno)})`, x + 128, y + 52, TDF(800, 11), "#1F7A4B");
   tdDataText(`Najsłabiej (×${tdNum(ZYS.slabo)})`, x + 334, y + 52, TDF(800, 11), "#B83468");
@@ -302,6 +292,20 @@ function zyOknoDraw() {
     kol(ZY[z].odp, x + 334, by + 17, -1, w - 352);
   });
   tdDataText("Połączona wieża ma oba żywioły i liczy się lepszy. Altana nie ma żywiołu.", x + w / 2, y + 252, TDF(600, 10.5), TDUI.sub, "center", w - 36);
+}
+function zyOknoDraw() {
+  if (!TD_ZYW.open) return;
+  if (!TD.L) return void (TD_ZYW.open = false);
+  TDui = [];
+  const w = Math.min(VW - 24, 500),
+    h = 322,
+    x = (VW - w) / 2,
+    y = (VH - h) / 2 + 8;
+  ctx.fillStyle = "rgba(46,42,85,.45)";
+  ctx.fillRect(0, 0, VW, VH);
+  TDui.push({ x: 0, y: 0, w: VW, h: VH, fn: zyZamknij }, { x, y, w, h, fn: null });
+  uiWindow(x, y, w, h, "Żywioły", "", zyZamknij);
+  zyTabela(x, y, w);
   tdRada("miej wieże kilku żywiołów. Przy budowie zielona strzałka pokazuje dobrą wieżę.", x + 14, y + h - 58, w - 28);
 }
 
