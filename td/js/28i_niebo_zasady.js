@@ -1,6 +1,6 @@
 // 28i_niebo_zasady.js — Little Bean Defense: Poradnik, czyli jedno miejsce na wszystkie informacje (24.12.2026, uwaga testerów: „nie wiadomo, gdzie szukać”).
 // Zastąpił osobne Zasady, Album i Dane. Cztery zakładki: Jak grać (strony niżej), Wieże i Stwory (obrazki → karta z liczbami, 29c), Droga (odcinki trasy, 29h).
-// Otwiera go przycisk „Poradnik” w Menu (29d) i na ekranie krainy (31c). Otwarty zatrzymuje grę (updateTD w 25b) i przejmuje dotyk (zeruje TDui).
+// W grze nazywa się „Księga”. Otwiera go przycisk „Księga” w Menu (29d) i na ekranie krainy (31c). Otwarty zatrzymuje grę (updateTD w 25b) i przejmuje dotyk (zeruje TDui).
 // TD_RULES: tab – zakładka, p – strona w „Jak grać”, card – otwarta karta (klucz wieży, stwora albo odcinka; "" = lista obrazków).
 const TD_RULES = { open: false, tab: 0, p: 0, card: "", mix: 0 }; // mix – w „Wieżach” strona z połączonymi
 const TD_RTABS = [

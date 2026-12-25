@@ -150,7 +150,7 @@ function tdPauseDraw() {
     tdBtn(ix, cy, w - 32, 36, playing ? "Graj dalej" : "Zamknij menu", tdPauseClose, { primary: 1, ico: playing ? "play" : "close", fs: 16 });
     cy += 46;
   }
-  tdBtn(ix, cy, third, 34, "Poradnik", tdRulesOpen, { ico: "book", fs: 14 });
+  tdBtn(ix, cy, third, 34, "Księga", tdRulesOpen, { ico: "book", fs: 14 });
   tdBtn(ix + third + 8, cy, third, 34, "Ulepszenia", tdDrzOpen, { ico: "star", fs: 14 });
   const wolne = tdDrzFree(), // kółko z liczbą, gdy jest co wydać (jak na ekranie krainy)
     kx = ix + 2 * third + 4;
