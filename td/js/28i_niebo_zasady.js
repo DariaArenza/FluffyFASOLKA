@@ -47,7 +47,7 @@ const TD_RULES_PAGES = [
       ["❤", "Każdy stwór, który dojdzie do bazy, zabiera życia. Gdy się skończą – przegrana."],
       ["▶", "W przerwie budujesz wieże. Potem dotknij „Fala”, a przyjdzie kolejna fala."],
       ["🏆", `Przetrwaj wszystkie fale, a mapa jest wygrana. Gwiazdki: 1 za wygraną, 2 za najwyżej ${TD_STAR2} straconych żyć, 3 za żadne.`],
-      ["🔭", "Dotknij licznika fali w lewym dolnym rogu, aby zobaczyć, kto nadchodzi i jakiego jest żywiołu."],
+      ["🔭", "Dotknij licznika fali w lewym dolnym rogu, aby zobaczyć, kto nadchodzi. Przycisk „Żywioły” podpowie, jakie wieże są na nich dobre."],
     ],
   },
   {
@@ -71,14 +71,15 @@ const TD_RULES_PAGES = [
       ["%", `Taka wieża zadaje im o ${tdPct(UCZ.k)} mniej obrażeń, a po każdej następnej nauce jeszcze o ${tdPct(UCZ.kr)}, najwyżej o ${tdPct(UCZ.max)}. Walcz różnymi wieżami.`],
     ],
   },
+  { t: "Co bije co", draw: (x, y, w, bot) => zyKolo(x, y, w, bot) }, // koło żywiołów (28za)
   {
     t: "Żywioły",
     rows: [
       [(x, y) => zyIko("ogien", x, y, 7), "Każdy stwór ma swój stały żywioł: pokazuje go znaczek przy stworze i jego karta. Znaczki przy liczniku fali mówią, kogo będzie najwięcej."],
-      ["▲", `Wieża mocna na stwora bije ×${tdNum(ZYS.mocno)}, a słaba ×${tdNum(ZYS.slabo)}. Podczas budowy zielona strzałka: dobra na najbliższą falę, różowa: słaba.`],
+      ["▲", `Stwór podatny na wieżę dostaje ${zyPct(1)} obrażeń, a odporny ${zyPct(-1)}. Podczas budowy zielona strzałka: dobra na najbliższą falę, różowa: słaba.`],
       [
         (x, y) => zyIko("lod", x, y, 7),
-        "Na stwory ognia: wieże lodu i wody. Na powietrze: gromu i ziemi. Na wodę: gromu, na ziemię: powietrza, na lód: ognia. Odporności pokazuje tabela: Stwory → „Na co wrażliwe”, a karta wieży mówi, na co jest mocna.",
+        "Na stwory ognia: wieże lodu i wody. Na powietrze: gromu i ziemi. Na wodę: gromu, na ziemię: powietrza, na lód: ognia. Odporności pokazuje tabela: Stwory → „Na co podatne”, a karta wieży mówi, na co jest mocna.",
       ],
       [
         (x, y) => zyIko("ziemia", x, y, 7),
@@ -190,7 +191,8 @@ function tdRulesHow(x, y, w, bot) {
     pg = TD_RULES_PAGES[R.p],
     n = TD_RULES_PAGES.length;
   tdDataText(pg.t, x + w / 2, y + 13, TDF(900, 16), TDUI.title, "center");
-  const rows = pg.rows || tdDataCalc(),
+  if (pg.draw) pg.draw(x, y + 20, w, bot - 34);
+  const rows = pg.draw ? [] : pg.rows || tdDataCalc(),
     step = (bot - 38 - (y + 26)) / rows.length,
     fs = rows.length > 5 ? 10.5 : 12;
   rows.forEach(([ico, txt], i) => {

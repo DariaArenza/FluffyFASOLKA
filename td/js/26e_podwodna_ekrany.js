@@ -161,11 +161,11 @@ function tdDrawEnd() {
     // rada: co innego po każdej przegranej (wg liczby pokonanych fal)
     const tips = [
         "Rada: wieża gromu najlepiej radzi sobie ze stadem latawców.",
-        "Rada: na Kryształowe ptaki stawiaj wieże ognia. Są na nie wrażliwe, a ogień omija pancerz.",
+        "Rada: na Kryształowe ptaki stawiaj wieże ognia. Są na nie podatne, a ogień omija pancerz.",
         "Rada: pokonaj Porywacza najpierw – przyspiesza całą grupę.",
         "Rada: Ducha chmur bij gromem, gdy opadnie jego mgła.",
         "Rada: Chmuraki są odporne na grom, ogień i ziemię. Skrusz je wieżą powietrza.",
-        "Rada: na co stwór jest wrażliwy, sprawdzisz w „Co i jak?” → Stwory.",
+        "Rada: na co stwór jest podatny, sprawdzisz w „Co i jak?” → Stwory.",
         "Rada: parasol Parasolnika zużyje się najszybciej od wieży gromu.",
         "Rada: dwie wieże na tym samym poziomie, które stoją dość blisko, można połączyć.",
         "Rada: dobieraj karty do wież, które już masz.",

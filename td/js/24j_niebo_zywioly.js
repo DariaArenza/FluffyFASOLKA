@@ -110,6 +110,7 @@ const zyTeraz = () => (TD.L ? zySklad(TD.L, zyNr()) : []);
 const zyGlowne = (l) => l.filter(([z, u]) => z && u >= ZYS.gl).slice(0, 3).map(([z]) => z);
 const zyFala = (L, w) => zyGlowne(zySklad(L, w));
 // Ile razy mocniej wieża o żywiołach l bije średnio całą falę (skl – zySklad); zyOcena: 1 – warto, -1 – nie warto, 0 – zwyczajnie
+const zyPct = (m) => (m > 0 ? "+" : "−") + Math.round(100 * Math.abs(zyMn(m) - 1)) + "%"; // „+50%” albo „−50%” obrażeń, do napisów
 const zyMn = (m) => (m > 0 ? ZYS.mocno : m < 0 ? ZYS.slabo : 1);
 const zySred = (l, skl) => skl.reduce((s, [z, u]) => s + u * zyMn(zyMocL(l, z)), 0);
 const zyOcena = (l, skl) => {
@@ -206,7 +207,7 @@ function zyTick(dt) {
 }
 
 // ---------- zapowiedź ----------
-const TD_ZYW = { open: false };
+const TD_ZYW = { open: false, wid: "fala" }; // wid – widok: „fala”, „kolo” (co bije co) albo „tabela”
 // Najmocniejsze i najsłabsze żywioły wież na żywioł stwora z
 const zyLista = (m) => TD_TORD.filter((k) => ZY_W[k] === m);
 // Wieże żywiołu m słowami: jedna albo dwie z nazwy, cztery – „wieże wody”
@@ -225,8 +226,9 @@ function zyZapowiedz(dt) {
   } catch (err) {}
   TD.zyB -= dt;
 }
-function zyOkno() {
+function zyOkno(wid) {
   TD_ZYW.open = true;
+  TD_ZYW.wid = wid || "fala";
   TD.menu = TD.merge = null;
   try {
     localStorage.setItem("lbd_zyw", "1");
