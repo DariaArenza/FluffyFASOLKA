@@ -1,6 +1,6 @@
 # Little Bean Defense – stwory i bossowie
 
-Stan na lbd-0.9.92. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Dane w `TD_EN` (24) i `TD_MROK` / `TD_NOWE` (33). Uwaga: `34_tempo.js` przy starcie gry przelicza szybkość i zdrowie, więc liczby w 24 i 33 są sprzed przeliczenia; niżej podane są te, które działają w grze (bez mnożnika fali i mapy).
+Stan na lbd-0.9.122. Żywioł każdego stwora i na co jest wrażliwy: `wieze.md`, „Żywioły”. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Dane w `TD_EN` (24) i `TD_MROK` / `TD_NOWE` (33). Uwaga: `34_tempo.js` przy starcie gry przelicza szybkość i zdrowie, więc liczby w 24 i 33 są sprzed przeliczenia; niżej podane są te, które działają w grze (bez mnożnika fali i mapy).
 
 ## Zwykłe stwory
 | Stwór | Zdrowie | Szybkość | Życia | Co robi | Wygląd |

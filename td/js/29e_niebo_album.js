@@ -99,7 +99,7 @@ function tdAlbumDraw() {
   ctx.fillRect(0, 0, VW, VH);
   (A.open === "droga" ? tdDrogaNowe : tdAlbumFoe)(A);
 }
-// Strony (A.pg): zwykłe stwory, mroczne i nowe z fal 21–100 (33), a na końcu tabela wrażliwości na żywioły (zyTabela, 28za)
+// Strony (A.pg): zwykłe stwory, mroczne i nowe z fal 21–100 (33), a na końcu tabela wrażliwości na żywioły (zyTabelaStw, 28za)
 const TD_ALB_PG = [
   ["Fale 1–20", (t) => !tdFarFoe(t)],
   ["Mroczne", (t) => !!TD_EN[t].base],
@@ -122,8 +122,8 @@ function tdAlbumAll(x, y, w, bot) {
     bx += bw + 6;
   });
   if (zyw) {
-    zyTabela(x - 14, y - 16, w + 28);
-    return void tdRulesHint("Żywioł ma cała fala. Zobaczysz go w zapowiedzi fali i na karcie stwora.", x, bot - 20, w);
+    zyTabelaStw(x, y + 26, w);
+    return void tdRulesHint("Każdy stwór ma stały żywioł, mroczny taki sam jak zwykły. Dotknij stwora, aby poznać szczegóły.", x, bot - 20, w);
   }
   tdDataText(`Poznane: ${TD_EORD.filter((t) => A.seen[t]).length}/${TD_EORD.length}`, x + w, y + 12, TDF(700, 11.5), TDUI.sub, "right", w - (bx - x) - 6);
   all.forEach((t, i) => {
@@ -136,7 +136,7 @@ function tdAlbumAll(x, y, w, bot) {
     ctx.fillStyle = ok ? (b ? "#FFE9C7" : "#EFE8FA") : "#EDEAF3";
     rr(cx - cw / 2 + 2.5, cy, cw - 5, ch - 7, 13);
     ctx.fill();
-    const my = cy + (ch - 34) / 2 + 3;
+    const my = cy + (ch - 34) / 2 - 4;
     if (ok) tdFoeIcon(t, cx, my + ({ kro: 7, par: 3, bal: 3, smo: 12 }[tdRodz(t)] || 0), t === "smo" ? 0.72 : b ? 0.8 : 1.5);
     else {
       const k = b ? 64 : 120;
@@ -146,7 +146,8 @@ function tdAlbumAll(x, y, w, bot) {
     ctx.font = TDF(800, 10.5);
     ctx.textAlign = "center";
     const L = tdWrap(ok ? TD_EN[t].n : "?", cw - 10);
-    L.forEach((l, j) => ctx.fillText(l, cx, cy + ch - 15 - 11 * (L.length - 1 - j), cw - 8));
+    L.forEach((l, j) => ctx.fillText(l, cx, cy + ch - 28 - 11 * (L.length - 1 - j), cw - 8));
+    if (ok) zyKrotko(t, cx, cy + ch - 17, 3.9);
     if (ok) TDui.push({ x: cx - cw / 2, y: cy, w: cw, h: ch - 6, fn: () => tdRulesCard(t) });
   });
 }
@@ -167,6 +168,11 @@ function tdAlbumFoe(A) {
   ctx.fillStyle = "rgba(255,255,255,.6)";
   circ(x + 74, y + 90, 40);
   tdFoeIcon(t, x + 80, y + 100 + ({ kro: 10, par: 8, smo: 16 }[tdRodz(t)] || 3), t === "smo" ? 1.15 : d.boss ? 1.45 : tdFarFoe(t) && !d.base ? 2.4 : 3);
+  // na co wrażliwy i odporny, pod obrazkiem
+  if (zyStwora(t)) {
+    tdDataText("Wrażliwy · odporny", x + 80, y + 168, TDF(800, 10), TDUI.sub, "center");
+    zyKrotko(t, x + 80, y + 182, 5);
+  }
   ctx.textAlign = "left";
   ctx.fillStyle = TDUI.title;
   ctx.font = TDF(900, 18);

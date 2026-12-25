@@ -16,7 +16,7 @@ Testerzy: od połowy gry nic się nie dzieje i nie ma na co wydać monet. Najwy�
 
 | Towar | Co robi | Cena |
 |---|---|---|
-| Fałszywy drogowskaz | gracz wybiera żywioł następnej fali z dwóch; od 41. fali zastępuje oba żywioły | mała |
+| Fałszywy drogowskaz | gracz wybiera żywioł następnej fali z dwóch; wszystkie stwory tej fali mają wtedy ten żywioł zamiast własnego | mała |
 | Mgła zapomnienia | stwory zapominają znaną wieżę i przez 5 fal nie uczą się nowej | mała |
 | Miękki koc | przez 5 fal pierwsze 3 stwory, które dojdą do bazy, nie zabierają żyć (oprócz bossa) | średnia |
 | Bocian | przez 5 fal raz na falę odnosi stwora spod bazy (od 85% drogi) na początek (oprócz bossa) | średnia |

@@ -15,7 +15,7 @@ let KUP = {
 };
 // Towary: n – nazwa, k – ile razy średnia cena, c / cl – kolor i tło karty, ok – kiedy może być w ofercie, op – opis
 const KUP_T = {
-  drog: { n: "Fałszywy drogowskaz", k: 0.5, c: "#4C9A72", cl: "#DFF3E4", op: () => "Zmyli stwory: wybierasz żywioł całej następnej fali." },
+  drog: { n: "Fałszywy drogowskaz", k: 0.5, c: "#4C9A72", cl: "#DFF3E4", op: () => "Zmyli stwory: w następnej fali wszystkie mają żywioł, który wybierzesz." },
   mgla: {
     n: "Mgła zapomnienia",
     k: 0.5,
@@ -49,7 +49,7 @@ const kupKarty = () => Object.keys(TD_KART).filter((id) => TD_KART[id][0] !== "n
 // Na które stwory jest mocny żywioł z
 const kupMocna = (z) => {
   const l = ZY_ST.filter((q) => ZY[q].slab.includes(z)).map((q) => ZY[q].d);
-  return l.length ? ` Mocna na fale ${zyLaczZ(l)}.` : "";
+  return l.length ? ` Mocna na stwory ${zyLaczZ(l)}.` : "";
 };
 function kupLos(n) {
   const r = tdRng((TD.kartS || 1) + 7717 * TD.wave + 40503 * n);
@@ -61,7 +61,7 @@ function kupOferta() {
   if (TD.kup && TD.kup.w === TD.wave) return TD.kup;
   const r = kupLos(1),
     los = (l) => l.splice(Math.floor(r() * l.length), 1)[0],
-    zy = ZY_ST.filter((z) => !zyFala(TD.L, TD.wave + 1).includes(z)),
+    zy = ZY_ST.filter((z) => z !== zyFala(TD.L, TD.wave + 1)[0]), // bez żywiołu, którego i tak jest najwięcej
     farby = Object.keys(ZY),
     l = [];
   TD.kup = { w: TD.wave, zz: [los(zy), los(zy)], fz: los(farby), l };

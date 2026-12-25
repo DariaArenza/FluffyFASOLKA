@@ -74,8 +74,8 @@ const TD_RULES_PAGES = [
   {
     t: "Żywioły",
     rows: [
-      [(x, y) => zyIko("ogien", x, y, 7), `Od ${ZYS.od}. fali co druga fala ma żywioł, a po 20. fali każda. Zapowiedź i znaczek przy liczniku fali mówią, co idzie.`],
-      ["▲", `Wieża dobra na dany żywioł bije ×${tdNum(ZYS.mocno)}, a słaba ×${tdNum(ZYS.slabo)}. Podczas budowy pokazują to strzałki: zielona i różowa.`],
+      [(x, y) => zyIko("ogien", x, y, 7), "Każdy stwór ma swój stały żywioł: pokazuje go znaczek przy stworze i jego karta. Znaczki przy liczniku fali mówią, kogo będzie najwięcej."],
+      ["▲", `Wieża mocna na stwora bije ×${tdNum(ZYS.mocno)}, a słaba ×${tdNum(ZYS.slabo)}. Podczas budowy zielona strzałka: dobra na najbliższą falę, różowa: słaba.`],
       [
         (x, y) => zyIko("lod", x, y, 7),
         "Na stwory ognia: wieże lodu i wody. Na powietrze: gromu i ziemi. Na wodę: gromu, na ziemię: powietrza, na lód: ognia. Odporności pokazuje tabela: Stwory → „Na co wrażliwe”.",
@@ -85,7 +85,7 @@ const TD_RULES_PAGES = [
         `Wieże powietrza kruszą stwory ziemi: przez ${ZYS.kruT} s dostają o ${tdPct(ZYS.kru)} więcej obrażeń od wszystkich wież. Stwory lodu i powietrza spowalniają i cofają o połowę słabiej.`,
       ],
       [(x, y) => zyIko("woda", x, y, 7), "Deszczowa moczy stwory. Mokry stwór dostaje więcej obrażeń od wież gromu i lodu, więc stawiaj je razem."],
-      ["=", "Połączona wieża ma oba żywioły i liczy się lepszy. Altana i bossowie do 20. fali nie mają żywiołu. Od 41. fali idą dwa żywioły naraz."],
+      ["=", "Połączona wieża ma oba żywioły i liczy się lepszy. Altana i Nocny Smok nie mają żywiołu."],
     ],
   },
   {

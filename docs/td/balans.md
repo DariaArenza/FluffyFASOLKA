@@ -1,6 +1,6 @@
 # Little Bean Defense – balans
 
-Stan na lbd-0.9.111. **Opis stanu, nie historia:** nowy pomiar wpisz w miejsce starego.
+Stan na lbd-0.9.122. **Opis stanu, nie historia:** nowy pomiar wpisz w miejsce starego.
 
 ## Cel trudności
 Przeciętny gracz zwykle wygrywa 20 fal mieszaną obroną, początkujący nie zawsze. Jedna obrona nie może być jedyną dobrą. Gra ma stawiać opór: gdy przeciętny gracz przechodzi mapę bez straty życia, jest nudno (uwaga: „ładna gra, ale nudna, szybko się nudzi”).
@@ -53,6 +53,27 @@ Różnice mieszczą się w przypadku: wiatr niczego nie psuje, ale też wyraźni
 
 Różnice mieszczą się w przypadku. Bot sam stawia wieże blisko, więc zysk gracza na pętli może być większy. Większy promień sąsiada też nic nie zmienił (mieszana 95–100 → 90–100%).
 
+## Stały żywioł każdego stwora (lbd-0.9.122, 25.12.2026, z łączeniem)
+Wygrane przeciętnego gracza, żywioł fali (0.9.121) → żywioł stwora (0.9.122). Mieszane po 20 gier; z jednego żywiołu przed 20, po 10 (różnice do ok. 30 punktów mogą być przypadkiem).
+
+| Obrona | Wietrzna łąka | Ogród | Wełniana Dolina | Burzowa przełęcz |
+|---|---|---|---|---|
+| Mieszana z dawnych (`mix`) | 90 → 100% | 85 → 95% | 95 → 90% | 100 → 100% |
+| Różnorodna (`roz`) | 95 → 100% | 90 → 85% | 95 → 85% | 95 → 100% |
+| Wszystkie żywioły (`wsz`) | 95 → 100% | 100 → 95% | 100 → 90% | 100 → 100% |
+| Nowe z dawnymi (`nm`) | 100 → 85% | 100 → 100% | 100 → 100% | 95 → 95% |
+| Tylko ogień | 60 → 70% | 60 → 70% | 0 → 20% | 55 → 50% |
+| Tylko woda | 20 → 0% | 60 → 20% | 20 → 20% | 30 → 0% |
+| Tylko ziemia | 10 → 40% | 70 → 10% | 45 → 40% | 35 → 80% |
+| Tylko lód | 75 → 70% | 65 → 80% | 90 → 80% | 40 → 80% |
+| Tylko powietrze | 20 → 10% | 85 → 0% | 60 → 0% | 15 → 0% |
+| Tylko grom | 35 → 70% | 70 → 60% | 85 → 80% | 75 → 90% |
+
+- Początkujący po zmianie (20 gier; łąka, Ogród, Wełniana, Burzowa): `mix` 75 / 45 / 55 / 85%, `wsz` 95 / 70 / 65 / 80%, `nm` 75 / 90 / 80 / 55%.
+- O obronie z jednego żywiołu rozstrzyga **Kryształowy ptak**: ma pancerz 4, więc połowa obrażeń prawie nic mu nie robi. Dlatego samo powietrze przegrywa.
+- Odrzucone: odporność ×0,65 (sam ogień 100% na każdej mapie, inne też mocniejsze), ×0,6 z mocniejszymi ×1,35 (to samo), lód odporny na lód zamiast na powietrze (samo powietrze 80–100%, sam lód 0–40%).
+- Tabele niżej pochodzą sprzed tej zmiany.
+
 ## Żywioły i wieże (25.12.2026, z łączeniem, 20 gier na komórkę)
 Przeciętny gracz, wygrane. „→” to zmiana lbd-0.9.107 → 0.9.108 (tylko te obrony zawierają zmienione wieże; reszta z lbd-0.9.107).
 
@@ -88,7 +109,7 @@ Wieże ognia, wody i ziemi pojedynczo mierzone przed odpornościami (lbd-0.9.106
 - Początkujący (łąka, Ogród, Wełniana, Burzowa): mieszana z dawnych 55 / 40 / 55 / 80%, wszystkie żywioły 100 / 75 / 70 / 95%, **mieszana z nowych 98 / 100 / 93 / 90 → 93 / 100 / 88 / 73%** (40 gier na mapę, lbd-0.9.107 → 0.9.108). Cel 70–85% osiągnięty tylko na Burzowej.
 - **Czemu mieszana z nowych jest łatwa:** Sterowiec zadawał 37–46% wszystkich obrażeń (nie ma zasięgu, więc złe miejsce mu nie szkodzi), Bałwanek tylko 3–7%, a reszta trzyma tłum razem. Osłabione: Bałwanek, Lodziarnia i Sterowiec, najwięcej na 3. i 4. poziomie. Dalej nie warto: Burzowa spada poniżej 70% (przegrywa się tam wcześnie, w 8.–15. fali), zanim łąka i Ogród (przegrywa się w 20.) drgną.
 - Sprawdzone i odrzucone: słabsze działanie na bossy (bez skutku), Słoik −35% (prawie bez skutku), mocniejsze cięcia Bałwanka i Lodziarni (Burzowa 56–64%). Potrzeba by ok. 30% więcej zdrowia stworów, a to zabrałoby wygrane dawnym obronom. Obniżenie monet na Ogrodzie też nie działa (niżej: „Ogród: monety na start”).
-- **Ogród:** żywioł 20. fali (bossowie) decyduje o wyniku. Ustalona kolejność `zyK` z ogniem na końcu obniżyła sam ogień z 90 do 60%; samo przestawianie środka nie działało (80–95%). Ziemię obniżyła odporność. Osłabianie smoczka i `hpMul` 2,5 odrzucone (to drugie zabierało początkującym: 27%).
+- **Ogród:** żywioł 20. fali (bossowie) decyduje o wyniku. Do lbd-0.9.121 pilnowała tego ustalona kolejność żywiołów fal, teraz decyduje żywioł Królowej dmuchawców (ziemia). Ziemię obniżyła odporność. Osłabianie smoczka i `hpMul` 2,5 odrzucone (to drugie zabierało początkującym: 27%).
 - Obrona z jednego żywiołu ma być ryzykowna (cel). **Woda była za słaba** (przegrywała w 8.–10. fali): Muszla i Bańki dostały ok. +10–15%. Samo powietrze na Burzowej (15%) zostaje słabe: jego wieże spowalniają i cofają, a nie ranią. Podniesienie Dzwonków do 7–8 dawało samym Dzwonkom 65% na łące i 90% na Ogrodzie, więc zostało 6; mocniejszy Podmuch nic nie dał.
 - Do obserwacji: Magnes na Ogrodzie (85%) za mocny; Lodziarnia i Sterowiec same prawie nie wygrywają (0–5%), mają stać z innymi. Jeśli testerzy uznają je za bezużyteczne, oddać siłę najpierw Lodziarni.
 - Sterowiec wybierał z początku największą grupę na całej mapie i ciągle był w drodze (0% wygranych). Pomogło ważenie odległości i szybkość 95 → 125.

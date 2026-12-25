@@ -228,7 +228,7 @@ TD_RULES_PAGES.splice(-1, 0, {
       (x, y) => uiIco("kram", x, y, 1, TDUI.violet),
       `Jeż z kramem przylatuje w przerwie po ${KUP.od}. fali i potem co ${KUP.co} fal. Dotknij go i kup jedną z trzech rzeczy. Im późniejsza fala, tym drożej.`,
     ],
-    [(x, y) => kupTowar("drog", x, y, 0.3), "Fałszywy drogowskaz: wybierasz żywioł całej następnej fali z dwóch."],
+    [(x, y) => kupTowar("drog", x, y, 0.3), "Fałszywy drogowskaz: wybierasz jeden z dwóch żywiołów i w następnej fali mają go wszystkie stwory."],
     [(x, y) => kupTowar("mgla", x, y, 0.32), `Mgła zapomnienia: stwory zapominają wieżę, którą znają, i przez ${KUP.ile} fal nie uczą się nowej.`],
     [(x, y) => kupTowar("koc", x, y, 0.3), `Miękki koc: przez ${KUP.ile} fal pierwsze ${KUP.koc} stwory, które dojdą do bazy, nie zabierają żyć. Nie działa na bossa.`],
     [(x, y) => kupTowar("boc", x, y, 0.36), `Bocian: przez ${KUP.ile} fal raz w każdej fali odnosi stwora spod bazy na początek drogi. Bossa nie uniesie.`],

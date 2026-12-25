@@ -173,22 +173,22 @@ function zyMenu(f, m) {
 }
 // Na przycisku wieży: znaczek żywiołu i strzałka na najbliższą falę
 function zyPrzycisk(id, x, y) {
-  const m = zyOcena(id, zyTeraz());
+  const m = zyOcena(zyW(id), zyTeraz());
   if (ZY_W[id]) zyIko(ZY_W[id], x - 15, y - 14, 4.6);
   if (m) zyStrzalka(m, x + 15, y - 14, 6.4);
 }
 
 // ---------- karta wieży ----------
-// Pasek „na następną falę”: [tekst, 1 / -1] albo null
+// Pasek „na tę falę”: [tekst, 1 / -1] albo null. Stwory fali mają różne żywioły, więc liczy się średnia
 // w – wieża na mapie (z farbą kupca) albo null
 function zyPasekTxt(k, w) {
-  const zz = zyTeraz(),
-    kto = zz.map((z) => ZY[z].d).join(" i "),
-    m = w ? Math.sign(zz.reduce((s, z) => s + zyMocL(zyWM(w), z), 0)) : zyOcena(k, zz);
+  const l = w ? zyWM(w) : zyW(k),
+    skl = zyTeraz(),
+    m = zyOcena(l, skl);
   if (!m) return null;
-  const wia = k === "wia",
-    s = m > 0 ? (wia ? "kruszy stwory" : `bije ×${tdNum(ZYS.mocno)}`) : wia ? "spowalnia ×0,5" : `bije ×${tdNum(ZYS.slabo)}`;
-  return [`Na falę ${kto}: ${s}`, m];
+  const co = m > 0 ? "dobra" : "słaba",
+    naj = skl.filter(([z]) => zyMocL(l, z) === m).map(([z]) => ZY[z].d);
+  return [`Na falę ${zyNr()} ${co}: ${m > 0 ? "mocna na stwory" : "odporne stwory"} ${zyLaczZ(naj.slice(0, 2))}`, m];
 }
 function zyPasek(p, x, y, w) {
   ctx.fillStyle = p[1] > 0 ? "#DDF4E6" : "#FDE3EC";
@@ -199,43 +199,44 @@ function zyPasek(p, x, y, w) {
 }
 
 // ---------- fala ----------
-// Znaczki przy liczniku fali; dotknięcie otwiera okienko „Żywioły”
+// Znaczki głównych żywiołów przy liczniku fali; dotknięcie otwiera okienko „Żywioły”
 function zyPrzyFali(x, y) {
-  const l = zyTeraz();
-  l.forEach((z, i) => zyIko(z, x - 15 * i, y, 5.2));
+  const l = zyGlowne(zyTeraz());
+  l.forEach((z, i) => zyIko(z, x - 15 * (l.length - 1 - i), y, 5.2));
   if (l.length) TDui.push({ x: x - 15 * l.length + 4, y: y - 9, w: 15 * l.length + 6, h: 18, fn: zyOkno });
 }
 function zyBaner() {
   if (TD.mode !== "build" || !(TD.zyB > 0) || TD.msg || TD.menu || TD.merge || TD.swTip > 0 || kartCzeka()) return;
-  const l = zyTeraz();
+  const skl = zyTeraz(),
+    l = zyGlowne(skl);
   if (!l.length) return;
-  const t1 = `Przygotuj się: idzie fala ${l.map((z) => ZY[z].d).join(" i ")}!`,
-    slab = [...new Set(l.flatMap((z) => ZY[z].slab))],
-    t2 = `Najmocniej biją: ${zyLaczZ(l.length > 1 ? slab.map((z) => ZY[z].n) : slab.flatMap(zyWieze))}`,
+  const naj = zyNajlepsze(skl),
+    t1 = `Fala ${zyNr()}: ${l.length > 1 ? "głównie stwory" : "stwory"} ${zyLaczZ(l.map((z) => ZY[z].d))}`,
+    t2 = naj.length ? `Najmocniej biją: wieże ${zyLaczZ(naj.map((z) => ZY[z].d))}` : "Żaden żywioł nie jest wyraźnie najlepszy",
     a = Math.min(1, (8 - TD.zyB) / 0.3, TD.zyB / 0.5);
   ctx.save();
   ctx.globalAlpha = Math.max(0, a);
   ctx.font = TDF(900, 14.5);
   const w1 = ctx.measureText(t1).width;
   ctx.font = TDF(700, 11.5);
-  const w = Math.max(w1, ctx.measureText(t2).width) + 68 + (l.length > 1 ? 24 : 0),
+  const w = Math.max(w1, ctx.measureText(t2).width) + 44 + 24 * l.length,
     x = VW / 2 - w / 2,
     y = uiPodRzad(x, kupDymekY()),
-    tx = x + 48 + (l.length > 1 ? 24 : 0);
+    tx = x + 24 + 24 * l.length;
   uiSlab(x, y, w, 44, 16);
   ctx.fillStyle = ZY[l[0]].cl;
   rr(x + 5, y + 5, tx - x - 12, 34, 12);
   ctx.fill();
-  l.forEach((z, i) => zyIko(z, x + 23 + 25 * i, y + 22, 9));
+  l.forEach((z, i) => zyIko(z, x + 21 + 24 * i, y + 22, 8.5));
   tdDataText(t1, tx, y + 19, TDF(900, 14.5), TDUI.title);
   tdDataText(t2, tx, y + 35, TDF(700, 11.5), TDUI.text);
   ctx.restore();
   TDui.push({ x, y, w, h: 44, fn: zyOkno });
 }
-// Tabela „kto na co jest wrażliwy”: okienko „Żywioły” i strona w „Co i jak?” → Stwory (29e)
+// Tabela „kto na co jest wrażliwy”: okienko „Żywioły” (w encyklopedii jest zyTabelaStw)
 function zyTabela(x, y, w) {
   // wieże żywiołów zz: znaczek żywiołu i obrazki obok siebie; przy dwóch żywiołach (osiem wież) zamiast obrazków nazwa, bo obrazki by się nakładały
-  const teraz = zyTeraz(),
+  const teraz = zyFala(TD.L || TD_LEVELS[0], TD.L ? zyNr() : 1),
     kol = (zz, cx, cy, m, sz) => {
       const L = zz.map(zyLista),
         n = L.reduce((s, l) => s + l.length, 0),
@@ -245,8 +246,8 @@ function zyTabela(x, y, w) {
         zyIko(z, px + 5, cy, 4.8);
         if (n > 5) {
           const s = ZY[z].N;
-          tdDataText(s, px + 14, cy + 4, TDF(800, 11.5), TDUI.title);
-          px += 14 + ctx.measureText(s).width + 8;
+          tdDataText(s, px + 13, cy + 4, TDF(800, zz.length > 2 ? 10 : 11.5), TDUI.title); // trzy żywioły (ziemia) mniejszą czcionką
+          px += 13 + ctx.measureText(s).width + (zz.length > 2 ? 5 : 8);
           return;
         }
         px += 13 + krok / 2;
@@ -274,7 +275,7 @@ function zyTabela(x, y, w) {
           cx + sz - px - 12,
         );
       }
-      zyStrzalka(m, px + 3, cy, 4.6);
+      if (zz.length < 3) zyStrzalka(m, px + 3, cy, 4.6);
     };
   tdDataText("Stwory", x + 22, y + 52, TDF(800, 11), TDUI.sub);
   tdDataText(`Najmocniej (×${tdNum(ZYS.mocno)})`, x + 128, y + 52, TDF(800, 11), "#1F7A4B");
@@ -287,11 +288,63 @@ function zyTabela(x, y, w) {
     if (teraz.includes(z)) ((ctx.strokeStyle = "#F7B84A"), (ctx.lineWidth = 2.5), rr(x + 14, by, w - 28, 34, 11), ctx.stroke());
     zyIko(z, x + 34, by + 17, 8);
     tdDataText(ZY[z].N, x + 52, by + (teraz.includes(z) ? 16 : 21), TDF(900, 13), TDUI.title);
-    if (teraz.includes(z)) tdDataText(TD.mode === "wave" ? "ta fala" : "następna", x + 52, by + 28, TDF(700, 10), TDUI.sub);
+    if (teraz.includes(z)) tdDataText(TD.mode === "wave" ? "w tej fali" : "następna fala", x + 52, by + 28, TDF(700, 10), TDUI.sub);
     kol(ZY[z].slab, x + 128, by + 17, 1, 198);
     kol(ZY[z].odp, x + 334, by + 17, -1, w - 352);
   });
   tdDataText("Połączona wieża ma oba żywioły i liczy się lepszy. Altana nie ma żywiołu.", x + w / 2, y + 252, TDF(600, 10.5), TDUI.sub, "center", w - 36);
+}
+// Encyklopedia: przy każdym żywiole wszystkie jego stwory (niepoznane jako cienie) oraz mocne i słabe wieże („Co i jak?” → Stwory → „Na co wrażliwe”)
+function zyTabelaStw(x, y, w) {
+  const xm = x + w - 232,
+    xs = x + w - 112;
+  tdDataText("Stwory", x + 104, y + 12, TDF(800, 11), TDUI.sub);
+  tdDataText(`Wrażliwe na (×${tdNum(ZYS.mocno)})`, xm, y + 12, TDF(800, 11), "#1F7A4B");
+  tdDataText(`Odporne na (×${tdNum(ZYS.slabo)})`, xs, y + 12, TDF(800, 11), "#B83468");
+  ZY_ST.forEach((z, i) => {
+    const by = y + 18 + 41 * i,
+      cy = by + 19,
+      l = Object.keys(ZY_S).filter((t) => ZY_S[t] === z),
+      krok = Math.min(40, (xm - x - 112) / l.length);
+    ctx.fillStyle = ZY[z].cl;
+    rr(x, by, w, 38, 11);
+    ctx.fill();
+    zyIko(z, x + 20, cy, 8);
+    tdDataText(ZY[z].N, x + 38, cy + 4.5, TDF(900, 12.5), TDUI.title);
+    l.forEach((t, j) => {
+      const px = x + 104 + krok * (j + 0.5),
+        b = TD_EN[t].boss;
+      if (TD_ALBUM.seen[t]) {
+        tdFoeIcon(t, px, cy + (b ? 6 : { par: 7, bal: 4 }[t] || 3), b ? 0.45 : tdFarFoe(t) ? 0.72 : t === "par" ? 0.8 : 0.92);
+        TDui.push({ x: px - krok / 2, y: by, w: krok, h: 38, fn: () => tdRulesCard(t) });
+      } else ctx.drawImage(tdSil(t, "rgba(120,108,160,.45)"), px - 29, cy + 3 - 58 * 0.575, 58, 58);
+    });
+    const wie = (q, wx, c) =>
+      q.forEach((k, j) => {
+        // dwa w kolumnie, trzeci obok
+        const kx = wx + (j > 1 ? 54 : 0),
+          ky = cy + (q.length > 1 ? 17 * (j % 2) - 8.5 : 0);
+        zyIko(k, kx + 7, ky, 4.8);
+        tdDataText(ZY[k].N, kx + 18, ky + 4, TDF(800, 11), c);
+      });
+    wie(ZY[z].slab, xm, "#1F7A4B");
+    wie(ZY[z].odp, xs, "#B83468");
+  });
+}
+// Krótko pod stworem: zielona strzałka i na co wrażliwy, różowa i na co odporny (lista stworów i „Nowy stwór!”, 29e). cx – środek
+function zyKrotko(t, cx, cy, r) {
+  const z = zyStwora(t);
+  if (!z) return;
+  const q = [[1], ...ZY[z].slab, [-1], ...ZY[z].odp];
+  if (q.length > 5) r *= 0.92; // ziemia ma najwięcej znaczków
+  const k = 2.8 * r,
+    x0 = cx - (k * (q.length - 1) + 0.6 * k) / 2; // środek pierwszego znaczka
+  let px = x0;
+  q.forEach((v, i) => {
+    if (Array.isArray(v)) (i && (px += 0.6 * k), zyStrzalka(v[0], px, cy, r * 1.05));
+    else zyIko(v, px, cy, r);
+    px += k;
+  });
 }
 function zyOknoDraw() {
   if (!TD_ZYW.open) return;
