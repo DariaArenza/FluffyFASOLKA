@@ -191,7 +191,7 @@ function tdHUD() {
   if (TD.msg && !TD.menu && !KUP_O.open) {
     const m = TD.msg;
     ctx.globalAlpha = Math.max(0, Math.min(1, m.t / 0.3, (m.max - m.t) / 0.2 + 0.2));
-    uiDymek(m.s, kupDymekY());
+    uiDymek(m.s, m.dol ? VH - (VW < 720 ? 84 : 44) : kupDymekY());
     ctx.globalAlpha = 1;
   }
 }

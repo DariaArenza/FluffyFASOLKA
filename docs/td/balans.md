@@ -13,6 +13,8 @@ Przeciętny gracz zwykle wygrywa 20 fal mieszaną obroną, początkujący nie za
 | Burzowa przełęcz | 3,3 | 0,045 | 170 | 2394 |
 | Wełniana Dolina | 2,6 | 0,045 | 170 | 2450 |
 
+- **Wieże dochodzące po kolei** (pierwsza gra, lbd-0.9.115) nie zmieniają trudności łąki. Początkujący: mieszana z nowych 90 → 90% (20 gier), mieszana z dawnych 60 → 55% (40 gier, w granicach przypadku). Opcja `odk:1` w `lbd_symulacja.js`.
+- Do lbd-0.9.114 bot nie rozwiewał gęstej chmury (stawiał wieżę na zasłoniętym kręgu za darmo, a chmura dalej spowalniała stwory), więc starsze pomiary Wietrznej łąki i Wełnianej Doliny mogą być trochę zawyżone.
 - Ogród ma mniej zdrowia stworów i więcej monet, bo trzeba obsadzić dwie drogi.
 - Wspólne: `TD_MOC_OD` [0,4; 12] – pierwsze fale łagodniejsze, pełne zdrowie od 12. fali; `TD_FAR_HP` [0,08; 0,006] – wzrost po 20. fali; boss ×0,6 (`bossMul`).
 - Odcinki: wiatr ×1,6, wodospad ×2, gęsta chmura ×0,6 (zasłania krąg, rozwianie 25 monet), senne kręgi −25%, kubraczek 15% (boss 5%).

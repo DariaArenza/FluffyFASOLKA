@@ -32,6 +32,8 @@ Stara mapa 1 „Podniebne wyspy” (widok z boku) jest ukryta pod `td/index.html
 - Tor „Wstęga” wybrany z trzech (`docs/ref_podniebne/burzowa_przelecz_tory.webp`).
 - Wiatr jest jeden na całą mapę i co 14 s fali się odwraca. Stwory idące z wiatrem biegną ×1,6, pod wiatr idą zwykle (nie wolniej, bo odcinki mają przeszkadzać). Na płytach białe smugi, a nie strzałki, bo strzałki pokazują drogę.
 - Pioruny (pomysł użytkowniczki) biją na zmianę w pień, czubek latarni i kulkę łapacza; ten do łapacza leci lewym brzegiem przez całą wysokość mapy. Bez obrażeń.
+- Dane mapy powstają z kopii mapy 1, więc pola, których tu nie ma, trzeba wyzerować (`zjaw`, `chmura`). Zostawiona `chmura` dawała „Rozwiej 25” obok kręgu, które nic nie robiło.
+- Myszka stoi między kryształem a lewą drogą (226, 254); wcześniej zasłaniała ją wieża. Na nowych mapach sprawdź, czy nie stoi za kręgiem.
 - Trawa: miętowa była za podobna do ogrodu; niebieska „zlewa się z tłem”; złota i oliwkowa odrzucone. Droga zostaje kremowa („droga jest ok”); własny kolor drogi mapy to pole `kost` w stylu.
 - Paleta z pięciu wyraźnych kolorów: ciemna zieleń, granat, krem, koral, złoto.
 
@@ -39,6 +41,7 @@ Stara mapa 1 „Podniebne wyspy” (widok z boku) jest ukryta pod `td/index.html
 - Motyw: wełna i włóczka, nastrój bajkowy i lekki. **Bez nocy:** mapa nocą odrzucona, bo nie pasuje do krainy powietrza; dlatego zjawiskiem jest fala snu w dzień.
 - Ziemia i krzewy w jednym kolorze (miętowe łąki na lawendzie: „za dużo się dzieje”).
 - Senne kafelki usypiają wieże na trzech oznaczonych kręgach (−25%), dywanik daje stworom kubraczek (15% zdrowia, boss 5%). **Liczby zatwierdzone przez użytkowniczkę, zostają.** Wiatraczek i altana na sennych kręgach nic nie tracą, bo nie strzelają. Odrzucone: wersja, w której przysypiały stwory (pomagała graczowi).
+- Myszka stoi na prawo od bazy (549, 308); wcześniej zasłaniała ją wieża.
 - Pole `senne`: każdy taki krąg musi być też w `pads`. Karta ma `cardDiff: 3`, a `diff` zostaje 1.
 
 ## Następna: Podniebna przystań (Kraina Wiatru 4) – wstrzymana do końca poprawek od testerów

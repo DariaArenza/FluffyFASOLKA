@@ -108,7 +108,7 @@ function zyStwor(e, x, y, r) {
       zyPlomien(x + (i - 1) * r * 0.55, y + r * 0.55, r * 0.45 + 0.6 * f, "rgba(255,224,120,.95)");
     }
   if (e.kruT > 0) for (let i = 0; i < 3; i++) ((ctx.fillStyle = i % 2 ? "#8F6242" : "#C79A6C"), circ(x + r * (0.7 * i - 0.7), y + r * 0.8 + (CALM ? 0 : 1.5 * Math.sin(6 * T + i * 2)), 1.7));
-  if (!e.zy) return;
+  if (!e.zy || e.tlZ) return; // tlZ – w gromadzie znaczek ma ktoś obok (26b)
   const b = TD_EN[e.t].boss,
     s = b ? 7 : 4,
     a = 1 - (T - (e.zyT === undefined ? -9 : e.zyT)) / 0.5;

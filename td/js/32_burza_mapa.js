@@ -221,6 +221,7 @@ TD_LEVELS.push(
     sub: "Trudna · zmienny wiatr, 20 fal",
     cardDiff: 3,
     diff: 2,
+    chmura: null, // bez gęstej chmury (pole nie może przejść z mapy 1: wisiała obok kręgu i brała 25 monet za nic)
     zjaw: null, // zamiast zjawiska z 35 ta mapa ma zmienny wiatr i pioruny (pole nie może przejść z mapy 1)
     req: 1, // otwiera się po wygraniu Ogrodu dmuchawców
     thumb: [866, 130, 230], // wycinek mapy na karcie: Burzowa latarnia
@@ -235,7 +236,7 @@ TD_LEVELS.push(
     A: buTrasa(),
     gate: [914, 420],
     base: [330, 290],
-    mouse: [250, 302],
+    mouse: [226, 254], // tak, żeby nie zasłaniała jej wieża z żadnego kręgu
     pads: [
       [270, 180],
       [358, 212],
