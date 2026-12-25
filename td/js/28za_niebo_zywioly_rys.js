@@ -99,7 +99,7 @@ function zyStrzalka(m, x, y, r) {
 }
 
 // ---------- na mapie ----------
-// Stwór: płomyki, znaczek żywiołu, chwilę po ciosie strzałka (mocny / słaby)
+// Stwór: płomyki i chwilę po ciosie strzałka (mocny / słaby). Znaczka żywiołu na drodze nie ma (użytkowniczka, 26.12.2026): jest przy liczniku fali
 function zyStwor(e, x, y, r) {
   if (e.pal > 0)
     for (let i = 0; i < 3; i++) {
@@ -108,14 +108,12 @@ function zyStwor(e, x, y, r) {
       zyPlomien(x + (i - 1) * r * 0.55, y + r * 0.55, r * 0.45 + 0.6 * f, "rgba(255,224,120,.95)");
     }
   if (e.kruT > 0) for (let i = 0; i < 3; i++) ((ctx.fillStyle = i % 2 ? "#8F6242" : "#C79A6C"), circ(x + r * (0.7 * i - 0.7), y + r * 0.8 + (CALM ? 0 : 1.5 * Math.sin(6 * T + i * 2)), 1.7));
-  if (!e.zy || e.tlZ) return; // tlZ – w gromadzie znaczek ma ktoś obok (26b)
+  if (!e.zy || e.tlZ) return; // tlZ – w gromadzie strzałkę pokazuje ktoś obok (26b)
   const b = TD_EN[e.t].boss,
-    s = b ? 7 : 4,
     a = 1 - (T - (e.zyT === undefined ? -9 : e.zyT)) / 0.5;
-  zyIko(e.zy, x - r * 0.85, y - r * 0.85, s);
   if (a <= 0) return;
   ctx.globalAlpha = Math.min(1, 2 * a);
-  zyStrzalka(e.zyZ, x - r * 0.85, y - r * 0.85 - (b ? 17 : 11) - (CALM ? 0 : 4 * (1 - a)), b ? 6.5 : 4.6);
+  zyStrzalka(e.zyZ, x - r * 0.85, y - r * 0.85 - (CALM ? 0 : 4 * (1 - a)), b ? 6.5 : 4.6);
   ctx.globalAlpha = 1;
 }
 // Pod wieżą: półprzezroczysty pierścień w kolorze żywiołu, połączona wieża ma dwa – jeden za drugim (prośba użytkowniczki, 25.12.2026)

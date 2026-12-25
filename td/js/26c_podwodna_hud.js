@@ -197,7 +197,7 @@ function tdDynamic(f) {
   // wieże, stworzenia i myszka – od tyłu do przodu
   const all = [...TD.towers.map((w) => ({ y: w.y, draw: () => tdTowerMap(w) })), ...TD.enemies.map((e) => ({ y: e.y + 0.5, draw: () => tdEnemyMap(e) })), { y: L.mouse[1] + 0.2, draw: tdGuard }];
   if (TD.kupL) all.push({ y: kupMiejsce()[1] + 12, draw: kupMapa }); // wędrowny kupiec (38b)
-  stworyTlok(); // w gromadzie jeden znaczek na żywioł (26b)
+  stworyTlok(); // w gromadzie jedna strzałka na żywioł (26b)
   all.sort((a, b) => a.y - b.y);
   for (const o of all) o.draw();
   uczWieze(); // wieże, które stwory już znają (36)
