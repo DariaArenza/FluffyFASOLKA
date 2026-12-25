@@ -298,41 +298,39 @@ Object.assign(SKY_EN, {
       ready = e.stunCd !== undefined && e.stunCd < 1 ? 1 - Math.max(0, e.stunCd) : 0,
       zar = f === 2 ? "#FF7FB0" : f === 1 ? "#FFC46B" : "#FFF1B8",
       C = { d: "#3F348E", m: "#6657C8", j: "#8C7DE6", b: "#E9E1FF", bl: "#B8A9F2" };
-    // skrzydła: małe, okrągłe łuki po obu stronach
+    // skrzydła nietoperza: ostre czubki, wcięty dół, kości (nie zaokrąglać i nie rozjaśniać: wyglądały jak u motyla)
     for (const m of [-1, 1]) {
       ctx.save();
-      ctx.translate(12 * m, -4);
+      ctx.translate(12 * m, -2);
       ctx.scale(m, 1);
-      ctx.rotate(-0.14 * fl);
-      nsPath(C.d, () => {
-        ctx.moveTo(-4, 6);
-        ctx.bezierCurveTo(2, -12, 14, -24, 27, -25);
-        ctx.bezierCurveTo(33, -25, 35, -20, 33, -15);
-        ctx.quadraticCurveTo(34, -6, 28, -1.6);
-        ctx.quadraticCurveTo(25, 6, 17, 6.4);
-        ctx.quadraticCurveTo(8, 12, -4, 6);
-      });
-      nsPath(C.bl, () => {
-        ctx.moveTo(1, 5);
-        ctx.bezierCurveTo(7, -10, 16, -20.6, 27, -22.4);
-        ctx.quadraticCurveTo(32.4, -21.6, 30.6, -15);
-        ctx.quadraticCurveTo(29.6, -7, 25.8, -3.2);
-        ctx.quadraticCurveTo(22, 3.4, 15.6, 4);
-        ctx.quadraticCurveTo(8, 8, 1, 5);
-      });
-      // palce skrzydła
-      ctx.strokeStyle = C.j;
-      ctx.lineWidth = 1.6;
-      ctx.lineCap = "round";
+      ctx.rotate(-0.16 * fl);
+      const blona = () => {
+        ctx.moveTo(-2, 4);
+        ctx.quadraticCurveTo(4, -14, 14, -25); // ramię
+        ctx.quadraticCurveTo(26, -24, 37, -13); // górny brzeg do czubka
+        ctx.quadraticCurveTo(29.6, -12, 28, -1); // trzy wcięcia od spodu
+        ctx.quadraticCurveTo(21, -4.6, 16.6, 5);
+        ctx.quadraticCurveTo(9, 0.6, -2, 8);
+      };
+      nsPath("#332A78", blona);
+      ctx.save();
       ctx.beginPath();
-      ctx.moveTo(4, 2);
-      ctx.quadraticCurveTo(15, -8, 28, -10);
-      ctx.moveTo(4, 2);
-      ctx.quadraticCurveTo(12, -2, 21, 0);
+      blona();
+      ctx.clip();
+      // jaśniejsze pola błony między kośćmi
+      nsPath("#4B3FA3", () => (ctx.moveTo(14, -22), ctx.quadraticCurveTo(25, -21, 34, -13), ctx.quadraticCurveTo(28, -10, 26.6, -3)));
+      nsPath("#4B3FA3", () => (ctx.moveTo(12, -19), ctx.lineTo(24, -2.6), ctx.quadraticCurveTo(18, -2, 15.6, 2)));
+      nsPath("#4B3FA3", () => (ctx.moveTo(9.6, -16), ctx.lineTo(13, 1.6), ctx.quadraticCurveTo(7, 0, 0, 4)));
+      ctx.restore();
+      // ramię
+      ctx.strokeStyle = C.m;
+      ctx.lineWidth = 3.4;
+      ctx.lineCap = ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(-1, 3);
+      ctx.quadraticCurveTo(4.6, -13, 14, -24);
+      ctx.quadraticCurveTo(25, -23, 34.6, -14);
       ctx.stroke();
-      ctx.fillStyle = "#FFF6D0";
-      tdStar(23.6, -15.6, 2.6);
-      tdStar(21.4, -4.6, 1.7);
       ctx.restore();
     }
     // ogon zawinięty w górę, na końcu gwiazda
