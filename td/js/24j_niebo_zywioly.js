@@ -1,13 +1,13 @@
 // 24j_niebo_zywioly.js — Little Bean Defense: żywioły (uwaga testerów 25.12.2026: „za proste, wieże biją tym samym”) i ogień Piecyka.
-// Fala ma żywioł (zyFala – wynika z mapy i numeru fali, więc wczytanie gry go nie zmienia), stwory biorą go z fali (e.zy).
-// Wieża ma jeden żywioł, połączona – oba swoich składników i liczy się lepszy (zyMoc). Bossowie do 20. fali i Nocny Smok są bez żywiołu.
+// Każdy stwór ma swój stały żywioł (ZY_S, prośba użytkowniczki 25.12.2026: „żeby każdy stwór był na co innego wrażliwy”; do lbd-0.9.121 żywioł miała cała fala).
+// Wieża ma jeden żywioł, połączona – oba swoich składników i liczy się lepszy (zyMoc). Nocny Smok jest bez żywiołu.
 // Woła: tdFoeNew (25c) – zyDaj, tdHit (25c) – zyTraf, tdSkyFire (24c) – zyWiatr i zyWiatrQ, tdSim (25) – zyTick, updateTD (25b) – zyZapowiedz,
 // rysunki – 26b (zyStwor, zyPierscien), 26c (zyMenu, zyBaner, zyOknoDraw), 26d (zyPasek), 26g (zyPrzyFali).
 // slab – żywioły wież mocnych na tego stwora, odp – na które jest odporny
 const ZY = {
   ogien: { n: "ogień", d: "ognia", N: "Ogień", slab: ["lod", "woda"], odp: ["ogien"], c: "#F0587A", cl: "#FFD9E0" },
-  woda: { n: "woda", d: "wody", N: "Woda", slab: ["grom"], odp: ["lod", "woda"], c: "#3E95E0", cl: "#D6EBFF" },
-  ziemia: { n: "ziemia", d: "ziemi", N: "Ziemia", slab: ["wiatr"], odp: ["grom", "ziemia"], c: "#A0704A", cl: "#F3E2CF" },
+  woda: { n: "woda", d: "wody", N: "Woda", slab: ["grom"], odp: ["ogien", "woda"], c: "#3E95E0", cl: "#D6EBFF" },
+  ziemia: { n: "ziemia", d: "ziemi", N: "Ziemia", slab: ["wiatr"], odp: ["ogien", "grom", "ziemia"], c: "#A0704A", cl: "#F3E2CF" },
   lod: { n: "lód", d: "lodu", N: "Lód", slab: ["ogien"], odp: ["wiatr"], c: "#4DBBE6", cl: "#D9F4FD" },
   // powietrze (dodane 25.12.2026, „zapomnieliśmy o tym żywiole”); klucz „wiatr” jest wspólny dla stworów i wież
   wiatr: { n: "powietrze", d: "powietrza", N: "Powietrze", slab: ["grom", "ziemia"], odp: ["wiatr"], c: "#3DB39A", cl: "#D8F5EC" },
@@ -15,6 +15,28 @@ const ZY = {
   grom: { n: "grom", d: "gromu", N: "Grom", c: "#E3A81C", cl: "#FFF1C2" },
 };
 const ZY_ST = ["ogien", "woda", "ziemia", "lod", "wiatr"]; // żywioły stworów
+// Żywioł stwora; mroczne mają żywioł swoich zwykłych wersji. Nowego stwora dopisz tutaj
+const ZY_S = {
+  isk: "ogien",
+  kom: "ogien",
+  kot: "ogien",
+  chm: "ziemia",
+  par: "woda",
+  boss: "woda",
+  sli: "woda",
+  zol: "woda",
+  duch: "woda",
+  zaj: "ziemia",
+  zuk: "ziemia",
+  kro: "ziemia",
+  pus: "ziemia",
+  kpt: "lod",
+  cma: "lod",
+  lat: "wiatr",
+  por: "wiatr",
+  bal: "wiatr",
+};
+const zyStwora = (t) => ZY_S[tdRodz(t)];
 const ZY_W = {
   kry: "lod",
   grom: "grom",
@@ -44,10 +66,11 @@ const ZY_W = {
 let ZYS = {
   mocno: 1.5, // cios w słaby punkt
   slabo: 0.5, // cios w odpornego
-  od: 4, // pierwsza fala z żywiołem, potem co druga, a po 20. każda
-  dwa: 41, // od tej fali dwa żywioły naraz
+  od: 4, // od tej fali zapowiedź „Najmocniej biją…” (wcześniej gracz ma dość nowości); wrażliwości działają od pierwszej
   kru: 0.3, // stwór ziemi trafiony wiatrem kruszy się: o tyle więcej obrażeń od wszystkich wież…
   kruT: 3, // …przez tyle s
+  gl: 0.15, // żywioł z taką częścią zdrowia fali jest jednym z głównych
+  warto: [1.12, 0.92], // średni mnożnik na falę, od którego wieża ma zieloną, i do którego różową strzałkę
 };
 // Żywioły wieży k: [], [jeden] albo [dwa]
 const ZY_PAM = {};
@@ -59,39 +82,49 @@ function zyMocL(l, z) {
   if (!z) return 0;
   return ZY[z].slab.some((q) => l.includes(q)) ? 1 : l.length && l.every((q) => ZY[z].odp.includes(q)) ? -1 : 0;
 }
-// To samo dla całej fali (jeden albo dwa żywioły)
-const zyOcena = (k, zz) => Math.sign(zz.reduce((s, z) => s + zyMoc(k, z), 0));
-// Żywioły fali w (od 1): każda piątka fal z żywiołem ma wszystkie pięć, w kolejności zależnej od mapy
-function zyKolej(L, i) {
-  if (L.zyK && i < L.zyK.length) return L.zyK[i]; // mapa z ustaloną kolejnością pierwszych 20 fal (Ogród)
-  const talia = (q) => {
-    const r = tdRng(104729 * (q + 1) + 7919 * (TD_LEVELS.indexOf(L) + 1)), // seed mapy się powtarza, numer nie
-      a = ZY_ST.slice();
-    for (let t = 0; t < 4; t++) r(); // pierwsze losy z podobnych ziaren są prawie takie same
-    for (let t = a.length - 1; t > 0; t--) {
-      const l = Math.floor(r() * (t + 1));
-      [a[t], a[l]] = [a[l], a[t]];
-    }
-    return a;
-  };
-  return talia(Math.floor(i / ZY_ST.length))[i % ZY_ST.length];
-}
-function zyFala(L, w) {
-  if (L === TD.L && w === TD.drogW && TD.drogZ) return [TD.drogZ]; // „Fałszywy drogowskaz” kupca (38)
-  if (w < ZYS.od || (w <= L.waves && (w - ZYS.od) % 2)) return [];
-  const pocz = Math.floor((L.waves - ZYS.od) / 2) + 1,
-    i = w <= L.waves ? (w - ZYS.od) / 2 : pocz + w - L.waves - 1,
-    a = zyKolej(L, i);
-  if (w < ZYS.dwa) return [a];
-  const b = zyKolej(L, i + 2);
-  return b === a ? [a, ZY_ST[(ZY_ST.indexOf(a) + 1) % ZY_ST.length]] : [a, b];
+// Skład fali w (od 1): [[żywioł, jaką część zdrowia fali ma]], od największej; bez żywiołu (Nocny Smok) – "" na końcu
+const ZY_SKL = {};
+function zySklad(L, w) {
+  if (L === TD.L && w === TD.drogW && TD.drogZ) return [[TD.drogZ, 1]]; // „Fałszywy drogowskaz” kupca (38)
+  const id = L.id + "/" + w;
+  if (ZY_SKL[id]) return ZY_SKL[id];
+  const c = {};
+  let s = 0;
+  for (const [t, , m] of tdWave(L, w - 1)) {
+    const h = TD_EN[t].hp * tdHpMul(L, t, w - 1) * (m || 1),
+      z = zyStwora(t) || "";
+    c[z] = (c[z] || 0) + h;
+    s += h;
+  }
+  return (ZY_SKL[id] = Object.entries(c)
+    .map(([z, h]) => [z, h / s])
+    .sort((a, b) => !a[0] - !b[0] || b[1] - a[1]));
 }
 // Fala, na którą gracz się szykuje (w przerwie następna, w czasie fali – ta)
-const zyTeraz = () => (TD.L ? zyFala(TD.L, TD.mode === "wave" ? TD.wave : TD.wave + 1) : []);
+const zyNr = () => (TD.mode === "wave" ? TD.wave : TD.wave + 1);
+const zyTeraz = () => (TD.L ? zySklad(TD.L, zyNr()) : []);
+// Główne żywioły fali: najwyżej trzy, każdy z co najmniej ZYS.gl zdrowia fali
+const zyGlowne = (l) => l.filter(([z, u]) => z && u >= ZYS.gl).slice(0, 3).map(([z]) => z);
+const zyFala = (L, w) => zyGlowne(zySklad(L, w));
+// Ile razy mocniej wieża o żywiołach l bije średnio całą falę (skl – zySklad); zyOcena: 1 – warto, -1 – nie warto, 0 – zwyczajnie
+const zyMn = (m) => (m > 0 ? ZYS.mocno : m < 0 ? ZYS.slabo : 1);
+const zySred = (l, skl) => skl.reduce((s, [z, u]) => s + u * zyMn(zyMocL(l, z)), 0);
+const zyOcena = (l, skl) => {
+  const m = zySred(l, skl);
+  return m >= ZYS.warto[0] ? 1 : m <= ZYS.warto[1] ? -1 : 0;
+};
+// Żywioły wież najlepsze na falę: najlepszy i drugi, jeśli prawie tak dobry
+function zyNajlepsze(skl) {
+  const r = Object.keys(ZY)
+    .map((z) => [z, zySred([z], skl)])
+    .sort((a, b) => b[1] - a[1]);
+  return r.filter((q, i) => i < 2 && q[1] > 1 && q[1] > r[0][1] - 0.08).map((q) => q[0]);
+}
+// Żywioł stwora t w fali w: własny albo z „Fałszywego drogowskazu” kupca (38)
+const zyWFali = (t, w) => zyStwora(t) && (w === TD.drogW && TD.drogZ ? TD.drogZ : zyStwora(t));
 function zyDaj(e) {
-  const b = TD_EN[e.t].boss,
-    l = (b && TD.wave <= TD.L.waves) || e.t === "smo" ? [] : zyFala(TD.L, TD.wave);
-  if (l.length) e.zy = l[(TD.zyN = (TD.zyN || 0) + 1) % l.length];
+  const z = zyWFali(e.t, TD.wave);
+  if (z) e.zy = z;
 }
 // Mnożnik ciosu; u – odporność nauczona (36). Dwie odporności się nie mnożą, liczy się mocniejsza.
 function zyTraf(e, src, u) {
@@ -181,7 +214,7 @@ function zyZapowiedz(dt) {
   if (TD.mode !== "build") return;
   if (TD.zyP !== TD.wave) {
     TD.zyP = TD.wave;
-    TD.zyB = zyTeraz().length ? 8 : 0;
+    TD.zyB = TD.wave + 1 >= ZYS.od ? 8 : 0;
   }
   if (!(TD.zyB > 0) || TD.msg || TD.menu || TD.merge || kartCzeka()) return;
   try {

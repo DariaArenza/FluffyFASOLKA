@@ -52,7 +52,7 @@ const TD_FOE_RADA = {
   kro: "Przyda się wieża, która rani wiele stworów naraz.",
   kot: "Dotknij oplątanej wieży, aby ją rozplątać.",
   boss: "Rozstaw wieże dalej od siebie, żeby nie ogłuszył wszystkich.",
-  mlat: "Zamiast Podmuchu użyj Wiatraczka i wieży gromu.",
+  mlat: "Zamiast Podmuchu użyj wieży gromu, bo rani kilka stworów naraz.",
   mchm: "Przyda się wieża, która rani kilka stworów naraz.",
   mkpt: "Użyj przebicia pancerza albo bardzo mocnych ciosów.",
   mbal: "Pokonaj go daleko od bazy, żeby zdążyć z latawcami.",
@@ -63,7 +63,7 @@ const TD_FOE_RADA = {
   misk: "Pokonaj obie prawie jednocześnie, najlepiej piorunem.",
   msli: "Pokonaj go pierwszego, bo inaczej wyleczy resztę.",
   mboss: "Mocne wieże postaw daleko od siebie i od drogi.",
-  mkro: "Trąba powietrzna i Gromowy młot poradzą sobie z siewkami.",
+  mkro: "Trąba powietrzna poradzi sobie z siewkami.",
   mkot: "Szybko dotykaj oplątanych wież.",
   kom: "Zostaw na nią obłok i celuj trochę przed nią. Pomogą szybkie strzały.",
   zol: "Pokonaj go najpierw, bo wciąż odnawia tarcze.",
@@ -282,45 +282,28 @@ function tdDataTable(x, y, w, title, rows, rh, k0, od) {
   });
   return y;
 }
-// Żywioły, z którymi stwór t idzie w fali n (od 0) – ta sama zasada co zyDaj (24j)
-const tdFoeZyw = (L, t, n) => ((TD_EN[t].boss && n + 1 <= L.waves) || t === "smo" ? [] : zyFala(L, n + 1));
-// Pasek „na co jest wrażliwy” w wybranej fali; oddaje swoją wysokość. Żywioł ma fala, nie stwór, więc bez żywiołu mówi, kiedy będzie następny
-function tdFoeWrazl(x, y, w, t, L, n) {
-  const zz = tdFoeZyw(L, t, n);
-  if (!zz.length) {
-    let q = n + 1;
-    while (q < tdDataMax() && !tdFoeZyw(L, t, q).length) q++;
-    const kiedy =
-      t === "smo"
-        ? "Nie ma żywiołu, więc wszystkie wieże biją go tak samo."
-        : TD_EN[t].boss
-          ? `Bossowie do ${L.waves}. fali nie mają żywiołu, więc wszystkie wieże biją ich tak samo.`
-          : "W tej fali bez żywiołu: wszystkie wieże biją tak samo." + (q < tdDataMax() ? ` Najbliższy żywioł: fala ${q + 1} (${tdFoeZyw(L, t, q).map((z) => ZY[z].n).join(" i ")}).` : "");
-    tdDataText(kiedy, x, y + 10, TDF(700, 11), TDUI.sub, "left", w);
-    return 15;
-  }
-  const cw = (w - 6 * (zz.length - 1)) / zz.length;
-  zz.forEach((z, i) => {
-    let px = x + (cw + 6) * i;
-    const cy = y + 12,
-      pisz = (s, f, c) => (tdDataText(s, px, cy + 4, f, c), (px += ctx.measureText(s).width)),
-      lista = (m, l) => {
-        zyStrzalka(m, px + 6, cy, 5);
-        px += 15;
-        if (zz.length < 2) (pisz(m > 0 ? "wrażliwy na wieże:" : "odporny na:", TDF(700, 10.5), TDUI.text), (px += 5));
-        for (const q of l) (zyIko(q, px + 6, cy, 4.8), (px += 15), pisz(ZY[q].d, TDF(900, 11), m > 0 ? "#1F7A4B" : "#B83468"), (px += 6));
-      };
-    ctx.fillStyle = ZY[z].cl;
-    rr(px, y, cw, 24, 9);
-    ctx.fill();
-    zyIko(z, px + 14, cy, 6.2);
-    px += 27;
-    pisz(ZY[z].N, TDF(900, 12), TDUI.title);
-    px += 9;
-    lista(1, ZY[z].slab);
-    px += 3;
-    lista(-1, ZY[z].odp);
-  });
+// Pasek „na co jest wrażliwy”: żywioł stwora (ZY_S, 24j), mocne i słabe wieże z obrazkami; oddaje swoją wysokość
+function tdFoeWrazl(x, y, w, t) {
+  const z = zyStwora(t);
+  if (!z) return (tdDataText("Nie ma żywiołu, więc wszystkie wieże biją go tak samo.", x, y + 10, TDF(700, 11), TDUI.sub, "left", w), 15);
+  const cy = y + 12,
+    pisz = (s, f, c) => (tdDataText(s, px, cy + 4, f, c), (px += ctx.measureText(s).width)),
+    lista = (m, s, l) => {
+      zyStrzalka(m, px + 6, cy, 5);
+      px += 15;
+      (pisz(s, TDF(700, 10.5), TDUI.text), (px += 5));
+      for (const q of l) (zyIko(q, px + 6, cy, 4.8), (px += 15), pisz(ZY[q].d, TDF(900, 11), m > 0 ? "#1F7A4B" : "#B83468"), (px += 7));
+    };
+  let px = x + 27;
+  ctx.fillStyle = ZY[z].cl;
+  rr(x, y, w, 24, 9);
+  ctx.fill();
+  zyIko(z, x + 14, cy, 6.2);
+  pisz("Żywioł: " + ZY[z].n, TDF(900, 12), TDUI.title);
+  px += 14;
+  lista(1, `wrażliwy na wieże (×${tdNum(ZYS.mocno)}):`, ZY[z].slab);
+  px += 6;
+  lista(-1, `odporny na (×${tdNum(ZYS.slabo)}):`, ZY[z].odp);
   return 29;
 }
 function tdDataFoe(x, y, w, t) {
@@ -367,7 +350,7 @@ function tdDataFoe(x, y, w, t) {
   });
   // na co wrażliwy, opis i moce
   let cy = y + 79;
-  cy += tdFoeWrazl(x, cy, w, t, L, D.n) + 11;
+  cy += tdFoeWrazl(x, cy, w, t) + 11;
   ctx.font = TDF(600, 11);
   for (const l of tdWrap(TD_FOE_TXT[t], w)) (tdDataText(l, x, cy, TDF(600, 11), TDUI.text), (cy += 14));
   (tdDataText("Rada: " + TD_FOE_RADA[t], x, cy, TDF(800, 11), "#23855A", "left", w), (cy += 14));
@@ -385,9 +368,8 @@ function tdDataFoe(x, y, w, t) {
     tdDataText(g, tx + 8, cy + 12.5, TDF(700, 10), TDUI.violetD);
     tx += gw + 5;
   }
-  // ile trafień do pokonania: liczba trafień i obrażenia jednego (z żywiołem fali i po pancerzu; przy dwóch żywiołach nie wiadomo, który ma stwór)
-  const zz = tdFoeZyw(L, t, D.n),
-    zm = (k) => (zz.length === 1 ? { 1: ZYS.mocno, 0: 1, "-1": ZYS.slabo }[zyMoc(k, zz[0])] : 1);
+  // ile trafień do pokonania: liczba trafień i obrażenia jednego (z żywiołem i po pancerzu)
+  const zm = (k) => zyMn(zyMoc(k, zyStwora(t)));
   const rows = ["kry", "grom", "pod"].map((k) => [
     TD_TOWERS[k].n,
     [0, 1, 2, 3].map((lv) => {
@@ -396,7 +378,7 @@ function tdDataFoe(x, y, w, t) {
     }),
   ]);
   cy = tdDataTable(x, cy + 24, w, "Ile trafień go pokona", rows, 20, 0.27, d.far ? 3 : 0);
-  tdDataText("W nawiasie obrażenia jednego trafienia" + (zz.length === 1 ? " z żywiołem fali" : zz.length ? " bez żywiołu" : "") + ", po odjęciu pancerza" + (d.mist ? ", bez mgły." : "."), x + 8, cy + 13, TDF(600, 10), TDUI.sub, "left", w - 16);
+  tdDataText("W nawiasie obrażenia jednego trafienia" + (zyStwora(t) ? ", z żywiołem i" : "") + " po odjęciu pancerza" + (d.mist ? ", bez mgły." : "."), x + 8, cy + 13, TDF(600, 10), TDUI.sub, "left", w - 16);
 }
 // Kafelki karty wieży (układ z okienka stworów w Fasolce): nazwa wiersza z tdTowerRows → [ikonka, krótki podpis, tło].
 // Wiersz bez wpisu pokaże się z własną nazwą.

@@ -254,7 +254,7 @@ function tdWaveBtn(x, y, w, h) {
   const build = TD.mode === "build" && (TD.inf || TD.wave < TD.L.waves),
     open = build && !!TD.prevOpen,
     napis = tdFarMax() ? `Fala ${TD.wave}/${tdFarMax()}` : `Fala ${TD.wave} · ∞`,
-    zy = zyTeraz().length;
+    zy = zyGlowne(zyTeraz()).length;
   if (build) tdPreviewCalc();
   const th = build && TD.preview.th,
     n = String(build ? TD.preview.n : TD.mode === "wave" ? TD.enemies.length + TD.queue.length : ""),
@@ -264,7 +264,7 @@ function tdWaveBtn(x, y, w, h) {
   tdBtn(x, y, w, h, napis, build ? () => ((TD.menu = null), (TD.prevOpen = !open), tdSfx("ready")) : null, { on: open, ico: "spy", fs: 12.5, lewo: 9, pole: 6 });
   const cy = y + h / 2,
     kx = x + w - 6 - kw;
-  if (zy) zyPrzyFali(kx - 9, cy); // żywioł fali (28za)
+  if (zy) zyPrzyFali(kx - 9, cy); // główne żywioły fali (28za)
   if (th) {
     ctx.fillStyle = "#E0567C";
     rr(kx, cy - 9, kw, 18, 9);
@@ -293,7 +293,7 @@ function tdWavePreview(x0, y) {
   const list = TD.preview.list,
     rows = Math.ceil(list.length / (list.length > 9 ? 5 : 3)), // późne fale mają nawet kilkanaście rodzajów
     inRow = Math.ceil(list.length / rows),
-    step = 50;
+    step = 57;
   y -= 32 + 28 * (rows - 1); // y – dolny brzeg dymku
   ctx.font = TDF(700, 12);
   const w = 12 + inRow * step;
@@ -313,7 +313,7 @@ function tdWavePreview(x0, y) {
     ctx.font = TDF(700, 12);
   }
   list.forEach(([t, c], i) => {
-    const x = x0 + 20 + (i % inRow) * step,
+    const x = x0 + 23 + (i % inRow) * step,
       ry = y + 28 * Math.floor(i / inRow),
       sc = TD_EN[t].boss ? (t === "smo" ? 0.3 : 0.36) : { duch: 0.6, sli: 0.62, bal: 0.62, par: 0.6, zol: 0.6, cma: 0.6, zuk: 0.62 }[tdRodz(t)] || 0.74;
     ctx.save();
@@ -323,6 +323,8 @@ function tdWavePreview(x0, y) {
     ctx.restore();
     ctx.fillStyle = C.ink;
     ctx.fillText("×" + c, x + 14, ry + 16.5);
+    const zy = zyWFali(t, zyNr()); // żywioł stwora (24j)
+    if (zy) zyIko(zy, x - 11, ry + 8, 3);
   });
   ctx.textBaseline = "alphabetic";
   TDui.push({ x: x0, y: y - (th ? 24 : 0), w, h: 32 + 28 * (rows - 1) + (th ? 24 : 0), fn: () => (TD.prevOpen = false) });

@@ -178,8 +178,6 @@ const TD_MAPA2 = (() => {
     ];
   return {
     id: "niebo2",
-    // żywioły fal 4, 6 … 20 (24j): ogień w 20. fali, bo z losową kolejnością sam ogień wygrywał tu w 90% gier
-    zyK: ["wiatr", "lod", "woda", "ogien", "ziemia", "woda", "wiatr", "lod", "ogien"],
     name: "Ogród dmuchawców",
     sub: "Średnia · zwrotnica i dwie drogi, 20 fal",
     w: 960,
