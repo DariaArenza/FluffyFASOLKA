@@ -11,6 +11,7 @@ Osobna gra w folderze `td/`, otwierana z zakładki Beta Fasolki. Wersja: lbd-0.9
 | `docs/td/animacje.md` | zjawiska map, ruch, przeloty, „Mniej ruchu”, płynność |
 | `docs/td/stwory.md` | stwory i bossowie: liczby, moce, wygląd |
 | `docs/td/wieze.md` | wieże, poziomy, łączenie, energia, obłok, karty, drzewko Ulepszeń |
+| `docs/td/kupiec.md` | wędrowny kupiec po 20. fali: przyjęty projekt, jeszcze nie w grze |
 | `docs/td/balans.md` | trudność, liczby map, pomiary, jak mierzyć |
 | `docs/td/dzwiek.md` | muzyka, dźwięki otoczenia, technika |
 | `docs/td/interfejs.md` | wygląd okienek, zasady tekstów, telefon, zapis |
@@ -36,5 +37,5 @@ Osobna gra w folderze `td/`, otwierana z zakładki Beta Fasolki. Wersja: lbd-0.9
 
 ## Do decyzji i na później
 - Mapa 4 „Podniebna przystań”: po poprawkach od testerów.
-- Pomysły na później: osobne wieże krain, wędrowny kupiec, wyzwania na mapach (np. bez jednej wieży), sąsiedztwo wież poza kartami.
+- Pomysły na później: osobne wieże krain, wyzwania na mapach (np. bez jednej wieży), sąsiedztwo wież poza kartami.
 - Pytania do testerów są w jednym miejscu: `docs/td/uwagi_testerow.md`.

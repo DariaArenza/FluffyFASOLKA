@@ -158,7 +158,7 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | `36_uczenie.js` | „Stwory się uczą” (próba, fale 21+): `TD.ucz` – znany rodzaj wieży, `TD.szk` – obrażenia od ostatniej nauki (oba w zapisie), `TD.szkF` – z trwającej fali; uczTraf i uczLicz (woła tdHit), uczPoFali (tdPoFali), uczTick (updateTD), okienko uczOkno / uczOknoDraw (`TD_UCZW`), tabliczka uczBtn, tarcze uczWieze i uczZnak. Stałe `UCZ`, uczIle i `WI_DAL` są w 33, bo używa ich Poradnik |
 | `37_premie.js` | Co wzmacnia wieżę i ile zadała obrażeń: `prDodaj` (zgłaszają tdAuras i kartAuras), `prLista` (premie na kartę), `prKafel` (liczby „8→10”), `prZnaki` i `prMapa` (znaczki, liczby pod wieżami po fali), `prTraf` (woła tdHit) – `w.obrF/obrW` obrażenia w fali i w grze, `w.pomF/pomW` pomoc innym; okienko „Obrażenia wież” `TD_OBRW`, `prBtn` |
 
-- Narzędzia w `docs/narzedzia/` (nie ładują się w grze): `lbd_symulacja.js` z `lbd_automat.js` (balans; `max` – do której fali), `lbd_szkice_*.js` (szkice wież; `laczenia3` – sześć połączeń czekających na zgodę).
+- Narzędzia w `docs/narzedzia/` (nie ładują się w grze): `lbd_symulacja.js` z `lbd_automat.js` (balans; `max` – do której fali), `lbd_szkice_*.js` (szkice wież), `lbd_szkic_kupca.js` (jeż z kramem, projekt: `docs/td/kupiec.md`).
 - Prędkość gry: TD_SPD i tdSpeedNext (26g). Fale 1–20 liczy tdWave (24h); `TD.inf` włącza zasady z 33.
 
 - Kolejność map w krainie (i przycisk „Dalej” po wygranej, krNast w 31c) bierze się z KR_M, nie z numerów w TD_LEVELS; numerów nie zmieniaj, bo zapis gracza trzyma według nich wyniki.
