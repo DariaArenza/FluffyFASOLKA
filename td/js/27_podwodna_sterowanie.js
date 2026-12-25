@@ -208,7 +208,7 @@ function tdOpen(kind, x, y, ref, quiet) {
       chm: [
         "Gęsta chmura",
         "Spowalnia stwory na drodze, ale zasłania krąg. Gdy ją rozwiejesz, postawisz tu wieżę, a chmura zniknie też z drogi.",
-        `Rozwiej · ${TD_CHM}`,
+        `Rozwiej za ${TD_CHM} monet`,
         () => TD.coins >= TD_CHM,
         tdChmGo,
       ],

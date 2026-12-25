@@ -1,6 +1,6 @@
 # Little Bean Defense – interfejs i teksty
 
-Stan na lbd-0.9.115. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu.
+Stan na lbd-0.9.116. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu.
 
 ## Wygląd
 - Kremowe tabliczki z grubą liliową krawędzią, przeszycie, wstążka z tytułem, tulipany i obłoczki w nagłówku, wypukłe przyciski, rysowane ikony (nie znaki z klawiatury), czcionka Nunito. **Nowe okienka i przyciski rób tylko z funkcji w `26f_niebo_ui.js`.**
@@ -27,6 +27,7 @@ Stan na lbd-0.9.115. **Opis stanu, nie historia:** zmianę wpisz w miejsce stare
 - **Karta wieży ma przycisk „Ulepsz · cena”** od razu; przy 4. poziomie dwa przyciski, po jednym na drogę (podgląd). Sprzedaż to moneta z kwotą; ✕ odrzucony, bo wyglądał jak zamknięcie. Gdy karta nie mieści się na ekranie, znika najpierw opis z mocami, potem przycisk (ulepszyć można strzałką przy wieży).
 - **Łączenie pokazuje kafelki** „druga wieża ▶ wynik”; dotknięty kafelek podaje liczby pod spodem. Odrzucony długi opis tekstem.
 - **Wygrana:** dwa duże przyciski „Następna mapa” i „Graj do 100. fali” („Graj bez końca” po setnej), pod nimi mniejsze: Jeszcze raz, Mapy, Ulepszenia, Do Fasolki. Odrzucone sześć równych przycisków.
+- **Cena zawsze z walutą** (uwaga użytkowniczki, 25.12.2026): przy liczbie jest moneta albo słowo „monet”; przy samym „Rozwiej 25” nie było wiadomo, czym się płaci.
 - W tekstach mów „diamenty”, nie „energia”, i nazywaj przycisk tak, jak jest podpisany („Obłok”, „Kupiec”, „Zbuduj”, „Ulepsz”). Długi opis łam na wiersze, nie ściskaj.
 - Kram kupca: dotknięcie kramu, przycisk „Kupiec” albo klawisz E. Działające towary to małe znaczki z liczbą fal; szczegóły w `kupiec.md`.
 - „Fale ruszają same”: następna fala po 8 s, a gdy stoi kupiec i nic jeszcze nie kupiono, po 20 s.
