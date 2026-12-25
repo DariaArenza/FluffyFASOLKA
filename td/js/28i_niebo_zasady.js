@@ -29,6 +29,14 @@ const TD_TSHORT = {
   muc: "Trucizna zabiera procent zdrowia. Dobra na olbrzymy.",
   kre: "Wyskakuje pod grupą, podrzuca ją i ogłusza.",
   alt: "Przyspiesza wieże w zasięgu, wzmacnia Wiatraczek.",
+  kul: "Zbiera śnieg, a potem zamieć zatrzymuje wszystkich obok.",
+  gal: "Kładzie na drodze śliskie plamy, które długo spowalniają.",
+  blw: "Oblepia jednego stwora śniegiem, aż bryła wybuchnie.",
+  ste: "Lata nad całą mapą i zrzuca woreczki na największą grupę.",
+  dzw: "Dźwięk rani wszystkich obok. Im większy tłum, tym mocniej.",
+  mag: "Ściąga stwory w jedną gromadę i zrywa im osłony.",
+  slo: "Ładuje się od strzałów wież obok. Pełny uderza raz, za to mocno.",
+  cew: "Dwie cewki łączy łuk prądu, który rani każdego pod nim.",
   pod: "Cofa stwora do tyłu, ciężkie tylko spowalnia.",
 };
 // Strony „Jak grać”: t – tytuł, rows – linijki [ikonka, tekst]; ikonka to znak albo funkcja (x, y), która ją rysuje. Liczby biorą się ze stałych z 24.
@@ -71,11 +79,11 @@ const TD_RULES_PAGES = [
       ["▲", `Wieża dobra na dany żywioł bije ×${tdNum(ZYS.mocno)}, a słaba ×${tdNum(ZYS.slabo)}. Podczas budowy pokazują to strzałki: zielona i różowa.`],
       [
         (x, y) => zyIko("lod", x, y, 7),
-        `Na ogień: Kryształowa i wieże wody. Na powietrze: Wieża gromu i wieże ziemi. Na wodę: Wieża gromu, na lód: wieże ognia. Stwory ognia nie boją się ognia, wody lodu, ziemi gromu, a lodu i powietrza Wiatraczka i Podmuchu.`,
+        "Na stwory ognia: wieże lodu i wody. Na powietrze: gromu i ziemi. Na wodę: gromu, na ziemię: powietrza, na lód: ognia. Odporne są: ogień na ogień, woda na wodę i lód, ziemia na ziemię i grom, a lód i powietrze na powietrze.",
       ],
       [
         (x, y) => zyIko("ziemia", x, y, 7),
-        `Wiatr kruszy stwory ziemi: przez ${ZYS.kruT} s dostają o ${tdPct(ZYS.kru)} więcej obrażeń od wszystkich wież. Stwory lodu i powietrza spowalnia i cofa o połowę słabiej.`,
+        `Wieże powietrza kruszą stwory ziemi: przez ${ZYS.kruT} s dostają o ${tdPct(ZYS.kru)} więcej obrażeń od wszystkich wież. Stwory lodu i powietrza spowalniają i cofają o połowę słabiej.`,
       ],
       [(x, y) => zyIko("woda", x, y, 7), "Deszczowa moczy stwory. Mokry stwór dostaje więcej obrażeń od wież gromu i lodu, więc stawiaj je razem."],
       ["=", "Połączona wieża ma oba żywioły i liczy się lepszy. Altana i bossowie do 20. fali nie mają żywiołu. Od 41. fali idą dwa żywioły naraz."],
@@ -209,41 +217,50 @@ const tdTowBadge = (k) => {
   const t = TD_TOWERS[k];
   return t.dmg[0] ? "⚔ " + (t.only4 ? t.dmg[3] : `${t.dmg[0]}–${t.dmg[3]}`) : k === "wia" ? "spowalnia" : "wspiera wieże";
 };
-// Dwie strony: wieże do budowania (po dziewięć w rzędzie, tło w kolorze żywiołu) i połączone
+// Dwie strony: wieże do budowania (trzy rzędy po osiem, tło w kolorze żywiołu, Altana z boku) i połączone
 function tdRulesTowers(x, y, w) {
   const R = TD_RULES,
     pol = !!R.mix;
   ["Budujesz na kręgach", `Powstają z połączenia (${TD_MERGE}◆)`].forEach((s, i) =>
     tdBtn(x + (w / 2) * i + 3, y - 2, w / 2 - 6, 24, s, () => ((R.mix = i), tdSfx("tap")), { violet: pol === !!i, soft: 1, fs: 11 }),
   );
-  const rzad = (list, ry, h, n) => {
-    const cw = w / n;
+  const rzad = (list, ry, h, n, x1 = x, w1 = w) => {
+    const cw = w1 / n,
+      niska = h < 80; // bez plakietki obrażeń (są po dotknięciu)
     list.forEach((k, i) => {
       const t = TD_TOWERS[k],
-        cx = x + (w - cw * list.length) / 2 + cw * (i + 0.5),
+        cx = x1 + (w1 - cw * list.length) / 2 + cw * (i + 0.5),
         cy = ry;
       ctx.fillStyle = ZY_W[k] ? ZY[ZY_W[k]].cl : "#F4EFFA";
       rr(cx - cw / 2 + 2.5, cy, cw - 5, h, 12);
       ctx.fill();
       ctx.save();
-      ctx.translate(cx, cy + (t.mut ? 48 : 37));
-      const s = t.mut ? 0.78 : 0.74;
+      ctx.translate(cx, cy + (niska ? 31 : h > 150 ? 100 : t.mut ? 41 : 37));
+      const s = niska ? 0.66 : h > 150 ? 1.1 : 0.74;
       ctx.scale(s, s);
       tdTower({ k, x: 0, y: 14, lv: 0, anim: 0, cd: 1, stun: 0 });
       ctx.restore();
       if (ZY_W[k]) zyIko(ZY_W[k], cx - cw / 2 + 11, cy + 9, 4.2);
       ctx.font = TDF(800, 10.5);
       const L = tdWrap(t.n, cw - 8);
-      L.forEach((l, j) => tdDataText(l, cx, cy + h - 21 - 11 * (L.length - 1 - j), TDF(800, 10.5), TDUI.title, "center", cw - 8));
+      L.forEach((l, j) => tdDataText(l, cx, cy + h - (niska ? 6 : 21) - 11 * (L.length - 1 - j), TDF(800, 10.5), TDUI.title, "center", cw - 8));
+      TDui.push({ x: cx - cw / 2, y: cy, w: cw, h, fn: () => tdRulesCard(k) });
+      if (niska) return;
       ctx.fillStyle = t.dmg[0] ? "#FFE3EA" : "#DDF3F6";
       if (ZY_W[k]) ctx.fillStyle = "#FFFFFF";
       rr(cx - cw / 2 + 7, cy + h - 17, cw - 14, 13.5, 6.7);
       ctx.fill();
       tdDataText(tdTowBadge(k), cx, cy + h - 6.8, TDF(800, 10), TDUI.title, "center", cw - 18);
-      TDui.push({ x: cx - cw / 2, y: cy, w: cw, h, fn: () => tdRulesCard(k) });
     });
   };
-  if (pol) rzad(TD_MIXORD, y + 60, 120, TD_MIXORD.length);
-  else for (let i = 0; i < TD_TORD.length; i += 9) rzad(TD_TORD.slice(i, i + 9), y + 32 + (i / 9) * 104, 98, 9);
-  tdRulesHint("⚔ to obrażenia od 1. do 4. poziomu. Dotknij wieży, aby zobaczyć wszystkie liczby.", x, y + 244, w);
+  if (pol) (rzad(TD_MIXORD.slice(0, 7), y + 32, 98, 7), rzad(TD_MIXORD.slice(7), y + 136, 98, 7));
+  else {
+    // trzy rzędy po dwa żywioły, a z boku wysoka karta Altany (bez żywiołu)
+    const bez = TD_TORD.filter((k) => !ZY_W[k]),
+      zy = TD_TORD.filter((k) => ZY_W[k]),
+      aw = 66;
+    for (let i = 0; i < zy.length; i += 8) rzad(zy.slice(i, i + 8), y + 31 + (i / 8) * 77, 73, 8, x, w - aw * bez.length);
+    bez.forEach((k, i) => rzad([k], y + 31, 227, 1, x + w - aw * (bez.length - i), aw));
+  }
+  tdRulesHint((pol ? "⚔ to obrażenia od 1. do 4. poziomu. " : "") + "Dotknij wieży, aby zobaczyć wszystkie liczby.", x, y + (pol ? 244 : 268), w);
 }

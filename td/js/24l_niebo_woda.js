@@ -266,7 +266,7 @@ function wodaTick(dt) {
       const par = tdUmbrella(e);
       if (par) par.umb = Math.max(1, par.umb - 2); // z tdHit razem 3 ciosy
       tdZdarcie(e);
-      tdHit(e, tdStat(f.w, "dmg") * (f.byly.size ? 1 : tdMoc(f.w, "per") || 1), false, false, f.w);
+      tdHit(e, tdStat(f.w, "dmg") * (f.sila || 1) * (f.byly.size ? 1 : tdMoc(f.w, "per") || 1), false, false, f.w);
       f.byly.add(e);
       const sp = tdStat(f.w, "spy");
       if (sp && e.hp > 0 && !tdHeavy(e)) tdKnock(e, sp);

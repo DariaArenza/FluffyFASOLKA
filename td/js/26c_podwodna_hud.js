@@ -189,6 +189,8 @@ function tdDynamic(f) {
   tdDrawMore(); // mgiełka ślimaka, nasionka, nitka iskierek (28l)
   tdRoutePreview(); // kropki trasy w przerwie (28g)
   for (const w of TD.towers) zyPierscien(w); // kolor żywiołu pod wieżą (28za)
+  plamyRys(); // plamy lodów (28ze)
+  wiryRys(); // wiry piasku (28zg)
   klebRys(); // kłębki Różanej na drodze (28zd)
   falaRys(); // fale Muszli (28zc)
   // wieże, stworzenia i myszka – od tyłu do przodu
@@ -200,9 +202,11 @@ function tdDynamic(f) {
   prMapa(); // znaczki premii, po fali obrażenia (37)
   weSenne(); // „z z z” przy sennych kręgach (30g)
   weWelna(); // lecące kłębki kota i znak dotknięcia nad oplątaną wieżą (30h)
+  cewRys(); // łuki między cewkami (28zf)
   socPromien(); // promień Soczewki (28zb)
   tdDrawShots();
   smokRys(); // smoczek z jaja (28zb)
+  steRys(); // sterowce (28zf)
   tdDrawMerge(); // tryb łączenia (24e)
   oblRysNad(); // spadający obłok (34d)
   tdSkyFront(); // welon gęstej chmury nad stworami (28d)

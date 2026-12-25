@@ -121,6 +121,7 @@ function tdEnemy(e) {
   else if (e.freeze > 0) skyEnFreeze(e, x, y, r);
   if (e.mok > 0) mokStwor(x, y, r, e.ph); // 28zc
   if (e.tru > 0) truStwor(x, y, r, e.ph); // 28zd
+  if (e.sniT > 0) sniStwor(e, x, y, r); // oblepiony śniegiem (28ze)
   if (e.hit > 0) {
     ctx.fillStyle = `rgba(255,255,255,${3 * e.hit})`;
     circ(x, y, r);

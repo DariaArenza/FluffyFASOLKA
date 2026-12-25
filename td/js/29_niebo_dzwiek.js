@@ -268,6 +268,17 @@ const SFX_GAP = {
     mozb: 0.15,
     muc: 0.25,
     kre: 0.4,
+    kul: 0.8,
+    gal: 0.3,
+    plask: 0.15,
+    blw: 0.2,
+    bryl: 0.2,
+    ste: 0.3,
+    worb: 0.2,
+    dzw: 0.8,
+    mag: 0.5,
+    slo: 0.2,
+    cew: 0.45,
     para: 0.2,
     wia: 2.6,
     gust: 0.5,
@@ -326,6 +337,25 @@ const SFX = {
   // Smocze jajo: trzask w gnieździe; smoczek: pisk i długi zionący płomień
   jaj: (n, z) => (z(0.03, 2600, 0.018, 1500), z(0.03, 3200, 0.014, 1900, 0.09), z(0.18, 420, 0.022, 240, 0.02, 0.05)),
   smok: (n, z) => (n(523, 0.16, 0.04, "triangle", 1047), n(784, 0.22, 0.034, "triangle", 1175, 0.14), z(0.8, 620, 0.05, 260, 0.2, 0.15)),
+  // Śnieżna kula: zamieć (szum narasta i opada) i trzy szklane dzwoneczki
+  kul: (n, z) => (z(0.75, 1600, 0.04, 3400, 0, 0.2), [2093, 2637, 3136].forEach((f, i) => n(f, 0.3, 0.012, "sine", 0, 0.08 * i))),
+  // Lodziarnia: „plop” z rożka; gałka na drodze – mokre plaśnięcie
+  gal: (n) => n(330, 0.13, 0.04, "sine", 620),
+  plask: (n, z) => (z(0.1, 900, 0.04, 320), n(240, 0.1, 0.025, "sine", 130)),
+  // Bałwanek: miękkie „fiu” śnieżki; bryła – chrupnięcie śniegu
+  blw: (n, z) => (z(0.09, 1300, 0.024, 700), n(520, 0.07, 0.012, "sine", 390)),
+  bryl: (n, z) => (z(0.05, 2600, 0.045, 1500), z(0.22, 900, 0.055, 260, 0.04), n(1568, 0.25, 0.014, "sine", 0, 0.05)),
+  // Sterowiec: ciche „pyr” śmigła; woreczek – stłumione „puf” i szelest piasku
+  ste: (n, z) => (n(150, 0.16, 0.022, "triangle", 120), z(0.12, 700, 0.014, 420)),
+  worb: (n, z) => (n(130, 0.16, 0.05, "sine", 62), z(0.26, 2400, 0.022, 900, 0.02)),
+  // Dzwonki: trzy nuty akordu z tła
+  dzw: (n) => [2, 3, 1].forEach((o, i) => (n(musTone(o), 0.5, 0.02 - 0.004 * i, "sine", 0, 0.07 * i), n(musTone(o) * 2.76, 0.12, 0.005, "sine", 0, 0.07 * i))),
+  // Magnes: buczenie w dół i metaliczny stuk
+  mag: (n, z) => (n(300, 0.4, 0.04, "triangle", 95, 0, 0.05), n(1250, 0.09, 0.016, "sine", 900, 0.32), z(0.04, 3000, 0.018, 1800, 0.32)),
+  // Słoik: wielki grom z trzaskiem
+  slo: (n, z) => (z(0.1, 3800, 0.07, 1300), n(140, 0.6, 0.11, "triangle", 42), z(0.7, 380, 0.085, 110, 0.04), n(880, 0.12, 0.02, "sine", 440)),
+  // Cewki: krótkie bzyknięcie prądu
+  cew: (n, z) => (z(0.05, 4200, 0.02, 3000), z(0.05, 3600, 0.016, 2600, 0.07), n(110, 0.14, 0.016, "sawtooth", 104)),
   // Deszczowa: cichy szelest deszczu i dwie krople
   des: (n, z) => (z(0.55, 2400, 0.018, 1700, 0, 0.12), n(1175, 0.1, 0.012, "sine", 1568, 0.12), n(988, 0.1, 0.01, "sine", 1319, 0.31)),
   // Muszla: szum fali, który narasta i opada

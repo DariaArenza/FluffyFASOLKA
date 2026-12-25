@@ -226,9 +226,9 @@ function tdStartWave() {
 // ---------- wieże i pociski ----------
 // Strzał wieży – działanie każdej wieży jest w tdSkyFire (24c); zwraca true, gdy wieża zadziałała
 function tdFire(w) {
-  w.krM = tdKrytTeraz(w); // „Mocny strzał” (24g)
+  w.krM = tdKrytTeraz(w) * ((w.strz || 0) % 5 === 4 && drzW(w, "prd3") ? 2 : 1); // „Mocny strzał” (24g), „Podwójny ładunek” (33d)
   const ok = tdSkyFire(w);
-  if (ok) w.strz = (w.strz || 0) + 1;
+  if (ok) ((w.strz = (w.strz || 0) + 1), sloLad(w)); // strzał ładuje słoiki obok (24p)
   w.krM = 1;
   if (ok && kar("podw") && w.strz % 4 === 0) w.podw = 1;
   if (ok) drzStrzal(w); // „Kryształowy deszcz” (33d)
@@ -251,7 +251,7 @@ function tdUpdShots(dt) {
   // Kryształowe strzały lecą za celem; po trafieniu znikają
   for (const s of TD.shots) {
     if (TD_LOT[s.k]) {
-      s.done = TD_LOT[s.k](s, dt); // lampion, bańka, bomba (24k, 24l, 24m)
+      s.done = TD_LOT[s.k](s, dt); // lampion, bańka, bomba, śnieżka, woreczek (24k–24o)
       continue;
     }
     const e = s.tgt;
@@ -286,6 +286,10 @@ function tdSim(dt) {
   smokTick(dt); // smoczki (24k)
   wodaTick(dt); // fale Muszli, bańki, schnięcie (24l)
   ziemiaTick(dt); // kłębki Różanej, trucizna (24m)
+  lodTick(dt); // plamy lodów, śnieg na stworach (24n)
+  powTick(dt); // sterowce (24o)
+  gromTick(dt); // ładowanie słoików (24p)
+  wiryTick(dt); // wiry piasku (24q)
   zjTick(dt); // zjawisko mapy (35)
   if (TD.mode !== "wave") return;
   if (TD.queue.length && (TD.queueT -= dt) <= 0) {

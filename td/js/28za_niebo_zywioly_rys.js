@@ -240,7 +240,7 @@ function zyOknoDraw() {
     x = (VW - w) / 2,
     y = (VH - h) / 2 + 8,
     teraz = zyTeraz(),
-    // wieże żywiołów zz: znaczek żywiołu i obrazki obok siebie; przy dwóch żywiołach obrazki są ciaśniej, żeby zmieścić się w kolumnie sz
+    // wieże żywiołów zz: znaczek żywiołu i obrazki obok siebie; przy dwóch żywiołach (osiem wież) zamiast obrazków nazwa, bo obrazki by się nakładały
     kol = (zz, cx, cy, m, sz) => {
       const L = zz.map(zyLista),
         n = L.reduce((s, l) => s + l.length, 0),
@@ -248,6 +248,12 @@ function zyOknoDraw() {
       let px = cx;
       zz.forEach((z, j) => {
         zyIko(z, px + 5, cy, 4.8);
+        if (n > 5) {
+          const s = ZY[z].N;
+          tdDataText(s, px + 14, cy + 4, TDF(800, 11.5), TDUI.title);
+          px += 14 + ctx.measureText(s).width + 8;
+          return;
+        }
         px += 13 + krok / 2;
         L[j].forEach((k) => {
           ctx.save();
@@ -292,7 +298,7 @@ function zyOknoDraw() {
     tdDataText(ZY[z].N, x + 52, by + (teraz.includes(z) ? 16 : 21), TDF(900, 13), TDUI.title);
     if (teraz.includes(z)) tdDataText(TD.mode === "wave" ? "ta fala" : "następna", x + 52, by + 28, TDF(700, 10), TDUI.sub);
     kol(ZY[z].slab, x + 128, by + 17, 1, 198);
-    kol([ZY[z].odp], x + 334, by + 17, -1, w - 352);
+    kol(ZY[z].odp, x + 334, by + 17, -1, w - 352);
   });
   tdDataText("Połączona wieża ma oba żywioły i liczy się lepszy. Altana nie ma żywiołu.", x + w / 2, y + 252, TDF(600, 10.5), TDUI.sub, "center", w - 36);
   tdRada("miej wieże kilku żywiołów. Przy budowie zielona strzałka pokazuje dobrą wieżę.", x + 14, y + h - 58, w - 28);

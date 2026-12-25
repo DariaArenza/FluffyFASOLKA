@@ -15,7 +15,7 @@ const tdFar = (w) => w.k === "alt" && w.lv === 4;
 // Co powstanie z wież a i b (null – nie pasują)
 const tdMixRes = (a, b) => {
   const m = tdMixOf(a.k, b.k);
-  return ((tdFar(a) || tdFar(b)) && TD_FARMIX[m]) || m;
+  return tdFar(a) || tdFar(b) ? TD_FARMIX[m] || null : m; // „Daleki wzrok” łączy się tylko z Kryształową
 };
 const tdMixOf = (a, b) => TD_MIX[[a, b].sort().join("+")] || null;
 // Z czego jest wieża m: [klucz, klucz]
@@ -253,7 +253,7 @@ const TD_MIX_FIRE = {
 const tdCanMerge = (w) => !!w && !TD_TOWERS[w.k].mut;
 const tdLvN = (w) => Math.min(3, w.lv); // obie wersje 4. poziomu (lv 3 i 4) to ten sam poziom
 // Sąsiednie wieże pasujące rodzajem (bez względu na poziom) i te, z którymi można połączyć od razu
-const tdMergeAround = (w) => (tdCanMerge(w) ? TD.towers.filter((o) => o !== w && tdMixOf(o.k, w.k) && Math.hypot(o.x - w.x, o.y - w.y) <= TD_MERGE_D) : []);
+const tdMergeAround = (w) => (tdCanMerge(w) ? TD.towers.filter((o) => o !== w && tdMixRes(o, w) && Math.hypot(o.x - w.x, o.y - w.y) <= TD_MERGE_D) : []);
 const tdMergeNear = (w) => tdMergeAround(w).filter((o) => tdLvN(o) === tdLvN(w));
 // Dlaczego wieży nie da się teraz połączyć, na pasek na karcie wieży (26d); null – da się. t – powód, co – rada,
 // l – pasujące wieże: [rodzaj, podpis, stan: 1 – pasuje, 0 – przeszkadza, -1 – nie ma jej obok]
@@ -266,16 +266,19 @@ function tdMergeCzemu(w) {
       .map((q) => q.split("+"))
       .filter((q) => q.includes(w.k))
       .map((q) => (q[0] === w.k ? q[1] : q[0]))
-      // jedna wieża na wynik: z czterech wież ognia ta, która stoi obok
+      .filter((k) => tdMixRes({ k, lv: 3 }, w))
+      // jedna wieża na wynik: z czterech wież ognia, wody albo ziemi ta, która stoi obok
       .filter((k, i, a) => {
         const te = a.filter((q) => tdMixOf(q, w.k) === tdMixOf(k, w.k));
         return k === (te.find((q) => obok.some((o) => o.k === q && tdLvN(o) === ma)) || te.find((q) => obok.some((o) => o.k === q)) || te[0]);
       })
       .map((k) => {
         const o = obok.filter((q) => q.k === k).sort((a, b) => Math.abs(tdLvN(a) - ma) - Math.abs(tdLvN(b) - ma))[0];
-        return o ? [k, "poziom " + (tdLvN(o) + 1), tdLvN(o) === ma ? 1 : 0] : [k, "brak blisko", -1, TD_OGN.includes(k) ? "Wieża ognia" : ""];
+        return o
+          ? [k, "poziom " + (tdLvN(o) + 1), tdLvN(o) === ma ? 1 : 0]
+          : [k, "brak blisko", -1, TD_OGN.includes(k) ? "Wieża ognia" : TD_WOD.includes(k) ? "Wieża wody" : TD_ZIE.includes(k) ? "Wieża ziemi" : ""];
       });
-  if (!l.length) return { t: "Ta wieża się nie łączy", co: "Stawiaj ją obok innych, żeby się uzupełniały.", l: [] }; // woda i ziemia, dopóki nie mają połączeń
+  if (!l.length) return { t: "Ta wieża się nie łączy", co: "Stawiaj ją obok innych, żeby się uzupełniały.", l: [] }; // nowe wieże lodu, powietrza i gromu, dopóki nie mają połączeń
   if (!obok.length) return { t: "Nie ma z czym połączyć", co: l.length > 1 ? "Postaw bliżej jedną z tych wież:" : "Postaw bliżej tę wieżę:", l };
   if (!ok) return { t: "Różne poziomy", co: `Ta wieża ma poziom ${ma + 1}. Wyrównaj je:`, l };
   return TD.en < TD_MERGE ? { t: `Brakuje ${TD_MERGE - TD.en}◆ do połączenia`, co: "Kup je za monety: „+” u góry ekranu.", l: [] } : null;
