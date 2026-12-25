@@ -107,4 +107,14 @@ Powód: testerzy – gra „za prosta”, wieże biją tym samym. Pięć żywio�
 - Miejsce na dalsze wieże: trzeci pierścień o promieniu ok. 152 (ok. 14 wież); większy nie zmieści się na telefonie.
 
 ## Plan: po cztery wieże na każdy żywioł
-Woda, lód, ziemia, powietrze i grom – „tyle samo wież dodamy do ziemi, wody, powietrza itd.”. Deszczowa, Różana i Moździerz (szkice `docs/narzedzia/lbd_szkice_wiez.js`) wchodzą. Role i szkice reszty: `docs/narzedzia/lbd_szkice_zywiolow.js`, **czekają na zgodę użytkowniczki; do tego czasu nie robić ich w grze.** Kolory dobieramy sami, każda wieża ma być wyraźnie inna.
+Woda, lód, ziemia, powietrze i grom – „tyle samo wież dodamy do ziemi, wody, powietrza itd.”. Deszczowa, Różana i Moździerz (szkice `docs/narzedzia/lbd_szkice_wiez.js`) wchodzą. Szkice wszystkich: `docs/narzedzia/lbd_szkice_zywiolow.js`. **Propozycja z 25.12.2026 czeka na zgodę użytkowniczki; do tego czasu nie robić tych wież w grze.** Kolory dobieramy sami, każda wieża ma być wyraźnie inna.
+
+| Żywioł | Wieże (pogrubione są już w grze) |
+|---|---|
+| Woda | Deszczowa (moczy krąg; mokry stwór mocniej dostaje od gromu i lodu), Muszla (fala wzdłuż drogi, zmywa osłony), Akwarium (daleki strumień w linii, przebija), Bańki mydlane (unosi stwora, bańka pęka i rani obok) |
+| Lód | **Kryształowa**, Śnieżna kula (zbiera śnieg, zamieć zamraża cały krąg), Lodziarnia (śliskie plamy lodów na drodze), Bałwanek (piąta śnieżka zmienia stwora w wybuchającą bryłę) |
+| Ziemia | Różana (kolczaste kłębki na drodze), Moździerz (rzadko, daleko, w grupę; nie sięga blisko), Muchomor (trucizna zabiera procent zdrowia), Kret (wyskakuje pod największą grupą, podrzuca i ogłusza) |
+| Powietrze | **Wiatraczek**, **Podmuch**, Sterowiec (lata nad całą mapą, zrzuca woreczki na tłum), Dzwonki (dźwięk w kręgu, tym mocniejszy, im większy tłum) |
+| Grom | **Gromu**, Magnes (ściąga stwory w gromadę, zrywa osłony), Słoik z piorunem (ładuje się od strzałów sąsiadek, jedno ogromne uderzenie), Cewki (dwie łączy łuk prądu) |
+
+Do decyzji razem z listą: wieże wody i ziemi nie są dziś mocne na żaden żywioł. Propozycja: woda dodatkowo mocna na ogień, ziemia na powietrze.
