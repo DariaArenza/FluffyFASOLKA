@@ -301,22 +301,24 @@ Object.assign(SKY_EN, {
       ctx.rotate((back ? 0.32 : 0) + 0.16 * fl);
       const c = back ? ["#231C52", "#3A2F78", "#51459A"] : ["#2C2464", "#5A4BB0", "#8E79DC"];
       nsPath(c[0], () => {
-        ctx.moveTo(4, 4);
-        ctx.quadraticCurveTo(-6, -22, -26, -36);
+        ctx.moveTo(7, 2);
+        ctx.bezierCurveTo(4, -14, -10, -30, -26, -36);
         ctx.quadraticCurveTo(-33, -40, -40, -37);
         ctx.quadraticCurveTo(-36, -27, -39, -18);
         ctx.quadraticCurveTo(-31, -19, -29, -8);
         ctx.quadraticCurveTo(-21, -11, -17, 1);
-        ctx.quadraticCurveTo(-10, -3, -5, 7);
+        ctx.quadraticCurveTo(-11, -1, -8, 8);
+        ctx.quadraticCurveTo(4, 12, 7, 2);
       });
       nsPath(c[1], () => {
-        ctx.moveTo(2, 1);
-        ctx.quadraticCurveTo(-8, -21, -27, -34);
+        ctx.moveTo(5, 2);
+        ctx.bezierCurveTo(1, -14, -12, -29, -27, -34);
         ctx.quadraticCurveTo(-32, -36.6, -37, -35.4);
         ctx.quadraticCurveTo(-33.6, -27, -36, -20);
         ctx.quadraticCurveTo(-28.6, -20, -27, -10.6);
         ctx.quadraticCurveTo(-20, -13, -15.6, -2);
-        ctx.quadraticCurveTo(-9.4, -5, -4, 4);
+        ctx.quadraticCurveTo(-10, -4, -7, 7);
+        ctx.quadraticCurveTo(3, 10, 5, 2);
       });
       // kości skrzydła
       ctx.strokeStyle = c[2];
@@ -324,7 +326,7 @@ Object.assign(SKY_EN, {
       ctx.lineCap = "round";
       ctx.beginPath();
       ctx.moveTo(2, 0);
-      ctx.quadraticCurveTo(-8, -21, -29, -34.6);
+      ctx.bezierCurveTo(-1, -14, -13, -29, -29, -34.6);
       for (const [x, y] of [
         [-34, -21],
         [-26, -12],
@@ -341,59 +343,86 @@ Object.assign(SKY_EN, {
       ctx.restore();
     };
     wing(true);
-    // ogon: zwężający się łuk z gwiazdą na końcu
-    const tail = [];
-    for (let i = 0; i <= 9; i++) tail.push([-16 - 4 * i, 5 + 5 * Math.sin(0.55 * i + 1.8 * t * (CALM ? 0 : 1)) * (i / 9) - 1.3 * i, 9 - 0.75 * i]);
+    // ogon: gładki, zwężający się łuk z gwiazdą na końcu
+    const og = (i) => [-14 - 4.4 * i, 6 + 5 * Math.sin(0.5 * i + 1.8 * t * (CALM ? 0 : 1)) * (i / 9) - 1.5 * i, 8.6 - 0.8 * i],
+      [ex, ey] = og(9);
     for (const [c, dy, q] of [
-      ["#2C2464", 1.6, 0],
-      ["#4A3E9C", 0, 0.6],
+      ["#2C2464", 1.7, 0],
+      ["#4A3E9C", 0, 0.5],
     ])
-      ((ctx.fillStyle = c), tail.forEach(([x, y, r]) => circ(x, y + dy, r - q)));
-    const [ex, ey] = tail[9];
+      nsPath(c, () => {
+        for (let i = 0; i <= 9; i += 0.5) ctx.lineTo(og(i)[0], og(i)[1] + dy - og(i)[2] + q);
+        for (let i = 9; i >= 0; i -= 0.5) ctx.lineTo(og(i)[0], og(i)[1] + dy + og(i)[2] - q);
+      });
     ctx.fillStyle = zar;
-    tdStar(ex - 4, ey - 1, 7);
+    tdStar(ex - 3, ey, 7);
     ctx.fillStyle = "#FFFFFF";
-    tdStar(ex - 4.4, ey - 1.6, 3.4);
-    // tylne łapy
-    for (const [x, s] of [
-      [-10, 1],
-      [9, -1],
-    ])
-      (skyEl("#2C2464", x + s * sw, 16, 5.6, 4), skyEl("#4A3E9C", x + s * sw, 15, 5.2, 3.4));
-    // tułów
-    skyEl("#2C2464", -2, 5.6, 22, 13);
-    skyEl("#4A3E9C", -2, 4, 21.6, 12.4);
-    skyEl("#6A5BC4", -5, -2.6, 14, 4.6, -0.06);
-    // brzuch ze świecących łusek
+    tdStar(ex - 3.4, ey - 0.6, 3.4);
+    // łapa: udo, stopa i jasne pazurki
+    const lapa = (x, y, c, cs, r) => {
+      skyEl(c, x, y, r, r * 1.1, -0.2);
+      skyEl(cs, x + 2.4, y + 7, 5.8, 3.1);
+      for (let i = 0; i < 3; i++) skyEl("#DCD3FF", x + 4 + 1.9 * i, y + 8.2 - 0.5 * i, 1, 0.8);
+    };
+    lapa(-15 - sw, 11, "#2C2464", "#2C2464", 6);
+    lapa(20 + sw, 9.6, "#2C2464", "#2C2464", 5);
+    // tułów z piersią i szyją: jedna gładka bryła
+    const cialo = () => {
+      ctx.moveTo(11, -16);
+      ctx.bezierCurveTo(12, -8, 4, -8.6, -4, -8.6);
+      ctx.bezierCurveTo(-16, -8.6, -25, -3, -25, 5);
+      ctx.bezierCurveTo(-25, 14, -14, 17, -2, 17);
+      ctx.bezierCurveTo(17, 17, 32, 9, 29, -12);
+    };
+    ctx.save();
+    ctx.translate(0, 1.7);
+    nsPath("#2C2464", cialo);
+    ctx.restore();
+    nsPath("#4A3E9C", cialo);
     ctx.save();
     ctx.beginPath();
-    ctx.ellipse(-2, 4, 21.6, 12.4, 0, 0, 6.283);
+    cialo();
     ctx.clip();
-    skyEl("#DCD3FF", -1, 15.4, 21, 8, -0.05);
+    skyEl("#6A5BC4", -9, -5.4, 14, 5, -0.06);
+    // jasny brzuch od szyi aż po ogon, na nim świecące łuski
+    nsPath("#DCD3FF", () => {
+      ctx.moveTo(26, -12);
+      ctx.bezierCurveTo(24, 3, 13, 8.6, -2, 10);
+      ctx.bezierCurveTo(-10, 10.8, -16, 13, -19, 19);
+      ctx.lineTo(36, 19);
+      ctx.lineTo(36, -12);
+    });
     ctx.fillStyle = zar;
-    for (let i = 0; i < 5; i++) ell(-14 + 6 * i, 13 - 0.4 * i, 2.1, 1.3, -0.1);
+    for (const [x, y, a] of [
+      [27, -1, -1.2],
+      [23.6, 5, -0.9],
+      [18, 9.8, -0.6],
+      [3, 13.8, -0.1],
+      [-4.6, 14.2, 0],
+    ])
+      ell(x, y, 2.2, 1.4, a);
     ctx.restore();
     // grzebień z obłoczków
     for (const [x, y, r] of [
-      [-17, -4.6, 5],
-      [-9, -8.4, 6],
-      [0, -9.4, 5.6],
+      [-19, -4.4, 4.4],
+      [-12, -8, 5.4],
+      [4, -9.6, 5],
     ])
       skyEnPuff(x, y, r, "#A493EA", "#6A5BC4");
     wing(false);
-    // szyja i głowa
-    nsPath("#2C2464", () => (ctx.moveTo(6, 10), ctx.quadraticCurveTo(18, 6, 15, -12), ctx.lineTo(30, -10), ctx.quadraticCurveTo(30, 12, 12, 15)));
-    nsPath("#4A3E9C", () => (ctx.moveTo(6, 7), ctx.quadraticCurveTo(17, 3, 15, -13), ctx.lineTo(28.6, -11), ctx.quadraticCurveTo(28, 9, 11, 12.6)));
-    // rogi, a między nimi księżyc
-    for (const [m, c] of [
-      [0, "#C9A66B"],
-      [1, "#FFE3A3"],
+    skyEnPuff(-3.4, -1.6, 5.4, "#A493EA", "#6A5BC4"); // obłoczek u nasady skrzydła
+    lapa(-13 + sw, 10.4, "#5648AE", "#4A3E9C", 6.8);
+    lapa(10 - sw, 11.4, "#5648AE", "#4A3E9C", 5.4);
+    // rogi odchylone do tyłu, a przed nimi księżyc
+    for (const [x, y, c] of [
+      [21, -25, "#C9A66B"],
+      [12, -23, "#FFE3A3"],
     ])
-      nsPath(c, () => (ctx.moveTo(13 + 7 * m, -22), ctx.quadraticCurveTo(6 + 7 * m, -28, 7 + 6 * m, -37), ctx.quadraticCurveTo(12 + 7 * m, -31, 19 + 7 * m, -25)));
-    if (ready) ((ctx.fillStyle = `rgba(255,240,170,${0.55 * ready})`), circ(22, -36, 13));
+      nsPath(c, () => (ctx.moveTo(x - 3, y + 1), ctx.quadraticCurveTo(x - 3.4, y - 7, x - 10, y - 14), ctx.quadraticCurveTo(x + 1, y - 11.4, x + 3, y - 1)));
+    if (ready) ((ctx.fillStyle = `rgba(255,240,170,${0.55 * ready})`), circ(25, -37, 13));
     ctx.fillStyle = f ? zar : "#FFF1B8";
-    circ(22, -36, 5.6);
-    skyEl("#FFFFFF", 20.4, -37.8, 2, 1.3, -0.5);
+    circ(25, -37, 5.6);
+    skyEl("#FFFFFF", 23.4, -38.8, 2, 1.3, -0.5);
     // głowa: okrągła, z długim miękkim pyskiem
     skyEl("#2C2464", 20, -16.4, 12, 10.6);
     skyEl("#2C2464", 31, -11.6, 9, 6.4, 0.12);
@@ -427,9 +456,9 @@ Object.assign(SKY_EN, {
     // gwiazdy na boku
     ctx.fillStyle = "#FFE9A3";
     for (const [x, y, r] of [
-      [-12, 4, 2.2],
-      [-4, 0.6, 1.6],
-      [3, 5, 1.9],
+      [-18, 1.4, 1.7],
+      [7, -1.4, 1.6],
+      [0.6, 5.6, 2],
     ])
       tdStar(x, y, r * (CALM ? 1 : 0.85 + 0.25 * Math.sin(3 * t + x)));
   },
