@@ -24,8 +24,38 @@ Tu wpisujemy uwagi testerów **na bieżąco** (prośba użytkowniczki, 25.12.202
 4. **Zrobione: pozostałe wieże ognia**, menu budowy z pierścieniami, żywioł powietrza, wspólna gałąź Ulepszeń (lbd-0.9.105).
 5. **Zrobione: po cztery wieże wody i ziemi**, druga słabość stworów ognia i powietrza, trzeci pierścień menu (lbd-0.9.106).
 6. **Zrobione: lód, powietrze i grom do czterech wież**, łączenie wody i ziemi, druga strona Ulepszeń, odporność na wodę i ziemię (lbd-0.9.107).
-7. **Zrobione: balans nowych wież** (lbd-0.9.108): słabszy Bałwanek, Lodziarnia i Sterowiec, mocniejsza Muszla, Bańki i Dzwonki. Zapytać testerów: czy obrona z nowych wież nie jest za łatwa (u bota początkujący wygrywa nią 73–100%, najłatwiej na Ogrodzie), czy Lodziarnia i Sterowiec są przydatne, czy w menu z 25 wieżami łatwo znaleźć wieżę, czy słychać wieże w tłumie.
-8. **Zrobione: sześć połączeń nowych wież lodu, powietrza i gromu** (lbd-0.9.109). Teraz łączy się każda wieża. Zapytać testerów: czy widać, że Karuzela rozpędza się od tłumu, i czy Lawina oraz Latawiec są przydatne.
-9. **Do zrobienia przed wejściem testerów:** osłabić obronę mieszaną z nowych i dawnych wież (początkujący 95% na łące i Ogrodzie, cel 70–85%). Monety na start sprawdzone i odrzucone (`balans.md`). Uwagi o sześciu połączeniach zbieramy dopiero z całym pakietem, za jednym razem (użytkowniczka, 25.12.2026).
+7. **Zrobione: balans nowych wież** (lbd-0.9.108): słabszy Bałwanek, Lodziarnia i Sterowiec, mocniejsza Muszla, Bańki i Dzwonki.
+8. **Zrobione: sześć połączeń nowych wież lodu, powietrza i gromu** (lbd-0.9.109). Teraz łączy się każda wieża.
+9. **Zrobione: słabsza obrona mieszana z nowych i dawnych wież** (lbd-0.9.111): słabszy Gwiezdny balon i Zimowa altana, początkujący wygrywa 80% na łące, 83% w Wełnianej, 78% na Burzowej. Ogród (93%) zostaje bez zmian. Monety na start sprawdzone i odrzucone (`balans.md`).
+10. **Zrobione: sprawdzenie gry przed wejściem testerów** (lbd-0.9.111, 25.12.2026), bez błędów. Cztery mapy, wszystkie 44 wieże na każdym poziomie z rysowaniem i kartami, wybrane fale od 2. do 105., losowe dotknięcia, zapis i wczytanie, wyjście w środku fali. Niesprawdzone, bo wymagają prawdziwego telefonu: dźwięk, płynność, wygoda palca.
+11. **Teraz: testerzy** (wejdą na znak użytkowniczki), pytania niżej. Co dalej z falami 21–100 (Dalekie latarnie, 50 zamiast 100 fal), zdecydujemy po odpowiedziach.
 
 Testerzy czekają na pełny pakiet nowości i wejdą, gdy użytkowniczka da znać; do main scalamy gotowe, sprawdzone kroki.
+
+## Pytania do testerów (jedyna lista; nowe pytania dopisuj tutaj)
+**Najważniejsze**
+1. Na jakim telefonie grasz? Czy gra się zacina, a muzyka trzeszczy?
+2. Na której mapie i w której fali przegrywasz? Czy było za łatwo, w sam raz czy za trudno?
+3. W którym momencie zaczęło Ci się nudzić? Dlaczego?
+4. Czy grasz dalej po 20. fali? Do której dochodzisz i czy wolisz wyzwanie na 50 czy na 100 fal?
+
+**Wieże**
+
+5. Których wież używasz najczęściej, a których wcale? Czy Lodziarnia i Sterowiec się przydają?
+6. Czy w menu z 25 wieżami łatwo znaleźć tę, której szukasz?
+7. Czy łączysz wieże? Które połączenie jest najlepsze, a które słabe (np. Śnieżna lawina, Burzowy latawiec, Gwiezdny balon)?
+8. Czy widać, że Grająca karuzela rozpędza się, gdy obok jest dużo stworów?
+9. Czy stawiasz kilka Dalekich latarni? Czy gra jest wtedy nadal ciekawa?
+
+**Nowości na mapach**
+
+10. Czy żywioły są zrozumiałe: wiesz, jaka wieża jest dobra na nadchodzącą falę?
+11. Czy podobają Ci się zjawiska na mapach (podmuch, puch, zmienny wiatr, fala snu)? Czy Wietrzna łąka nie jest przez nie za trudna?
+12. Czy „Złap wiatr!” na Wietrznej łące jest fajne? Czy zdążasz i rozumiesz strzałki?
+13. Czy wygodnie celuje się obłokiem? Czy ładuje się za wolno, za szybko czy w sam raz?
+14. Po 20. fali stwory uczą się Twojej najmocniejszej wieży (tabliczka „Znają”). Czy to ciekawe, czy denerwuje?
+
+**Na koniec**
+
+15. Czy w tłumie słychać Twoje wieże?
+16. Co było najfajniejsze, a co byś zmienił(a)?

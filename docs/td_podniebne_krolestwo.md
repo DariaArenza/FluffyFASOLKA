@@ -37,6 +37,4 @@ Osobna gra w folderze `td/`, otwierana z zakładki Beta Fasolki. Wersja: lbd-0.9
 ## Do decyzji i na później
 - Mapa 4 „Podniebna przystań”: po poprawkach od testerów.
 - Pomysły na później: osobne wieże krain, wędrowny kupiec, wyzwania na mapach (np. bez jednej wieży), sąsiedztwo wież poza kartami.
-- **Pytać testerów (0.9.99):** czy uczenie się stworów zmusza do przebudowy i czy to ciekawe, czy tylko denerwuje; czy rozumieją tabliczkę „Znają”.
-- **Pytać testerów (0.9.97):** czy łapanie wiatru na Wietrznej łące jest fajne, czy zdążają i rozumieją strzałki; czy zostawić kilka Dalekich latarni; od której fali wyzwanie się nudzi (`docs/td/balans.md`).
-- **Pytać testerów (0.9.92):** czy zjawiska map się podobają i czy Wietrzna łąka nie jest za trudna, czy wygodnie celuje się obłokiem palcem, czy ładuje się w dobrym tempie, czy muzyka trzeszczy i na jakim telefonie, czy gra jest płynna podczas zjawisk, na której mapie i fali przegrywają.
+- Pytania do testerów są w jednym miejscu: `docs/td/uwagi_testerow.md`.
