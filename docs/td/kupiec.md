@@ -1,6 +1,6 @@
 # Little Bean Defense – wędrowny kupiec
 
-Stan 25.12.2026: jest w kodzie (pliki 38, 38b, 38c, opis w `docs/mapa/lbd.md`). Projekt i szkic przyjęte przez użytkowniczkę (`docs/ref_podniebne/kupiec.webp`, na mapach `kupiec_mapy.webp`).
+Stan 25.12.2026: w grze od lbd-0.9.112 (pliki 38, 38b, 38c, opis w `docs/mapa/lbd.md`). Projekt i szkic przyjęte przez użytkowniczkę (`docs/ref_podniebne/kupiec.webp`, na mapach `kupiec_mapy.webp`).
 
 ## Po co
 Testerzy: od połowy gry nic się nie dzieje i nie ma na co wydać monet. Najwyższy poziom wszystkich wież wypada ok. 80.–90. fali, potem zostaje 15–27 tys. monet (`balans.md`). W falach 21–80 kupiec daje wybór „ulepszam wieżę czy kupuję”, w 80–100 sens nadwyżce. Wież nie ograniczamy.
@@ -35,6 +35,16 @@ Testerzy: od połowy gry nic się nie dzieje i nie ma na co wydać monet. Najwy�
 ## Balans
 Cel: kupiec podnosi odsetek gier, które dochodzą do setnej fali, najwyżej o ok. 10 punktów. Gdy więcej, najpierw podnieść ceny.
 
-Pomiar na 40 grach (cztery mapy, obrony nm, mix, gk, sup, przeciętny gracz) w toku; wynik wpisać tutaj.
+Pomiar 25.12.2026 (40 gier na komórkę, przeciętny gracz, z łączeniem, bez drzewka i przebudowy). Odsetek gier, które dochodzą do setnej fali: bez kupca → kupuje przed ulepszaniem wież / z reszty monet. `gk` wszędzie 0%.
+
+| Obrona | Wietrzna łąka | Ogród | Wełniana Dolina | Burzowa |
+|---|---|---|---|---|
+| `nm` | 5 → 0 / 0 | 13 → 10 / 20 | 10 → 15 / 13 | 3 → 8 / 13 |
+| `mix` | 15 → 10 / 10 | 38 → 30 / 33 | 33 → 25 / 38 | 28 → 18 / 28 |
+| `sup` | 15 → 13 / 10 | 15 → 23 / 23 | 13 → 10 / 13 | 18 → 10 / 20 |
+
+- Największy wzrost 10 punktów, więc ceny zostają (zgoda użytkowniczki). Przy 40 grach kilka punktów to przypadek.
+- Kupowanie zamiast ulepszania częściej szkodzi niż pomaga: wybór ma sens. Bot kupuje bez namysłu, dobry gracz skorzysta więcej; o tym powiedzą testerzy.
+- Fale 1–20: wyniki przed i po identyczne.
 
 Nie proponować: dodatkowych obłoków za ◆ (odrzucone, `wieze.md`).

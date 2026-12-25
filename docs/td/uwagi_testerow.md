@@ -28,7 +28,8 @@ Tu wpisujemy uwagi testerów **na bieżąco** (prośba użytkowniczki, 25.12.202
 8. **Zrobione: sześć połączeń nowych wież lodu, powietrza i gromu** (lbd-0.9.109). Teraz łączy się każda wieża.
 9. **Zrobione: słabsza obrona mieszana z nowych i dawnych wież** (lbd-0.9.111): słabszy Gwiezdny balon i Zimowa altana, początkujący wygrywa 80% na łące, 83% w Wełnianej, 78% na Burzowej. Ogród (93%) zostaje bez zmian. Monety na start sprawdzone i odrzucone (`balans.md`).
 10. **Zrobione: sprawdzenie gry przed wejściem testerów** (lbd-0.9.111, 25.12.2026), bez błędów. Cztery mapy, wszystkie 44 wieże na każdym poziomie z rysowaniem i kartami, wybrane fale od 2. do 105., losowe dotknięcia, zapis i wczytanie, wyjście w środku fali. Niesprawdzone, bo wymagają prawdziwego telefonu: dźwięk, płynność, wygoda palca.
-11. **Teraz: testerzy** (wejdą na znak użytkowniczki), pytania niżej. Co dalej z falami 21–100 (Dalekie latarnie, 50 zamiast 100 fal), zdecydujemy po odpowiedziach.
+11. **Zrobione: wędrowny kupiec** po 23. fali i dalej co 5 (lbd-0.9.112, `kupiec.md`), odpowiedź na pustą drugą połowę gry.
+12. **Teraz: testerzy** (wejdą na znak użytkowniczki), pytania niżej. Co dalej z falami 21–100 (Dalekie latarnie, 50 zamiast 100 fal), zdecydujemy po odpowiedziach.
 
 Testerzy czekają na pełny pakiet nowości i wejdą, gdy użytkowniczka da znać; do main scalamy gotowe, sprawdzone kroki.
 
@@ -54,8 +55,9 @@ Testerzy czekają na pełny pakiet nowości i wejdą, gdy użytkowniczka da zna�
 12. Czy „Złap wiatr!” na Wietrznej łące jest fajne? Czy zdążasz i rozumiesz strzałki?
 13. Czy wygodnie celuje się obłokiem? Czy ładuje się za wolno, za szybko czy w sam raz?
 14. Po 20. fali stwory uczą się Twojej najmocniejszej wieży (tabliczka „Znają”). Czy to ciekawe, czy denerwuje?
+15. Czy kupujesz u wędrownego kupca? Co najczęściej, a co jest niepotrzebne? Czy ceny są w porządku?
 
 **Na koniec**
 
-15. Czy w tłumie słychać Twoje wieże?
-16. Co było najfajniejsze, a co byś zmienił(a)?
+16. Czy w tłumie słychać Twoje wieże?
+17. Co było najfajniejsze, a co byś zmienił(a)?
