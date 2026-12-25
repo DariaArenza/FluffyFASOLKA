@@ -169,6 +169,12 @@ function tdTowerRows(k) {
       row("Smoczek bije", (i) => t.smd[i]),
       row("Smoczków naraz", (i) => t.smn[i]),
     );
+  // wieże wody i ziemi (24l, 24m)
+  if (/^(woda|ziemia)$/.test(ZY_W[k])) {
+    if (t.area) out.push(row("Krąg rażenia", (i) => t.area[i]));
+    if (t.stop) out.push(row("Zatrzymuje na", (i) => tdNum(t.stop[i]) + " s"));
+  }
+  for (const s of TD_STATY) if (t[s.k]) out.push(row(s.n, (i) => (t[s.k][i] ? s.f(t[s.k][i]) : "–")));
   if (t.skok) out.push(row("Podpala też obok", (i) => t.skok[i] || "–"));
   if (k === "bur") out.push(row("…w bossa (×" + tdNum(TD_KRY_BOSS) + ")", (i) => dps(i, TD_KRY_BOSS)));
   if (k === "kry")
@@ -384,6 +390,7 @@ const TD_TILE = {
   "Przerwa innych wież": ["⏱", "przerwa wież", "#DDF3F6"],
   Zasięg: ["◎", "zasięg", "#E3F5E1"],
 };
+for (const s of TD_STATY) TD_TILE[s.n] = [s.i, s.l, s.c];
 const tdTile = (n) => TD_TILE[n] || (n.startsWith("Zatrzymuje") ? ["❄", "zatrzymuje na", "#DDF3F6"] : n.startsWith("…w bossa") ? ["👑", "na s w bossa", "#FFE9DC"] : ["•", n, "#EFE8FA"]);
 // Co daje poziom i (4 = druga droga 4. poziomu): zmiany względem poprzedniego poziomu, bez ceny
 function tdLvGain(k, i) {

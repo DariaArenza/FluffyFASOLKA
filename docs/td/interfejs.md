@@ -1,6 +1,6 @@
 # Little Bean Defense – interfejs i teksty
 
-Stan na lbd-0.9.105. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu.
+Stan na lbd-0.9.106. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu.
 
 ## Wygląd
 - Kremowe tabliczki z grubą liliową krawędzią, przeszycie, wstążka z tytułem, tulipany i obłoczki w nagłówku, wypukłe przyciski, rysowane ikony (nie znaki z klawiatury), czcionka Nunito. **Nowe okienka i przyciski rób tylko z funkcji w `26f_niebo_ui.js`.**

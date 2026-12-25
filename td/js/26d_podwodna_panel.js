@@ -85,6 +85,7 @@ const TD_CHIP = {
   cie: ["do smoczka", "#FFF1C2"],
   smd: ["smoczek bije", "#FFE3EA"],
 };
+for (const s of TD_STATY) TD_CHIP[s.k] = [s.l, s.c]; // woda i ziemia (24l)
 // Sama wartość, bez słów, które są już w podpisie
 const tdChipVal = (c) => (/^(heavy|near|pierce)$/.test(c.id) ? "tak" : c.v.replace(/^(wieże|przerwa|zasięg|krąg|ciężkie) | cele$/g, ""));
 // Kafelek w×31; prev – ta sama statystyka przed ulepszeniem (null = nowa umiejętność, undefined = bez porównania)

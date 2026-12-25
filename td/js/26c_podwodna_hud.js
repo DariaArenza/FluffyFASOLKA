@@ -35,6 +35,17 @@ function tdDrawRange() {
       ctx.arc(cx, cy, range, 0, 6.283);
       ctx.stroke();
     }
+    // Moździerz nie sięga blisko: przekreślony krąg w środku
+    if (range && TD_TOWERS[k].rmin) {
+      ctx.fillStyle = "rgba(217,79,134,.2)";
+      circ(m.x, tdRngY(k, m.y), TD_TOWERS[k].rmin[0]);
+      ctx.strokeStyle = "rgba(217,79,134,.75)";
+      ctx.setLineDash([6, 5]);
+      ctx.beginPath();
+      ctx.arc(m.x, tdRngY(k, m.y), TD_TOWERS[k].rmin[0], 0, 6.283);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
     // altana: świecące kręgi pod wieżami, którym pomaga
     if (range && TD_TOWERS[k].haste) {
       ctx.strokeStyle = "rgba(255,255,255,.95)";
@@ -91,8 +102,8 @@ function tdDrawShots() {
       ctx.restore();
       continue;
     }
-    if (s.k === "lam") {
-      lamRys(s); // Lampiony (28zb)
+    if (TD_LOT_RYS[s.k]) {
+      TD_LOT_RYS[s.k](s); // lampion (28zb), bańka (28zc), bomba (28zd)
       ctx.restore();
       continue;
     }
@@ -178,6 +189,8 @@ function tdDynamic(f) {
   tdDrawMore(); // mgiełka ślimaka, nasionka, nitka iskierek (28l)
   tdRoutePreview(); // kropki trasy w przerwie (28g)
   for (const w of TD.towers) zyPierscien(w); // kolor żywiołu pod wieżą (28za)
+  klebRys(); // kłębki Różanej na drodze (28zd)
+  falaRys(); // fale Muszli (28zc)
   // wieże, stworzenia i myszka – od tyłu do przodu
   const all = [...TD.towers.map((w) => ({ y: w.y, draw: () => tdTowerMap(w) })), ...TD.enemies.map((e) => ({ y: e.y + 0.5, draw: () => tdEnemyMap(e) })), { y: L.mouse[1] + 0.2, draw: tdGuard }];
   if (TD.vd) all.push({ y: TD.vd.y + 16.3, draw: tdVendDiver }); // borsuk-nurek (56)

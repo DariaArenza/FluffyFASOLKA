@@ -194,6 +194,7 @@ function lamRys(s) {
   if (s.wait > 0) return;
   lamLampion(0, -5 + (CALM ? 0 : 1.6 * Math.sin(4 * T + s.ph)), 0.72, LAM_BARWY[Math.floor(s.ph) % 3]);
 }
+const TD_LOT_RYS = { lam: lamRys }; // rysunki pocisków z własnym lotem (TD_LOT, 24k)
 SKY_RING.lamp = (g, p) => {
   const a = 1 - p,
     r = g.r * (0.45 + 0.55 * Math.min(1, 2 * p));

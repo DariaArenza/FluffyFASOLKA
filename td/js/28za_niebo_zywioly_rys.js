@@ -209,7 +209,8 @@ function zyBaner() {
   const l = zyTeraz();
   if (!l.length) return;
   const t1 = `Przygotuj się: idzie fala ${l.map((z) => ZY[z].d).join(" i ")}!`,
-    t2 = l.length > 1 ? `Najmocniej biją: ${l.map((z) => ZY[ZY[z].slab].n).join(" i ")}` : `Najmocniej bije ${ZY[ZY[l[0]].slab].n}: ${zyWieze(ZY[l[0]].slab).join(" i ")}`,
+    slab = [...new Set(l.flatMap((z) => ZY[z].slab))],
+    t2 = `Najmocniej biją: ${zyLaczZ(l.length > 1 ? slab.map((z) => ZY[z].n) : slab.flatMap(zyWieze))}`,
     a = Math.min(1, (8 - TD.zyB) / 0.3, TD.zyB / 0.5);
   ctx.save();
   ctx.globalAlpha = Math.max(0, a);
@@ -239,37 +240,48 @@ function zyOknoDraw() {
     x = (VW - w) / 2,
     y = (VH - h) / 2 + 8,
     teraz = zyTeraz(),
-    kol = (l, cx, cy, m) => {
-      // cztery wieże jednego żywiołu: same obrazki obok siebie
-      if (l.length > 2) {
-        l.forEach((k, i) => {
+    // wieże żywiołów zz: znaczek żywiołu i obrazki obok siebie; przy dwóch żywiołach obrazki są ciaśniej, żeby zmieścić się w kolumnie sz
+    kol = (zz, cx, cy, m, sz) => {
+      const L = zz.map(zyLista),
+        n = L.reduce((s, l) => s + l.length, 0),
+        krok = Math.min(30, (sz - 16 - 17 * zz.length) / n);
+      let px = cx;
+      zz.forEach((z, j) => {
+        zyIko(z, px + 5, cy, 4.8);
+        px += 13 + krok / 2;
+        L[j].forEach((k) => {
           ctx.save();
-          ctx.translate(cx + 13 + 33 * i, cy + 3);
-          ctx.scale(0.42, 0.42);
+          ctx.translate(px, cy + 3);
+          ctx.scale(0.4, 0.4);
           tdTower({ k, x: 0, y: 14, lv: 0, anim: 0, cd: 1, stun: 0 });
           ctx.restore();
+          px += krok;
         });
-        return zyStrzalka(m, cx + 36 + 33 * (l.length - 1), cy, 4.6);
-      }
-      const cw = Math.min(82, 160 / l.length);
-      l.forEach((k, i) => {
-        const px = cx + cw * i;
-        ctx.save();
-        ctx.translate(px + 13, cy + 3);
-        ctx.scale(0.44, 0.44);
-        tdTower({ k, x: 0, y: 14, lv: 0, anim: 0, cd: 1, stun: 0 });
-        ctx.restore();
-        zyStrzalka(m, px + 25, cy - 8, 4.6);
-        tdDataText(TD_TOWERS[k].n, px + 28, cy + 7, TDF(800, 9.5), TDUI.text, "left", cw - 30);
+        px += 4 - krok / 2;
       });
+      if (n < 3) {
+        // mało wież: zmieszczą się nazwy
+        tdDataText(
+          L.flat()
+            .map((k) => TD_TOWERS[k].n)
+            .join(", "),
+          px + 12,
+          cy + 3.5,
+          TDF(800, 9.5),
+          TDUI.text,
+          "left",
+          cx + sz - px - 12,
+        );
+      }
+      zyStrzalka(m, px + 3, cy, 4.6);
     };
   ctx.fillStyle = "rgba(46,42,85,.45)";
   ctx.fillRect(0, 0, VW, VH);
   TDui.push({ x: 0, y: 0, w: VW, h: VH, fn: zyZamknij }, { x, y, w, h, fn: null });
   uiWindow(x, y, w, h, "Żywioły", "", zyZamknij);
   tdDataText("Stwory", x + 22, y + 52, TDF(800, 11), TDUI.sub);
-  tdDataText(`Najmocniej (×${tdNum(ZYS.mocno)})`, x + 134, y + 52, TDF(800, 11), "#1F7A4B");
-  tdDataText(`Najsłabiej (×${tdNum(ZYS.slabo)})`, x + 318, y + 52, TDF(800, 11), "#B83468");
+  tdDataText(`Najmocniej (×${tdNum(ZYS.mocno)})`, x + 128, y + 52, TDF(800, 11), "#1F7A4B");
+  tdDataText(`Najsłabiej (×${tdNum(ZYS.slabo)})`, x + 334, y + 52, TDF(800, 11), "#B83468");
   ZY_ST.forEach((z, i) => {
     const by = y + 57 + 37 * i;
     ctx.fillStyle = ZY[z].cl;
@@ -279,18 +291,8 @@ function zyOknoDraw() {
     zyIko(z, x + 34, by + 17, 8);
     tdDataText(ZY[z].N, x + 52, by + (teraz.includes(z) ? 16 : 21), TDF(900, 13), TDUI.title);
     if (teraz.includes(z)) tdDataText(TD.mode === "wave" ? "ta fala" : "następna", x + 52, by + 28, TDF(700, 10), TDUI.sub);
-    kol(
-      TD_TORD.filter((k) => ZY_W[k] === ZY[z].slab),
-      x + 134,
-      by + 17,
-      1,
-    );
-    kol(
-      TD_TORD.filter((k) => ZY_W[k] === ZY[z].odp),
-      x + 318,
-      by + 17,
-      -1,
-    );
+    kol(ZY[z].slab, x + 128, by + 17, 1, 198);
+    kol([ZY[z].odp], x + 334, by + 17, -1, w - 352);
   });
   tdDataText("Połączona wieża ma oba żywioły i liczy się lepszy. Altana nie ma żywiołu.", x + w / 2, y + 252, TDF(600, 10.5), TDUI.sub, "center", w - 36);
   tdRada("miej wieże kilku żywiołów. Przy budowie zielona strzałka pokazuje dobrą wieżę.", x + 14, y + h - 58, w - 28);

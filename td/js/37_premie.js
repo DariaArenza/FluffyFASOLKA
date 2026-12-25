@@ -82,6 +82,7 @@ function prTraf(e, src, d) {
   prDopisz(src, "obr", d);
   if (src.zrC) prDopisz(src.zrC, "pom", d * src.zrCh); // altana skraca przerwę o zrCh, więc tyle strzałów jest dzięki niej
   if (src.zrD) prDopisz(src.zrD, "pom", d * (1 - 1 / src.zrDk));
+  if (e.mok > 0 && e.mokW !== src && zyMokry(e, src)) prDopisz(e.mokW, "pom", d * (1 - 1 / (1 + e.mokF))); // Deszczowa (24l)
   const v = e.wiaW;
   if (v && v !== src && e.slow > 0 && TD.falT - e.wiaT < tdWiaLast() + 0.3) prDopisz(v, "pom", d);
 }
