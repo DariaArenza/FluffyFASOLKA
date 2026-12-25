@@ -10,8 +10,8 @@ Tu wpisujemy uwagi testerów **na bieżąco** (prośba użytkowniczki, 25.12.202
 ## Uwagi
 | Data | Uwaga | Stan |
 |---|---|---|
-| 25.12.2026 | Gra „za prosta”, brak głębi, wieże biją tym samym | żywioły – plan, krok 3 |
-| 25.12.2026 | Brakuje wieżyczek | nowe wieże – plan, kroki 3–5 |
+| 25.12.2026 | Gra „za prosta”, brak głębi, wieże biją tym samym | zrobione, lbd-0.9.104 (gałąź): żywioły fal i wież |
+| 25.12.2026 | Brakuje wieżyczek | Piecyk, Smoczy miech i Gejzer w lbd-0.9.104 (gałąź); docelowo po 4 wieże na żywioł |
 | 25.12.2026 | O wiele większy zasięg łączenia wież, bo na pętli i przy stawianiu co drugą nie da się łączyć | zrobione, lbd-0.9.103 w main |
 | 25.12.2026 | Premie za sąsiada (obrażenia, szybkość): nie widać, co wieża dostaje i ile | zrobione, lbd-0.9.103 w main; przy okazji naprawiona karta „Dobre sąsiadki”, która na trzech mapach nie działała |
 | 25.12.2026 | Po fali ma być widać, ile obrażeń zadała każda wieża | zrobione, lbd-0.9.103 w main |
@@ -20,8 +20,8 @@ Tu wpisujemy uwagi testerów **na bieżąco** (prośba użytkowniczki, 25.12.202
 ## Plan (25.12.2026)
 1. **Zrobione: zasięg łączenia 195 → 350.** Odległości kręgów zmierzone na czterech mapach: przy 195 krąg ma średnio 3–4 sąsiadów, przy 350 7–8, a najsłabiej położony co najmniej 3. Samych kręgów nie ruszamy: przestawienie psuje balans i wygląd map. Balans się nie zmienił (`balans.md`).
 2. **Zrobione: premie i obrażenia na widoku:** karta wieży – lista działających premii ze źródłem i liczbą (altana, karty, latarnia), obrażenia po premiach; znaczek premii przy wieży; po fali obrażenia każdej wieży i udział w całości, na karcie obrażenia z ostatniej fali i z całej gry.
-3. **Żywioły z wieżą ognia** (tabela przyjęta: `wieze.md`).
-4. Deszczowa.
-5. Różana. Moździerz odłożony.
+3. **Zrobione: żywioły i Kaflowy piecyk** (lbd-0.9.104 na gałęzi, jeszcze nie w main).
+4. Pozostałe wieże ognia: Słoneczna soczewka, Lampiony, Smocze jajo (rysunki przyjęte) i menu budowy z pierścieniami w kolorach żywiołów.
+5. Po cztery wieże na każdy następny żywioł, także Deszczowa i Różana. Najpierw lista z rolami i szkice do akceptacji. Szczegóły: `wieze.md`.
 
 Kroki 1–2 to jedna wersja dla testerów, krok 3 osobna, każda następna wieża osobna.
