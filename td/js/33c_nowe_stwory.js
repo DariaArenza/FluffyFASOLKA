@@ -288,260 +288,155 @@ Object.assign(SKY_EN, {
     }
   },
   // Nocny Smok: długi smok z nocnych obłoków, gwiazdy na grzbiecie, skrzydła jak niebo o zmierzchu, księżyc między rogami
+  // Nocny Smok: pulchny smoczek przodem, w łapkach trzyma księżyc; f – etap walki, zar – barwa blasku (coraz groźniejsza)
   smo(e) {
     const t = CALM ? 0.3 : T,
       f = e.faza || 0,
-      sw = Math.sin((f === 2 ? 3.4 : 2) * t + (e.ph || 0)),
-      fl = Math.sin((f === 2 ? 5.5 : 3.2) * t + (e.ph || 0)),
+      ph = e.ph || 0,
+      fl = Math.sin((f === 2 ? 5.5 : 3.2) * t + ph),
+      od = Math.sin(2 * t + ph), // oddech i kołysanie
       ready = e.stunCd !== undefined && e.stunCd < 1 ? 1 - Math.max(0, e.stunCd) : 0,
-      zar = f === 2 ? "#FF7FB0" : f === 1 ? "#FFC46B" : "#8FE3F7"; // blask brzucha i księżyca: coraz groźniejszy
-    const wing = (back) => {
+      zar = f === 2 ? "#FF7FB0" : f === 1 ? "#FFC46B" : "#FFF1B8",
+      C = { d: "#3F348E", m: "#6657C8", j: "#8C7DE6", b: "#E9E1FF", bl: "#B8A9F2" };
+    // skrzydła: małe, okrągłe łuki po obu stronach
+    for (const m of [-1, 1]) {
       ctx.save();
-      ctx.translate(back ? 6 : -3, -8);
-      ctx.rotate((back ? 0.32 : 0) + 0.16 * fl);
-      const c = back ? ["#231C52", "#3A2F78", "#51459A"] : ["#2C2464", "#5A4BB0", "#8E79DC"];
-      nsPath(c[0], () => {
-        ctx.moveTo(7, 2);
-        ctx.bezierCurveTo(4, -14, -10, -30, -26, -36);
-        ctx.quadraticCurveTo(-33, -40, -40, -37);
-        ctx.quadraticCurveTo(-36, -27, -39, -18);
-        ctx.quadraticCurveTo(-31, -19, -29, -8);
-        ctx.quadraticCurveTo(-21, -11, -17, 1);
-        ctx.quadraticCurveTo(-11, -1, -8, 8);
-        ctx.quadraticCurveTo(4, 12, 7, 2);
+      ctx.translate(12 * m, -4);
+      ctx.scale(m, 1);
+      ctx.rotate(-0.14 * fl);
+      nsPath(C.d, () => {
+        ctx.moveTo(-4, 6);
+        ctx.bezierCurveTo(2, -12, 14, -24, 27, -25);
+        ctx.bezierCurveTo(33, -25, 35, -20, 33, -15);
+        ctx.quadraticCurveTo(34, -6, 28, -1.6);
+        ctx.quadraticCurveTo(25, 6, 17, 6.4);
+        ctx.quadraticCurveTo(8, 12, -4, 6);
       });
-      nsPath(c[1], () => {
-        ctx.moveTo(5, 2);
-        ctx.bezierCurveTo(1, -14, -12, -29, -27, -34);
-        ctx.quadraticCurveTo(-32, -36.6, -37, -35.4);
-        ctx.quadraticCurveTo(-33.6, -27, -36, -20);
-        ctx.quadraticCurveTo(-28.6, -20, -27, -10.6);
-        ctx.quadraticCurveTo(-20, -13, -15.6, -2);
-        ctx.quadraticCurveTo(-10, -4, -7, 7);
-        ctx.quadraticCurveTo(3, 10, 5, 2);
+      nsPath(C.bl, () => {
+        ctx.moveTo(1, 5);
+        ctx.bezierCurveTo(7, -10, 16, -20.6, 27, -22.4);
+        ctx.quadraticCurveTo(32.4, -21.6, 30.6, -15);
+        ctx.quadraticCurveTo(29.6, -7, 25.8, -3.2);
+        ctx.quadraticCurveTo(22, 3.4, 15.6, 4);
+        ctx.quadraticCurveTo(8, 8, 1, 5);
       });
-      // kości skrzydła
-      ctx.strokeStyle = c[2];
-      ctx.lineWidth = 2;
+      // palce skrzydła
+      ctx.strokeStyle = C.j;
+      ctx.lineWidth = 1.6;
       ctx.lineCap = "round";
       ctx.beginPath();
-      ctx.moveTo(2, 0);
-      ctx.bezierCurveTo(-1, -14, -13, -29, -29, -34.6);
-      for (const [x, y] of [
-        [-34, -21],
-        [-26, -12],
-      ])
-        (ctx.moveTo(-16, -23), ctx.quadraticCurveTo((x - 16) / 2 - 3, (y - 23) / 2 - 4, x, y));
+      ctx.moveTo(4, 2);
+      ctx.quadraticCurveTo(15, -8, 28, -10);
+      ctx.moveTo(4, 2);
+      ctx.quadraticCurveTo(12, -2, 21, 0);
       ctx.stroke();
-      if (!back)
-        ((ctx.fillStyle = "#FFE9A3"),
-          [
-            [-22, -25, 1.9],
-            [-13, -13, 1.5],
-            [-29, -27.5, 1.3],
-          ].forEach(([x, y, r]) => tdStar(x, y, r)));
+      ctx.fillStyle = "#FFF6D0";
+      tdStar(23.6, -15.6, 2.6);
+      tdStar(21.4, -4.6, 1.7);
       ctx.restore();
-    };
-    wing(true);
-    // ogon: gładki, zwężający się łuk z gwiazdą na końcu
-    const og = (i) => [-14 - 4.4 * i, 6 + 5 * Math.sin(0.5 * i + 1.8 * t * (CALM ? 0 : 1)) * (i / 9) - 1.5 * i, 8.6 - 0.8 * i],
-      [ex, ey] = og(9);
+    }
+    // ogon zawinięty w górę, na końcu gwiazda
+    ctx.save();
+    ctx.translate(-10, 12);
+    ctx.rotate(0.07 * od);
     for (const [c, dy, q] of [
-      ["#2C2464", 1.7, 0],
-      ["#4A3E9C", 0, 0.5],
+      [C.d, 1.6, 0],
+      [C.m, 0, 0.6],
     ])
       nsPath(c, () => {
-        for (let i = 0; i <= 9; i += 0.5) ctx.lineTo(og(i)[0], og(i)[1] + dy - og(i)[2] + q);
-        for (let i = 9; i >= 0; i -= 0.5) ctx.lineTo(og(i)[0], og(i)[1] + dy + og(i)[2] - q);
+        ctx.moveTo(4, -7 + dy + q);
+        ctx.bezierCurveTo(-8, -4 + dy + q, -19 + q, -2 + dy, -19.4 + q, -10 + dy);
+        ctx.lineTo(-24.6 + q, -9 + dy);
+        ctx.bezierCurveTo(-27 + q, 7 + dy - q, -8, 9 + dy - q, 6, 5 + dy - q);
       });
-    ctx.fillStyle = zar;
-    tdStar(ex - 3, ey, 7);
+    ctx.fillStyle = f ? zar : "#FFE08A";
+    tdStar(-22, -13, 7);
     ctx.fillStyle = "#FFFFFF";
-    tdStar(ex - 3.4, ey - 0.6, 3.4);
-    // łapa: udo, stopa i jasne pazurki
-    const lapa = (x, y, c, cs, r) => {
-      skyEl(c, x, y, r, r * 1.1, -0.2);
-      skyEl(cs, x + 2.4, y + 7, 5.8, 3.1);
-      for (let i = 0; i < 3; i++) skyEl("#DCD3FF", x + 4 + 1.9 * i, y + 8.2 - 0.5 * i, 1, 0.8);
-    };
-    lapa(-15 - sw, 11, "#2C2464", "#2C2464", 6);
-    lapa(20 + sw, 9.6, "#2C2464", "#2C2464", 5);
-    // tułów z piersią i szyją: jedna gładka bryła
-    const cialo = () => {
-      ctx.moveTo(11, -16);
-      ctx.bezierCurveTo(12, -8, 4, -8.6, -4, -8.6);
-      ctx.bezierCurveTo(-16, -8.6, -25, -3, -25, 5);
-      ctx.bezierCurveTo(-25, 14, -14, 17, -2, 17);
-      ctx.bezierCurveTo(17, 17, 32, 9, 29, -12);
-    };
-    ctx.save();
-    ctx.translate(0, 1.7);
-    nsPath("#2C2464", cialo);
+    tdStar(-22.6, -13.6, 2.8);
     ctx.restore();
-    nsPath("#4A3E9C", cialo);
-    ctx.save();
+    // stópki
+    for (const m of [-1, 1]) {
+      skyEl(C.d, 9 * m, 18.4, 7, 4.2);
+      skyEl(C.m, 9 * m, 17.4, 6.8, 3.8);
+      for (let i = -1; i < 2; i++) skyEl(C.b, 9 * m + 3 * i, 19.4 - 0.4 * Math.abs(i), 1.1, 1);
+    }
+    // brzuszek
+    skyEl(C.d, 0, 5.6, 17, 14.4);
+    skyEl(C.m, 0, 4, 17, 14.2);
+    skyEl(C.b, 0, 6.4, 11.6, 11.2);
+    ctx.strokeStyle = "#CDBFF7";
+    ctx.lineWidth = 1.2;
+    ctx.lineCap = "round";
     ctx.beginPath();
-    cialo();
-    ctx.clip();
-    skyEl("#6A5BC4", -9, -5.4, 14, 5, -0.06);
-    // jasny brzuch od szyi aż po ogon, na nim świecące łuski
-    nsPath("#DCD3FF", () => {
-      ctx.moveTo(26, -12);
-      ctx.bezierCurveTo(24, 3, 13, 8.6, -2, 10);
-      ctx.bezierCurveTo(-10, 10.8, -16, 13, -19, 19);
-      ctx.lineTo(36, 19);
-      ctx.lineTo(36, -12);
-    });
+    for (const [y, a] of [
+      [11.6, 7],
+      [14.8, 4.6],
+    ])
+      (ctx.moveTo(-a, y - 0.8), ctx.quadraticCurveTo(0, y + 1, a, y - 0.8));
+    ctx.stroke();
+    // rogi: krótkie, zaokrąglone, z cieniem od zewnątrz
+    for (const m of [-1, 1])
+      for (const [c, q] of [
+        ["#EDBB6C", 0],
+        ["#FFDF9E", 1.6],
+      ])
+        nsPath(c, () => {
+          ctx.moveTo(8 * m, -32);
+          ctx.quadraticCurveTo(10.6 * m, -36, 10.6 * m, -40);
+          ctx.quadraticCurveTo(12 * m, -43, (14.6 - q) * m, -41);
+          ctx.quadraticCurveTo((19 - q) * m, -35, (16 - q) * m, -28);
+        });
+    // głowa: duża i okrągła
+    skyEl(C.d, 0, -18.6, 21, 16.6);
+    skyEl(C.m, 0, -20, 21, 16.4);
+    skyEl(C.j, -8.6, -30, 7, 2.8, -0.4);
+    skyEnPuff(0, -35, 6, C.bl, C.j); // czuprynka z obłoczka
+    skyEl(C.b, 0, -12.4, 10.6, 6.8);
+    for (const m of [-1, 1]) {
+      skyEl("#FF9CC0", 14.4 * m, -13.6, 3.2, 1.9);
+      skyEl(C.d, 2.4 * m, -16, 1.1, 0.8);
+      // oko z blaskiem, od 2. etapu w barwnej obwódce
+      if (f) skyEl(zar, 9.4 * m, -21, 5, 5.7);
+      skyEl(SKY_EN_INK, 9.4 * m, -21, 4.1, 4.8);
+      skyEl("#FFFFFF", 9.4 * m + 1.3, -22.9, 1.6, 1.7);
+      skyEl("#FFFFFF", 9.4 * m - 1.4, -19, 0.8, 0.8);
+      // brew: im dalszy etap, tym groźniejsza
+      ctx.strokeStyle = C.d;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(5.4 * m, -26.4 + 0.5 * f);
+      ctx.lineTo(13 * m, -28.8 - 0.7 * f);
+      ctx.stroke();
+    }
+    // uśmiech z dwoma kiełkami
+    ctx.strokeStyle = SKY_EN_INK;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(-5.4, -12.4);
+    ctx.quadraticCurveTo(0, -7.6, 5.4, -12.4);
+    ctx.stroke();
+    for (const m of [-1, 1]) skyEnPoly("#FFFFFF", [3.9 * m - 1.3, -11.2, 3.9 * m + 1.3, -11.6, 3.9 * m, -8]);
+    // księżyc w łapkach: jaśnieje, gdy zbiera się grzmot
+    const kr = 6.8 + 0.8 * ready;
     ctx.fillStyle = zar;
-    for (const [x, y, a] of [
-      [27, -1, -1.2],
-      [23.6, 5, -0.9],
-      [18, 9.8, -0.6],
-      [3, 13.8, -0.1],
-      [-4.6, 14.2, 0],
-    ])
-      ell(x, y, 2.2, 1.4, a);
-    ctx.restore();
-    // grzebień z obłoczków
+    ctx.globalAlpha = 0.22 + 0.4 * ready;
+    circ(0, 3, kr + 2.4 + 2.6 * ready);
+    ctx.globalAlpha = 1;
+    circ(0, 3, kr);
+    ctx.fillStyle = "rgba(214,140,60,.22)";
     for (const [x, y, r] of [
-      [-19, -4.4, 4.4],
-      [-12, -8, 5.4],
-      [4, -9.6, 5],
+      [2.6, 1, 1.5],
+      [-1.4, 5.4, 1.9],
+      [3, 6, 0.9],
     ])
-      skyEnPuff(x, y, r, "#A493EA", "#6A5BC4");
-    wing(false);
-    skyEnPuff(-3.4, -1.6, 5.4, "#A493EA", "#6A5BC4"); // obłoczek u nasady skrzydła
-    lapa(-13 + sw, 10.4, "#5648AE", "#4A3E9C", 6.8);
-    lapa(10 - sw, 11.4, "#5648AE", "#4A3E9C", 5.4);
-    SMO_GLOWY[SMO_G](t, f, zar, ready);
-    // gwiazdy na boku
-    ctx.fillStyle = "#FFE9A3";
-    for (const [x, y, r] of [
-      [-18, 1.4, 1.7],
-      [7, -1.4, 1.6],
-      [0.6, 5.6, 2],
-    ])
-      tdStar(x, y, r * (CALM ? 1 : 0.85 + 0.25 * Math.sin(3 * t + x)));
+      circ(x, y, r);
+    skyEl("#FFFFFF", -2.6, -0.2, 2, 1.2, -0.6);
+    for (const m of [-1, 1]) {
+      skyEl(C.d, 10 * m, 4.6, 5.6, 3.6, 0.35 * m);
+      skyEl(C.j, 10 * m, 3.8, 5.4, 3.3, 0.35 * m);
+    }
   },
 });
-// Głowa Nocnego Smoka – trzy wersje do wyboru użytkowniczki; po wyborze zostawić jedną. t – czas, f – etap (0–2), zar – barwa blasku, ready – ładowanie grzmotu
-let SMO_G = "przod";
-const smoKsiezyc = (x, y, r, f, zar, ready) => {
-  if (ready) ((ctx.fillStyle = `rgba(255,240,170,${0.55 * ready})`), circ(x, y, r * 2.3));
-  ctx.fillStyle = f ? zar : "#FFF1B8";
-  circ(x, y, r);
-  skyEl("#FFFFFF", x - 0.3 * r, y - 0.35 * r, r * 0.34, r * 0.22, -0.5);
-};
-// róg: x, y – nasada, m – w którą stronę się wygina (-1 w lewo), k – wielkość
-const smoRog = (x, y, m, k, c) => {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(m * k, k);
-  nsPath(c, () => {
-    ctx.moveTo(-3.6, 2);
-    ctx.quadraticCurveTo(4, -4, 3.4, -14);
-    ctx.quadraticCurveTo(12, -6, 4, 3);
-  });
-  ctx.restore();
-};
-// oko jak u innych stworów: duże, ciemne, z blaskiem; od 2. etapu z barwną obwódką, w 3. zmrużone
-const smoOko = (x, y, r, f, zar, m) => {
-  if (f) ((ctx.fillStyle = zar), ell(x, y, r * 1.22, r * 1.32));
-  ctx.fillStyle = "#1E1746";
-  ell(x, y, r, r * 1.12);
-  ctx.fillStyle = f ? zar : "#6FC8F2";
-  ell(x, y + r * 0.5, r * 0.62, r * 0.42);
-  ctx.fillStyle = "#FFFFFF";
-  circ(x + r * 0.32, y - r * 0.42, r * 0.36);
-  circ(x - r * 0.38, y + r * 0.28, r * 0.17);
-  // powieka: lekko groźna, w kolorze głowy
-  ctx.save();
-  ctx.translate(x, y - r * 1.05);
-  ctx.rotate(m * (0.24 + 0.09 * f));
-  ctx.fillStyle = "#3A2F78";
-  rr(-r * 1.25, -r * 0.42, r * 2.5, r * 0.72, r * 0.36);
-  ctx.fill();
-  ctx.restore();
-};
-const smoUsmiech = (P, kly) => {
-  ctx.strokeStyle = "#231C52";
-  ctx.lineWidth = 1.5;
-  ctx.lineCap = "round";
-  ctx.beginPath();
-  ctx.moveTo(P[0], P[1]);
-  ctx.quadraticCurveTo(P[2], P[3], P[4], P[5]);
-  ctx.stroke();
-  for (const [x, y] of kly) skyEnPoly("#FFFFFF", [x - 1.4, y, x + 1.4, y, x, y + 3.2]);
-};
-const smoProfil = (c, dy) =>
-  nsPath(c, () => {
-    ctx.moveTo(6, -19 + dy);
-    ctx.bezierCurveTo(6, -29 + dy, 14, -33 + dy, 21, -32.4 + dy);
-    ctx.bezierCurveTo(29, -31.6 + dy, 32, -26 + dy, 33, -21.6 + dy);
-    ctx.bezierCurveTo(40, -21 + dy, 42, -16 + dy, 41, -12 + dy);
-    ctx.bezierCurveTo(39.6, -6 + dy, 31, -5 + dy, 23, -6 + dy);
-    ctx.bezierCurveTo(12, -6.4 + dy, 6, -11 + dy, 6, -19 + dy);
-  });
-const smoBokiem = (f, zar) => {
-  smoProfil("#2C2464", 1.5);
-  smoProfil("#5648AE", 0);
-  ctx.save();
-  ctx.beginPath();
-  ctx.rect(20, -12.4, 30, 10);
-  ctx.clip();
-  skyEl("#DCD3FF", 32.4, -10.6, 8, 4.4, -0.08);
-  ctx.restore();
-  skyEl("#8270DA", 16, -28, 6.4, 2.6, -0.4);
-  skyEl("#2C2464", 37.6, -17.4, 1.3, 1);
-  smoOko(25.6, -19.6, 4.9, f, zar, 1);
-  skyEl("#FF9CC0", 18.4, -11.8, 3.2, 1.9);
-  smoUsmiech([39, -12.4, 33, -8.4, 25.6, -11.6], [[35.4, -10.8]]);
-};
-const SMO_GLOWY = {
-  // przodem: okrągła buzia, dwoje oczu, księżyc między rogami
-  przod(t, f, zar, ready) {
-    smoRog(11.6, -29, -1, 1.05, "#FFE3A3");
-    smoRog(30.4, -29, 1, 1.05, "#FFE3A3");
-    smoKsiezyc(21, -39, 5.4, f, zar, ready);
-    skyEl("#2C2464", 21, -17.4, 16, 13.8);
-    skyEl("#5648AE", 21, -19, 15.8, 13.4);
-    skyEl("#8270DA", 14, -28, 5.6, 2.2, -0.4);
-    for (const x of [6, 36]) skyEnPuff(x, -19.4, 5.6, "#A493EA", "#6A5BC4");
-    skyEl("#DCD3FF", 22, -11.4, 9.4, 6);
-    for (const x of [19.4, 24.8]) skyEl("#2C2464", x, -14.4, 1.1, 0.8);
-    smoOko(14.4, -20, 4.3, f, zar, 1);
-    smoOko(29, -20, 4.3, f, zar, -1);
-    for (const x of [10.6, 33]) skyEl("#FF9CC0", x, -13, 2.7, 1.6);
-    smoUsmiech(
-      [16.6, -11.2, 22, -6.8, 27.6, -11.2],
-      [
-        [19, -9.6],
-        [25.2, -9.6],
-      ],
-    );
-  },
-  // bokiem: krótki, zaokrąglony pyszczek i jedno duże oko
-  bok(t, f, zar, ready) {
-    smoRog(20, -30, -1, 1, "#C9A66B");
-    smoRog(12, -28, -1, 1, "#FFE3A3");
-    smoKsiezyc(29, -40, 5.6, f, zar, ready);
-    smoBokiem(f, zar);
-    skyEnPuff(8.4, -20, 5.8, "#A493EA", "#6A5BC4");
-  },
-  // bokiem z grzywą z obłoczków od czoła po kark
-  grzywa(t, f, zar, ready) {
-    smoRog(25, -31, 1, 0.9, "#FFE3A3");
-    smoKsiezyc(35, -42, 5.4, f, zar, ready);
-    for (const [x, y, r] of [
-      [3.4, -9.6, 6.6],
-      [1.6, -19, 6.4],
-      [6, -27.4, 6.8],
-    ])
-      skyEnPuff(x, y, r, "#A493EA", "#6A5BC4");
-    smoBokiem(f, zar);
-    skyEnPuff(15, -32, 6.4, "#A493EA", "#6A5BC4");
-  },
-};
 Object.assign(TD_TOP_EN, { kom: 1.25, zol: 1.2, cma: 1.2, zuk: 1.25, smo: 1.35 });
 Object.assign(POP_MAX, { kom: 0.6, zol: 0.8, cma: 0.7, zuk: 0.7, smo: 2 });
 // odłamki rozlatujące się w koło
