@@ -56,6 +56,7 @@ Fale specjalne co 5 (`themes`): Stado latawców, Kryształowa, Porywisty wiatr, 
 **Decyzje przy rysunkach**
 - **Kot Kłębuś:** ciemny śliwkowy na złotym kłębku, 1,5 raza większy („kolory i rozmiar dobre”). Odrzucone: rudy z tułowiem z kłębka („dziwny jest”), brzoskwiniowy na błękitnym (miesza się z mapą, za mały). Kłębek toczy się dokładnie tyle, ile kot przejechał.
 - **Meteorowy żuk:** gładkie pokrywy, rozwidlony róg, sześć nóżek; po pęknięciu pancerza otwiera pokrywy i wystawia skrzydełka („idea otwartych skrzydeł jest fajna”). Odrzucone: głaz na grzbiecie, okrągłe kratery („krosty”), gwiazdki z paskiem („dziwne”), pomarańczowy odwłok.
+- **Nocny Smok (33c), wybrany przez użytkowniczkę:** smoczek z boku leży na sierpie księżyca i na nim leci; duża głowa z rogami do tyłu, małe skrzydło nietoperza, **ogon spiczasty** (bez gwiazdy). Księżyc rozbłyska przed grzmotem i zmienia barwę w etapach (żółty, pomarańczowy, różowy). Odrzucone: wielki smok-jaszczurka z długim pyskiem („mega dziwny”), smoczek przodem („frontem stoi, a wszystko jest bokiem”), jasne okrągłe skrzydła („jak motyl”), długi smok chmurkowy, pulchny z latarenką na ogonie. Wniosek: stwór idzie bokiem, prosty pulchny kształt, duża głowa, mało drobnych części.
 
 ## Nowy stwór – co dopisać
 `TD_EN` + `TD_EORD` (24) albo 33; rysunek `SKY_EN`; znikanie `SKY_POP` / `POP_MAX`; `WE_KUB` (30g, kubraczek na Wełnianej Dolinie; mroczny bierze go ze zwykłej wersji); `TD_TOP_EN`; dźwięk `x_…`; opis `TD_FOE_TXT` i rada `TD_FOE_RADA` (29c); pole `extra` lub `first` mapy.
