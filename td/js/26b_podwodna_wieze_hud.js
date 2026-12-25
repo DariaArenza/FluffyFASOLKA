@@ -15,7 +15,8 @@ function tdTower(w) {
   if (master) skyMasterGlow(x, y, w.lv === 4);
   SKY_TW[w.k](x, y, lv, w.anim, charge, w);
   // kropki poziomu; mistrz (4. poziom) ma złotą koronkę
-  if (master) skyCrown(x, y, w.lv === 4, w), w.rk && skyRanga(x, y, w.rk); // rk – poziomy 5–7 (33)
+  if (master)
+    (skyCrown(x, y, w.lv === 4, w), w.rk && skyRanga(x, y, w.rk)); // rk – poziomy 5–7 (33)
   else {
     ctx.fillStyle = "#FFE79A";
     for (let i = 0; i < lv; i++) circ(x - 3 * (lv - 1) + 6 * i, y + 5, 1.8);
@@ -72,7 +73,8 @@ function tdStar(x, y, r) {
 const TD_TOP_EN = { lat: 1.15, chm: 1.15, kpt: 1.38, por: 1.15, duch: 1.15, boss: 1.15, bal: 1.2, par: 1.2, zaj: 1.25, sli: 1.2, isk: 1.25, pus: 1.15, kro: 1.15, kot: 1.15 };
 const tdEnK = (t) => (skyIsTop() ? TD_TOP_EN[t] : 1);
 function tdEnemyMap(e) {
-  const k = tdEnK(e.t) * (e.sm || 1), y = e.y + tdLift(e.t);
+  const k = tdEnK(e.t) * (e.sm || 1),
+    y = e.y + tdLift(e.t);
   ctx.save();
   ctx.translate(e.x, y);
   ctx.scale(k, k);
@@ -89,12 +91,13 @@ function tdEnemy(e) {
     wob = Math.sin(6 * T + e.ph),
     icon = !!e.icon, // obrazek w zapowiedzi fali i w Zasadach
     x = e.x + (e.k === "b" ? 2 * Math.sin(7 * T + e.ph) : 0),
-    y = e.y + e.off - (def.fly && !icon ? def.fly + 1.5 * Math.sin(2.5 * T + e.ph) : 0) - (e.jmp > 0 ? skyJump(e) : 0);
+    y = e.y + e.off - (def.fly && !icon ? def.fly + 1.5 * Math.sin(2.5 * T + e.ph) : 0) - (e.jmp > 0 ? skyJump(e) : 0) - (e.pch > 0 ? zjLot(e) : 0);
   if (!icon && e.k !== "b") {
     ctx.fillStyle = "rgba(30,26,90,.2)";
     ell(x, e.y + e.off + tdLift(type) + r * 0.35, r * 0.8, r * 0.24);
   }
   if (e.gust > 0) skyEnGust(e, x, y, r);
+  if (e.pch > 0) zjParasol(x, y, r); // niesie go puch (35)
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(e.dir < 0 ? -1 : 1, 1);
@@ -112,7 +115,7 @@ function tdEnemy(e) {
     circ(x, y, r);
   }
   // pasek zdrowia: zwykły stwór pokazuje go tylko chwilę po trafieniu (w stadzie paski się zlewały), boss – cały czas
-  if (e.hp !== e.hpS) (e.hpS = e.hp), (e.hpT = T);
+  if (e.hp !== e.hpS) ((e.hpS = e.hp), (e.hpT = T));
   const boss = !!def.boss,
     vis = boss ? 1 : Math.min(1, (TD_HPBAR - (T - e.hpT)) / 0.4);
   if (e.hp < e.max && vis > 0) {

@@ -10,7 +10,10 @@ function tdDrawFork() {
 }
 // sam rysunek (także obrazek w Poradniku, 29h); k: 1 – strzałka w górę, 0 – w dół
 function tdForkRys(x, y, k) {
-  const ring = (r, c, dy) => { ctx.fillStyle = c; ell(x, y + (dy || 0), r, r * 0.9); };
+  const ring = (r, c, dy) => {
+    ctx.fillStyle = c;
+    ell(x, y + (dy || 0), r, r * 0.9);
+  };
   ring(23, "rgba(104,88,170,.32)", 4);
   ring(22, SKY.stoneD, 2.6);
   ring(22, SKY.roadL);
@@ -37,19 +40,38 @@ function tdForkRys(x, y, k) {
   ctx.save();
   ctx.translate(x, y);
   ctx.rotate(Math.PI * (1 - k));
-  for (const [c, dy] of [["rgba(70,54,140,.45)", 1.4], ["#FFD968", 0]]) {
+  for (const [c, dy] of [
+    ["rgba(70,54,140,.45)", 1.4],
+    ["#FFD968", 0],
+  ]) {
     ctx.fillStyle = c;
     ctx.save();
     ctx.translate(0, dy * (k > 0.5 ? 1 : -1));
     ctx.beginPath();
-    for (const [a, b] of [[0, -10], [8, -1.6], [2.8, -2.4], [2.8, 8.4], [-2.8, 8.4], [-2.8, -2.4], [-8, -1.6]]) ctx.lineTo(a, b);
+    for (const [a, b] of [
+      [0, -10],
+      [8, -1.6],
+      [2.8, -2.4],
+      [2.8, 8.4],
+      [-2.8, 8.4],
+      [-2.8, -2.4],
+      [-8, -1.6],
+    ])
+      ctx.lineTo(a, b);
     ctx.closePath();
     ctx.fill();
     ctx.restore();
   }
   ctx.fillStyle = "#FFF0B4";
   ctx.beginPath();
-  for (const [a, b] of [[0, -10], [0, 8.4], [-2.8, 8.4], [-2.8, -2.4], [-8, -1.6]]) ctx.lineTo(a, b);
+  for (const [a, b] of [
+    [0, -10],
+    [0, 8.4],
+    [-2.8, 8.4],
+    [-2.8, -2.4],
+    [-8, -1.6],
+  ])
+    ctx.lineTo(a, b);
   ctx.closePath();
   ctx.fill();
   ctx.restore();

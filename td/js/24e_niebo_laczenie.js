@@ -23,48 +23,96 @@ Object.assign(TD_TOWERS, {
     n: "Burzowy kryształ",
     d: "Mocny kryształowy strzał, z którego przy trafieniu wyskakuje piorun na stwory obok. Przebija pancerz, a bossy rani o 40% mocniej.",
     s: "Przebija pancerz, a przy trafieniu piorun skacze na stwory obok. Bossy rani o 40% mocniej.",
-    up: [[95, 0], [150, 0], [230, TD_MASTER_EN]],
-    dmg: [22, 33, 48, 68], rng: [122, 128, 134, 144], rate: [0.72, 0.66, 0.6, 0.55], chain: [3, 3, 3, 4], pierce: [1, 1, 1, 1],
+    up: [
+      [95, 0],
+      [150, 0],
+      [230, TD_MASTER_EN],
+    ],
+    dmg: [22, 33, 48, 68],
+    rng: [122, 128, 134, 144],
+    rate: [0.72, 0.66, 0.6, 0.55],
+    chain: [3, 3, 3, 4],
+    pierce: [1, 1, 1, 1],
     lv4: "piorun sięga jednego stwora więcej",
   },
   tra: {
     n: "Trąba powietrzna",
     d: "Wir z piorunami rani i spowalnia wszystkie stwory w zasięgu naraz.",
     s: "Rani i spowalnia wszystkie stwory w zasięgu naraz. Dobra na duże stada.",
-    up: [[95, 0], [155, 0], [240, TD_MASTER_EN]],
-    dmg: [6, 9, 13, 18], rng: [110, 116, 122, 132], rate: [0.6, 0.57, 0.54, 0.5], slow: [0.65, 0.6, 0.55, 0.5],
+    up: [
+      [95, 0],
+      [155, 0],
+      [240, TD_MASTER_EN],
+    ],
+    dmg: [6, 9, 13, 18],
+    rng: [110, 116, 122, 132],
+    rate: [0.6, 0.57, 0.54, 0.5],
+    slow: [0.65, 0.6, 0.55, 0.5],
     lv4: "jeszcze mocniejszy wir",
   },
   lod: {
     n: "Lodowy wiatrak",
     d: "Rzuca lodowym kryształem: trafiony stwór na chwilę zamarza w miejscu, a stwory obok też obrywają. Bossa tylko spowalnia.",
     s: "Zamraża trafionego stwora w miejscu i rani też te obok. Bossa tylko spowalnia.",
-    up: [[85, 0], [140, 0], [215, TD_MASTER_EN]],
-    dmg: [24, 36, 52, 74], rng: [113, 119, 125, 135], rate: [1.6, 1.5, 1.4, 1.3], area: [30, 32, 34, 38], stop: [0.6, 0.7, 0.8, 1],
+    up: [
+      [85, 0],
+      [140, 0],
+      [215, TD_MASTER_EN],
+    ],
+    dmg: [24, 36, 52, 74],
+    rng: [113, 119, 125, 135],
+    rate: [1.6, 1.5, 1.4, 1.3],
+    area: [30, 32, 34, 38],
+    stop: [0.6, 0.7, 0.8, 1],
     lv4: "mróz trzyma całą sekundę",
   },
   cyk: {
     n: "Cyklon",
     d: "Co kilka sekund zdmuchuje do tyłu wszystkie stwory w zasięgu. Ciężkie cofa o połowę mniej, bossa tylko spowalnia.",
     s: "Zdmuchuje do tyłu wszystkie stwory w zasięgu. Ciężkie cofa o połowę mniej, bossa spowalnia.",
-    up: [[90, 0], [145, 0], [225, TD_MASTER_EN]],
-    dmg: [14, 21, 30, 42], rng: [108, 114, 120, 130], rate: [3.2, 3, 2.8, 2.5], kb: [60, 68, 76, 88], heavy: [0.5, 0.5, 0.5, 0.5], hslow: [0.6, 0.55, 0.5, 0.45],
+    up: [
+      [90, 0],
+      [145, 0],
+      [225, TD_MASTER_EN],
+    ],
+    dmg: [14, 21, 30, 42],
+    rng: [108, 114, 120, 130],
+    rate: [3.2, 3, 2.8, 2.5],
+    kb: [60, 68, 76, 88],
+    heavy: [0.5, 0.5, 0.5, 0.5],
+    hslow: [0.6, 0.55, 0.5, 0.45],
     lv4: "zdmuchuje najdalej",
   },
   swi: {
     n: "Świetlna altana",
     d: "Strzela promieniem światła, a wieże w zasięgu dalej strzelają szybciej – altana, która sama walczy.",
     s: "Strzela promieniem światła, a wieże w jej zasięgu dalej strzelają szybciej.",
-    up: [[95, 0], [150, 0], [235, TD_MASTER_EN]],
-    dmg: [15, 23, 33, 47], rng: [155, 164, 173, 186], rate: [0.7, 0.66, 0.62, 0.56], haste: [0.2, 0.23, 0.26, 0.3], pierce: [0, 0, 0, 1],
+    up: [
+      [95, 0],
+      [150, 0],
+      [235, TD_MASTER_EN],
+    ],
+    dmg: [15, 23, 33, 47],
+    rng: [155, 164, 173, 186],
+    rate: [0.7, 0.66, 0.62, 0.56],
+    haste: [0.2, 0.23, 0.26, 0.3],
+    pierce: [0, 0, 0, 1],
     lv4: "promień przebija pancerz",
   },
   mlo: {
     n: "Gromowy młot",
     d: "Uderza w ziemię piorunem: rani wszystkie stwory w kręgu i na mgnienie je zatrzymuje. Bossa nie zatrzyma, tylko spowolni.",
     s: "Rani wszystkie stwory w kręgu uderzenia i na mgnienie je zatrzymuje. Bossa tylko spowalnia.",
-    up: [[100, 0], [160, 0], [245, TD_MASTER_EN]],
-    dmg: [36, 54, 78, 112], rng: [115, 121, 127, 137], rate: [2.1, 1.95, 1.8, 1.65], area: [42, 45, 48, 54], stop: [0.35, 0.4, 0.45, 0.6],
+    up: [
+      [100, 0],
+      [160, 0],
+      [245, TD_MASTER_EN],
+    ],
+    dmg: [36, 54, 78, 112],
+    rng: [115, 121, 127, 137],
+    rate: [2.1, 1.95, 1.8, 1.65],
+    area: [42, 45, 48, 54],
+    stop: [0.35, 0.4, 0.45, 0.6],
     lv4: "większy krąg uderzenia",
   },
   // z altany z „Dalekim wzrokiem” (TD_FARMIX); tablice mają cztery wartości, choć działa tylko ostatnia
@@ -74,7 +122,12 @@ Object.assign(TD_TOWERS, {
     s: "Strzela w najsilniejszego stwora na całej mapie. Wszystkie wieże strzelają szybciej i o 15% dalej.",
     only4: 1,
     up: [],
-    dmg: Array(4).fill(95), rng: Array(4).fill(TD_ALL), rate: Array(4).fill(1.2), haste: Array(4).fill(0.3), reach: Array(4).fill(0.15), pierce: Array(4).fill(1),
+    dmg: Array(4).fill(95),
+    rng: Array(4).fill(TD_ALL),
+    rate: Array(4).fill(1.2),
+    haste: Array(4).fill(0.3),
+    reach: Array(4).fill(0.15),
+    pierce: Array(4).fill(1),
     lv4: "zasięg na całą mapę, promień przebija pancerz",
   },
 });
@@ -104,7 +157,7 @@ const TD_MIX_FIRE = {
   },
   tra(w, e, tx, ty, list) {
     if (tdMoc(w, "cis")) for (const o of list) o.cis = 0.8;
-    for (const o of list) tdSlow(o, tdStat(w, "slow"), 1.2), tdHit(o, tdStat(w, "dmg"), false, true, w);
+    for (const o of list) (tdSlow(o, tdStat(w, "slow"), 1.2), tdHit(o, tdStat(w, "dmg"), false, true, w));
     tdSfx("wia");
   },
   lod(w, e, tx, ty) {
@@ -128,7 +181,7 @@ const TD_MIX_FIRE = {
     TD.rings.push({ k: "ray", x: tx, y: w.y - 40 * tdTopK(), x2: e.x, y2: e.y, t: 0, max: 0.25 });
     tdHit(e, tdStat(w, "dmg"), !!tdStat(w, "pierce"), false, w);
     const o = tdMoc(w, "podw") && list.find((q) => q !== e && q.hp > 0); // „Drugi promień” (24g)
-    if (o) TD.rings.push({ k: "ray", x: tx, y: w.y - 40 * tdTopK(), x2: o.x, y2: o.y, t: 0, max: 0.25 }), tdHit(o, tdMoc(w, "podw") * tdStat(w, "dmg"), !!tdStat(w, "pierce"), false, w);
+    if (o) (TD.rings.push({ k: "ray", x: tx, y: w.y - 40 * tdTopK(), x2: o.x, y2: o.y, t: 0, max: 0.25 }), tdHit(o, tdMoc(w, "podw") * tdStat(w, "dmg"), !!tdStat(w, "pierce"), false, w));
     tdSfx("ray");
   },
   dal(w, e, tx, ty, list) {

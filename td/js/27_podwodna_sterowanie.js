@@ -7,9 +7,17 @@ function tdTowerStats(k, lv, sen, rk) {
     stats = {
       kry: () => (v("multi") ? "Dwa strzały naraz. " : "") + `Obrażenia ${v("dmg")} co ${tdNum(v("rate"))} s w jeden cel · zasięg ${v("rng")}` + (v("pierce") ? " · przebija pancerz" : ""),
       grom: () => `Piorun ${v("dmg")} obrażeń, przeskakuje na ${v("chain")} stwory (każdy następny ${Math.round(100 * tdGromJump())}%) co ${tdNum(v("rate"))} s · zasięg ${v("rng")}`,
-      wia: () => `Spowalnia wszystkie stwory w zasięgu ${v("rng")} o ${pc(v("slow"))}%, jeszcze ${tdNum(tdWiaLast())} s po wyjściu z zasięgu` + (v("weak") ? ` · +${Math.round(100 * v("weak"))}% obrażeń od wszystkich wież` : ""),
-      alt: () => `Wieże ${v("rng") >= TD_ALL ? "na całej mapie" : "w zasięgu " + v("rng")} mają o ${Math.round(100 * v("haste"))}% krótszą przerwę między strzałami, a Wiatraczek o tyle mocniej spowalnia` + (v("amp") ? ` · +${Math.round(100 * v("amp"))}% obrażeń` : "") + (v("reach") ? ` · +${Math.round(100 * v("reach"))}% zasięgu` : ""),
-      pod: () => `Obrażenia ${v("dmg")} co ${tdNum(v("rate"))} s · cofa stwora o ${v("kb")} (ciężkie ${v("heavy") ? `cofa o ${Math.round(v("kb") * v("heavy"))}` : `spowalnia o ${pc(v("hslow"))}%`})` + (lv === 3 ? " · także stwory obok" : "") + ` · zasięg ${v("rng")}`,
+      wia: () =>
+        `Spowalnia wszystkie stwory w zasięgu ${v("rng")} o ${pc(v("slow"))}%, jeszcze ${tdNum(tdWiaLast())} s po wyjściu z zasięgu` +
+        (v("weak") ? ` · +${Math.round(100 * v("weak"))}% obrażeń od wszystkich wież` : ""),
+      alt: () =>
+        `Wieże ${v("rng") >= TD_ALL ? "na całej mapie" : "w zasięgu " + v("rng")} mają o ${Math.round(100 * v("haste"))}% krótszą przerwę między strzałami, a Wiatraczek o tyle mocniej spowalnia` +
+        (v("amp") ? ` · +${Math.round(100 * v("amp"))}% obrażeń` : "") +
+        (v("reach") ? ` · +${Math.round(100 * v("reach"))}% zasięgu` : ""),
+      pod: () =>
+        `Obrażenia ${v("dmg")} co ${tdNum(v("rate"))} s · cofa stwora o ${v("kb")} (ciężkie ${v("heavy") ? `cofa o ${Math.round(v("kb") * v("heavy"))}` : `spowalnia o ${pc(v("hslow"))}%`})` +
+        (lv === 3 ? " · także stwory obok" : "") +
+        ` · zasięg ${v("rng")}`,
     }[k];
   if (stats) return stats();
   // połączone wieże (24e): zdanie z tego, co mają
@@ -133,7 +141,13 @@ function tdOpen(kind, x, y, ref, quiet) {
       cost: "+" + back,
       act: 1,
       btn: "Sprzedaj · " + back,
-      info: { t: "Sprzedaj wieżę", x: (back === w.spent ? `Postawiona w tej przerwie – odzyskasz wszystkie ${back} monet` : `Odzyskasz ${back} monet`) + (backEn ? ` i ${backEn}◆.` : tdMaster(w) ? ". Energia ◆ nie wraca." : ".") + (back === w.spent ? "" : " Krąg znów będzie wolny.") },
+      info: {
+        t: "Sprzedaj wieżę",
+        x:
+          (back === w.spent ? `Postawiona w tej przerwie – odzyskasz wszystkie ${back} monet` : `Odzyskasz ${back} monet`) +
+          (backEn ? ` i ${backEn}◆.` : tdMaster(w) ? ". Energia ◆ nie wraca." : ".") +
+          (back === w.spent ? "" : " Krąg znów będzie wolny."),
+      },
       fn: () => tdSell(w),
     });
   } else {
@@ -186,7 +200,7 @@ function tdTap(x, y) {
     if (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) return void (b.fn && b.fn());
   }
   if (!TD.L) return void krTap(x, y); // ekran krainy (31c)
-  if ((TD.mode !== "build" && TD.mode !== "wave")) return;
+  if (TD.mode !== "build" && TD.mode !== "wave") return;
   const f = tdTf(),
     mx = (x - f.mx) / f.sc,
     my = (y - f.my) / f.sc,
@@ -202,12 +216,13 @@ function tdTap(x, y) {
   }
   // oplątana wieża (Kot Kłębuś): dotknięcie najpierw ją rozplątuje
   const opl = TD.towers.find((w) => w.wel > 0 && towerHit(w));
-  if (opl) return (TD.menu = null), void tdUntie(opl);
+  if (opl) return ((TD.menu = null), void tdUntie(opl));
   if (L.fork && near(L.fork.at[0], L.fork.at[1], 26)) return void tdForkSay(); // zwrotnica (25)
   if (TD.mode === "wave" && near(L.mouse[0], L.mouse[1] - 10, 26)) return void oblCeluj(); // obłok (34d)
   // wieża: cały prostokąt od kręgu do czubka; krąg: także znak „+” nad nim
   for (const w of TD.towers) if (towerHit(w)) return void tdOpen("tower", w.x, w.y, w);
-  if (TD.chm && ((Math.abs(mx - L.chmura[0]) < 28 && my > L.chmura[1] - 24 && my < L.chmura[1] + 32) || (!TD.menu && tdDrogaAt(mx, my) === "chmura"))) return void tdOpen("chm", L.chmura[0], L.chmura[1], null);
+  if (TD.chm && ((Math.abs(mx - L.chmura[0]) < 28 && my > L.chmura[1] - 24 && my < L.chmura[1] + 32) || (!TD.menu && tdDrogaAt(mx, my) === "chmura")))
+    return void tdOpen("chm", L.chmura[0], L.chmura[1], null);
   for (const p of tdPads()) if (!tdTowerAt(p.x, p.y) && Math.abs(mx - p.x) < 24 && my > p.y - 28 && my < p.y + 12) return void tdOpen("pad", p.x, p.y, p);
   // samo dotknięcie odcinka drogi mówi, co on robi (29h)
   if (!TD.menu) tdDrogaSay(mx, my);

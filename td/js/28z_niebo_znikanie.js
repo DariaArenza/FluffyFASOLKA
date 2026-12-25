@@ -18,7 +18,8 @@ const SKY_POP = {
     const c = ["#FF7F8A", "#FFCB4F", "#4FC3C9", "#FFB3A6", "#A98BEA", "#FF7F8A"];
     ctx.globalAlpha = Math.min(1, 2 * a);
     for (let i = 0; i < 6; i++) {
-      const b = i * 1.047 + 0.3, d = 5 + 13 * o;
+      const b = i * 1.047 + 0.3,
+        d = 5 + 13 * o;
       ctx.save();
       ctx.translate(Math.cos(b) * d, Math.sin(b) * d * 0.8 + 9 * p * p);
       ctx.rotate(5 * p + i);
@@ -35,7 +36,9 @@ const SKY_POP = {
   kpt(p, o, a) {
     ctx.globalAlpha = Math.min(1, 2 * a);
     for (let i = 0; i < 8; i++) {
-      const b = i * 0.785 + 0.2, d = 4 + (15 + 5 * (i % 2)) * o, l = i % 2 ? 3.6 : 5.4;
+      const b = i * 0.785 + 0.2,
+        d = 4 + (15 + 5 * (i % 2)) * o,
+        l = i % 2 ? 3.6 : 5.4;
       ctx.save();
       ctx.translate(Math.cos(b) * d, Math.sin(b) * d * 0.85 + 8 * p * p);
       ctx.rotate(b + 1.57 + 2 * p);
@@ -55,7 +58,8 @@ const SKY_POP = {
       ctx.lineWidth = 3 - 0.6 * i;
       ctx.beginPath();
       for (let k = 0; k <= 14; k++) {
-        const b = i * 2.09 + 7 * p + k * 0.16, d = (6 + 15 * o) * (0.45 + 0.04 * k);
+        const b = i * 2.09 + 7 * p + k * 0.16,
+          d = (6 + 15 * o) * (0.45 + 0.04 * k);
         ctx.lineTo(Math.cos(b) * d, Math.sin(b) * d * 0.6 - 6 * o);
       }
       ctx.stroke();
@@ -81,13 +85,17 @@ const SKY_POP = {
     ctx.lineWidth = 1.6;
     ctx.lineCap = "round";
     for (let i = 0; i < 11; i++) {
-      const x = -30 + i * 6, y = -6 + 32 * ((2 * p + i * 0.37) % 1);
-      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 1, y + 5); ctx.stroke();
+      const x = -30 + i * 6,
+        y = -6 + 32 * ((2 * p + i * 0.37) % 1);
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x - 1, y + 5);
+      ctx.stroke();
     }
     skyEnPuff(-20 - 10 * o, -4 - 8 * o, 16, "#8E7CC9", "#5B4A94");
     skyEnPuff(21 + 10 * o, -5 - 8 * o, 15, "#8E7CC9", "#5B4A94");
     skyEnPuff(0, -13 - 12 * o, 24 + 5 * o, "#A898DD", "#6B58A8");
     ctx.globalAlpha = 1;
-    if (p < 0.4) skyBolt(-13, 2, -18, 30, 2.6, 1 - 2 * p, 1), skyBolt(12, 2, 16, 26, 2.2, 1 - 2 * p, 4);
+    if (p < 0.4) (skyBolt(-13, 2, -18, 30, 2.6, 1 - 2 * p, 1), skyBolt(12, 2, 16, 26, 2.2, 1 - 2 * p, 4));
   },
 };

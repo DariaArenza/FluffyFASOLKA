@@ -3,7 +3,13 @@
 // Otwiera go przycisk „Poradnik” w Menu (29d) i na ekranie krainy (31c). Otwarty zatrzymuje grę (updateTD w 25b) i przejmuje dotyk (zeruje TDui).
 // TD_RULES: tab – zakładka, p – strona w „Jak grać”, card – otwarta karta (klucz wieży, stwora albo odcinka; "" = lista obrazków).
 const TD_RULES = { open: false, tab: 0, p: 0, card: "" };
-const TD_RTABS = [["Jak grać", "book"], ["Wieże", "tower"], ["Stwory", "cloud"], ["Droga", "map"], ["Ulepszenia", "star"]]; // Ulepszenia – 33d
+const TD_RTABS = [
+  ["Jak grać", "book"],
+  ["Wieże", "tower"],
+  ["Stwory", "cloud"],
+  ["Droga", "map"],
+  ["Ulepszenia", "star"],
+]; // Ulepszenia – 33d
 const tdPct = (f) => Math.round(100 * f) + "%";
 // Krótki opis wież do zbudowania (połączone mają swój w polu s, 24e); bierze go też karta budowy (tdShort, 26d)
 const TD_TSHORT = {
@@ -67,17 +73,6 @@ const TD_RULES_PAGES = [
   },
   { t: "Jak liczą się obrażenia", rows: null }, // tdDataCalc (29c)
 ];
-// Najważniejsze liczby wieży k od 1. do 4. poziomu (pierwsza droga), np. „obrażenia 8→26 · co 0,5→0,38 s · zasięg 110→127”
-function tdRangeTxt(k) {
-  const t = TD_TOWERS[k],
-    r = (key, f) => ((f = f || tdNum), t.only4 ? f(t[key][3]) : `${f(t[key][0])}→${f(t[key][3])}`),
-    pc = (g) => (v) => Math.round(100 * g(v)),
-    a = [];
-  if (t.dmg[0]) a.push("obrażenia " + r("dmg"), `co ${r("rate")} s`);
-  if (k === "wia") a.push(`spowalnia o ${r("slow", pc((v) => 1 - v))}%`);
-  if (k === "alt") a.push(`przerwa krótsza o ${r("haste", pc((v) => v))}%`);
-  return [...a, "zasięg " + r("rng", tdRngTxt)].join(" · ");
-}
 function tdRulesOpen(tab) {
   if (typeof tab === "number") TD_RULES.tab = tab;
   TD_RULES.open = true;

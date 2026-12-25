@@ -77,8 +77,8 @@ function tdEnd(win) {
 
 // ---------- akcje gracza ----------
 function tdPay(coins, energy) {
-  if (TD.coins < coins) return void (tdMsg("Za mało monet", 1.4), tdSfx("nope")), false;
-  if (TD.en < energy) return void tdSfx("nope"), void tdMsg(`Potrzeba ${energy}◆ – kup je za monety: dotknij „+” u góry`, 3), false;
+  if (TD.coins < coins) return (void (tdMsg("Za mało monet", 1.4), tdSfx("nope")), false);
+  if (TD.en < energy) return (void tdSfx("nope"), void tdMsg(`Potrzeba ${energy}◆ – kup je za monety: dotknij „+” u góry`, 3), false);
   TD.coins -= coins;
   TD.en -= energy;
   TD.menu = null;
@@ -195,12 +195,12 @@ function updateTD(dt) {
   oblCelTick(dt);
   TD.wstrz = Math.max(0, (TD.wstrz || 0) - dt);
   if (TD.wstrz > 0.22) dt *= 0.15; // mgnienie zatrzymania przy uderzeniu obłoku (34d)
-  if (TD.cel) tdSim(OBL_WOLNO * dt); // w czasie celowania gra zwalnia
+  if (TD.cel)
+    tdSim(OBL_WOLNO * dt); // w czasie celowania gra zwalnia
   else if (TD.mode === "wave") {
     if (TD.speed > 1) rapTd("fast", dt);
     for (let i = 0; i < TD.speed && TD.mode === "wave"; i++) tdSim(dt);
-  }
-  else if (TD.mode === "build") tdSim(dt), tdGraTick(), tdAutoTick(dt); // fale ruszają same (26g)
+  } else if (TD.mode === "build") (tdSim(dt), tdGraTick(), tdAutoTick(dt)); // fale ruszają same (26g)
   for (const p of TD.fx) {
     p.life -= dt;
     p.x += p.vx * dt;

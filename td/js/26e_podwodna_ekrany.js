@@ -4,11 +4,17 @@
 // Pole thumb: mapa 3/4 – [środek x, środek y, bok] w pikselach mapy; stara mapa 1 – ułamki obrazu tła SKY_BGI (28).
 const TD_MINI = {};
 function tdMini(L, w, h) {
-  const px = Math.min(900, Math.round(w * S * dpr)), py = Math.round((px * h) / w), key = L.id + "|" + px + "|" + py;
+  const px = Math.min(900, Math.round(w * S * dpr)),
+    py = Math.round((px * h) / w),
+    key = L.id + "|" + px + "|" + py;
   if (TD_MINI[key]) return TD_MINI[key];
-  const sz = L.thumb[2], k = Math.max(py / sz, px / L.w), c = document.createElement("canvas"), sav = { ctx, TD, S, dpr, CALM },
+  const sz = L.thumb[2],
+    k = Math.max(py / sz, px / L.w),
+    c = document.createElement("canvas"),
+    sav = { ctx, TD, S, dpr, CALM },
     // wycinek wokół środka thumb, ale nie dalej niż do brzegu mapy
-    cx = Math.max(px / k / 2, Math.min(L.w - px / k / 2, L.thumb[0])), cy = Math.max(py / k / 2, Math.min(L.h - py / k / 2, L.thumb[1]));
+    cx = Math.max(px / k / 2, Math.min(L.w - px / k / 2, L.thumb[0])),
+    cy = Math.max(py / k / 2, Math.min(L.h - py / k / 2, L.thumb[1]));
   c.width = px;
   c.height = py;
   // na chwilę udajemy, że ta mapa jest otwarta, żeby narysowały ją zwykłe funkcje mapy
@@ -39,7 +45,11 @@ function tdLevelPic(i, x, y, w, h) {
   ctx.fillStyle = SKY.sky2;
   ctx.fillRect(x, y, w, h);
   if (!im) return;
-  const [cx, cy, sz] = L.thumb, H = im.naturalHeight, W = im.naturalWidth, sh = sz * H, sw = Math.min(W, (sh * w) / h);
+  const [cx, cy, sz] = L.thumb,
+    H = im.naturalHeight,
+    W = im.naturalWidth,
+    sh = sz * H,
+    sw = Math.min(W, (sh * w) / h);
   ctx.drawImage(im, Math.max(0, Math.min(W - sw, cx * W - sw / 2)), Math.max(0, cy * H - sh / 2), sw, sh, x, y, w, h);
 }
 // ---------- ekran końca ----------
@@ -48,13 +58,18 @@ function tdEndTiles(x, y, w) {
   const b = TD.res && TD.res.far ? "smo" : TD.L.boss || "boss",
     top = TD.towers.reduce((a, t) => ((t.kills || 0) > (a ? a.kills : 0) ? t : a), null),
     L = [["pokonany boss", TD_EN[b].n, (cx, cy) => tdFoeIcon(b, cx, cy, 0.5)]];
-  if (top) L.push([`najlepsza · pokonała ${top.kills}`, TD_TOWERS[top.k].n, (cx, cy) => {
-    ctx.save();
-    ctx.translate(cx, cy + 8);
-    ctx.scale(0.62, 0.62);
-    tdTower({ k: top.k, x: 0, y: 14, lv: Math.min(2, top.lv), anim: 0, cd: 1, stun: 0 });
-    ctx.restore();
-  }]);
+  if (top)
+    L.push([
+      `najlepsza · pokonała ${top.kills}`,
+      TD_TOWERS[top.k].n,
+      (cx, cy) => {
+        ctx.save();
+        ctx.translate(cx, cy + 8);
+        ctx.scale(0.62, 0.62);
+        tdTower({ k: top.k, x: 0, y: 14, lv: Math.min(2, top.lv), anim: 0, cd: 1, stun: 0 });
+        ctx.restore();
+      },
+    ]);
   const bw = (w - 8 * (L.length - 1)) / L.length;
   L.forEach(([a, n, ico], i) => {
     const bx = x + i * (bw + 8);
@@ -83,7 +98,16 @@ function tdDrawEnd() {
     h = R.win ? 270 : 232,
     x = (VW - w) / 2,
     y = Math.max(60, (VH - h) / 2 - 20);
-  uiWindow(x, y, w, h, R.far ? "Setna fala pokonana!" : R.win ? "Kryształ obroniony!" : R.inf ? (R.cleared < TD_FAR ? "Wyzwanie 100 fal" : "Gra bez końca") : "Kryształ pękł…", "", null, R.win || R.inf ? {} : { head: "#C9668A", deep: "#A84A70", fold: "#7E3252" });
+  uiWindow(
+    x,
+    y,
+    w,
+    h,
+    R.far ? "Setna fala pokonana!" : R.win ? "Kryształ obroniony!" : R.inf ? (R.cleared < TD_FAR ? "Wyzwanie 100 fal" : "Gra bez końca") : "Kryształ pękł…",
+    "",
+    null,
+    R.win || R.inf ? {} : { head: "#C9668A", deep: "#A84A70", fold: "#7E3252" },
+  );
   ctx.textAlign = "center";
   let ly = y + 100;
   const line = (s, yy, c, f) => ((ctx.fillStyle = c), (ctx.font = f), (ctx.textAlign = "center"), ctx.fillText(s, VW / 2, yy, w - 24));
@@ -103,11 +127,29 @@ function tdDrawEnd() {
         tdStar(sx, sy, 17 * (1.5 - 0.5 * p));
       }
     }
-    line(R.far ? (R.first ? `+${TD_FAR_STARS} gwiazdki! Wydasz je w „Ulepszeniach”` : "Nocny Smok znów śpi spokojnie") : R.stars === 3 ? "Bez straty życia!" : R.stars === 2 ? "Druga gwiazdka! Trzecia jest za brak strat." : `Druga gwiazdka: strać najwyżej ${TD_STAR2} żyć.`, y + 92, TDUI.text, TDF(700, 12));
+    line(
+      R.far
+        ? R.first
+          ? `+${TD_FAR_STARS} gwiazdki! Wydasz je w „Ulepszeniach”`
+          : "Nocny Smok znów śpi spokojnie"
+        : R.stars === 3
+          ? "Bez straty życia!"
+          : R.stars === 2
+            ? "Druga gwiazdka! Trzecia jest za brak strat."
+            : `Druga gwiazdka: strać najwyżej ${TD_STAR2} żyć.`,
+      y + 92,
+      TDUI.text,
+      TDF(700, 12),
+    );
     ly = y + 108;
     if (!R.hats.length) tdEndTiles(x + 12, y + 104, w - 24);
   } else {
-    line(R.inf ? `Fala ${R.cleared}` + (R.cleared < TD_FAR ? " ze 100" : "") + (R.rec ? " – nowy rekord!" : "") : `${TD.L.name} · fale: ${R.cleared}/${TD.L.waves}`, y + 62, R.rec ? "#C98518" : TDUI.text, TDF(R.inf ? 900 : 700, R.inf ? 17 : 13));
+    line(
+      R.inf ? `Fala ${R.cleared}` + (R.cleared < TD_FAR ? " ze 100" : "") + (R.rec ? " – nowy rekord!" : "") : `${TD.L.name} · fale: ${R.cleared}/${TD.L.waves}`,
+      y + 62,
+      R.rec ? "#C98518" : TDUI.text,
+      TDF(R.inf ? 900 : 700, R.inf ? 17 : 13),
+    );
     if (R.inf) line(`${TD.L.name} · rekord: fala ${TDS.inf[TD.lv] || 0}`, y + 84, TDUI.text, TDF(700, 12));
   }
   if (R.hats.length) {
@@ -118,16 +160,16 @@ function tdDrawEnd() {
   if (!R.win && !R.inf) {
     // rada: co innego po każdej przegranej (wg liczby pokonanych fal)
     const tips = [
-      "Rada: wieża gromu najlepiej radzi sobie ze stadem latawców.",
-      "Rada: Kryształowa na 4. poziomie przebija pancerz ptaków i wieloryba.",
-      "Rada: pokonaj Porywacza najpierw – przyspiesza całą grupę.",
-      "Rada: Ducha chmur bij, gdy opadnie jego mgła.",
-      "Rada: parasol Parasolnika zużyje się najszybciej od wieży gromu.",
-      "Rada: dwie sąsiednie wieże na tym samym poziomie można połączyć.",
-      "Rada: dobieraj karty do wież, które już masz.",
-      "Rada: obłok myszki rzucaj tam, gdzie stwory idą w tłoku i blisko wież.",
-      "Rada: nie wzywaj fali przed czasem, gdy tracisz życia.",
-    ],
+        "Rada: wieża gromu najlepiej radzi sobie ze stadem latawców.",
+        "Rada: Kryształowa na 4. poziomie przebija pancerz ptaków i wieloryba.",
+        "Rada: pokonaj Porywacza najpierw – przyspiesza całą grupę.",
+        "Rada: Ducha chmur bij, gdy opadnie jego mgła.",
+        "Rada: parasol Parasolnika zużyje się najszybciej od wieży gromu.",
+        "Rada: dwie sąsiednie wieże na tym samym poziomie można połączyć.",
+        "Rada: dobieraj karty do wież, które już masz.",
+        "Rada: obłok myszki rzucaj tam, gdzie stwory idą w tłoku i blisko wież.",
+        "Rada: nie wzywaj fali przed czasem, gdy tracisz życia.",
+      ],
       tip = tips[TD.wave % tips.length];
     ctx.fillStyle = TDUI.text;
     ctx.font = TDF(700, 11);
@@ -135,7 +177,8 @@ function tdDrawEnd() {
     // karty z tej gry (34b): widać, co się wybrało
     const K = (TD.karty || []).slice(0, 8);
     K.forEach((id, i) => {
-      const cx = VW / 2 + (i - (K.length - 1) / 2) * 32, c = KART_ROD[TD_KART[id][0]][1];
+      const cx = VW / 2 + (i - (K.length - 1) / 2) * 32,
+        c = KART_ROD[TD_KART[id][0]][1];
       ctx.fillStyle = c;
       circ(cx, ly + 11, 13.5);
       drzIko("k_" + id, cx, ly + 11, 0.8, "#FFFFFF", c);
@@ -158,7 +201,9 @@ function tdDrawEnd() {
     nn = 1 + (R.win ? 1 : 0) + (ul ? 1 : 0),
     half = (w - 24 - 8 * (nn - 1)) / nn,
     fs = nn > 2 ? 11 : 13;
-  if (ul) tdBtn(x + 12 + (R.win ? half + 8 : 0), by + 46, half, 36, "Ulepszenia", () => tdRulesOpen(4), { soft: 1, ico: nn > 2 ? "" : "star", fs }), krGwiazda(x + 12 + (R.win ? half + 8 : 0) + half - 6, by + 48, 8, 1);
+  if (ul)
+    (tdBtn(x + 12 + (R.win ? half + 8 : 0), by + 46, half, 36, "Ulepszenia", () => tdRulesOpen(4), { soft: 1, ico: nn > 2 ? "" : "star", fs }),
+      krGwiazda(x + 12 + (R.win ? half + 8 : 0) + half - 6, by + 48, 8, 1));
   if (R.win) tdBtn(x + 12, by + 46, half, 36, R.far ? "Bez końca" : "Do 100. fali", tdInfGo, { violet: 1, ico: nn > 2 ? "" : "auto", fs }); // dalsze fale z tymi samymi wieżami (25b, 33)
   tdBtn(x + w - 12 - half, by + 46, half, 36, nn > 1 ? "Do Fasolki" : "Wróć do Fasolki", () => openMenu("start"), { soft: 1, ico: nn > 2 ? "" : "home", fs });
 }

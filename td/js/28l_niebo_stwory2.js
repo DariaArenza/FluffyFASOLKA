@@ -18,7 +18,11 @@ function skyFluff(x, y, s, a) {
   ctx.fillRect(-0.4, -7, 0.8, 7);
   skyEl("#8A6A4A", 0, 0.6, 1.1, 2);
   // pióropusz jak mała parasolka z trzech piórek
-  for (const [r, l] of [[-0.75, 6], [0.75, 6], [0, 7]]) {
+  for (const [r, l] of [
+    [-0.75, 6],
+    [0.75, 6],
+    [0, 7],
+  ]) {
     ctx.save();
     ctx.translate(0, -7);
     ctx.rotate(r);
@@ -40,7 +44,7 @@ Object.assign(SKY_EN, {
     ctx.strokeStyle = "#C98A5A";
     ctx.lineWidth = 0.9;
     ctx.beginPath();
-    for (const s of [-1, 1]) ctx.moveTo(s * 5, 4), ctx.lineTo(s * 3.2 + sw, 11);
+    for (const s of [-1, 1]) (ctx.moveTo(s * 5, 4), ctx.lineTo(s * 3.2 + sw, 11));
     ctx.stroke();
     ["#FF7F8A", "#FFCB4F", "#4FC3C9"].forEach((c, i) => skyEnPoly(c, [sw - 3 + 3 * i, 7.4 - (i % 2), sw - 1 + 3 * i, 10, sw - 3 + 3 * i, 12.4, sw - 5 + 3 * i, 10]));
     ctx.fillStyle = "#B9774A";
@@ -141,7 +145,7 @@ Object.assign(SKY_EN, {
       ctx.restore();
       ctx.fillStyle = "#FFD45E";
       circ(0, -5.4, 1.7);
-      if (!e.icon) for (let i = 0; i < open; i++) (ctx.fillStyle = "#FFE79A"), circ((i - (open - 1) / 2) * 4.4, -11.5 + 0.35 * (i - (open - 1) / 2) ** 2, 1.6); // ile ciosów jeszcze przyjmie
+      if (!e.icon) for (let i = 0; i < open; i++) ((ctx.fillStyle = "#FFE79A"), circ((i - (open - 1) / 2) * 4.4, -11.5 + 0.35 * (i - (open - 1) / 2) ** 2, 1.6)); // ile ciosów jeszcze przyjmie
     } else {
       skyEnPoly("#6E4FC9", [-2.4, 9, 0, -7, 2.4, 9]);
       skyEnPoly("#A98BEA", [-2.4, 9, 0, -7, -0.2, 9]);
@@ -171,7 +175,10 @@ Object.assign(SKY_EN, {
     ctx.stroke();
     // uszy
     const er = 0.12 * Math.sin(6 * T + e.ph) - (air ? 0.25 : 0);
-    for (const [x, c, c2, r] of [[2, "#5E97D9", "#D88FB4", -1.02], [5, "#8FC0F4", "#FFC2DA", -0.68]]) {
+    for (const [x, c, c2, r] of [
+      [2, "#5E97D9", "#D88FB4", -1.02],
+      [5, "#8FC0F4", "#FFC2DA", -0.68],
+    ]) {
       ctx.save();
       ctx.translate(x, -7);
       ctx.rotate(r + er);
@@ -196,7 +203,7 @@ Object.assign(SKY_EN, {
       ctx.strokeStyle = "rgba(255,255,255,.85)";
       ctx.lineWidth = 1.5;
       ctx.beginPath();
-      for (const y of [-3, 3, 8]) ctx.moveTo(-17, y), ctx.lineTo(-27 + Math.abs(y - 3), y);
+      for (const y of [-3, 3, 8]) (ctx.moveTo(-17, y), ctx.lineTo(-27 + Math.abs(y - 3), y));
       ctx.stroke();
     }
   },
@@ -227,8 +234,8 @@ Object.assign(SKY_EN, {
     ctx.lineWidth = 1.7;
     ctx.lineCap = "round";
     ctx.beginPath();
-    ctx.moveTo(11, -4), ctx.lineTo(9.6 + s, -11);
-    ctx.moveTo(14, -4), ctx.lineTo(16 + s, -10.4);
+    (ctx.moveTo(11, -4), ctx.lineTo(9.6 + s, -11));
+    (ctx.moveTo(14, -4), ctx.lineTo(16 + s, -10.4));
     ctx.stroke();
     skyEnEye(9.6 + s, -11.6, 1.9);
     skyEnEye(16 + s, -11, 1.9);
@@ -239,7 +246,14 @@ Object.assign(SKY_EN, {
     ctx.arc(13.6, -0.6, 1.5, 0.3, 2.6);
     ctx.stroke();
     // muszla-obłok
-    const P = [[-11, 1, 5], [-9, -6, 5.4], [-3, -10, 6], [4, -6.4, 5], [4.6, 0.4, 4.6], [-3, -2, 8]];
+    const P = [
+      [-11, 1, 5],
+      [-9, -6, 5.4],
+      [-3, -10, 6],
+      [4, -6.4, 5],
+      [4.6, 0.4, 4.6],
+      [-3, -2, 8],
+    ];
     ctx.fillStyle = "#D79CC6";
     for (const [x, y, r] of P) circ(x, y + 1.4, r);
     ctx.fillStyle = "#F9D3E6";
@@ -278,7 +292,10 @@ Object.assign(SKY_EN, {
         ctx.stroke();
       };
     // ognik za gwiazdką
-    for (const [l, w, a] of [[17, 4.4, 0.4], [12, 3, 0.75]]) {
+    for (const [l, w, a] of [
+      [17, 4.4, 0.4],
+      [12, 3, 0.75],
+    ]) {
       ctx.globalAlpha *= a;
       skyEnPoly(cL, [-2, -w, -l - 1.6 * Math.sin(12 * t + e.ph), 1, -2, w + 1]);
       ctx.globalAlpha /= a;
@@ -332,7 +349,14 @@ Object.assign(SKY_EN, {
       sw = Math.sin(1.8 * t + (e.ph || 0)),
       near = e.seedCd !== undefined && e.seedCd < 1 ? 1 - Math.max(0, e.seedCd) : 0;
     // peleryna z puchu (za suknią)
-    const cape = [[-19, 14, 8], [-22, 5, 7.6], [-18, -4, 7.4], [-12, -11, 6.6], [-11, 18, 8], [-13, 6, 11]];
+    const cape = [
+      [-19, 14, 8],
+      [-22, 5, 7.6],
+      [-18, -4, 7.4],
+      [-12, -11, 6.6],
+      [-11, 18, 8],
+      [-13, 6, 11],
+    ];
     ctx.fillStyle = "#C9BCE8";
     for (const [x, y, r] of cape) circ(x + sw, y + 1.8, r);
     ctx.fillStyle = "#F6F1FF";
@@ -340,7 +364,12 @@ Object.assign(SKY_EN, {
     ctx.fillStyle = "#FFFFFF";
     circ(-20 + sw, 3, 5);
     circ(-15 + sw, -6, 4.6);
-    for (const [x, y, a] of [[-29, 12, -1.1], [-29, 1, -1.3], [-23, -9, -0.9]]) skyFluff(x + 1.6 * sw, y, 0.8, a);
+    for (const [x, y, a] of [
+      [-29, 12, -1.1],
+      [-29, 1, -1.3],
+      [-23, -9, -0.9],
+    ])
+      skyFluff(x + 1.6 * sw, y, 0.8, a);
     // suknia: warstwy liści
     const leaf = (c, x, y, l, w, a) => {
       ctx.save();
@@ -354,9 +383,25 @@ Object.assign(SKY_EN, {
       ctx.fill();
       ctx.restore();
     };
-    for (const [x, a] of [[-6, 0.62], [8, -0.62], [-3, 0.3], [6, -0.3], [1, 0]]) leaf("#3F8A45", x, -2, 29, 9, a + 0.03 * sw);
-    for (const [x, a] of [[-4, 0.46], [6, -0.46], [1, 0.02]]) leaf("#62B255", x, -3, 25, 7.6, a + 0.03 * sw);
-    for (const [x, a] of [[-2, 0.26], [4, -0.26]]) leaf("#94D26A", x, -3, 18, 5, a);
+    for (const [x, a] of [
+      [-6, 0.62],
+      [8, -0.62],
+      [-3, 0.3],
+      [6, -0.3],
+      [1, 0],
+    ])
+      leaf("#3F8A45", x, -2, 29, 9, a + 0.03 * sw);
+    for (const [x, a] of [
+      [-4, 0.46],
+      [6, -0.46],
+      [1, 0.02],
+    ])
+      leaf("#62B255", x, -3, 25, 7.6, a + 0.03 * sw);
+    for (const [x, a] of [
+      [-2, 0.26],
+      [4, -0.26],
+    ])
+      leaf("#94D26A", x, -3, 18, 5, a);
     // złoty pas i gorset
     skyEl("#3F8A45", 1, 0, 8, 7);
     skyEl("#62B255", 0.4, -1, 7.2, 6.4);
@@ -399,7 +444,12 @@ Object.assign(SKY_EN, {
     ctx.fillStyle = "#FF7FA6";
     circ(1.8, -30.4, 1.6);
     ctx.fillStyle = "#FFF3C4";
-    for (const [x, y] of [[-5.6, -35], [1.8, -38], [9.2, -35]]) circ(x, y, 1.3);
+    for (const [x, y] of [
+      [-5.6, -35],
+      [1.8, -38],
+      [9.2, -35],
+    ])
+      circ(x, y, 1.3);
     // ręka z berłem – berło rozjaśnia się przed rozsianiem
     ctx.strokeStyle = "#FFE8CF";
     ctx.lineWidth = 3.4;
@@ -413,7 +463,7 @@ Object.assign(SKY_EN, {
     ctx.moveTo(16, 10 + sw);
     ctx.lineTo(19, -16 + sw);
     ctx.stroke();
-    if (near) (ctx.fillStyle = `rgba(255,240,150,${0.6 * near})`), circ(19.4, -22 + sw, 11);
+    if (near) ((ctx.fillStyle = `rgba(255,240,150,${0.6 * near})`), circ(19.4, -22 + sw, 11));
     for (const a of [-0.7, 0, 0.7]) skyFluff(19.2, -15 + sw, 0.95, a + 0.1);
     skyEl("#FFE8CF", 17.4, -4 + sw, 2.4, 2.2);
   },
@@ -428,7 +478,8 @@ Object.assign(SKY_POP, {
     circ(0, -5, 7 + 9 * o);
     ctx.globalAlpha = Math.min(1, 2 * a);
     for (let i = 0; i < 9; i++) {
-      const b = i * 0.698, d = 7 + 17 * o;
+      const b = i * 0.698,
+        d = 7 + 17 * o;
       ctx.save();
       ctx.translate(Math.cos(b) * d, -5 + Math.sin(b) * d * 0.85 + 10 * p * p);
       ctx.rotate(b + 4 * p);
@@ -457,7 +508,9 @@ Object.assign(SKY_POP, {
     ctx.globalAlpha = Math.min(1, 1.7 * a);
     ctx.lineCap = "round";
     for (let i = 0; i < 3; i++) {
-      const x = [-9, 8, 0][i] * (0.6 + o), y = [2, 0, -9][i] * (0.6 + o), r = 4.6 + 2 * o;
+      const x = [-9, 8, 0][i] * (0.6 + o),
+        y = [2, 0, -9][i] * (0.6 + o),
+        r = 4.6 + 2 * o;
       ctx.strokeStyle = ["#8FC0F4", "#C9E2FC", "#FFFFFF"][i];
       ctx.lineWidth = 2.6;
       ctx.beginPath();
@@ -474,7 +527,8 @@ Object.assign(SKY_POP, {
   isk(p, o, a) {
     ctx.globalAlpha = Math.min(1, 1.8 * a);
     for (let i = 0; i < 7; i++) {
-      const b = i * 0.898, d = 4 + 17 * o;
+      const b = i * 0.898,
+        d = 4 + 17 * o;
       ctx.fillStyle = ["#FFC93E", "#FF86B4", "#FFF0B0"][i % 3];
       tdStar(Math.cos(b) * d, Math.sin(b) * d, 3.4 * (1 - 0.5 * p));
     }
@@ -491,7 +545,8 @@ Object.assign(SKY_POP, {
     skyEnPuff(-20 - 8 * o, 4 - 6 * o, 13, "#FFFFFF", "#D8CFF2");
     skyEnPuff(20 + 8 * o, 3 - 6 * o, 13, "#FFFFFF", "#D8CFF2");
     for (let i = 0; i < 16; i++) {
-      const b = i * 2.4, d = (8 + (i % 5) * 4) * (0.6 + 2.1 * o);
+      const b = i * 2.4,
+        d = (8 + (i % 5) * 4) * (0.6 + 2.1 * o);
       skyFluff(d * Math.cos(b) + 26 * p * p, -10 + d * 0.7 * Math.sin(b) - 26 * p, 1.1, 0.5 * Math.sin(b + 3 * p));
     }
     for (let i = 0; i < 8; i++) skyEl(i % 2 ? "#FFD84F" : "#F9B52B", 30 * o * Math.cos(i * 0.785), -14 + 24 * o * Math.sin(i * 0.785) + 22 * p * p, 4.6, 2.2, i + 4 * p);

@@ -22,8 +22,7 @@ function skyMixBase(lv) {
   if (lv >= 2) skyTwBand(0, -ph - 1.4, 5.8, 1.8);
   skyTwSlab(0, -ph - 3, 8, 3.8, 1.6);
   // dwie złote kule na płycie od 2. poziomu
-  if (lv >= 1)
-    for (const s of [-1, 1]) (ctx.fillStyle = "#D9A531"), circ(s * 11, -3, 2.1), (ctx.fillStyle = "#FFD45E"), circ(s * 11 - 0.4, -3.5, 1.6);
+  if (lv >= 1) for (const s of [-1, 1]) ((ctx.fillStyle = "#D9A531"), circ(s * 11, -3, 2.1), (ctx.fillStyle = "#FFD45E"), circ(s * 11 - 0.4, -3.5, 1.6));
   return -ph - 6.8;
 }
 function skyMixTw(k, top) {
@@ -53,7 +52,7 @@ Object.assign(SKY_TW, {
     skyTwGem(0, y - h * 0.5 - 1 + b, 7 + 0.4 * lv, h, Math.max(anim, 0.6 * charge));
     skyStormCloud(0, y - h - 5 + b, 10 + lv, Math.max(anim, charge));
     const a = 0.55 + 0.45 * Math.sin(5 * t + sd);
-    if (!CALM) skyBolt(-7, y - h - 2 + b, -8.6, y - 3, 1.1, a, 1), skyBolt(7, y - h - 2 + b, 8.6, y - 3, 1.1, 1.1 - a, 4);
+    if (!CALM) (skyBolt(-7, y - h - 2 + b, -8.6, y - 3, 1.1, a, 1), skyBolt(7, y - h - 2 + b, 8.6, y - 3, 1.1, 1.1 - a, 4));
   }),
   // trąba powietrzna: lejek z obręczy, w środku iskry, u góry chmurka
   tra: skyMixTw("tra", (y, lv, anim, charge, t, sd) => {
@@ -80,7 +79,7 @@ Object.assign(SKY_TW, {
     ctx.save();
     ctx.translate(0, cy);
     ctx.rotate(0.9 * t + 2 * anim);
-    for (let i = 0; i < n; i++) ctx.rotate(6.283 / n), skyIceBlade(l * (n === 8 && i % 2 ? 0.7 : 1), 3.4);
+    for (let i = 0; i < n; i++) (ctx.rotate(6.283 / n), skyIceBlade(l * (n === 8 && i % 2 ? 0.7 : 1), 3.4));
     ctx.restore();
     ctx.fillStyle = "#D9A531";
     circ(0, cy, 3.4);
@@ -140,7 +139,7 @@ Object.assign(SKY_TW, {
     ctx.translate(0, cy);
     ctx.rotate(0.4 * t);
     ctx.fillStyle = `rgba(255,214,94,${0.5 + 0.4 * g})`;
-    for (let i = 0; i < 8; i++) ctx.rotate(0.7854), skyEnPoly(ctx.fillStyle, [-1.3, -8, 0, -13 - lv, 1.3, -8]);
+    for (let i = 0; i < 8; i++) (ctx.rotate(0.7854), skyEnPoly(ctx.fillStyle, [-1.3, -8, 0, -13 - lv, 1.3, -8]));
     ctx.restore();
     skyTwGem(0, cy, 4.6 + 0.3 * lv, 13 + lv, anim);
   }),
@@ -213,7 +212,7 @@ Object.assign(SKY_TW, {
     ctx.fillRect(6.8, -7.6, 2.6, 13.8);
     skyEnPoly("#6A55C0", [1.6, -4.6, -4, 1.4, -0.6, 1.4, -1.6, 5.6, 4, -0.8, 0.8, -0.8]);
     ctx.restore();
-    if (!CALM && (charge > 0.3 || anim > 0)) skyBolt(-10, cy + 4, -7, y, 1.2, Math.max(charge, anim), 1), skyBolt(10, cy + 4, 7, y, 1.2, Math.max(charge, anim), 3);
+    if (!CALM && (charge > 0.3 || anim > 0)) (skyBolt(-10, cy + 4, -7, y, 1.2, Math.max(charge, anim), 1), skyBolt(10, cy + 4, 7, y, 1.2, Math.max(charge, anim), 3));
   }),
 });
 // ---------- 4. poziom ----------
@@ -254,7 +253,12 @@ function skyCrown(x, y, b, w) {
   ctx.fillStyle = cD;
   ctx.fillRect(x - 10, y + 7.4, 20, 1.4);
   ctx.fillStyle = cL;
-  for (const [a, d] of [[-11, -1], [0, -4], [11, -1]]) circ(x + a, y + d, 1.6);
+  for (const [a, d] of [
+    [-11, -1],
+    [0, -4],
+    [11, -1],
+  ])
+    circ(x + a, y + d, 1.6);
   ctx.fillStyle = gem;
   circ(x, y + 4, 2.1);
   ctx.fillStyle = "#fff";
@@ -333,7 +337,7 @@ const SKY_RING = {
     if (f < 1) {
       ctx.translate(g.x0 + (g.x - g.x0) * f, g.y0 + (g.y - g.y0) * f);
       ctx.rotate(9 * f);
-      skyIceBlade(9, 3), ctx.rotate(Math.PI), skyIceBlade(9, 3);
+      (skyIceBlade(9, 3), ctx.rotate(Math.PI), skyIceBlade(9, 3));
     } else {
       const a = 1 - (p - 0.25) / 0.75;
       ctx.translate(g.x, g.y);
@@ -341,7 +345,7 @@ const SKY_RING = {
       ell(0, 2, g.r, g.r * 0.7);
       ctx.globalAlpha = a;
       ctx.scale(1, 0.75);
-      for (let i = 0; i < 6; i++) ctx.rotate(1.047), ctx.save(), ctx.translate(0, -g.r * 0.35), skyIceBlade(g.r * 0.6, 3), ctx.restore();
+      for (let i = 0; i < 6; i++) (ctx.rotate(1.047), ctx.save(), ctx.translate(0, -g.r * 0.35), skyIceBlade(g.r * 0.6, 3), ctx.restore());
     }
     ctx.restore();
   },
@@ -361,7 +365,10 @@ const SKY_RING = {
   // promień światła
   ray(g, p) {
     ctx.lineCap = "round";
-    for (const [c, w] of [["rgba(255,205,80,", 7], ["rgba(255,252,225,", 3]]) {
+    for (const [c, w] of [
+      ["rgba(255,205,80,", 7],
+      ["rgba(255,252,225,", 3],
+    ]) {
       ctx.strokeStyle = c + (1 - p) * 0.9 + ")";
       ctx.lineWidth = w * (1 - 0.6 * p);
       ctx.beginPath();

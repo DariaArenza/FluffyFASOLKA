@@ -1,0 +1,62 @@
+# Little Bean Defense – stwory i bossowie
+
+Stan na lbd-0.9.92. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Dane w `TD_EN` (24) i `TD_MROK` / `TD_NOWE` (33). Uwaga: `34_tempo.js` przy starcie gry przelicza szybkość i zdrowie, więc liczby w 24 i 33 są sprzed przeliczenia; niżej podane są te, które działają w grze (bez mnożnika fali i mapy).
+
+## Zwykłe stwory
+| Stwór | Zdrowie | Szybkość | Życia | Co robi | Wygląd |
+|---|---|---|---|---|---|
+| Latawiec `lat` | 8 | 63 | 1 | stado, szybki | żółty ptaszek, koralowe płócienne skrzydła, ogonek z kokardek |
+| Chmurak `chm` | 33 | 38 | 2 | wytrzymały | gładka, biała owieczka z chmurki, liliowa buzia |
+| Kryształowy ptak `kpt` | 28 | 49 | 2 | pancerz 4; gęsta chmura go nie spowalnia | błękitny kryształ |
+| Porywacz `por` | 20 | 46 | 1 | co 5 s przyspiesza stwory obok ×1,5 na 2 s | miętowy duszek na wirującym lejku |
+| Duch chmur `duch` | 79 | 36 | 4 | co 10 s mgła na 3 s: 40% mniej obrażeń | fioletowy, kapie z niego deszcz |
+| Balonik `bal` | 27 | 41 | 2 | po pęknięciu 3 Latawce | różowy balon z koszem |
+| Parasolnik `par` | 37 | 40 | 2 | parasol przyjmuje 6 ciosów za stwory do 75 za nim | parasol |
+| Zając wietrzny `zaj` | 24 | 43 | 1 | co 5 s skok o 85 | zając |
+| Ślimak obłoczny `sli` | 71 | 31 | 3 | mgiełka leczy 5% na sekundę (nie bossów, nie ślimaki) | różowy ślimak z obłoczkiem |
+| Bliźniaczka iskierka `isk` | 19 | 49 | 1 | pokonana wraca po 2,5 s, dopóki żyje siostra; monety za parę | różowa i żółta gwiazdka |
+| Siewka `pus` | 10 | 52 | 1 | tylko z nasionek Królowej | nasionko |
+
+3 i więcej żyć = „ciężki”: Podmuch go nie cofa.
+
+## Bossowie
+| Boss | Mapa | Moc |
+|---|---|---|
+| Burzowy wieloryb `boss` | Wietrzna łąka i Burzowa przełęcz | pancerz 3; co 6 s grzmot ogłusza wieże; chmura na grzbiecie świeci sekundę wcześniej |
+| Królowa dmuchawców `kro` | Ogród dmuchawców | pancerz 2; co 5 s 2 nasionka, z których wyrastają Siewki |
+| Kot Kłębuś `kot` | Wełniana Dolina | pancerz 2; co 7 s rzuca kłębkiem w najdroższą wieżę w zasięgu 130: nie działa 6 s, dotknięcie rozplątuje ją od razu |
+| Nocny Smok `smo` | setna fala każdej mapy | pancerz 20, trzy etapy |
+
+- Wieloryb jest na dwóch mapach świadomie („w sumie wieloryb mi pasuje”); nowego bossa łąki nie robimy.
+- Boss zapowiada moc sekundę wcześniej widocznym gestem. Wchodzi z cieniem sunącym przez mapę i wstążką z imieniem (29f). Leci w środku fali, nie na końcu.
+- Zjawiska map (podmuch, puch) bossów nie ruszają.
+
+## Od kiedy na której mapie
+| Mapa | Chmurak, ptak, Porywacz, Duch (`first`) | Dodatkowe (`extra`) |
+|---|---|---|
+| Wietrzna łąka | 2, 4, 6, 9 | Balonik 7, Zając 11 |
+| Ogród dmuchawców | 2, 4, 6, 9 | Parasolnik 5, Balonik 8, Zając 10 |
+| Burzowa przełęcz | 2, 5, 3, 10 | Iskierki 6, Parasolnik 8, Zając 12 |
+| Wełniana Dolina | 2, 5, 9, 11 | Iskierki od 3 (co 3 fale o grupę więcej), Ślimaki od 7 (co 4) |
+
+Fale specjalne co 5 (`themes`): Stado latawców, Kryształowa, Porywisty wiatr, Mgła, Taniec iskierek, Ślimaki w mgiełce. Nowa mapa wprowadza **jednego nowego gościa co kilka fal** i ma własny zestaw.
+
+## Fale 21–100
+- Mroczne wersje (te same rysunki przebarwione, 33b), po kolei: Latawiec 21, Chmurak 23, ptak 25, Balonik 27, Porywacz 29, Zając 31, Parasolnik 33, Duch 37, iskierka 39, Ślimak 42, bossowie 50. Mają mocniejszą wersję tej samej mocy.
+- Nowe: **Kometka** 36 (nic jej nie cofa ani nie spowalnia, oprócz „Silnego ciągu” Wiatraczka i obłoku myszki), **Tęczowy żółw** 46 (tarcza dla sąsiadów), **Księżycowa ćma** 56 (leczy), **Meteorowy żuk** 66 (pancerz 60; po stracie połowy zdrowia pęka i żuk przyspiesza).
+
+## Zasady wyglądu
+- Miękko, uroczo, bez konturu, światło z lewej, stwór patrzy w prawo. Od razu widać, kim jest i co robi; stan (kubraczek, mgła, tarcza, parasol) jest widoczny na stworze.
+- **Stwór nie może się mylić z ozdobą ani innym stworem.** Owce Wełnianej Doliny mają loczki i barwy krem–brzoskwinia–róż, bo Chmurak jest gładki i biały.
+- **Boss odcina się od mapy i jest wyraźnie większy:** barwy, których na mapie nie ma, mocny kontrast jasności.
+- Na mapach 3/4 stwory są rysowane większe o 15–38% (`TD_TOP_EN`, tylko rysunek).
+- Każdy znika po swojemu (`SKY_POP`, 28z) i ma własny dźwięk (`x_…`). Pasek zdrowia zwykłego stwora widać tylko 1,3 s po trafieniu, bossa stale.
+- Rysunek nowego stwora idzie do oceny użytkowniczki przed scaleniem.
+
+**Decyzje przy rysunkach**
+- **Kot Kłębuś:** ciemny śliwkowy na złotym kłębku, 1,5 raza większy („kolory i rozmiar dobre”). Odrzucone: rudy z tułowiem z kłębka („dziwny jest”), brzoskwiniowy na błękitnym (miesza się z mapą, za mały). Kłębek toczy się dokładnie tyle, ile kot przejechał.
+- **Meteorowy żuk:** gładkie pokrywy, rozwidlony róg, sześć nóżek; po pęknięciu pancerza otwiera pokrywy i wystawia skrzydełka („idea otwartych skrzydeł jest fajna”). Odrzucone: głaz na grzbiecie, okrągłe kratery („krosty”), gwiazdki z paskiem („dziwne”), pomarańczowy odwłok.
+
+## Nowy stwór – co dopisać
+`TD_EN` + `TD_EORD` (24) albo 33; rysunek `SKY_EN`; znikanie `SKY_POP` / `POP_MAX`; `WE_KUB` (30g, kubraczek na Wełnianej Dolinie; mroczny bierze go ze zwykłej wersji); `TD_TOP_EN`; dźwięk `x_…`; opis `TD_FOE_TXT` i rada `TD_FOE_RADA` (29c); pole `extra` lub `first` mapy.
+Pułapka: stwór, który wraca po pokonaniu, musi przejąć licznik cofania (`kbSum`), inaczej fala może się nigdy nie skończyć.

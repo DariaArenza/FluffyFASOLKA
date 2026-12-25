@@ -1,0 +1,27 @@
+# Little Bean Defense – interfejs i teksty
+
+Stan na lbd-0.9.92. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu.
+
+## Wygląd
+- Kremowe tabliczki z grubą liliową krawędzią, przeszycie, wstążka z tytułem, tulipany i obłoczki w nagłówku, wypukłe przyciski, rysowane ikony (nie znaki z klawiatury), czcionka Nunito. **Nowe okienka i przyciski rób tylko z funkcji w `26f_niebo_ui.js`.**
+- Dmuchawiec w nagłówku odrzucony („wygląda jak wirus”).
+- Okrągłe medaliony z obwódką postępu: licznik fali, przycisk fali, obłok, portret bossa.
+
+## Zasady
+- **Interfejs nie zasłania mapy.** Okienka w grze są małe, dopasowane do treści, obok kręgu; nigdy na całą szerokość. Środek mapy wolny.
+- Jeden przycisk „Menu” w prawym górnym rogu, w nim wszystko: muzyka, dźwięki, Poradnik, podpowiedzi, „fale ruszają same”, Resetuj, wybór mapy, wyjście (z potwierdzeniem).
+- **Jedno miejsce na informacje: Poradnik** (Jak grać, Wieże, Stwory, Droga, Ulepszenia). Testerzy nie wiedzieli, gdzie szukać obrażeń, gdy były trzy osobne okna.
+- **Każda nowość** (stwór, odcinek drogi, zjawisko, mechanika) ma okienko: co to jest i „Co robić”. Na raz najwyżej trzy.
+- Każdą podpowiedź uzależniaj od `TD_TIPS` (gracz może je wyłączyć).
+- Liczby w tekstach bierz ze stałych (`tdPct`), żeby zgadzały się po zmianie balansu. Zmienione działanie odcinka: podbij `w` w `TD_DROGA`, okienko pokaże się jeszcze raz.
+- Strzałki stworów poza ekranem: najwyżej jedna na bok, z łączną liczbą, różowa przy bossie.
+- Menu budowy od razu pokazuje kartę ostatnio budowanej wieży z „Zbuduj”. Karta wieży: nazwa, „Poziom 3 z 4”, podpisane kafelki z ikonami, krótki opis.
+- Napisy „+monety” blisko siebie sumują się w jeden.
+- Zapowiedź fali: korona = boss, gwiazdka = fala specjalna. Trudność mapy pokazują chmurki, żółte gwiazdki są tylko nagrodą.
+
+## Telefon
+- Gra jest pozioma (640×360 logicznie). Telefon w pionie: obraz i dotyk obrócone o 90°, prośba „Połóż telefon bokiem”.
+- Mapa 960×540, przesuwana palcem; przeciągnięcie ponad 8 px to przesuwanie, krótsze to dotknięcie.
+
+## Zapis
+Klucze `lbd_…`, nigdy `fasolka_…`. Trwająca gra zapisuje się w przerwie między falami (`lbd_gra`, jeden zapis na mapę); wyjście w środku fali wraca do przerwy przed nią, porażka usuwa zapis. Nowe pole stanu dopisz do `TD_GRA_POLA`. Numerów map w `TD_LEVELS` nie zmieniaj, zapis trzyma według nich wyniki.

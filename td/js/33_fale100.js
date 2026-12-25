@@ -47,7 +47,7 @@ const tdFarFoe = (t) => TD_EN[t].far || 0;
 // ---------- zdrowie i szybkość ----------
 // Po fali 20: zdrowie × (1 + a·s + b·s²), s – ile fal po ostatniej fali mapy; po setnej fali każda dokłada jeszcze 6%.
 // Kształt wspólny dla map, a mapa może mieć własny mnożnik (pole farMul).
-let TD_FAR_HP = [0.08, 0.006]; // [0.05, 0.0012] przed kartami (34b); symulacja 24.12.2026: patrz dziennik
+let TD_FAR_HP = [0.08, 0.006]; // [0.05, 0.0012] przed kartami (34b); symulacja 24.12.2026: docs/td/balans.md
 function tdInfHp(L, n) {
   const s = Math.max(0, n + 1 - L.waves),
     q = Math.min(s, TD_FAR - L.waves);
@@ -60,18 +60,58 @@ const tdSpMul = (L, n) => 1 + TD_SPW[0] * Math.min(n, L.waves - 1) + TD_SPW[1] *
 // ---------- skład późnych fal ----------
 const TD_FAR_G = {
   lat: (m) => Array.from({ length: 7 }, (_, i) => [m + "lat", i ? 0.28 : 1.1]),
-  chm: (m) => [[m + "chm", 1], [m + "chm", 0.7]],
-  kpt: (m) => [[m + "kpt", 1.1], [m + "kpt", 0.6], [m + "kpt", 0.6]],
-  por: (m) => [[m + "chm", 1.1], [m + "por", 0.5], [m + "lat", 0.35], [m + "lat", 0.3], [m + "lat", 0.3]],
+  chm: (m) => [
+    [m + "chm", 1],
+    [m + "chm", 0.7],
+  ],
+  kpt: (m) => [
+    [m + "kpt", 1.1],
+    [m + "kpt", 0.6],
+    [m + "kpt", 0.6],
+  ],
+  por: (m) => [
+    [m + "chm", 1.1],
+    [m + "por", 0.5],
+    [m + "lat", 0.35],
+    [m + "lat", 0.3],
+    [m + "lat", 0.3],
+  ],
   duch: (m) => [[m + "duch", 1.6]],
-  bal: (m) => [[m + "bal", 1.2], [m + "bal", 0.8]],
-  zaj: (m) => [[m + "zaj", 1.1], [m + "zaj", 0.6]],
-  par: (m) => [[m + "par", 1.2], [m + "chm", 0.5], [m + "chm", 0.8]],
-  sli: (m) => [[m + "sli", 1.5], [m + "chm", 0.9]],
-  isk: (m) => [[m + "isk", 1.1], [m + "isk", 0.35]],
-  kom: () => [["kom", 1.1], ["kom", 0.5]],
-  zol: (m) => [["zol", 1.3], [m + "kpt", 0.6], [m + "chm", 0.5]],
-  cma: (m) => [["cma", 1.2], [m + "chm", 0.5], [m + "zaj", 0.5]],
+  bal: (m) => [
+    [m + "bal", 1.2],
+    [m + "bal", 0.8],
+  ],
+  zaj: (m) => [
+    [m + "zaj", 1.1],
+    [m + "zaj", 0.6],
+  ],
+  par: (m) => [
+    [m + "par", 1.2],
+    [m + "chm", 0.5],
+    [m + "chm", 0.8],
+  ],
+  sli: (m) => [
+    [m + "sli", 1.5],
+    [m + "chm", 0.9],
+  ],
+  isk: (m) => [
+    [m + "isk", 1.1],
+    [m + "isk", 0.35],
+  ],
+  kom: () => [
+    ["kom", 1.1],
+    ["kom", 0.5],
+  ],
+  zol: (m) => [
+    ["zol", 1.3],
+    [m + "kpt", 0.6],
+    [m + "chm", 0.5],
+  ],
+  cma: (m) => [
+    ["cma", 1.2],
+    [m + "chm", 0.5],
+    [m + "zaj", 0.5],
+  ],
   zuk: () => [["zuk", 1.4]],
 };
 const TD_FAR_POOL = ["lat", "chm", "lat", "kpt", "por", "duch", "bal", "zaj", "par", "sli", "isk", "chm"];
@@ -120,12 +160,17 @@ function tdWaveFar(L, w) {
   for (const e of out) e[1] *= tight;
   out[0][1] = 0.6;
   out.theme =
-    w === TD_FAR ? "Setna fala: Nocny Smok!"
-    : bn > 1 ? `Bossowie: ${bn}!`
-    : bn ? "Boss: " + TD_EN[w >= 50 ? "m" + B : B].n + "!"
-    : nowy ? "Nowość: " + TD_EN[nowy].n + "!"
-    : th ? "Dużo jednego: " + TD_EN[th].n + "!"
-    : "";
+    w === TD_FAR
+      ? "Setna fala: Nocny Smok!"
+      : bn > 1
+        ? `Bossowie: ${bn}!`
+        : bn
+          ? "Boss: " + TD_EN[w >= 50 ? "m" + B : B].n + "!"
+          : nowy
+            ? "Nowość: " + TD_EN[nowy].n + "!"
+            : th
+              ? "Dużo jednego: " + TD_EN[th].n + "!"
+              : "";
   return out;
 }
 
@@ -156,7 +201,7 @@ function tdFaza(e) {
   e.faza = f;
   for (let i = 0; i < 6; i++) tdFoeChild(i % 3 ? "mlat" : "kom", e.route, e.d + 60 - 22 * i, 1, { gold: 1, off: 6 * ((i % 3) - 1) });
   for (const o of tdObok(e, 160)) o.tarS = o.tarM = Math.max(o.tarS || 0, 0.3 * o.max);
-  if (f === 2) (e.sp *= TD_SMO_SP), (e.stunCd = Math.min(e.stunCd, 1));
+  if (f === 2) ((e.sp *= TD_SMO_SP), (e.stunCd = Math.min(e.stunCd, 1)));
   TD.rings.push({ k: "tarcza", x: e.x, y: e.y, r: 160, t: 0, max: 1 });
   tdMsg(f === 1 ? "Nocny Smok woła pomocników!" : "Nocny Smok się rozpędza!", 3);
   tdSfx("boss2");
@@ -183,7 +228,11 @@ const TD_RK = {
   kb: [1, 1.08, 1.16, 1.24],
 };
 const TD_RKP = { haste: 0.04, amp: 0.1, weak: 0.08, stop: 0.1, chain: 1 };
-let TD_RK_COST = [[400, 1], [800, 2], [1500, 3]]; // [monety, ◆] za poziom 5, 6 i 7; połączone wieże płacą TD_RK_MIX razy więcej monet
+let TD_RK_COST = [
+  [400, 1],
+  [800, 2],
+  [1500, 3],
+]; // [monety, ◆] za poziom 5, 6 i 7; połączone wieże płacą TD_RK_MIX razy więcej monet
 const TD_RK_MIX = 1.5;
 // Wartość statystyki key wieży k na poziomie lv i randze rk
 function tdLvV(k, key, lv, rk) {
