@@ -18,6 +18,9 @@ Tu wpisujemy uwagi testerów **na bieżąco** (prośba użytkowniczki, 25.12.202
 | 25.12.2026 | Wiatr zagłuszał wieże; karta wieży zasłaniała mapę | zrobione, lbd-0.9.102 w main |
 | 25.12.2026 | Wybranej karty nie widać na mapie (np. lepka droga) | zrobione, lbd-0.9.129: miód na drodze, znaki przy bramie i bazie, „Z kart: …” na karcie wieży |
 | 25.12.2026 | Mało wież bijących, dużo wspierających | zrobione w lbd-0.9.131: `wieze.md`, „Role wież”; pomiar w `balans.md` |
+| 26.12.2026 | „Pomylone nazwy – szukane było co z czym połączyć i nazwy są niewłaściwe” | potwierdzone, czeka na wybór użytkowniczki. „Wieża wody / ognia / ziemi” znaczy w przepisach dowolną wieżę żywiołu, a „Wieża gromu” tylko tę jedną (Burzowy kryształ, Trąba, Młot, Burzowa chmura), choć dowolna gromu też bywa („Dowolna gromu”). Zimowa altana i Śnieżna lawina podają „Kula / Lodziarnia / Bałwan”, a takich nazw wieże nie mają. Rada przy Królowej: „Dzwonki wietrzne” zamiast „Dzwonki”. Pasek „Nie ma z czym połączyć” nie mówi, co powstanie. Same łączenia działają zgodnie z tabelą |
+| 26.12.2026 | „Jest za łatwo” (zrzut: Wietrzna łąka, fala 107, 20 żyć, 35 851 monet, 20/20◆, 22 karty) | odtworzone, czeka na wybór użytkowniczki; pomiar w `balans.md`, „Fale 21–100” |
+| 26.12.2026 | „Może przygotować mapy stricte pod same żywioły” | pomysł, decyduje użytkowniczka. Po 20. fali skład żywiołów jest na wszystkich mapach prawie taki sam (ziemia 35–37%, woda 19–21%, powietrze 19%, lód 13–14%, ogień 12–13%) |
 
 ## Plan (25.12.2026)
 1. **Zrobione: zasięg łączenia 195 → 350, potem zasada „sąsiednie albo przez jedno miejsce”** (`wieze.md`). Odległości kręgów zmierzone na czterech mapach: przy 195 krąg ma średnio 3–4 sąsiadów, przy 350 7–8, a najsłabiej położony co najmniej 3. Samych kręgów nie ruszamy: przestawienie psuje balans i wygląd map. Balans się nie zmienił (`balans.md`).
