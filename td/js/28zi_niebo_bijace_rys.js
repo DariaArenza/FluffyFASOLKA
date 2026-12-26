@@ -315,6 +315,9 @@ SKY_TW.arm = wzWieza(
       O = bjO,
       { g: G, gD: GD } = OG;
     bjPlyta("#E9F1F8", "#B8CADF", "#7F93AE", 16);
+    // obręcz pod lufą: gdy armata celuje w dół, lufa idzie przed nią
+    bjStopien(lv, 15.6, -0.6, (x, y) => (E(x, y, 3.4, 1.6, "#3E8BE0"), wodKropla(x, y - 4, 1.2)));
+    wodKropla(11.6, -4, 0.9);
     // beczka z wodą, lufa, wiatraczek z tyłu
     for (let i = 0; i < 4; i++)
       O(-15.4, -25, i * 1.571 + 0.4 + (m.stoi ? 1.6 * t : m.obr), 1, () => {
@@ -354,8 +357,6 @@ SKY_TW.arm = wzWieza(
       L("#D9985C", 1.5, `M${-2 - 5 * Math.cos(a)} ${-7.4 - 5 * Math.sin(a)}L${-2 + 5 * Math.cos(a)} ${-7.4 + 5 * Math.sin(a)}`);
     }
     C(-2, -7.4, 1.8, G);
-    wodKropla(11.6, -4, 0.9);
-    bjStopien(lv, 15.6, -0.6, (x, y) => (E(x, y, 3.4, 1.6, "#3E8BE0"), wodKropla(x, y - 4, 1.2)));
   },
   -16,
   (x, y) => wodKropla(x, y, 1.1),

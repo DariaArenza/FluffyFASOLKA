@@ -1,6 +1,6 @@
 # Little Bean Defense – wieże, ulepszenia, karty i obłok
 
-Stan na lbd-0.9.144. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Liczby każdej wieży są w `td/js/24c_niebo_wieze.js`, `24k_niebo_ogien.js`, `24l_niebo_woda.js`, `24m_niebo_ziemia.js`, `24n_niebo_lod.js`, `24o_niebo_powietrze.js`, `24p_niebo_grom.js`, `24pb_niebo_bijace.js`, `24e_niebo_laczenie.js`, `24q_niebo_laczenie2.js`, `24r_niebo_laczenie3.js` i `24s_niebo_laczenie4.js`; tutaj zasady, wygląd i decyzje.
+Stan na lbd-0.9.145. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Liczby każdej wieży są w `td/js/24c_niebo_wieze.js`, `24k_niebo_ogien.js`, `24l_niebo_woda.js`, `24m_niebo_ziemia.js`, `24n_niebo_lod.js`, `24o_niebo_powietrze.js`, `24p_niebo_grom.js`, `24pb_niebo_bijace.js`, `24e_niebo_laczenie.js`, `24q_niebo_laczenie2.js`, `24r_niebo_laczenie3.js` i `24s_niebo_laczenie4.js`; tutaj zasady, wygląd i decyzje.
 
 ## Wieże do budowania (pozostałe wieże: niżej, każdy żywioł osobno)
 | Wieża | Rola | Wygląd (zaakceptowany) | Poziom 4: jedna z dwóch dróg |
@@ -102,7 +102,7 @@ Na karcie wieży, pod „i”, liliowy pasek mówi, czemu nie da się połączy�
 ## Premie i obrażenia na widoku (37, 25.12.2026)
 Powód: tester nie widział, co wieża dostaje od sąsiadek i kart ani ile bije.
 - Karta wieży: liczby po premiach („8→14,6”) a pod „i” lista: źródło i premia („Altana: przerwa −20%”). Układ karty: `interfejs.md`.
-- Znaczek przy wieży na mapie: niebieski – strzela szybciej, różowy – bije mocniej.
+- Plakietki „Szybciej” (niebieska) i „Mocniej” (różowa) są na karcie wieży obok roli (`prZnaki`). Odrzucone: znaczki przy wieży na mapie, bo przeszkadzały i ją zasłaniały (użytkowniczka, 26.12.2026: „w karcie wystarczy”).
 - Po fali przez 8 s liczba pod każdą wieżą; w przerwie przycisk „Obrażenia” (w rzędzie pod licznikami, po 20. fali sama ikona) z okienkiem: fala albo cała gra.
 - Altana nie bije, a Wiatraczek rani lekko, więc mają zieloną „pomoc” (`prPom`): Altana – dodatkowe obrażenia innych wież, Wiatraczek – obrażenia innych wież zadane stworom, które spowalnia.
 - Nowa premia musi zgłosić się przez `prDodaj`.

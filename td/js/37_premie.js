@@ -46,29 +46,32 @@ function prKafel(c, w, sen) {
               : c;
   return n.v === c.v ? [c, undefined] : [n, c];
 }
-// Znaczki przy wzmocnionej wieży na mapie: niebieskie strzałki – strzela szybciej, różowy miecz – bije mocniej
-function prZnaki(w) {
-  if (!prStrzela(w)) return;
-  const l = [w.bC < 0.99 && "c", w.bD > 1.01 && "d"].filter(Boolean),
-    k = tdTopK();
-  l.forEach((co, i) => {
+// Znaczki premii na karcie wieży, obok roli: niebieskie strzałki – szybciej, różowy miecz – mocniej (na mapie zasłaniały wieżę)
+function prZnaki(w, x, y) {
+  if (!w || !prStrzela(w)) return;
+  for (const [ma, n, c] of [
+    [w.bC < 0.99, "Szybciej", "#2F86D8"],
+    [w.bD > 1.01, "Mocniej", "#D94F86"],
+  ]) {
+    if (!ma) continue;
+    ctx.font = TDF(800, 10);
+    const pw = ctx.measureText(n).width + 24;
+    ctx.fillStyle = c;
+    rr(x, y, pw, 15, 7.5);
+    ctx.fill();
     ctx.save();
-    ctx.translate(w.x - 19 * k, w.y + 1 - 13 * i);
-    ctx.fillStyle = "#FFFFFF";
-    circ(0, 0, 7);
-    ctx.fillStyle = co === "c" ? "#2F86D8" : "#D94F86";
-    circ(0, 0, 5.8);
+    ctx.translate(x + 10, y + 7.5);
     ctx.strokeStyle = "#FFFFFF";
     ctx.lineWidth = 1.6;
     ctx.lineCap = ctx.lineJoin = "round";
     ctx.beginPath();
-    if (co === "c") for (const y of [-0.4, 2.8]) (ctx.moveTo(-2.7, y), ctx.lineTo(0, y - 2.6), ctx.lineTo(2.7, y));
+    if (n === "Szybciej") for (const q of [-0.4, 2.8]) (ctx.moveTo(-2.7, q), ctx.lineTo(0, q - 2.6), ctx.lineTo(2.7, q));
     else (ctx.moveTo(-2.6, 2.6), ctx.lineTo(2.8, -2.8), ctx.moveTo(-2.6, -0.2), ctx.lineTo(0.2, 2.6));
     ctx.stroke();
-    ctx.lineCap = "butt";
-    ctx.lineJoin = "miter";
     ctx.restore();
-  });
+    tdDataText(n, x + 17, y + 11, TDF(800, 10), "#FFFFFF");
+    x += pw + 5;
+  }
 }
 
 // ---------- obrażenia ----------
@@ -107,7 +110,6 @@ const prSuma = (p) => TD.towers.reduce((s, w) => s + (w[p] || 0), 0);
 const prPom = (w, o, p) => p >= 1 && (!(o >= 1) || (w.k === "wia" && p > o));
 // Po fali: liczba pod każdą wieżą (tdDynamic, 26c); zielona z plusem – ile pomogła
 function prMapa() {
-  for (const w of TD.towers) prZnaki(w);
   if (TD.mode !== "build" || !(TD.obrT > 0) || TD.menu || TD.merge) return;
   ctx.globalAlpha = Math.min(1, TD.obrT);
   for (const w of TD.towers) {
