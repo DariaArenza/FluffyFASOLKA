@@ -69,10 +69,11 @@ function pozLisc(x, y, a, L, W, s) {
   }
   ctx.restore();
 }
-// gałązki z n parami liści wokół przodu kręgu; od 4. poziomu korona z pustym medalionem, niżej złoty guzik; gw – gwiazdki
-function pozRys(n, gw) {
+const POZ_Y = 11.6; // środek guzika i korony
+// wieniec: gałązki z n parami liści wokół przodu kręgu, poniżej 4. poziomu ze złotym guzikiem
+function pozWieniec(n) {
   const m = n >= 4,
-    Y = 11.6;
+    Y = POZ_Y;
   for (const s of [-1, 1]) {
     const pt = (i) => {
       const a = 1.571 - s * ((m ? 0.52 : 0.42) + i * (m ? 0.4 : 0.42));
@@ -89,8 +90,12 @@ function pozRys(n, gw) {
       pozLisc(x, y, a - s * 0.5, 5.4, 1.7, s);
     }
   }
-  if (!m) return (ogC(0, Y + 0.5, 2.7, POZ_ZL[2]), ogC(0, Y, 2.6, POZ_ZL[1]), ogC(-0.6, Y - 0.6, 1.1, POZ_ZL[0]));
-  const p = (d) => [-5.6, Y - 2 + d, -6.6, Y - 8 + d, -3.1, Y - 5.6 + d, 0, Y - 9.8 + d, 3.1, Y - 5.6 + d, 6.6, Y - 8 + d, 5.6, Y - 2 + d];
+  if (!m) (ogC(0, Y + 0.5, 2.7, POZ_ZL[2]), ogC(0, Y, 2.6, POZ_ZL[1]), ogC(-0.6, Y - 0.6, 1.1, POZ_ZL[0]));
+}
+// od 4. poziomu korona z pustym medalionem; gw – gwiazdki
+function pozKorona(gw) {
+  const Y = POZ_Y,
+    p = (d) => [-5.6, Y - 2 + d, -6.6, Y - 8 + d, -3.1, Y - 5.6 + d, 0, Y - 9.8 + d, 3.1, Y - 5.6 + d, 6.6, Y - 8 + d, 5.6, Y - 2 + d];
   skyEnPoly("#C98F22", p(1));
   skyEnPoly(POZ_ZL[1], p(0));
   skyEnPoly("#FFE796", [-5.6, Y - 2, -6.6, Y - 8, -3.1, Y - 5.6, -2, Y - 2]);
@@ -112,23 +117,26 @@ function pozRys(n, gw) {
     tdStar(x, y, 4.5);
   }
 }
-// Odznaka poziomu wieży w: gotowy obrazek z pamięci z małym cieniem pod całością (cień pod każdym listkiem osobno brudził złoto)
-function pozOdznaka(w) {
+// Odznaka poziomu wieży w, na dwa razy (tdTower, 26b): najpierw wieniec, żeby wieża stała nad liśćmi, a po wieży korona (przod).
+// Gotowy obrazek z pamięci z małym cieniem pod całością (cień pod każdym listkiem osobno brudził złoto)
+function pozOdznaka(w, przod) {
   const n = Math.min(3, w.lv) + 1,
-    gw = n > 3 ? w.rk || 0 : 0,
+    gw = w.rk || 0,
+    id = przod ? "k" + gw : "w" + n,
     box = [-28, -14, 28, 27],
     q = POZ_K * tdTopK() * (dpr < 1.5 ? 2 : 1); // na zwykłym monitorze podwójna rozdzielczość, inaczej cień szarzy brzegi listków
+  if (przod && n < 4) return;
   ctx.save();
   ctx.translate(w.x, w.y);
   ctx.scale(POZ_K, POZ_K);
-  dmSprite("pozC" + n + gw, q, box, () => {
+  dmSprite("pozC" + id, q, box, () => {
     const k = ctx.getTransform().a;
     ctx.shadowColor = "rgba(30,50,40,.45)";
     ctx.shadowBlur = 0.9 * k;
     ctx.shadowOffsetY = 1.1 * k;
-    dmSprite("poz" + n + gw, q, box, () => pozRys(n, gw));
+    dmSprite("poz" + id, q, box, () => (przod ? pozKorona(gw) : pozWieniec(n)));
   });
-  if (n > 3) pozZnak(pozDroga(w), 0, 11.8, 1, "#FFF6D2");
+  if (przod) pozZnak(pozDroga(w), 0, 11.8, 1, "#FFF6D2");
   ctx.restore();
 }
 // Miękki cień pod wieżą na mapie: mnoży barwy podłoża (na trawie ciemna zieleń, na drodze brąz). Czarny był za ostry, fioletowy szarzał na trawie.

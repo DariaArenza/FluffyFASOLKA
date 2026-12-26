@@ -12,10 +12,11 @@ function tdTower(w) {
     ctx.fillStyle = `rgba(247,170,225,${0.18 + 0.08 * Math.sin(3 * T + x)})`;
     ell(x, y, 17, 7);
   }
+  const poz = lv || TW_MAPA; // mały obrazek wieży na 1. poziomie w menu jest bez liści
+  if (poz) pozOdznaka(w); // wieniec pod wieżą (28zl)
   ruch(w); // zamach, obrót i powrót (28zn)
   SKY_TW[w.k](x, y, lv, w.anim, charge, w);
-  // poziom: liście, korona, gwiazdki (28zl); mały obrazek wieży na 1. poziomie w menu jest bez nich
-  if (lv || TW_MAPA) pozOdznaka(w);
+  if (poz) pozOdznaka(w, 1); // korona i gwiazdki nad wieżą
   if (master) pozIskierki(w);
   if (w.wel > 0) weOplot(w); // włóczka Kota Kłębusia (30h)
   // ogłuszenie przez Burzowego wieloryba

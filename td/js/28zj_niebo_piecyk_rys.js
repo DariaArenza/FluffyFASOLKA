@@ -190,10 +190,19 @@ SKY_TW.mie = skyMixTw("mie", (y, lv, anim, charge, t, sd, w) => {
   ctx.save();
   ctx.scale(rStr(m), 1);
   ctx.translate(-2, y - 9);
-  ctx.rotate(mieKat(m.kat) - rCios(m, 0.16, -0.06, 0.07, 0.5));
+  const obr = mieKat(m.kat) - rCios(m, 0.16, -0.06, 0.07, 0.5);
+  ctx.rotate(obr);
   for (let i = 0; i < 4; i++) skyEl(i % 2 ? "#36917A" : "#86DDC4", 4.2 - 3.4 * (3 - i) * q, 0, 3.2 * q, (8.4 - i * 0.9) * (0.5 + 0.5 * q));
   skyEl("#D9A531", 0.8 - 10.2 * q, 0, 2, 9);
   skyEl("#F4C74F", 0.4 - 10.2 * q, 0, 1.5, 8.6);
+  // złoty uchwyt z osią: smok jest przykręcony do filaru, a nie położony na nim (26.12.2026); nie obraca się z miechem
+  ctx.save();
+  ctx.rotate(-obr);
+  skyEnPoly("#D9A531", [-5.4, 9.6, -2.4, -1, 2.4, -1, 5.4, 9.6]);
+  skyEnPoly("#F4C74F", [-5.4, 9.6, -2.4, -1, 0.4, -1, 0.8, 9.6]);
+  skyEl("#D9A531", 0, 0, 3.4, 3.4);
+  skyEl("#FFE796", -0.3, -0.3, 2, 2);
+  ctx.restore();
   // głowa smoka: pysk, rogi, oko
   skyEnPoly("#F4C74F", [6, -5, 3, -12, 9, -6.5]);
   skyEnPoly("#D9A531", [9, -5.4, 8, -11.5, 12, -6]);
