@@ -260,6 +260,10 @@ Role wież i co wzmocniono: `wieze.md`.
 | Tylko ogień | – | 90 / 90 / 45 / 80% |
 
 - Z jednego żywiołu, przeciętny, po 10 gier: lód 90 / 90 / 80 / 90, grom 70 / 60 / 100 / 70, ziemia 40 / 20 / 20 / 60, powietrze 10 / 0 / 0 / 0, woda 0 / 10 / 10 / 0%. Woda i powietrze dalej za słabe same.
+- **Na czym przegrywa obrona z jednego żywiołu** (26.12.2026, przeciętny, z łączeniem, 4 mapy po 10 gier; część straconych żyć). Najczęściej koniec jest już w falach 5–11, więc pomóc musi wieża mocna od 1. poziomu:
+  - powietrze (wygrywa 1 z 40): Kryształowy ptak 86% (pancerz 4 i odporność lodu na powietrze: samo omijanie pancerza nie wystarczy), Latawiec 11%;
+  - woda (2 z 40): Kryształowy ptak 31%, Duch chmur 28%, Chmurak 11%, Burzowy wieloryb 10%, Ślimak 8% (Duch, wieloryb i Ślimak są z wody, więc odporne na wodę);
+  - ziemia (13 z 40): Chmurak 60% (z ziemi, odporny na ziemię), Kryształowy ptak 21%, Królowa 7%.
 - Bez dodatkowych 12% zdrowia początkujący wygrywał średnio 83–90%, za łatwo.
 - Do 70. fali (przeciętny, `mix` i `wsz` razem, po 5 gier): 62% dawniej, 55% teraz, w granicach przypadku.
 - **Soczewka jest czuła na siłę bocznych promieni:** same soczewki przy bocznych po 30% i głównym +20% wygrywały 80–100%, przy bocznych po 20% i dawnym głównym 5–20%.
