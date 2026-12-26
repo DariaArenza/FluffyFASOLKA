@@ -1,11 +1,11 @@
 // 24r_niebo_laczenie3.js — Little Bean Defense: połączenia nowych wież lodu, powietrza i gromu (zgoda użytkowniczki 25.12.2026): dane, moce i działanie. Zasady łączenia – 24e.
 //   law Śnieżna lawina = lód + Podmuch, zim Zimowa altana = lód + Altana (lód: Śnieżna kula, Lodziarnia, Bałwanek),
-//   bal Gwiezdny balon = powietrze + Kryształowa, krz Grająca karuzela = powietrze + Altana (powietrze: Sterowiec, Dzwonki),
+//   bal Gwiezdny balon = powietrze + Kryształowa, krz Grająca karuzela = powietrze + Altana (powietrze: Sterowiec, Dzwonki, Kogucik),
 //   plz Kula plazmowa = grom + Kryształowa, ltw Burzowy latawiec = grom + Podmuch (grom: Magnes, Słoik, Cewki).
 // zim i krz przyspieszają wieże obok (tdAuras, 25b, przez tdHaste) i lekko ranią cały krąg: bez własnych ciosów były słabsze niż dwie wieże przed połączeniem; pole sama – nie dodają się do innej altany przy „Razem raźniej”.
 // Woła: tdSkyFire (24c) – OGN_FIRE, tdSim (25) – laczTick, tdMocPo (24g) – zimTraf. Rysunki: 28zh.
 const LAC_LOD = ["kul", "gal", "blw"],
-  LAC_POW = ["ste", "dzw"],
+  LAC_POW = ["ste", "dzw", "kog"],
   LAC_GRO = ["mag", "slo", "cew"];
 for (const [l, k, m] of [
   [LAC_LOD, "pod", "law"],

@@ -272,7 +272,7 @@ function skyCrown(x, y, b, w) {
 }
 // ---------- efekty ----------
 const SKY_RING = {
-  // Piecyk (28za): przeskakująca iskra; Smoczy miech: jęzor ognia; Gejzer: słup pary
+  // Piecyk (28zj): przeskakująca iskra; Smoczy miech: jęzor ognia; Gejzer: słup pary
   iskra: (g) => skyIskraLot(g),
   zion: (g, p) => skyZion(g, p),
   para: (g, p) => skyPara(g, p),

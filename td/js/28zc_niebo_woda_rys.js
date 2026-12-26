@@ -100,7 +100,7 @@ function wodBanka(x, y, r) {
 SKY_TW.des = wzFilar(
   "kobalt",
   (lv, t, an) => {
-    const { R, C, E, D, L } = WZ,
+    const { R, C, E } = WZ,
       top = wzDol(lv, (x, y, s) => {
         R(x - 0.5 * s, y - 5 * s, s, 5 * s, 0.3, "#57B26A");
         for (let i = 0; i < 5; i++) C(x + 2 * s * Math.cos(i * 1.257), y - 6 * s + 2 * s * Math.sin(i * 1.257), 1.3 * s, "#FFFFFF");
@@ -137,8 +137,8 @@ SKY_TW.des = wzFilar(
 // ---------- Muszla: przed falą perła jaśnieje ----------
 SKY_TW.mus = wzWieza(
   (lv, t, an, w, charge) => {
-    const { R, C, E, P, D, L, W } = WZ,
-      { g: G, gD: GD, gL: GL } = OG;
+    const { R, C, E, D, L, W } = WZ,
+      { g: G } = OG;
     const swit = Math.max(an, charge);
     E(0, -1.4, 13, 4.4, "#D9A56A");
     E(-0.6, -2.4, 12, 3.6, "#F6D79C");
@@ -190,8 +190,8 @@ SKY_TW.mus = wzWieza(
 // ---------- Akwarium: rybka pływa w kuli, na 4. poziomie są dwie ----------
 SKY_TW.akw = wzWieza(
   (lv, t, an) => {
-    const { R, C, E, P, D, L, W } = WZ,
-      { g: G, gD: GD, gL: GL } = OG;
+    const { R, C, E, D, L, W } = WZ,
+      { g: G, gD: GD } = OG;
     const kropla = (x, y, s) => wodKropla(x, y, s),
       ryba = (s, dx, dy) => {
         ctx.save();
@@ -246,8 +246,8 @@ SKY_TW.akw = wzWieza(
 // ---------- Bańki mydlane: wiaderko z pianą i kółko do baniek ----------
 SKY_TW.ban = wzWieza(
   (lv, t, an) => {
-    const { R, C, E, P, D, L, W } = WZ,
-      { g: G, gD: GD, gL: GL } = OG;
+    const { R, C, E, D, L } = WZ,
+      { g: G, gD: GD } = OG;
     E(0, -1, 11, 3.8, "#1D7F7A");
     D("#2FB3A6", "M-10 -1.6L-8.4 -14L8.4 -14L10 -1.6C6 1.4 -6 1.4 -10 -1.6");
     D("#7FE0CF", "M-10 -1.6L-8.4 -14L-3.6 -14L-4.6 0.5C-7 0.2 -9 -0.6 -10 -1.6");

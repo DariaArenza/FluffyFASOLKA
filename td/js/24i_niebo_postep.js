@@ -28,9 +28,9 @@ function tdSave() {
 // Raz odkryte zostają (TDS.best – ile fal przeszedł). Wiersz = po której fali. Nową wieżę dopisz tutaj, inaczej będzie od razu.
 const TD_ODK = [
   ["kry", "pie", "grom", "des", "roz", "pod"],
-  ["alt", "wia", "gal"],
-  ["lam", "mus", "moz"],
-  ["kul", "slo", "akw"],
+  ["alt", "wia", "gal", "stu"],
+  ["lam", "mus", "moz", "kog"],
+  ["kul", "slo", "akw", "olb"],
   ["soc", "muc", "dzw"],
   ["jaj", "cew", "blw"],
   ["ban", "kre", "ste", "mag"],

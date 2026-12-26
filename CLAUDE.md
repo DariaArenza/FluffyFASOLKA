@@ -6,6 +6,7 @@ Ten plik czyta Claude na początku każdej sesji, więc jest krótki. Szczegół
 ## Zasady pracy
 - Odpowiadaj po polsku.
 - Nie zmieniaj ustalonych rzeczy (wygląd, mechaniki, przezroczystości teł) bez pytania.
+- **Przy pracy nad Little Bean Defense nigdy nie ruszaj Fasolki** (użytkowniczka, 26.12.2026): żadnych zmian poza `td/` i dokumentami LBD, także porządków, dzielenia plików i usuwania martwego kodu. Wyjątek to numer wersji (`sw.js`, `js/00_podstawy.js`) i pliki `td/` na liście `FILES`.
 - Grafika: flat-lay, ostra, bez konturu na myszce, bogate mapy z wyraźną hierarchią. Dekoracje nie mogą zasłaniać ścieżki gracza.
 - Grafika map w Little Bean Defense (`td/`): przed pracą przeczytaj `docs/zasady_grafiki_map.md` (widok 3/4, proporcje, kompozycja, szczegółowość, nakładanie, kolory) i sprawdź wynik listą na końcu tego pliku. Nowe ustalenia użytkowniczki o wyglądzie map wpisuj tam.
 - **Ustalenia o Little Bean Defense** (grafika, animacje, ozdoby, stwory, wieże, balans, dźwięk, interfejs, mapy, świat) są w kartotekach, spis: `docs/td_podniebne_krolestwo.md`. Przed zmianą przeczytaj właściwą kartotekę, a przed nową mapą wszystkie. Każde nowe ustalenie wpisz od razu **w miejsce** starego (z powodem i tym, co odrzucono), nieaktualne usuń; bez dziennika na końcu.

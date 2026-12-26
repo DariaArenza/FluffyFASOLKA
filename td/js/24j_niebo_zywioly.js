@@ -51,15 +51,18 @@ const ZY_W = {
   mus: "woda",
   akw: "woda",
   ban: "woda",
+  stu: "woda",
   roz: "ziemia",
   moz: "ziemia",
   muc: "ziemia",
   kre: "ziemia",
+  olb: "ziemia",
   kul: "lod",
   gal: "lod",
   blw: "lod",
   ste: "wiatr",
   dzw: "wiatr",
+  kog: "wiatr",
   mag: "grom",
   slo: "grom",
   cew: "grom",
@@ -208,10 +211,6 @@ function zyTick(dt) {
 
 // ---------- zapowiedź ----------
 const TD_ZYW = { open: false, wid: "kolo" }; // wid – widok: „kolo” (co bije co) albo „tabela”
-// Najmocniejsze i najsłabsze żywioły wież na żywioł stwora z
-const zyLista = (m) => TD_TORD.filter((k) => ZY_W[k] === m);
-// Wieże żywiołu m słowami: jedna albo dwie z nazwy, cztery – „wieże wody”
-const zyWieze = (m) => (zyLista(m).length > 2 ? ["wieże " + ZY[m].d] : zyLista(m).map((k) => TD_TOWERS[k].n));
 const zyLaczZ = (a) => (a.length > 1 ? a.slice(0, -1).join(", ") + " i " + a[a.length - 1] : a[0]);
 // woła updateTD: nowa przerwa → napis, za pierwszym razem okienko
 function zyZapowiedz(dt) {

@@ -122,7 +122,7 @@ Object.assign(TD_MOCE, {
   },
 });
 Object.assign(TD_OBIE, { kln: 1, klr: 1, klz: 1, bom: 1, tru: 1, trn: 1, nor: 1, stop: 1 });
-const TD_ZIE = ["roz", "moz", "muc", "kre"]; // wieże ziemi
+const TD_ZIE = ["roz", "moz", "muc", "kre", "olb"]; // wieże ziemi (olb – 24pb)
 const KLEB_R = 13, // jak blisko stwór musi wejść na kłębek
   KLEB_PRZ = 0.35, // co ile s kłębek przybywa w przerwie
   MOZ_LOT = 0.9, // ile s leci bomba

@@ -101,7 +101,7 @@ function tdFoeStats(L, t, n) {
 // Obrażenia jednego trafienia wieży k (poziom lv) w stwora t, po odjęciu pancerza; bez altany, wiatraczka i mgły; m – mnożnik żywiołu
 function tdDataHit(k, lv, t, rk, m) {
   const w = TD_TOWERS[k];
-  return tdArmDmg(t, (m || 1) * tdLvV(k, "dmg", lv, rk) * (k === "kry" && TD_EN[t].boss ? TD_KRY_BOSS : 1), !!(w.pierce && w.pierce[lv]));
+  return tdArmDmg(t, (m || 1) * tdLvV(k, "dmg", lv, rk) * (k === "kry" && TD_EN[t].boss ? TD_KRY_BOSS : 1) * (w.pan && TD_EN[t].armor ? w.pan[lv] : 1), !!(w.pierce && w.pierce[lv]));
 }
 const tdNum1 = (x) => String(Math.round(10 * x) / 10).replace(".", ",");
 function tdFoeTags(t) {
@@ -483,7 +483,7 @@ function tdDataTower(x, y, w, k) {
     t = TD_TOWERS[k],
     from = t.mut
       ? tdMixFrom(k).map(
-          (q) => ({ pie: "Wieża ognia", des: "Wieża wody", roz: "Wieża ziemi", kul: "Kula / Lodziarnia / Bałwan", ste: "Sterowiec / Dzwonki", mag: "Magnes / Słoik / Cewki" })[q] || TD_TOWERS[q].n,
+          (q) => (TD_MIX4[k] && LAC_ZN[ZY_W[q]]) || ({ pie: "Wieża ognia", des: "Wieża wody", roz: "Wieża ziemi", kul: "Kula / Lodziarnia / Bałwan", ste: "Sterowiec / Dzwonki / Kogucik", mag: "Magnes / Słoik / Cewki" })[q] || TD_TOWERS[q].n,
         )
       : null,
     sum = t.cost + t.up.reduce((a, u) => a + u[0], 0),

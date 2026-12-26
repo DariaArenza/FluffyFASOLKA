@@ -283,10 +283,13 @@ function tdInfoPanel(m, opt) {
   // tytuł, plakietka pokonanych, znaczek rozwijania
   const hasKills = tower && info.kills !== undefined,
     killTxt = hasKills ? "" + info.kills : "";
-  const title = tdFitLine(info.t, cw - (tower ? 22 : 0), 13, 10, 800);
+  const zyT = tower ? zyW(info.k) : [], // znaczki żywiołu obok nazwy; połączona może mieć dwa
+    title = tdFitLine(info.t, cw - (tower ? 22 : 0) - 18 * zyT.length, 13, 10, 800);
   ctx.textAlign = "left";
   ctx.fillStyle = TDUI.title;
   ctx.fillText(title, x0, ty);
+  const zyX = x0 + ctx.measureText(title).width + 13;
+  zyT.forEach((z, i) => zyZnak(z, zyX + 18 * i, ty - 4.5, 5));
   if (tower) {
     // poziom: fioletowa plakietka i kropki (złote – zdobyte), po prawej pokonane stwory
     const n = Math.min(3, info.lv) + 1 + (info.rk || 0),

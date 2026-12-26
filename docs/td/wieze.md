@@ -1,6 +1,6 @@
 # Little Bean Defense – wieże, ulepszenia, karty i obłok
 
-Stan na lbd-0.9.131. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Liczby każdej wieży są w `td/js/24c_niebo_wieze.js`, `24k_niebo_ogien.js`, `24l_niebo_woda.js`, `24m_niebo_ziemia.js`, `24n_niebo_lod.js`, `24o_niebo_powietrze.js`, `24p_niebo_grom.js`, `24e_niebo_laczenie.js`, `24q_niebo_laczenie2.js` i `24r_niebo_laczenie3.js`; tutaj zasady, wygląd i decyzje.
+Stan na lbd-0.9.133. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Liczby każdej wieży są w `td/js/24c_niebo_wieze.js`, `24k_niebo_ogien.js`, `24l_niebo_woda.js`, `24m_niebo_ziemia.js`, `24n_niebo_lod.js`, `24o_niebo_powietrze.js`, `24p_niebo_grom.js`, `24pb_niebo_bijace.js`, `24e_niebo_laczenie.js`, `24q_niebo_laczenie2.js`, `24r_niebo_laczenie3.js` i `24s_niebo_laczenie4.js`; tutaj zasady, wygląd i decyzje.
 
 ## Wieże do budowania (pozostałe wieże: niżej, każdy żywioł osobno)
 | Wieża | Rola | Wygląd (zaakceptowany) | Poziom 4: jedna z dwóch dróg |
@@ -20,9 +20,19 @@ Stan na lbd-0.9.131. **Opis stanu, nie historia:** zmianę wpisz w miejsce stare
 
 ## Role wież: bije / spowalnia / wspiera (26.12.2026)
 Prośba użytkowniczki: „za mało wież bijących, za dużo wspierających, mało która robi porządne obrażenia”. Bijących było dość (16 z 25), ale biły słabiej niż spowalniające: Lodziarnia zabierała tłumowi prawie trzy razy więcej niż Piecyk.
-- **Bije (17):** Kryształowa, Gromu, Piecyk, Soczewka, Lampiony, Smocze jajo, Muszla, Akwarium, Różana, Moździerz, Muchomor, Sterowiec, Dzwonki, Bałwanek, Słoik, Cewki i **Podmuch** (przedtem wspierał). **Spowalnia (6):** Wiatraczek, Śnieżna kula, Lodziarnia, Magnes, Kret, Bańki. **Wspiera (2):** Altana, Deszczowa.
+- **Bije (20):** Kryształowa, Gromu, Piecyk, Soczewka, Lampiony, Smocze jajo, Muszla, Akwarium, Różana, Moździerz, Muchomor, Sterowiec, Dzwonki, Bałwanek, Słoik, Cewki, Studnia, Kogucik, Olbrzym i **Podmuch** (przedtem wspierał). **Spowalnia (6):** Wiatraczek, Śnieżna kula, Lodziarnia, Magnes, Kret, Bańki. **Wspiera (2):** Altana, Deszczowa.
 - Wzmocnione za zgodą użytkowniczki (lbd-0.9.131): Podmuch ×2 i rani wszystkich w kręgu 42 od celu (cofa dalej tylko cel), Piecyk i jego ogień +50%, Bałwanek +40%, Gromu +30%, Lampiony i ich ogień +30%, Różana +25%, Soczewka ma cztery promienie od 1. poziomu, „bo to słońce” (użytkowniczka; główny bez zmian i trzy boczne po 20%, Pryzmat: po 40%; odrzucone: główny +20% i boczne po 30%, bo wtedy same soczewki wygrywały 80–100% gier), Kryształowa +15%, Słoik ładuje się o ok. 20% szybciej, Wiatraczek rani od 1. poziomu (3 / 5 / 8 na sekundę). Stwory dostały za to 12% zdrowia. Pomiary: `balans.md`.
-- **Wież nie usuwamy ani nie osłabiamy, raczej dodajemy** (użytkowniczka, 26.12.2026). W menu są 3 wolne miejsca; pomysł na 1–2 nowe, wyraźnie bijące wieże najpierw pokazać na szkicach.
+- **Wież nie usuwamy ani nie osłabiamy, raczej dodajemy** (użytkowniczka, 26.12.2026). Menu budowy i Poradnik (3 rzędy po 9) są pełne: następna wieża wymaga nowego układu.
+- **Trzy nowe wieże tylko do bicia (24pb, w grze od lbd-0.9.133)**, wybór i zgoda użytkowniczki 26.12.2026. Bez spowalniania i wspierania, każda bije inaczej. Odrzucone: Ośmiornica, Kaczuszka w wannie, Bumerang, Papierowe samoloty, Kaktus, Słonecznik.
+
+| Wieża | Co robi | Wygląd | Poziom 4 | Moce 2 / 3 / 5 / 6 / 7 |
+|---|---|---|---|---|
+| Studnia `stu` (woda, 90) | chlusta w stwora najbliżej bazy, a reszta wody leci na następnego (do 8) | kamienna studnia, terakotowy daszek, przechylone wiadro | Dwa wiadra / Wielkie wiadro | Rozchlapanie / Do dna / Dobicie / Łamacz osłon / obie drogi |
+| Kogucik na dachu `kog` (powietrze, 95) | strzała przez pancerz, pancernego rani ×2 i celuje w niego najpierw; najlepszy na bossy | biała wieżyczka, morski daszek, miedziany kogucik ze strzałą obraca się do celu | Dwie strzały / Diamentowy grot (pancernego ×3) | Zdarcie osłon / Na wylot / Dobicie / Pogromca bossów / obie drogi |
+| Kamienny olbrzym `olb` (ziemia, 100) | pięść spada na najsilniejszego blisko, obok połowa; najkrótszy zasięg | głazy, mech i kwiatek na głowie, podniesiona pięść | Dwie pięści / Pięść jak góra | Mocny cios / Trzęsienie / Wybuch / Łamacz osłon / obie drogi |
+
+- **Cztery łączenia pod obrażenia (24s)**, użytkowniczka, 26.12.2026: „Więcej można dodać łączenia wież typowo pod DMG”, „narysuj wszystkie cztery łączenia”. Dowolna wieża żywiołu z dowolną: ogień + ziemia = **Wulkan** `wul` (lawa w największą grupę), ogień + grom = **Fajerwerki** `faj` (rakieta w najsilniejszego, iskry 40% obok), woda + powietrze = **Wodna armata** `arm` (linia przez pół mapy, przez pancerz), ziemia + grom = **Meteoryt** `met` (rzadko, cała mapa). Nowe trzy wieże pasują też do dawnych łączeń swojego żywiołu.
+- Szkice przyjęte: `docs/narzedzia/lbd_szkice_bijace.js`, `lbd_szkice_bijace2.js`. Liczby w grze są inne niż na szkicach: Studnia bije o ok. 30% mocniej (sama woda przegrywała), a łączenia o ok. 15% słabiej (żeby początkującym nie było za łatwo). Pomiary: `balans.md`.
 - Znaczek roli (`ROLE`, `rolaW` 24j; `rolaIko`, `rolaPlak` 28za): w menu budowy kółko po prawej stronie wieży, na karcie i w Poradniku plakietka z podpisem, a wyjaśnienie w „Jak grać” → „Cel gry”. Pomarańczowy miecz, niebieski ślimak, zielone serce. Odrzucone: ukośny miecz na czerwonym tle, bo wyglądał jak znak zakazu.
 
 ## Poziomy
@@ -49,8 +59,8 @@ Prośba użytkowniczki: „za mało wież bijących, za dużo wspierających, ma
 |---|---|---|---|
 | Śnieżna kula / Lodziarnia / Bałwanek + Podmuch | Śnieżna lawina `law` | śnieżka toczy się drogą naprzeciw stworom, po każdym trafionym rośnie i bije mocniej (do 8 razy) | toczy się dalej, szybciej rośnie |
 | Śnieżna kula / Lodziarnia / Bałwanek + Altana | Zimowa altana `zim` | wieże obok strzelają szybciej, a ich trafienia bolą o 5–10% bardziej i spowalniają; lekko rani cały krąg | dużo mocniejszy szron |
-| Sterowiec / Dzwonki + Kryształowa | Gwiezdny balon `bal` | leci za najsilniejszym stworem po całej mapie i strzela kryształem; bossy ×1,4 | przebija pancerz |
-| Sterowiec / Dzwonki + Altana | Grająca karuzela `krz` | przyspiesza wieże obok, za każdego stwora w kręgu mocniej (do 10, boss za trzy, razem do 50%); muzyka lekko rani cały krąg | tłum rozpędza ją mocniej |
+| Sterowiec / Dzwonki / Kogucik + Kryształowa | Gwiezdny balon `bal` | leci za najsilniejszym stworem po całej mapie i strzela kryształem; bossy ×1,4 | przebija pancerz |
+| Sterowiec / Dzwonki / Kogucik + Altana | Grająca karuzela `krz` | przyspiesza wieże obok, za każdego stwora w kręgu mocniej (do 10, boss za trzy, razem do 50%); muzyka lekko rani cały krąg | tłum rozpędza ją mocniej |
 | Magnes / Słoik / Cewki + Kryształowa | Kula plazmowa `plz` | trzyma 2–4 stwory na nitkach prądu; przez 4 s siła rośnie do ×2,5–3; omija pancerz | jedna nitka więcej |
 | Magnes / Słoik / Cewki + Podmuch | Burzowy latawiec `ltw` | ściąga stwory do tyłu w jedną gromadę i uderza w nią piorunem; ciężkie o połowę słabiej, bossa spowalnia | większa gromada, dalej |
 
@@ -138,7 +148,7 @@ Powód: testerzy – gra „za prosta”, wieże biją tym samym. Pięć żywio�
 - Fala ma różne żywioły, więc liczy się **średnia** (`zySklad` – jaką część zdrowia ma każdy żywioł, `zyOcena`): od ×1,12 zielona strzałka przy budowie, do ×0,92 różowa (`ZYS.warto`).
 - Gracz widzi: baner od 4. fali („Fala 8: głównie stwory powietrza i ziemi. Najmocniej biją: …”), znaczki do trzech głównych żywiołów przy liczniku fali, znaczek w zapowiedzi fali (na stworach idących drogą znaczków nie ma: użytkowniczka, 26.12.2026, „wystarczy w rogu”, „za dużo wtedy na torze elementów”), strzałkę przy mocnym i słabym ciosie, zielone i różowe strzałki w menu budowy, pasek na karcie wieży, pierścień w kolorze żywiołu pod wieżą, okienko „Żywioły” (pierwszy raz samo, potem przyciskiem „Żywioły” w zapowiedzi fali albo „Więcej” na banerze). Każdy żywioł ma własny **kształt**, nie tylko kolor.
 
-## Wieże ognia (24j, 24k, rysunki 28za, 28zb)
+## Wieże ognia (24j, 24k, rysunki 28zj, 28zb)
 „Wykorzystajmy wszystkie, ale niech każda robi coś innego” (użytkowniczka, 25.12.2026). Szkice: `docs/narzedzia/lbd_szkice_ognia.js`.
 
 | Wieża | Rola | Wygląd | Poziom 4: drogi |
@@ -238,7 +248,7 @@ Oprócz Wieży gromu.
 | Cewki | Naelektryzowanie (+10% od wszystkich) | Kopnięcie (pierwsze wejście pod łuk: 0,5 s) | Wybuch | Łamacz osłon | obie drogi naraz |
 
 ## Menu budowy: pierścienie żywiołów (27 `TD_KOLA`, rysunek `zyMenu` w 28za)
-- Prośba użytkowniczki: półprzezroczyste pierścienie w kolorach żywiołów. Wewnętrzny (promień 50): ogień. Środkowy (101): lód, powietrze i Altana bez żywiołu (9 miejsc). Zewnętrzny (152): woda, grom, ziemia (12 miejsc). Razem 25 wież.
-- Mieści się na telefonie (667×375 i 844×390); karta wieży stoi obok pierścieni. Większego pierścienia nie będzie, bo zajmuje całą wysokość ekranu. Wolne są najwyżej 3 miejsca (1 w środkowym, 2 w zewnętrznym); przy większej liczbie wież trzeba innego układu.
+- Prośba użytkowniczki: półprzezroczyste pierścienie w kolorach żywiołów. Wewnętrzny (promień 50): ogień. Środkowy (101): lód, powietrze i Altana bez żywiołu (10 miejsc). Zewnętrzny (152): woda, grom, ziemia (14 miejsc). Razem 28 wież.
+- Mieści się na telefonie (667×375 i 844×390); karta wieży stoi obok pierścieni. Większego pierścienia nie będzie, bo zajmuje całą wysokość ekranu. Środkowy i zewnętrzny są pełne, wolne jest tylko jedno miejsce przy ogniu; na kolejne wieże trzeba innego układu.
 - W pierwszej grze wieże dochodzą po kolei (`interfejs.md`); nową wieżę dopisz do `TD_ODK` (24i).
-- Po cztery wieże na każdy z sześciu żywiołów: **plan ukończony** (lbd-0.9.107).
+- Ogień, lód i grom mają po cztery wieże, a woda, powietrze i ziemia po pięć (Studnia, Kogucik i Olbrzym, od lbd-0.9.133).

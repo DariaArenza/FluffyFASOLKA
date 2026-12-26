@@ -137,8 +137,8 @@ SKY_TW.moz = wzFilar(
 // ---------- Muchomor ----------
 SKY_TW.muc = wzWieza(
   (lv, t, an) => {
-    const { R, C, E, P, D, L, W } = WZ,
-      { g: G, gD: GD, gL: GL } = OG;
+    const { R, C, E, D, W } = WZ,
+      { g: G, gD: GD } = OG;
     E(0, -0.8, 12, 4, "#3F7F45");
     E(-1, -1.8, 10.8, 3.2, "#7CC46A");
     D("#D9C39C", "M-5 -2C-3.6 -9 -4.6 -15 -4 -20L4.4 -20C4.6 -14 4 -8 6 -2C3 0.4 -2.4 0.4 -5 -2");
@@ -195,8 +195,8 @@ SKY_TW.muc = wzWieza(
 // ---------- Kret w kopcu, z kaskiem i latarką ----------
 SKY_TW.kre = wzWieza(
   (lv, t, an) => {
-    const { R, C, E, P, D, L, W } = WZ,
-      { g: G, gD: GD, gL: GL } = OG;
+    const { C, E, P, D, W } = WZ,
+      { g: G } = OG;
     D("#6B4430", "M-16 1C-14 -8 -8 -13 0 -13C8 -13 14 -8 16 1C8 4 -8 4 -16 1");
     D("#96633F", "M-16 1C-14 -8 -8 -13 0 -13C3 -13 5 -12.4 5.6 -12C4 -6 5 0 6 3C-3 3.6 -11 3 -16 1");
     D("#BE8757", "M-14.4 -3C-12 -9 -7 -12.6 -1.6 -13C-6 -9.4 -8.6 -5 -9.6 -0.4Z");

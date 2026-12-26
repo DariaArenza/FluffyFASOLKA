@@ -72,7 +72,7 @@ function miodObraz() {
   for (const R of trasy) {
     // plastry i połysk
     for (let d = 0.75 * R.len + 16; d < R.len - 20; d += 34) {
-      const [x, y, a] = trasaPkt(R, d);
+      const [x, y] = trasaPkt(R, d);
       ctx.strokeStyle = "#FFD66B";
       ctx.lineWidth = 1.7;
       ctx.beginPath();
