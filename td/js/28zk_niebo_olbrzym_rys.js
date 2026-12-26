@@ -136,56 +136,86 @@ const golCzapa = () =>
     "M-12 -36L-12 -44L4 -44C4 -40 -2 -39 -6 -38.4Z",
   );
 const golBark = () => golMech("M-14.6 -20L-13 -25L-8 -26.4C-7 -24.4 -8.6 -23.4 -9.4 -21.6C-10.4 -19 -13 -17.6 -14.6 -20Z", "M-16 -20L-14 -28L-6 -28C-9 -25 -12 -23 -16 -20Z");
-SKY_TW.olb = wzWieza(
-  (lv, t, an, w) => {
-    const P = GOLP,
-      { E, D, L } = WZ,
-      G = OG.g,
-      GD = OG.gD,
-      wl = w && w.lv === 4,
-      dwie = lv >= 3 && !wl;
-    const m = lv >= 3 ? (dwie ? 0.8 : 1.36) : 0.9 + 0.05 * lv,
-      jest = an > 0.3 ? 0 : 1 - an / 0.3, // po rzucie ręce są puste, potem wraca nowy głaz
-      bok = dwie ? 14 : 9.4 * m + 1.6,
-      dy = -9 * an - 0.5 * Math.sin(1.4 * t);
-    E(0, 0.8, 19, 5.2, "#3F8A4C");
-    E(-0.8, -0.3, 17.6, 4.3, "#7CC565");
-    golGlaz(P, "a", -7, -3.6, 6, 5);
-    golGlaz(P, "c", 7, -3.6, 6, 5);
-    golGlaz(P, "b", 0, -17, 14.4, 11, 0, { pek: "M-9 -1L-6 1.6L-7.4 5M-6 1.6L-3 2.4M8 -1L6 2L7.4 5" });
-    golBark();
-    if (lv >= 2) (bjKwiat(-13, 2.2, 0.95), bjKwiat(12.4, 2.6, 0.95, "#FFE9F0"));
-    // głowa: ciężka brew rzuca cień na wykutą szczelinę z oczami
-    golGlaz(P, "c", -0.6, -31, 10.4, 9, 0, { gl: 1 });
-    D(P.dd, "M-8.4 -33.6L6 -33.6L5.4 -27.6L-7.6 -27.6Z");
-    for (const x of [-4.8, 2.6]) {
-      bjR(x - 1.9, -32.4, 3.8, 4, 1.3, "#FFC93C");
-      bjR(x - 1.4, -32, 1.5, 1.6, 0.7, "#FFFFFF");
-    }
-    D(P.t, "M-9.8 -35.8L-1 -34.6L7.6 -36.4L7.2 -33.4L-0.8 -32L-9.2 -32.8Z");
-    D(P.m, "M-9.2 -32.8L-9.5 -34.2L-1 -33.2L7.4 -34.9L7.2 -33.4L-0.8 -32Z");
-    L(P.dd, 1.1, "M-4.4 -25.4Q-1 -23.6 2.4 -25.4");
-    golCzapa();
-    bjKwiat(-4.6, -41, 1.15);
-    if (lv >= 1) bjKwiat(4.4, -41, 1, "#FFFFFF");
-    if (lv >= 2) {
-      // złota opaska z klejnotem na czole
-      const d = "M-9.6 -36.2L-1 -35L7.8 -36.8";
-      L(GD, 2.8, d);
-      L(G, 1.6, d);
-      bjO(-1, -35.2, 0, 0.9, () => (D("#1F9A8A", "M0 -3.4L3 0L0 3.4L-3 0Z"), D("#9AF0DE", "M0 -3.4L0 3.4L-3 0Z")));
-    }
-    // ręce: barki, głaz przed brzuchem (czwarty poziom: dwa mniejsze albo jeden wielki), dłonie na głazie
-    for (const s of [-1, 1]) golGlaz(P, "b", 15.4 * s, -20.4 + 0.3 * dy, 4.8, 6, 0.15 * s);
-    if (jest > 0) for (const x of dwie ? [-9.4, 9.4] : [0]) bjO(x, -11.6 + dy, 0, m * jest, golRzut);
-    for (const s of [-1, 1]) {
-      bjO(bok * s, -10 + dy, 0, 1, () => {
-        golGlaz(P, "c", 1.6 * s, 0, 4.6, 5.2);
-        if (lv >= 1) (bjR(1.6 * s - 4.4, -5.6, 8.8, 2.6, 1, GD), bjR(1.6 * s - 4.4, -5.6, 5.6, 2.6, 1, G));
-        for (const y of [-1.8, 1.4, 4.4]) golGlaz(P, "a", -2.6 * s, y, 2.5, 1.7, 0, { gl: 1 });
-      });
-    }
-  },
-  -20,
-  (x, y) => golGlaz(GOLP, "a", x, y, 2.6, 2.4, 0, { gl: 1 }),
-);
+// Złoto ma ścianki jak kamień pod nim: jasny brzeg u góry, przód, ciemny bok i cień pod spodem
+const GOLZ = { l: "#FFEFB5", g: "#F6C846", d: "#CF9426", c: "#9C6A1E" };
+const golKlejnot = (x, y, s) =>
+  bjO(x, y, 0, s, () => {
+    WZ.D(GOLZ.d, "M0 -4.6L4 0L0 4.6L-4 0Z");
+    WZ.D(GOLZ.l, "M0 -4.6L0 -3.2L-2.8 0L-4 0Z");
+    WZ.D("#1F9A8A", "M0 -3.2L2.8 0L0 3.2L-2.8 0Z");
+    WZ.D("#5FD6C2", "M0 -3.2L0 3.2L-2.8 0Z");
+    WZ.D("#D5FFF5", "M0 -3.2L0 -0.4L-2.8 0Z");
+  });
+// bransoleta na nadgarstku, kl – z klejnotem
+const golBransoleta = (x, y, kl) =>
+  bjO(x, y, 0, 1, () => {
+    WZ.D("rgba(75,87,95,.45)", "M-4.6 1.4L2.6 2.8L4.8 1.2L4.6 2.6L2.6 4.2L-4.6 2.8Z");
+    WZ.D(GOLZ.g, "M-5 -1.8L2.6 -0.6L2.6 3L-4.8 1.8Z");
+    WZ.D(GOLZ.d, "M2.6 -0.6L5.2 -2.2L5 1.2L2.6 3Z");
+    WZ.D(GOLZ.l, "M-5 -1.8L-2.4 -3.2L4 -3.2L5.2 -2.2L2.6 -0.6Z");
+    if (kl) golKlejnot(-1.2, 0.7, 0.55);
+  });
+// 4. poziom: pełna złota obręcz na trawie, po której krążą kamyki
+const golObrecz = (t, przod) => {
+  const [a, b] = przod ? [0, Math.PI] : [Math.PI, 2 * Math.PI];
+  for (const [c, w, y] of [
+    [GOLZ.c, 2.6, 1.7],
+    [GOLZ.g, 2.4, 0.8],
+    [GOLZ.l, 0.8, 0.2],
+  ])
+    ogL(c, w, () => ctx.ellipse(0, y, 20.6, 5.9, 0, a, b));
+  for (let i = 0; i < 3; i++) {
+    const k = 0.9 * t + i * 2.094 + 0.5;
+    if (Math.sin(k) >= 0 === przod) golGlaz(GOLK, "a", 20.6 * Math.cos(k), -1 + 5.9 * Math.sin(k), 2.8, 2.6, 0, { gl: 1 });
+  }
+};
+SKY_TW.olb = wzWieza((lv, t, an, w) => {
+  const P = GOLP,
+    { E, D, L } = WZ,
+    wl = w && w.lv === 4,
+    dwie = lv >= 3 && !wl;
+  const m = lv >= 3 ? (dwie ? 0.8 : 1.36) : 0.9 + 0.05 * lv,
+    jest = an > 0.3 ? 0 : 1 - an / 0.3, // po rzucie ręce są puste, potem wraca nowy głaz
+    bok = dwie ? 14 : 9.4 * m + 1.6,
+    dy = -9 * an - 0.5 * Math.sin(1.4 * t);
+  if (lv >= 3) golObrecz(t, false);
+  E(0, 0.8, 19, 5.2, "#3F8A4C");
+  E(-0.8, -0.3, 17.6, 4.3, "#7CC565");
+  golGlaz(P, "a", -7, -3.6, 6, 5);
+  golGlaz(P, "c", 7, -3.6, 6, 5);
+  golGlaz(P, "b", 0, -17, 14.4, 11, 0, { pek: "M-9 -1L-6 1.6L-7.4 5M-6 1.6L-3 2.4M8 -1L6 2L7.4 5" });
+  golBark();
+  if (lv >= 2) (bjKwiat(-13, 2.2, 0.95), bjKwiat(12.4, 2.6, 0.95, "#FFE9F0"));
+  // głowa: ciężka brew rzuca cień na wykutą szczelinę z oczami
+  golGlaz(P, "c", -0.6, -31, 10.4, 9, 0, { gl: 1 });
+  D(P.dd, "M-8.4 -33.6L6 -33.6L5.4 -27.6L-7.6 -27.6Z");
+  for (const x of [-4.8, 2.6]) {
+    bjR(x - 1.9, -32.4, 3.8, 4, 1.3, "#FFC93C");
+    bjR(x - 1.4, -32, 1.5, 1.6, 0.7, "#FFFFFF");
+  }
+  D(P.t, "M-9.8 -35.8L-1 -34.6L7.6 -36.4L7.2 -33.4L-0.8 -32L-9.2 -32.8Z");
+  D(P.m, "M-9.2 -32.8L-9.5 -34.2L-1 -33.2L7.4 -34.9L7.2 -33.4L-0.8 -32Z");
+  L(P.dd, 1.1, "M-4.4 -25.4Q-1 -23.6 2.4 -25.4");
+  golCzapa();
+  bjKwiat(-4.6, -41, 1.15);
+  if (lv >= 1) bjKwiat(4.4, -41, 1, "#FFFFFF");
+  if (lv >= 2) {
+    // złota opaska z klejnotem na czole
+    D("rgba(75,87,95,.4)", "M-10 -36L4.6 -33.8L8.8 -36L8.6 -34.6L4.6 -32.6L-9.8 -34.8Z");
+    D(GOLZ.g, "M-10.2 -39.2L4.6 -37L4.6 -33.4L-10 -35.6Z");
+    D(GOLZ.d, "M4.6 -37L9 -39.4L9 -35.8L4.6 -33.4Z");
+    D(GOLZ.l, "M-10.2 -39.2L4.6 -37L9 -39.4L9 -38.6L4.6 -36.1L-10.2 -38.3Z");
+    golKlejnot(-2.6, -36.4, 0.95);
+  }
+  // ręce: barki, głaz przed brzuchem (czwarty poziom: dwa mniejsze albo jeden wielki), dłonie na głazie
+  for (const s of [-1, 1]) golGlaz(P, "b", 15.4 * s, -20.4 + 0.3 * dy, 4.8, 6, 0.15 * s);
+  if (jest > 0) for (const x of dwie ? [-9.4, 9.4] : [0]) bjO(x, -11.6 + dy, 0, m * jest, golRzut);
+  for (const s of [-1, 1]) {
+    bjO(bok * s, -10 + dy, 0, 1, () => {
+      golGlaz(P, "c", 1.6 * s, 0, 4.6, 5.2);
+      if (lv >= 1) golBransoleta(1.6 * s, -4.4, lv >= 2);
+      for (const y of [-0.6, 2.2, 4.8]) golGlaz(P, "a", -2.6 * s, y, 2.5, 1.7, 0, { gl: 1 });
+    });
+  }
+  if (lv >= 3) golObrecz(t, true);
+}, 0);
