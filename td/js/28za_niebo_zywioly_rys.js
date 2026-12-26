@@ -138,6 +138,8 @@ function zyPierscien(w) {
 
 // ---------- menu budowy ----------
 // Pod przyciskami: półprzezroczyste pierścienie (układ: tdKola, 27), w każdym pola w kolorach żywiołów
+// Barwy pól: lód jaśniejszy, a woda granatowa, żeby lód, powietrze i woda się nie myliły
+const ZY_POLE = { ogien: "#EE5570", woda: "#2546A8", ziemia: "#94623C", lod: "#7FD6F2", wiatr: "#2FA886", grom: "#F0B92E" };
 function zyMenu(f, m) {
   const K = m.kolo;
   if (!K) return;
@@ -164,14 +166,21 @@ function zyMenu(f, m) {
   for (const { r, pola } of K.kola)
     for (const { z, a, b } of pola) {
       const caly = pola.length === 1,
-        q = caly ? 0 : 1.3 / r; // przerwa między polami
+        q = caly ? 0 : 2 / r, // przerwa między polami
+        r1 = r + TD_KOLA_G - 0.6,
+        r2 = r - TD_KOLA_G + 0.6;
       ctx.beginPath();
-      ctx.arc(x, y, r + TD_KOLA_G, a + q, b - q);
-      ctx.arc(x, y, r - TD_KOLA_G, b - q, a + q, true);
-      ctx.closePath();
-      ctx.globalAlpha = z ? 0.5 : 0.42;
-      ctx.fillStyle = z ? ZY[z].c : "#FFFFFF";
+      ctx.arc(x, y, r1, a + q, b - q);
+      if (caly) ctx.moveTo(x + r2 * Math.cos(b), y + r2 * Math.sin(b)); // pełny pierścień bez szwu
+      ctx.arc(x, y, r2, b - q, a + q, true);
+      if (!caly) ctx.closePath();
+      ctx.globalAlpha = z ? 0.74 : 0.6;
+      ctx.fillStyle = z ? ZY_POLE[z] : "#FFFFFF";
       ctx.fill();
+      ctx.globalAlpha = 0.85; // biała krawędź rozdziela żywioły
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
     }
   ctx.globalAlpha = 1;
 }

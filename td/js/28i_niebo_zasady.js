@@ -25,7 +25,7 @@ const TD_TSHORT = {
   ban: "Unosi stwora w bańce. Bańka pęka i rani obok.",
   stu: "Chlusta w jednego stwora, a reszta wody leci na następnego.",
   kog: "Strzała przebija pancerz i rani pancernego dwa razy mocniej.",
-  olb: "Pięść spada na najsilniejszego blisko wieży i rani obok.",
+  olb: "Zrzuca głaz na najsilniejszego blisko wieży i rani obok.",
   roz: "Rozkłada na drodze kolczaste kłębki.",
   moz: "Bomba w największą grupę, daleko. Nie sięga blisko.",
   muc: "Trucizna zabiera procent zdrowia. Dobra na olbrzymy.",

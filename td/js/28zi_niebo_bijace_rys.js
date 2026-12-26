@@ -1,4 +1,4 @@
-// 28zi_niebo_bijace_rys.js — Little Bean Defense: rysunki wież bijących stu, kog, olb (24pb) i łączeń wul, faj, arm, met (24s), ich pociski „cio” i ślady uderzeń.
+// 28zi_niebo_bijace_rys.js — Little Bean Defense: rysunki wież bijących stu, kog (24pb; olb – 28zk) i łączeń wul, faj, arm, met (24s), ich pociski „cio” i ślady uderzeń.
 // Szkice przyjęte 26.12.2026: docs/narzedzia/lbd_szkice_bijace.js i lbd_szkice_bijace2.js. Pędzle WZ i wzWieza – 28zc, płyta i błysk – 28zf, 28zh.
 const { R: bjR, C: bjC, E: bjE, D: bjD, L: bjL, W: bjW } = WZ;
 function bjO(x, y, a, s, f) {
@@ -15,11 +15,6 @@ const bjGlaz = (x, y, a, b, r = 0) =>
     bjD("#A38B76", `M${-a} ${b * 0.3}L${-a * 0.8} ${-b * 0.6}L${-a * 0.2} ${-b}L${a * 0.6} ${-b * 0.85}L${a * 0.5} ${b * 0.1}L${-a * 0.1} ${b * 0.7}L${-a * 0.7} ${b * 0.7}Z`);
     bjD("#CDB9A2", `M${-a * 0.9} ${b * 0.05}L${-a * 0.8} ${-b * 0.6}L${-a * 0.2} ${-b}L${a * 0.6} ${-b * 0.85}L${a * 0.1} ${-b * 0.5}L${-a * 0.5} ${-b * 0.25}Z`);
   });
-const bjPiesc = () => {
-  bjGlaz(0, 0, 9.6, 8.4);
-  for (const x of [-6, -1.6, 2.8, 7]) bjGlaz(x, 6.6, 2.9, 3.6);
-  bjGlaz(-9, 1.8, 3, 4, 0.4);
-};
 const bjBlysk = (x, y, s, c = "#FFC928") =>
   bjD(c, `M${x + 1.5 * s} ${y - 6 * s}L${x - 3 * s} ${y + 0.8 * s}L${x - 0.4 * s} ${y + 0.8 * s}L${x - 1.6 * s} ${y + 6 * s}L${x + 3 * s} ${y - 1.4 * s}L${x + 0.3 * s} ${y - 1.4 * s}Z`);
 const bjKwiat = (x, y, s, c = "#FF9DBE") =>
@@ -163,57 +158,6 @@ SKY_TW.kog = wzWieza(
   },
   -22,
   (x, y) => lacGwiazda(x, y, 2.6, "#FFFFFF"),
-);
-// ---------- Kamienny olbrzym: przy ciosie podniesiona pięść opada ----------
-SKY_TW.olb = wzWieza(
-  (lv, t, an, w) => {
-    ctx.scale(0.95, 0.95);
-    const { R, C, E, D, L } = WZ,
-      O = bjO,
-      { g: G } = OG;
-    const wl = w && w.lv === 4,
-      reka = (s, m) =>
-        bjO(11 * s, -23, 0, 1, () => {
-          ctx.scale(s, 1);
-          ctx.rotate(1.5 * an + 0.03 * Math.sin(1.4 * t));
-          bjGlaz(4.4, -4, 4.6, 7.4, 0.5);
-          O(9.6 + 1.4 * ((m || 0.86) - 0.86), -14.6 - 4 * ((m || 0.86) - 0.86), 0.25, m || 0.86, bjPiesc);
-        });
-    E(0, 0.4, 17, 5, "#4E9147");
-    E(-1, -0.6, 15.4, 4, "#86CB6C");
-    bjGlaz(-6.4, -4, 5.6, 5.4, 0.1);
-    bjGlaz(6.4, -4, 5.6, 5.4, -0.1);
-    bjGlaz(-16.4, -10.6, 5.2, 8);
-    bjGlaz(-16.8, -2.6, 5.4, 4.6, 0.2); // nogi, lewa ręka
-    bjGlaz(0, -17.6, 14, 11.4); // tułów
-    reka(1, wl && 1.4);
-    bjGlaz(-0.4, -33, 9.4, 8.4);
-    D("#4E9147", "M-9.6 -35C-10 -42.4 -4 -44.4 0 -43.6C5 -44.6 9.6 -41 8.8 -35.6C7 -33.6 5.6 -36.6 3.6 -36C1.6 -33.4 -0.4 -36.6 -2.6 -36C-4.6 -33 -7 -35.8 -9.6 -35");
-    D("#86CB6C", "M-9.4 -36C-9.6 -42 -4 -44 0 -43.2C2 -43.6 4 -43.2 5 -42.4C1 -41.6 0 -38.6 -2.8 -37.8C-5 -36.4 -7.4 -37.4 -9.4 -36");
-    for (const x of [-4, 3.4]) {
-      E(x, -31.4, 2.3, 2.5, "#4A382C");
-      E(x, -31.4, 1.6, 1.8, "#FFD65C");
-      C(x - 0.4, -32, 0.6, "#FFFBE0");
-    }
-    L("#4A382C", 1, "M-2.8 -27.4Q-0.2 -25.8 2.6 -27.4");
-    L("#5F4C3E", 1.4, "M-6.4 -35L-2.4 -34M6 -35L2.2 -34");
-    L("#3F7F45", 0.9, "M-3.6 -43L-4.6 -47");
-    for (let i = 0; i < 5; i++) C(-4.8 + 1.8 * Math.cos(1.257 * i), -48.4 + 1.8 * Math.sin(1.257 * i), 1.3, "#FF9DBE");
-    C(-4.8, -48.4, 1, "#FFE07A");
-    D("#4E9147", "M-13 -21C-12 -26 -7 -28.6 -4 -28C-5 -25 -8 -24.6 -9 -21.6C-10.4 -19.4 -12.4 -19.6 -13 -21");
-    D("#86CB6C", "M-12.4 -22.6C-11 -26 -8 -28 -5.4 -27.6C-7 -25.6 -9.6 -25 -12.4 -22.6");
-    L("rgba(74,56,44,.5)", 0.9, "M3 -21L6 -17L4.4 -13M-4 -13L-1.6 -10.6");
-    if (lv >= 1) (bjKwiat(4.6, -43.6, 0.9, "#FFFFFF"), R(-18.6, -14, 4.6, 2.4, 1, G));
-    if (lv >= 2) {
-      L(G, 2.2, "M-11.6 -11.4C-6 -7.6 6 -7.6 11.6 -11.4");
-      O(0, -9.4, 0, 1, () => (D("#1F9A8A", "M0 -3.4L3 0L0 3.4L-3 0Z"), D("#9AF0DE", "M0 -3.4L0 3.4L-3 0Z")));
-      bjKwiat(-13, 1.6, 0.9);
-      bjKwiat(11.6, 2.6, 0.9, "#FFE07A");
-    }
-    if (lv >= 3 && !wl) reka(-1);
-  },
-  -20,
-  (x, y) => bjGlaz(x, y, 2.6, 2.4),
 );
 // ---------- Łączenia ----------
 // Wyższy poziom: złota opaska, potem towarzysze przy płycie
@@ -416,7 +360,7 @@ const CIO_RYS = {
   },
   olb(s, p) {
     ctx.globalAlpha = Math.min(1, 4 * p);
-    bjO(0, -92 * (1 - p * p) - 12, 0, 1.5 * (s.m || 1), bjPiesc);
+    bjO(0, -92 * (1 - p * p) - 12, 0, 1.5 * (s.m || 1), golRzut);
     ctx.globalAlpha = 1;
   },
   wul(s, p) {
@@ -471,7 +415,7 @@ Object.assign(SKY_RING, {
     bjGwiazda(g.x, g.y, 7 * g.m, g.m > 1 ? "#FFFFFF" : "#FFA3B4");
     ctx.globalAlpha = 1;
   },
-  // uderzenie pięści albo meteorytu: pęknięcia, kurz i kamyki (m – meteoryt, z iskrami)
+  // uderzenie głazu albo meteorytu: pęknięcia, kurz i kamyki (m – meteoryt, z iskrami)
   lup(g, p) {
     const q = popOut(p),
       a = 1 - p;

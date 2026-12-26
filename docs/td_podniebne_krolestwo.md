@@ -1,6 +1,6 @@
 # Little Bean Defense – stan i spis ustaleń
 
-Osobna gra w folderze `td/`, otwierana z zakładki Beta Fasolki. Wersja: lbd-0.9.135 (26.12.2026: cztery mapy, 28 wież: po cztery ognia, lodu i gromu, po pięć wody, powietrza i ziemi oraz Altana, 23 połączone; każdy stwór ma stały żywioł; Ulepszenia na dwóch stronach; wędrowny kupiec); z próbami „Złap wiatr!” (Wietrzna łąka) i „Stwory się uczą” (fale 21+).
+Osobna gra w folderze `td/`, otwierana z zakładki Beta Fasolki. Wersja: lbd-0.9.138 (26.12.2026: cztery mapy, 28 wież: po cztery ognia, lodu i gromu, po pięć wody, powietrza i ziemi oraz Altana, 23 połączone; każdy stwór ma stały żywioł; Ulepszenia na dwóch stronach; wędrowny kupiec); z próbami „Złap wiatr!” (Wietrzna łąka) i „Stwory się uczą” (fale 21+).
 
 ## Kartoteki ustaleń
 | Plik | Temat |

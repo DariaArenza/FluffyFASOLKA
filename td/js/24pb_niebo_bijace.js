@@ -1,7 +1,7 @@
 // 24pb_niebo_bijace.js — Little Bean Defense: trzy wieże tylko do bicia (wybór i zgoda użytkowniczki 26.12.2026): dane, moce i działanie.
 //   stu Studnia (woda) – chlusta w stwora najbliżej bazy; co zostanie po pokonanym, leci na następnego,
 //   kog Kogucik na dachu (powietrze) – strzała przez pancerz, pancernego rani podwójnie i w niego celuje najpierw,
-//   olb Kamienny olbrzym (ziemia) – pięść spada na najsilniejszego blisko wieży, stwory obok dostają połowę.
+//   olb Kamienny olbrzym (ziemia) – zrzuca głaz na najsilniejszego blisko wieży, stwory obok dostają połowę.
 // Żadna nie spowalnia, nie zatrzymuje, nie cofa, nie moczy i nie pomaga innym. Łączenia pod obrażenia: 24s. Rysunki: 28zi.
 // Pociski z własnym lotem (TD_LOT.cio): cios(w, k, e, czas, traf) – leci za stworem e, a traf(x, y, e) robi swoje, gdy doleci (e – null, gdy stwór już zniknął).
 Object.assign(TD_TOWERS, {
@@ -48,7 +48,7 @@ Object.assign(TD_TOWERS, {
   },
   olb: {
     n: "Kamienny olbrzym",
-    d: "Wielka pięść spada na najsilniejszego stwora blisko wieży, a stwory tuż obok dostają połowę. Ma krótki zasięg, więc postaw go przy zakręcie.",
+    d: "Zrzuca wielki głaz na najsilniejszego stwora blisko wieży, a stwory tuż obok dostają połowę. Ma krótki zasięg, więc postaw go przy zakręcie.",
     lvMax: 4,
     cost: 100,
     up: [
@@ -61,10 +61,10 @@ Object.assign(TD_TOWERS, {
     rate: [2.8, 2.7, 2.6, 2.5, 2.5],
     area: [38, 40, 42, 44, 54],
     cel: [1, 1, 1, 2, 1],
-    lv4: "bije dwa stwory naraz",
-    lv4b: "jedna ogromna pięść: mocniejsza i z większym kręgiem",
-    way: ["Dwie pięści", "Pięść jak góra"],
-    wayI: ["×2", "✊"],
+    lv4: "rzuca w dwa stwory naraz",
+    lv4b: "jeden ogromny głaz: mocniejszy i z większym kręgiem",
+    way: ["Dwa głazy", "Głaz jak góra"],
+    wayI: ["×2", "⬢"],
   },
 });
 Object.assign(TD_OBIE, { cel: 1, pan: 1 });
@@ -226,6 +226,6 @@ Object.assign(OGN_FIRE, {
 Object.assign(OGN_TXT, {
   stu: (v) => `${v("cel") > 1 ? "Dwa wiadra wody" : "Wiadro wody"} co ${tdNum(v("rate"))} s: ${v("dmg")} obrażeń, a reszta po pokonanym leci na następnego do ${STU_SKOK} dalej · zasięg ${v("rng")}`,
   kog: (v) => `${v("cel") > 1 ? "Dwie strzały" : "Strzała"} co ${tdNum(v("rate"))} s: ${v("dmg")} obrażeń, w pancernego ${Math.round(v("dmg") * v("pan"))} · przebija pancerz · zasięg ${v("rng")}`,
-  olb: (v) => `${v("cel") > 1 ? "Dwie pięści" : "Pięść"} co ${tdNum(v("rate"))} s: ${v("dmg")} obrażeń najsilniejszemu, a w kręgu ${v("area")} połowa · zasięg ${v("rng")}`,
+  olb: (v) => `${v("cel") > 1 ? "Dwa głazy" : "Głaz"} co ${tdNum(v("rate"))} s: ${v("dmg")} obrażeń najsilniejszemu, a w kręgu ${v("area")} połowa · zasięg ${v("rng")}`,
 });
 TD_STATY.push({ k: "pan", i: "🛡", f: (x) => "×" + tdNum(x), n: "Pancernego rani", l: "w pancernego", c: "#FFE9DC" });
