@@ -9,7 +9,7 @@ const tdStars = (lost) => (lost ? (lost <= TD_STAR2 ? 2 : 1) : 3);
 function tdInfGo() {
   const c = tdWaveBonus(TD.L, TD.wave);
   TD.inf = true;
-  if (TD.wave < TD_FAR) TD.infOld = TDS.inf[TD.lv] || 0; // rekord sprzed tej gry
+  if (TD.wave < TD_FAR) TD.infOld = tdWyn().inf[TD.lv] || 0; // rekord sprzed tej gry
   TD.lives = Math.max(TD.lives, TD.L.lives);
   TD.res = null;
   TD.mode = "build";
@@ -21,7 +21,8 @@ function tdInfGo() {
   tdSfx("start");
 }
 function tdInfSave() {
-  TDS.inf[TD.lv] = Math.max(TDS.inf[TD.lv] || 0, TD.wave);
+  const W = tdWyn();
+  W.inf[TD.lv] = Math.max(W.inf[TD.lv] || 0, TD.wave);
   tdSave();
 }
 function tdInfEnd() {
@@ -42,15 +43,17 @@ function tdEnd(win) {
     cleared = win ? L.waves : TD.wave - 1,
     perf = win && TD.lost === 0,
     cheese = cleared * L.perWave + (win ? L.winBonus : 0),
-    hats = [];
-  TDS.best[i] = Math.max(TDS.best[i] || 0, cleared);
+    hats = [],
+    W = tdWyn(), // wyniki zwykłego albo trudnego poziomu (24i)
+    nowy = win && !TDS.won[i]; // pierwsza wygrana otwiera trudny poziom
+  W.best[i] = Math.max(W.best[i] || 0, cleared);
   if (win) {
-    TDS.won[i] = 1;
+    W.won[i] = 1;
     TDS.unl = Math.max(TDS.unl, Math.min(TD_LEVELS.length, i + 2));
   }
-  if (perf) TDS.perf[i] = 1;
+  if (perf) W.perf[i] = 1;
   const stars = win ? tdStars(TD.lost) : 0;
-  TDS.stars[i] = Math.max(TDS.stars[i] || 0, stars);
+  W.stars[i] = Math.max(W.stars[i] || 0, stars);
   for (const h of TD_HATS)
     if (h.lv === i && (h.k === "win" ? win : perf) && HD[h.id] && !HS.disc[h.id]) {
       giveHat(h.id);
@@ -59,7 +62,7 @@ function tdEnd(win) {
   if (cheese > 0) addCheese(cheese);
   tdSave();
   rapTd("end", win);
-  TD.res = { win, cleared, ch: cheese, hats, perf, stars, shown: false, t: 0 };
+  TD.res = { win, cleared, ch: cheese, hats, perf, stars, nowy, shown: false, t: 0 };
   TD.mode = win ? "win" : "lose";
   win ? tdGraSave(1) : tdGraDel(); // po wygranej można wrócić do wyzwania 100 fal (33e)
   TD.menu = TD.merge = null;

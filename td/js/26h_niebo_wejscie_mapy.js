@@ -25,7 +25,7 @@ function przygTick() {
 function przygMapa(lv, f) {
   const L = TD_LEVELS[lv],
     sav = [TD, TD_W, TD_H, TS, TP, ctx],
-    gra = tdGra(lv);
+    gra = tdGra(lv, KR.tru);
   TD_W = L.w || 360;
   TD_H = L.h || 640;
   tdPal(lv);

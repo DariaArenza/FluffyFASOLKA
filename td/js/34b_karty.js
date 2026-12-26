@@ -45,7 +45,10 @@ const kartMa = (k) => TD.towers.some((w) => drzRod(w, k));
 const kartSakwa = () => 80 + 12 * TD.wave;
 const kartOpis = (id) => (id === "sakwa" ? `Od razu dostajesz ${kartSakwa()} monet.` : TD_KART[id][2]);
 // Ile wyborów należy się po w przetrwanych falach
-const kartNal = (w) => Math.floor(Math.min(w, 20) / 3) + Math.max(0, Math.floor((w - 20) / 5));
+const kartNal = (w) => {
+  const [a, b] = tdTru() ? TRU.karty : [3, 5]; // trudny poziom (24i)
+  return Math.floor(Math.min(w, 20) / a) + Math.max(0, Math.floor((w - 20) / b));
+};
 const kartCzeka = () => !!TD.L && (TD.mode === "build" || TD.mode === "wave") && kartNal(TD.mode === "wave" ? TD.wave - 1 : TD.wave) > (TD.kartN || 0);
 const TD_KARW = { t: 0, n: -1, peek: false, open: false, sel: 0 };
 // Trzy karty do wyboru; najwyżej jedna „od razu”

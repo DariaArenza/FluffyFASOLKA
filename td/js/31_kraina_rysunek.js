@@ -482,9 +482,15 @@ const krKlebek = (x, y, r) => {
   weMotekNitki(r, { d: "#C95F66", dd: "#A94A58", s: "#F08F8A", l: "#FFC9BC" });
   ctx.restore();
 };
-// ---- punkty map: gwiazdka ----
+// ---- punkty map: gwiazdka (on: 1 – złota, 2 – różowa za trudny poziom) ----
 const krGwiazda = (x, y, r, on) => {
-  for (const [c, k, dy] of on
+  for (const [c, k, dy] of on === 2
+    ? [
+        ["#A83E68", 1.18, 1.4],
+        ["#F0799E", 1, 0],
+        ["#FFC2D3", 0.55, -0.8],
+      ]
+    : on
     ? [
         ["#C98A2C", 1.18, 1.4],
         ["#FFC94A", 1, 0],

@@ -94,6 +94,7 @@ function wStronie() {
     const L = await p.evaluate(() => ({ tow: tdDataTow(), en: Object.keys(TD_EN), dr: Object.keys(TD_DROGA), pg: TD_RULES_PAGES.length, kup: Object.keys(KUP_T), kart: Object.keys(TD_KART) }));
     await spr("kraina", "zamknij()");
     for (let i = 0; i < 5; i++) await spr("kraina, karta " + i, "try{krOtworz(a);KR.karta=a}catch(e){} krok(1)", i);
+    await spr("karta, trudny poziom", "TDS.won[0]=TDS.won[1]=TDS.won[2]=TDS.won[3]=1;krOtworz(0);KR.tru=1;krok(1)");
     await p.evaluate(() => { KR.karta = -1; gra(0, 30, 1); for (const t in TD_EN) TD_ALBUM.seen[t] = 1; for (const d in TD_DROGA) TD_DR.seen[d] = 9; });
     // „Co i jak?”
     for (let i = 0; i < L.pg; i++) await spr("Jak grać " + i, "zamknij();tdRulesOpen(0);TD_RULES.p=a", i);

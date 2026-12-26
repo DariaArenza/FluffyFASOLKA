@@ -277,10 +277,19 @@ function tdMergeBlisko(a, b) {
 }
 const tdMergeAround = (w) => (tdCanMerge(w) ? TD.towers.filter((o) => o !== w && tdMixRes(o, w) && tdMergeBlisko(o, w)) : []);
 const tdMergeNear = (w) => tdMergeAround(w).filter((o) => tdLvN(o) === tdLvN(w));
-// „Wieża powietrza” i „Dowolna gromu” w łączeniach, do których pasuje każda wieża żywiołu (24s)
-const LAC_4 = (k, z) => (TD_MIX4[tdMixOf(k, z)] ? LAC_ZN[ZY_W[k]] : "");
+// Nazwa składnika k w przepisie na wieżę m – jedno źródło dla karty wieży (26d) i Poradnika (29c). Uwaga testera z 26.12.2026: „Wieża gromu” znaczyła
+// raz jedną wieżę, raz cały żywioł. Teraz: pasuje każda wieża żywiołu → „dowolna wieża …”; pasuje kilka → wszystkie po nazwie; jedna → jej pełna nazwa.
+const LAC_ZN = { ogien: "dowolna wieża ognia", woda: "dowolna wieża wody", ziemia: "dowolna wieża ziemi", wiatr: "dowolna wieża powietrza", grom: "dowolna wieża gromu" };
+function lacNazwa(k, m) {
+  if (TD_MIX4[m] || [TD_OGN, TD_WOD, TD_ZIE].some((q) => q.includes(k))) return LAC_ZN[ZY_W[k]];
+  const g = [LAC_LOD, LAC_POW, LAC_GRO].find((q) => q.includes(k));
+  if (!g) return TD_TOWERS[k].n;
+  const n = g.map((q) => TD_TOWERS[q].kr || TD_TOWERS[q].n);
+  return n.slice(0, -1).join(", ") + " albo " + n[n.length - 1];
+}
+const wielka = (s) => s[0].toUpperCase() + s.slice(1);
 // Dlaczego wieży nie da się teraz połączyć, na pasek na karcie wieży (26d); null – da się. t – powód, co – rada,
-// l – pasujące wieże: [rodzaj, podpis, stan: 1 – pasuje, 0 – przeszkadza, -1 – nie ma jej obok]
+// l – pasujące wieże: [rodzaj, podpis, stan: 1 – pasuje, 0 – przeszkadza, -1 – nie ma jej obok, nazwa, co powstanie]
 function tdMergeCzemu(w) {
   if (TD_TOWERS[w.k].mut) return { t: "Już połączona", co: "Połączonej wieży nie łączy się drugi raz.", l: [] };
   const obok = tdMergeAround(w),
@@ -297,25 +306,9 @@ function tdMergeCzemu(w) {
         return k === (te.find((q) => obok.some((o) => o.k === q && tdLvN(o) === ma)) || te.find((q) => obok.some((o) => o.k === q)) || te[0]);
       })
       .map((k) => {
-        const o = obok.filter((q) => q.k === k).sort((a, b) => Math.abs(tdLvN(a) - ma) - Math.abs(tdLvN(b) - ma))[0];
-        return o
-          ? [k, "poziom " + (tdLvN(o) + 1), tdLvN(o) === ma ? 1 : 0]
-          : [
-              k,
-              "brak blisko",
-              -1,
-              LAC_4(k, w.k)
-                ? LAC_4(k, w.k)
-                : TD_OGN.includes(k)
-                ? "Wieża ognia"
-                : TD_WOD.includes(k)
-                  ? "Wieża wody"
-                  : TD_ZIE.includes(k)
-                    ? "Wieża ziemi"
-                    : [LAC_LOD, LAC_POW, LAC_GRO].some((q) => q.includes(k))
-                      ? "np. " + TD_TOWERS[k].n
-                      : "",
-            ];
+        const o = obok.filter((q) => q.k === k).sort((a, b) => Math.abs(tdLvN(a) - ma) - Math.abs(tdLvN(b) - ma))[0],
+          m = tdMixRes({ k, lv: 3 }, w);
+        return o ? [k, "poziom " + (tdLvN(o) + 1), tdLvN(o) === ma ? 1 : 0, TD_TOWERS[k].n, m] : [k, "", -1, wielka(lacNazwa(k, m)), m];
       });
   if (!obok.length) return { t: "Nie ma z czym połączyć", co: l.length > 1 ? "Postaw bliżej jedną z tych wież:" : "Postaw bliżej tę wieżę:", l };
   if (!ok) return { t: "Różne poziomy", co: `Ta wieża ma poziom ${ma + 1}. Wyrównaj je:`, l };

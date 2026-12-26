@@ -152,6 +152,12 @@ const TD_MAPA1N = Object.assign({}, TD_LEVELS[0], {
   id: "laka1",
   name: "Wietrzna łąka",
   thumb: [196, 420, 236], // wycinek mapy na karcie wyboru: wiatrak i tulipany [środek x, y, bok]
+  // Żywioł mapy (24h): tu najmocniejsze są wieże powietrza, bo przeważają stwory ziemi (Chmuraki, Zające)
+  zyw: "wiatr",
+  ile: { lat: 0.45, chm: 2.4, zaj: 3, kpt: 0.5, duch: 0.5, par: 0.5, sli: 0.5, zuk: 1.5 },
+  extra: { bal: 7, zaj: 6 },
+  themes: [0, 6, 6, 3], // fala 5 latawce, 10 zające (z bossem), 15 zające
+  hpq: 0.08, // wzrost zdrowia po 9. fali; 26.12.2026: trudniejsza druga połowa mapy („pierwsze 20 fal też było za łatwe”), przedtem 0.045
   hpMul: 3.47, // 3,1 przed mocniejszymi wieżami (0.9.131), 2,8 przed kartami i krótszymi falami (0.9.88), 1,9 przed mocami wież (0.9.85), 1,8 przed nowymi kręgami (0.9.78), 1,55 przed większym zasięgiem wież (0.9.45), 1,75 przed Balonikami i Zającami; symulacja 24.12.2026: przeciętny gracz wygrywa każdą obroną z wieżami strzelającymi, początkujący zwykle też
   // Ten sam przebieg co w starej mapie: wejście z lewej, zawijas, wodospad, wiatr, gęsta chmura, drugi zawijas, baza po prawej.
   A: tpWygnij(

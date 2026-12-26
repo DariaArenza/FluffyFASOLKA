@@ -1,6 +1,6 @@
 # Little Bean Defense – balans
 
-Stan na lbd-0.9.135. **Opis stanu, nie historia:** nowy pomiar wpisz w miejsce starego.
+Stan na lbd-0.9.147. **Opis stanu, nie historia:** nowy pomiar wpisz w miejsce starego.
 
 ## Cel trudności
 Przeciętny gracz zwykle wygrywa 20 fal mieszaną obroną, początkujący nie zawsze. Jedna obrona nie może być jedyną dobrą. Gra ma stawiać opór: gdy przeciętny gracz przechodzi mapę bez straty życia, jest nudno (uwaga: „ładna gra, ale nudna, szybko się nudzi”).
@@ -8,10 +8,10 @@ Przeciętny gracz zwykle wygrywa 20 fal mieszaną obroną, początkujący nie za
 ## Liczby map
 | Mapa | `hpMul` | `hpq` | Monety | Droga (px) |
 |---|---|---|---|---|
-| Wietrzna łąka | 3,47 | 0,045 | 170 | 2938 |
-| Ogród dmuchawców | 2,58 | 0,035 | 310 | góra 1657, dół 1811 |
-| Burzowa przełęcz | 3,7 | 0,045 | 170 | 2394 |
-| Wełniana Dolina | 2,91 | 0,045 | 170 | 2450 |
+| Wietrzna łąka | 3,47 | 0,08 | 170 | 2938 |
+| Ogród dmuchawców | 2,4 | 0,055 | 310 | góra 1657, dół 1811 |
+| Burzowa przełęcz | 3,7 | 0,085 | 170 | 2394 |
+| Wełniana Dolina | 2,91 | 0,07 | 170 | 2450 |
 
 - **Wieże dochodzące po kolei** (pierwsza gra, lbd-0.9.115) nie zmieniają trudności łąki. Początkujący: mieszana z nowych 90 → 90% (20 gier), mieszana z dawnych 60 → 55% (40 gier, w granicach przypadku). Opcja `odk:1` w `lbd_symulacja.js`.
 - Do lbd-0.9.114 bot nie rozwiewał gęstej chmury (stawiał wieżę na zasłoniętym kręgu za darmo, a chmura dalej spowalniała stwory), więc starsze pomiary Wietrznej łąki i Wełnianej Doliny mogą być trochę zawyżone.
@@ -19,6 +19,22 @@ Przeciętny gracz zwykle wygrywa 20 fal mieszaną obroną, początkujący nie za
 - Wspólne: `TD_MOC_OD` [0,4; 12] – pierwsze fale łagodniejsze, pełne zdrowie od 12. fali; `TD_FAR_HP` [0,08; 0,006] – wzrost po 20. fali; boss ×0,6 (`bossMul`).
 - Odcinki: wiatr ×1,6, wodospad ×2, gęsta chmura ×0,6 (zasłania krąg, rozwianie 25 monet), senne kręgi −25%, kubraczek 15% (boss 5%).
 - Zjawiska (`ZJ`, 35): pierwsze po 14 s fali, potem co 24 s, zapowiedź 2,5 s (podmuch: po 12 s, co 22 s, zapowiedź 5 s). Podmuch: stwory biegną ×1,6, w jednym miejscu ok. 3 s. Puch: unosi 1–3 najdalsze stwory o 70 dalej. Fala snu: 8 s, wieże na sennych kręgach jeszcze o 35% wolniej.
+
+## Żywioły map, trudniejsze fale 1–20 i trudny poziom (lbd-0.9.147, 26.12.2026)
+Użytkowniczka: „pierwsze 20 fal też było za łatwe”, „robimy trudniejszy poziom”. Bot z łączeniem, bez Ulepszeń, 20 gier. Wygrane przed (0.9.146) → po, kolejno obrony `nm`, `m5`, `wsz`, `mix`:
+
+| Mapa | początkujący | średnio | przeciętny | średnio |
+|---|---|---|---|---|
+| Wietrzna łąka | 75/95/100/95 → 60/55/60/65 | 91 → 60% | 90/100/100/100 → 100/90/100/90 | 98 → 95% |
+| Ogród | 95/90/80/55 → 45/60/60/25 | 80 → 48% | 100 → 85/95/95/90 | 100 → 91% |
+| Wełniana | 80/60/85/65 → 75/45/70/35 | 73 → 56% | 100/100/95/90 → 100/100/85/95 | 96 → 95% |
+| Burzowa | 55/85/80/80 → 35/35/50/30 | 75 → 38% | 90/95/100/100 → 90/100/100/95 | 96 → 96% |
+
+- Trudniej jest od ok. 12. fali (`hpq`), nie na początku. Przeciętny gracz dalej zwykle wygrywa, dla niego oporem jest trudny poziom.
+- **Sprawdzone i odrzucone:** `hpq` 0,1 na wszystkich mapach (początkujący 30–45%) i 0,15 (0–20%, przeciętny ok. 60%).
+- Z jednego żywiołu, przeciętny, 10 gier (ogień / woda / ziemia / lód / powietrze / grom): łąka 50/50/0/60/**60**/0, Ogród **100**/50/50/70/60/40, Wełniana 0/20/70/**90**/80/90, Burzowa 0/0/90/10/20/**90**%. Żywioł mapy wygrywa najczęściej albo na równi z najlepszym; samo powietrze na łące wygrywało przedtem 0–10%.
+- **Trudny poziom** (`TRU`, 24i): zdrowie stworów rośnie do +30% w 10. fali i tak zostaje, karty co 5 fal zamiast co 3 (po 20. fali co 8 zamiast co 5), osobne gwiazdki (3 za wygraną, 3 za setną falę), osobny zapis. Otwiera się po wygraniu mapy. Wygrane bez Ulepszeń, 10 gier, średnio z czterech obron (łąka / Ogród / Wełniana / Burzowa): przeciętny 30 / 50 / 50 / 38%, dobry 53 / 43 / 75 / 43%. Odrzucone: +50% od pierwszej fali (dobry gracz ok. 28%, dużo porażek w 4.–7. fali).
+- Obrona ze zrzutu testera (fala 107) na trudnym poziomie z 14 kartami, bo tyle ich tam jest: 90. fala −5…−12 żyć, 99. −19…−26, 107. −79…−180. Na zwykłym w 107. 0–31.
 
 ## Pomiar zjawisk (24.12.2026)
 Sprzed żywiołów, nowych wież i większego zasięgu łączenia: pokazuje tylko, ile zmienia zjawisko. Aktualne wygrane: niżej, „Stały żywioł każdego stwora”.
@@ -190,6 +206,8 @@ Początkujący, 40 gier; w nawiasie średnia fala porażki. `coins` w grze **zos
 - Nie działa: promień słabnący z odległością (różnica 1–3 punkty). Zdrowie późnych fal ×2 naprawia latarnie, ale obronie mieszanej zabiera w setnej fali 54–100 żyć, więc odrzucone.
 - **Stwory się uczą (lbd-0.9.99):** średni odcinek drogi, gdy znają najmocniejszą wieżę, przed → po. Pięć latarni: 60. fala 2–6 → 3–13%, 80. fala 5–21 → 9–38%, 100. fala 23–39 → 30–50%. Obrona mieszana traci w setnej fali 19–75 żyć zamiast 0–17, jeśli gracz nic nie przebuduje. Bot bez drzewka, który się nie przebudowuje, dochodzi do setnej fali w 12 z 60 gier zamiast 20 z 60 (mało prób). Gdy testerzy uznają to za za trudne, zmniejszyć najpierw `UCZ.kr`.
 - Fale 21–60 dalej są łatwe dla gracza z drzewkiem i kartami; nauka zmienia tam niewiele.
+- **Zrzut z fali 107 (lbd-0.9.146, 26.12.2026):** odtworzone 11 wież na 7. poziomie, 22 losowe karty, 3 gałęzie Ulepszeń (wybór kart i Ulepszeń zgadywany; obrażenia wież podobne jak na zrzucie). Bez strat do ok. 104. fali, w 107. zwykle 0, w 120. 0–96 żyć, w 130. 20–184. **Siłę dają karty razem:** ta sama obrona bez kart traci w 99. fali ok. 85–88 żyć, pojedyncza karta zmienia mało. Sama „Gwiazda drużyny” nie jest przyczyną.
+- Zdrowie stworów ×1,5 od 21. fali: ta obrona dalej prawie nic nie traci do 99. fali (0–10 żyć), a zwykła obrona bota (`wsz`, przeciętny, 10 gier) przegrywa wcześniej, średnio w 42. zamiast 50. fali. Podniesienie zdrowia wszystkim trafia więc głównie w słabszych graczy.
 - Ograniczenie Dalekiej latarni do jednej: użytkowniczka uważa, że ograniczanie to nie jest dobre wyjście; pyta testerów. Skrócenie wyzwania do 50 fal: bez decyzji.
 - Fale u konkurencji: Bloons TD 6 – 40 / 60 / 80 / 100 zależnie od trudności; Kingdom Rush – średnio ok. 15 na mapę (od 7 do 19 w sprawdzonych).
 - Wędrowny kupiec (lbd-0.9.112) daje wydatek od 23. fali; nie podnosi trudności ani jej nie obniża ponad 10 punktów, pomiar w `kupiec.md`.

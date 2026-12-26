@@ -76,7 +76,8 @@ function tdPosAt(e) {
 }
 
 // ---------- start, pomocnicze ----------
-function tdStart(levelIndex) {
+// tru = 1: trudny poziom (24i), tylko na wygranej mapie
+function tdStart(levelIndex, tru) {
   const L = TD_LEVELS[levelIndex];
   TD_W = L.w || 360;
   TD_H = L.h || 640;
@@ -86,6 +87,7 @@ function tdStart(levelIndex) {
   TD = {
     mode: "build",
     lv: levelIndex,
+    tru: tru && tdTruOtw(levelIndex) ? 1 : 0,
     L,
     wave: 0,
     lives: L.lives,

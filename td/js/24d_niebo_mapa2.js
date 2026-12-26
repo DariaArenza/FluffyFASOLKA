@@ -188,8 +188,8 @@ const TD_MAPA2 = (() => {
     thumb: [112, 140, 232], // wycinek mapy na karcie wyboru: szklarnia [środek x, y, bok]
     diff: 2,
     waves: 20,
-    hpMul: 2.58, // 2,3 przed mocniejszymi wieżami (0.9.131), 2,0 przed wieżami ognia (0.9.105): Jajo i Lampiony same wygrywały prawie zawsze; 1,65 przed kartami (0.9.88), 1,15 przed mocami wież (0.9.85); 1,05 przed nowymi kręgami (0.9.78), 1,18 przed zwrotnicą, która obraca się sama; 1,15 przed większym zasięgiem wież (0.9.45), 1,4 przed nowymi stworami i Królową dmuchawców; symulacja 24.12.2026: przy 1,05 i 310 monetach przeciętny gracz wygrywa, same Kryształowe tylko z wprawą
-    hpq: 0.035,
+    hpMul: 2.4, // 2,58 przed ptakami w każdej fali, 2,3 przed mocniejszymi wieżami (0.9.131), 2,0 przed wieżami ognia (0.9.105): Jajo i Lampiony same wygrywały prawie zawsze; 1,65 przed kartami (0.9.88), 1,15 przed mocami wież (0.9.85); 1,05 przed nowymi kręgami (0.9.78), 1,18 przed zwrotnicą, która obraca się sama; 1,15 przed większym zasięgiem wież (0.9.45), 1,4 przed nowymi stworami i Królową dmuchawców; symulacja 24.12.2026: przy 1,05 i 310 monetach przeciętny gracz wygrywa, same Kryształowe tylko z wprawą
+    hpq: 0.055, // wzrost zdrowia po 9. fali; 26.12.2026: trudniejsza druga połowa mapy („pierwsze 20 fal też było za łatwe”), przedtem 0.035
     bossMul: 0.6,
     coins: 310, // dwie drogi do obsadzenia; przy 200 zdarzały się porażki już w 5. fali
     lives: 20,
@@ -199,7 +199,12 @@ const TD_MAPA2 = (() => {
     boss: "kro", // Królowa dmuchawców
     final: ["kro"],
     extra: { par: 5, bal: 8, zaj: 10 },
-    first: [2, 4, 6, 9],
+    // Żywioł mapy (24h): tu najmocniejsze są wieże ognia, bo przeważają stwory lodu (Kryształowe ptaki). Odrzucone: przewaga stworów powietrza, bo na nie grom bije tak samo jak ziemia i wyszłaby druga Burzowa przełęcz
+    zyw: "ogien",
+    ile: { lat: 0.6, kpt: 3, bal: 0.5, chm: 0.3, zaj: 0.3, duch: 0.5, sli: 0.5, cma: 2, zuk: 0.5 },
+    obok: "kpt",
+    first: [4, 2, 6, 9],
+    themes: [2, 1, 1, 1], // fala 5 porywisty wiatr (stado samych ptaków kończyło tu gry), 10 (z bossem) i 15 kryształowa
     A: tpWygnij(skyPath([...start, [800, 80, ""], [690, 80, ""], [690, 215, ""], [520, 215, "+"], ["loop", 44, 46, -1, ""], [300, 215, ""], [300, 300, ""], ...end])),
     B: tpWygnij(skyPath([...start, [800, 445, ""], [690, 445, ""], ["loop", 44, 46, -1, ""], [530, 445, ""], [530, 310, ""], [410, 310, ""], [410, 445, ""], [300, 445, ""], [300, 300, ""], ...end])),
     fork: { at: [800, 270], names: ["droga górą", "droga dołem"] },

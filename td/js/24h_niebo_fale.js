@@ -10,7 +10,9 @@ function tdRng(t) {
 // Co 5. fala jest specjalna (TD_THEMES): więcej stworów jednego rodzaju.
 // Pole mapy themes – własna kolejność (numery z TD_THEMES); bez pola lecą po kolei cztery pierwsze.
 // extra: { stwór: od której fali } albo { stwór: [od której fali, co ile fal o jedną grupę więcej] }
-const TD_THEMES = ["Stado latawców!", "Kryształowa fala!", "Porywisty wiatr!", "Mgła!", "Taniec iskierek!", "Ślimaki w mgiełce!"],
+// Żywioł mapy (użytkowniczka, 26.12.2026): każda mapa ma przewagę stworów, na które mocny jest inny żywioł wież.
+// ile: { rodzaj grupy: razy ile grup } – działa w falach 1–20 i 21–100 (33); obok – kto idzie w grupach zamiast Chmuraka (przy Parasolniku, Porywaczu, Ślimaku i Duchu)
+const TD_THEMES = ["Stado latawców!", "Kryształowa fala!", "Porywisty wiatr!", "Mgła!", "Taniec iskierek!", "Ślimaki w mgiełce!", "Zajęcze harce!"],
   TD_THEMES0 = [0, 1, 2, 3];
 // Fala n (0..N-1) poziomu L → lista [rodzaj, odstęp w s przed pojawieniem się]; out.theme – nazwa fali specjalnej
 // Ilu bossów leci w fali w (licząc od 1): od TD_BOSS_FROM co TD_BOSS_EVERY fal, za każdym razem o jednego więcej (do TD_BOSS_MAX).
@@ -54,6 +56,10 @@ function tdWave(L, n) {
     xn = (k, step) => (Array.isArray(X[k]) ? cnt(X[k][0], X[k][1], 0) : cnt(X[k], step, 0)),
     // po 12. fali liczba stworów rośnie wolniej (za to mają więcej zdrowia – tdHpMul)
     ew = w <= 12 ? w : 12 + (w - 12) * 0.3,
+    ile = L.ile || {},
+    ob = L.obok || "chm",
+    // ile grup rodzaju k po uwzględnieniu żywiołu mapy; rodzaj, który już chodzi, nie znika całkiem
+    gr = (k, n) => (n && ile[k] ? Math.max(1, Math.round(n * ile[k])) : n),
     cnt = (from, step, extra) => (from && w >= from ? Math.max(1, Math.floor((ew - from) / step) + 1) + extra : 0),
     TH = L.themes || TD_THEMES0,
     theme = w % 5 === 0 && !last ? TH[(w / 5 - 1) % TH.length] : -1,
@@ -61,34 +67,34 @@ function tdWave(L, n) {
     latN = 5 + (w > 4 ? li + 1 : 0),
     // stado: n sztuk rodzaju t, pierwsza po a s, następne co b s
     flock = (t, n, a, b) => Array.from({ length: n }, (l, e) => [t, 0 === e ? a : b]);
-  for (let t = 0; t < latG; t++) groups.push(flock("lat", latN, 1.3, 0.3));
-  for (let t = cnt(F[0], 2, w > 5 ? li + 1 : 0); t > 0; t--) groups.push([["chm", 1.3]]);
-  for (let t = cnt(F[1], 2, 0); t > 0; t--) groups.push(flock("kpt", 2 + (w > 9 ? 1 : 0), 1.3, 0.7));
+  for (let t = gr("lat", latG); t > 0; t--) groups.push(flock("lat", latN, 1.3, 0.3));
+  for (let t = gr("chm", cnt(F[0], 2, w > 5 ? li + 1 : 0)); t > 0; t--) groups.push([["chm", 1.3]]);
+  for (let t = gr("kpt", cnt(F[1], 2, 0)); t > 0; t--) groups.push(flock("kpt", 2 + (w > 9 ? 1 : 0), 1.3, 0.7));
   // Porywacz leci w środku grupy, którą przyspiesza
-  for (let t = cnt(F[2], 3, 0); t > 0; t--)
+  for (let t = gr("por", cnt(F[2], 3, 0)); t > 0; t--)
     groups.push([
-      ["chm", 1.2],
+      [ob, 1.2],
       ["por", 0.5],
       ["lat", 0.4],
       ["lat", 0.3],
       ["lat", 0.3],
     ]);
-  for (let t = cnt(F[3], 3, li); t > 0; t--) groups.push([["duch", 1.7]]);
-  for (let t = xn("bal", 4); t > 0; t--) groups.push([["bal", 1.4]]);
-  for (let t = xn("zaj", 4); t > 0; t--) groups.push(flock("zaj", 2, 1.2, 0.6));
+  for (let t = gr("duch", cnt(F[3], 3, li)); t > 0; t--) groups.push([["duch", 1.7]]);
+  for (let t = gr("bal", xn("bal", 4)); t > 0; t--) groups.push([["bal", 1.4]]);
+  for (let t = gr("zaj", xn("zaj", 4)); t > 0; t--) groups.push(flock("zaj", 2, 1.2, 0.6));
   // Parasolnik idzie przed owieczkami, które osłania
-  for (let t = xn("par", 5); t > 0; t--)
+  for (let t = gr("par", xn("par", 5)); t > 0; t--)
     groups.push([
       ["par", 1.2],
-      ["chm", 0.5],
-      ["chm", 0.8],
+      [ob, 0.5],
+      [ob, 0.8],
     ]);
-  for (let t = xn("sli", 6); t > 0; t--)
+  for (let t = gr("sli", xn("sli", 6)); t > 0; t--)
     groups.push([
       ["sli", 1.6],
-      ["chm", 0.9],
+      [ob, 0.9],
     ]);
-  for (let t = xn("isk", 4); t > 0; t--) groups.push(flock("isk", 2, 1.2, 0.35));
+  for (let t = gr("isk", xn("isk", 4)); t > 0; t--) groups.push(flock("isk", 2, 1.2, 0.35));
   // od 20. fali słabsi bossowie lecą w tłumie (tasowani razem z grupami)
   for (let t = tdCrowdBoss(L, w); t > 0; t--) groups.push([[B, 1.6, TD_CROWD_HP]]);
   // fala specjalna: dodatkowe grupy jednego rodzaju
@@ -109,7 +115,7 @@ function tdWave(L, n) {
   else if (theme === 3)
     more("duch", 2 + li, () => [
       ["duch", 1.4],
-      ["chm", 0.7],
+      [ob, 0.7],
     ]);
   else if (theme === 4) more("isk", 3 + li, () => flock("isk", 2, 1, 0.35));
   else if (theme === 5)
@@ -119,6 +125,7 @@ function tdWave(L, n) {
       ["lat", 0.3],
       ["lat", 0.3],
     ]);
+  else if (theme === 6) more("zaj", 5 + li, () => flock("zaj", 3, 1, 0.45));
   const r = tdRng(97 * (n + 1) + L.seed);
   for (let t = groups.length - 1; t > 0; t--) {
     const l = Math.floor(r() * (t + 1));

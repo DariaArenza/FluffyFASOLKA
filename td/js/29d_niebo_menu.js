@@ -142,7 +142,7 @@ function tdPauseDraw() {
   ctx.fillStyle = "rgba(46,42,85,.45)";
   ctx.fillRect(0, 0, VW, VH);
   TDui.push({ x: 0, y: 0, w: VW, h: VH, fn: tdPauseClose }, { x, y, w, h, fn: () => (TD_PAUSE.ask = "") });
-  uiWindow(x, y, w, h, ust ? "Ustawienia" : "Menu", inMap && !ust ? TD.L.name : "", tdPauseClose);
+  uiWindow(x, y, w, h, ust ? "Ustawienia" : "Menu", inMap && !ust ? TD.L.name + (TD.tru ? " · trudny poziom" : "") : "", tdPauseClose);
   let cy = y + (inMap && !ust ? 56 : 52);
   if (ust) return void tdUstawDraw(ix, cy, w, half);
   const third = (w - 48) / 3;
@@ -160,7 +160,7 @@ function tdPauseDraw() {
   // wyjścia – na dole, w trakcie mapy z potwierdzeniem drugim dotknięciem
   const leave = (lx, lw, id, ico, label, fn) => tdBtn(lx, cy, lw, 34, ask === id ? "Na pewno?" : label, () => tdPauseLeave(id, fn), { violet: ask === id, soft: 1, ico, fs: 13 });
   if (inMap) {
-    leave(ix, third, "reset", "again", "Resetuj", () => tdStart(TD.lv));
+    leave(ix, third, "reset", "again", "Resetuj", () => tdStart(TD.lv, TD.tru));
     leave(ix + third + 8, third, "maps", "map", "Mapy", tdToSelect);
     leave(ix + 2 * third + 16, third, "exit", "home", "Do Fasolki", () => openMenu("start"));
     if (ask) {

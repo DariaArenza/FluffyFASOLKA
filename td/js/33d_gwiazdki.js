@@ -20,14 +20,13 @@ const TD_DRZ = [
   {
     k: "grom",
     n: "Wieża gromu",
-    s: "Grom",
     c: "#8465D0",
     cl: "#EAE3FA",
     u: [
       ["Długa iskra", "Piorun przeskakuje o połowę dalej, więc trafia też rozproszone stwory."],
       ["Jeszcze jeden", "Piorun trafia o jednego stwora więcej."],
       ["Mocna iskra", "Każdy przeskok zachowuje 85% siły zamiast 70%."],
-      ["Grom z nieba", "Gdy masz wieżę gromu, co 8 s piorun uderza w najsilniejszego stwora na mapie, 4 razy mocniej niż ona."],
+      ["Grom z nieba", "Gdy masz Wieżę gromu, co 8 s piorun uderza w najsilniejszego stwora na mapie, 4 razy mocniej niż ona."],
     ],
   },
   {
@@ -162,10 +161,10 @@ const TD_DRZ = [
     c: "#D08F12",
     cl: "#FFF1C2",
     u: [
-      ["Iskrzenie", "Co 5. trafienie wieży gromu daje iskrę, która rani jeszcze jednego stwora obok za połowę obrażeń."],
-      ["Zdrętwienie", "Co 8. trafienie wieży gromu zatrzymuje stwora na 0,4 s."],
-      ["Podwójny ładunek", "Co 5. strzał wieży gromu jest dwa razy mocniejszy."],
-      ["Burza", "Gdy masz wieżę gromu, co 12 s pioruny uderzają w trzy najsilniejsze stwory na mapie."],
+      ["Iskrzenie", "Co 5. trafienie dowolnej wieży gromu daje iskrę, która rani jeszcze jednego stwora obok za połowę obrażeń."],
+      ["Zdrętwienie", "Co 8. trafienie dowolnej wieży gromu zatrzymuje stwora na 0,4 s."],
+      ["Podwójny ładunek", "Co 5. strzał dowolnej wieży gromu jest dwa razy mocniejszy."],
+      ["Burza", "Gdy masz dowolną wieżę gromu, co 12 s pioruny uderzają w trzy najsilniejsze stwory na mapie."],
     ],
   },
 ];
@@ -176,7 +175,7 @@ if (TDS.drz) for (let j = 1; j < 5; j++) if (TDS.drz["pie" + j]) ((TDS.drz["ogn"
 const tdDrz = (id) => !!(TDS.drz && TDS.drz[id]);
 const tdDrzN = (k) => TD_DRZ_COST.filter((_, j) => tdDrz(k + (j + 1))).length; // ile kupionych w gałęzi
 // Zdobyte gwiazdki: z map i za setne fale; tdDrzFree – jeszcze niewydane
-const tdDrzAll = () => TD_LEVELS.reduce((s, _, i) => s + (TDS.stars[i] || 0) + (TDS.w100[i] ? TD_FAR_STARS : 0), 0);
+const tdDrzAll = () => [TDS, TDS.tru].reduce((q, W) => q + TD_LEVELS.reduce((s, _, i) => s + (W.stars[i] || 0) + (W.w100[i] ? TD_FAR_STARS : 0), 0), 0); // zwykły i trudny poziom
 const tdDrzFree = () => tdDrzAll() - TD_DRZ.reduce((s, d) => s + TD_DRZ_COST.reduce((a, c, j) => a + (tdDrz(d.k + (j + 1)) ? c : 0), 0), 0);
 // Czy da się teraz coś kupić (plakietka na przycisku w krainie, 31c)
 const tdDrzMozna = () => TD_DRZ.some((d) => tdDrzN(d.k) < 4 && tdDrzFree() >= TD_DRZ_COST[tdDrzN(d.k)]);

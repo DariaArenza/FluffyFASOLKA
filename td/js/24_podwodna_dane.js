@@ -62,7 +62,7 @@ let TD_MOC_OD = [0.4, 12]; // [część zdrowia w 1. fali, od której fali pełn
 const TD_MOC_HP = (n) => TD_MOC_OD[0] + (1 - TD_MOC_OD[0]) * Math.min(1, n / TD_MOC_OD[1]);
 function tdHpMul(L, t, n) {
   // po ostatniej fali mapy: zdrowie z niej razy tdInfHp (33)
-  const inf = tdInfHp(L, n);
+  const inf = tdInfHp(L, n) * tdTruHp(n); // trudny poziom (24i)
   n = Math.min(n, L.waves - 1);
   if (TD_EN[t].boss) return inf * L.bossMul * L.hpMul * (1 + 0.06 * L.waves) * (0.35 + (0.65 * (n + 1)) / L.waves);
   const late = Math.max(0, n - 8);

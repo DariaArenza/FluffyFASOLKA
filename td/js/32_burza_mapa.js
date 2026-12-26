@@ -230,8 +230,13 @@ TD_LEVELS.push(
     final: ["boss"],
     wiatr: 14, // co ile s fali wiatr zmienia kierunek
     first: [2, 5, 3, 10],
+    // Żywioł mapy (24h): tu najmocniejsze są wieże gromu, bo przeważają stwory wody i powietrza (Parasolniki, Duchy, Latawce, Burzowy wieloryb)
+    zyw: "grom",
+    ile: { par: 3, duch: 1.6, lat: 0.8, chm: 0.4, zaj: 0.4, kpt: 0.6, isk: 0.6, sli: 2, zol: 2, zuk: 0.5 },
+    obok: "lat", // Chmurak jest odporny na grom, więc pod parasolem idą Latawce
     extra: { isk: 6, par: 8, zaj: 12 },
-    themes: [2, 4, 1, 3], // fala 5 porywisty wiatr, 10 iskierki (z bossem), 15 kryształowa
+    themes: [2, 3, 0, 3], // fala 5 porywisty wiatr, 10 mgła (z bossem), 15 latawce
+    hpq: 0.085, // wzrost zdrowia po 9. fali; 26.12.2026: trudniejsza druga połowa mapy („pierwsze 20 fal też było za łatwe”), przedtem 0.045
     hpMul: 3.7, // 3,3 przed mocniejszymi wieżami (0.9.131), 2,45 przed kartami (0.9.88), 1,7 przed mocami wież (0.9.85), 1,6 przed nowymi kręgami (0.9.78); symulacja 24.12.2026: przy 1,5 wygrywa prawie każdy, przy 1,75 same Kryształowe nigdy; 1,6 – przeciętny gracz wygrywa, początkujący zależnie od obrony
     A: buTrasa(),
     gate: [914, 420],

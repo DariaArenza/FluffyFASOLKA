@@ -38,21 +38,21 @@ const TD_FOE_TXT = {
   smo: "Boss setnej fali. Ma trzy etapy: grzmi, potem woła pomocników i rozdaje tarcze, a na końcu się rozpędza.",
 };
 const TD_FOE_RADA = {
-  lat: "Postaw wieżę gromu: jest na nią podatny, a piorun rani kilka naraz.",
+  lat: "Postaw Wieżę gromu: jest na nią podatny, a piorun rani kilka naraz.",
   chm: "Wieże powietrza go kruszą i wtedy wszystkie wieże biją go mocniej.",
   kpt: "Podpal go: ogień omija pancerz. Dobre są też mocne ciosy i przebicie.",
   por: "Pokonaj go najpierw. Pomoże wieża z dużym zasięgiem.",
   duch: "Spowolnij go i bij gromem, gdy opadnie mgła.",
-  bal: "Trzymaj w pobliżu wieżę gromu na latawce.",
+  bal: "Trzymaj w pobliżu Wieżę gromu na latawce.",
   par: "Częste strzały i piorun najszybciej zużyją parasol.",
   zaj: "Rozstaw wieże powietrza i inne w kilku miejscach drogi, a nie w jednym.",
   sli: "Pokonaj go, zanim nadejdzie reszta.",
   isk: "Pokonaj obie szybko, najlepiej lodem albo wodą. Monety są za parę.",
   pus: "Wystarczy każda szybka wieża blisko bazy.",
-  kro: "Dzwonki wietrzne ranią ją i wszystkie Siewki naraz.",
+  kro: "Dzwonki ranią ją i wszystkie Siewki naraz.",
   kot: "Dotknij oplątanej wieży, aby ją rozplątać.",
   boss: "Rozstaw wieże dalej od siebie, żeby nie ogłuszył wszystkich.",
-  mlat: "Podmuch go rani, ale nie cofnie. Lepsza jest wieża gromu.",
+  mlat: "Podmuch go rani, ale nie cofnie. Lepsza jest Wieża gromu.",
   mchm: "Przyda się wieża, która rani kilka stworów naraz.",
   mkpt: "Podpal go: ogień omija pancerz. Pomoże też przebicie pancerza.",
   mbal: "Pokonaj go daleko od bazy, żeby zdążyć z latawcami.",
@@ -482,10 +482,11 @@ function tdDataTower(x, y, w, k) {
   const D = TD_DATA,
     t = TD_TOWERS[k],
     from = t.mut
-      ? tdMixFrom(k).map(
-          (q) => (TD_MIX4[k] && LAC_ZN[ZY_W[q]]) || ({ pie: "Wieża ognia", des: "Wieża wody", roz: "Wieża ziemi", kul: "Kula / Lodziarnia / Bałwan", ste: "Sterowiec / Dzwonki / Kogucik", mag: "Magnes / Słoik / Cewki" })[q] || TD_TOWERS[q].n,
-        )
-      : null,
+      ? "Powstaje z: " +
+        tdMixFrom(k)
+          .map((q) => lacNazwa(q, k))
+          .join(" + ")
+      : null, // osobny wiersz pod opisem (24e)
     sum = t.cost + t.up.reduce((a, u) => a + u[0], 0),
     rows = tdTowerRows(k),
     bot = y - 50 + Math.min(VH - 16, 336) - 10; // y = góra okienka + 50
@@ -493,7 +494,7 @@ function tdDataTower(x, y, w, k) {
   let nw = ctx.measureText(t.n).width + 110; // napis obok mieści się między nazwą a przyciskiem
   nw += rolaPlak(k, x + nw - 2, y + 4) + 8; // rola wieży (24j)
   // gdy obok roli jest ciasno, napis łamie się na dwa wiersze zamiast się ściskać
-  const nap = from ? [from[0], "+ " + from[1]] : ["do 4. poz.:", `${sum} monet i ${TD_MASTER_EN}◆`],
+  const nap = from ? [] : ["do 4. poz.:", `${sum} monet i ${TD_MASTER_EN}◆`],
     npx = x + w - (t.only4 ? 0 : 128),
     npw = w - nw - (t.only4 ? 0 : 128);
   ctx.font = TDF(700, 11);
@@ -504,6 +505,7 @@ function tdDataTower(x, y, w, k) {
   let cy = y + 38;
   ctx.font = TDF(600, 11);
   for (const l of tdWrap(t.d, w)) (tdDataText(l, x, cy, TDF(600, 11), TDUI.text), (cy += 14));
+  if (from) (tdDataText(from, x, cy, TDF(800, 11), TDUI.violetD, "left", w), (cy += 14));
   const gold = (gy, s) => {
     // długi opis łamie się na dwa wiersze, jeśli jest miejsce w okienku
     ctx.font = TDF(700, 11);
@@ -523,7 +525,7 @@ function tdDataTower(x, y, w, k) {
   const N = rows[0][1].length,
     lv = Math.min(D.lv, N - 1),
     bw = (w - 5 * (N - 1)) / N;
-  cy = y + 56;
+  cy = Math.max(y + 56, cy - 8);
   for (let i = 0; i < N; i++)
     tdBtn(x + i * (bw + 5), cy, bw, 21, N === 5 && i > 2 ? "Poziom 4   " : "Poziom " + (t.only4 ? 4 : i + 1), () => ((D.lv = i), tdSfx("tap")), { violet: i === lv, soft: 1, fs: 10.5 });
   if (N === 5) for (const i of [3, 4]) pozZnak(t.wayI[i - 3], x + i * (bw + 5) + bw / 2 + 25, cy + 10.5, 1.25, i === lv ? "#FFFFFF" : TDUI.text); // znak drogi (28zl)
