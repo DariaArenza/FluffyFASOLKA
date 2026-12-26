@@ -302,7 +302,7 @@ Object.assign(SFX, {
 // f – barwa szumu (Hz), v – głośność (ciszej niż strzały wież: gra bez przerwy, więc inaczej je zagłusza), fal – jak mocno faluje, od – odgłosy. Klucz: styl mapy
 const ZJ_TLO = {
   laka: { f: 520, v: 0.0018, fal: 0.6, od: ["t_ptak", "t_ptak", "t_dzwonek"] },
-  mieta: { f: 1500, v: 0.0019, fal: 0.25, od: ["t_kropla", "t_ptak", "t_kropla"] },
+  mietaM: { f: 1500, v: 0.0019, fal: 0.25, od: ["t_kropla", "t_ptak", "t_kropla"] },
   hala: { f: 420, v: 0.0018, fal: 0.5, od: ["t_dzwonek", "t_owca", "t_dzwonek"] },
   burzaM: { f: 2600, v: 0.0017, fal: 0.12, od: ["t_kropla"] },
 };

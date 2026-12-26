@@ -37,6 +37,7 @@ function tdCamTo(x, y) {
   tdCamClamp();
 }
 function tdCamDrag(dx, dy) {
+  przejStop(); // 26h
   TDcam.x -= dx;
   TDcam.y -= dy;
   tdCamClamp();

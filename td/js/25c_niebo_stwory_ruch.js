@@ -64,7 +64,7 @@ function tdFoeNew(type, mul) {
       fogCd: 0,
       seedCd: def.seed ? def.seed[0] * 0.6 : 0,
       welCd: def.weln ? def.weln[0] * 0.6 : 0,
-      off: tdRodz(type) === "lat" ? (Math.random() - 0.5) * 10 : 0, // stado nie leci gęsiego
+      off: 0, // przesunięcie rysunku w dół; pas na drodze daje stworyBok (26b)
     };
   zyDaj(e); // żywioł stwora (24j)
   tdPosAt(e);

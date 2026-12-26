@@ -66,17 +66,40 @@ const buTon = (P, v) => {
     w = 0.45 * f + 0.55 * Math.max(0, Math.min(1, (f - 0.3) / 0.4));
   return P[i].map((a, k) => a + (P[i + 1][k] - a) * w);
 };
-const BU_BRC = {};
+// Jedna bryła liczy się ok. 0,3 s, więc liczenie jest podzielone (yield): w krainie idzie po trochu co klatkę (buGoryKrok, woła przygTick w 26h),
+// a gdy bryła jest potrzebna wcześniej, buBryla kończy ją od razu.
+const BU_BRC = {},
+  BU_TOK = {}; // bryły w trakcie liczenia
 function buBryla(n) {
+  const key = n + TS.g;
+  if (!BU_BRC[key]) while (!buBrylaKrok(n, TS));
+  return BU_BRC[key];
+}
+// następny kawałek bryły n w barwach st; true – gotowa
+function buBrylaKrok(n, st) {
+  const key = n + st.g;
+  if (BU_BRC[key]) return true;
+  const r = (BU_TOK[key] = BU_TOK[key] || buBrylaLicz(n, st)).next();
+  if (r.done) ((BU_BRC[key] = r.value), delete BU_TOK[key]);
+  return r.done;
+}
+// góry Burzowej przełęczy przez najwyżej ms milisekund; true – wszystkie gotowe
+function buGoryKrok(ms) {
+  const t = performance.now();
+  for (const n of BU_BRYLY.keys()) while (!buBrylaKrok(n, TP_ST.burzaM)) if (performance.now() - t > ms) return false;
+  return true;
+}
+function* buBrylaLicz(n, TS) {
   const B = BU_BRYLY[n],
-    key = n + TS.g;
-  if (BU_BRC[key]) return BU_BRC[key];
-  const G = 2,
+    G = 2,
     K = 3,
     w = (B.x1 - B.x0) * G + 1,
     d = (B.z1 - B.z0) * G + 1,
     A = new Float32Array(w * d);
-  for (let j = 0; j < d; j++) for (let i = 0; i < w; i++) A[j * w + i] = B.h(B.x0 + i / G, B.z0 + j / G);
+  for (let j = 0; j < d; j++) {
+    for (let i = 0; i < w; i++) A[j * w + i] = B.h(B.x0 + i / G, B.z0 + j / G);
+    if (j % 8 === 7) yield;
+  }
   const at = (gx, gz) => {
     gx = Math.max(0, Math.min(w - 1.001, gx));
     gz = Math.max(0, Math.min(d - 1.001, gz));
@@ -100,6 +123,7 @@ function buBryla(n) {
     Z = [TS.edge[0], TS.edge[1], TS.laka, TS.g, TS.near[0]].map(buHex),
     wD = [buHex("#454D92"), buHex(BU_NIEB.d), [255, 255, 255], buHex(BU_NIEB.l), buHex(BU_NIEB.c)];
   for (let px = 0; px < W; px++) {
+    if (px % 8 === 7) yield;
     let top = H;
     const gx = (px / K) * G,
       X = B.x0 + px / K;
@@ -148,7 +172,7 @@ function buBryla(n) {
     }
   }
   cx.putImageData(I, 0, 0);
-  return (BU_BRC[key] = { C, x: B.x0, y: Y0, w: B.x1 - B.x0, h: H / K });
+  return { C, x: B.x0, y: Y0, w: B.x1 - B.x0, h: H / K };
 }
 const buBrylaRys = (n) => {
   const b = buBryla(n);

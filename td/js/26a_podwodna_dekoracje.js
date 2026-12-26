@@ -6,7 +6,8 @@ function tdDrawStatic(f) {
 // Nieruchoma część mapy rysowana raz do pamięci (cała mapa z zapasem TD_ST_M dookoła), potem tylko kopiowana z przesunięciem kamery.
 // Na czas rysowania VW/VH udają rozmiar tej pamięci, a f – mapę przesuniętą o zapas, więc „brzegi ekranu” to brzegi zapasu.
 const TD_ST_M = 120;
-function tdStatic(f) {
+// tdStaticRys – samo narysowanie do pamięci (też wcześniej, przy karcie mapy: 26h); zwraca wymiary
+function tdStaticRys() {
   const M = TD_ST_M,
     cw = TD_W + 2 * M,
     ch = TD_H + 2 * M,
@@ -37,7 +38,12 @@ function tdStatic(f) {
     VH = vh;
     ctx = main;
     TDST.k = key;
+    TDST.lv = TD.lv;
   }
+  return { M, cw, ch };
+}
+function tdStatic(f) {
+  const { M, cw, ch } = tdStaticRys();
   // kopiowanie z przesunięciem kamery, wyrównane do pikseli ekranu
   const px = Math.round((f.mx - M) * S * dpr) / dpr,
     py = Math.round((f.my - M) * S * dpr) / dpr;

@@ -53,6 +53,7 @@ Fale specjalne co 5 (`themes`): Stado latawców, Kryształowa, Porywisty wiatr, 
 - Odrzucone: stałe −50% od początku (za trudne dla gracza, który nic nie zmienia).
 
 ## Zasady wyglądu
+- **Tłum idzie całą szerokością drogi** (zgoda użytkowniczki 26.12.2026; dawniej stwory zlewały się w jeden pas): każdy ma swój pas, do 10 px od środka, trochę inną wielkość i cień na ziemi, a Latawce trzy odcienie (`stworyBok`, 26b; `LAT_OD`, 28k). To tylko rysunek: logika, celowanie i balans liczą środek drogi. Bossowie idą środkiem.
 - Miękko, uroczo, bez konturu, światło z lewej, stwór patrzy w prawo. Od razu widać, kim jest i co robi; stan (kubraczek, mgła, tarcza, parasol) jest widoczny na stworze.
 - **Stwór nie może się mylić z ozdobą ani innym stworem.** Owce Wełnianej Doliny mają loczki i barwy krem–brzoskwinia–róż, bo Chmurak jest gładki i biały.
 - **Boss odcina się od mapy i jest wyraźnie większy:** barwy, których na mapie nie ma, mocny kontrast jasności.

@@ -226,9 +226,9 @@ const TD_MAPA2 = (() => {
         [1010, 420, 100, 0.55],
       ], // chmury Krainy Wiatru dookoła mapy (31d); tu cieńsze: [x, y, promień, ile razy] – drzewo i altanka
       tp: TP_M2,
-      styl: "mieta",
+      styl: "mietaM",
       seeds: 1, // nasionka płynące z wiatrem (dmDrift, 28m)
-      pal: {}, // barwy planszy daje styl „mieta” (28q)
+      pal: {}, // barwy planszy daje styl „mietaM” (28q)
       deco: [],
       isles: [],
     },

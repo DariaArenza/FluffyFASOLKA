@@ -36,10 +36,17 @@ function skyEnPuff(x, y, r, c, s) {
     ctx.fill();
   }
 }
+// Odcienie Latawca (e.od): [ciało, ciało jaśniejsze, pola płótna, jasne pole, ciemne pole, tylne skrzydło]
+const LAT_OD = [
+  ["#F2A93B", "#FFCB4F", "#FF7F8A", "#FFB3A6", "#E8637A", "#D9566B"],
+  ["#EE9A3C", "#FFBE58", "#F56E9A", "#FFABC4", "#DB5586", "#C44877"],
+  ["#EDB53C", "#FFDB66", "#FF9166", "#FFC39A", "#EE7450", "#D96244"],
+];
 const SKY_EN = {
   // Latawiec: żółty ptaszek, skrzydła z koralowego płótna latawca, ogonek z kokardkami
   lat(e, wob) {
-    const fl = Math.sin(11 * T + e.ph),
+    const O = LAT_OD[e.od || 0],
+      fl = Math.sin(11 * T + e.ph),
       ty = (d) => 1 + 2.2 * Math.sin(5 * T + e.ph - d * 0.35);
     ctx.strokeStyle = "#F7E3B5";
     ctx.lineWidth = 1.2;
@@ -56,16 +63,16 @@ const SKY_EN = {
       skyEnPoly(c, [x, y, x - 1.8, y + 2.6, x + 1.8, y + 2.6]);
     });
     // skrzydło z tyłu
-    skyEnPoly("#D9566B", [3, -2, 2, -11 - 2 * fl, -4, -8 - 1.5 * fl, -3, -1]);
+    skyEnPoly(O[5], [3, -2, 2, -11 - 2 * fl, -4, -8 - 1.5 * fl, -3, -1]);
     // ciało i głowa
-    ctx.fillStyle = "#F2A93B";
+    ctx.fillStyle = O[0];
     ell(-0.5, 1, 7.4, 5);
-    ctx.fillStyle = "#FFCB4F";
+    ctx.fillStyle = O[1];
     ell(0, 0, 7.4, 4.9);
     circ(5, -2.6, 4.4);
     ctx.fillStyle = "#FFEDB8";
     ell(1.6, 2.2, 4.6, 2.3);
-    skyEnPoly("#F2A93B", [3.4, -6.4, 2.4, -9.6, 5.4, -6.8]);
+    skyEnPoly(O[0], [3.4, -6.4, 2.4, -9.6, 5.4, -6.8]);
     // skrzydło-latawiec z przodu: romb z czterech pól
     const wy = -10 - 3 * fl,
       a = [2, 0],
@@ -73,10 +80,10 @@ const SKY_EN = {
       c = [-10, wy * 0.55],
       d = [-6, 2],
       m = [-4, wy * 0.35];
-    skyEnPoly("#FF7F8A", [...a, ...b, ...m]);
-    skyEnPoly("#FFB3A6", [...b, ...c, ...m]);
-    skyEnPoly("#FF7F8A", [...c, ...d, ...m]);
-    skyEnPoly("#E8637A", [...d, ...a, ...m]);
+    skyEnPoly(O[2], [...a, ...b, ...m]);
+    skyEnPoly(O[3], [...b, ...c, ...m]);
+    skyEnPoly(O[2], [...c, ...d, ...m]);
+    skyEnPoly(O[4], [...d, ...a, ...m]);
     skyEnPoly("#F2873B", [8.8, -3.6, 12.4, -2, 8.8, -0.8]);
     ctx.fillStyle = "#FF9E8F";
     ell(5.4, -0.6, 1.4, 0.9);

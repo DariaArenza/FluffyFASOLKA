@@ -266,7 +266,7 @@ const TD_MAPA3 = Object.assign({}, TD_LEVELS[0], {
     [341, 108],
     [612, 108],
   ], // kręgi przy sennych kafelkach: wieże strzelają o TD_SEN wolniej (każdy musi być też w pads)
-  sky: { top: 1, deco: [], tp: TP_M3, styl: "hala", pal: {}, isles: [], small: [] },
+  sky: { top: 1, deco: [], tp: TP_M3, styl: "hala", jasnaKraw: 1, pal: {}, isles: [], small: [] },
 });
 TD_LEVELS.push(TD_MAPA3);
 tdUnlFix(); // stary zapis: kto wygrał mapę 2, ma mapę 3 od razu otwartą (24i policzyło to, zanim mapa 3 była na liście)

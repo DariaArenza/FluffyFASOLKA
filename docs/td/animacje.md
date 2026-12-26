@@ -42,5 +42,5 @@ Każda animacja musi je sprawdzać. Działanie gry zostaje takie samo; zamiast r
 - Granica klatki to 16 ms na komputerze pomiarowym; mapy mają ok. 7–11 ms, zjawisko dodaje 2–3 ms.
 - Nieruchome rzeczy rysuj raz do warstwy stałej (`skyTopStatic`), powtarzane i skomplikowane z pamięci (`dmSprite`). Włóczka Kota rysowana co klatkę kosztowała 6 ms.
 - Rzadkie krycia grupuj (jedno `stroke` na wiele źdźbeł). Pomijanie rzeczy poza ekranem nic nie dawało.
-- Góry Burzowej przełęczy liczą się raz przy wejściu (ok. 0,6 s).
+- **Rysunki mapy powstają przed wejściem** (26h, `przygTick`; zgoda użytkowniczki 26.12.2026): nieruchoma część mapy i chmury dookoła przy otwartej karcie mapy, a góry Burzowej przełęczy (ok. 0,6 s) po 5 ms na klatkę już w krainie. Pierwsza klatka po „Graj” trwa ok. 60 ms zamiast 260–860 ms. Po „Następna mapa” z ekranu wygranej rysunki nadal powstają od razu przy wejściu. Rysunek zostawiony w pamięci trzeba od razu skopiować na inne płótno, bo przeglądarka odkłada pracę do pierwszego użycia.
 - Płynność na prawdziwym telefonie sprawdzają testerzy.
