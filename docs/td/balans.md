@@ -215,3 +215,34 @@ Późna fala 45–60 s, mapa ok. 11–16 min przy ×1. Wszystkie stwory wychodz�
 
 ## Niesprawdzone
 Fale 61–100 z drzewkiem „Żywioły”; Wełniana Dolina po 20. fali z drzewkiem; trudność na prawdziwych graczach.
+
+## Ile bije każda wieża (lbd-0.9.129, 25.12.2026)
+Pięć takich samych wież na co drugim kręgu (pierwsze pięć), bez ulepszeń i kart; średnia z Wietrznej łąki i Burzowej przełęczy, po jednej grze. Liczba: jaki procent zdrowia całej fali zabrały. Najwyżej 100%, więc mocnych nie rozróżnia; wynik zależy też od żywiołu fali.
+
+| Wieża | fala 6, poziom 1 | fala 14, poziom 3 |
+|---|---|---|
+| Lodziarnia | 100% | 92% |
+| Dzwonki | 88% | 82% |
+| Sterowiec | 93% | 79% |
+| Muszla | 98% | 78% |
+| Śnieżna kula | 81% | 74% |
+| Smocze jajo | 70% | 73% |
+| Magnes | 74% | 65% |
+| Deszczowa | 84% | 64% |
+| Akwarium | 72% | 62% |
+| Cewki | 86% | 62% |
+| Moździerz | 76% | 59% |
+| Kret | 79% | 59% |
+| Bańki mydlane | 90% | 55% |
+| Kryształowa | 80% | 51% |
+| Lampiony | 68% | 50% |
+| Różana | 67% | 50% |
+| Muchomor | 88% | 50% |
+| Wiatraczek | 0% | 47% |
+| Gromu | 82% | 43% |
+| Piecyk | 78% | 34% |
+| Bałwanek | 80% | 29% |
+| Soczewka | 76% | 24% |
+| Słoik z piorunem | 23% | 15% |
+| Podmuch | 26% | 14% |
+| Altana | 0% | 0% |

@@ -1,7 +1,7 @@
 // 34b_karty.js — Little Bean Defense: karty nagród (lbd-0.9.88). Po co 3. fali gracz wybiera jedną z trzech losowych kart, po 20. fali co 5.
 // Karta działa do końca tej gry, więc każda gra jest inna. Zapis (33e): TD.karty – lista id, TD.kartN – ile razy wybrano, TD.kartS – ziarno losowania
 // (po wczytaniu gry wypadają te same karty), TD.kartR – ile razy dolosowano. Stałe ulepszenia za gwiazdki to coś innego (33d).
-// Karta: [rodzaj, nazwa, opis, warunek]. Rodzaje: a – atak, m – monety, o – obrona, r – ryzyko, n – od razu (może wypaść znowu). Ikonki – 34c.
+// Karta: [rodzaj, nazwa, opis, warunek]. Rodzaje: a – atak, m – monety, o – obrona, r – ryzyko, n – od razu (może wypaść znowu). Ikonki – 34c, znaki na mapie i na karcie wieży – 34e.
 const TD_KART = {
   ogien: ["a", "Płonące pioruny", "Pioruny podpalają: przez 3 s stwór dostaje jeszcze połowę obrażeń.", () => kartMa("grom")],
   szron: ["a", "Lodowe kryształy", "Trafienie Kryształowej spowalnia stwora o 25% na sekundę.", () => kartMa("kry")],
@@ -105,7 +105,7 @@ function kartSpawn(e) {
   TD.spN = (TD.spN || 0) + 1;
   if (!TD.karty || TD_EN[e.t].boss) return;
   if (kar("umowa")) e.hp = e.max = Math.round(1.2 * e.max);
-  if (kar("prysz") && TD.spN <= 8) e.hp = Math.ceil(e.hp / 2);
+  if (kar("prysz") && TD.spN <= 8) ((e.hp = Math.ceil(e.hp / 2)), tdFx(TD.L.gate[0], TD.L.gate[1] - 10, "#8FD0F7", 6, true));
   if (kar("zloty") && TD.spN >= 4 && !TD.zlF) ((TD.zlF = 1), (e.zl = 1), (e.gold = TD_EN[e.t].gold + 30));
 }
 // Początek fali (tdStartWave, 25)
@@ -152,8 +152,8 @@ function kartTick(dt) {
 }
 // Wzmocnienia wież z kart (koniec tdAuras, 25b)
 function kartAuras() {
-  // mnoży pole wieży i zgłasza premię na jej kartę (37)
-  const daj = (w, id, co, v) => ((w[co === "c" ? "bC" : co === "d" ? "bD" : "bR"] *= v), prDodaj(w, TD_KART[id][1], co, v));
+  // mnoży pole wieży i zgłasza premię na jej kartę (37); „k:” – źródłem jest karta, kartWiezyTxt (34e) zbiera je w jeden akapit
+  const daj = (w, id, co, v) => ((w[co === "c" ? "bC" : co === "d" ? "bD" : "bR"] *= v), prDodaj(w, "k:" + TD_KART[id][1], co, v));
   if (TD.odw > 0) for (const w of TD.towers) daj(w, "wcz", "c", 0.67);
   if (!TD.karty) return;
   const W = TD.towers,
@@ -161,6 +161,7 @@ function kartAuras() {
     best = kar("gwiaz") ? W.reduce((a, w) => ((w.kills || 0) > ((a && a.kills) || 0) ? w : a), null) : null,
     walka = TD.mode === "wave";
   for (const w of W) {
+    w.gwi = w === best; // gwiazda na mapie (34e)
     const s = (kar("para") || kar("sam")) && W.some((o) => o !== w && Math.hypot(o.x - w.x, o.y - w.y) <= KART_SASIAD);
     if (s && kar("para")) daj(w, "para", "c", 0.8);
     if (!s && kar("sam")) daj(w, "sam", "d", 1.5);

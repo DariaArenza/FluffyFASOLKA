@@ -138,7 +138,15 @@ function prWiersze(w, maxW) {
   if (w.obrW >= 1) pisz(`Obrażenia: ${prLiczba(w.obrF || 0)} ${f}, ${prLiczba(w.obrW)} w grze`, "#B83468");
   if (w.pomW >= 1) pisz(`Pomoc: +${prLiczba(w.pomF || 0)} ${f}, +${prLiczba(w.pomW)} w grze`, "#23855A");
   if (w.farZ && kupTrwa(w.farD)) pisz(`Farba: bije też żywiołem ${ZY[w.farZ].d} do ${w.farD}. fali`, "#A8641A");
-  for (const [z, s] of prLista(w)) pisz(`▲ ${z}: ${s}`, "#2A6DB5");
+  const L = prLista(w),
+    zKart = (z) => z.startsWith("k:");
+  for (const [z, s] of L) if (!zKart(z)) pisz(`▲ ${z}: ${s}`, "#2A6DB5");
+  // karty nagród w jednym akapicie, najwyżej pięć wierszy (34e)
+  const kt = kartWiezyTxt(w, L.filter(([z]) => zKart(z)).map(([z, s]) => `${z.slice(2)} (${s})`));
+  if (kt) {
+    const l = tdWrap(kt, maxW);
+    l.slice(0, 5).forEach((q, i) => out.push([i === 4 && l.length > 5 ? q.replace(/[,:]?\s*\S*$/, "…") : q, "#6A51B8"]));
+  }
   return out;
 }
 const prPasekH = (l) => (l.length ? l.length * 12 + 10 : 0);

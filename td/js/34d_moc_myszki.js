@@ -318,6 +318,7 @@ function oblBtn(x, y, w, h) {
   tdBtn(x, y, w, h, "Obłok", oblCeluj, { ico: "cloud", fs: 13, lewo: 9, pole: 6 });
   if (TD.obl >= 2) uiKropka(x + w - 14, y + h / 2, "2");
   else ((ctx.fillStyle = "#FFD95E"), tdStar(x + w - 14, y + h / 2, 6.5));
+  kartObloczek(x + 2, y + 1); // karta „Miękki obłok” (34e)
 }
 // Podpowiedź w czasie celowania
 function oblPodp() {

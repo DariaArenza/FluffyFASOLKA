@@ -110,7 +110,7 @@ function tdHit(e, dmg, pierce, quiet, src) {
   const hp0 = e.hp;
   e.hp -= dmg;
   if (!quiet) e.hit = 0.12;
-  if (e.hp > 0 && !def.boss && e.hp < 0.12 * e.max && kar("dob")) e.hp = 0; // „Zamiatanie”
+  if (e.hp > 0 && !def.boss && e.hp < 0.12 * e.max && kar("dob")) ((e.hp = 0), tdFx(e.x, e.y, "#FFFFFF", 5)); // „Zamiatanie”
   if (e.hp > 0) tdMocPo(e, src);
   prTraf(e, src, hp0 - Math.max(0, e.hp)); // obrażenia wieży (37)
   if (e.hp > 0) return;
