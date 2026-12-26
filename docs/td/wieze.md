@@ -1,6 +1,6 @@
 # Little Bean Defense – wieże, ulepszenia, karty i obłok
 
-Stan na lbd-0.9.133. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Liczby każdej wieży są w `td/js/24c_niebo_wieze.js`, `24k_niebo_ogien.js`, `24l_niebo_woda.js`, `24m_niebo_ziemia.js`, `24n_niebo_lod.js`, `24o_niebo_powietrze.js`, `24p_niebo_grom.js`, `24pb_niebo_bijace.js`, `24e_niebo_laczenie.js`, `24q_niebo_laczenie2.js`, `24r_niebo_laczenie3.js` i `24s_niebo_laczenie4.js`; tutaj zasady, wygląd i decyzje.
+Stan na lbd-0.9.135. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Liczby każdej wieży są w `td/js/24c_niebo_wieze.js`, `24k_niebo_ogien.js`, `24l_niebo_woda.js`, `24m_niebo_ziemia.js`, `24n_niebo_lod.js`, `24o_niebo_powietrze.js`, `24p_niebo_grom.js`, `24pb_niebo_bijace.js`, `24e_niebo_laczenie.js`, `24q_niebo_laczenie2.js`, `24r_niebo_laczenie3.js` i `24s_niebo_laczenie4.js`; tutaj zasady, wygląd i decyzje.
 
 ## Wieże do budowania (pozostałe wieże: niżej, każdy żywioł osobno)
 | Wieża | Rola | Wygląd (zaakceptowany) | Poziom 4: jedna z dwóch dróg |
@@ -22,7 +22,7 @@ Stan na lbd-0.9.133. **Opis stanu, nie historia:** zmianę wpisz w miejsce stare
 Prośba użytkowniczki: „za mało wież bijących, za dużo wspierających, mało która robi porządne obrażenia”. Bijących było dość (16 z 25), ale biły słabiej niż spowalniające: Lodziarnia zabierała tłumowi prawie trzy razy więcej niż Piecyk.
 - **Bije (20):** Kryształowa, Gromu, Piecyk, Soczewka, Lampiony, Smocze jajo, Muszla, Akwarium, Różana, Moździerz, Muchomor, Sterowiec, Dzwonki, Bałwanek, Słoik, Cewki, Studnia, Kogucik, Olbrzym i **Podmuch** (przedtem wspierał). **Spowalnia (6):** Wiatraczek, Śnieżna kula, Lodziarnia, Magnes, Kret, Bańki. **Wspiera (2):** Altana, Deszczowa.
 - Wzmocnione za zgodą użytkowniczki (lbd-0.9.131): Podmuch ×2 i rani wszystkich w kręgu 42 od celu (cofa dalej tylko cel), Piecyk i jego ogień +50%, Bałwanek +40%, Gromu +30%, Lampiony i ich ogień +30%, Różana +25%, Soczewka ma cztery promienie od 1. poziomu, „bo to słońce” (użytkowniczka; główny bez zmian i trzy boczne po 20%, Pryzmat: po 40%; odrzucone: główny +20% i boczne po 30%, bo wtedy same soczewki wygrywały 80–100% gier), Kryształowa +15%, Słoik ładuje się o ok. 20% szybciej, Wiatraczek rani od 1. poziomu (3 / 5 / 8 na sekundę). Stwory dostały za to 12% zdrowia. Pomiary: `balans.md`.
-- **Wież nie usuwamy ani nie osłabiamy, raczej dodajemy** (użytkowniczka, 26.12.2026). Menu budowy i Poradnik (3 rzędy po 9) są pełne: następna wieża wymaga nowego układu.
+- **Wież nie usuwamy ani nie osłabiamy, raczej dodajemy** (użytkowniczka, 26.12.2026). Wyjątek: Studnia (lbd-0.9.135), bo użytkowniczka sama wskazała jej 62 obrażenia przy ok. 15 u innych i poprosiła o poprawę balansu. Bije teraz częściej i słabiej (28 co 1,2 s zamiast 62 co 2,2 s), razem o ok. 17% mniej na sekundę. **Nowa wieża nie może mieć na 1. poziomie obrażeń dużo większych od innych**, chyba że to jej sens (Słoik, Olbrzym). Wzmocnione wtedy: Kogucik, Akwarium i Smocze jajo. Menu budowy i Poradnik (3 rzędy po 9) są pełne: następna wieża wymaga nowego układu.
 - **Trzy nowe wieże tylko do bicia (24pb, w grze od lbd-0.9.133)**, wybór i zgoda użytkowniczki 26.12.2026. Bez spowalniania i wspierania, każda bije inaczej. Odrzucone: Ośmiornica, Kaczuszka w wannie, Bumerang, Papierowe samoloty, Kaktus, Słonecznik.
 
 | Wieża | Co robi | Wygląd | Poziom 4 | Moce 2 / 3 / 5 / 6 / 7 |
@@ -32,7 +32,7 @@ Prośba użytkowniczki: „za mało wież bijących, za dużo wspierających, ma
 | Kamienny olbrzym `olb` (ziemia, 100) | pięść spada na najsilniejszego blisko, obok połowa; najkrótszy zasięg | głazy, mech i kwiatek na głowie, podniesiona pięść | Dwie pięści / Pięść jak góra | Mocny cios / Trzęsienie / Wybuch / Łamacz osłon / obie drogi |
 
 - **Cztery łączenia pod obrażenia (24s)**, użytkowniczka, 26.12.2026: „Więcej można dodać łączenia wież typowo pod DMG”, „narysuj wszystkie cztery łączenia”. Dowolna wieża żywiołu z dowolną: ogień + ziemia = **Wulkan** `wul` (lawa w największą grupę), ogień + grom = **Fajerwerki** `faj` (rakieta w najsilniejszego, iskry 40% obok), woda + powietrze = **Wodna armata** `arm` (linia przez pół mapy, przez pancerz), ziemia + grom = **Meteoryt** `met` (rzadko, cała mapa). Nowe trzy wieże pasują też do dawnych łączeń swojego żywiołu.
-- Szkice przyjęte: `docs/narzedzia/lbd_szkice_bijace.js`, `lbd_szkice_bijace2.js`. Liczby w grze są inne niż na szkicach: Studnia bije o ok. 30% mocniej (sama woda przegrywała), a łączenia o ok. 15% słabiej (żeby początkującym nie było za łatwo). Pomiary: `balans.md`.
+- Szkice przyjęte: `docs/narzedzia/lbd_szkice_bijace.js`, `lbd_szkice_bijace2.js`. Liczby w grze są inne niż na szkicach: łączenia o ok. 15% słabiej (żeby początkującym nie było za łatwo). Pomiary: `balans.md`.
 - Znaczek roli (`ROLE`, `rolaW` 24j; `rolaIko`, `rolaPlak` 28za): w menu budowy kółko po prawej stronie wieży, na karcie i w Poradniku plakietka z podpisem, a wyjaśnienie w „Jak grać” → „Cel gry”. Pomarańczowy miecz, niebieski ślimak, zielone serce. Odrzucone: ukośny miecz na czerwonym tle, bo wyglądał jak znak zakazu.
 
 ## Poziomy
