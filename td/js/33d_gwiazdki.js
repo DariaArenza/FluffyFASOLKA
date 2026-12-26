@@ -175,7 +175,7 @@ if (TDS.drz) for (let j = 1; j < 5; j++) if (TDS.drz["pie" + j]) ((TDS.drz["ogn"
 const tdDrz = (id) => !!(TDS.drz && TDS.drz[id]);
 const tdDrzN = (k) => TD_DRZ_COST.filter((_, j) => tdDrz(k + (j + 1))).length; // ile kupionych w gałęzi
 // Zdobyte gwiazdki: z map i za setne fale; tdDrzFree – jeszcze niewydane
-const tdDrzAll = () => TD_LEVELS.reduce((s, _, i) => s + (TDS.stars[i] || 0) + (TDS.w100[i] ? TD_FAR_STARS : 0), 0);
+const tdDrzAll = () => [TDS, TDS.tru].reduce((q, W) => q + TD_LEVELS.reduce((s, _, i) => s + (W.stars[i] || 0) + (W.w100[i] ? TD_FAR_STARS : 0), 0), 0); // zwykły i trudny poziom
 const tdDrzFree = () => tdDrzAll() - TD_DRZ.reduce((s, d) => s + TD_DRZ_COST.reduce((a, c, j) => a + (tdDrz(d.k + (j + 1)) ? c : 0), 0), 0);
 // Czy da się teraz coś kupić (plakietka na przycisku w krainie, 31c)
 const tdDrzMozna = () => TD_DRZ.some((d) => tdDrzN(d.k) < 4 && tdDrzFree() >= TD_DRZ_COST[tdDrzN(d.k)]);

@@ -127,17 +127,26 @@ function tdWaveFar(L, w) {
     pool = TD_FAR_POOL.concat(...TD_NOWE.filter((t) => w >= TD_EN[t].far).map((t) => [t, t])),
     nowy = TD_EORD.find((t) => TD_EN[t].far === w && !TD_EN[t].boss), // debiut stwora
     groups = [],
+    // żywioł mapy (24h): rodzaj z L.ile trafia się tyle razy częściej, a zamiast Chmuraka obok innych idzie L.obok
+    ile = L.ile || {},
+    waga = pool.map((k) => (ile[k] === undefined ? 1 : ile[k])),
+    suma = waga.reduce((a, b) => a + b, 0),
+    los = () => {
+      let q = r() * suma;
+      const i = waga.findIndex((u) => (q -= u) < 0);
+      return pool[i < 0 ? 0 : i];
+    },
     // przedrostek „m” tylko tam, gdzie wszystkie stwory grupy mają już wersję mroczną
     add = (k, m) => {
-      const g = TD_FAR_G[k](m);
+      const g = TD_FAR_G[k](m).map((q) => (L.obok && k !== "chm" && q[0] === m + "chm" ? [m + L.obok, q[1]] : q));
       groups.push(g.map(([t, a]) => [w >= tdFarFoe(t) ? t : tdRodz(t), a]));
     };
   if (nowy) for (let i = 0; i < 3; i++) add(tdRodz(nowy), "m");
   // w każdej fali kończącej się na 3 i 8 połowa grup to jeden rodzaj
-  const th = w % 5 === 3 && !nowy ? pool[Math.floor(r() * pool.length)] : "",
+  const th = w % 5 === 3 && !nowy ? los() : "",
     N = Math.round(12 + 0.13 * Math.min(s, 100));
   while (groups.length < N) {
-    const k = th && groups.length < N / 2 ? th : pool[Math.floor(r() * pool.length)];
+    const k = th && groups.length < N / 2 ? th : los();
     add(k, mrok(k));
   }
   for (let t = groups.length - 1; t > 0; t--) {
@@ -275,8 +284,9 @@ function tdRkBuy(w) {
 const TD_FAR_STARS = 3; // tyle gwiazdek do Ulepszeń daje pierwsze pokonanie setnej fali na mapie
 function tdFarWin() {
   const i = TD.lv,
-    first = !TDS.w100[i];
-  TDS.w100[i] = 1;
+    W = tdWyn(),
+    first = !W.w100[i];
+  W.w100[i] = 1;
   tdInfSave();
   TD.res = { win: true, far: 1, first, cleared: TD.wave, ch: 0, hats: [], stars: 3, shown: false, t: 0 };
   TD.mode = "win";

@@ -251,8 +251,13 @@ const TD_MAPA3 = Object.assign({}, TD_LEVELS[0], {
   przeloty: ["ptaki", "cien", "owieczka"], // 29g: zamiast chmurki obłoczek-owieczka
   // Fale: co dwie–trzy fale nowy gość – Chmuraki 2, Iskierki 3, Ptaki 5, Ślimaki 7, Porywacze 9, Duchy 11
   first: [2, 5, 9, 11],
+  // Żywioł mapy (24h): tu najmocniejsze są wieże lodu i wody, bo przeważają stwory ognia (Iskierki, Kot Kłębuś)
+  zyw: "lod",
+  ile: { isk: 5, lat: 0.6, chm: 0.4, kpt: 0.6, zaj: 0.4, duch: 0.5, kom: 3, zuk: 0.5 },
+  obok: "isk",
   extra: { isk: [3, 3], sli: [7, 4] }, // główne stwory tej mapy: z czasem coraz więcej par i ślimaków
-  themes: [4, 1, 5, 0], // fala 5 iskierki, 10 kryształowa (z bossem), 15 ślimaki
+  themes: [4, 5, 4, 0], // fala 5 iskierki, 10 ślimaki (z bossem), 15 iskierki
+  hpq: 0.07, // wzrost zdrowia po 9. fali; 26.12.2026: trudniejsza druga połowa mapy („pierwsze 20 fal też było za łatwe”), przedtem 0.045
   hpMul: 2.91, // 2,6 przed mocniejszymi wieżami (0.9.131), 2,1 przed kartami (0.9.88), 1,35 przed mocami wież (0.9.85), 1,4 przed nowymi kręgami (0.9.78); symulacja 24.12.2026 (15 losowań): przeciętny gracz wygrywa każdą obroną, początkujący – Kryształowa + Gromu ok. połowy gier; przy 1,5 wygrywa już tylko samymi Gromu, przy 1,3 prawie wszystkim
   // pole seed zostaje z mapy 1 – zależy od niego też rysunek tła (28)
   A: tpTrasa3(),

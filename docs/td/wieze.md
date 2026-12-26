@@ -84,7 +84,8 @@ Prośba użytkowniczki: „za mało wież bijących, za dużo wspierających, ma
 - **Osłabione w lbd-0.9.111** (zgoda użytkowniczki 25.12.2026): Gwiezdny balon −25% obrażeń (34/51/73/104), Zimowa altana: przyspieszenie 15–23% zamiast 20–30%, szron 5–10% zamiast 10–20%. Powód i odrzucone warianty: `balans.md`, „Osłabienie Balonu i Zimowej altany”.
 - Na mapie balon lata, a na kręgu zostaje przystań z gwiazdą (jak maszt Sterowca). Karuzela kręci się i świeci tym mocniej, im większy tłum.
 
-Na karcie wieży, pod „i”, liliowy pasek mówi, czemu nie da się połączyć, i pokazuje obrazki pasujących wież: nic pasującego blisko, różne poziomy, brak ◆ albo wieża już połączona. Jeden obrazek na wynik, najwyżej pięć w rzędzie (Kryształowa ma siedem możliwości, więc dwa rzędy) (`tdMergeCzemu` 24e, `tdLaczPasek` 26d).
+Na karcie wieży, pod „i”, liliowy pasek mówi, czemu nie da się połączyć (nic pasującego blisko, różne poziomy, brak ◆ albo wieża już połączona), i pokazuje **co z czym daje co**: jeden wiersz na wynik, np. „Podmuch → Burzowy latawiec”, z obrazkami składnika i wyniku. Gdy nie mieści się pod opisem, jest na drugiej stronie karty (`tdMergeCzemu` 24e, `tdLaczPasek` 26d). Odrzucone: same pasujące wieże bez wyniku (tester szukał, co powstanie).
+- **Nazwy składników (zgoda użytkowniczki 26.12.2026, jedno źródło: `lacNazwa`, 24e):** pasuje każda wieża żywiołu → „dowolna wieża ognia / wody / ziemi / powietrza / gromu”; pasuje kilka → wszystkie po nazwie („Śnieżna kula, Lodziarnia albo Bałwanek”); jedna → jej pełna nazwa. „Wieża gromu” wielką literą to zawsze ta jedna wieża, także w radach i Ulepszeniach. W Poradniku przepis stoi w osobnym wierszu „Powstaje z: …”.
 - **Daleka latarnia:** altana z „Dalekim wzrokiem” + Kryształowa, obie na 4. poziomie. Sięga całej mapy (95 obrażeń co 1,2 s w najsilniejszego), wszystkie wieże oprócz innych latarni strzelają 30% szybciej i 15% dalej. **Latarnie nie rozpędzają się nawzajem** i nie dodają się do altan przy „Razem raźniej” (lbd-0.9.98), bo kilka latarni niszczyło wszystko przy bramie. Liczby latarni nie ograniczamy (użytkowniczka: „ograniczanie nie jest dobrym wyjściem”). Altana z „Dalekim wzrokiem” łączy się **tylko** z Kryształową; kolejnych takich wież nie dodajemy, byłyby za silne (decyzja użytkowniczki).
 - Każda połączona wieża ma opis i liczby w Poradniku i na karcie „Połącz” (uwaga: „brakuje mi opisu, co robią, ile mają DMG”).
 
@@ -120,7 +121,7 @@ Co 3. falę jedna z trzech, po 20. co 5 fal; działają do końca gry; inne trzy
 
 ## Drzewko Ulepszeń za gwiazdki (33d)
 - **Dwie strony** (zgoda użytkowniczki 25.12.2026), bo 6–7 kolumn to pełna szerokość okienka: „Wieże i myszka” (Kryształowa, Gromu, Wiatraczek, Altana, Podmuch, myszka) i „Żywioły” (ogień, woda, ziemia, lód, powietrze, grom). Gałąź żywiołu działa na wszystkie jego wieże, także na dawną (np. lód także na Kryształową) i na połączone z tego żywiołu.
-- 48 ulepszeń w 12 gałęziach, kupowane po kolei za 1, 1, 2, 3 gwiazdki. Całość 84, na czterech mapach można zdobyć 24, więc gracz wybiera; kolejne mapy dołożą gwiazdek.
+- 48 ulepszeń w 12 gałęziach, kupowane po kolei za 1, 1, 2, 3 gwiazdki. Całość 84. Na czterech mapach można zdobyć 48: 24 na zwykłym i 24 na trudnym poziomie (`balans.md`), więc gracz wybiera; kolejne mapy dołożą gwiazdek.
 - Prawie każde **zmienia działanie**; sześć dawnych kart z samymi liczbami odrzucone („mało ulepszeń i są niskiej jakości”). Ostatnie w każdej gałęzi żywiołu działa na całą mapę (np. Wielka fala, Trzęsienie, Śnieżyca), ale tylko gdy stoi wieża tego żywiołu.
 - Kupować można też w trakcie mapy, oddawać tylko na ekranie krainy. Dawne ulepszenia Piecyka przechodzą same na wieże ognia.
 

@@ -131,6 +131,8 @@ function zyNajlepsze(skl) {
     .sort((a, b) => b[1] - a[1]);
   return r.filter((q, i) => i < 2 && q[1] > 1 && q[1] > r[0][1] - 0.08).map((q) => q[0]);
 }
+// Żywioły wież najlepsze na mapę L (pole zyw, 24h); na stwory ognia lód i woda są tak samo mocne
+const zyNaMape = (L) => (L.zyw === "lod" ? ["lod", "woda"] : [L.zyw]);
 // Żywioł stwora t w fali w: własny albo z „Fałszywego drogowskazu” kupca (38)
 const zyWFali = (t, w) => zyStwora(t) && (w === TD.drogW && TD.drogZ ? TD.drogZ : zyStwora(t));
 function zyDaj(e) {

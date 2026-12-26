@@ -1,7 +1,7 @@
 // 31c_kraina_ekran.js — Little Bean Defense: ekran Krainy Wiatru zamiast dawnych kart map (krRysuj, woła drawTD w 26c): warstwy z pamięci, ruch, punkty map,
 // karta mapy (krKarta), rozsuwanie obłoczków po wygranej, przesuwanie palcem i klawisze. Układ – 31b, rysunki – 31.
-// KR: x – lewy brzeg widoku (jednostki krainy), cx – dokąd jedzie widok, karta – numer punktu z otwartą kartą (KR_SEN – Wełniana Dolina), an – rozsuwanie {i, t0}
-const KR = { x: 0, cx: 0, t: 0, td: null, karta: -1, an: null, k: "", tyl: null, przod: null },
+// KR: tru – 1: na karcie wybrany trudny poziom (24i), x – lewy brzeg widoku (jednostki krainy), cx – dokąd jedzie widok, karta – numer punktu z otwartą kartą (KR_SEN – Wełniana Dolina), an – rozsuwanie {i, t0}
+const KR = { x: 0, cx: 0, t: 0, td: null, karta: -1, tru: 0, an: null, k: "", tyl: null, przod: null },
   KR_SEN = 9, // karta Krainy Snu (Wełniana Dolina) – osobny przycisk, bo nie leży w Krainie Wiatru
   KR_AN = 2.6; // ile sekund rozsuwają się obłoczki
 const krSkala = () => Math.max(VH / KR_H, VW / KR_W),
@@ -195,8 +195,9 @@ function krPunkt(m, i) {
     ctx.fillStyle = cel ? "#7A4A1E" : "#FFFFFF";
     ctx.font = TDF(900, 19);
     ctx.fillText(i + 1, x, y + 1);
-    const g = TDS.stars[m.lv] || 0;
-    [-1, 0, 1].forEach((j) => krGwiazda(x + j * 17, y - 27 - (j ? 0 : 5), j ? 7.4 : 8.6, j + 1 < g));
+    const g = TDS.stars[m.lv] || 0,
+      gt = TDS.tru.stars[m.lv] || 0; // za trudny poziom: różowa
+    [-1, 0, 1].forEach((j) => krGwiazda(x + j * 17, y - 27 - (j ? 0 : 5), j ? 7.4 : 8.6, j + 1 < gt ? 2 : j + 1 < g ? 1 : 0));
   }
   ctx.font = TDF(800, 14);
   const w = ctx.measureText(m.n).width + 22;
@@ -277,7 +278,7 @@ function krPasek() {
   tdBtn(VW - 138, VH - 36, 94, 26, "Kraina Snu", () => krOtworz(KR_SEN), { ico: "cloud", fs: 11.5, pole: 4 });
   const w = 176,
     x = (VW - w) / 2,
-    g = KR_M.reduce((s, m) => s + ((m.lv !== undefined && TDS.stars[m.lv]) || 0), 0);
+    g = KR_M.reduce((s, m) => s + (m.lv === undefined ? 0 : (TDS.stars[m.lv] || 0) + (TDS.tru.stars[m.lv] || 0)), 0); // zwykły i trudny poziom
   uiSlab(x, 9, w, 26, 13);
   ctx.fillStyle = TDUI.title;
   ctx.font = TDF(900, 13.5);
@@ -288,7 +289,7 @@ function krPasek() {
   ctx.fillStyle = TDUI.title;
   ctx.font = TDF(800, 12);
   ctx.textAlign = "right";
-  ctx.fillText(`${g}/${3 * KR_M.length}`, x + w - 13, 23);
+  ctx.fillText(`${g}/${6 * KR_M.length}`, x + w - 13, 23);
   ctx.textBaseline = "alphabetic";
   ctx.textAlign = "center";
   ctx.fillStyle = TDUI.sub;
@@ -315,7 +316,7 @@ function krPasek() {
 // ---------- karta mapy ----------
 function krOtworz(i) {
   KR.karta = i;
-  KR.ask = 0;
+  KR.ask = KR.tru = 0;
   tdGraCzyt();
   tdSfx("tap");
 }
@@ -335,7 +336,7 @@ function krGraj(nowa) {
   const lv = krKartaLv();
   if (lv === undefined || !tdLvOpen(lv)) return krZamknij();
   KR.karta = -1;
-  nowa === 1 ? tdStart(lv) : tdGraGo(lv);
+  nowa === 1 ? tdStart(lv, KR.tru) : tdGraGo(lv, KR.tru);
   tdSfx("build");
 }
 // woła drawTD (26c) po przycisku Menu, żeby karta była nad nim
@@ -346,14 +347,17 @@ function krKarta() {
     L = TD_LEVELS[lv],
     open = L && tdLvOpen(lv),
     m = KR_M[KR.karta],
+    tru = L && open && tdTruOtw(lv), // można wybrać trudny poziom
+    W = tdWyn(tru && KR.tru),
+    dol = L && L.zyw ? 28 : 0, // wiersz „Najlepsze wieże”
     w = 360,
-    h = 232,
+    h = 232 + dol + (tru ? 34 : 0),
     x = (VW - w) / 2,
     y = (VH - h) / 2 + 8,
     px = x + 16,
     py = y + 44,
     pw = 132,
-    ph = 124,
+    ph = 124 + dol,
     tx = px + pw + 14,
     tw = x + w - 16 - tx;
   ctx.fillStyle = "rgba(46,42,85,.4)";
@@ -388,7 +392,7 @@ function krKarta() {
     akapit("Ta mapa jeszcze powstaje. Otworzy się w jednej z następnych wersji gry.", py + 56);
   } else {
     // gwiazdki po lewej, żeby nie wchodziły pod krzyżyk
-    for (let i = 0; i < 3; i++) krGwiazda(tx + 11 + 25 * i, py + 12, 10, i < (TDS.stars[lv] || 0));
+    for (let i = 0; i < 3; i++) krGwiazda(tx + 11 + 25 * i, py + 12, 10, i < (W.stars[lv] || 0) ? (W === TDS ? 1 : 2) : 0);
     const d = L.cardDiff || L.diff;
     for (let i = 0; i < 3; i++) uiIco("cloud", tx + 9 + 20 * i, py + 39, 0.95, i < d ? TDUI.violet : "#DDD4EE");
     ctx.textAlign = "left";
@@ -407,23 +411,34 @@ function krKarta() {
     ctx.fillStyle = TDUI.title;
     ctx.font = TDF(800, 12.5);
     ctx.fillText(TD_EN[b].n, tx + 52, py + 87, tw - 58);
-    const inf = TDS.inf[lv] || 0,
-      best = TDS.best[lv] || 0;
+    // żywioł mapy (24h): jakie wieże biją tu najmocniej
+    if (L.zyw) {
+      const zz = zyNaMape(L);
+      ctx.fillStyle = ZY[zz[0]].cl;
+      rr(tx, py + 103, tw, 22, 11);
+      ctx.fill();
+      zz.forEach((z, i) => zyIko(z, tx + 13 + 17 * i, py + 114, 6.5));
+      tdDataText("Mocne wieże: " + zyLaczZ(zz.map((z) => ZY[z].d)), tx + 7 + 17 * zz.length, py + 118, TDF(800, 11.5), TDUI.title, "left", tw - 13 - 17 * zz.length);
+    }
+    const inf = W.inf[lv] || 0,
+      best = W.best[lv] || 0;
     napis(
       !open
         ? "Najpierw wygraj:"
-        : TDS.won[lv]
+        : W.won[lv]
           ? inf > TD_FAR
             ? `Bez końca: fala ${inf}`
-            : TDS.w100[lv]
+            : W.w100[lv]
               ? "Setna fala pokonana!"
               : inf
                 ? `Wyzwanie: fala ${inf} ze 100`
                 : "Wygrana! Wyzwanie: 100 fal"
           : best
             ? `Najdalej: fala ${best} z ${L.waves}`
-            : `${L.waves} fal, potem wyzwanie do ${TD_FAR}`,
-      py + 119,
+            : W !== TDS
+              ? `Zdrowie stworów +${Math.round(100 * (TRU.hp - 1))}%, karta co ${TRU.karty[0]} fal`
+              : `${L.waves} fal, potem wyzwanie do ${TD_FAR}`,
+      py + 119 + dol,
       open ? TDUI.text : TDUI.sub,
       TDF(700, 12),
     );
@@ -431,13 +446,19 @@ function krKarta() {
   const bx = x + 16,
     by = y + h - 50,
     bw = w - 32;
-  const gra = open && tdGra(lv);
+  // zwykły i trudny poziom (24i): osobne gwiazdki i osobne zapisy
+  if (tru)
+    [["Zwykły", 0], ["Trudny", 1]].forEach(([s, t]) => {
+      tdBtn(bx + t * (bw / 2 + 4), by - 34, bw / 2 - 4, 26, s, () => ((KR.tru = t), (KR.ask = 0), (PRZYG.lv = -1), tdSfx("tap")), { violet: KR.tru === t, soft: 1, fs: 13, pole: 2 });
+      for (let i = 0; i < 3; i++) krGwiazda(bx + t * (bw / 2 + 4) + bw / 2 - 50 + 14 * i, by - 21, 5, i < (tdWyn(t).stars[lv] || 0) ? 1 + t : 0);
+    });
+  const gra = open && tdGra(lv, KR.tru);
   if (gra) {
     // zapisana gra: wróć do niej albo zacznij od nowa (drugie dotknięcie potwierdza)
     const b2 = 112;
     tdBtn(bx, by, bw - b2 - 8, 36, `Graj dalej: fala ${gra.wave + 1}`, krGraj, { primary: 1, ico: "play", fs: 14 });
     tdBtn(bx + bw - b2, by, b2, 36, KR.ask ? "Na pewno?" : "Od nowa", () => (KR.ask ? krGraj(1) : ((KR.ask = 1), tdSfx("tap"))), { soft: 1, violet: KR.ask, ico: "again", fs: 13 });
-  } else if (open) tdBtn(bx, by, bw, 36, TDS.won[lv] ? "Zagraj jeszcze raz" : "Graj", krGraj, { primary: 1, ico: "play", fs: 15 });
+  } else if (open) tdBtn(bx, by, bw, 36, W.won[lv] ? "Zagraj jeszcze raz" : "Graj", krGraj, { primary: 1, ico: "play", fs: 15 });
   else tdBtn(bx, by, bw, 36, L ? TD_LEVELS[L.req !== undefined ? L.req : lv - 1].name : "Wróć na mapę krainy", krZamknij, { soft: 1, ico: L ? "" : "back", fs: 14 });
 }
 // ---------- dotyk i klawisze ----------

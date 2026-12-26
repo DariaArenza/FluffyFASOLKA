@@ -123,6 +123,7 @@ const TD_RULES_PAGES = [
       ["⬆", "Od 21. fali wieże z 4. poziomu ulepszysz do 7., a każdy poziom to nowa moc. Diamentów dostajesz więcej: 2 za falę, a 4 za co piątą."],
       ["☾", "Przychodzą mroczne stwory: mają więcej zdrowia i mocniejsze sztuczki. Od 36. fali dochodzą zupełnie nowe."],
       ["👑", "W setnej fali czeka Nocny Smok. Ma trzy etapy, a każdy jest groźniejszy."],
+      ["▲", `Po wygraniu mapy możesz na jej karcie wybrać trudny poziom: stwory mają do ${Math.round(100 * (TRU.hp - 1))}% więcej zdrowia, karty są co ${TRU.karty[0]} fal, a gwiazdki zbierasz osobno.`],
       ["★", `Gwiazdki wydasz w „Ulepszeniach” (Menu). Kupione działają na każdej mapie, a karty tylko w jednej grze. Pierwsza pokonana setna fala na mapie daje ${TD_FAR_STARS} gwiazdki.`],
     ],
   },

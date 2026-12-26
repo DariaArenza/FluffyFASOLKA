@@ -1,10 +1,19 @@
 // 24i_niebo_postep.js — Little Bean Defense: zapis postępu na mapach (TDS, klucz lbd_td) i odblokowywanie map. Zapis trwającej gry – 33e.
 // Zapis postępu: unl – ile map odblokowanych, best – najwięcej pokonanych fal, won/perf – wygrane / bez straty życia, stars – gwiazdki (1–3), inf – najdalsza fala po wygranej (21–100 i dalej), w100 – pokonana setna fala, drz – kupione Ulepszenia (33d)
-let TDS = { unl: 1, best: [0, 0, 0, 0, 0, 0], won: [0, 0, 0, 0, 0, 0], perf: [0, 0, 0, 0, 0, 0], stars: [0, 0, 0, 0, 0, 0], inf: [0, 0, 0, 0, 0, 0], w100: [0, 0, 0, 0, 0, 0], drz: {} };
+let TDS = { unl: 1, best: [0, 0, 0, 0, 0, 0], won: [0, 0, 0, 0, 0, 0], perf: [0, 0, 0, 0, 0, 0], stars: [0, 0, 0, 0, 0, 0], inf: [0, 0, 0, 0, 0, 0], w100: [0, 0, 0, 0, 0, 0], drz: {}, tru: { best: [], won: [], perf: [], stars: [], inf: [], w100: [] } };
 try {
   const t = JSON.parse(localStorage.getItem("lbd_td") || "null");
   t && t.best && (TDS = Object.assign(TDS, t));
 } catch (t) {}
+// ---------- trudny poziom (zgoda użytkowniczki, 26.12.2026) ----------
+// Otwiera się po wygraniu mapy, wybór na karcie mapy (31c). Trwająca gra: TD.tru = 1. Osobne wyniki i gwiazdki (TDS.tru) oraz osobny zapis gry (33e).
+// hp – razy tyle zdrowia mają wszystkie stwory od fali od (wcześniej dodatek rośnie od zera, bo pełny kończył gry w 4.–7. fali), karty – co ile fal wybór karty: do 20. fali i po niej (zwykle 3 i 5; 34b)
+const TRU = { hp: 1.3, od: 10, karty: [5, 8] };
+const tdTruHp = (n) => (tdTru() ? 1 + (TRU.hp - 1) * Math.min(1, (n + 1) / TRU.od) : 1); // n – indeks fali
+const tdTru = () => (TD && TD.tru ? 1 : 0);
+// Wyniki poziomu: zwykłego (TDS) albo trudnego (TDS.tru)
+const tdWyn = (t = tdTru()) => (t ? TDS.tru : TDS);
+const tdTruOtw = (lv) => !!TDS.won[lv];
 TDS.won.forEach((w, i) => (TDS.stars[i] = Math.max(TDS.stars[i] || 0, w ? (TDS.perf[i] ? 3 : 1) : 0))); // wygrane sprzed gwiazdek
 // Wygrana mapa odblokowuje następną – także mapy dodane później (np. Las wodorostów po starej wygranej Głębinie)
 // Mapa dopisana do TD_LEVELS w późniejszym pliku (24f) musi wywołać tdUnlFix() jeszcze raz.

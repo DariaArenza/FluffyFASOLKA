@@ -103,7 +103,7 @@ function tdDrawEnd() {
     y,
     w,
     h,
-    R.far ? "Setna fala pokonana!" : R.win ? "Kryształ obroniony!" : R.inf ? (R.cleared < TD_FAR ? "Wyzwanie 100 fal" : "Gra bez końca") : "Kryształ pękł…",
+    R.far ? "Setna fala pokonana!" : R.win ? (TD.tru ? "Trudny poziom wygrany!" : "Kryształ obroniony!") : R.inf ? (R.cleared < TD_FAR ? "Wyzwanie 100 fal" : "Gra bez końca") : "Kryształ pękł…",
     "",
     null,
     R.win || R.inf ? {} : { head: "#C9668A", deep: "#A84A70", fold: "#7E3252" },
@@ -121,9 +121,9 @@ function tdDrawEnd() {
       ctx.fillStyle = "#E2DCF2";
       tdStar(sx, sy, 18);
       if (on && p) {
-        ctx.fillStyle = "#E3A52C";
+        ctx.fillStyle = TD.tru ? "#A83E68" : "#E3A52C"; // za trudny poziom różowe (24i)
         tdStar(sx, sy + 1.5, 18 * (1.5 - 0.5 * p));
-        ctx.fillStyle = "#FFD45E";
+        ctx.fillStyle = TD.tru ? "#F0799E" : "#FFD45E";
         tdStar(sx, sy, 17 * (1.5 - 0.5 * p));
       }
     }
@@ -133,7 +133,7 @@ function tdDrawEnd() {
           ? `+${TD_FAR_STARS} gwiazdki! Wydasz je w „Ulepszeniach”`
           : "Nocny Smok znów śpi spokojnie"
         : R.stars === 3
-          ? "Bez straty życia!"
+          ? "Bez straty życia!" + (R.nowy ? " Otwarty trudny poziom." : "")
           : R.stars === 2
             ? "Druga gwiazdka! Trzecia jest za brak strat."
             : `Druga gwiazdka: strać najwyżej ${TD_STAR2} żyć.`,
@@ -150,7 +150,7 @@ function tdDrawEnd() {
       R.rec ? "#C98518" : TDUI.text,
       TDF(R.inf ? 900 : 700, R.inf ? 17 : 13),
     );
-    if (R.inf) line(`${TD.L.name} · rekord: fala ${TDS.inf[TD.lv] || 0}`, y + 84, TDUI.text, TDF(700, 12));
+    if (R.inf) line(`${TD.L.name} · rekord: fala ${tdWyn().inf[TD.lv] || 0}`, y + 84, TDUI.text, TDF(700, 12));
   }
   if (R.hats.length) {
     ctx.fillStyle = TDUI.violetD;
@@ -189,14 +189,15 @@ function tdDrawEnd() {
     next = R.win && nast !== undefined,
     ul = tdDrzMozna(), // są gwiazdki do wydania: „Ulepszenia” to najlepszy następny krok
     gw = (bx, bw) => krGwiazda(bx + bw - 6, by + 48, 8, 1),
-    jeszcze = () => tdStart(TD.lv),
+    jeszcze = () => tdStart(TD.lv, TD.tru),
+    trudny = () => tdStart(TD.lv, 1), // po wygranej zwykłego poziomu (24i)
     fasolka = () => openMenu("start");
   if (R.win) {
     // dwa duże przyciski mówią, dokąd prowadzą; reszta mniejsza pod spodem
     const bw = next ? (w - 32) / 2 : w - 24;
     if (next) tdBtn(x + 12, by, bw, 38, "Następna mapa", () => tdStart(nast), { primary: 1, ico: "play", fs: 13 });
     tdBtn(x + w - 12 - bw, by, bw, 38, R.far ? "Graj bez końca" : "Graj do 100. fali", tdInfGo, { violet: 1, ico: "auto", fs: 13 }); // dalsze fale z tymi samymi wieżami (25b, 33)
-    const l = [["Jeszcze raz", jeszcze], ["Mapy", tdToSelect], ...(ul ? [["Ulepszenia", tdDrzOpen]] : []), ["Do Fasolki", fasolka]],
+    const l = [TD.tru ? ["Jeszcze raz", jeszcze] : ["Trudniej", trudny], ["Mapy", tdToSelect], ...(ul ? [["Ulepszenia", tdDrzOpen]] : []), ["Do Fasolki", fasolka]],
       mw = (w - 24 - 6 * (l.length - 1)) / l.length;
     l.forEach(([s, fn], i) => {
       tdBtn(x + 12 + (mw + 6) * i, by + 46, mw, 34, s, fn, { soft: 1, fs: 11 });

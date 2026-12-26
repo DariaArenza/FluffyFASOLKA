@@ -16,9 +16,17 @@ Stan na lbd-0.9.123. **Opis stanu, nie historia:** zmianę wpisz w miejsce stare
 | Zjawisko | wielki podmuch | chmara puchu | zmienny wiatr, pioruny | fala snu |
 | Droga | dwa zawijasy, wodospad, wiatr, gęsta chmura | zwrotnica, dwie drogi, wodospad, wiatr | „Wstęga”: dwie pętle, płyty zmiennego wiatru | kształt chmury, senne kafelki, dywanik, wiatr, gęsta chmura, baza w środku mapy |
 | Boss | Burzowy wieloryb | Królowa dmuchawców | Burzowy wieloryb | Kot Kłębuś |
+| **Mocne wieże** (`zyw`) | powietrza | ognia | gromu | lodu i wody |
+| Przeważają stwory | ziemi: Chmuraki, Zające | lodu: Kryształowe ptaki | wody i powietrza: Parasolniki, Duchy, Latawce | ognia: Iskierki |
 
 Wszystkie: 960×540, widok 3/4, 11 kręgów, 20 fal, potem wyzwanie do setnej. Mapy Krainy Wiatru mają ramkę z chmur, wspólną bramę i bazę.
 Stara mapa 1 „Podniebne wyspy” (widok z boku) jest ukryta pod `td/index.html?stara1`; **nie kasować** (decyzja użytkowniczki). Używa plików 28b–28g i danych w `24b`.
+
+## Każda mapa ma swój żywioł
+Użytkowniczka, 26.12.2026: „A na każdej mapie? Dopasować np burzowa będzie na elektryczność, 1 z wiatrakiem na powietrze, miętowa na coś tam”.
+- „Mapa na żywioł” = **wieże** tego żywiołu biją tam najmocniej (stworów gromu nie ma). Przeważające stwory to ok. 45–65% zdrowia fal 1–20 i 45–60% dalej; reszta jest mieszana, a boss bywa odporny (Królowa jest z ziemi, więc na ogień), żeby jeden żywioł nie wystarczał.
+- Miętowa (Ogród) dostała ogień i stwory lodu; wybór Claude'a, bo użytkowniczka zostawiła go otwarty. Odrzucone: stwory powietrza i wieże ziemi, bo grom bije powietrze tak samo mocno i wyszłaby druga Burzowa przełęcz. Wełniana: lód i woda, bo jej stworami od początku są Iskierki i Kot Kłębuś.
+- Kod: pola mapy `zyw` (napis „Mocne wieże” na karcie mapy), `ile` (razy ile grup danego rodzaju, fale 1–100) i `obok` (kto idzie zamiast Chmuraka przy Parasolniku, Porywaczu, Ślimaku i Duchu). Skład liczy `tdWave` (24h) i `tdWaveFar` (33). Nowa mapa powinna mieć te pola.
 
 ## Wietrzna łąka
 Łatwa, pierwsza mapa, uczy drogi. Barwy pierwotnej mapy 1 (lawenda odrzucona po obejrzeniu). Trawa jasna i spokojna, sakura w ciepłym różu.

@@ -34,12 +34,12 @@ Stan na lbd-0.9.123. Na co jest wrażliwy każdy żywioł: `wieze.md`, „Żywio
 ## Od kiedy na której mapie
 | Mapa | Chmurak, ptak, Porywacz, Duch (`first`) | Dodatkowe (`extra`) |
 |---|---|---|
-| Wietrzna łąka | 2, 4, 6, 9 | Balonik 7, Zając 11 |
-| Ogród dmuchawców | 2, 4, 6, 9 | Parasolnik 5, Balonik 8, Zając 10 |
+| Wietrzna łąka | 2, 4, 6, 9 | Balonik 7, Zając 6 |
+| Ogród dmuchawców | 4, 2, 6, 9 | Parasolnik 5, Balonik 8, Zając 10 |
 | Burzowa przełęcz | 2, 5, 3, 10 | Iskierki 6, Parasolnik 8, Zając 12 |
 | Wełniana Dolina | 2, 5, 9, 11 | Iskierki od 3 (co 3 fale o grupę więcej), Ślimaki od 7 (co 4) |
 
-Fale specjalne co 5 (`themes`): Stado latawców, Kryształowa, Porywisty wiatr, Mgła, Taniec iskierek, Ślimaki w mgiełce. Nowa mapa wprowadza **jednego nowego gościa co kilka fal** i ma własny zestaw.
+Fale specjalne co 5 (`themes`): Stado latawców, Kryształowa, Porywisty wiatr, Mgła, Taniec iskierek, Ślimaki w mgiełce, Zajęcze harce. Każda mapa ma przewagę stworów jednego żywiołu (`mapy.md`). Nowa mapa wprowadza **jednego nowego gościa co kilka fal** i ma własny zestaw.
 
 ## Fale 21–100
 - Mroczne wersje (te same rysunki przebarwione, 33b), po kolei: Latawiec 21, Chmurak 23, ptak 25, Balonik 27, Porywacz 29, Zając 31, Parasolnik 33, Duch 37, iskierka 39, Ślimak 42, bossowie 50. Mają mocniejszą wersję tej samej mocy.
