@@ -52,7 +52,7 @@ const TD_FOE_RADA = {
   kro: "Dzwonki wietrzne ranią ją i wszystkie Siewki naraz.",
   kot: "Dotknij oplątanej wieży, aby ją rozplątać.",
   boss: "Rozstaw wieże dalej od siebie, żeby nie ogłuszył wszystkich.",
-  mlat: "Zamiast Podmuchu użyj wieży gromu, bo rani kilka stworów naraz.",
+  mlat: "Podmuch go rani, ale nie cofnie. Lepsza jest wieża gromu.",
   mchm: "Przyda się wieża, która rani kilka stworów naraz.",
   mkpt: "Podpal go: ogień omija pancerz. Pomoże też przebicie pancerza.",
   mbal: "Pokonaj go daleko od bazy, żeby zdążyć z latawcami.",
@@ -490,8 +490,15 @@ function tdDataTower(x, y, w, k) {
     rows = tdTowerRows(k),
     bot = y - 50 + Math.min(VH - 16, 336) - 10; // y = góra okienka + 50
   tdDataText(t.n, x + 100, y + 17, TDF(900, 16), TDUI.title);
-  const nw = ctx.measureText(t.n).width + 110; // napis obok mieści się między nazwą a przyciskiem
-  tdDataText(from ? `${from[0]} + ${from[1]}` : `do 4. poz.: ${sum} monet i ${TD_MASTER_EN}◆`, x + w - (t.only4 ? 0 : 128), y + 16, TDF(700, 11), TDUI.sub, "right", w - nw - (t.only4 ? 0 : 128));
+  let nw = ctx.measureText(t.n).width + 110; // napis obok mieści się między nazwą a przyciskiem
+  nw += rolaPlak(k, x + nw - 2, y + 4) + 8; // rola wieży (24j)
+  // gdy obok roli jest ciasno, napis łamie się na dwa wiersze zamiast się ściskać
+  const nap = from ? [from[0], "+ " + from[1]] : ["do 4. poz.:", `${sum} monet i ${TD_MASTER_EN}◆`],
+    npx = x + w - (t.only4 ? 0 : 128),
+    npw = w - nw - (t.only4 ? 0 : 128);
+  ctx.font = TDF(700, 11);
+  if (ctx.measureText(nap.join(" ")).width <= npw) tdDataText(nap.join(" "), npx, y + 16, TDF(700, 11), TDUI.sub, "right");
+  else nap.forEach((l, i) => tdDataText(l, npx, y + 10 + 12 * i, TDF(700, 10), TDUI.sub, "right", npw));
   // przełącznik: karta jednego poziomu / tabela wszystkich (obok nazwy)
   if (!t.only4) tdBtn(x + w - 120, y - 1, 120, 26, D.table ? "Karta wieży" : "Porównaj poziomy", () => ((D.table = !D.table), tdSfx("tap")), { soft: 1, fs: 10.5 });
   let cy = y + 38;
