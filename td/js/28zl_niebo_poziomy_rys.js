@@ -193,9 +193,36 @@ function pozPoswiata(w) {
     circ(0, 0, r);
   });
   ctx.restore();
+  if (rk === 3) {
+    ctx.save();
+    ctx.translate(w.x, w.y);
+    ctx.scale(k, k);
+    ctx.translate(-w.x, -w.y);
+    pozPylki(w.x, w.y - 26, 0, 24);
+    ctx.restore();
+  }
 }
-// iskierki unoszące się przed wieżą od 4. poziomu
+// Złote pyłki w świetle 7. poziomu, jak kurz w promieniu słońca (życzenie użytkowniczki 26.12.2026): płyną powoli w górę, kołyszą się i migocą.
+// x, y – środek poświaty, od–ile – które pyłki (część leci za wieżą, kilka przed nią)
+function pozPylki(x, y, od, ile) {
+  const t = CALM ? 3 : T + (x % 7);
+  ctx.save();
+  for (let i = od; i < od + ile; i++) {
+    const a = i * 1.7 + i * i * 0.83, // nierówno, żeby nie układały się w sznureczki
+      f = (i * 0.618 + t * (0.035 + 0.012 * (i % 4))) % 1, // droga z dołu do góry
+      R = 41 * Math.sqrt(1 - (2 * f - 1) ** 2), // pół szerokości światła na tej wysokości
+      px = x + R * Math.sin(a) + 3 * Math.sin(0.7 * t + a),
+      py = y + 38 - 80 * f,
+      r = [0.75, 1.05, 1.4][i % 3];
+    ctx.globalAlpha = Math.min(1, 5 * f, 5 * (1 - f)) * (0.72 + 0.28 * Math.sin(1.9 * t + a * 3));
+    ogC(px, py, r, i % 4 ? "#E9A51F" : "#FFFBE2");
+    if (i % 4) ogC(px - r * 0.3, py - r * 0.3, r * 0.45, "#FFF0AE");
+  }
+  ctx.restore();
+}
+// iskierki unoszące się przed wieżą od 4. poziomu; na 7. także kilka pyłków
 function pozIskierki(w) {
+  if (w.rk === 3) pozPylki(w.x, w.y - 26, 24, 7);
   const t = CALM ? 1 : T;
   ctx.fillStyle = "#FFF6CF";
   for (let i = 0; i < 3; i++) {
