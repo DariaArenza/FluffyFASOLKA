@@ -73,7 +73,7 @@ function tdStar(x, y, r) {
 const TD_TOP_EN = { lat: 1.15, chm: 1.15, kpt: 1.38, por: 1.15, duch: 1.15, boss: 1.15, bal: 1.2, par: 1.2, zaj: 1.25, sli: 1.2, isk: 1.25, pus: 1.15, kro: 1.15, kot: 1.15 };
 const tdEnK = (t) => (skyIsTop() ? TD_TOP_EN[t] : 1);
 function tdEnemyMap(e) {
-  const k = tdEnK(e.t) * (e.sm || 1),
+  const k = tdEnK(e.t) * (e.sm || 1) * (1 + 0.05 * (e.bok || 0)),
     y = e.y + tdLift(e.t);
   ctx.save();
   ctx.translate(e.x, y);
@@ -81,6 +81,41 @@ function tdEnemyMap(e) {
   ctx.translate(-e.x, -y);
   tdEnemy(e);
   ctx.restore();
+}
+// Tłum na całej szerokości drogi: każdy stwór ma swój pas (e.bok od −1 do 1) i odcień (e.od 0–2, korzysta z niego Latawiec w 28k).
+// To tylko rysunek: tdDynamic (26c) przesuwa stwory na czas rysowania i odkłada z powrotem, więc wieże celują i trafiają jak dawniej.
+const BOK_MAX = 10;
+function stworyBok(on) {
+  for (const e of TD.enemies) {
+    if (!on) {
+      if (e.x0 !== undefined) ((e.x = e.x0), (e.y = e.y0), (e.x0 = undefined));
+      continue;
+    }
+    const def = TD_EN[e.t];
+    if (def.boss || !e.route || !skyIsTop()) continue;
+    if (e.bok === undefined) {
+      const n = (TD.bokN = (TD.bokN || 0) + 1);
+      e.bok = ((n * 0.618) % 1) * 2 - 1; // sąsiedzi w kolejce trafiają na różne pasy
+      e.od = n % 3;
+    }
+    const m = Math.max(0, Math.min(BOK_MAX, TP.w / 2 - 0.8 * def.r * tdEnK(e.t))) * e.bok,
+      [ax, ay] = bokPunkt(e, -14),
+      [bx, by] = bokPunkt(e, 14),
+      l = Math.hypot(bx - ax, by - ay) || 1;
+    ((e.x0 = e.x), (e.y0 = e.y));
+    e.x -= ((by - ay) / l) * m;
+    e.y += ((bx - ax) / l) * m;
+  }
+}
+// punkt trasy o dd dalej niż stwór (kierunek liczony z dwóch punktów, więc na zakrętach pas skręca łagodnie)
+function bokPunkt(e, dd) {
+  const p = e.route.pts,
+    d = Math.max(0, Math.min(e.route.len, e.d + dd));
+  let i = e.seg;
+  while (i > 0 && p[i].d > d) i--;
+  while (i < p.length - 2 && p[i + 1].d < d) i++;
+  const f = (d - p[i].d) / Math.max(1e-4, p[i + 1].d - p[i].d);
+  return [p[i].x + (p[i + 1].x - p[i].x) * f, p[i].y + (p[i + 1].y - p[i].y) * f];
 }
 // Tłok na drodze (późne fale): w gromadzie strzałkę po ciosie pokazuje jeden stwór na TLOK_R px, a paski zdrowia nie leżą jeden na drugim.
 // Ten, kto miał strzałkę przed chwilą, ma pierwszeństwo, żeby nie mrugało. e.tlZ / e.tlP – schowana strzałka / pasek. Woła tdDynamic (26c).
@@ -116,8 +151,8 @@ function tdEnemy(e) {
       (e.ban > 0 ? banLift(e) : 0) -
       (e.pod > 0 ? 22 * Math.sin(Math.PI * 2 * e.pod) : 0);
   if (!icon && e.k !== "b") {
-    ctx.fillStyle = "rgba(30,26,90,.2)";
-    ell(x, e.y + e.off + tdLift(type) + r * 0.35, r * 0.8, r * 0.24);
+    ctx.fillStyle = "rgba(30,26,90,.3)";
+    ell(x, e.y + e.off + tdLift(type) + r * 0.35, r * 0.85, r * 0.26);
   }
   if (!icon) kartZlotyRys(e); // karta „Złoty stwór” (34e)
   if (e.gust > 0) skyEnGust(e, x, y, r);

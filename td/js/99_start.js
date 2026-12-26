@@ -25,6 +25,7 @@ function loop(t) {
     updateTD(e / c);
   }
   lbdDraw();
+  przygTick(); // rysunki mapy, której karta jest otwarta (26h)
   tdMusicTick(); // muzyka (29b)
   zjTlo(); // odgłosy otoczenia (35)
   requestAnimationFrame(loop);
@@ -43,6 +44,7 @@ cv.addEventListener("pointerdown", (t) => {
   t.preventDefault();
   const [x, y] = lbdPoint(t);
   tdTapAdd(x, y);
+  przejStop(); // dotknięcie przerywa przejazd kamery (26h)
   const palec = (btn) => {
     // ten palec celuje obłokiem (34d); btn – zaczął na przycisku, więc rusza krąg dopiero po przesunięciu
     Object.assign(OBL_P, { id: t.pointerId, btn, x, y });
@@ -144,7 +146,7 @@ cv.addEventListener(
   },
   { passive: false },
 );
-addEventListener("keydown", (t) => tdKey(t));
+addEventListener("keydown", (t) => (przejStop(), tdKey(t)));
 requestAnimationFrame(loop);
 // Prośba o obrócenie telefonu: na starcie i po każdym powrocie do pionu; znika po 8 s albo od razu po obróceniu
 let obrT = 0,

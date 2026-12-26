@@ -261,6 +261,7 @@ TD_LEVELS.push(
       deco: [],
       tp: TP_BU,
       styl: "burzaM",
+      przyg: (ms) => buGoryKrok(ms), // góry liczą się najdłużej: po trochu już w krainie (26h)
       pal: {},
       isles: [],
       small: [],

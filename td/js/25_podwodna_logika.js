@@ -80,7 +80,7 @@ function tdStart(levelIndex) {
   const L = TD_LEVELS[levelIndex];
   TD_W = L.w || 360;
   TD_H = L.h || 640;
-  TDST.k = ""; // nowa mapa – przerysuj warstwę stałą
+  if (TDST.lv !== levelIndex) TDST.k = ""; // nowa mapa – przerysuj warstwę stałą (przygotowana przy karcie mapy zostaje, 26h)
   tdPal(levelIndex);
   skyPal(L); // barwy mapy (28)
   TD = {
@@ -141,6 +141,7 @@ function tdStart(levelIndex) {
   if (seenTip) tdDrogaMeet(L);
   else ((TD_ALBUM.q = []), (TD.drogaPo = 1));
   tdCamTo(L.gate[0], L.gate[1]); // widok zaczyna się przy wejściu wrogów
+  przejStart(); // i jedzie pokazać bazę (26h)
   tdSfx("start");
   rapTd("start");
   tdMsg(seenTip ? L.name + " – postaw wieże i zacznij falę!" : "Dotknij kamiennego kręgu, aby postawić wieżę", seenTip ? 4 : 60);

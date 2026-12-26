@@ -1,6 +1,6 @@
 # Little Bean Defense – wieże, ulepszenia, karty i obłok
 
-Stan na lbd-0.9.138. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Liczby każdej wieży są w `td/js/24c_niebo_wieze.js`, `24k_niebo_ogien.js`, `24l_niebo_woda.js`, `24m_niebo_ziemia.js`, `24n_niebo_lod.js`, `24o_niebo_powietrze.js`, `24p_niebo_grom.js`, `24pb_niebo_bijace.js`, `24e_niebo_laczenie.js`, `24q_niebo_laczenie2.js`, `24r_niebo_laczenie3.js` i `24s_niebo_laczenie4.js`; tutaj zasady, wygląd i decyzje.
+Stan na lbd-0.9.139. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Liczby każdej wieży są w `td/js/24c_niebo_wieze.js`, `24k_niebo_ogien.js`, `24l_niebo_woda.js`, `24m_niebo_ziemia.js`, `24n_niebo_lod.js`, `24o_niebo_powietrze.js`, `24p_niebo_grom.js`, `24pb_niebo_bijace.js`, `24e_niebo_laczenie.js`, `24q_niebo_laczenie2.js`, `24r_niebo_laczenie3.js` i `24s_niebo_laczenie4.js`; tutaj zasady, wygląd i decyzje.
 
 ## Wieże do budowania (pozostałe wieże: niżej, każdy żywioł osobno)
 | Wieża | Rola | Wygląd (zaakceptowany) | Poziom 4: jedna z dwóch dróg |
@@ -78,7 +78,7 @@ Prośba użytkowniczki: „za mało wież bijących, za dużo wspierających, ma
 - **Osłabione w lbd-0.9.111** (zgoda użytkowniczki 25.12.2026): Gwiezdny balon −25% obrażeń (34/51/73/104), Zimowa altana: przyspieszenie 15–23% zamiast 20–30%, szron 5–10% zamiast 10–20%. Powód i odrzucone warianty: `balans.md`, „Osłabienie Balonu i Zimowej altany”.
 - Na mapie balon lata, a na kręgu zostaje przystań z gwiazdą (jak maszt Sterowca). Karuzela kręci się i świeci tym mocniej, im większy tłum.
 
-Na karcie wieży liliowy pasek mówi, czemu nie da się połączyć, i pokazuje obrazki pasujących wież: nic pasującego blisko, różne poziomy, brak ◆ albo wieża już połączona. Jeden obrazek na wynik, najwyżej pięć w rzędzie (Kryształowa ma siedem możliwości, więc dwa rzędy) (`tdMergeCzemu` 24e, `tdLaczPasek` 26d).
+Na karcie wieży, pod „i”, liliowy pasek mówi, czemu nie da się połączyć, i pokazuje obrazki pasujących wież: nic pasującego blisko, różne poziomy, brak ◆ albo wieża już połączona. Jeden obrazek na wynik, najwyżej pięć w rzędzie (Kryształowa ma siedem możliwości, więc dwa rzędy) (`tdMergeCzemu` 24e, `tdLaczPasek` 26d).
 - **Daleka latarnia:** altana z „Dalekim wzrokiem” + Kryształowa, obie na 4. poziomie. Sięga całej mapy (95 obrażeń co 1,2 s w najsilniejszego), wszystkie wieże oprócz innych latarni strzelają 30% szybciej i 15% dalej. **Latarnie nie rozpędzają się nawzajem** i nie dodają się do altan przy „Razem raźniej” (lbd-0.9.98), bo kilka latarni niszczyło wszystko przy bramie. Liczby latarni nie ograniczamy (użytkowniczka: „ograniczanie nie jest dobrym wyjściem”). Altana z „Dalekim wzrokiem” łączy się **tylko** z Kryształową; kolejnych takich wież nie dodajemy, byłyby za silne (decyzja użytkowniczki).
 - Każda połączona wieża ma opis i liczby w Poradniku i na karcie „Połącz” (uwaga: „brakuje mi opisu, co robią, ile mają DMG”).
 
@@ -97,7 +97,7 @@ Na karcie wieży liliowy pasek mówi, czemu nie da się połączyć, i pokazuje 
 
 ## Premie i obrażenia na widoku (37, 25.12.2026)
 Powód: tester nie widział, co wieża dostaje od sąsiadek i kart ani ile bije.
-- Karta wieży: liczby po premiach („8→14,6”) i lista: źródło i premia („Altana: przerwa −20%”). Przy czterech i więcej wierszach krótki opis znika (jest pod „i”). Przycisk „Ulepsz” na karcie: `interfejs.md`.
+- Karta wieży: liczby po premiach („8→14,6”) a pod „i” lista: źródło i premia („Altana: przerwa −20%”). Układ karty: `interfejs.md`.
 - Znaczek przy wieży na mapie: niebieski – strzela szybciej, różowy – bije mocniej.
 - Po fali przez 8 s liczba pod każdą wieżą; w przerwie przycisk „Obrażenia” (w rzędzie pod licznikami, po 20. fali sama ikona) z okienkiem: fala albo cała gra.
 - Altana nie bije, a Wiatraczek rani lekko, więc mają zieloną „pomoc” (`prPom`): Altana – dodatkowe obrażenia innych wież, Wiatraczek – obrażenia innych wież zadane stworom, które spowalnia.

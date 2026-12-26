@@ -125,6 +125,19 @@ const TP_ST = {
     cl: ["#A3AEEC", "#BCC6F4", "#D3DBFA", "#EAEFFE"],
   },
 };
+// Ogród dmuchawców: mięta o ton głębsza i mocniejszy cień pod drogą, bo jasna droga ginęła na jasnej trawie (26.12.2026).
+// Kraina Wiatru i Burzowa przełęcz mają barwy ze stylu „mieta”, dlatego to osobny styl.
+TP_ST.mietaM = Object.assign({}, TP_ST.mieta, {
+  near: ["#8FCDB4", "#7DBFA5"],
+  g: "#84C6AC",
+  gL: "182,228,205",
+  gD: "52,132,118",
+  rim: "#B4E2CC",
+  bed: ["#65AE95", "#519A83"],
+  sh: "rgba(12,62,76,.36)",
+  edge: ["#3F8A7E", "#58A392"],
+  road: "#55A28A",
+});
 // Bieżąca mapa: TP – układ, TS – barwy; ustawia tpUstaw (woła skyPal w 28 przy starcie mapy)
 let TS = TP_ST.mieta,
   TP = null;

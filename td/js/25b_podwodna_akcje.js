@@ -217,6 +217,7 @@ function updateTD(dt) {
   if (TD_ALBUM.open) return; // karta nowego stwora albo odcinka drogi (29e)
   if (!TD.L) return;
   if (TD.bossIn && (TD.bossIn.t += dt) >= TD_BOSS_T) TD.bossIn = null; // wejście bossa (29f)
+  przejTick(dt); // przejazd kamery na starcie (26h)
   przUpd(dt); // przelatujące ptaki i chmury (29g)
   tdAlbumTick();
   kupTick(dt); // wędrowny kupiec (38)

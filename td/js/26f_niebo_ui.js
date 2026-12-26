@@ -79,6 +79,12 @@ function tdBtn(x, y, w, h, label, fn, o) {
     vx = x + (w - vw) / 2,
     vy = y + (h - vh) / 2 + (held ? 1.6 : 0),
     r = Math.min(vh / 2, 10);
+  if (TD.L && TD.L.sky && TD.L.sky.jasnaKraw) {
+    // Wełniana Dolina: fioletowy przycisk ginął na fioletowej ziemi – cienka jasna krawędź tylko na tej mapie
+    ctx.fillStyle = "#F3ECFF";
+    rr(vx - 1.2, vy - 1.2, vw + 2.4, vh + 4.8 - (held ? 1.6 : 0), r + 1.2);
+    ctx.fill();
+  }
   uiPlaska(vx, vy, vw, vh, r, bg, bok, held ? 0.8 : 2.4);
   if (o.q > 0) {
     // postęp: ciemniejsza część od lewej

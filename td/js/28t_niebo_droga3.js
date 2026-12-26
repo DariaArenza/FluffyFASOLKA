@@ -34,8 +34,16 @@ function tpProg(s, K) {
 }
 // okrągły placyk: dwa pierścienie klinów; kwiat – mozaika dmuchawca w środku
 function tpPlac(x, y, r, K, kwiat) {
-  ctx.fillStyle = "#9C88AE";
-  ell(x, y + 5, r, r * 0.94);
+  // niski podest: cień na drodze i gruby przedni brzeg w dwóch tonach
+  ctx.fillStyle = "rgba(52,36,84,.24)";
+  ell(x + 1.5, y + 11, r + 2.5, r * 0.94);
+  for (const [c, dy] of [
+    ["#7F6A98", 8],
+    ["#A78FB6", 4.6],
+  ]) {
+    ctx.fillStyle = c;
+    ell(x, y + dy, r, r * 0.94);
+  }
   ctx.fillStyle = K.fuga;
   ell(x, y, r, r * 0.94);
   const ring = (r0, r1, n, ph) => {

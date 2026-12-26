@@ -105,7 +105,7 @@ Budynek musi wyglądać na budynek (drzwi wyższe od stwora), kwiat na kwiat. Oz
 - Bez zmian zostaje to, co gracz musi rozpoznać: kremowa droga, kształt kręgów i znaczenie nawierzchni (punkt 8).
 
 ## 7. Kolor
-- Ziemia i rośliny z jednej rodziny barw. Każda mapa ma swój styl w `TP_ST`: 1 – ciepła zieleń pierwotnej mapy 1 z błękitnym niebem i fioletową skałą (`laka`), 2 – mięta z niebieskofioletowym (`mieta`). Wełniana Dolina – lawenda, Burzowa przełęcz – ciemna leśna zieleń (`burzaM`). Gdy mapa ma starszą wersję, nowa zachowuje jej barwy trawy i nieba.
+- Ziemia i rośliny z jednej rodziny barw. Każda mapa ma swój styl w `TP_ST`: 1 – ciepła zieleń pierwotnej mapy 1 z błękitnym niebem i fioletową skałą (`laka`), 2 – mięta z niebieskofioletowym (`mietaM`, o ton ciemniejsza od `mieta`, z której biorą barwy Kraina Wiatru i Burzowa przełęcz; zgoda użytkowniczki 26.12.2026: na jasnej trawie jasna droga ginęła, kontrast 1,19 → 1,45). **Droga i ziemia mają mieć kontrast co najmniej 1,4.** Wełniana Dolina – lawenda, Burzowa przełęcz – ciemna leśna zieleń (`burzaM`). Gdy mapa ma starszą wersję, nowa zachowuje jej barwy trawy i nieba.
 - Budowle kremowe jak droga, dachy i kwiaty w jednym kolorze akcentu (mapa 1 – brzoskwinia, mapa 2 – róż).
 - **Kolor kręgów jest zarezerwowany:** żadna ozdoba stojąca na trawie go nie ma, także w cieniach białych kwiatów (mapy 1 i 2 – fioletowe; Wełniana Dolina i Burzowa przełęcz – różowe).
 - **Paleta mapy to ok. pięć wyraźnie różnych kolorów** (24.12.2026, użytkowniczka przy Burzowej przełęczy: „kolorystyka zlewa się, nie chcę wszystkiego w jednym kolorze, miejmy 5-kolorową paletę”): ziemia z krzewami to jeden z nich, pozostałe mają swoje role w budowlach, drodze, świetle i kwiatach. Kolor kręgów jest poza paletą.
@@ -116,7 +116,7 @@ Budynek musi wyglądać na budynek (drzwi wyższe od stwora), kwiat na kwiat. Oz
 - **Boss odcina się od mapy i jest wyraźnie większy od stworów** (24.12.2026, użytkowniczka przy Kocie Kłębusiu): barwy, których na tej mapie nie ma, i mocny kontrast jasności z drogą i ziemią.
 
 ## 8. Droga mówi, co się dzieje (`TP_KOST`, 28t)
-Zwykła – kremowe kamienie; wiatr – błękitne płyty z zawijasami (na Burzowej przełęczy białe smugi w stronę, w którą akurat wieje); senne kafelki – granatowe z księżycami; dywanik – pasy z włóczki; gęsta chmura – białe kamienie z kłębami po bokach; skrzyżowanie i złączenie – różowa mozaika; zwrotnica – lila placyk; brama – lila; baza – lodowa; wodospad – kaskada trzech stopni z rozlewiskiem. Zmianę zaczyna i kończy próg z małych kamieni.
+Zwykła – kremowe kamienie; wiatr – błękitne płyty z zawijasami (na Burzowej przełęczy białe smugi w stronę, w którą akurat wieje); senne kafelki – granatowe z księżycami; dywanik – pasy z włóczki; gęsta chmura – białe kamienie z kłębami po bokach; skrzyżowanie i złączenie – różowa mozaika; zwrotnica – lila placyk; brama – lila; baza – lodowa; wodospad – kaskada trzech stopni z rozlewiskiem. Zmianę zaczyna i kończy próg z małych kamieni. Okrągłe placyki to niskie podesty: cień na drodze i gruby przedni brzeg w dwóch tonach (`tpPlac`; zgoda użytkowniczki 26.12.2026, wcześniej wyglądały jak naklejki).
 
 ## 9. Ruch
 Każda mapa ma **własne zjawisko**, które widać po wielu ozdobach naraz, słychać i czuć w grze. Poza tym jeden wolny wiatr i małe wychylenia; najwięcej rusza się woda, stwory i bohater mapy. Przy „Mniej ruchu” (`CALM`) wszystko stoi. Szczegóły: `docs/td/animacje.md`.

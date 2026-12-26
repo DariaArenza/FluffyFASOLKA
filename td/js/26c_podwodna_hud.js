@@ -176,6 +176,11 @@ function tdDrawShots() {
   ctx.globalAlpha = 1;
 }
 function tdDynamic(f) {
+  stworyBok(1); // tłum na szerokości drogi (26b)
+  tdDynamicRys(f);
+  stworyBok(0);
+}
+function tdDynamicRys(f) {
   const L = TD.L;
   tdSkyDyn(); // wodospad, wiatr, ruchome ozdoby (28d)
   przZiemia(); // cień chmury i cienie ptaków (29g)

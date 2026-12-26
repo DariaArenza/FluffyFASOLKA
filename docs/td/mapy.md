@@ -8,7 +8,7 @@ Stan na lbd-0.9.123. **Opis stanu, nie historia:** zmianę wpisz w miejsce stare
 | Numer w `TD_LEVELS` | 0 | 1 | 3 | 2 |
 | Dane | `28v` (monety i pola z `24b`) | `24d` | `32` | `24f` |
 | Otwiera się | od razu | po łące | po ogrodzie | po ogrodzie |
-| Styl (`TP_ST`) | `laka` | `mieta` | `burzaM` | `hala` |
+| Styl (`TP_ST`) | `laka` | `mietaM` | `burzaM` | `hala` |
 | Ziemia | ciepła zieleń | mięta | ciemna leśna zieleń, ku dołowi cieplejsza | lawenda |
 | Skała i niebo | fiolet, błękit | fiolet, niebieskofioletowe | fiolet, granatowe chmury | śliwkowa, brzoskwiniowe |
 | Akcent | brzoskwinia | róż | koral i złoto | brzoskwinia i błękit |

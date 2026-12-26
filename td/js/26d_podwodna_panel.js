@@ -22,6 +22,8 @@ function tdTowerFull(k, lv, sen, rk) {
   const t = TD_TOWERS[k],
     p = rk ? [] : [t.d, tdTowerStats(k, lv, sen, rk) + "."]; // poziomy 5–7: same moce (liczby są w kafelkach), inaczej karta nie mieści się na telefonie
   for (let i = 2; i <= Math.min(3, lv) + 1 + (rk || 0); i++) if (tdMocLv(k, i)) p.push(`✓ ${tdMocTxt(k, i, lv)}.`); // zdobyte moce (24g)
+  const dalej = !rk && lv < 2 && tdMocTxt(k, lv + 2, lv); // następna moc
+  if (dalej) p.push(`⭐ Na ${lv + 2}. poziomie: ${dalej}.`);
   p.push(lv >= 3 ? `✓ ${lv === 4 ? t.lv4b : t.lv4}.` : `⭐ Na 4. poziomie: ${tdLv4Txt(t)}.`);
   return p;
 }
@@ -198,9 +200,10 @@ function tdInfoPanel(m, opt) {
   // --- układ treści (najpierw liczymy wysokość) ---
   const rows = [],
     wz = tower && m.kind === "tower" && !info.up && !act && TD.towers.includes(m.ref) ? m.ref : null, // stojąca wieża: liczby po premiach i obrażenia (37)
-    prem = wz && !(m.more && VW <= 740) ? prWiersze(wz, cw - 12) : [];
+    wiecej = tower ? +(m.more || 0) : 0; // 0 – krótka karta: liczby, jedno zdanie, przyciski; 1 – pełny opis pod „i”; 2 – druga strona: premie i łączenie, gdy nie mieszczą się pod opisem
+  let prem = wz ? prWiersze(wz, cw - 12, !wiecej) : [];
   // wąski ekran, pełny opis: bez ikonek (te same liczby są w tekście), żeby karta zmieściła się nad dolnym paskiem
-  if (tower && !(m.more && VW <= 740)) {
+  if (tower && !(wiecej === 1 && VW <= 740)) {
     // po trzy kafelki w rzędzie; przy ulepszaniu tylko to, co się zmienia
     const old = info.up ? (info.rk ? tdChips(info.k, info.lv, m.sen, info.rk - 1) : tdChips(info.k, Math.min(2, info.lv - 1), m.sen)) : null,
       list = tdChips(info.k, info.lv, m.sen, info.rk)
@@ -214,16 +217,19 @@ function tdInfoPanel(m, opt) {
   if (tower && TD.inf && TD.ucz === info.k) body.push(...tdWrap(`Stwory ją znają: mroczne i nowe dostają o ${tdPct(uczTeraz())} mniej obrażeń.`, cw).map((l) => ({ l }))); // 36
   ctx.font = TDF(600, 10.5);
   if (tower && !m.more && !info.up) {
-    if (prem.length < 4) body.push(...tdWrap(tdShort(info.k), cw).map((l) => ({ l, op: 1 }))); // przy wielu premiach opis ustępuje im miejsca
-    const M = tdMoceDo(info.k, Math.min(3, info.lv) + 1 + (info.rk || 0)); // nazwy zdobytych mocy (24g)
-    if (M.length) body.push(...tdWrap("Moce: " + M.map((q) => q[2]).join(", "), cw).map((l, j) => ({ l, op: 1, gap: j === 0 })));
+    const dwie = wz && m.opts.filter((o) => o.id === "up").length > 1; // 4. poziom: drogi wybiera się przy wieży, karta tego nie powtarza
+    body.push(...tdWrap(dwie ? "Wybierz przy wieży jedną z dwóch dróg na 4. poziom." : tdShort(info.k), cw).map((l) => ({ l, op: 1 })));
   }
-  if (!tower || m.more) (tower ? tdTowerFull(info.k, info.lv, m.sen, info.rk) : [info.x]).forEach((p, i) => body.push(...tdWrap(p, cw).map((l, j) => ({ l, gap: i > 0 && j === 0 }))));
+  if (!tower || wiecej === 1)
+    (tower ? tdTowerFull(info.k, info.lv, m.sen, info.rk).filter((p) => !rows.length || p !== tdTowerStats(info.k, info.lv, m.sen, info.rk) + ".") : [info.x]).forEach((p, i) =>
+      body.push(...tdWrap(p, cw).map((l, j) => ({ l, gap: i > 0 && j === 0 }))),
+    );
   const kafS = kaf ? Math.min(m.kaf || 0, kaf.length - 1) : 0;
   if (kaf) tdWrap(`${TD_TOWERS[kaf[kafS].na].n}: ${kaf[kafS].s}`, cw).forEach((l, j) => body.push({ l, gap: j === 0, moc: 1 }));
-  // stojąca wieża, nic nie wybrane: ulepszenie od razu na karcie; przy dwóch drogach 4. poziomu dwa przyciski do podglądu
+  // stojąca wieża, nic nie wybrane: ulepszenie od razu na karcie; przy dwóch drogach 4. poziomu tylko przyciski przy wieży
   let ulep = wz ? m.opts.filter((o) => o.id === "up") : [];
-  const skill = tower && !m.more ? tdNextSkill(info.k, info.lv, info.up, info.rk) : "";
+  if (ulep.length > 1) ulep = [];
+  const skill = tower && !m.more && info.up ? tdNextSkill(info.k, info.lv, info.up, info.rk) : "";
   ctx.font = TDF(700, 9.5);
   const senT = m.sen && (tower || !act) ? tdSenTxt(info.k) : "", // senny krąg (mapa 3): granatowy pasek „z z z”
     senL = senT ? tdWrap(senT, cw - 38) : [],
@@ -232,10 +238,11 @@ function tdInfoPanel(m, opt) {
     bodyM = () => (body.length ? body.length * 13 + body.filter((b) => b.gap).length * 4 + 4 : 0),
     rolaO = tower && !info.up && (info.kills !== undefined || TD.inf), // rola wieży (24j): obok poziomu, a gdy tam ciasno – w osobnym rzędzie
     lvH = tower ? (rolaO ? 38 : 20) : 0, // rząd z poziomem
-    zyP = tower && !info.up ? zyPasekTxt(info.k, m.kind === "tower" ? m.ref : null) : null; // „Na falę ognia: bije ×1,5” (28za)
-  let bodyH = bodyM();
-  const lacz = tower && !m.more && !info.up && !act && m.kind === "tower" ? tdMergeCzemu(m.ref) : null, // czemu nie da się połączyć (24e)
-    maxH = VH - 12 - (lacz ? 38 : 0);
+    zyP0 = tower && !info.up ? zyPasekTxt(info.k, m.kind === "tower" ? m.ref : null) : null; // „Na falę ognia: bije ×1,5” (28za)
+  let bodyH = bodyM(),
+    zyP = zyP0;
+  let lacz = tower && wiecej && !info.up && !act && m.kind === "tower" ? tdMergeCzemu(m.ref) : null; // czemu nie da się połączyć (24e)
+  const maxH = VH - 12 - (lacz ? 50 : 0);
   const h0M = () =>
     24 +
     lvH +
@@ -248,7 +255,11 @@ function tdInfoPanel(m, opt) {
     (act || ulep.length ? 31 : 0) +
     (kaf ? KAF_H * Math.ceil(kaf.length / kafN) + 3 : 0) +
     7;
-  // karta wyższa niż ekran: najpierw znika opis i nazwy mocy (są pod „i”), potem przycisk ulepszenia (jest przy kręgu)
+  // premie i łączenie nie mieszczą się pod pełnym opisem: idą na drugą stronę
+  m.dal = wiecej === 1 && (prem.length || lacz) && h0M() > maxH ? 1 : 0;
+  if (m.dal) ((prem = []), (lacz = null));
+  if (wiecej === 1 && h0M() > VH - 12) zyP = null; // najdłuższe opisy: pasek żywiołu jest na krótkiej karcie
+  // karta wyższa niż ekran: najpierw znika opis (jest pod „i”), potem przycisk ulepszenia (jest przy kręgu)
   if (h0M() > maxH && !m.more) {
     body.splice(0, body.length, ...body.filter((b) => !b.op));
     bodyH = bodyM();
@@ -276,7 +287,7 @@ function tdInfoPanel(m, opt) {
     karta: 1,
     fn: () => {
       if (!tower) return;
-      m.more = !m.more;
+      m.more = m.more ? (m.dal ? 2 : 0) : 1;
       tdSfx("tap");
     },
   });
@@ -320,7 +331,7 @@ function tdInfoPanel(m, opt) {
     ctx.font = TDF(900, 11);
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText(m.more ? "–" : "i", ix, iy + 0.5);
+    ctx.fillText(m.dal ? "›" : m.more ? "–" : "i", ix, iy + 0.5);
     ctx.textBaseline = "alphabetic";
     ctx.textAlign = "left";
   }
@@ -378,20 +389,7 @@ function tdInfoPanel(m, opt) {
     const fs = 12; // za długi napis zmniejsza sam przycisk (26f)
     tdBtn(x0, y + h - 34, cw, 25, opt.btn, () => ((m.pick = m.opts.indexOf(opt)), tdDoPick()), opt.ok ? { primary: 1, fs } : { off: 1, fs });
   }
-  ulep.forEach((o, i) => {
-    const jeden = ulep.length === 1,
-      bw = (cw - 6 * (ulep.length - 1)) / ulep.length,
-      n = m.opts.indexOf(o);
-    tdBtn(
-      x0 + (bw + 6) * i,
-      y + h - 34,
-      bw,
-      25,
-      jeden ? o.btn : o.ico + " " + TD_TOWERS[info.k].way[i],
-      () => ((m.pick = n), jeden ? tdDoPick() : tdSfx("tap")),
-      o.ok || !jeden ? { primary: 1, fs: jeden ? 12 : 10.5 } : { off: 1, fs: 12 },
-    );
-  });
+  for (const o of ulep) tdBtn(x0, y + h - 34, cw, 25, o.btn, () => ((m.pick = m.opts.indexOf(o)), tdDoPick()), o.ok ? { primary: 1, fs: 12 } : { off: 1, fs: 12 });
 }
 // Kafelki „Połącz”: z czym → co powstanie; wybrany (s) ma złotą obwódkę, a jego liczby są pod spodem. n – ile w rzędzie
 const KAF_H = 54;
@@ -433,7 +431,15 @@ function laczNazwy(c, w, ile) {
   ctx.font = TDF(700, 9.5);
   let L;
   for (let n = c.l.length; n; n--) {
-    L = tdWrap("Pasuje: " + c.l.slice(0, n).map((q) => q[3] || TD_TOWERS[q[0]].n).join(", ") + (c.l.length > n ? " i inne" : ""), w);
+    L = tdWrap(
+      "Pasuje: " +
+        c.l
+          .slice(0, n)
+          .map((q) => q[3] || TD_TOWERS[q[0]].n)
+          .join(", ") +
+        (c.l.length > n ? " i inne" : ""),
+      w,
+    );
     if (L.length <= ile) return L;
   }
   return [L.join(" ")];
