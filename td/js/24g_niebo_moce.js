@@ -112,6 +112,7 @@ const TD_OBIE = {
   naj: 1,
   pam: 1,
   pry: 1,
+  prk: 1,
   area: 1,
   zap: 1,
   rob: 1,

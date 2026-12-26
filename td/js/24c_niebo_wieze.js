@@ -290,7 +290,7 @@ function tdSkyChips(k, lv, sen, rk) {
     add("rng", "◎", tdRngTxt(v("rng")));
     if (v("ogp")) (add("ogp", "🔥", v("ogp") + "/s"), add("ogs", "⌛", tdNum(v("ogs")) + " s"));
     if (v("naj")) (add("naj", "☀", "×" + tdNum(v("naj"))), add("grz", "⌛", tdNum(v("grz")) + " s"));
-    if (v("pry")) add("pry", "✳", "+" + v("pry"));
+    if (v("pry")) add("pry", "✳", v("pry") + " po " + tdPct(v("prk")));
     if (v("zap")) add("zap", "🏮", v("zap"));
     if (v("rob") > 1) add("rob", "✚", "po " + v("rob"));
     if (v("cie")) (add("cie", "🥚", v("cie")), add("smd", "🐉", (v("smn") > 1 ? v("smn") + "×" : "") + v("smd")));

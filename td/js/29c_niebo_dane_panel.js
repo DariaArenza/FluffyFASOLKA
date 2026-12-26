@@ -155,7 +155,7 @@ function tdTowerRows(k) {
     out.push(
       row("Po rozgrzaniu", (i) => "×" + tdNum(t.naj[i])),
       row("Rozgrzewa się", (i) => tdNum(t.grz[i]) + " s"),
-      row("Boczne promienie", (i) => t.pry[i] || "–"),
+      row("Boczne promienie", (i) => t.pry[i] + " po " + tdPct(t.prk[i])),
     );
   if (t.zap)
     out.push(

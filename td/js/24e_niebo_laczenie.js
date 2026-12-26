@@ -1,9 +1,12 @@
 // 24e_niebo_laczenie.js — Little Bean Defense: łączenie wież (24.12.2026, pomysł z Podwodnej twierdzy w Fasolce).
-// Dwie wieże najwyżej TD_MERGE_D od siebie i na tym samym poziomie za TD_MERGE ◆ zamieniają się w jedną nową na tym poziomie, a drugi krąg się zwalnia.
+// Dwie wieże blisko siebie (tdMergeBlisko) i na tym samym poziomie za TD_MERGE ◆ zamieniają się w jedną nową na tym poziomie, a drugi krąg się zwalnia.
 // Dane nowych wież dopisują się do TD_TOWERS (pole mut), TD_MIX – co z czego powstaje, działanie – TD_MIX_FIRE (woła tdSkyFire w 24c).
 // Rysunki – 28p. Wybór drugiej wieży: TD.merge, dotknięcie w tdTap (27), podświetlenie w tdDrawMerge (niżej).
 const TD_MERGE = 4; // koszt w ◆
-let TD_MERGE_D = 350; // jak blisko muszą stać kręgi (195 było za mało: na pętli i przy stawianiu co drugą nie dało się łączyć – tester, 25.12.2026)
+// Jak blisko muszą stać wieże (użytkowniczka, 26.12.2026): sąsiednie albo takie, które mają na linii między sobą jedno miejsce na wieżę.
+// Sama odległość nie wystarcza: przy 350–420 łączyły się też przez pół mapy, gdzie między nimi nic nie było.
+let TD_MERGE_D = 240, // tak blisko łączą się zawsze
+  TD_MERGE_D1 = 300; // najdalej z jednym miejscem pomiędzy
 const TD_MIX = { "grom+kry": "bur", "grom+wia": "tra", "kry+wia": "lod", "pod+wia": "cyk", "alt+kry": "swi", "grom+pod": "mlo", "pie+wia": "mie", "kry+pie": "gej" };
 // Każda wieża ognia łączy się tak samo jak Piecyk (Piecyk musi być pierwszy, bo z niego tdMixFrom bierze składniki)
 Object.assign(TD_MIX, { "soc+wia": "mie", "lam+wia": "mie", "jaj+wia": "mie", "kry+soc": "gej", "kry+lam": "gej", "jaj+kry": "gej" });
@@ -253,7 +256,24 @@ const TD_MIX_FIRE = {
 const tdCanMerge = (w) => !!w && !TD_TOWERS[w.k].mut;
 const tdLvN = (w) => Math.min(3, w.lv); // obie wersje 4. poziomu (lv 3 i 4) to ten sam poziom
 // Sąsiednie wieże pasujące rodzajem (bez względu na poziom) i te, z którymi można połączyć od razu
-const tdMergeAround = (w) => (tdCanMerge(w) ? TD.towers.filter((o) => o !== w && tdMixRes(o, w) && Math.hypot(o.x - w.x, o.y - w.y) <= TD_MERGE_D) : []);
+function tdMergeBlisko(a, b) {
+  const d = Math.hypot(b.x - a.x, b.y - a.y);
+  if (d <= TD_MERGE_D) return true;
+  if (d > TD_MERGE_D1) return false;
+  let obok = 0, // miejsca w okolicy linii między wieżami
+    linia = 0, // miejsca prawie na linii
+    sasiad = true; // żadne miejsce nie stoi między nimi
+  for (const p of tdPads()) {
+    const t = ((p.x - a.x) * (b.x - a.x) + (p.y - a.y) * (b.y - a.y)) / (d * d),
+      od = Math.hypot(a.x + t * (b.x - a.x) - p.x, a.y + t * (b.y - a.y) - p.y);
+    if (t < 0.15 || t > 0.85) continue;
+    if (od < 60) obok++;
+    if (od < 45) linia++;
+    if (Math.hypot(p.x - (a.x + b.x) / 2, p.y - (a.y + b.y) / 2) < d / 2) sasiad = false;
+  }
+  return sasiad || (obok > 0 && linia < 2);
+}
+const tdMergeAround = (w) => (tdCanMerge(w) ? TD.towers.filter((o) => o !== w && tdMixRes(o, w) && tdMergeBlisko(o, w)) : []);
 const tdMergeNear = (w) => tdMergeAround(w).filter((o) => tdLvN(o) === tdLvN(w));
 // Dlaczego wieży nie da się teraz połączyć, na pasek na karcie wieży (26d); null – da się. t – powód, co – rada,
 // l – pasujące wieże: [rodzaj, podpis, stan: 1 – pasuje, 0 – przeszkadza, -1 – nie ma jej obok]
@@ -308,11 +328,23 @@ function tdMergeTip(w) {
   tdMsg(`Te dwie wieże możesz połączyć za ${TD_MERGE}◆: dotknij jednej i wybierz „Połącz”`, 6);
   for (const t of [w, o]) TD.rings.push({ k: "up4", x: t.x, y: t.y, b: 1, t: 0, max: 1.4 });
 }
+// Przesuwa widok tak, żeby było widać wieżę i te, z którymi można ją połączyć (gdy wszystkie się nie mieszczą – najbliższą)
+function tdMergeWidok(w) {
+  const l = tdMergeNear(w).sort((a, b) => Math.hypot(a.x - w.x, a.y - w.y) - Math.hypot(b.x - w.x, b.y - w.y)),
+    V = tdView(),
+    widac = (o) => o.x > V.x0 + 55 && o.x < V.x1 - 55 && o.y > V.y0 + 85 && o.y < V.y1 - 75; // z podpisem i poza paskami
+  if ([w, ...l].every(widac)) return;
+  const ram = (q) => [Math.min(...q.map((o) => o.x)), Math.max(...q.map((o) => o.x)), Math.min(...q.map((o) => o.y)), Math.max(...q.map((o) => o.y))];
+  let r = ram([w, ...l]);
+  if (r[1] - r[0] > VW - 110 || r[3] - r[2] > VH - 160) r = ram([w, l[0]]);
+  tdCamTo((r[0] + r[1]) / 2, (r[2] + r[3]) / 2 + 10);
+}
 function tdMergeStart(w) {
   if (TD.en < TD_MERGE) return void (tdSfx("nope"), tdMsg(`Łączenie kosztuje ${TD_MERGE}◆`, 2));
   if (!tdMergeNear(w).length) return void tdSfx("nope");
   TD.menu = null;
   TD.merge = w;
+  tdMergeWidok(w);
   tdMsg("Dotknij podświetlonej wieży, żeby je połączyć", 3);
   tdSfx("tap");
 }
