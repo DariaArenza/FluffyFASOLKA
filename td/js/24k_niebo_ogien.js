@@ -9,7 +9,7 @@
 Object.assign(TD_TOWERS, {
   soc: {
     n: "Słoneczna soczewka",
-    d: "Świeci czterema promieniami: najmocniejszym w najsilniejszego stwora w zasięgu, a trzema słabszymi w inne. Im dłużej świeci w tego samego, tym mocniej bije, a w pełni rozgrzany główny promień go podpala. Najlepsza na bossów.",
+    d: "Cztery promienie: główny w najsilniejszego stwora, trzy słabsze w inne. Im dłużej świeci w tego samego, tym mocniej, a rozgrzany podpala. Najlepsza na bossów.",
     lvMax: 4,
     cost: 90,
     up: [

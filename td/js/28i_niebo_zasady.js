@@ -46,6 +46,7 @@ const TD_RULES_PAGES = [
       ["🌀", "Stwory wychodzą z portalu i idą drogą do kryształowej bazy."],
       ["❤", "Każdy stwór, który dojdzie do bazy, zabiera życia. Gdy się skończą – przegrana."],
       ["▶", "W przerwie budujesz wieże. Potem dotknij „Fala”, a przyjdzie kolejna fala."],
+      [(x, y) => rolaIko("ste", x, y - 4, 7.5), "Znaczek przy wieży mówi, do czego służy: miecz – bije, ślimak – spowalnia, serce – wspiera inne wieże. Mieszaj je, ale najwięcej stawiaj bijących."],
       ["🏆", `Przetrwaj wszystkie fale, a mapa jest wygrana. Gwiazdki: 1 za wygraną, 2 za najwyżej ${TD_STAR2} straconych żyć, 3 za żadne.`],
       ["🔭", "Dotknij licznika fali w lewym dolnym rogu, aby zobaczyć, kto nadchodzi. Przycisk „Żywioły” podpowie, jakie wieże są na nich dobre."],
     ],

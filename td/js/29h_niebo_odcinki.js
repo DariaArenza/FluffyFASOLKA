@@ -26,7 +26,7 @@ const TD_DROGA = {
     n: "Senne kafelki",
     kr: `wieże −${tdPct(TD_SEN)}`,
     co: `Wieże na kręgach „z z z” obok strzelają o ${tdPct(TD_SEN)} wolniej. Stwory idą normalnie.`,
-    rada: "Postaw tam Wiatraczek albo altanę, bo nic nie tracą.",
+    rada: "Postaw tam altanę, bo nic nie traci, albo Wiatraczek: spowalnia tak samo.",
   },
   dywan: {
     n: "Dywanik",
