@@ -25,7 +25,7 @@ const WZ = {
   },
 };
 const WZ_K = 1.1; // powiększenie jak na przyjętych szkicach
-// Wieża ze szkicu: rys(lv, t, an, w) – rysunek, ob(x, y, i) – drobiazg krążący na złotej obręczy 4. poziomu, y – wysokość obręczy; bez ob nie ma obręczy (olbrzym rysuje swoją, 28zk)
+// Wieża ze szkicu: rys(lv, t, an, w) – rysunek, ob(x, y, i) – drobiazg krążący na złotej obręczy 4. poziomu, y – wysokość obręczy; bez ob nie ma obręczy (olbrzym, 28zk)
 function wzWieza(rys, y, ob) {
   return (x0, y0, lv, anim, charge, w) => {
     const t = CALM ? 0 : T + (x0 % 7),

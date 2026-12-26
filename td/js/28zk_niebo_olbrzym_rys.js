@@ -137,7 +137,7 @@ const golCzapa = () =>
   );
 const golBark = () => golMech("M-14.6 -20L-13 -25L-8 -26.4C-7 -24.4 -8.6 -23.4 -9.4 -21.6C-10.4 -19 -13 -17.6 -14.6 -20Z", "M-16 -20L-14 -28L-6 -28C-9 -25 -12 -23 -16 -20Z");
 // Złoto ma ścianki jak kamień pod nim: jasny brzeg u góry, przód, ciemny bok i cień pod spodem
-const GOLZ = { l: "#FFEFB5", g: "#F6C846", d: "#CF9426", c: "#9C6A1E" };
+const GOLZ = { l: "#FFEFB5", g: "#F6C846", d: "#CF9426" };
 const golKlejnot = (x, y, s) =>
   bjO(x, y, 0, s, () => {
     WZ.D(GOLZ.d, "M0 -4.6L4 0L0 4.6L-4 0Z");
@@ -155,37 +155,19 @@ const golBransoleta = (x, y, kl) =>
     WZ.D(GOLZ.l, "M-5 -1.8L-2.4 -3.2L4 -3.2L5.2 -2.2L2.6 -0.6Z");
     if (kl) golKlejnot(-1.2, 0.7, 0.55);
   });
-// 4. poziom: pełna złota obręcz na trawie, po której krążą kamyki
-const golObrecz = (t, przod) => {
-  const [a, b] = przod ? [0, Math.PI] : [Math.PI, 2 * Math.PI];
-  for (const [c, w, y] of [
-    [GOLZ.c, 2.6, 1.7],
-    [GOLZ.g, 2.4, 0.8],
-    [GOLZ.l, 0.8, 0.2],
-  ])
-    ogL(c, w, () => ctx.ellipse(0, y, 20.6, 5.9, 0, a, b));
-  for (let i = 0; i < 3; i++) {
-    const k = 0.9 * t + i * 2.094 + 0.5;
-    if (Math.sin(k) >= 0 === przod) golGlaz(GOLK, "a", 20.6 * Math.cos(k), -1 + 5.9 * Math.sin(k), 2.8, 2.6, 0, { gl: 1 });
-  }
-};
 SKY_TW.olb = wzWieza((lv, t, an, w) => {
   const P = GOLP,
-    { E, D, L } = WZ,
+    { D, L } = WZ,
     wl = w && w.lv === 4,
     dwie = lv >= 3 && !wl;
   const m = lv >= 3 ? (dwie ? 0.8 : 1.36) : 0.9 + 0.05 * lv,
     jest = an > 0.3 ? 0 : 1 - an / 0.3, // po rzucie ręce są puste, potem wraca nowy głaz
     bok = dwie ? 14 : 9.4 * m + 1.6,
     dy = -9 * an - 0.5 * Math.sin(1.4 * t);
-  if (lv >= 3) golObrecz(t, false);
-  E(0, 0.8, 19, 5.2, "#3F8A4C");
-  E(-0.8, -0.3, 17.6, 4.3, "#7CC565");
   golGlaz(P, "a", -7, -3.6, 6, 5);
   golGlaz(P, "c", 7, -3.6, 6, 5);
   golGlaz(P, "b", 0, -17, 14.4, 11, 0, { pek: "M-9 -1L-6 1.6L-7.4 5M-6 1.6L-3 2.4M8 -1L6 2L7.4 5" });
   golBark();
-  if (lv >= 2) (bjKwiat(-13, 2.2, 0.95), bjKwiat(12.4, 2.6, 0.95, "#FFE9F0"));
   // głowa: ciężka brew rzuca cień na wykutą szczelinę z oczami
   golGlaz(P, "c", -0.6, -31, 10.4, 9, 0, { gl: 1 });
   D(P.dd, "M-8.4 -33.6L6 -33.6L5.4 -27.6L-7.6 -27.6Z");
@@ -217,5 +199,4 @@ SKY_TW.olb = wzWieza((lv, t, an, w) => {
       for (const y of [-0.6, 2.2, 4.8]) golGlaz(P, "a", -2.6 * s, y, 2.5, 1.7, 0, { gl: 1 });
     });
   }
-  if (lv >= 3) golObrecz(t, true);
 }, 0);
