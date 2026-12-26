@@ -120,7 +120,6 @@ function wStronie() {
     for (let i = 0; i < 25; i++) await spr("wybór karty", "zamknij();TD.karty=[];TD.kartN=0;TD.kartS=a*977+1;TD_KARW.t=9;TD_KARW.n=-1", i);
     for (let w = 20; w < 100; w += 5) await spr("kram f" + w, "zamknij();TD.kartN=99;TD.wave=a;TD.kup=null;kupOtworz()", w);
     for (let w = 0; w < 100; w += 1) await spr("zapowiedź żywiołów f" + w, "zamknij();TD.kup=null;TD.kartN=99;TD.wave=a;TD.inf=a>19;TD.mode='build';TD.zyB=4;TD.msg=null", w);
-    for (let w = 0; w < 100; w += 1) await spr("okienko Żywioły f" + w, "zamknij();TD.kup=null;TD.kartN=99;TD.wave=a;TD.inf=a>19;TD.mode='build';TD.msg=null;zyOkno()", w);
     for (let w = 0; w < 100; w += 1) await spr("zapowiedź fali f" + w, "zamknij();TD.kup=null;TD.kartN=99;TD.wave=a;TD.inf=a>19;TD.mode='build';TD.zyB=0;TD.msg=null;TD.prevOpen=true", w);
     await p.evaluate(() => (TD.prevOpen = false));
     for (const [n, k] of Object.entries({ wygrana: "gra(0,20);tdEnd(true)", przegrana: "gra(1,9);tdEnd(false)", przegrana100: "gra(2,57,1);tdEnd(false)", setna: "gra(3,100,1);TD.mode='wave';tdFarWin()" })) await spr(n, k + ";for(let i=0;i<30;i++){T+=.1;if(TD.res)TD.res.t+=.1}");

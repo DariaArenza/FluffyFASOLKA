@@ -234,7 +234,7 @@ function zyBaner() {
   ctx.restore();
   TDui.push({ x, y, w, h: 44, fn: () => zyOkno() });
 }
-// Okienko „Żywioły” ma dwa widoki: „ta fala” (zyTaFala) i „wszystkie” (zyTabela). Wszędzie ten sam układ: znaczek z nazwą żywiołu, bez obrazków wież
+// Okienko „Żywioły” ma dwa widoki: „Co bije co” (zyKolo) i „Tabela” (zyTabela); „Ta fala” usunięta na prośbę użytkowniczki 26.12.2026. Wszędzie ten sam układ: znaczek z nazwą żywiołu, bez obrazków wież
 // Żywioły wież zz ze znaczkiem i nazwą; dwa – jeden pod drugim, trzeci obok (wys – odstęp wierszy, 0 – wszystko w jednym rzędzie)
 function zyNazwy(zz, x, cy, wys, c) {
   let px = x;
@@ -250,45 +250,6 @@ function zyNaglowki(xn, xm, xs, y, l, o = "") {
   tdDataText(l, xn, y, TDF(800, 11), TDUI.sub);
   tdDataText(`Podatne na (${zyPct(1)}${o})`, xm, y, TDF(800, 11), "#1F7A4B");
   tdDataText(`Odporne na (${zyPct(-1)}${o})`, xs, y, TDF(800, 11), "#B83468");
-}
-// Tylko najbliższa fala: u góry gotowa odpowiedź, niżej stwory fali. L – główne żywioły fali (0–3)
-const ZY_WIE = 50; // wysokość wiersza
-function zyTaFala(L, x, y, w) {
-  const naj = zyNajlepsze(zyTeraz()),
-    t = naj.length ? `Na falę ${zyNr()} najlepsze są wieże:` : `Na falę ${zyNr()}: miej wieże różnych żywiołów`;
-  ctx.fillStyle = "#DDF4E6";
-  rr(x + 14, y + 42, w - 28, 40, 12);
-  ctx.fill();
-  tdDataText(t, x + 28, y + 67, TDF(900, 13.5), "#1F7A4B");
-  let px = x + 40 + ctx.measureText(t).width;
-  naj.forEach((z) => {
-    zyIko(z, px + 9, y + 62, 7.5);
-    tdDataText(ZY[z].N, px + 25, y + 67, TDF(900, 14.5), TDUI.title);
-    px += 40 + ctx.measureText(ZY[z].N).width;
-  });
-  if (!L.length) return;
-  const xm = x + 234,
-    xs = x + 350,
-    typy = [...new Set(tdWave(TD.L, zyNr() - 1).map((q) => q[0]))];
-  zyNaglowki(x + 24, xm, xs, y + 99, "Stwory w tej fali");
-  L.forEach((z, i) => {
-    const by = y + 105 + (ZY_WIE + 5) * i,
-      cy = by + ZY_WIE / 2;
-    ctx.fillStyle = ZY[z].cl;
-    rr(x + 14, by, w - 28, ZY_WIE, 12);
-    ctx.fill();
-    typy
-      .filter((t) => zyWFali(t, zyNr()) === z)
-      .slice(0, 3)
-      .forEach((t, j) => {
-        const b = TD_EN[t].boss;
-        tdFoeIcon(t, x + 36 + 33 * j, cy + (b ? 6 : { par: 7, bal: 4 }[tdRodz(t)] || 3), b ? 0.45 : tdFarFoe(t) ? 0.72 : t === "par" ? 0.8 : 0.92);
-      });
-    zyIko(z, x + 138, cy, 7);
-    tdDataText(ZY[z].N, x + 153, cy + 4.5, TDF(900, 13), TDUI.title);
-    zyNazwy(ZY[z].slab, xm, cy, 21, "#1F7A4B");
-    zyNazwy(ZY[z].odp, xs, cy, 21, "#B83468");
-  });
 }
 // Koło „co bije co” (strona w „Jak grać” i okienko „Żywioły”, pomysł użytkowniczki 26.12.2026). Strzałki biorą się z ZY[…].slab: od żywiołu wieży
 // do żywiołu stwora, kolor przechodzi z jednego w drugi; gdy dwa żywioły biją się nawzajem, strzałka ma dwa groty.
@@ -454,9 +415,8 @@ function zyOknoDraw() {
   if (!TD_ZYW.open) return;
   if (!TD.L) return void (TD_ZYW.open = false);
   TDui = [];
-  const L = zyGlowne(zyTeraz()),
-    v = TD_ZYW.wid,
-    tr = v === "fala" ? (L.length ? 103 + (ZY_WIE + 5) * L.length : 86) : 252, // gdzie kończy się treść
+  const v = TD_ZYW.wid,
+    tr = 252, // gdzie kończy się treść
     w = Math.min(VW - 24, 500),
     h = tr + 56,
     x = (VW - w) / 2,
@@ -466,11 +426,9 @@ function zyOknoDraw() {
   TDui.push({ x: 0, y: 0, w: VW, h: VH, fn: zyZamknij }, { x, y, w, h, fn: null });
   uiWindow(x, y, w, h, "Żywioły", "", zyZamknij);
   if (v === "kolo") zyKolo(x + 14, y + 36, w - 28, y + tr + 2);
-  else if (v === "tabela") zyTabela(x, y, w);
-  else zyTaFala(L, x, y, w);
-  const bw = (w - 28 - 12) / 3;
+  else zyTabela(x, y, w);
+  const bw = (w - 28 - 6) / 2;
   [
-    ["fala", "Ta fala"],
     ["kolo", "Co bije co"],
     ["tabela", "Tabela"],
   ].forEach(([k, n], i) => tdBtn(x + 14 + (bw + 6) * i, y + tr + 12, bw, 28, n, () => ((TD_ZYW.wid = k), tdSfx("tap")), { violet: k === v, soft: 1, fs: 12 }));
