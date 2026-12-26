@@ -12,6 +12,8 @@ module.exports = OPT=>{ window.OPT=OPT;
      zr:()=>'roz', zm:()=>'moz', zc:()=>'muc', zk:()=>'kre', zi:i=>['roz','moz','muc','kre'][i%4], // same wieże ziemi
      lk:()=>'kul', lg:()=>'gal', lb:()=>'blw', ld:i=>['kry','blw','kul','gal'][i%4], // same wieże lodu
      ps:()=>'ste', pd:()=>'dzw', pw:i=>['ste','dzw','wia','pod'][i%4], // same wieże powietrza
+     st:()=>'stu', kg:()=>'kog', ob:()=>'olb', w5:i=>['stu','akw','ban','mus','des'][i%5], p5:i=>['kog','ste','dzw','wia','pod'][i%5], z5:i=>['olb','roz','moz','muc','kre'][i%5], // wieże bijące 24pb: same, a potem pięć wież jednego żywiołu
+     m5:i=>['kry','stu','grom','kog','lam','olb','alt','ste','moz','cew','kry'][i%11], d5:i=>['lam','olb','grom','stu','kog','roz','cew','pie','akw','ste','kry'][i%11], // mieszane z nimi i z łączeniami pod obrażenia (24s)
      gm:()=>'mag', gs:i=>['grom','grom','slo'][i%3], gc:()=>'cew', gr:i=>['grom','cew','slo','mag'][i%4], // same wieże gromu (gs – słoik z sąsiadkami)
      nw:i=>['blw','ste','cew','dzw','gal','slo','moz','kul','akw','mag','lam'][i%11], // mieszana z nowych wież
      nm:i=>['blw','ste','cew','kry','dzw','gal','alt','slo','moz','pod','kul','akw','mag','lam','kry'][i%15], // nw i kilka dawnych wież, z którymi nowe się łączą

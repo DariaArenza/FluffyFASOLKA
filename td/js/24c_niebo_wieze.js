@@ -144,7 +144,7 @@ const TD_TOWERS = {
 };
 // Kolejność w menu budowy
 // Wieże tego samego żywiołu stoją obok siebie, żeby kolory pod przyciskami (zyMenu, 28za) się łączyły
-const TD_TORD = ["pie", "soc", "lam", "jaj", "des", "mus", "akw", "ban", "roz", "moz", "muc", "kre", "kry", "kul", "gal", "blw", "wia", "pod", "ste", "dzw", "grom", "mag", "slo", "cew", "alt"]; // ogień – 24k, woda – 24l, ziemia – 24m, lód – 24n, powietrze – 24o, grom – 24p
+const TD_TORD = ["pie", "soc", "lam", "jaj", "des", "mus", "akw", "ban", "stu", "roz", "moz", "muc", "kre", "olb", "kry", "kul", "gal", "blw", "wia", "pod", "ste", "dzw", "kog", "grom", "mag", "slo", "cew", "alt"]; // ogień – 24k, woda – 24l, ziemia – 24m, lód – 24n, powietrze – 24o, grom – 24p, stu, olb, kog – 24pb
 // Czy wieża jest mistrzem (ostatni, 4. poziom) – wtedy działa premia lv4
 function tdMaster(w) {
   return w.lv >= TD_TOWERS[w.k].lvMax - 1;

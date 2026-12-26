@@ -206,7 +206,7 @@ Object.assign(OGN_TXT, {
 });
 TD_STATY.push(
   { k: "lad", i: "⚡", f: String, n: "Pełny po", l: "ładunków do pełna", c: "#FFF1C2" },
-  { k: "cel", i: "➶", f: String, n: "Uderza w stworów", l: "uderza w stworów", c: "#E4E6FA" },
+  { k: "cel", i: "➶", f: String, n: "Uderza w stworów", l: "cele naraz", c: "#E4E6FA" },
   { k: "luk", i: "⌒", f: String, n: "Łuk sięga", l: "łuk sięga", c: "#FFF1C2" },
   { k: "lin", i: "✚", f: String, n: "Łączy się z", l: "cewek w łuku", c: "#E4E6FA" },
   { k: "gru", i: "↔", f: String, n: "Szerokość łuku", l: "szerokość łuku", c: "#FFE9DC" },

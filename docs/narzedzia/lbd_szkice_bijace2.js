@@ -1,5 +1,6 @@
 // Szkice do zgody (26.12.2026): poziomy 1–4 Studni, Kogucika i Kamiennego olbrzyma oraz cztery łączenia pod obrażenia. To NIE jest kod gry.
 // Użycie: node docs/narzedzia/lbd_szkice_bijace2.js folder   → poziomy_studnia.png, poziomy_kogucik.png, poziomy_olbrzym.png, laczenia_bijace.png
+// Przyjęte 26.12.2026; w grze (24pb, 24s) obrażenia są po pomiarach inne niż tutaj.
 // Rysunki wież bierze z lbd_szkice_bijace.js (pędzle i T_). Liczby po próbie w symulacji, do ostatecznego sprawdzenia po dodaniu do gry.
 const { chromium } = require('playwright'), fs = require('fs'), dir = require('path');
 const WIEZE = [

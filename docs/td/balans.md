@@ -1,6 +1,6 @@
 # Little Bean Defense – balans
 
-Stan na lbd-0.9.131. **Opis stanu, nie historia:** nowy pomiar wpisz w miejsce starego.
+Stan na lbd-0.9.133. **Opis stanu, nie historia:** nowy pomiar wpisz w miejsce starego.
 
 ## Cel trudności
 Przeciętny gracz zwykle wygrywa 20 fal mieszaną obroną, początkujący nie zawsze. Jedna obrona nie może być jedyną dobrą. Gra ma stawiać opór: gdy przeciętny gracz przechodzi mapę bez straty życia, jest nudno (uwaga: „ładna gra, ale nudna, szybko się nudzi”).
@@ -216,6 +216,23 @@ Późna fala 45–60 s, mapa ok. 11–16 min przy ×1. Wszystkie stwory wychodz�
 
 ## Niesprawdzone
 Fale 61–100 z drzewkiem „Żywioły”; Wełniana Dolina po 20. fali z drzewkiem; trudność na prawdziwych graczach.
+
+## Trzy wieże bijące i cztery łączenia (lbd-0.9.133, 26.12.2026, z łączeniem, 20 gier; łąka / Ogród / Wełniana / Burzowa)
+Cel użytkowniczki: sama woda, powietrze i ziemia mają być mocniejsze niż dotąd, ale nie lepsze od mieszanej, a gra nie może się zrobić za łatwa.
+
+| Obrona | Przedtem | Teraz |
+|---|---|---|
+| Sama woda (`w5`), przeciętny | średnio 5% | 15 / 65 / 50 / 25%, średnio 39% |
+| Samo powietrze (`p5`), przeciętny | 3% | 30 / 95 / 65 / 15%, 51% |
+| Sama ziemia (`z5`), przeciętny | 33% | 70 / 30 / 55 / 80%, 59% |
+| Mieszane (`m5`, `d5`, `wsz`), przeciętny, 5 gier | 90–100% | 100%, tylko `m5` na łące 80% |
+| Mieszana `wsz`, początkujący | 100 / 85 / 60 / 60% | 95 / 90 / 80 / 70% |
+| Mieszana `nm`, początkujący | 70 / 95 / 75 / 50% | 80 / 95 / 80 / 50% |
+| Z nowymi wieżami `m5` / `d5`, początkujący | – | 100 / 85 / 65 / 85% i 95 / 80 / 55 / 55% |
+
+- Pierwsza gra z wieżami po kolei (`odk`, początkujący, łąka): bez zmian, 100% i 90%. Do setnej fali (`nm`, 4 gry): bez wyraźnej zmiany, najwyżej jedna wygrana na cztery.
+- „Ile bije” (fala 14 / 18 / boss, poziom 3): Studnia 71 / 44 / 43, Kogucik 39 / 21 / 95, Olbrzym 75 / 53 / 52, Wulkan 97 / 79 / 59, Fajerwerki 103 / 82 / 85, Wodna armata 103 / 87 / 88, Meteoryt 79 / 71 / 98; dla porównania Gromowy młot 103 / 91 / 83, Burzowy kryształ 101 / 77 / 91.
+- „Mocny strzał” liczy się już w `tdStat` (`krM`): w działaniu wieży nie mnóż przez `tdKrytTeraz` drugi raz.
 
 ## Ile bije każda wieża (lbd-0.9.131, 26.12.2026)
 Pięć takich samych wież, bez ulepszeń za gwiazdki i kart; cztery mapy, po trzy ustawienia. Ile procent zdrowia zabrały: tłumowi (średnia z fal 11, 14 i 18; poziomy 2–3) i bossowi (fale 19–20, poziom 3). „→” to zmiana z 0.9.130 przy zdrowiu stworów większym o 12%. Narzędzie: `lbd_ile_bije.js`.

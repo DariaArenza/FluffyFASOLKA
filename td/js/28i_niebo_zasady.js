@@ -23,6 +23,9 @@ const TD_TSHORT = {
   mus: "Puszcza falę wzdłuż drogi. Fala zmywa osłony.",
   akw: "Strzela wodą daleko i przebija wszystkich w linii.",
   ban: "Unosi stwora w bańce. Bańka pęka i rani obok.",
+  stu: "Chlusta w jednego stwora, a reszta wody leci na następnego.",
+  kog: "Strzała przebija pancerz i rani pancernego dwa razy mocniej.",
+  olb: "Pięść spada na najsilniejszego blisko wieży i rani obok.",
   roz: "Rozkłada na drodze kolczaste kłębki.",
   moz: "Bomba w największą grupę, daleko. Nie sięga blisko.",
   muc: "Trucizna zabiera procent zdrowia. Dobra na olbrzymy.",
@@ -244,8 +247,8 @@ function tdRulesTowers(x, y, w) {
       ctx.restore();
       if (ZY_W[k]) zyIko(ZY_W[k], cx - cw / 2 + 11, cy + 9, 4.2);
       ctx.font = TDF(800, 10.5);
-      const L = tdWrap(t.n, cw - 8);
-      L.forEach((l, j) => tdDataText(l, cx, cy + h - (niska ? 6 : 21) - 11 * (L.length - 1 - j), TDF(800, 10.5), TDUI.title, "center", cw - 8));
+      const L = tdWrap(t.kr || t.n, cw - 5); // kr – krótka nazwa na mały kafelek
+      L.forEach((l, j) => tdDataText(l, cx, cy + h - (niska ? 6 : 21) - 11 * (L.length - 1 - j), TDF(800, 10.5), TDUI.title, "center", cw - 5));
       TDui.push({ x: cx - cw / 2, y: cy, w: cw, h, fn: () => tdRulesCard(k) });
       if (niska) return;
       ctx.fillStyle = t.dmg[0] ? "#FFE3EA" : "#DDF3F6";
@@ -255,13 +258,13 @@ function tdRulesTowers(x, y, w) {
       tdDataText(tdTowBadge(k), cx, cy + h - 6.8, TDF(800, 10), TDUI.title, "center", cw - 18);
     });
   };
-  if (pol) for (let i = 0; i < TD_MIXORD.length; i += 7) rzad(TD_MIXORD.slice(i, i + 7), y + 31 + (i / 7) * 77, 73, 7);
+  if (pol) for (let i = 0; i < TD_MIXORD.length; i += 8) rzad(TD_MIXORD.slice(i, i + 8), y + 31 + (i / 8) * 77, 73, 8);
   else {
     // trzy rzędy po dwa żywioły, a z boku wysoka karta Altany (bez żywiołu)
     const bez = TD_TORD.filter((k) => !ZY_W[k]),
       zy = TD_TORD.filter((k) => ZY_W[k]),
       aw = 66;
-    for (let i = 0; i < zy.length; i += 8) rzad(zy.slice(i, i + 8), y + 31 + (i / 8) * 77, 73, 8, x, w - aw * bez.length);
+    for (let i = 0; i < zy.length; i += 9) rzad(zy.slice(i, i + 9), y + 31 + (i / 9) * 77, 73, 9, x, w - aw * bez.length);
     bez.forEach((k, i) => rzad([k], y + 31, 227, 1, x + w - aw * (bez.length - i), aw));
   }
   tdRulesHint("Dotknij wieży, aby zobaczyć wszystkie liczby.", x, y + 268, w);

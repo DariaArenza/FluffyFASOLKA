@@ -275,6 +275,8 @@ function tdMergeBlisko(a, b) {
 }
 const tdMergeAround = (w) => (tdCanMerge(w) ? TD.towers.filter((o) => o !== w && tdMixRes(o, w) && tdMergeBlisko(o, w)) : []);
 const tdMergeNear = (w) => tdMergeAround(w).filter((o) => tdLvN(o) === tdLvN(w));
+// „Wieża powietrza” i „Dowolna gromu” w łączeniach, do których pasuje każda wieża żywiołu (24s)
+const LAC_4 = (k, z) => (TD_MIX4[tdMixOf(k, z)] ? LAC_ZN[ZY_W[k]] : "");
 // Dlaczego wieży nie da się teraz połączyć, na pasek na karcie wieży (26d); null – da się. t – powód, co – rada,
 // l – pasujące wieże: [rodzaj, podpis, stan: 1 – pasuje, 0 – przeszkadza, -1 – nie ma jej obok]
 function tdMergeCzemu(w) {
@@ -300,7 +302,9 @@ function tdMergeCzemu(w) {
               k,
               "brak blisko",
               -1,
-              TD_OGN.includes(k)
+              LAC_4(k, w.k)
+                ? LAC_4(k, w.k)
+                : TD_OGN.includes(k)
                 ? "Wieża ognia"
                 : TD_WOD.includes(k)
                   ? "Wieża wody"

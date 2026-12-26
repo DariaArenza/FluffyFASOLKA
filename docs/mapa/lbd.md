@@ -20,7 +20,7 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | `24b_podwodna_mapy.js` | lista map (TD_LEVELS) z ukrytą starą mapą 1, czapki-nagrody (TD_HATS); dane pozostałych map: 28v, 24d, 24f, 32 |
 | `24h_niebo_fale.js` | skład fal 1–20 (tdWave), fale specjalne (TD_THEMES), bossowie (tdBossCount, tdCrowdBoss), premia za falę (tdWaveBonus), generator losowy tdRng |
 | `24i_niebo_postep.js` | zapis postępu (TDS, tdSave), odblokowywanie map (tdUnlFix, tdLvOpen), wieże dochodzące po kolei w pierwszej grze (`TD_ODK`, odkZamk, odkNowa, odkTick) |
-| `24c_niebo_wieze.js` | wieże Kryształowa, Gromu, Wiatraczek, Altana, Podmuch, Piecyk; kolejność `TD_TORD`, `tdSkyFire`. Pozostałe wieże: 24k–24p. |
+| `24c_niebo_wieze.js` | wieże Kryształowa, Gromu, Wiatraczek, Altana, Podmuch, Piecyk; kolejność `TD_TORD`, `tdSkyFire`. Pozostałe wieże: 24k–24pb. |
 | `24j_niebo_zywioly.js` | żywioły: `ZY`, `ZYS` (liczby), `ZY_W` (żywioł wieży), `ZY_S` (stały żywioł stwora, `zyStwora(t)`; nowego stwora dopisz), `zySklad(L, w)` (żywioły fali z częścią zdrowia), `zyFala` (główne), `zyOcena` (czy wieża dobra na falę), `zyNajlepsze`, `zyMoc(k, z)`, `zyNa(k, m)` (na co wieża mocna / słaba), `zyTraf` (mnożnik, woła tdHit), kruszenie `zyWiatr` (samo sprawdza, czy to stwór ziemi), ogień Piecyka (`piePal`, `pieTraf`, `zyTick`; pola stwora pal, palD, palW), zapowiedź i stan okienka, role wież `ROLE`, `rolaW` |
 | `24k_niebo_ogien.js` | Soczewka `soc`, Lampiony `lam`, Smocze jajo `jaj`: dane, moce i działanie (`OGN_FIRE`, `ognStart`, `lamLot`, `jajGrzej`, `jajWykluj`, `smokTick`), lista wież ognia `TD_OGN`, opisy `OGN_TXT`. Ładuje się po 24j |
 | `24l_niebo_woda.js` | Deszczowa `des`, Muszla `mus`, Akwarium `akw`, Bańki `ban`: dane, moce, działanie (`OGN_FIRE`, `akwLinia`, `banLot`, `banPeka`, `wodaTick`; stan `TD.fale`, `TD.banki`, pola stwora mok, mokF, mokW, ban), lista `TD_WOD`. `TD_STATY` – liczby nowych wież na chipy, kafelki i tabele (26d, 29c). Pociski `TD_LOT[k]` (24k) |
@@ -28,8 +28,10 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | `24n_niebo_lod.js` | Śnieżna kula `kul`, Lodziarnia `gal`, Bałwanek `blw`: dane, moce, działanie (`lodTick`; stan `TD.plamy`, pola stwora sni, sniT; pocisk `snk`), `tdZa(e, t)` – gdzie stwór będzie za t s. Klucze mocy bez polskich liter |
 | `24o_niebo_powietrze.js` | Sterowiec `ste` (statki w `w.lot`, cel `steCel`, szybkość `STE_SP`), Dzwonki `dzw`; `powTick` |
 | `24p_niebo_grom.js` | Magnes `mag`, Słoik `slo` (ładunek `w.lad`, `sloLad` woła tdFire w 25, `SLO_R`), Cewki `cew` (`cewPary`, `cewOdl`); `gromTick` |
+| `24pb_niebo_bijace.js` | wieże tylko do bicia: Studnia `stu` (`stuTraf`), Kogucik `kog`, Kamienny olbrzym `olb`; pocisk z własnym lotem `cios()` / `TD_LOT.cio`, `bijKrag`, `bijBlisko`. Ładuje się po 24p, listy TD_WOD, TD_ZIE i LAC_POW mają je u siebie |
 | `24q_niebo_laczenie2.js` | połączenia wody i ziemi: `chb`, `fon`, `pia` (wiry `TD.wiry`, `wiryTick`), `ogr`; dopisuje się do TD_MIXORD. Ładuje się po 24p |
 | `24r_niebo_laczenie3.js` | połączenia nowych wież lodu, powietrza i gromu: `law` (śnieżki `TD.lawy`), `zim` (`zimTraf` z tdMocPo, pole wieży zim z tdAuras), `bal` (balon w `w.bln`, `balCel`; najmocniejsza wieża obrony mieszanej, zob. `docs/td/balans.md`), `krz` (tłum `w.tl`, `tdHaste`), `plz` (nitki `w.nici`, `plzSila`), `ltw`; `laczTick`, listy `LAC_LOD`, `LAC_POW`, `LAC_GRO`, pole `sama`. Działanie w OGN_FIRE. Ładuje się po 24q |
+| `24s_niebo_laczenie4.js` | łączenia pod obrażenia: Wulkan `wul`, Fajerwerki `faj`, Wodna armata `arm`, Meteoryt `met`; `TD_MIX4` (z jakich żywiołów), `LAC_ZYW`, `LAC_ZN` (podpisy składników). Ładuje się po 24r |
 | `24d_niebo_mapa2.js` | mapa 2 „Ogród dmuchawców” (widok 3/4, mięta, zwrotnica): układ ozdób i brzegu (TP_M2), trasy, kręgi, fale. |
 | `24e_niebo_laczenie.js` | łączenie wież (24.12.2026, pomysł z Podwodnej twierdzy w Fasolce). Wieże z altany z „Dalekim wzrokiem”: `TD_FARMIX`, `tdMixRes`, pole `only4`. |
 | `24f_niebo_mapa3.js` | mapa 3 „Wełniana Dolina” (widok 3/4, lawenda, owieczki i włóczka): trasa, układ ozdób (TP_M3), kręgi. |
@@ -102,6 +104,7 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | `28zf_niebo_powietrze_grom_rys.js` | rysunki ste (statki w locie `steRys`), dzw, mag, slo, cew (łuki `cewRys`, `groLuk`); efekty piach, dzwk, magn, ladu, luk, spad |
 | `28zg_niebo_laczenie2_rys.js` | rysunki chb, fon, pia, ogr, wiry `wiryRys`; efekty tryk, pnac |
 | `28zh_niebo_laczenie3_rys.js` | rysunki law, zim, bal, krz, plz, ltw; na mapie śnieżki `lawRys`, balony, nitki i płatek szronu `balRys`; efekty mrozk, poryw. Ładuje się po 28zg |
+| `28zi_niebo_bijace_rys.js` | rysunki stu, kog, olb, wul, faj, arm, met; pociski `CIO_RYS`, ślady uderzeń chlu, groc, lup, lawa, isky, strz; pomocnicze `bj…`. Ładuje się po 28zh |
 | `28z_niebo_znikanie.js` | jak znika pokonany stwór (rings k: "pop", dodaje tdHit w 25, rysuje tdDrawShots w 26c). |
 
 ## Kraina Wiatru – ekran wyboru map i ramka

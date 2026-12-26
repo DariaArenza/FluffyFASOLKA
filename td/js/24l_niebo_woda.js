@@ -119,7 +119,7 @@ Object.assign(TD_MOCE, {
   },
 });
 Object.assign(TD_OBIE, { rate: -1, mok: 1, dal: 1, spy: 1, str: 1, uno: 1, duz: 1, bnk: 1 });
-const TD_WOD = ["des", "mus", "akw", "ban"]; // wieże wody
+const TD_WOD = ["des", "mus", "akw", "ban", "stu"]; // wieże wody (stu – 24pb)
 const MUS_SP = 190, // szybkość fali Muszli
   MUS_R = 25, // jak szeroko rani
   AKW_SZ = 13, // pół szerokości strumienia
