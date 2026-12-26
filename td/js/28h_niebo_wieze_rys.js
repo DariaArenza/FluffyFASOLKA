@@ -264,10 +264,13 @@ function skyStormCloud(x, cy, w, fl) {
   circ(x - 0.2 * w, cy - 0.55 * w, 0.1 * w);
   // błysk w środku chmurki
   if (fl > 0) {
-    ctx.fillStyle = `rgba(255,240,150,${0.55 * fl})`;
-    circ(x + 0.05 * w, cy - 0.1 * w, 0.55 * w);
-    ctx.fillStyle = `rgba(255,255,235,${0.6 * fl})`;
-    circ(x + 0.05 * w, cy - 0.1 * w, 0.28 * w);
+    // rozjaśnia te same kule chmurki; żółte koło na fiolecie wychodziło szare (26.12.2026)
+    ctx.fillStyle = `rgba(190,196,255,${0.75 * fl})`;
+    circ(x - 0.5 * w, cy - 0.02 * w, 0.36 * w);
+    circ(x - 0.02 * w, cy - 0.3 * w, 0.5 * w);
+    circ(x + 0.48 * w, cy + 0.02 * w, 0.3 * w);
+    ctx.fillStyle = `rgba(255,252,225,${0.8 * fl})`;
+    circ(x - 0.12 * w, cy - 0.42 * w, 0.28 * w);
   }
 }
 // Gromu: malinowy filar (paleta malina), na szczycie złoty piorunochron z kulą, nad nim unosi się burzowa chmurka.

@@ -300,7 +300,7 @@ SKY_TW.faj = wzWieza(
   (x, y, i) => lacGwiazda(x, y, 3, ["#F0587A", "#3E95E0", "#3DB37A"][i]),
 );
 // Lufa celuje wprost w stwora (z drugiej strony odbita); armKat – o ile obrócona od spoczynku, armWylot – skąd bije woda
-const armKat = (a) => rchOgr(Math.atan2(Math.sin(a), Math.abs(Math.cos(a))) + 0.5, -0.9, 1.75);
+const armKat = (a) => rchOgr(Math.atan2(Math.sin(a), Math.abs(Math.cos(a))) + 0.5, -0.9, 1.3); // w dół najwyżej skosem: prosto w dół lufa chowała się za kołem i wchodziła na liście
 const armWylot = (w, a) => {
   const r = armKat(a) - 0.56;
   return rchPkt(w, (Math.cos(a) < 0 ? -1 : 1) * (-3 + 31 * Math.cos(r)), -16 + 31 * Math.sin(r));
@@ -385,7 +385,9 @@ SKY_TW.met = wzWieza(
       start = m.od < 0.13 ? m.od / 0.13 : 0,
       mk = m.od < 0.13 ? 1 : rNowy(m, 0.75, 1.1),
       wy = -120 * start * start;
-    C(0, -31 + mu, 14.6 * (m.od < 1.1 ? 0.55 + 0.45 * rE((m.od - 0.4) / 0.7) : 1), `rgba(255,226,110,${0.35 + 0.25 * rE(m.z)})`);
+    // poświata i środkowy piorun są tylko tam, gdzie jest meteoryt: nad pustym kręgiem świeciło samo kółko (26.12.2026)
+    const sila = m.od < 0.13 ? 1 - start : rE((m.od - 0.3) / 0.7);
+    if (sila > 0.02) C(0, -31 + mu, 14.6 * (0.3 + 0.7 * sila), `rgba(255,226,110,${(0.35 + 0.25 * rE(m.z)) * sila})`);
     if (m.od > 0.32 && m.od < 0.95)
       for (let i = 0; i < 7; i++) {
         const q = 1 - rE((m.od - 0.32) / 0.55),
@@ -410,7 +412,7 @@ SKY_TW.met = wzWieza(
     ctx.globalAlpha = 1;
     bjZyg("M-13 -20L-14.6 -25L-11 -25.6L-10.6 -29");
     bjZyg("M13 -20L15.4 -24.4L11.6 -26L11 -29.6");
-    bjZyg("M-1 -19.6L1.6 -15L-1.4 -12.6L0.6 -7");
+    if (sila > 0.5) bjZyg("M-1 -19.6L1.6 -15L-1.4 -12.6L0.6 -7");
     bjStopien(lv, 15, 0.6, (x, y) => (bjGlaz(x, y - 2, 2.6, 4), bjBlysk(x, y - 8, 0.5)));
   },
   -14,
