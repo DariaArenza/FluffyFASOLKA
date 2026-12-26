@@ -16,6 +16,8 @@ Tu wpisujemy uwagi testerów **na bieżąco** (prośba użytkowniczki, 25.12.202
 | 25.12.2026 | Premie za sąsiada (obrażenia, szybkość): nie widać, co wieża dostaje i ile | zrobione, lbd-0.9.103 w main; przy okazji naprawiona karta „Dobre sąsiadki”, która na trzech mapach nie działała |
 | 25.12.2026 | Po fali ma być widać, ile obrażeń zadała każda wieża | zrobione, lbd-0.9.103 w main |
 | 25.12.2026 | Wiatr zagłuszał wieże; karta wieży zasłaniała mapę | zrobione, lbd-0.9.102 w main |
+| 25.12.2026 | Wybranej karty nie widać na mapie (np. lepka droga) | zrobione, lbd-0.9.129: miód na drodze, znaki przy bramie i bazie, „Z kart: …” na karcie wieży |
+| 25.12.2026 | Mało wież bijących, dużo wspierających | do decyzji użytkowniczki; pomiar w `balans.md`, „Ile bije każda wieża” |
 
 ## Plan (25.12.2026)
 1. **Zrobione: zasięg łączenia 195 → 350.** Odległości kręgów zmierzone na czterech mapach: przy 195 krąg ma średnio 3–4 sąsiadów, przy 350 7–8, a najsłabiej położony co najmniej 3. Samych kręgów nie ruszamy: przestawienie psuje balans i wygląd map. Balans się nie zmienił (`balans.md`).

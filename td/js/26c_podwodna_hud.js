@@ -179,6 +179,7 @@ function tdDynamic(f) {
   const L = TD.L;
   tdSkyDyn(); // wodospad, wiatr, ruchome ozdoby (28d)
   przZiemia(); // cień chmury i cienie ptaków (29g)
+  miodRys(); // karta „Miodowa droga” (34e)
   tdGate(L.gate[0], L.gate[1]);
   tdBase(L.base[0], L.base[1]);
   krRamkaMapy(); // chmury Krainy Wiatru dookoła mapy, pod wieżami i stworami (31d)
@@ -201,6 +202,8 @@ function tdDynamic(f) {
   all.sort((a, b) => a.y - b.y);
   for (const o of all) o.draw();
   uczWieze(); // wieże, które stwory już znają (36)
+  kartGwiazda(); // karta „Gwiazda drużyny” (34e)
+  kartMapaRys(); // karty przy bramie i bazie (34e)
   prMapa(); // znaczki premii, po fali obrażenia (37)
   weSenne(); // „z z z” przy sennych kręgach (30g)
   weWelna(); // lecące kłębki kota i znak dotknięcia nad oplątaną wieżą (30h)

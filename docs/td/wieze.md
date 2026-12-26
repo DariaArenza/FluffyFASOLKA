@@ -88,6 +88,12 @@ Powód: tester nie widział, co wieża dostaje od sąsiadek i kart ani ile bije.
 ## Karty nagród (34b)
 Co 3. falę jedna z trzech, po 20. co 5 fal; działają do końca gry; inne trzy kosztują 1◆. 28 kart: atak, monety, obrona, ryzyko, od razu. Losowanie zapisuje się z grą, więc wczytanie nie zmienia kart. „Pobliski krąg” dla „Dobrych sąsiadek” i „Samotniczek” to 145 (`KART_SASIAD`; przy 85 na trzech mapach żaden krąg nie miał sąsiada i karta nic nie dawała). Lista i opisy: `TD_KART`.
 
+**Wybrana karta ma być widoczna** (użytkowniczka, 25.12.2026: „nie widzę wizualnie tej karty na mapie”), nieinwazyjnie, ale żeby się odznaczała. Kod: `34e_karty_mapa.js`.
+- Lepka droga: przezroczysty miód na ostatniej ćwiartce drogi, krycie 30% (prośba: „30%, albo 20%”). Przy 20% znika na Ogrodzie, 50–60% było za mocne.
+- Karty działające przy wejściu: chmurka nad bramą, która blednie, gdy karta swoje zrobiła. Karty bazy: mały przedmiot pod bazą (drogowskaz, kubek, pęknięta tarcza), zużyty blednie. Złoty stwór ma złotą poświatę, „Gwiazda drużyny” gwiazdę przy wieży, „Miękki obłok” serduszko na przycisku.
+- Karty wzmacniające wieże: jeden akapit „Z kart: …” na karcie wieży, najwyżej pięć wierszy (osobny wiersz na kartę nie mieścił się na telefonie).
+- Nowa karta musi dostać znak na mapie albo wpis w `kartWiezyTxt` / `prDodaj`.
+
 ## Drzewko Ulepszeń za gwiazdki (33d)
 - **Dwie strony** (zgoda użytkowniczki 25.12.2026), bo 6–7 kolumn to pełna szerokość okienka: „Wieże i myszka” (Kryształowa, Gromu, Wiatraczek, Altana, Podmuch, myszka) i „Żywioły” (ogień, woda, ziemia, lód, powietrze, grom). Gałąź żywiołu działa na wszystkie jego wieże, także na dawną (np. lód także na Kryształową) i na połączone z tego żywiołu.
 - 48 ulepszeń w 12 gałęziach, kupowane po kolei za 1, 1, 2, 3 gwiazdki. Całość 84, na czterech mapach można zdobyć 24, więc gracz wybiera; kolejne mapy dołożą gwiazdek.

@@ -119,6 +119,7 @@ function tdEnemy(e) {
     ctx.fillStyle = "rgba(30,26,90,.2)";
     ell(x, e.y + e.off + tdLift(type) + r * 0.35, r * 0.8, r * 0.24);
   }
+  if (!icon) kartZlotyRys(e); // karta „Złoty stwór” (34e)
   if (e.gust > 0) skyEnGust(e, x, y, r);
   if (e.pch > 0) zjParasol(x, y, r); // niesie go puch (35)
   ctx.save();
