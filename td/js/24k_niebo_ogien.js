@@ -65,13 +65,13 @@ Object.assign(TD_TOWERS, {
       [105, 0],
       [160, TD_MASTER_EN],
     ],
-    dmg: [2, 4, 6, 9, 9],
+    dmg: [3, 5, 7, 9, 9],
     rng: [84, 88, 92, 98, 98],
     rate: [0.5, 0.5, 0.5, 0.5, 0.5],
     cie: [18, 17, 16, 15, 15], // po ilu pokonanych stworach wykluwa się smoczek
     smd: [8, 12, 18, 27, 50], // obrażenia smoczka
     smn: [1, 1, 1, 2, 1], // ile smoczków naraz
-    ogp: [6, 9, 13, 17, 26],
+    ogp: [9, 11, 14, 18, 27],
     ogs: [2, 2, 2.5, 3, 4],
     lv4: "z jaja wylatują dwa smoczki",
     lv4b: "smok jest wielki, bije prawie dwa razy mocniej i pali dłużej",

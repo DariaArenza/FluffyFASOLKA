@@ -1,6 +1,6 @@
 # Little Bean Defense – balans
 
-Stan na lbd-0.9.133. **Opis stanu, nie historia:** nowy pomiar wpisz w miejsce starego.
+Stan na lbd-0.9.135. **Opis stanu, nie historia:** nowy pomiar wpisz w miejsce starego.
 
 ## Cel trudności
 Przeciętny gracz zwykle wygrywa 20 fal mieszaną obroną, początkujący nie zawsze. Jedna obrona nie może być jedyną dobrą. Gra ma stawiać opór: gdy przeciętny gracz przechodzi mapę bez straty życia, jest nudno (uwaga: „ładna gra, ale nudna, szybko się nudzi”).
@@ -202,6 +202,7 @@ Późna fala 45–60 s, mapa ok. 11–16 min przy ×1. Wszystkie stwory wychodz�
 
 ## Jak mierzyć
 - `node docs/narzedzia/lbd_symulacja.js '<json>'` (opis w pliku, gracz-automat w `lbd_automat.js`). Plany: `gk` (Gromu i Kryształowa), `g`, `k`, `mix`, `sup`, `roz`, ogień `o`, `os`, `ol`, `oj`, `og`, wszystkie żywioły `wsz`, sam żywioł `og`, `wo`, `zi`, `ld`, `pw`, `gr`, mieszana z nowych `nw`, nowe z partnerami do łączenia `nl`, nowe z kilkoma dawnymi `nm`, pojedyncze wieże w opisie pliku; gracze 0 początkujący, 1 przeciętny, 2 dobry. Pole `mods` podmienia pola mapy albo przyjmuje `js`. Kupiec: `kup` 0 – bot nie kupuje, 1 – kupuje przed ulepszaniem wież, 2 – z tego, co zostanie; `kupT` – tylko jeden towar.
+- `node docs/narzedzia/lbd_start.js '<json>'` (opis w pliku): siła jednej wieży na 1. poziomie w falach 1–8. Sprawdź nią każdą nową wieżę.
 - `node docs/narzedzia/lbd_ile_bije.js '<json>'` (opis w pliku): ile bije każda wieża sama, ile zabiera bossom i ile daje zespołowi. Wszystkie 28 wież przy `N` 4 trwa ok. 3 min, kilka wybranych (`k`, `bezZesp`) poniżej minuty.
 - Porównuj **przed i po w tym samym uruchomieniu**, co najmniej 20 losowań. Osiem planów na dwóch mapach po 20 gier trwa ok. 1 min; mapy można liczyć równolegle (`W`: 2 na proces).
 - Bot stawia wsparcie bez wybierania miejsca, więc zaniża obronę z altaną.
@@ -222,17 +223,25 @@ Cel użytkowniczki: sama woda, powietrze i ziemia mają być mocniejsze niż dot
 
 | Obrona | Przedtem | Teraz |
 |---|---|---|
-| Sama woda (`w5`), przeciętny | średnio 5% | 15 / 65 / 50 / 25%, średnio 39% |
-| Samo powietrze (`p5`), przeciętny | 3% | 30 / 95 / 65 / 15%, 51% |
+| Sama woda (`w5`), przeciętny | średnio 5% | 20 / 70 / 65 / 10%, średnio 41% (lbd-0.9.135) |
+| Samo powietrze (`p5`), przeciętny | 3% | 45 / 95 / 60 / 45%, 61% (lbd-0.9.135) |
 | Sama ziemia (`z5`), przeciętny | 33% | 70 / 30 / 55 / 80%, 59% |
 | Mieszane (`m5`, `d5`, `wsz`), przeciętny, 5 gier | 90–100% | 100%, tylko `m5` na łące 80% |
-| Mieszana `wsz`, początkujący | 100 / 85 / 60 / 60% | 95 / 90 / 80 / 70% |
+| Mieszana `wsz`, początkujący | 100 / 85 / 60 / 60% | 100 / 90 / 80 / 85% (lbd-0.9.135) |
 | Mieszana `nm`, początkujący | 70 / 95 / 75 / 50% | 80 / 95 / 80 / 50% |
-| Z nowymi wieżami `m5` / `d5`, początkujący | – | 100 / 85 / 65 / 85% i 95 / 80 / 55 / 55% |
+| Z nowymi wieżami `m5` / `d5`, początkujący | – | 90 / 85 / 65 / 85% i 95 / 85 / 50 / 65% (lbd-0.9.135) |
 
 - Pierwsza gra z wieżami po kolei (`odk`, początkujący, łąka): bez zmian, 100% i 90%. Do setnej fali (`nm`, 4 gry): bez wyraźnej zmiany, najwyżej jedna wygrana na cztery.
-- „Ile bije” (fala 14 / 18 / boss, poziom 3): Studnia 71 / 44 / 43, Kogucik 39 / 21 / 95, Olbrzym 75 / 53 / 52, Wulkan 97 / 79 / 59, Fajerwerki 103 / 82 / 85, Wodna armata 103 / 87 / 88, Meteoryt 79 / 71 / 98; dla porównania Gromowy młot 103 / 91 / 83, Burzowy kryształ 101 / 77 / 91.
+- „Ile bije” (fala 14 / 18 / boss, poziom 3): Studnia 62 / 37 / 32 i Kogucik 47 / 26 / 98 (lbd-0.9.135), Olbrzym 75 / 53 / 52, Wulkan 97 / 79 / 59, Fajerwerki 103 / 82 / 85, Wodna armata 103 / 87 / 88, Meteoryt 79 / 71 / 98; dla porównania Gromowy młot 103 / 91 / 83, Burzowy kryształ 101 / 77 / 91.
 - „Mocny strzał” liczy się już w `tdStat` (`krM`): w działaniu wieży nie mnóż przez `tdKrytTeraz` drugi raz.
+
+## Siła na starcie (lbd-0.9.135, 26.12.2026)
+Jedna wieża na 1. poziomie, fale 1–8, średnio z czterech map: ile procent zdrowia stworów zabrała (w nawiasie na 100 monet). „→” to zmiana w lbd-0.9.135.
+- Lodziarnia 72 (102), **Studnia 62 → 56 (62)**, Sterowiec 59 (53), Gromu 57 (67), Dzwonki 57 (71), Muszla 55 (58), Magnes 53 (62), Moździerz 50 (50), Soczewka 49 (55), Cewki 49 (61), Deszczowa 49 (65), Różana 48 (69), Olbrzym 46 (46), Kryształowa 44 (88), Podmuch 44 (58), Kret 44 (46), Piecyk 43 (62), Lampiony 43 (54), **Kogucik 37 → 43 (45)**, **Smocze jajo 33 → 43 (51)**, Bańki 42 (49), **Akwarium 33 → 42 (52)**, Muchomor 41 (49), Śnieżna kula 41 (45), Bałwanek 38 (48), Wiatraczek 33 (50), Słoik 9 (sam nie działa), Altana 0.
+- Studnia sama na wszystkich kręgach (przeciętny, 20 gier): 35 / 75 / 75 / 40 → 25 / 55 / 20 / 15%; dla porównania sama Kryształowa 60 / 5 / 20 / 25%.
+- Obrony mieszane (`m5`, `d5`, `wsz`, `nm`, `mix`, obaj gracze, 20 gier) bez wyraźnej zmiany. `nm` i `mix` oraz przeciętny gracz liczone na wariancie próbnym, minimalnie innym od gry.
+- Odrzucone: Studnia 32 co 1,2 s (dalej za mocna na starcie), Kogucik co 1,3 s (samo powietrze 76%), Akwarium 8 (sama woda 29%).
+- **Bez decyzji:** Lodziarnia jest najmocniejsza na starcie, a kosztuje tylko 70 monet.
 
 ## Ile bije każda wieża (lbd-0.9.131, 26.12.2026)
 Pięć takich samych wież, bez ulepszeń za gwiazdki i kart; cztery mapy, po trzy ustawienia. Ile procent zdrowia zabrały: tłumowi (średnia z fal 11, 14 i 18; poziomy 2–3) i bossowi (fale 19–20, poziom 3). „→” to zmiana z 0.9.130 przy zdrowiu stworów większym o 12%. Narzędzie: `lbd_ile_bije.js`.
@@ -244,12 +253,12 @@ Pięć takich samych wież, bez ulepszeń za gwiazdki i kart; cztery mapy, po tr
 | Muszla | 67% | 26% |
 | Śnieżna kula | 67% | 33% |
 | Sterowiec | 66% | 50% |
-| Smocze jajo | 64% | 13% |
+| Smocze jajo (0.9.135) | 69% | 17% |
 | Magnes | 63% | 25% |
 | Wiatraczek | 28 → 58% | 20 → 34% |
 | Deszczowa | 57% | 16% |
 | Moździerz | 53% | 17% |
-| Akwarium | 52% | 18% |
+| Akwarium (0.9.135) | 62% | 25% |
 | Bańki mydlane | 51% | 17% |
 | Kret | 50% | 17% |
 | Podmuch | 11 → 50% | 13 → 36% |
