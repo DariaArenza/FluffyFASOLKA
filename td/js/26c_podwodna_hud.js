@@ -98,7 +98,7 @@ function tdDrawShots() {
     ctx.save();
     ctx.translate(s.x, s.y);
     if (s.k === "zar") {
-      skyZar(s); // Piecyk (28za)
+      skyZar(s); // Piecyk (28zj)
       ctx.restore();
       continue;
     }

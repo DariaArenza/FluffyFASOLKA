@@ -50,8 +50,7 @@ const bjZyg = (d, w = 1) => (bjL("#FFFFFF", 2.8 * w, d), bjL("#FFC928", 1.4 * w,
 // ---------- Studnia ----------
 SKY_TW.stu = wzWieza(
   (lv, t, an, w) => {
-    const { R, C, E, D, L, W } = WZ,
-      O = bjO,
+    const { R, C, E, D, L } = WZ,
       { g: G, gD: GD, gL: GL } = OG;
     E(0, 0, 14.6, 4.8, "#6E7F96");
     D("#94A5BA", "M-13.6 -12L13.6 -12L14.4 0C8 5.6 -8 5.6 -14.4 0Z");
@@ -99,9 +98,9 @@ SKY_TW.stu = wzWieza(
 SKY_TW.kog = wzWieza(
   (lv, t, an, w) => {
     ctx.scale(0.9, 0.9);
-    const { R, C, E, D, L, W } = WZ,
+    const { R, C, E, D, L } = WZ,
       O = bjO,
-      { g: G, gD: GD, gL: GL } = OG;
+      { g: G, gL: GL } = OG;
     // biała wieżyczka z kopertowym dachem, na szczycie miedziany kogucik na strzałce wiatru
     E(0, 0, 13, 4.2, "#B9A184");
     D("#E8D6B8", "M-10 -17L10 -17L11.6 0C6 4 -6 4 -11.6 0Z");
@@ -169,9 +168,9 @@ SKY_TW.kog = wzWieza(
 SKY_TW.olb = wzWieza(
   (lv, t, an, w) => {
     ctx.scale(0.95, 0.95);
-    const { R, C, E, D, L, W } = WZ,
+    const { R, C, E, D, L } = WZ,
       O = bjO,
-      { g: G, gD: GD, gL: GL } = OG;
+      { g: G } = OG;
     const wl = w && w.lv === 4,
       reka = (s, m) =>
         bjO(11 * s, -23, 0, 1, () => {
@@ -224,9 +223,7 @@ const bjStopien = (lv, r, y, bok) => {
 };
 SKY_TW.wul = wzWieza(
   (lv, t, an) => {
-    const { R, C, E, D, L, W } = WZ,
-      O = bjO,
-      { g: G, gD: GD, gL: GL } = OG;
+    const { C, E, D, W } = WZ;
     E(0, 0.4, 19, 5.6, "#4E9147");
     E(-1, -0.6, 17.4, 4.6, "#86CB6C");
     const k = "M-17.6 0C-12 -8 -10 -22 -7.4 -29L7.4 -29C10 -22 12 -8 17.6 0C10 5 -10 5 -17.6 0";
@@ -268,7 +265,7 @@ SKY_TW.wul = wzWieza(
 );
 SKY_TW.faj = wzWieza(
   (lv, t, an) => {
-    const { R, C, E, D, L, W } = WZ,
+    const { R, C, D, L } = WZ,
       O = bjO,
       { g: G, gD: GD, gL: GL } = OG;
     bjPlyta("#FFF0D0", "#F2B66A", "#B56F2E", 15);
@@ -303,9 +300,9 @@ SKY_TW.arm = wzWieza(
   (lv, t, an, w) => {
     if (w && w.aim !== undefined && w.x !== undefined && Math.cos(w.aim) < -0.05) ctx.scale(-1, 1); // lufa w stronę celu
     ctx.translate(-2.4 * an, 0);
-    const { R, C, E, D, L, W } = WZ,
+    const { R, C, E, D, L } = WZ,
       O = bjO,
-      { g: G, gD: GD, gL: GL } = OG;
+      { g: G, gD: GD } = OG;
     bjPlyta("#E9F1F8", "#B8CADF", "#7F93AE", 16);
     // beczka z wodą, lufa, wiatraczek z tyłu
     for (let i = 0; i < 4; i++)
@@ -343,9 +340,9 @@ SKY_TW.arm = wzWieza(
 );
 SKY_TW.met = wzWieza(
   (lv, t, an) => {
-    const { R, C, E, D, L, W } = WZ,
+    const { R, C, E, D, L } = WZ,
       O = bjO,
-      { g: G, gD: GD, gL: GL } = OG;
+      { gD: GD, gL: GL } = OG;
     E(0, 0.6, 18, 5.4, "#5F5148");
     E(-0.8, -0.6, 16.4, 4.4, "#A38B76");
     E(0, -0.8, 11, 2.8, "#6B5A4E");

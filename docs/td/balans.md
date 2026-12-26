@@ -202,7 +202,7 @@ Późna fala 45–60 s, mapa ok. 11–16 min przy ×1. Wszystkie stwory wychodz�
 
 ## Jak mierzyć
 - `node docs/narzedzia/lbd_symulacja.js '<json>'` (opis w pliku, gracz-automat w `lbd_automat.js`). Plany: `gk` (Gromu i Kryształowa), `g`, `k`, `mix`, `sup`, `roz`, ogień `o`, `os`, `ol`, `oj`, `og`, wszystkie żywioły `wsz`, sam żywioł `og`, `wo`, `zi`, `ld`, `pw`, `gr`, mieszana z nowych `nw`, nowe z partnerami do łączenia `nl`, nowe z kilkoma dawnymi `nm`, pojedyncze wieże w opisie pliku; gracze 0 początkujący, 1 przeciętny, 2 dobry. Pole `mods` podmienia pola mapy albo przyjmuje `js`. Kupiec: `kup` 0 – bot nie kupuje, 1 – kupuje przed ulepszaniem wież, 2 – z tego, co zostanie; `kupT` – tylko jeden towar.
-- `node docs/narzedzia/lbd_ile_bije.js '<json>'` (opis w pliku): ile bije każda wieża sama, ile zabiera bossom i ile daje zespołowi. Wszystkie 25 wież przy `N` 4 trwa ok. 3 min, kilka wybranych (`k`, `bezZesp`) poniżej minuty.
+- `node docs/narzedzia/lbd_ile_bije.js '<json>'` (opis w pliku): ile bije każda wieża sama, ile zabiera bossom i ile daje zespołowi. Wszystkie 28 wież przy `N` 4 trwa ok. 3 min, kilka wybranych (`k`, `bezZesp`) poniżej minuty.
 - Porównuj **przed i po w tym samym uruchomieniu**, co najmniej 20 losowań. Osiem planów na dwóch mapach po 20 gier trwa ok. 1 min; mapy można liczyć równolegle (`W`: 2 na proces).
 - Bot stawia wsparcie bez wybierania miejsca, więc zaniża obronę z altaną.
 - `diff` mapy wpływa na skład fal i liczbę bossów: do gwiazdek trudności na karcie służy `cardDiff`. Pola `seed` nie zmieniać (zależą od niego fale i rysunek).

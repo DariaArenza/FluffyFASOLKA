@@ -148,7 +148,7 @@ Powód: testerzy – gra „za prosta”, wieże biją tym samym. Pięć żywio�
 - Fala ma różne żywioły, więc liczy się **średnia** (`zySklad` – jaką część zdrowia ma każdy żywioł, `zyOcena`): od ×1,12 zielona strzałka przy budowie, do ×0,92 różowa (`ZYS.warto`).
 - Gracz widzi: baner od 4. fali („Fala 8: głównie stwory powietrza i ziemi. Najmocniej biją: …”), znaczki do trzech głównych żywiołów przy liczniku fali, znaczek w zapowiedzi fali (na stworach idących drogą znaczków nie ma: użytkowniczka, 26.12.2026, „wystarczy w rogu”, „za dużo wtedy na torze elementów”), strzałkę przy mocnym i słabym ciosie, zielone i różowe strzałki w menu budowy, pasek na karcie wieży, pierścień w kolorze żywiołu pod wieżą, okienko „Żywioły” (pierwszy raz samo, potem przyciskiem „Żywioły” w zapowiedzi fali albo „Więcej” na banerze). Każdy żywioł ma własny **kształt**, nie tylko kolor.
 
-## Wieże ognia (24j, 24k, rysunki 28za, 28zb)
+## Wieże ognia (24j, 24k, rysunki 28zj, 28zb)
 „Wykorzystajmy wszystkie, ale niech każda robi coś innego” (użytkowniczka, 25.12.2026). Szkice: `docs/narzedzia/lbd_szkice_ognia.js`.
 
 | Wieża | Rola | Wygląd | Poziom 4: drogi |
@@ -248,7 +248,7 @@ Oprócz Wieży gromu.
 | Cewki | Naelektryzowanie (+10% od wszystkich) | Kopnięcie (pierwsze wejście pod łuk: 0,5 s) | Wybuch | Łamacz osłon | obie drogi naraz |
 
 ## Menu budowy: pierścienie żywiołów (27 `TD_KOLA`, rysunek `zyMenu` w 28za)
-- Prośba użytkowniczki: półprzezroczyste pierścienie w kolorach żywiołów. Wewnętrzny (promień 50): ogień. Środkowy (101): lód, powietrze i Altana bez żywiołu (9 miejsc). Zewnętrzny (152): woda, grom, ziemia (12 miejsc). Razem 25 wież.
-- Mieści się na telefonie (667×375 i 844×390); karta wieży stoi obok pierścieni. Większego pierścienia nie będzie, bo zajmuje całą wysokość ekranu. Wolne są najwyżej 3 miejsca (1 w środkowym, 2 w zewnętrznym); przy większej liczbie wież trzeba innego układu.
+- Prośba użytkowniczki: półprzezroczyste pierścienie w kolorach żywiołów. Wewnętrzny (promień 50): ogień. Środkowy (101): lód, powietrze i Altana bez żywiołu (10 miejsc). Zewnętrzny (152): woda, grom, ziemia (14 miejsc). Razem 28 wież.
+- Mieści się na telefonie (667×375 i 844×390); karta wieży stoi obok pierścieni. Większego pierścienia nie będzie, bo zajmuje całą wysokość ekranu. Środkowy i zewnętrzny są pełne, wolne jest tylko jedno miejsce przy ogniu; na kolejne wieże trzeba innego układu.
 - W pierwszej grze wieże dochodzą po kolei (`interfejs.md`); nową wieżę dopisz do `TD_ODK` (24i).
-- Po cztery wieże na każdy z sześciu żywiołów: **plan ukończony** (lbd-0.9.107).
+- Ogień, lód i grom mają po cztery wieże, a woda, powietrze i ziemia po pięć (Studnia, Kogucik i Olbrzym, od lbd-0.9.133).

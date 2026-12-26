@@ -24,8 +24,7 @@ function groLuk(x1, y1, x2, y2, w, a, zi) {
 }
 // Sterowiec bez masztu; środek balonu w (0, -31), kosz do -13
 function powStatek(t, worek) {
-  const { R, C, E, P, D, L, W } = WZ,
-    { gD: GD } = OG;
+  const { R, C, E, P, D, L, W } = WZ;
   P("#D9493F", [-15, -31], [-23.6, -39], [-21.4, -31]);
   P("#A83228", [-15, -31], [-23.6, -23], [-21.4, -31]);
   const k = "M-19 -31C-15 -39.6 -4 -42 4 -41C14 -40 20 -35 21 -31C20 -27 14 -22 4 -21C-4 -20 -15 -22.4 -19 -31";

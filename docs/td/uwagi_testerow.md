@@ -11,7 +11,7 @@ Tu wpisujemy uwagi testerów **na bieżąco** (prośba użytkowniczki, 25.12.202
 | Data | Uwaga | Stan |
 |---|---|---|
 | 25.12.2026 | Gra „za prosta”, brak głębi, wieże biją tym samym | zrobione, lbd-0.9.104 w main: żywioły wież i stworów (od lbd-0.9.122 każdy stwór ma stały) |
-| 25.12.2026 | Brakuje wieżyczek | zrobione, lbd-0.9.107: 25 wież, po cztery na każdy żywioł i Altana; od lbd-0.9.109 19 połączonych |
+| 25.12.2026 | Brakuje wieżyczek | zrobione, lbd-0.9.107: 25 wież, po cztery na każdy żywioł i Altana; od lbd-0.9.133 jest ich 28 i 23 połączone |
 | 25.12.2026 | O wiele większy zasięg łączenia wież, bo na pętli i przy stawianiu co drugą nie da się łączyć | zrobione, lbd-0.9.103 w main |
 | 25.12.2026 | Premie za sąsiada (obrażenia, szybkość): nie widać, co wieża dostaje i ile | zrobione, lbd-0.9.103 w main; przy okazji naprawiona karta „Dobre sąsiadki”, która na trzech mapach nie działała |
 | 25.12.2026 | Po fali ma być widać, ile obrażeń zadała każda wieża | zrobione, lbd-0.9.103 w main |
@@ -47,7 +47,7 @@ Testerzy czekają na pełny pakiet nowości i wejdą, gdy użytkowniczka da zna�
 **Wieże**
 
 5. Których wież używasz najczęściej, a których wcale? Czy Lodziarnia i Sterowiec się przydają?
-6. Czy w menu z 25 wieżami łatwo znaleźć tę, której szukasz?
+6. Czy w menu z 28 wieżami łatwo znaleźć tę, której szukasz?
 7. Czy łączysz wieże? Które połączenie jest najlepsze, a które słabe (np. Śnieżna lawina, Burzowy latawiec, Gwiezdny balon)?
 8. Czy widać, że Grająca karuzela rozpędza się, gdy obok jest dużo stworów?
 9. Czy stawiasz kilka Dalekich latarni? Czy gra jest wtedy nadal ciekawa?

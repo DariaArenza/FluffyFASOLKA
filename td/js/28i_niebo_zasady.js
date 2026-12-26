@@ -222,7 +222,7 @@ const tdTowBadge = (k) => {
   const t = TD_TOWERS[k];
   return t.dmg[0] ? "⚔ " + (t.only4 ? t.dmg[3] : `${t.dmg[0]}–${t.dmg[3]}`) : k === "wia" ? "spowalnia" : "wspiera";
 };
-// Dwie strony: wieże do budowania (trzy rzędy po osiem, tło w kolorze żywiołu, Altana z boku) i połączone
+// Dwie strony: wieże do budowania (trzy rzędy po dziewięć, tło w kolorze żywiołu, Altana z boku) i połączone
 function tdRulesTowers(x, y, w) {
   const R = TD_RULES,
     pol = !!R.mix;

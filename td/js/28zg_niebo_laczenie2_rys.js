@@ -59,7 +59,7 @@ Object.assign(SKY_TW, {
   }),
   // fontanna: dwie misy, pióropusz zamarzniętej wody i kryształ
   fon: skyMixTw("fon", (y, lv, anim, charge, t, sd) => {
-    const { E, R, L } = WZ,
+    const { E, R } = WZ,
       h = 13 + lv + 4 * Math.max(anim, charge);
     E(0, y + 0.6, 12.5, 4, "#86BDD6");
     E(0, y - 0.8, 12.5, 3.8, "#FFFFFF");
@@ -118,7 +118,7 @@ Object.assign(SKY_TW, {
   }),
   // kwietna altanka: łuk z pnączy, wielki kwiat i huśtawka pnączy po bokach
   ogr: skyMixTw("ogr", (y, lv, anim, charge, t, sd) => {
-    const { E, L, D } = WZ,
+    const { E, D } = WZ,
       k = 0.5 * Math.sin(1.6 * t + sd);
     E(0, y - 0.4, 12, 3.6, "#477F33");
     E(-1, y - 1.4, 11, 3.2, "#9BD66E");
