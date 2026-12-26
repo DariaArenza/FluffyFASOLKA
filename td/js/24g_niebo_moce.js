@@ -5,7 +5,7 @@
 //   kryt [co który strzał, ile razy mocniej], ryk – część obrażeń w drugiego stwora, podw – drugi cel dostaje tyle obrażeń, znak [premia, s] – trafiony dostaje więcej obrażeń,
 //   por [co który strzał, s] – zatrzymuje cel, chl [szybkość, s] – spowalnia trafionego, zdz – zrywa osłony, lam – zrywa osłony i przebija pancerz,
 //   dob – dobija stwora (nie bossa) poniżej tej części zdrowia, wyb – pokonany stwór wybucha i rani obok (część obrażeń wieży),
-//   przel – Podmuch rani też tych, przez których przelatuje cofany stwór; Wiatraczek: cis – nic nie przyspiesza w zasięgu, plat – obrażenia na sekundę, kol – spowalnia też Kometkę, zam [co ile s, s] – zatrzymuje wszystkich;
+//   przel – Podmuch rani też tych, przez których przelatuje cofany stwór; Wiatraczek: cis – nic nie przyspiesza w zasięgu, plat – mocniejsze płatki (obrażenia na sekundę), kol – spowalnia też Kometkę, zam [co ile s, s] – zatrzymuje wszystkich;
 //   altana: mon – monety po fali, osl – o tyle krócej trwa ogłuszenie i włóczka.
 const mocKryt = (n, m) => ["kryt", [n, m], "Mocny strzał", `Co ${n}. strzał zadaje ${tdNum(m)} razy więcej obrażeń`],
   mocZnak = (f, n) => ["znak", [f, 2.5], n || "Naelektryzowanie", `Trafiony stwór przez 2,5 s dostaje o ${Math.round(100 * f)}% więcej obrażeń od wszystkich wież`],
@@ -33,7 +33,7 @@ const TD_MOCE = {
   },
   wia: {
     2: ["cis", 1, "Pod wiatr", "W zasięgu nic nie przyspiesza stworów: ani wiatr na drodze, ani Porywacz"],
-    3: ["plat", 5, "Ostre płatki", "Rani wszystkie stwory w zasięgu, 5 obrażeń na sekundę"],
+    3: ["plat", 8, "Ostre płatki", "Płatki ranią mocniej: 8 obrażeń na sekundę wszystkim w zasięgu"],
     5: ["kol", 1, "Silny ciąg", "Spowalnia nawet Kometkę, której nic innego nie spowolni"],
     6: ["zam", [6, 0.6], "Zamieć", "Co 6 s zatrzymuje wszystkie stwory w zasięgu na 0,6 s"],
     7: mocObie(),
@@ -190,14 +190,14 @@ function tdMocRyk(s, e) {
     .sort((a, b) => Math.hypot(a.x - e.x, a.y - e.y) - Math.hypot(b.x - e.x, b.y - e.y))[0];
   if (o) tdShot({ k: "kr", ryk: 1, x: e.x, y: e.y, tgt: o, src: s.src, sp: 300, dmg: r * s.dmg, pc: s.pc });
 }
+// Obrażenia płatków Wiatraczka na sekundę; od 5. poziomu tyle razy mocniej, ile inne wieże (TD_RK.dmg)
+const tdPlatki = (k, lv, rk) => Math.round((lv >= 2 ? TD_MOCE[k][3][1] : TD_TOWERS[k].pla[lv]) * TD_RK.dmg[rk || 0]);
 // Wiatraczek (woła tdSkyFire co 0,25 s dla stworów w zasięgu)
 function tdMocWia(w, list) {
-  const pl = tdMoc(w, "plat"),
-    zm = tdMoc(w, "zam"),
+  const zm = tdMoc(w, "zam"),
     n = (w.strz || 0) + 1;
   for (const e of list) if (tdMoc(w, "cis")) e.cis = 0.4;
-  // płatki ranią raz na sekundę, od 5. poziomu tyle razy mocniej, ile inne wieże (TD_RK.dmg)
-  if (pl && n % 4 === 0) for (const e of list) tdWtor(e, pl * TD_RK.dmg[w.rk || 0], w, true);
+  if (n % 4 === 0) for (const e of list) tdWtor(e, tdPlatki(w.k, w.lv, w.rk), w, true); // płatki ranią raz na sekundę
   if (zm && n % Math.round(zm[0] / 0.25) === 0) {
     for (const e of list) tdStop(e, zm[1]);
     TD.rings.push({ k: "gust", x: w.x, y: w.y - 12, r: tdStat(w, "rng") * (w.bR || 1), t: 0, max: 0.8 });

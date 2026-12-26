@@ -57,7 +57,7 @@ Object.assign(TD_TOWERS, {
       [100, 0],
       [150, TD_MASTER_EN],
     ],
-    dmg: [5, 7, 10, 14, 13],
+    dmg: [7, 10, 14, 20, 18],
     rng: [112, 117, 122, 129, 129],
     rate: [0.6, 0.58, 0.55, 0.52, 0.52],
     ile: [5, 5, 5, 5, 3], // po ilu śnieżkach bryła

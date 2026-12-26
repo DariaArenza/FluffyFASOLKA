@@ -39,7 +39,7 @@ Object.assign(TD_TOWERS, {
     dmg: [120, 180, 265, 330, 480],
     rng: [140, 146, 152, 160, 160],
     rate: [3, 3, 3, 3, 3], // najszybciej co tyle s
-    lad: [16, 15, 14, 13, 13], // ile ładunku mieści: sąsiadka daje 1 na sekundę strzelania
+    lad: [13, 12, 11, 10, 10], // ile ładunku mieści: sąsiadka daje 1 na sekundę strzelania
     cel: [1, 1, 1, 3, 1],
     lv4: "piorun uderza w trzy stwory naraz",
     lv4b: "jeden piorun, za to prawie dwa razy mocniejszy",

@@ -9,7 +9,7 @@
 Object.assign(TD_TOWERS, {
   soc: {
     n: "Słoneczna soczewka",
-    d: "Świeci ciągłym promieniem w najsilniejszego stwora w zasięgu. Im dłużej świeci w tego samego, tym mocniej bije, a w pełni rozgrzany promień go podpala. Najlepsza na bossów.",
+    d: "Świeci ciągłym promieniem w najsilniejszego stwora w zasięgu. Im dłużej świeci w tego samego, tym mocniej bije, a w pełni rozgrzany promień go podpala. Słabszy boczny promień świeci w drugiego stwora. Najlepsza na bossów.",
     lvMax: 4,
     cost: 90,
     up: [
@@ -17,7 +17,7 @@ Object.assign(TD_TOWERS, {
       [110, 0],
       [165, TD_MASTER_EN],
     ],
-    dmg: [5, 8, 12, 17, 16],
+    dmg: [6, 10, 14, 20, 19],
     rng: [118, 123, 128, 135, 135],
     rate: [0.4, 0.4, 0.4, 0.4, 0.4],
     naj: [3, 3, 3.5, 4, 4], // ile razy mocniej bije w pełni rozgrzany promień
@@ -25,9 +25,9 @@ Object.assign(TD_TOWERS, {
     ogp: [5, 8, 11, 15, 15],
     ogs: [2, 2, 2, 2.5, 2.5],
     pam: [0, 0, 0, 1, 0], // ciepło przechodzi na następnego stwora
-    pry: [0, 0, 0, 0, 2], // promienie boczne
+    pry: [1, 1, 1, 1, 3], // promienie boczne
     lv4: "rozgrzany promień nie stygnie przy zmianie stwora",
-    lv4b: "dwa boczne promienie świecą w inne stwory za połowę obrażeń",
+    lv4b: "trzy boczne promienie zamiast jednego świecą w inne stwory",
     way: ["Pamięć ciepła", "Pryzmat"],
     wayI: ["☀", "✳"],
   },
@@ -41,13 +41,13 @@ Object.assign(TD_TOWERS, {
       [100, 0],
       [150, TD_MASTER_EN],
     ],
-    dmg: [9, 13, 19, 22, 30],
+    dmg: [12, 17, 25, 29, 39],
     rng: [122, 127, 132, 139, 139],
     rate: [1.7, 1.6, 1.5, 1.4, 1.4],
     area: [30, 32, 34, 38, 38],
     zap: [4, 5, 6, 12, 7], // największy zapas
     rob: [1, 1, 1, 2, 1], // ile lampionów zapala naraz
-    ogp: [3, 5, 7, 9, 24],
+    ogp: [4, 7, 9, 12, 31],
     ogs: [2, 2, 2, 2, 4],
     lv4: "zapala po dwa lampiony i trzyma ich w zapasie 12",
     lv4b: "wybuch mocno i długo podpala całą grupę",
@@ -266,7 +266,7 @@ function smokTick(dt) {
 const OGN_TXT = {
   soc: (v) =>
     `Obrażenia ${v("dmg")} co ${tdNum(v("rate"))} s, po ${tdNum(v("grz"))} s świecenia w tego samego stwora ${tdNum(v("naj"))} razy więcej i ogień ${v("ogp")} na sekundę` +
-    (v("pry") ? ` · ${v("pry")} boczne promienie za ${tdPct(PRY_K)} obrażeń` : "") +
+    (v("pry") ? ` · ${v("pry") > 1 ? v("pry") + " boczne promienie" : "boczny promień"} za ${tdPct(PRY_K)} obrażeń` : "") +
     ` · zasięg ${v("rng")}`,
   lam: (v) =>
     `Lampion co ${tdNum(v("rate"))} s${v("rob") > 1 ? " (po dwa)" : ""}, zapas do ${v("zap")} · wybuch ${v("dmg")} obrażeń w kręgu ${v("area")} i ogień ${v("ogp")} na sekundę przez ${tdNum(v("ogs"))} s · zasięg ${v("rng")}`,

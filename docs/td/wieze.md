@@ -1,15 +1,15 @@
 # Little Bean Defense – wieże, ulepszenia, karty i obłok
 
-Stan na lbd-0.9.123. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Liczby każdej wieży są w `td/js/24c_niebo_wieze.js`, `24k_niebo_ogien.js`, `24l_niebo_woda.js`, `24m_niebo_ziemia.js`, `24n_niebo_lod.js`, `24o_niebo_powietrze.js`, `24p_niebo_grom.js`, `24e_niebo_laczenie.js`, `24q_niebo_laczenie2.js` i `24r_niebo_laczenie3.js`; tutaj zasady, wygląd i decyzje.
+Stan na lbd-0.9.131. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Liczby każdej wieży są w `td/js/24c_niebo_wieze.js`, `24k_niebo_ogien.js`, `24l_niebo_woda.js`, `24m_niebo_ziemia.js`, `24n_niebo_lod.js`, `24o_niebo_powietrze.js`, `24p_niebo_grom.js`, `24e_niebo_laczenie.js`, `24q_niebo_laczenie2.js` i `24r_niebo_laczenie3.js`; tutaj zasady, wygląd i decyzje.
 
 ## Wieże do budowania (pozostałe wieże: niżej, każdy żywioł osobno)
 | Wieża | Rola | Wygląd (zaakceptowany) | Poziom 4: jedna z dwóch dróg |
 |---|---|---|---|
 | Kryształowa `kry` (50) | szybkie strzały w jeden cel najbliżej bazy; bossy ×1,4 (`TD_KRY_BOSS`) | filar **terakota**, złote opaski, nad głowicą unosi się błękitny kryształ | Przebicie pancerza / Podwójny strzał |
 | Gromu `grom` (85) | piorun skacze na 3 stwory, każdy następny 70% (`TD_GROM_JUMP`) | filar **malina**, złoty piorunochron, ciemna burzowa chmurka, żółty zygzak | Długi piorun (4 cele) / Ciężki piorun (2 cele, mocniej) |
-| Wiatraczek `wia` (65) | spowalnia wszystkie w zasięgu, trzyma jeszcze 1,5 s; rani dopiero od 3. poziomu | filar **turkus**, papierowy wiatraczek żółto-różowy w białe kropki | Osłabienie (+15% obrażeń) / Wichura (najmocniejsze spowolnienie) |
+| Wiatraczek `wia` (65) | spowalnia wszystkie w zasięgu, trzyma jeszcze 1,5 s; lekko rani (3 / 5 / 8 na sekundę) | filar **turkus**, papierowy wiatraczek żółto-różowy w białe kropki | Osłabienie (+15% obrażeń) / Wichura (najmocniejsze spowolnienie) |
 | Altana `alt` (80) | wieże w zasięgu strzelają 20–30% szybciej, bez sumowania; wzmacnia też Wiatraczek (najniżej do 30% szybkości, `TD_WIA_MIN`) | kolumny **morela**, białe opaski, błękitna kopuła, złoty dzwonek | Siła (+25% obrażeń) / Daleki wzrok (cała mapa, zasięg wież +15%) |
-| Podmuch `pod` (75) | cofa stwora o 60–90 (łącznie najwyżej 160, `TD_KB_MAX`); ciężkie tylko spowalnia | filar **szmaragd**, białe opaski, brzoskwiniowy bęben, złota tuba | Szeroki / Wielki podmuch (cofa też ciężkie, o połowę mniej) |
+| Podmuch `pod` (75) | mocno rani całą grupę wokół celu, a cel cofa o 60–90 (łącznie najwyżej 160, `TD_KB_MAX`); ciężkie tylko spowalnia | filar **szmaragd**, białe opaski, brzoskwiniowy bęben, złota tuba | Szeroki / Wielki podmuch (cofa też ciężkie, o połowę mniej) |
 
 **Zasady rysunku wież**
 - Filar z trzema ściankami na płycie, światło z lewej. Wyższy poziom = wyższy filar, więcej złotych opasek i towarzyszy przy płycie. Poziom 4: korona złota albo fioletowa (zależnie od drogi), poświata, złota obręcz z krążącymi drobiazgami.
@@ -17,6 +17,13 @@ Stan na lbd-0.9.123. **Opis stanu, nie historia:** zmianę wpisz w miejsce stare
 - Wolne palety w kodzie na nowe wieże: szafir, malina (`SKY_TWP`), mięta i miód (`SKY_WIA_P`), mięta, miód, koral, szmaragd, kobalt (`SKY_ALT_P`), mięta, kobalt, fuksja (`SKY_POD_P`).
 - Poziomy 5–7: wstęga z gwiazdkami pod wieżą (`skyRanga`).
 - Nową wieżę pokazujemy do oceny w 3–4 wariantach koloru.
+
+## Role wież: bije / spowalnia / wspiera (26.12.2026)
+Prośba użytkowniczki: „za mało wież bijących, za dużo wspierających, mało która robi porządne obrażenia”. Bijących było dość (16 z 25), ale biły słabiej niż spowalniające: Lodziarnia zabierała tłumowi prawie trzy razy więcej niż Piecyk.
+- **Bije (17):** Kryształowa, Gromu, Piecyk, Soczewka, Lampiony, Smocze jajo, Muszla, Akwarium, Różana, Moździerz, Muchomor, Sterowiec, Dzwonki, Bałwanek, Słoik, Cewki i **Podmuch** (przedtem wspierał). **Spowalnia (6):** Wiatraczek, Śnieżna kula, Lodziarnia, Magnes, Kret, Bańki. **Wspiera (2):** Altana, Deszczowa.
+- Wzmocnione za zgodą użytkowniczki (lbd-0.9.131): Podmuch ×2 i rani wszystkich w kręgu 42 od celu (cofa dalej tylko cel), Piecyk i jego ogień +50%, Bałwanek +40%, Gromu +30%, Lampiony i ich ogień +30%, Różana +25%, Soczewka +20% i boczny promień od 1. poziomu (Pryzmat: trzy), Kryształowa +15%, Słoik ładuje się o ok. 20% szybciej, Wiatraczek rani od 1. poziomu (3 / 5 / 8 na sekundę). Stwory dostały za to 12% zdrowia. Pomiary: `balans.md`.
+- **Wież nie usuwamy ani nie osłabiamy, raczej dodajemy** (użytkowniczka, 26.12.2026). W menu są 3 wolne miejsca; pomysł na 1–2 nowe, wyraźnie bijące wieże najpierw pokazać na szkicach.
+- Znaczek roli (`ROLE`, `rolaW` 24j; `rolaIko`, `rolaPlak` 28za): w menu budowy kółko po prawej stronie wieży, na karcie plakietka z podpisem. Pomarańczowy miecz, niebieski ślimak, zielone serce. Odrzucone: ukośny miecz na czerwonym tle, bo wyglądał jak znak zakazu.
 
 ## Poziomy
 - 1–3 za monety; 4. (mistrz) za monety i 3◆ (`TD_MASTER_EN`), z wyborem drogi.
@@ -27,7 +34,7 @@ Stan na lbd-0.9.123. **Opis stanu, nie historia:** zmianę wpisz w miejsce stare
 |---|---|---|---|---|---|
 | Kryształowa | Mocny strzał (co 4. ×2,5) | Rykoszet (50%) | Dobicie (<10% zdrowia) | Łamacz osłon | obie drogi naraz |
 | Gromu | Naelektryzowanie (+10% od wszystkich) | Porażenie (co 4. na 0,5 s) | Wybuch (50%) | Łamacz osłon | obie drogi naraz |
-| Wiatraczek | Pod wiatr (nic nie przyspiesza) | Ostre płatki (5/s) | Silny ciąg (także Kometka) | Zamieć (co 6 s na 0,6 s) | obie drogi naraz |
+| Wiatraczek | Pod wiatr (nic nie przyspiesza) | Ostre płatki (8/s) | Silny ciąg (także Kometka) | Zamieć (co 6 s na 0,6 s) | obie drogi naraz |
 | Altana | Skarbonka (8 monet) | Osłona (grzmot i włóczka o połowę krócej) | Skarbiec (40 monet) | Pełna osłona | obie drogi naraz |
 | Podmuch | Zdarcie osłon | Przelot (rani mijanych) | Dobicie | Zadyszka (−40% na 1,5 s) | obie drogi naraz |
 
@@ -82,7 +89,7 @@ Powód: tester nie widział, co wieża dostaje od sąsiadek i kart ani ile bije.
 - Karta wieży: liczby po premiach („8→14,6”) i lista: źródło i premia („Altana: przerwa −20%”). Przy czterech i więcej wierszach krótki opis znika (jest pod „i”). Przycisk „Ulepsz” na karcie: `interfejs.md`.
 - Znaczek przy wieży na mapie: niebieski – strzela szybciej, różowy – bije mocniej.
 - Po fali przez 8 s liczba pod każdą wieżą; w przerwie przycisk „Obrażenia” (w rzędzie pod licznikami, po 20. fali sama ikona) z okienkiem: fala albo cała gra.
-- Altana i Wiatraczek nie biją, więc zielona „pomoc”: Altana – dodatkowe obrażenia innych wież, Wiatraczek – obrażenia innych wież zadane stworom, które spowalnia.
+- Altana nie bije, a Wiatraczek rani lekko, więc mają zieloną „pomoc” (`prPom`): Altana – dodatkowe obrażenia innych wież, Wiatraczek – obrażenia innych wież zadane stworom, które spowalnia.
 - Nowa premia musi zgłosić się przez `prDodaj`.
 
 ## Karty nagród (34b)
@@ -113,7 +120,7 @@ Powód: testerzy – gra „za prosta”, wieże biją tym samym. Pięć żywio�
 
 - Stwór może mieć kilka słabości i odporności (`slab` i `odp` w `ZY` to listy). Odporność wody na wodę i ziemi na ziemię: zgoda użytkowniczki 25.12.2026, bo same wieże wody albo ziemi wygrywały zbyt często. Skutek w `balans.md`.
 - Liczby w `ZYS`, żywioł wieży w `ZY_W`. Altana nie ma żywiołu. Połączona wieża ma oba żywioły składników i liczy się lepszy (`zyMoc`). Farba kupca dodaje wieży na 5 fal jeszcze jeden żywioł (`zyWM`, `kupiec.md`).
-- **Wiatr kruszy ziemię** (tylko stwory ziemi; warunek jest w jednym miejscu, `zyWiatr`; do lbd-0.9.109 Piaskowa burza kruszyła przez pomyłkę też stwory powietrza)**:** stwór przez 3 s dostaje +30% od wszystkich wież, bo sam mnożnik nic nie dawał (Podmuch bije słabo, Wiatraczek wcale). Na lodzie i na stworach powietrza wiatr spowalnia i cofa o połowę słabiej.
+- **Wiatr kruszy ziemię** (tylko stwory ziemi; warunek jest w jednym miejscu, `zyWiatr`; do lbd-0.9.109 Piaskowa burza kruszyła przez pomyłkę też stwory powietrza)**:** stwór przez 3 s dostaje +30% od wszystkich wież, bo sam mnożnik nic nie dawał (Podmuch i Wiatraczek biły wtedy bardzo słabo). Na lodzie i na stworach powietrza wiatr spowalnia i cofa o połowę słabiej.
 - **Każdy stwór ma stały żywioł** (`ZY_S`, 24j; prośby użytkowniczki 25.12.2026: „lepiej żeby każdy stwór był na co innego wrażliwy”, „możemy zrobić encyklopedię stworów”). Działa od 1. fali, także na bossów. Mroczne mają żywioł zwykłej wersji, Nocny Smok nie ma żadnego:
   - ogień: Bliźniaczka iskierka, Kometka, Kot Kłębuś;
   - woda: Parasolnik, Ślimak obłoczny, Duch chmur, Tęczowy żółw, Burzowy wieloryb;
@@ -136,7 +143,7 @@ Powód: testerzy – gra „za prosta”, wieże biją tym samym. Pięć żywio�
 | Wieża | Rola | Wygląd | Poziom 4: drogi |
 |---|---|---|---|
 | Kaflowy piecyk `pie` (70) | podpala po kolei stwory, które jeszcze nie płoną; ogień omija pancerz | miętowe kafle w białe kwiatki (turkusowe myliły się z Wiatraczkiem), okrągłe drzwiczki z żarem, zakręcony komin, złote nóżki | Iskry (2 stwory obok) / Wielki żar |
-| Słoneczna soczewka `soc` (90) | ciągły promień w najsilniejszego stwora (najpierw boss); im dłużej świeci w tego samego, tym mocniej: do ×3–4 po 3–4 s, potem podpala. Pogromczyni bossów | szkic A | Pamięć ciepła (nie stygnie przy zmianie celu) / Pryzmat (dwa boczne promienie za połowę) |
+| Słoneczna soczewka `soc` (90) | ciągły promień w najsilniejszego stwora (najpierw boss); im dłużej świeci w tego samego, tym mocniej: do ×3–4 po 3–4 s, potem podpala. Słabszy boczny promień (za połowę) świeci w drugiego stwora. Pogromczyni bossów | szkic A | Pamięć ciepła (nie stygnie przy zmianie celu) / Pryzmat (trzy boczne promienie zamiast jednego) |
 | Lampiony `lam` (80) | gdy nie ma stworów, zbiera zapas (widać go na wieży), potem wypuszcza wszystkie; lecą powoli i wybuchają w grupie | szkic C | Wielki zapas (12) / Ogniste lampiony |
 | Smocze jajo `jaj` (85) | grzeje stwory tuż obok; każdy pokonany na mapie ogrzewa najbliższe jajo, po 13–18 wylatuje smoczek i leci od bazy do portalu, podpalając wszystko | szkic D, pasek ciepła pod jajem | Bliźnięta / Wielki smok |
 
