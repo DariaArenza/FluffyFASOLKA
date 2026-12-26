@@ -1,7 +1,7 @@
 // 24c_niebo_wieze.js — Little Bean Defense, Podniebne Królestwo: wieże Kryształowa, Gromu, Wiatraczek, Altana, Podmuch i Piecyk. Trzy pozostałe wieże ognia – 24k, woda – 24l, ziemia – 24m.
 // Każda wieża ma jedną wyraźną zasadę i 4 poziomy (lvMax); poziomy 2–3 za monety, 4. za monety i TD_MASTER_EN energii ◆.
 // Na 4. poziomie (mistrz, tdMaster) wybiera się jedną z dwóch dróg (24.12.2026): lv = 3 – pierwsza (opis lv4), lv = 4 – druga (lv4b);
-// dlatego tablice mają pięć wartości: poziomy 1–3, 4A, 4B. way / wayI – nazwy i ikonki dróg.
+// dlatego tablice mają pięć wartości: poziomy 1–3, 4A, 4B. way – nazwy dróg, wayI – ich znaki (ZNAKI, 28zl).
 // Działanie: tdSkyFire (woła je tdFire w 25). Altana to aura – liczy ją tdAuras (25b).
 // Rysunki: 28h_niebo_wieze_rys.js (SKY_TW). Stare podwodne wieże usunięte (krok 5) – są w historii gita.
 // Pola: cost – cena, up – ulepszenia [monety, energia], tablice statystyk po jednej wartości na poziom.
@@ -28,7 +28,7 @@ const TD_TOWERS = {
     lv4: "przebija pancerz",
     lv4b: "strzela w dwa stwory naraz",
     way: ["Przebicie", "Podwójny strzał"], // nazwy dwóch dróg 4. poziomu
-    wayI: ["🛡", "×2"],
+    wayI: ["moc", "dwa"],
     multi: [0, 0, 0, 0, 2],
   },
   // Gromu – piorun w stwora najbliżej bazy, przeskakuje na kolejne najbliższe (każdy przeskok słabszy)
@@ -49,7 +49,7 @@ const TD_TOWERS = {
     lv4: "piorun przeskakuje na 4 stwory",
     lv4b: "mocniejszy piorun, ale tylko w 2 stwory",
     way: ["Długi piorun", "Ciężki piorun"], // nazwy dwóch dróg 4. poziomu
-    wayI: ["⚡", "💥"],
+    wayI: ["trzy", "moc"],
   },
   // Wiatraczek – kręci się, spowalnia wszystkie stwory w zasięgu i lekko je rani
   wia: {
@@ -71,7 +71,7 @@ const TD_TOWERS = {
     lv4: "stwory w zasięgu dostają +15% obrażeń",
     lv4b: "wieje najmocniej: stwory idą ponad 2 razy wolniej",
     way: ["Osłabienie", "Wichura"], // nazwy dwóch dróg 4. poziomu
-    wayI: ["💢", "🌀"],
+    wayI: ["osl", "wol"],
   },
   // Altana – wsparcie: wieże w zasięgu strzelają szybciej (dwie altany się nie sumują – działa silniejsza)
   alt: {
@@ -93,7 +93,7 @@ const TD_TOWERS = {
     lv4: "wieże w zasięgu zadają +25% obrażeń",
     lv4b: "działa na całą mapę, a wieże strzelają o 15% dalej",
     way: ["Siła", "Daleki wzrok"], // nazwy dwóch dróg 4. poziomu
-    wayI: ["⚔", "◎"],
+    wayI: ["moc", "sze"],
     reach: [0, 0, 0, 0, 0.15],
   },
   // Podmuch – silny wiatr rani całą grupę wokół celu, a cel cofa po trasie; ciężkie (3+ życia, bossy) tylko spowalnia
@@ -116,7 +116,7 @@ const TD_TOWERS = {
     lv4: "podmuch cofa też stwory tuż obok",
     lv4b: "cofa też ciężkie stwory (o połowę mniej), oprócz bossa",
     way: ["Szeroki podmuch", "Wielki podmuch"], // nazwy dwóch dróg 4. poziomu
-    wayI: ["↔", "🐘"],
+    wayI: ["sze", "cof"],
     heavy: [0, 0, 0, 0, 0.5],
   },
   // Piecyk – żar podpala stwora: najpierw te, które jeszcze nie płoną, więc roznosi ogień po całej fali (ogień i jego stałe – 24j)
@@ -139,7 +139,7 @@ const TD_TOWERS = {
     lv4: "iskry podpalają też 2 stwory obok",
     lv4b: "ogień pali prawie dwa razy mocniej i dłużej",
     way: ["Iskry", "Wielki żar"],
-    wayI: ["✦", "🔥"],
+    wayI: ["trzy", "moc"],
   },
 };
 // Kolejność w menu budowy

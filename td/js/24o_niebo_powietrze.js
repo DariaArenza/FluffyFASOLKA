@@ -22,7 +22,7 @@ Object.assign(TD_TOWERS, {
     lv4: "ciężkie worki biją mocniej i w większym kręgu",
     lv4b: "nad mapą latają dwa sterowce",
     way: ["Wielki ładunek", "Dwa sterowce"],
-    wayI: ["💰", "×2"],
+    wayI: ["moc", "dwa"],
   },
   dzw: {
     n: "Dzwonki",
@@ -42,7 +42,7 @@ Object.assign(TD_TOWERS, {
     lv4: "tłum wzmacnia dźwięk dwa razy bardziej",
     lv4b: "kołysanka: stwory w zasięgu idą o 30% wolniej",
     way: ["Wielki chór", "Kołysanka"],
-    wayI: ["♫", "☾"],
+    wayI: ["moc", "wol"],
   },
 });
 Object.assign(TD_MOCE, {

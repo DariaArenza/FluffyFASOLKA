@@ -194,6 +194,8 @@ function tdDynamicRys(f) {
   oblRysPod(); // krąg celowania myszki (34d)
   tdDrawMore(); // mgiełka ślimaka, nasionka, nitka iskierek (28l)
   tdRoutePreview(); // kropki trasy w przerwie (28g)
+  for (const w of TD.towers) if (tdMaster(w)) pozPoswiata(w); // blask od 4. poziomu, pod cieniem i pierścieniem (28zl)
+  for (const w of TD.towers) pozCien(w); // miękki cień pod liśćmi poziomu (28zl)
   for (const w of TD.towers) zyPierscien(w); // kolor żywiołu pod wieżą (28za)
   plamyRys(); // plamy lodów (28ze)
   wiryRys(); // wiry piasku (28zg)
@@ -283,6 +285,8 @@ function tdMenuDraw(f) {
     } else if (o.ico === "mix") uiMixIco();
     else if (o.ico === "mon")
       tdIco("coin", 0, -2, 1.25); // sprzedaż (✕ wszędzie indziej zamyka okienko)
+    else if (ZNAKI[o.ico])
+      (ogC(0, -1, 10.5, "#5B3FA0"), pozZnak(o.ico, 0, -1, 2, "#FFF6D2")); // droga 4. poziomu: ten sam znak co na koronie wieży (28zl)
     else {
       ctx.fillStyle = TDUI.text;
       ctx.font = TDF(800, 16);

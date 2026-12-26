@@ -1,8 +1,8 @@
 // 26b_podwodna_wieze_hud.js — Little Bean Defense, część 2: wieże (tdTower – podstawa, poziom, ogłuszenie; rysunki w 28h) i stwory (tdEnemy; rysunki w 28k). Stałe wspólne (TDUI, TDF, TDui, tdTf) są w 26_podwodna_wyglad.js
-// Wieża: cień, poświata od altany, rysunek z 28h (SKY_TW), kropki poziomu albo koronka mistrza, ogłuszenie
+// Wieża: cień, poświata od altany, rysunek z 28h (SKY_TW), liście, korona i gwiazdki poziomu (28zl), ogłuszenie
 function tdTower(w) {
   const { x, y } = w,
-    lv = Math.min(3, w.lv), // rysunek: obie drogi 4. poziomu mają ten sam kształt, różni je korona
+    lv = Math.min(3, w.lv), // rysunek: obie drogi 4. poziomu mają ten sam kształt, różni je znak na koronie
     master = tdMaster(w),
     charge = TD.mode === "wave" && w.cd < 0.3 && !w.stun ? 1 - w.cd / 0.3 : 0;
   ctx.fillStyle = "rgba(40,30,90,.25)";
@@ -12,15 +12,10 @@ function tdTower(w) {
     ctx.fillStyle = `rgba(247,170,225,${0.18 + 0.08 * Math.sin(3 * T + x)})`;
     ell(x, y, 17, 7);
   }
-  if (master) skyMasterGlow(x, y, w.lv === 4);
   SKY_TW[w.k](x, y, lv, w.anim, charge, w);
-  // kropki poziomu; mistrz (4. poziom) ma złotą koronkę
-  if (master)
-    (skyCrown(x, y, w.lv === 4, w), w.rk && skyRanga(x, y, w.rk)); // rk – poziomy 5–7 (33)
-  else {
-    ctx.fillStyle = "#FFE79A";
-    for (let i = 0; i < lv; i++) circ(x - 3 * (lv - 1) + 6 * i, y + 5, 1.8);
-  }
+  // poziom: liście, korona, gwiazdki (28zl); mały obrazek wieży na 1. poziomie w menu jest bez nich
+  if (lv || TW_MAPA) pozOdznaka(w);
+  if (master) pozIskierki(w);
   if (w.wel > 0) weOplot(w); // włóczka Kota Kłębusia (30h)
   // ogłuszenie przez Burzowego wieloryba
   if (w.stun > 0) {
@@ -48,6 +43,7 @@ function tdTower(w) {
 // Wieża stojąca na mapie: w widoku 3/4 większa o TD_TOP_K, bo droga i kręgi są tam szersze (42 zamiast 30 px).
 // Tylko rysunek – zasięgi i obrażenia bez zmian; menu i okienka używają zwykłego tdTower.
 const TD_TOP_K = 1.25;
+let TW_MAPA = 0; // rysuje się wieża na mapie, a nie obrazek w okienku
 const tdTopK = () => (skyIsTop() ? TD_TOP_K : 1);
 function tdTowerMap(w) {
   const k = tdTopK();
@@ -55,7 +51,9 @@ function tdTowerMap(w) {
   ctx.translate(w.x, w.y);
   ctx.scale(k, k);
   ctx.translate(-w.x, -w.y);
+  TW_MAPA = 1;
   tdTower(w);
+  TW_MAPA = 0;
   ctx.restore();
 }
 function tdStar(x, y, r) {

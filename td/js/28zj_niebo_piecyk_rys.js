@@ -84,7 +84,7 @@ function skyPieKomin(x, y, h, w) {
   return [x2, y - h - 2.4];
 }
 // Piecyk: miętowe kafle w białe kwiatki, żar za okrągłym okienkiem, zakręcony komin pluje iskrami.
-// Poziomy: 1 – niski; 2 – wyższy, złota opaska i drewienka; 3 – większe okienko i drugi komin; 4 – złota obręcz z iskrami. Ładowanie: żar jaśnieje.
+// Poziomy: 1 – niski; 2 – wyższy, złota opaska i drewienka; 3 – większe okienko i drugi komin; 4 – krążące iskry. Ładowanie: żar jaśnieje.
 SKY_TW.pie = (x0, y0, lv, anim, charge) => {
   const C = SKY_PIE_C,
     t = CALM ? 0 : T + (x0 % 7),

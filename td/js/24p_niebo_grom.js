@@ -24,7 +24,7 @@ Object.assign(TD_TOWERS, {
     lv4: "ściąga z większego kręgu i dużo dalej",
     lv4b: "ściągnięte stwory stoją jeszcze 0,8 s",
     way: ["Wielki magnes", "Elektromagnes"],
-    wayI: ["🧲", "❄"],
+    wayI: ["sze", "wol"],
   },
   slo: {
     n: "Słoik z piorunem",
@@ -44,7 +44,7 @@ Object.assign(TD_TOWERS, {
     lv4: "piorun uderza w trzy stwory naraz",
     lv4b: "jeden piorun, za to prawie dwa razy mocniejszy",
     way: ["Rozgałęzienie", "Wielki słoik"],
-    wayI: ["×3", "⚡"],
+    wayI: ["trzy", "moc"],
   },
   cew: {
     n: "Cewki",
@@ -65,7 +65,7 @@ Object.assign(TD_TOWERS, {
     lv4: "gruby łuk rani mocniej i szerzej",
     lv4b: "łączy się łukami z trzema cewkami",
     way: ["Gruby łuk", "Sieć"],
-    wayI: ["⚡", "×3"],
+    wayI: ["moc", "trzy"],
   },
 });
 Object.assign(TD_MOCE, {

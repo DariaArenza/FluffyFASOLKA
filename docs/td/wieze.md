@@ -1,21 +1,25 @@
 # Little Bean Defense – wieże, ulepszenia, karty i obłok
 
-Stan na lbd-0.9.139. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Liczby każdej wieży są w `td/js/24c_niebo_wieze.js`, `24k_niebo_ogien.js`, `24l_niebo_woda.js`, `24m_niebo_ziemia.js`, `24n_niebo_lod.js`, `24o_niebo_powietrze.js`, `24p_niebo_grom.js`, `24pb_niebo_bijace.js`, `24e_niebo_laczenie.js`, `24q_niebo_laczenie2.js`, `24r_niebo_laczenie3.js` i `24s_niebo_laczenie4.js`; tutaj zasady, wygląd i decyzje.
+Stan na lbd-0.9.140. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Liczby każdej wieży są w `td/js/24c_niebo_wieze.js`, `24k_niebo_ogien.js`, `24l_niebo_woda.js`, `24m_niebo_ziemia.js`, `24n_niebo_lod.js`, `24o_niebo_powietrze.js`, `24p_niebo_grom.js`, `24pb_niebo_bijace.js`, `24e_niebo_laczenie.js`, `24q_niebo_laczenie2.js`, `24r_niebo_laczenie3.js` i `24s_niebo_laczenie4.js`; tutaj zasady, wygląd i decyzje.
 
 ## Wieże do budowania (pozostałe wieże: niżej, każdy żywioł osobno)
 | Wieża | Rola | Wygląd (zaakceptowany) | Poziom 4: jedna z dwóch dróg |
 |---|---|---|---|
-| Kryształowa `kry` (50) | szybkie strzały w jeden cel najbliżej bazy; bossy ×1,4 (`TD_KRY_BOSS`) | filar **terakota**, złote opaski, nad głowicą unosi się błękitny kryształ | Przebicie pancerza / Podwójny strzał |
-| Gromu `grom` (85) | piorun skacze na 3 stwory, każdy następny 70% (`TD_GROM_JUMP`) | filar **malina**, złoty piorunochron, ciemna burzowa chmurka, żółty zygzak | Długi piorun (4 cele) / Ciężki piorun (2 cele, mocniej) |
+| Kryształowa `kry` (50) | szybkie strzały w jeden cel najbliżej bazy; bossy ×1,4 (`TD_KRY_BOSS`) | skała **terakota**, z której wyrastają kryształy, nad nią unosi się błękitny kryształ | Przebicie pancerza / Podwójny strzał |
+| Gromu `grom` (85) | piorun skacze na 3 stwory, każdy następny 70% (`TD_GROM_JUMP`) | budka burzowa **malina** z zegarem pogody, złoty piorunochron, ciemna burzowa chmurka, żółty zygzak | Długi piorun (4 cele) / Ciężki piorun (2 cele, mocniej) |
 | Wiatraczek `wia` (65) | spowalnia wszystkie w zasięgu, trzyma jeszcze 1,5 s; lekko rani (3 / 5 / 8 na sekundę) | filar **turkus**, papierowy wiatraczek żółto-różowy w białe kropki | Osłabienie (+15% obrażeń) / Wichura (najmocniejsze spowolnienie) |
 | Altana `alt` (80) | wieże w zasięgu strzelają 20–30% szybciej, bez sumowania; wzmacnia też Wiatraczek (najniżej do 30% szybkości, `TD_WIA_MIN`) | kolumny **morela**, białe opaski, błękitna kopuła, złoty dzwonek | Siła (+25% obrażeń) / Daleki wzrok (cała mapa, zasięg wież +15%) |
-| Podmuch `pod` (75) | mocno rani całą grupę wokół celu, a cel cofa o 60–90 (łącznie najwyżej 160, `TD_KB_MAX`); ciężkie tylko spowalnia | filar **szmaragd**, białe opaski, brzoskwiniowy bęben, złota tuba | Szeroki / Wielki podmuch (cofa też ciężkie, o połowę mniej) |
+| Podmuch `pod` (75) | mocno rani całą grupę wokół celu, a cel cofa o 60–90 (łącznie najwyżej 160, `TD_KB_MAX`); ciężkie tylko spowalnia | miech **szmaragd** między deskami, brzoskwiniowy bęben, złota tuba | Szeroki / Wielki podmuch (cofa też ciężkie, o połowę mniej) |
 
 **Zasady rysunku wież**
-- Filar z trzema ściankami na płycie, światło z lewej. Wyższy poziom = wyższy filar, więcej złotych opasek i towarzyszy przy płycie. Poziom 4: korona złota albo fioletowa (zależnie od drogi), poświata, złota obręcz z krążącymi drobiazgami.
+- Światło z lewej, trzy ścianki. Wyższy poziom = wyższa wieża, więcej złota i towarzyszy przy podstawie.
+- **Każda wieża ma własną podstawę** (wybór użytkowniczki 26.12.2026). Kryształowa, Gromu, Podmuch, Moździerz, Deszczowa i Różana stały na jednakowym słupku na płycie i wyglądały jak pionki z szachów (`TW_BAZA`, 28zm). Słupek mają jeszcze Wiatraczek i część wież połączonych.
+- **Poziom widać po złotych liściach laurowych** (28zl; użytkowniczka 26.12.2026: sam kolor diamentu nic nie mówił, „im wyższy poziom tym więcej liści”): tyle par liści po stronie, jaki poziom (1–4), od 4. mała korona, na 5–7 jedna, dwie, trzy gwiazdki. Dawna duża korona zasłaniała dół wieży, a kropek na 1. poziomie nie było wcale. Odrzucone: liście brązowe i srebrne, zielone (giną na trawie), jeden sznur liści bez odstępów.
+- **Znak drogi na koronie** (`ZNAKI`, `wayI`), ten sam w menu ulepszania i w Danych: dwie albo trzy kropki = tyle strzałów lub celów, błysk = mocniej, kółka = dalej albo szerzej, strzałki w lewo = cofa, w górę = częściej, zegar = dłużej, pauza = zatrzymuje lub spowalnia, strzałka w dół = osłabia, klejnot = wieża połączona. Jedna strzałka w górę odpadła, bo wyglądała jak „można ulepszyć”.
+- **Miękki cień pod wieżą mnoży kolor podłoża** (`pozCien`; wybór użytkowniczki): na trawie ciemna zieleń. Odrzucone: czarny (za ostry), fioletowy (szarzał na trawie), ciemny krąg bez cienia.
+- **Poświata od 4. poziomu rośnie** (`pozPoswiata`; użytkowniczka: „żeby była zauważalna na niektórych etapach”): 4 – ciepły blask, 5 – większy, 6 i 7 – także miękkie, wolno obracające się promienie. Zawsze złota: fioletowe promienie drugiej drogi wyglądały na trawie jak szare smugi. Złotej obręczy wokół wieży nie ma, bo zza szerokich wież wystawały „haczyki”; drobiazgi krążą bez niej.
 - Każda wieża ma jeden mocny kolor, inny niż pozostałe. **Bez fioletu** (zlewa się ze skałą i kręgami; dlatego odpadł szafir) i **bez biało-fioletowych, „szablonowych”** barw. Nie mogą znikać na tle: wieże na mapach 3/4 są większe o 25% (`TD_TOP_K`, tylko rysunek).
 - Wolne palety w kodzie na nowe wieże: szafir, malina (`SKY_TWP`), mięta i miód (`SKY_WIA_P`), mięta, miód, koral, szmaragd, kobalt (`SKY_ALT_P`), mięta, kobalt, fuksja (`SKY_POD_P`).
-- Poziomy 5–7: wstęga z gwiazdkami pod wieżą (`skyRanga`).
 - Nową wieżę pokazujemy do oceny w 3–4 wariantach koloru.
 
 ## Role wież: bije / spowalnia / wspiera (26.12.2026)
@@ -173,7 +177,7 @@ Szkice: `docs/narzedzia/lbd_szkice_zywiolow.js`. Żywioł mocny na stwory ognia.
 
 | Wieża | Rola | Wygląd | Poziom 4: drogi |
 |---|---|---|---|
-| Deszczowa `des` (75) | pada na cały krąg i moczy; mokry stwór przez 3 s dostaje 20–35% więcej od wież gromu i lodu. Sama bije słabo, ma stać obok nich | kobaltowy filar, złota obręcz z konewką, krople | Ulewa (prawie dwa razy częściej) / Do suchej nitki (+60%) |
+| Deszczowa `des` (75) | pada na cały krąg i moczy; mokry stwór przez 3 s dostaje 20–35% więcej od wież gromu i lodu. Sama bije słabo, ma stać obok nich | kobaltowy stolik ogrodowy z doniczkami, konewka, krople | Ulewa (prawie dwa razy częściej) / Do suchej nitki (+60%) |
 | Muszla `mus` (95) | co 4–4,6 s fala płynie drogą naprzeciw stworom, rani po kolei, zmywa mgłę, tarcze i kubraczki | koralowa muszla z perłą na fali | Długa fala / Przypływ (spycha lekkie stwory) |
 | Akwarium `akw` (80) | strumień w prostej linii tam, gdzie trafi najwięcej stworów; daleki zasięg | kula z wodą i złotą rybką, szklana rurka | Długi strumień / Dwie rybki (dwa strumienie) |
 | Bańki mydlane `ban` (85) | bańka unosi stwora (nie idzie, ale można go bić), pęka i rani obok; ciężkiego uniesie tylko wielka, bossa żadna | morski kociołek z pianą i różowym kółkiem | Wielka bańka / Dwie bańki |
@@ -190,8 +194,8 @@ Szkice: `docs/narzedzia/lbd_szkice_zywiolow.js`. Żywioł mocny na stwory ognia.
 
 | Wieża | Rola | Wygląd | Poziom 4: drogi |
 |---|---|---|---|
-| Różana `roz` (70) | rozkłada na drodze kolczaste kłębki; w przerwie zbiera zapas, więc dobrze postawić ją wcześnie | złoty filar, krzak róż | Gęsty krzew (dwa razy więcej kłębków) / Twarde kolce |
-| Moździerz `moz` (100) | rzadko, daleko, w największą grupę; nie sięga blisko (75, różowy krąg na mapie) | bambusowa lufa z nasionami | Wielka bomba / Trzy bomby |
+| Różana `roz` (70) | rozkłada na drodze kolczaste kłębki; w przerwie zbiera zapas, więc dobrze postawić ją wcześnie | złota waza z uchwytami i pasem kwiatów, krzak róż | Gęsty krzew (dwa razy więcej kłębków) / Twarde kolce |
+| Moździerz `moz` (100) | rzadko, daleko, w największą grupę; nie sięga blisko (75, różowy krąg na mapie) | limonkowa lufa z bombą na drewnianej lawecie z kołami | Wielka bomba / Trzy bomby |
 | Muchomor `muc` (85) | trucizna zabiera 3–5% pełnego zdrowia na sekundę przez 5 s, omija pancerz i działa za zasięgiem; na bossa ×0,35. Najwyżej 60% zdrowia stwora, bossowi 25% (`TRU_MAX`) | czerwony kapelusz w kropki, mali towarzysze | Zarodniki (trzy naraz) / Mocny jad (8%) |
 | Kret `kre` (95) | kopie pod drogą, wyskakuje pod największą grupą, podrzuca, rani i ogłusza 0,7–1,3 s; bossa tylko spowalnia | kopiec, kret w kasku z lampką | Wielki kopiec / Dwa krety |
 

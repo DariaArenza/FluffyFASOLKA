@@ -30,7 +30,7 @@ Object.assign(TD_TOWERS, {
     lv4: "rozgrzany promień nie stygnie przy zmianie stwora",
     lv4b: "boczne promienie biją dwa razy mocniej",
     way: ["Pamięć ciepła", "Pryzmat"],
-    wayI: ["☀", "✳"],
+    wayI: ["czas", "moc"],
   },
   lam: {
     n: "Lampiony",
@@ -53,7 +53,7 @@ Object.assign(TD_TOWERS, {
     lv4: "zapala po dwa lampiony i trzyma ich w zapasie 12",
     lv4b: "wybuch mocno i długo podpala całą grupę",
     way: ["Wielki zapas", "Ogniste lampiony"],
-    wayI: ["×2", "🔥"],
+    wayI: ["dwa", "moc"],
   },
   jaj: {
     n: "Smocze jajo",
@@ -76,7 +76,7 @@ Object.assign(TD_TOWERS, {
     lv4: "z jaja wylatują dwa smoczki",
     lv4b: "smok jest wielki, bije prawie dwa razy mocniej i pali dłużej",
     way: ["Bliźnięta", "Wielki smok"],
-    wayI: ["×2", "🐉"],
+    wayI: ["dwa", "moc"],
   },
 });
 Object.assign(TD_MOCE, {

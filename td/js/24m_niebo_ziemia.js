@@ -25,7 +25,7 @@ Object.assign(TD_TOWERS, {
     lv4: "rzuca po dwa kłębki i ma ich dwa razy więcej",
     lv4b: "jeden kłębek kłuje trzy stwory, zanim zniknie",
     way: ["Gęsty krzew", "Twarde kolce"],
-    wayI: ["×2", "✹"],
+    wayI: ["dwa", "trzy"],
   },
   moz: {
     n: "Moździerz",
@@ -46,7 +46,7 @@ Object.assign(TD_TOWERS, {
     lv4: "wielka bomba bije mocniej i w większym kręgu",
     lv4b: "strzela trzema mniejszymi bombami w trzy miejsca",
     way: ["Wielka bomba", "Trzy bomby"],
-    wayI: ["💣", "×3"],
+    wayI: ["moc", "trzy"],
   },
   muc: {
     n: "Muchomor",
@@ -67,7 +67,7 @@ Object.assign(TD_TOWERS, {
     lv4: "chmura zarodników zatruwa trzy stwory naraz",
     lv4b: "trucizna działa dużo mocniej",
     way: ["Zarodniki", "Mocny jad"],
-    wayI: ["×3", "☠"],
+    wayI: ["trzy", "moc"],
   },
   kre: {
     n: "Kret",
@@ -88,7 +88,7 @@ Object.assign(TD_TOWERS, {
     lv4: "wielki kopiec: większy krąg i dłuższe ogłuszenie",
     lv4b: "dwa krety wyskakują w dwóch miejscach",
     way: ["Wielki kopiec", "Dwa krety"],
-    wayI: ["⛰", "×2"],
+    wayI: ["sze", "dwa"],
   },
 });
 Object.assign(TD_MOCE, {

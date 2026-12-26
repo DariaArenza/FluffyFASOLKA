@@ -24,7 +24,7 @@ Object.assign(TD_TOWERS, {
     lv4: "ulewa: pada prawie dwa razy częściej",
     lv4b: "mokre stwory dostają od gromu i lodu aż o 60% więcej",
     way: ["Ulewa", "Do suchej nitki"],
-    wayI: ["☔", "💧"],
+    wayI: ["szyb", "moc"],
   },
   mus: {
     n: "Muszla",
@@ -44,7 +44,7 @@ Object.assign(TD_TOWERS, {
     lv4: "fala płynie prawie dwa razy dalej",
     lv4b: "fala spycha lekkie stwory do tyłu",
     way: ["Długa fala", "Przypływ"],
-    wayI: ["🌊", "↩"],
+    wayI: ["sze", "cof"],
   },
   akw: {
     n: "Akwarium",
@@ -63,7 +63,7 @@ Object.assign(TD_TOWERS, {
     lv4: "strumień sięga dużo dalej",
     lv4b: "dwie rybki strzelają w dwie strony naraz",
     way: ["Długi strumień", "Dwie rybki"],
-    wayI: ["➶", "×2"],
+    wayI: ["sze", "dwa"],
   },
   ban: {
     n: "Bańki mydlane",
@@ -85,7 +85,7 @@ Object.assign(TD_TOWERS, {
     lv4: "wielka bańka unosi też ciężkie stwory (oprócz bossów)",
     lv4b: "puszcza dwie bańki naraz",
     way: ["Wielka bańka", "Dwie bańki"],
-    wayI: ["◯", "×2"],
+    wayI: ["moc", "dwa"],
   },
 });
 Object.assign(TD_MOCE, {

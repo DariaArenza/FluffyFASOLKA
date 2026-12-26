@@ -1,5 +1,5 @@
 // 28p_niebo_laczenie_rys.js — Little Bean Defense: rysunki połączonych wież (SKY_TW: bur, tra, lod, cyk, swi, mlo, dal – dane w 24e),
-// ozdoba 4. poziomu (skyMasterGlow, skyCrown), nowe efekty na mapie (SKY_RING, woła tdDrawShots w 26c) i ikonka „Połącz” (uiMixIco).
+// nowe efekty na mapie (SKY_RING, woła tdDrawShots w 26c) i ikonka „Połącz” (uiMixIco).
 // Każda połączona wieża ma szerszy filar w barwach obu wież, z których powstała, i czubek złożony z ich części (28h, 28j).
 const SKY_MIX_P = {
   bur: { sL: "#C6B6F5", s: "#9C84E3", sD: "#7A62C4", sDD: "#5F4AA3", b: "#F4C74F", bD: "#D9A531", c: "#FF9FD0", cD: "#E76BB0", cDD: "#CC4F96", cL: "#FFE3F2" },
@@ -215,61 +215,6 @@ Object.assign(SKY_TW, {
     if (!CALM && (charge > 0.3 || anim > 0)) (skyBolt(-10, cy + 4, -7, y, 1.2, Math.max(charge, anim), 1), skyBolt(10, cy + 4, 7, y, 1.2, Math.max(charge, anim), 3));
   }),
 });
-// ---------- 4. poziom ----------
-// poświata za wieżą: jasny krąg i powoli obracające się promienie; b – druga droga (fioletowa zamiast złotej)
-function skyMasterGlow(x, y, b) {
-  const t = CALM ? 0 : T,
-    c = b ? "190,150,255" : "255,214,94",
-    cy = y - 26;
-  // poświata z pamięci (gradient liczony raz)
-  ctx.save();
-  ctx.translate(x, cy);
-  dmSprite("mistrz" + (b ? 1 : 0), 1, [-34, -34, 34, 34], () => {
-    const g = ctx.createRadialGradient(0, 0, 4, 0, 0, 34);
-    g.addColorStop(0, `rgba(${c},.5)`);
-    g.addColorStop(1, `rgba(${c},0)`);
-    ctx.fillStyle = g;
-    circ(0, 0, 34);
-  });
-  ctx.restore();
-  ctx.fillStyle = `rgba(${c},.28)`;
-  for (let i = 0; i < 6; i++) {
-    const a = 0.25 * t + i * 1.047;
-    ctx.beginPath();
-    ctx.moveTo(x, cy);
-    ctx.lineTo(x + 36 * Math.cos(a - 0.12), cy + 36 * Math.sin(a - 0.12));
-    ctx.lineTo(x + 36 * Math.cos(a + 0.12), cy + 36 * Math.sin(a + 0.12));
-    ctx.fill();
-  }
-}
-// korona u podstawy: złota z rubinem albo fioletowa z turkusem, po bokach wstążeczki, dookoła migoczą gwiazdki
-function skyCrown(x, y, b, w) {
-  const [c, cD, cL, gem] = b ? ["#B79BF5", "#8362CE", "#E9DEFF", "#5FE0D2"] : ["#FFD45E", "#D99B26", "#FFF3C4", "#FF6F9C"];
-  skyEnPoly(b ? "#6B4CB8" : "#C0568A", [x - 9, y + 4, x - 17, y + 3, x - 14, y + 6.5, x - 17, y + 10, x - 9, y + 9]);
-  skyEnPoly(b ? "#6B4CB8" : "#C0568A", [x + 9, y + 4, x + 17, y + 3, x + 14, y + 6.5, x + 17, y + 10, x + 9, y + 9]);
-  const p = (d) => [x - 10, y + 10 + d, x - 11, y - 1 + d, x - 5.4, y + 3 + d, x, y - 4 + d, x + 5.4, y + 3 + d, x + 11, y - 1 + d, x + 10, y + 10 + d];
-  skyEnPoly(cD, p(1.4));
-  skyEnPoly(c, p(0));
-  ctx.fillStyle = cD;
-  ctx.fillRect(x - 10, y + 7.4, 20, 1.4);
-  ctx.fillStyle = cL;
-  for (const [a, d] of [
-    [-11, -1],
-    [0, -4],
-    [11, -1],
-  ])
-    circ(x + a, y + d, 1.6);
-  ctx.fillStyle = gem;
-  circ(x, y + 4, 2.1);
-  ctx.fillStyle = "#fff";
-  circ(x - 0.6, y + 3.4, 0.7);
-  const t = CALM ? 1 : T;
-  ctx.fillStyle = cL;
-  for (let i = 0; i < 3; i++) {
-    const f = (0.5 * t + i / 3) % 1;
-    tdStar(x + [-15, 14, -4][i], y - 14 - 26 * f, 2.8 * Math.sin(Math.PI * f));
-  }
-}
 // ---------- efekty ----------
 const SKY_RING = {
   // Piecyk (28zj): przeskakująca iskra; Smoczy miech: jęzor ognia; Gejzer: słup pary
@@ -278,7 +223,7 @@ const SKY_RING = {
   para: (g, p) => skyPara(g, p),
   // awans na 4. poziom: słup światła, dwa pierścienie i gwiazdki
   up4(g, p) {
-    const c = g.b ? "190,150,255" : "255,222,110",
+    const c = "255,222,110",
       a = 1 - p,
       o = popOut(p);
     if (!CALM) {

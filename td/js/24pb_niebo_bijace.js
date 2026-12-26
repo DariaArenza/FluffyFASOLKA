@@ -22,7 +22,7 @@ Object.assign(TD_TOWERS, {
     lv4: "chlusta w dwa stwory naraz, a każda reszta leci dalej",
     lv4b: "jedno chluśnięcie, za to dużo mocniejsze",
     way: ["Dwa wiadra", "Wielkie wiadro"],
-    wayI: ["×2", "💧"],
+    wayI: ["dwa", "moc"],
   },
   kog: {
     n: "Kogucik na dachu",
@@ -44,7 +44,7 @@ Object.assign(TD_TOWERS, {
     lv4: "strzela w dwa stwory naraz",
     lv4b: "strzała jest mocniejsza, a pancernego rani trzy razy mocniej",
     way: ["Dwie strzały", "Diamentowy grot"],
-    wayI: ["×2", "◆"],
+    wayI: ["dwa", "moc"],
   },
   olb: {
     n: "Kamienny olbrzym",
@@ -64,7 +64,7 @@ Object.assign(TD_TOWERS, {
     lv4: "rzuca w dwa stwory naraz",
     lv4b: "jeden ogromny głaz: mocniejszy i z większym kręgiem",
     way: ["Dwa głazy", "Głaz jak góra"],
-    wayI: ["×2", "⬢"],
+    wayI: ["dwa", "moc"],
   },
 });
 Object.assign(TD_OBIE, { cel: 1, pan: 1 });

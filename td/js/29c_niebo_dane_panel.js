@@ -525,7 +525,8 @@ function tdDataTower(x, y, w, k) {
     bw = (w - 5 * (N - 1)) / N;
   cy = y + 56;
   for (let i = 0; i < N; i++)
-    tdBtn(x + i * (bw + 5), cy, bw, 21, N === 5 && i > 2 ? `Poziom 4 ${t.wayI[i - 3]}` : "Poziom " + (t.only4 ? 4 : i + 1), () => ((D.lv = i), tdSfx("tap")), { violet: i === lv, soft: 1, fs: 10.5 });
+    tdBtn(x + i * (bw + 5), cy, bw, 21, N === 5 && i > 2 ? "Poziom 4   " : "Poziom " + (t.only4 ? 4 : i + 1), () => ((D.lv = i), tdSfx("tap")), { violet: i === lv, soft: 1, fs: 10.5 });
+  if (N === 5) for (const i of [3, 4]) pozZnak(t.wayI[i - 3], x + i * (bw + 5) + bw / 2 + 25, cy + 10.5, 1.25, i === lv ? "#FFFFFF" : TDUI.text); // znak drogi (28zl)
   // kafelki: ikonka z wartością i podpis
   tdTowerZyw(x, cy + 27, w, k);
   cy += 51;

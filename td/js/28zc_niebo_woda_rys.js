@@ -25,7 +25,7 @@ const WZ = {
   },
 };
 const WZ_K = 1.1; // powiększenie jak na przyjętych szkicach
-// Wieża ze szkicu: rys(lv, t, an, w) – rysunek, ob(x, y, i) – drobiazg krążący na złotej obręczy 4. poziomu, y – wysokość obręczy; bez ob nie ma obręczy (olbrzym, 28zk)
+// Wieża ze szkicu: rys(lv, t, an, w) – rysunek, ob(x, y, i) – drobiazg krążący na 4. poziomie, y – wysokość; bez ob nic nie krąży (olbrzym, 28zk)
 function wzWieza(rys, y, ob) {
   return (x0, y0, lv, anim, charge, w) => {
     const t = CALM ? 0 : T + (x0 % 7),
@@ -33,13 +33,13 @@ function wzWieza(rys, y, ob) {
     ctx.save();
     ctx.translate(x0, y0);
     ctx.scale(k, k);
-    if (lv >= 3 && ob) ogObrecz(y, 19, t, false, ob);
+    if (lv >= 3 && ob) ogKraza(y, 19, t, false, ob);
     rys(lv, t, CALM ? 0 : Math.min(1, anim || 0), w, charge || 0);
-    if (lv >= 3 && ob) ogObrecz(y, 19, t, true, ob);
+    if (lv >= 3 && ob) ogKraza(y, 19, t, true, ob);
     ctx.restore();
   };
 }
-// Wieże na filarze (Deszczowa, Różana, Moździerz): płyta, filar w barwach pal i głowica; bok(x, y, s) – towarzysz przy płycie. Oddaje wysokość wierzchu.
+// Wieże z własną podstawą (Deszczowa, Różana, Moździerz; TW_BAZA, 28zm): barwy pal, bok(x, y, s) – towarzysz przy podstawie. wzDol oddaje wysokość wierzchu.
 const WZ_PAL = {
   kobalt: { sL: "#8FB4F7", s: "#4C7FE6", sD: "#3862C0", sDD: "#2A4C9B", b: "#F4C74F", bD: "#D9A531" },
   miod: { sL: "#FFE08A", s: "#F6BC33", sD: "#D99A1E", sDD: "#B57B12", b: "#FFFFFF", bD: "#F0E3C8" },
@@ -47,19 +47,14 @@ const WZ_PAL = {
 };
 const WZ_PH = [9, 12, 15, 16],
   WZ_G = [1, 1.12, 1.25, 1.32]; // głowica rośnie z poziomem
-function wzDol(lv, bok) {
-  const base = -3,
-    ph = WZ_PH[lv];
-  skyTwSlab(0, 1, 10, 4, 1.8);
+function wzDol(k, lv, bok) {
+  const top = -6 - WZ_PH[lv];
   if (lv >= 2) bok(4.5, -3, 0.8);
-  skyTwPillar(0, base, 6.5, 4.5, ph);
-  if (lv >= 1) skyTwBand(0, base - 2, 6.1, 2);
-  if (lv >= 2) skyTwBand(0, base - ph + 3, 5.1, 1.6);
-  skyTwSlab(0, base - ph + 0.5, 6.5, 3.5, 1.5);
+  TW_BAZA[k](lv, top);
   if (lv >= 1) (bok(-9, 0, lv >= 2 ? 1 : 0.8), bok(9, 0, lv >= 2 ? 0.95 : 0.75));
-  return base - ph - 3;
+  return top;
 }
-// rys(lv, t, an) w barwach pal; obręcz i skala SKY_TW_K jak u starszych wież
+// rys(lv, t, an) w barwach pal; krążące drobiazgi i skala SKY_TW_K jak u starszych wież
 function wzFilar(pal, rys, ob) {
   return (x0, y0, lv, anim) => {
     const t = CALM ? 0 : T + (x0 % 7),
@@ -69,9 +64,9 @@ function wzFilar(pal, rys, ob) {
     ctx.translate(x0, y0);
     ctx.scale(SKY_TW_K, SKY_TW_K);
     SKY_TWC = WZ_PAL[pal];
-    if (lv >= 3) ogObrecz(y, 17, t, false, ob);
+    if (lv >= 3) ogKraza(y, 17, t, false, ob);
     rys(lv, t, CALM ? 0 : Math.min(1, anim || 0));
-    if (lv >= 3) ogObrecz(y, 17, t, true, ob);
+    if (lv >= 3) ogKraza(y, 17, t, true, ob);
     SKY_TWC = old;
     ctx.restore();
   };
@@ -101,7 +96,7 @@ SKY_TW.des = wzFilar(
   "kobalt",
   (lv, t, an) => {
     const { R, C, E } = WZ,
-      top = wzDol(lv, (x, y, s) => {
+      top = wzDol("des", lv, (x, y, s) => {
         R(x - 0.5 * s, y - 5 * s, s, 5 * s, 0.3, "#57B26A");
         for (let i = 0; i < 5; i++) C(x + 2 * s * Math.cos(i * 1.257), y - 6 * s + 2 * s * Math.sin(i * 1.257), 1.3 * s, "#FFFFFF");
         C(x, y - 6 * s, 1.2 * s, "#F4C74F");

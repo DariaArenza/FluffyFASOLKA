@@ -58,7 +58,10 @@ const TD_RULES_PAGES = [
     t: "Budowa i ulepszanie",
     rows: [
       ["+", "Dotknij kręgu z plusem, wybierz wieżę i dotknij „Zbuduj”. W pierwszej grze po każdej fali dochodzą nowe wieże, po 6. masz wszystkie."],
-      ["⬆", `Dotknij wieży, a na jej karcie „Ulepsz”. Wieża ma 4 poziomy, a ostatni kosztuje też ${TD_MASTER_EN}◆. Każdy poziom daje nową moc, a na 4. wybierasz jedną z dwóch.`],
+      [
+        "⬆",
+        `Dotknij wieży, a na jej karcie „Ulepsz”. Wieża ma 4 poziomy, a ostatni kosztuje też ${TD_MASTER_EN}◆. Poziom widać po złotych liściach, a na 4. wieża dostaje koronę ze znakiem drogi, którą wybierzesz.`,
+      ],
       [(x, y) => tdIco("coin", x, y, 1), "Sprzedaż (moneta przy wieży) oddaje 70% monet, a wieża postawiona w tej przerwie – wszystko. Budować i ulepszać możesz też w czasie fali."],
       ["=", `Łączenie: dwie wieże na tym samym poziomie, sąsiednie albo z jednym kręgiem pomiędzy, zamienisz w jedną nową za ${TD_MERGE}◆. Co z czego powstaje, zobaczysz w zakładce „Wieże”.`],
       ["✥", "Karta wieży zasłania mapę? Przesuń ją palcem. Krótkie dotknięcie karty pokazuje pełny opis, a znaczek „›” drugą stronę."],

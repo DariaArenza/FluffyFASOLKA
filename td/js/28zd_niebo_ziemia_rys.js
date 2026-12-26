@@ -68,7 +68,7 @@ SKY_TW.roz = wzFilar(
         C(x - 0.4 * s, y - 0.4 * s, 2.2 * s, "#F2719B");
         C(x - 0.6 * s, y - 0.7 * s, 1.1 * s, "#FFB3CB");
       },
-      top = wzDol(lv, (x, y, s) => zieKlebek(x, y - 3 * s, 0.75 * s)),
+      top = wzDol("roz", lv, (x, y, s) => zieKlebek(x, y - 3 * s, 0.75 * s)),
       k = WZ_G[lv] * (1 + 0.08 * an);
     ctx.save();
     ctx.translate(0, top);
@@ -91,11 +91,8 @@ SKY_TW.roz = wzFilar(
     (kw(-8, -10, 1.05), kw(8, -11, 1), kw(0, -16.5, 1.25), kw(-1, -7.5, 0.85));
     if (lv >= 2) (kw(5, -6.6, 0.8), kw(-5.4, -14.6, 0.85));
     ctx.restore();
-    // złota donica
-    const y = top - 2.2;
-    WZ.D("#D9A531", `M-6.4 ${y}Q-5.1 ${y + 3.4} 0 ${y + 3.4}Q5.1 ${y + 3.4} 6.4 ${y}Z`);
-    WZ.D("#F4C74F", `M-6.4 ${y}Q-5.1 ${y + 3.4} 0 ${y + 3.4}Q1 ${y + 2} 1.6 ${y}Z`);
-    ogR(-7.2, y - 0.9, 14.4, 1.9, 0.9, "#FFE48A");
+    // złoty brzeg wazy
+    ogR(-7.2, top - 3.1, 14.4, 1.9, 0.9, "#FFE48A");
   },
   (x, y) => zieKlebek(x, y, 0.7),
 );
@@ -104,7 +101,7 @@ SKY_TW.moz = wzFilar(
   "limonka",
   (lv, t, an) => {
     const P = SKY_TWC,
-      top = wzDol(lv, (x, y, s) => zieBomba(x, y - 2.4 * s, 2.6 * s)),
+      top = wzDol("moz", lv, (x) => zieBomba(x * 0.26, 0.2, 2.3)) /* bomby między kołami */,
       k = WZ_G[lv],
       pol = (c, d) => WZ.D(c, d);
     ctx.save();

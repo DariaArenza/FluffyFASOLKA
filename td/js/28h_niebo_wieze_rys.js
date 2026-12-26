@@ -1,7 +1,7 @@
 // 28h_niebo_wieze_rys.js — Little Bean Defense, Podniebne Królestwo: rysunki wież lokacji (krok 5, część 2). Altana, Podmuch i mapa SKY_TW – 28j_niebo_wieze_rys_b.js.
 // Każda wieża: funkcja (x, y – środek kręgu, lv – poziom 0…3, anim – błysk po strzale 1→0, charge – ładowanie 0→1).
 // Styl jak ozdoby (28e): płasko, bez konturów, światło z lewej u góry. Kolory – SKY_TWP niżej.
-// Woła je tdTower (26b) przez SKY_TW; kropki poziomu, koronka mistrza i ogłuszenie rysuje dalej tdTower.
+// Woła je tdTower (26b) przez SKY_TW; liście i koronę poziomu (28zl) i ogłuszenie rysuje dalej tdTower.
 
 // Kolory wież – mocniejsze niż mapa, żeby wieża nie znikała na tle (prośba użytkowniczki 7.12.2026: nie biało-fioletowe).
 // SKY_TWC – barwy właśnie rysowanej wieży; terakota – Kryształowa, malina – Gromu
@@ -132,7 +132,7 @@ function skyTwShard(x, y, s, a) {
 }
 // Kryształowa: kremowy filar na płycie, nad nim unosi się błękitny kryształ.
 // Poziomy: 1 – niski filar; 2 – wyższy, lawendowa opaska, dwa kryształki przy płycie; 3 – jeszcze wyższy, druga opaska,
-// większy kryształ; 4 (mistrz) – złota obręcz wokół kryształu i trzy okruchy krążące dookoła.
+// większy kryształ; 4 (mistrz) – trzy okruchy krążące dookoła.
 function skyTwKry(x0, y0, lv, anim, charge) {
   // cała wieża 25% większa (rysowana wokół środka kręgu)
   ctx.save();
@@ -153,12 +153,8 @@ function skyTwKryIn(x, y, lv, anim, charge, seed) {
     bob = 1.2 * Math.sin(2 * t + seed),
     cy = top - 3.5 - gh / 2 + bob;
   // płyta, filar, głowica (szersza płytka na szczycie)
-  skyTwSlab(x, y + 1, 10, 4, 1.8);
   if (lv >= 2) skyTwShard(x + 4.5, y - 3, 0.95, 0.2); // trzeci kryształek za filarem
-  skyTwPillar(x, base, rb, rt, ph);
-  if (lv >= 1) skyTwBand(x, base - 2, rb - 0.4, 2);
-  if (lv >= 2) skyTwBand(x, base - ph + 3, rt + 0.6, 1.6);
-  skyTwSlab(x, base - ph + 0.5, 6.5, 3.5, 1.5);
+  TW_BAZA.kry(lv, top); // skała (28zm)
   // kryształki przy płycie: od 2. poziomu dwa małe, od 3. – trzy duże (trzeci z tyłu przy filarze)
   if (lv >= 1) {
     const k = lv >= 2 ? 1.15 : 0.7;
@@ -174,35 +170,18 @@ function skyTwKryIn(x, y, lv, anim, charge, seed) {
     ctx.fillStyle = `rgba(200,240,255,${0.4 * glow})`;
     ell(x, cy, gw + 4 + 4 * glow, gh / 2 + 3 + 3 * glow);
   }
-  // mistrz: tylna połowa złotej obręczy (za kryształem)
   const ringR = gw + 6,
     ringY = cy + 2,
-    // trzy okruchy krążą po obręczy (przy CALM stoją): z tyłu przed kryształem, z przodu po nim
+    // trzy okruchy krążą wokół (przy CALM stoją): z tyłu przed kryształem, z przodu po nim
     shards = (front) => {
       for (let i = 0; i < 3; i++) {
         const a = 1.4 * t + 0.5 + (i * 6.283) / 3;
         if (Math.sin(a) >= 0 === front) skyTwShard(x + ringR * Math.cos(a), ringY + ringR * 0.32 * Math.sin(a) + 2, 0.5, 0);
       }
     };
-  if (lv >= 3) {
-    ctx.strokeStyle = SKY_TWC.b;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.ellipse(x, ringY, ringR, ringR * 0.32, 0, Math.PI, 0);
-    ctx.stroke();
-    shards(false);
-  }
+  if (lv >= 3) shards(false);
   skyTwGem(x, cy, gw, gh, anim);
-  if (lv >= 3) {
-    ctx.strokeStyle = SKY_TWC.bD;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.ellipse(x, ringY, ringR, ringR * 0.32, 0, 0, Math.PI);
-    ctx.stroke();
-    ctx.fillStyle = "#FFE9A8";
-    circ(x - ringR * 0.55, ringY + ringR * 0.26, 1.1);
-    shards(true);
-  }
+  if (lv >= 3) shards(true);
 }
 // ---------- Wieża gromu ----------
 // Kolory burzowej chmurki i pioruna
@@ -290,7 +269,7 @@ function skyStormCloud(x, cy, w, fl) {
 }
 // Gromu: malinowy filar (paleta malina), na szczycie złoty piorunochron z kulą, nad nim unosi się burzowa chmurka.
 // Poziomy: 1 – niski filar, mała chmurka; 2 – wyższy, złota opaska, dwa małe piorunochrony przy płycie; 3 – jeszcze wyższy,
-// druga opaska, większa chmurka, trzeci piorunochron z tyłu; 4 (mistrz) – złota obręcz z trzema krążącymi iskrami.
+// druga opaska, większa chmurka, trzeci piorunochron z tyłu; 4 (mistrz) – trzy krążące iskry.
 // Ładowanie: chmurka jaśnieje, między nią a kulą przeskakuje mały piorun; strzał – rozbłysk chmurki.
 function skyTwGrom(x0, y0, lv, anim, charge) {
   const old = SKY_TWC;
@@ -315,12 +294,8 @@ function skyTwGromIn(x, y, lv, anim, charge, seed) {
     bob = 1 * Math.sin(1.7 * t + seed),
     cy = tip - 2.2 - 3 - 0.42 * cw + bob, // spód chmurki 3 px nad kulą
     fl = Math.max(anim, 0.6 * charge);
-  skyTwSlab(x, y + 1, 10, 4, 1.8);
   if (lv >= 2) skyTwRod(x + 4.5, y - 3, 6, 0.8); // trzeci piorunochron za filarem
-  skyTwPillar(x, base, rb, rt, ph);
-  if (lv >= 1) skyTwBand(x, base - 2, rb - 0.4, 2);
-  if (lv >= 2) skyTwBand(x, base - ph + 3, rt + 0.6, 1.6);
-  skyTwSlab(x, base - ph + 0.5, 6.5, 3.5, 1.5);
+  TW_BAZA.grom(lv, top); // budka burzowa (28zm)
   // piorunochrony przy płycie
   if (lv >= 1) {
     const k = lv >= 2 ? 1 : 0.75;
@@ -334,7 +309,7 @@ function skyTwGromIn(x, y, lv, anim, charge, seed) {
     ctx.fillStyle = `rgba(255,236,140,${0.35 * fl})`;
     ell(x, cy, cw + 3 + 3 * fl, 0.75 * cw + 2 + 2 * fl);
   }
-  // mistrz: złota obręcz wokół chmurki (tylna połowa) i iskry
+  // mistrz: krążące iskry
   const ringR = cw + 5,
     ringY = cy + 2,
     sparks = (front) => {
@@ -346,26 +321,10 @@ function skyTwGromIn(x, y, lv, anim, charge, seed) {
         skyBolt(sx - 1.2, sy - 3, sx + 1.2, sy + 3, 1.2, 1, i);
       }
     };
-  if (lv >= 3) {
-    ctx.strokeStyle = SKY_TWC.b;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.ellipse(x, ringY, ringR, ringR * 0.32, 0, Math.PI, 0);
-    ctx.stroke();
-    sparks(false);
-  }
+  if (lv >= 3) sparks(false);
   if (charge > 0.4 || anim > 0) skyBolt(x + 0.5, cy + 0.42 * cw, x, tip - 2, 1.1, Math.max(anim, charge), seed + Math.floor(4 * t));
   skyStormCloud(x, cy, cw, fl);
-  if (lv >= 3) {
-    ctx.strokeStyle = SKY_TWC.bD;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.ellipse(x, ringY, ringR, ringR * 0.32, 0, 0, Math.PI);
-    ctx.stroke();
-    ctx.fillStyle = "#FFE9A8";
-    circ(x - ringR * 0.55, ringY + ringR * 0.26, 1.1);
-    sparks(true);
-  }
+  if (lv >= 3) sparks(true);
 }
 // ---------- Wiatraczek ----------
 // Palety filara Wiatraczka (3 warianty do wyboru, jak przy Kryształowej) + kolory łopatek: w1/w2 – dwie barwy łopatek na zmianę
@@ -456,7 +415,7 @@ function skyWiaLeaf(x, y, a) {
 // Wiatraczek: turkusowy filar (paleta SKY_WIA_PAL), na złotej osi kolorowy wiatraczek (łopatki żółte i różowe na zmianę).
 // Kręci się powoli; gdy w zasięgu są stwory (anim > 0) – szybko, a wokół krążą białe smużki wiatru.
 // Poziomy: 1 – niski filar, 4 łopatki; 2 – wyższy, złota opaska, dwa małe wiatraczki przy płycie; 3 – jeszcze wyższy,
-// druga opaska, większy wiatraczek z 6 łopatkami, trzeci mały z tyłu; 4 (mistrz) – złota obręcz i trzy krążące listki.
+// druga opaska, większy wiatraczek z 6 łopatkami, trzeci mały z tyłu; 4 (mistrz) – trzy krążące listki.
 function skyTwWia(x0, y0, lv, anim, charge) {
   const old = SKY_TWC;
   SKY_TWC = SKY_WIA_P[SKY_WIA_PAL];
@@ -505,7 +464,7 @@ function skyTwWiaIn(x, y, lv, anim, key) {
       }
     };
   gusts(false);
-  // mistrz: tylna połowa obręczy i listki
+  // mistrz: krążące listki
   const ringR = R + 4,
     ringY = cy + 3,
     leaves = (front) => {
@@ -514,24 +473,8 @@ function skyTwWiaIn(x, y, lv, anim, key) {
         if (Math.sin(b) >= 0 === front) skyWiaLeaf(x + ringR * Math.cos(b), ringY + ringR * 0.32 * Math.sin(b), 2 * t + i * 2);
       }
     };
-  if (lv >= 3) {
-    ctx.strokeStyle = "#F4C74F";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.ellipse(x, ringY, ringR, ringR * 0.32, 0, Math.PI, 0);
-    ctx.stroke();
-    leaves(false);
-  }
+  if (lv >= 3) leaves(false);
   skyWiaBlades(x, cy, R, a, lv >= 2 ? 6 : 4);
   gusts(true);
-  if (lv >= 3) {
-    ctx.strokeStyle = "#D9A531";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.ellipse(x, ringY, ringR, ringR * 0.32, 0, 0, Math.PI);
-    ctx.stroke();
-    ctx.fillStyle = "#FFE9A8";
-    circ(x - ringR * 0.55, ringY + ringR * 0.26, 1.1);
-    leaves(true);
-  }
+  if (lv >= 3) leaves(true);
 }
