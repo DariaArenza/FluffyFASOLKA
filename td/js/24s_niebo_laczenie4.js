@@ -3,7 +3,6 @@
 // Tylko biją. Uderzenia lecą jako „cio” (24pb). Rysunki: 28zi.
 const LAC_ZYW = { ogien: TD_OGN, woda: TD_WOD, ziemia: TD_ZIE, wiatr: [...LAC_POW, "wia", "pod"], grom: ["grom", ...LAC_GRO] };
 const TD_MIX4 = { wul: ["ogien", "ziemia"], faj: ["ogien", "grom"], arm: ["woda", "wiatr"], met: ["ziemia", "grom"] };
-const LAC_ZN = { ogien: "Wieża ognia", woda: "Wieża wody", ziemia: "Wieża ziemi", wiatr: "Wieża powietrza", grom: "Dowolna gromu" };
 for (const m in TD_MIX4) for (const a of LAC_ZYW[TD_MIX4[m][0]]) for (const b of LAC_ZYW[TD_MIX4[m][1]]) TD_MIX[[a, b].sort().join("+")] = m;
 Object.assign(TD_TOWERS, {
   wul: {

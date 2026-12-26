@@ -20,14 +20,13 @@ const TD_DRZ = [
   {
     k: "grom",
     n: "Wieża gromu",
-    s: "Grom",
     c: "#8465D0",
     cl: "#EAE3FA",
     u: [
       ["Długa iskra", "Piorun przeskakuje o połowę dalej, więc trafia też rozproszone stwory."],
       ["Jeszcze jeden", "Piorun trafia o jednego stwora więcej."],
       ["Mocna iskra", "Każdy przeskok zachowuje 85% siły zamiast 70%."],
-      ["Grom z nieba", "Gdy masz wieżę gromu, co 8 s piorun uderza w najsilniejszego stwora na mapie, 4 razy mocniej niż ona."],
+      ["Grom z nieba", "Gdy masz Wieżę gromu, co 8 s piorun uderza w najsilniejszego stwora na mapie, 4 razy mocniej niż ona."],
     ],
   },
   {
@@ -162,10 +161,10 @@ const TD_DRZ = [
     c: "#D08F12",
     cl: "#FFF1C2",
     u: [
-      ["Iskrzenie", "Co 5. trafienie wieży gromu daje iskrę, która rani jeszcze jednego stwora obok za połowę obrażeń."],
-      ["Zdrętwienie", "Co 8. trafienie wieży gromu zatrzymuje stwora na 0,4 s."],
-      ["Podwójny ładunek", "Co 5. strzał wieży gromu jest dwa razy mocniejszy."],
-      ["Burza", "Gdy masz wieżę gromu, co 12 s pioruny uderzają w trzy najsilniejsze stwory na mapie."],
+      ["Iskrzenie", "Co 5. trafienie dowolnej wieży gromu daje iskrę, która rani jeszcze jednego stwora obok za połowę obrażeń."],
+      ["Zdrętwienie", "Co 8. trafienie dowolnej wieży gromu zatrzymuje stwora na 0,4 s."],
+      ["Podwójny ładunek", "Co 5. strzał dowolnej wieży gromu jest dwa razy mocniejszy."],
+      ["Burza", "Gdy masz dowolną wieżę gromu, co 12 s pioruny uderzają w trzy najsilniejsze stwory na mapie."],
     ],
   },
 ];

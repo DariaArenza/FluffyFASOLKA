@@ -203,7 +203,7 @@ function tdInfoPanel(m, opt) {
     wiecej = tower ? +(m.more || 0) : 0; // 0 – krótka karta: liczby, jedno zdanie, przyciski; 1 – pełny opis pod „i”; 2 – druga strona: premie i łączenie, gdy nie mieszczą się pod opisem
   let prem = wz ? prWiersze(wz, cw - 12, !wiecej) : [];
   // wąski ekran, pełny opis: bez ikonek (te same liczby są w tekście), żeby karta zmieściła się nad dolnym paskiem
-  if (tower && !(wiecej === 1 && VW <= 740)) {
+  if (tower && !(wiecej === 1 && VW <= 740) && !(wiecej === 2 && m.dal)) {
     // po trzy kafelki w rzędzie; przy ulepszaniu tylko to, co się zmienia
     const old = info.up ? (info.rk ? tdChips(info.k, info.lv, m.sen, info.rk - 1) : tdChips(info.k, Math.min(2, info.lv - 1), m.sen)) : null,
       list = tdChips(info.k, info.lv, m.sen, info.rk)
@@ -256,13 +256,19 @@ function tdInfoPanel(m, opt) {
     (kaf ? KAF_H * Math.ceil(kaf.length / kafN) + 3 : 0) +
     7;
   // premie i łączenie nie mieszczą się pod pełnym opisem: idą na drugą stronę
-  m.dal = wiecej === 1 && (prem.length || lacz) && h0M() > maxH ? 1 : 0;
-  if (m.dal) ((prem = []), (lacz = null));
+  // (łączenie także wtedy, gdy nie zmieściłyby się obrazki z wynikami); m.dal zostaje, póki druga strona jest otwarta: nie powtarza kafelków z liczbami
+  if (wiecej < 2) m.dal = wiecej === 1 && (((prem.length || lacz) && h0M() > maxH) || (lacz && lacz.l.length && h0M() + laczM(lacz.l.length) > VH - 24)) ? 1 : 0;
+  if (m.dal && wiecej === 1) ((prem = []), (lacz = null));
   if (wiecej === 1 && h0M() > VH - 12) zyP = null; // najdłuższe opisy: pasek żywiołu jest na krótkiej karcie
   // karta wyższa niż ekran: najpierw znika opis (jest pod „i”), potem przycisk ulepszenia (jest przy kręgu)
   if (h0M() > maxH && !m.more) {
     body.splice(0, body.length, ...body.filter((b) => !b.op));
     bodyH = bodyM();
+  }
+  // druga strona: miejsce jest dla łączenia (Kryształowa ma siedem wyników), pasek żywiołu i ulepszenie są na pierwszej
+  if (wiecej === 2 && m.dal) {
+    zyP = null;
+    if (lacz && h0M() + laczM(lacz.l.length) > VH - 24) ulep = [];
   }
   if (h0M() > maxH) ulep = [];
   const h0 = h0M(),
@@ -287,7 +293,7 @@ function tdInfoPanel(m, opt) {
     karta: 1,
     fn: () => {
       if (!tower) return;
-      m.more = m.more ? (m.dal ? 2 : 0) : 1;
+      m.more = m.more ? (m.dal && m.more < 2 ? 2 : 0) : 1;
       tdSfx("tap");
     },
   });
@@ -332,7 +338,7 @@ function tdInfoPanel(m, opt) {
     ctx.font = TDF(900, 11);
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText(m.dal ? "›" : m.more ? "–" : "i", ix, iy + 0.5);
+    ctx.fillText(m.dal && m.more < 2 ? "›" : m.more ? "–" : "i", ix, iy + 0.5);
     ctx.textBaseline = "alphabetic";
     ctx.textAlign = "left";
   }
@@ -423,9 +429,10 @@ function tdKafle(l, s, n, x, y, fn) {
 }
 
 // Pasek „czemu nie da się połączyć” na karcie wieży: ikonka łączenia, powód, rada i obrazki pasujących wież (obr)
-// Dwie kolumny pól: obrazek, a obok nazwa i podpis (odrzucone wąskie kafelki po cztery w rzędzie: nazwy były nieczytelnie ściśnięte)
-const LACZ_H = 29,
-  laczM = (n) => 38 + LACZ_H * Math.ceil(n / 2);
+// Jeden wiersz na wynik: obrazek i nazwa pasującej wieży, pod nią „→ co powstanie · poziom” i obrazek wyniku (uwaga testera, 26.12.2026: szukał, co z czym połączyć).
+// Odrzucone: kafelki po cztery w rzędzie i dwie kolumny bez wyniku (nazwy ściśnięte, a wynik trzeba było zgadywać)
+const LACZ_H = 26,
+  laczM = (n) => 38 + LACZ_H * n;
 // „Pasuje: …” w najwyżej ile wierszach: tyle nazw, ile się zmieści; bez pasujących wież sama rada
 function laczNazwy(c, w, ile) {
   if (!c.l.length) return [c.co];
@@ -436,7 +443,7 @@ function laczNazwy(c, w, ile) {
       "Pasuje: " +
         c.l
           .slice(0, n)
-          .map((q) => q[3] || TD_TOWERS[q[0]].n)
+          .map((q) => `${q[3]} → ${TD_TOWERS[q[4]].n}`)
           .join(", ") +
         (c.l.length > n ? " i inne" : ""),
       w,
@@ -459,22 +466,29 @@ function tdLaczPasek(c, obr, txt, x, y, w, h) {
   tdDataText(c.t, x + 32, y + 14, TDF(900, 11), TDUI.title, "left", w - 38);
   (obr ? [c.co] : txt).forEach((l, i) => tdDataText(l, x + 32, y + 26.5 + 12 * i, TDF(700, 9.5), TDUI.text, "left", w - 38));
   if (!obr) return;
-  const kw = (w - 14) / 2;
-  c.l.forEach(([k, s, stan, nazwa], i) => {
-    const sam = i === c.l.length - 1 && i % 2 === 0, // ostatnie bez pary stoi na środku
-      kx = sam ? x + (w - kw) / 2 : x + 5 + (i % 2) * (kw + 4),
-      ky = y + 33 + LACZ_H * Math.floor(i / 2);
+  c.l.forEach(([k, s, stan, nazwa, m], i) => {
+    const kx = x + 5,
+      kw = w - 10,
+      ky = y + 33 + LACZ_H * i,
+      ico = (q, px) => {
+        ctx.save();
+        ctx.translate(px, ky + 12.5);
+        ctx.scale(0.31, 0.31);
+        tdTower({ k: q, x: 0, y: 14, lv: 0, anim: 0, cd: 1, stun: 0 });
+        ctx.restore();
+      };
     ctx.fillStyle = "#FFFDF8";
     rr(kx, ky, kw, LACZ_H - 3, 7);
     ctx.fill();
-    ctx.save();
-    ctx.translate(kx + 12, ky + 14);
-    ctx.scale(0.34, 0.34);
-    if (stan < 0) ctx.globalAlpha = 0.75;
-    tdTower({ k, x: 0, y: 14, lv: 0, anim: 0, cd: 1, stun: 0 });
-    ctx.restore();
-    tdDataText(nazwa || TD_TOWERS[k].n, kx + 23, ky + 11.5, TDF(800, 9), TDUI.title, "left", kw - 26);
-    tdDataText(s, kx + 23, ky + 21.5, TDF(800, 8.5), stan === 0 ? "#C2476B" : stan ? TDUI.sub : TDUI.accD, "left", kw - 26);
+    ico(k, kx + 12);
+    ico(m, kx + kw - 12);
+    tdDataText(nazwa, kx + 24, ky + 10, TDF(700, 9), TDUI.text, "left", kw - 48);
+    const wyn = "→ " + TD_TOWERS[m].n;
+    tdDataText(wyn, kx + 24, ky + 20, TDF(900, 9.5), TDUI.title, "left", kw - 48);
+    if (s) {
+      const ww = ctx.measureText(wyn).width;
+      tdDataText("· " + s, kx + 28 + ww, ky + 20, TDF(800, 8.5), stan ? TDUI.sub : "#C2476B", "left", kw - 52 - ww);
+    }
   });
 }
 
