@@ -13,14 +13,8 @@ function ogL(c, w, f) {
   ctx.stroke();
   ctx.lineCap = "butt";
 }
-// Złota obręcz 4. poziomu z krążącymi drobiazgami; przod – część przed wieżą
-function ogObrecz(y, r, t, przod, rys) {
-  if (przod)
-    for (const [c, a, b] of [
-      [OG.g, Math.PI * 0.72, Math.PI * 1.02],
-      [OG.gD, -0.02 * Math.PI, Math.PI * 0.28],
-    ])
-      ogL(c, 1.9, () => ctx.ellipse(0, y, r, r * 0.3, 0, a, b));
+// Drobiazgi krążące wokół wieży na 4. poziomie; przod – te przed wieżą (złota obręcz odpadła: zza szerokich wież wystawały tylko „haczyki”)
+function ogKraza(y, r, t, przod, rys) {
   for (let i = 0; i < 3; i++) {
     const a = 1.2 * t + (i * 6.283) / 3;
     if (Math.sin(a) >= 0 === przod) rys(r * Math.cos(a), y + r * 0.3 * Math.sin(a), i);
@@ -30,7 +24,7 @@ function ogObrecz(y, r, t, przod, rys) {
 const SOC_H = [0, 2.5, 5, 6], // o ile wyżej stoi szkło
   SOC_K = [1, 1.05, 1.12, 1.16];
 const socSrodek = (lv) => SKY_TW_K * (-27 - SOC_H[lv]); // środek szkła nad kręgiem
-// Poziomy: 2 – wyższa noga i złota opaska, 3 – większe szkło i dwa lusterka przy płycie, 4 – obręcz z iskrami. Rozgrzewanie: szkło bieleje, a promienie rosną.
+// Poziomy: 2 – wyższa noga i złota opaska, 3 – większe szkło i dwa lusterka przy płycie, 4 – krążące iskry. Rozgrzewanie: szkło bieleje, a promienie rosną.
 SKY_TW.soc = (x0, y0, lv, anim, charge, w) => {
   const t = CALM ? 0 : T + (x0 % 5),
     H = SOC_H[lv],
@@ -55,7 +49,7 @@ SKY_TW.soc = (x0, y0, lv, anim, charge, w) => {
     }
   ogR(-4.5, -15 - H, 9, 2.6, 1.2, OG.g);
   ogR(1.5, -15 - H, 3, 2.6, 1.2, OG.gD);
-  if (lv >= 3) ogObrecz(cy, 18.5, t, false, (x, y) => skyIskra(x, y, 2.4));
+  if (lv >= 3) ogKraza(cy, 18.5, t, false, (x, y) => skyIskra(x, y, 2.4));
   ctx.translate(0, cy);
   ctx.scale(k, k);
   if (c > 0) ogC(0, 0, 17 + 3 * c, `rgba(255,236,150,${0.2 + 0.35 * c})`);
@@ -81,7 +75,7 @@ SKY_TW.soc = (x0, y0, lv, anim, charge, w) => {
   ctx.restore();
   ctx.scale(1 / k, 1 / k);
   ctx.translate(0, -cy);
-  if (lv >= 3) ogObrecz(cy, 18.5, t, true, (x, y) => skyIskra(x, y, 2.4));
+  if (lv >= 3) ogKraza(cy, 18.5, t, true, (x, y) => skyIskra(x, y, 2.4));
   ctx.restore();
 };
 // Promienie wszystkich soczewek (tdDynamic, 26c): cienki i blady na początku, gruby i jasny po rozgrzaniu
@@ -143,7 +137,7 @@ const LAM_MIEJSCA = [
   [-20, -44, 0.42],
   [24, -47, 0.42],
 ];
-// Poziomy: 2 – trzy złote opaski, 3 – wyższy słup i kwiat na podstawie, 4 – obręcz z lampionikami. Zapas widać: tyle małych lampionów unosi się obok.
+// Poziomy: 2 – trzy złote opaski, 3 – wyższy słup i kwiat na podstawie, 4 – krążące lampioniki. Zapas widać: tyle małych lampionów unosi się obok.
 SKY_TW.lam = (x0, y0, lv, anim, charge, w) => {
   const t = CALM ? 0 : T + (x0 % 9),
     k = [1, 1.05, 1.12, 1.15][lv],
@@ -154,7 +148,7 @@ SKY_TW.lam = (x0, y0, lv, anim, charge, w) => {
   ogE(0, -1, 9.5 + lv * 0.5, 3.4, "#27325F");
   ogE(0, -2.4, 9.5 + lv * 0.5, 3.2, "#5B70B8");
   ogE(-1, -2.8, 7, 2, "#8395D6");
-  if (lv >= 3) ogObrecz(-23, 18, t, false, (x, y, i) => lamLampion(x, y, 0.38, LAM_BARWY[i]));
+  if (lv >= 3) ogKraza(-23, 18, t, false, (x, y, i) => lamLampion(x, y, 0.38, LAM_BARWY[i]));
   ctx.save();
   ctx.scale(k, k);
   ogL("#27325F", 3.8, () => {
@@ -186,7 +180,7 @@ SKY_TW.lam = (x0, y0, lv, anim, charge, w) => {
   ctx.restore();
   if (lv >= 2) (skyPieKwiat(-7, -2.4, 1.3), skyPieKwiat(6.5, -1.6, 1.1));
   LAM_MIEJSCA.slice(0, zap).forEach(([x, y, s], i) => lamLampion(x * (lv >= 3 ? 1.12 : 1), y + 1.4 * Math.sin(1.6 * t + 2 * i), s, LAM_BARWY[(i + 1) % 3]));
-  if (lv >= 3) ogObrecz(-23, 18, t, true, (x, y, i) => lamLampion(x, y, 0.38, LAM_BARWY[i]));
+  if (lv >= 3) ogKraza(-23, 18, t, true, (x, y, i) => lamLampion(x, y, 0.38, LAM_BARWY[i]));
   ctx.restore();
 };
 // Lampion w locie (tdDrawShots; ctx stoi już w miejscu lampionu)
@@ -207,7 +201,7 @@ SKY_RING.lamp = (g, p) => {
   }
 };
 // ---------- Smocze jajo ----------
-// Poziomy: 2 – kamyki ze złotem, 3 – większe jajo i kwiaty w gnieździe, 4 – obręcz z iskrami. Ciepło: pęknięcia świecą i rosną, pod jajem pasek; przed wykluciem jajo się trzęsie.
+// Poziomy: 2 – kamyki ze złotem, 3 – większe jajo i kwiaty w gnieździe, 4 – krążące iskry. Ciepło: pęknięcia świecą i rosną, pod jajem pasek; przed wykluciem jajo się trzęsie.
 SKY_TW.jaj = (x0, y0, lv, anim, charge, w) => {
   const t = CALM ? 0 : T + (x0 % 6),
     na = w && TD.towers && TD.towers.includes(w),
@@ -227,7 +221,7 @@ SKY_TW.jaj = (x0, y0, lv, anim, charge, w) => {
       [7, -3, 1.3],
     ])
       ogC(x, y, r, OG.g);
-  if (lv >= 3) ogObrecz(Y - 12, 18, t, false, (x, y) => skyIskra(x, y, 2.4));
+  if (lv >= 3) ogKraza(Y - 12, 18, t, false, (x, y) => skyIskra(x, y, 2.4));
   ogE(0, Y, 11.5, 4.4, "#7E8F2B");
   for (let i = 0; i < 13; i++) {
     const a = -0.2 + i * 0.27;
@@ -279,7 +273,7 @@ SKY_TW.jaj = (x0, y0, lv, anim, charge, w) => {
   ctx.restore();
   for (const a of [-7, 7]) (ogE(a, Y + 2.4, 5.4, 2, "#A3B63C"), ogE(a - 1, Y + 1.8, 3.6, 1.2, "#C9D85A"));
   if (lv >= 2) (skyPieKwiat(-9, Y + 1.6, 1.3), skyPieKwiat(9.4, Y + 1.4, 1.2));
-  if (lv >= 3) ogObrecz(Y - 12, 18, t, true, (x, y) => skyIskra(x, y, 2.4));
+  if (lv >= 3) ogKraza(Y - 12, 18, t, true, (x, y) => skyIskra(x, y, 2.4));
   else if (!CALM)
     for (let i = 0; i < 2; i++) {
       const p = (0.45 * t + 0.5 * i) % 1;

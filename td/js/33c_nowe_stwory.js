@@ -562,16 +562,3 @@ SKY_RING.lecz = (g, p) => {
     ctx.fillRect(x - 1, y - 3, 2, 6);
   }
 };
-// ---------- poziomy 5–7 wieży ----------
-// jedna, dwie albo trzy fioletowe gwiazdki na wstążce pod koroną (woła tdTower, 26b)
-function skyRanga(x, y, n) {
-  const w = 9 * n + 7;
-  ctx.fillStyle = "#4F3A94";
-  rr(x - w / 2, y + 10.6, w, 9.6, 4.8);
-  ctx.fill();
-  ctx.fillStyle = "#7C5FD0";
-  rr(x - w / 2, y + 9.8, w, 9, 4.5);
-  ctx.fill();
-  ctx.fillStyle = "#FFE79A";
-  for (let i = 0; i < n; i++) tdStar(x + 9 * (i - (n - 1) / 2), y + 14.4, 3.9);
-}

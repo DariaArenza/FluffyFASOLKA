@@ -56,7 +56,7 @@ function szkice([WIEZE, LACZ, PEDZLE]) {
       if (lv === 3) { glaz(-15.4, -27, 4.6, 7.4, -0.5); O(-20.6, -37.6, -0.25, 0.86, () => (ctx.scale(-1, 1), piesc())); } if (lv === 4) O(21.6, -40, 0.25, 1.42, piesc);
     },
   };
-  const wieza = (k, lv) => { if (lv >= 3) skyMasterGlow(0, 0, lv === 4); T_[k](); D_[k](lv); if (lv >= 3) skyCrown(0, 1, lv === 4); }; // korona i poświata jak w grze
+  const wieza = (k, lv) => { if (lv >= 3) pozPoswiata({ x: 0, y: 0, lv }); T_[k](); D_[k](lv); if (lv >= 3) skyCrown(0, 1, lv === 4); }; // korona i poświata jak w grze
   // ---------- łączenia ----------
   const M_ = {
     wulkan() {

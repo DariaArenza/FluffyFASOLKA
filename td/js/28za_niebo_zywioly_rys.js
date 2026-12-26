@@ -126,7 +126,7 @@ function zyStwor(e, x, y, r) {
 function zyPierscien(w) {
   const k = tdTopK();
   zyWM(w).forEach((z, i) => {
-    ctx.globalAlpha = 0.6;
+    ctx.globalAlpha = 0.85; // wyraźny także na miękkim cieniu (28zl)
     ctx.strokeStyle = ZY[z].c;
     ctx.lineWidth = 3;
     ctx.beginPath();

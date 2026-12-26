@@ -22,7 +22,7 @@ Object.assign(TD_TOWERS, {
     lv4: "zamieć trzyma stwory prawie dwa razy dłużej",
     lv4b: "zbiera śnieg prawie dwa razy szybciej",
     way: ["Długa zima", "Zawieja"],
-    wayI: ["❄", "⏱"],
+    wayI: ["czas", "szyb"],
   },
   gal: {
     n: "Lodziarnia",
@@ -45,7 +45,7 @@ Object.assign(TD_TOWERS, {
     lv4: "zrzuca po dwie gałki i ma dwa razy więcej plam",
     lv4b: "plamy spowalniają dużo mocniej",
     way: ["Dwie gałki", "Lodowisko"],
-    wayI: ["×2", "🐌"],
+    wayI: ["dwa", "wol"],
   },
   blw: {
     n: "Bałwanek",
@@ -67,7 +67,7 @@ Object.assign(TD_TOWERS, {
     lv4: "wielka bryła bije mocniej i w większym kręgu",
     lv4b: "do bryły wystarczą trzy śnieżki",
     way: ["Wielka bryła", "Szybkie lepienie"],
-    wayI: ["⛄", "3"],
+    wayI: ["moc", "szyb"],
   },
 });
 Object.assign(TD_MOCE, {

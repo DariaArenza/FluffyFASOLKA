@@ -96,7 +96,7 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | `28j_niebo_wieze_rys_b.js` | rysunki wież cz. 2 – Altana i Podmuch, powiększenie SKY_TW_K i mapa SKY_TW (klucz wieży → rysunek). Część 1 (pomocnicze, Kryształowa, Gromu, Wiatraczek) – 28h_niebo_wieze_rys.js. |
 | `28k_niebo_stwory.js` | rysunki stworów nieba (SKY_EN, wołane z tdEnemy w 26b po przesunięciu ctx do środka stwora; wszystkie patrzą w prawo) i znaki ich stanu: podmuch, spowolnienie, mgła, obłok myszki, grzmot. Dane stworów – TD_EN w 24. |
 | `28l_niebo_stwory2.js` | stwory z 24.12.2026 (dopisane do SKY_EN z 28k, POP_MAX i SKY_POP z 28z) |
-| `28p_niebo_laczenie_rys.js` | rysunki połączonych wież (SKY_TW: bur, tra, lod, cyk, swi, mlo, dal – dane w 24e), ozdoba 4. poziomu (skyMasterGlow, skyCrown), nowe efekty na mapie (SKY_RING, woła tdDrawShots w 26c) i ikonka „Połącz” (uiMixIco). |
+| `28p_niebo_laczenie_rys.js` | rysunki połączonych wież (SKY_TW: bur, tra, lod, cyk, swi, mlo, dal – dane w 24e), nowe efekty na mapie (SKY_RING, woła tdDrawShots w 26c) i ikonka „Połącz” (uiMixIco). |
 | `28za_niebo_zywioly_rys.js` | rysunki żywiołów: znaczki `zyIko` (z obwódką `zyZnak`), strzałki `zyStrzalka`, znaki na stworze `zyStwor`, pierścień pod wieżą `zyPierscien`, pierścienie menu budowy `zyMenu`, znaczki ról `rolaIko` i `rolaPlak`, baner, okienko „Żywioły” (`zyOknoDraw`: koło `zyKolo`, tabela `zyTabela`, widok w `TD_ZYW.wid`, przycisk `zyKoloBtn`), encyklopedia `zyTabelaStw`, domena na karcie stwora `zyDomena`, `zyWrazlTxt` („Nowy stwór!”). Ładuje się po 28p |
 | `28zj_niebo_piecyk_rys.js` | rysunki pie, mie, gej (SKY_TW), żar na mapie `skyZar`, efekty iskra, zion, para. Ładuje się zaraz po 28za |
 | `28zb_niebo_ogien_rys.js` | rysunki soc, lam, jaj (SKY_TW), promień `socPromien`, lampion w locie `lamRys`, smoczek `smokRys`; pociski rysuje `TD_LOT_RYS[k]` |
@@ -108,6 +108,8 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | `28zh_niebo_laczenie3_rys.js` | rysunki law, zim, bal, krz, plz, ltw; na mapie śnieżki `lawRys`, balony, nitki i płatek szronu `balRys`; efekty mrozk, poryw. Ładuje się po 28zg |
 | `28zi_niebo_bijace_rys.js` | rysunki stu, kog, wul, faj, arm, met; pociski `CIO_RYS`, ślady uderzeń chlu, groc, lup, lawa, isky, strz; pomocnicze `bj…`. Ładuje się po 28zh |
 | `28zk_niebo_olbrzym_rys.js` | Kamienny olbrzym `olb`: barwy `GOLP`, głaz `golGlaz` (kształty `GOLF`), głaz w rękach `golRzut`, barwy `GOLK` (też pocisk w 28zi). Ładuje się po 28zi |
+| `28zl_niebo_poziomy_rys.js` | po czym poznać poziom: liście, korona i gwiazdki (`pozOdznaka`, z pamięci `dmSprite`), znaki dróg `ZNAKI`/`pozZnak`, cień `pozCien`, poświata `pozPoswiata` (oba pod wieżami, woła 26c), iskierki. Przedrostek `wi…` jest zajęty przez wiatr |
+| `28zm_niebo_podstawy_rys.js` | podstawy kry, grom, pod, moz, des, roz (`TW_BAZA[k](lv, t)`); woła 28h, 28j i `wzDol` (28zc) |
 | `28z_niebo_znikanie.js` | jak znika pokonany stwór (rings k: "pop", dodaje tdHit w 25, rysuje tdDrawShots w 26c). |
 
 ## Kraina Wiatru – ekran wyboru map i ramka
@@ -153,7 +155,7 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 |---|---|
 | `33_fale100.js` | zasady wyzwania „100 fal” (ładuje się przed 25): kto i od której fali dochodzi (TD_MROK, TD_NOWE, tdRodz, tdFarFoe), skład fali (tdWaveFar), zdrowie (TD_FAR_HP, tdInfHp) i prędkość (tdSpMul), moce nowych stworów (tdFarMoce, tdTarHit, tdFaza), poziomy wież 5–7 (`w.rk` 0–3, TD_RK, TD_RK_COST, tdRkUp, tdRkBuy; liczby wieży – tdLvV), wygrana w setnej fali (tdFarWin, zapis `TDS.w100`). |
 | `33b_mroczne.js` | mroczne wersje stworów: te same rysunki przebarwione na osobnym płótnie, wspólnym dla rodzaju (mrKol, mrRys). |
-| `33c_nowe_stwory.js` | rysunki: kom Kometka, zol Tęczowy żółw, cma Księżycowa ćma, zuk Meteorowy żuk, smo Nocny Smok; tęczowa tarcza (skyEnTar) i wstęga z gwiazdkami pod wieżą poziomu 5–7 (skyRanga). |
+| `33c_nowe_stwory.js` | rysunki: kom Kometka, zol Tęczowy żółw, cma Księżycowa ćma, zuk Meteorowy żuk, smo Nocny Smok; tęczowa tarcza (skyEnTar). |
 | `33d_gwiazdki.js` | drzewko stałych Ulepszeń za gwiazdki: TD_DRZ (12 gałęzi po 4 na dwóch stronach – `TD_DRZW.str`; `st: 1` = strona „Żywioły”: ogn, wod, zie, mro, pow, prd; żywioł gałęzi – `DRZ_ZYW`, `drzZywiol`; `s` – krótka nazwa kolumny, `drzRod` – czy wieża należy do gałęzi), TD_DRZ_COST, tdDrz(id) – czy kupione (np. „kry2”), okienko tdDrzDraw i zakładka Poradnika (wspólna treść tdDrzTresc; w trakcie mapy można kupować, nie oddawać). Na dole działanie: drzTraf, drzStrzal, drzWia, drzTick, drzNapiwek, tdCena/tdGratis (cena budowy), tdGromHop/tdGromJump/tdWiaLast/tdKbMax. Reszta użyć: 25 (tdStart, tdKnock, tdArmDmg, tarcza), 25b (tdBuild, tdAuras, tdMousePower), 33 (tdLvV) |
 | `33e_zapis.js` | zapis trwającej gry, jeden na mapę (`lbd_gra`): tdGraSave, tdGraTick (woła updateTD), tdGraGo – wczytanie, tdGraDel – po porażce, tdGra(lv) – zapis mapy. Pola stanu: TD_GRA_POLA. |
 | `33f_ulepszenia_ikony.js` | 48 ikonek drzewka: DRZ_IKO, drzIko(id, x, y, skala, kolor, tło) |
