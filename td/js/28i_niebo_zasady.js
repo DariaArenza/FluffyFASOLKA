@@ -65,7 +65,7 @@ const TD_RULES_PAGES = [
       [(x, y) => tdIco("coin", x, y, 1), "Sprzedaż (moneta przy wieży) oddaje 70% monet, a wieża postawiona w tej przerwie – wszystko. Budować i ulepszać możesz też w czasie fali."],
       ["=", `Łączenie: dwie wieże na tym samym poziomie, sąsiednie albo z jednym kręgiem pomiędzy, zamienisz w jedną nową za ${TD_MERGE}◆. Co z czego powstaje, zobaczysz w zakładce „Wieże”.`],
       ["✥", "Karta wieży zasłania mapę? Przesuń ją palcem. Krótkie dotknięcie karty pokazuje pełny opis, a znaczek „›” drugą stronę."],
-      ["▲", "Na karcie widać, ile wieża zadała obrażeń, a pod „i” – co ją wzmacnia. Znaczek przy wieży: niebieski – strzela szybciej, różowy – bije mocniej."],
+      ["▲", "Na karcie widać, ile wieża zadała obrażeń, a pod „i” – co ją wzmacnia. Plakietki „Szybciej” i „Mocniej” mówią, że coś ją wzmacnia."],
     ],
   },
   {

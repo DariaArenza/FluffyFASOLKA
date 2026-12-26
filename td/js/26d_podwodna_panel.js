@@ -318,7 +318,8 @@ function tdInfoPanel(m, opt) {
       ctx.fillStyle = i < n ? "#F0B341" : "#DCD3EE";
       circ(x0 + lw + 10 + dk * i, y + 32.5, dk < 10 ? 2.8 : 3.4);
     }
-    if (rolaO) rolaPlak(info.k, x0, y + 43);
+    if (rolaO)
+      prZnaki(wz, x0 + rolaPlak(info.k, x0, y + 43) + 5, y + 43); // „Bije”, a obok „Szybciej” i „Mocniej” (37)
     else if (!info.up) rolaPlak(info.k, x0 + cw - rolaPlak(info.k, 0, 0, 1), y + 25);
     if (hasKills) tdSkullTag(x0 + lw + (max > 4 ? 61 : 50), y + 25, killTxt, 1.3);
   }
