@@ -9,7 +9,6 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 |---|---|
 | `00_baza.js` | płótno, skalowanie i zastępniki rzeczy, których silnik TD (skopiowany z Fasolki) używał z innych plików Fasolki. |
 | `01_pomocnicze.js` | funkcje skopiowane z Fasolki (bez zmian), których używa silnik TD (rng, rr, circ, ell i inne) |
-| `02_karty.js` | gwiazdka stStar (dawne karty wyboru mapy zastąpił ekran krainy, 31c) |
 | `99_start.js` | start, pętla loop(), dotyk i klawisze (jak js/99 i js/08 Fasolki, tylko tryb TD) |
 
 ## Dane: mapy, wieże, stwory, fale
