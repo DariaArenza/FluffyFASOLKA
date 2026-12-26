@@ -7,7 +7,7 @@
 // n, d, b – nazwa w mianowniku, dopełniaczu i bierniku („odporny na ziemię”)
 const ZY = {
   ogien: { n: "ogień", d: "ognia", b: "ogień", N: "Ogień", slab: ["lod", "woda"], odp: ["ogien"], c: "#F0587A", cl: "#FFD9E0" },
-  woda: { n: "woda", d: "wody", b: "wodę", N: "Woda", slab: ["grom"], odp: ["ogien", "woda"], c: "#3E95E0", cl: "#D6EBFF" },
+  woda: { n: "woda", d: "wody", b: "wodę", N: "Woda", slab: ["grom"], odp: ["ogien", "woda"], c: "#2546A8", cl: "#D6EBFF" },
   ziemia: { n: "ziemia", d: "ziemi", b: "ziemię", N: "Ziemia", slab: ["wiatr"], odp: ["ogien", "grom", "ziemia"], c: "#A0704A", cl: "#F3E2CF" },
   lod: { n: "lód", d: "lodu", b: "lód", N: "Lód", slab: ["ogien"], odp: ["wiatr"], c: "#4DBBE6", cl: "#D9F4FD" },
   // powietrze (dodane 25.12.2026, „zapomnieliśmy o tym żywiole”); klucz „wiatr” jest wspólny dla stworów i wież
@@ -110,7 +110,11 @@ function zySklad(L, w) {
 const zyNr = () => (TD.mode === "wave" ? TD.wave : TD.wave + 1);
 const zyTeraz = () => (TD.L ? zySklad(TD.L, zyNr()) : []);
 // Główne żywioły fali: najwyżej trzy, każdy z co najmniej ZYS.gl zdrowia fali
-const zyGlowne = (l) => l.filter(([z, u]) => z && u >= ZYS.gl).slice(0, 3).map(([z]) => z);
+const zyGlowne = (l) =>
+  l
+    .filter(([z, u]) => z && u >= ZYS.gl)
+    .slice(0, 3)
+    .map(([z]) => z);
 const zyFala = (L, w) => zyGlowne(zySklad(L, w));
 // Ile razy mocniej wieża o żywiołach l bije średnio całą falę (skl – zySklad); zyOcena: 1 – warto, -1 – nie warto, 0 – zwyczajnie
 const zyPct = (m) => (m > 0 ? "+" : "−") + Math.round(100 * Math.abs(zyMn(m) - 1)) + "%"; // „+50%” albo „−50%” obrażeń, do napisów

@@ -1,6 +1,6 @@
 # Little Bean Defense – wieże, ulepszenia, karty i obłok
 
-Stan na lbd-0.9.135. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Liczby każdej wieży są w `td/js/24c_niebo_wieze.js`, `24k_niebo_ogien.js`, `24l_niebo_woda.js`, `24m_niebo_ziemia.js`, `24n_niebo_lod.js`, `24o_niebo_powietrze.js`, `24p_niebo_grom.js`, `24pb_niebo_bijace.js`, `24e_niebo_laczenie.js`, `24q_niebo_laczenie2.js`, `24r_niebo_laczenie3.js` i `24s_niebo_laczenie4.js`; tutaj zasady, wygląd i decyzje.
+Stan na lbd-0.9.136. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu. Liczby każdej wieży są w `td/js/24c_niebo_wieze.js`, `24k_niebo_ogien.js`, `24l_niebo_woda.js`, `24m_niebo_ziemia.js`, `24n_niebo_lod.js`, `24o_niebo_powietrze.js`, `24p_niebo_grom.js`, `24pb_niebo_bijace.js`, `24e_niebo_laczenie.js`, `24q_niebo_laczenie2.js`, `24r_niebo_laczenie3.js` i `24s_niebo_laczenie4.js`; tutaj zasady, wygląd i decyzje.
 
 ## Wieże do budowania (pozostałe wieże: niżej, każdy żywioł osobno)
 | Wieża | Rola | Wygląd (zaakceptowany) | Poziom 4: jedna z dwóch dróg |
@@ -29,7 +29,7 @@ Prośba użytkowniczki: „za mało wież bijących, za dużo wspierających, ma
 |---|---|---|---|---|
 | Studnia `stu` (woda, 90) | chlusta w stwora najbliżej bazy, a reszta wody leci na następnego (do 8) | kamienna studnia, terakotowy daszek, przechylone wiadro | Dwa wiadra / Wielkie wiadro | Rozchlapanie / Do dna / Dobicie / Łamacz osłon / obie drogi |
 | Kogucik na dachu `kog` (powietrze, 95) | strzała przez pancerz, pancernego rani ×2 i celuje w niego najpierw; najlepszy na bossy | biała wieżyczka, morski daszek, miedziany kogucik ze strzałą obraca się do celu | Dwie strzały / Diamentowy grot (pancernego ×3) | Zdarcie osłon / Na wylot / Dobicie / Pogromca bossów / obie drogi |
-| Kamienny olbrzym `olb` (ziemia, 100) | pięść spada na najsilniejszego blisko, obok połowa; najkrótszy zasięg | głazy, mech i kwiatek na głowie, podniesiona pięść | Dwie pięści / Pięść jak góra | Mocny cios / Trzęsienie / Wybuch / Łamacz osłon / obie drogi |
+| Kamienny olbrzym `olb` (ziemia, 100) | zrzuca głaz na najsilniejszego blisko, obok połowa; najkrótszy zasięg | szary granit: osobne głazy z ostrymi ściankami, pęknięcia, mech i kwiatek na głowie, bursztynowe oczy w wykutej szczelinie; oburącz trzyma piaskowy głaz z mchem, a po rzucie ma puste ręce (28zk). Bez ciemnego obrysu. Odrzucone: brązowe drobne bryłki („golem jest brzydki”) i gładkie, okrągłe ciało („nie wygląda jak kamień”), podniesiona pięść („ręka w górze dziwnie wygląda, niech trzyma kamień”) i ciemny obrys głazów, użytkowniczka, 26.12.2026 | Dwa głazy / Głaz jak góra | Mocny cios / Trzęsienie / Wybuch / Łamacz osłon / obie drogi |
 
 - **Cztery łączenia pod obrażenia (24s)**, użytkowniczka, 26.12.2026: „Więcej można dodać łączenia wież typowo pod DMG”, „narysuj wszystkie cztery łączenia”. Dowolna wieża żywiołu z dowolną: ogień + ziemia = **Wulkan** `wul` (lawa w największą grupę), ogień + grom = **Fajerwerki** `faj` (rakieta w najsilniejszego, iskry 40% obok), woda + powietrze = **Wodna armata** `arm` (linia przez pół mapy, przez pancerz), ziemia + grom = **Meteoryt** `met` (rzadko, cała mapa). Nowe trzy wieże pasują też do dawnych łączeń swojego żywiołu.
 - Szkice przyjęte: `docs/narzedzia/lbd_szkice_bijace.js`, `lbd_szkice_bijace2.js`. Liczby w grze są inne niż na szkicach: łączenia o ok. 15% słabiej (żeby początkującym nie było za łatwo). Pomiary: `balans.md`.
@@ -248,7 +248,7 @@ Oprócz Wieży gromu.
 | Cewki | Naelektryzowanie (+10% od wszystkich) | Kopnięcie (pierwsze wejście pod łuk: 0,5 s) | Wybuch | Łamacz osłon | obie drogi naraz |
 
 ## Menu budowy: pierścienie żywiołów (27 `TD_KOLA`, rysunek `zyMenu` w 28za)
-- Prośba użytkowniczki: półprzezroczyste pierścienie w kolorach żywiołów. Wewnętrzny (promień 50): ogień. Środkowy (101): lód, powietrze i Altana bez żywiołu (10 miejsc). Zewnętrzny (152): woda, grom, ziemia (14 miejsc). Razem 28 wież.
+- Prośba użytkowniczki: półprzezroczyste pierścienie w kolorach żywiołów. Pola są nasycone (`ZY_POLE`, 28za) i rozdzielone białą krawędzią, a **woda jest granatowa** (użytkowniczka, 26.12.2026: „miesza się z innymi żywiołami”; wcześniej błękit przy lodzie i morskim powietrzu wyglądał tak samo). Ten sam granat ma znaczek wody w całej grze (`ZY.woda.c`). Odrzucone: sam granat przy dawnej przezroczystości, bo na trawie wychodził szary. Wewnętrzny (promień 50): ogień. Środkowy (101): lód, powietrze i Altana bez żywiołu (10 miejsc). Zewnętrzny (152): woda, grom, ziemia (14 miejsc). Razem 28 wież.
 - Mieści się na telefonie (667×375 i 844×390); karta wieży stoi obok pierścieni. Większego pierścienia nie będzie, bo zajmuje całą wysokość ekranu. Środkowy i zewnętrzny są pełne, wolne jest tylko jedno miejsce przy ogniu; na kolejne wieże trzeba innego układu.
 - W pierwszej grze wieże dochodzą po kolei (`interfejs.md`); nową wieżę dopisz do `TD_ODK` (24i).
 - Ogień, lód i grom mają po cztery wieże, a woda, powietrze i ziemia po pięć (Studnia, Kogucik i Olbrzym, od lbd-0.9.133).
