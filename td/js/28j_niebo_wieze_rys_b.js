@@ -317,8 +317,6 @@ function skyTwPodIn(x, y, lv, anim, charge, m, seed) {
     sc = rCios(m, -0.07, 0.24, 0.07, 0.5, 1) + 0.012 * Math.sin(1.8 * (CALM ? 0 : T) + seed), // miech: wciąga powietrze, ściska się i wraca
     t = CALM ? 0 : T,
     ph = SKY_POD_PH[lv],
-    rb = 6.5,
-    rt = 4.5,
     base = y - 3,
     top = base - ph - 3,
     dR = 5.4 * (1 + 0.16 * charge), // bęben nadyma się przy ładowaniu

@@ -156,7 +156,7 @@ const tdAuraIn = (k, x, y, r, p) => Math.hypot(x - p.x, tdRngY(k, y) - p.y) <= r
 function tdAuras() {
   const al = TD.towers.filter((s) => TD_TOWERS[s.k].haste && !(s.stun > 0) && !(s.wel > 0));
   for (const w of TD.towers) {
-    let h = 0,
+    let h,
       hh = [], // przyspieszenia od altan w zasięgu: [ile, wieża]
       hd = 0, // przyspieszenie od Dalekich latarni
       zh = null, // skąd przyspieszenie, obrażenia i zasięg (37)

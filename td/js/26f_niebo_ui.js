@@ -442,7 +442,7 @@ function tdIco(kind, x, y, s) {
     ctx.fillStyle = "#FFE08A";
     circ(0, 0, 5.3);
     ctx.fillStyle = "#E3A52C";
-    stStar(0, 0.3, 3.9);
+    tdStar(0, 0.3, 3.9);
   } else if (kind === "en") {
     // kryształ z czterech ścianek
     for (const [c, p] of [

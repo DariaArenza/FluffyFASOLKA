@@ -29,7 +29,7 @@ const lawKat = (a) => -1.571 + 0.85 * Math.cos(a) + (Math.cos(a) < 0 ? 0.05 : 0.
 const lawWylot = (w, a) => rchPkt(w, 10 + 19 * Math.cos(lawKat(a)), -25.6 + 19 * Math.sin(lawKat(a)));
 SKY_TW.law = wzWieza(
   (lv, t, an, w) => {
-    const { D, E, L } = WZ,
+    const { D, E } = WZ,
       k = 0.9 * Math.sin(1.4 * t),
       m = ruch(w),
       wt = rE(m.z), // śnieżka wtacza się do tuby

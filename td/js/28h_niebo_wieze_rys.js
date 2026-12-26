@@ -145,8 +145,6 @@ function skyTwKryIn(x, y, lv, anim, charge, seed, m) {
   const t = CALM ? 0 : T,
     cof = rCios(m, -3.4, 5, 0.05, 0.42, 1), // kryształ cofa się i wypycha odłamek w stronę stwora
     ph = [9, 12, 15, 16][lv], // wysokość filara
-    rb = 6.5,
-    rt = 4.5,
     base = y - 3, // wierzch płyty
     top = base - ph - 3, // wierzch głowicy
     gh = [18, 20, 23, 26][lv],
@@ -289,8 +287,6 @@ function skyTwGrom(x0, y0, lv, anim, charge) {
 function skyTwGromIn(x, y, lv, anim, charge, seed) {
   const t = CALM ? 0 : T,
     ph = SKY_GROM_PH[lv],
-    rb = 6.5,
-    rt = 4.5,
     base = y - 3,
     top = base - ph - 3, // wierzch głowicy
     rh = SKY_GROM_RH[lv],
