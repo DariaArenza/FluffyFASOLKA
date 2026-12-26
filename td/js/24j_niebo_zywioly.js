@@ -239,3 +239,9 @@ function zyZamknij() {
   TD_ZYW.open = false;
   tdSfx("tap");
 }
+
+// ---------- role wież (prośba użytkowniczki 26.12.2026: „za mało wież bijących, za dużo wspierających”) ----------
+// Znaczek w menu budowy i z podpisem na karcie wieży (rolaIko, rolaPlak w 28za). Wspiera – każda z premią „haste” i Deszczowa; nową wieżę, która głównie trzyma stwory, dopisz do ROLA_SP
+const ROLA_SP = ["wia", "kul", "gal", "mag", "kre", "ban", "lod", "cyk", "fon", "pia"];
+const ROLE = { bije: ["Bije", "#D9692B"], spow: ["Spowalnia", "#3E8FD8"], wsp: ["Wspiera", "#3FA574"] };
+const rolaW = (k) => (TD_TOWERS[k].haste || k === "des" ? "wsp" : ROLA_SP.includes(k) ? "spow" : "bije");

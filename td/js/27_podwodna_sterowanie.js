@@ -9,7 +9,7 @@ function tdTowerStats(k, lv, sen, rk) {
         kry: () => (v("multi") ? "Dwa strzały naraz. " : "") + `Obrażenia ${v("dmg")} co ${tdNum(v("rate"))} s w jeden cel · zasięg ${v("rng")}` + (v("pierce") ? " · przebija pancerz" : ""),
         grom: () => `Piorun ${v("dmg")} obrażeń, przeskakuje na ${v("chain")} stwory (każdy następny ${Math.round(100 * tdGromJump())}%) co ${tdNum(v("rate"))} s · zasięg ${v("rng")}`,
         wia: () =>
-          `Spowalnia wszystkie stwory w zasięgu ${v("rng")} o ${pc(v("slow"))}%, jeszcze ${tdNum(tdWiaLast())} s po wyjściu z zasięgu` +
+          `Spowalnia wszystkie stwory w zasięgu ${v("rng")} o ${pc(v("slow"))}%, jeszcze ${tdNum(tdWiaLast())} s po wyjściu z zasięgu, i rani je: ${tdPlatki(k, lv, rk)} na sekundę` +
           (v("weak") ? ` · +${Math.round(100 * v("weak"))}% obrażeń od wszystkich wież` : ""),
         pie: () =>
           `Obrażenia ${v("dmg")} co ${tdNum(v("rate"))} s i ogień: ${v("ogp")} na sekundę przez ${tdNum(v("ogs"))} s, omija pancerz` +
@@ -20,8 +20,8 @@ function tdTowerStats(k, lv, sen, rk) {
           (v("amp") ? ` · +${Math.round(100 * v("amp"))}% obrażeń` : "") +
           (v("reach") ? ` · +${Math.round(100 * v("reach"))}% zasięgu` : ""),
         pod: () =>
-          `Obrażenia ${v("dmg")} co ${tdNum(v("rate"))} s · cofa stwora o ${v("kb")} (ciężkie ${v("heavy") ? `cofa o ${Math.round(v("kb") * v("heavy"))}` : `spowalnia o ${pc(v("hslow"))}%`})` +
-          (lv === 3 ? " · także stwory obok" : "") +
+          `Obrażenia ${v("dmg")} co ${tdNum(v("rate"))} s każdemu w kręgu ${v("area")} · cofa stwora o ${v("kb")} (ciężkie ${v("heavy") ? `cofa o ${Math.round(v("kb") * v("heavy"))}` : `spowalnia o ${pc(v("hslow"))}%`})` +
+          (lv === 3 ? " · cofa także stwory obok" : "") +
           ` · zasięg ${v("rng")}`,
       }[k] ||
       (OGN_TXT[k] && (() => OGN_TXT[k](v))); // ogień (24k), woda (24l), ziemia (24m)

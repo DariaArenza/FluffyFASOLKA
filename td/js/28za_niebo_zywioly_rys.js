@@ -174,6 +174,58 @@ function zyPrzycisk(id, x, y) {
   const m = zyOcena(zyW(id), zyTeraz());
   if (ZY_W[id]) zyIko(ZY_W[id], x - 15, y - 14, 4.6);
   if (m) zyStrzalka(m, x + 15, y - 14, 6.4);
+  rolaIko(id, x + 18, y + 3, 5.4);
+}
+
+// ---------- role wież (ROLE, 24j) ----------
+// Kółko w kolorze roli: miecz – bije, ślimak – spowalnia, serce – wspiera; r – promień
+function rolaIko(k, x, y, r) {
+  const q = rolaW(k);
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.fillStyle = "#FFFFFF";
+  circ(0, 0, r * 1.2);
+  ctx.fillStyle = ROLE[q][1];
+  circ(0, 0, r);
+  ctx.scale(r / 6, r / 6);
+  ctx.strokeStyle = ctx.fillStyle = "#FFFFFF";
+  ctx.lineCap = ctx.lineJoin = "round";
+  ctx.beginPath();
+  if (q === "bije") {
+    // prosty miecz ostrzem do góry; ukośny w czerwonym kółku wyglądał jak znak zakazu
+    skyEnPoly("#FFFFFF", [0, -5, 1.5, -3.2, 1.5, 1.2, -1.5, 1.2, -1.5, -3.2]);
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    (ctx.moveTo(-3, 1.9), ctx.lineTo(3, 1.9), ctx.moveTo(0, 2), ctx.lineTo(0, 4.3));
+    ctx.stroke();
+  } else if (q === "spow") {
+    ctx.lineWidth = 1.4;
+    (ctx.moveTo(-3.6, 2.7), ctx.lineTo(2.4, 2.7), ctx.quadraticCurveTo(3.7, 2.4, 3.3, -1.4));
+    ctx.stroke();
+    circ(-0.7, -0.3, 2.5);
+    ctx.strokeStyle = ROLE[q][1];
+    ctx.lineWidth = 0.9;
+    ctx.beginPath();
+    ctx.arc(-0.7, -0.3, 1.1, 0.4, 5);
+    ctx.stroke();
+  } else {
+    (ctx.moveTo(0, 3.3), ctx.bezierCurveTo(-5.4, -0.4, -2.6, -4.6, 0, -1.7), ctx.bezierCurveTo(2.6, -4.6, 5.4, -0.4, 0, 3.3));
+    ctx.fill();
+  }
+  ctx.restore();
+}
+// Plakietka z podpisem na karcie wieży; zwraca szerokość. mier – tylko szerokość, bez rysowania
+function rolaPlak(k, x, y, mier) {
+  const [n, c] = ROLE[rolaW(k)];
+  ctx.font = TDF(800, 10);
+  const w = ctx.measureText(n).width + 24;
+  if (mier) return w;
+  ctx.fillStyle = c;
+  rr(x, y, w, 15, 7.5);
+  ctx.fill();
+  rolaIko(k, x + 8.5, y + 7.5, 5.2);
+  tdDataText(n, x + 17, y + 11, TDF(800, 10), "#FFFFFF");
+  return w;
 }
 
 // ---------- karta wieży ----------

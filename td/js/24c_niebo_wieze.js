@@ -21,7 +21,7 @@ const TD_TOWERS = {
       [70, 0],
       [110, TD_MASTER_EN],
     ],
-    dmg: [8, 12, 18, 26, 20],
+    dmg: [9, 14, 21, 30, 23],
     rng: [110, 115, 120, 127, 127],
     rate: [0.5, 0.46, 0.42, 0.38, 0.38],
     pierce: [0, 0, 0, 1, 0],
@@ -42,7 +42,7 @@ const TD_TOWERS = {
       [100, 0],
       [150, TD_MASTER_EN],
     ],
-    dmg: [16, 24, 35, 50, 68],
+    dmg: [21, 31, 45, 65, 88],
     rng: [115, 120, 125, 132, 132],
     rate: [1.5, 1.4, 1.3, 1.2, 1.2],
     chain: [3, 3, 3, 4, 2],
@@ -51,10 +51,10 @@ const TD_TOWERS = {
     way: ["Długi piorun", "Ciężki piorun"], // nazwy dwóch dróg 4. poziomu
     wayI: ["⚡", "💥"],
   },
-  // Wiatraczek – kręci się i spowalnia wszystkie stwory w zasięgu (nie rani)
+  // Wiatraczek – kręci się, spowalnia wszystkie stwory w zasięgu i lekko je rani
   wia: {
     n: "Wiatraczek",
-    d: "Kręci się i wieje pod wiatr – wszystkie stwory w zasięgu idą wolniej. Pomaga innym wieżom, a sam rani dopiero od 3. poziomu.",
+    d: "Kręci się i wieje pod wiatr – wszystkie stwory w zasięgu idą wolniej. Płatki lekko ranią, od 3. poziomu mocniej.",
     lvMax: 4,
     cost: 65,
     up: [
@@ -66,6 +66,7 @@ const TD_TOWERS = {
     rng: [108, 114, 120, 130, 130],
     rate: [0.25, 0.25, 0.25, 0.25, 0.25],
     slow: [0.7, 0.65, 0.6, 0.55, 0.42],
+    pla: [3, 5, 5, 5, 5], // płatki: obrażenia na sekundę wszystkim w zasięgu; od 3. poziomu więcej („Ostre płatki”, 24g)
     weak: [0, 0, 0, 0.15, 0],
     lv4: "stwory w zasięgu dostają +15% obrażeń",
     lv4b: "wieje najmocniej: stwory idą ponad 2 razy wolniej",
@@ -95,10 +96,10 @@ const TD_TOWERS = {
     wayI: ["⚔", "◎"],
     reach: [0, 0, 0, 0, 0.15],
   },
-  // Podmuch – silny wiatr cofa zwykłe stwory po trasie; ciężkie (3+ życia, bossy) tylko spowalnia
+  // Podmuch – silny wiatr rani całą grupę wokół celu, a cel cofa po trasie; ciężkie (3+ życia, bossy) tylko spowalnia
   pod: {
     n: "Podmuch",
-    d: "Silny podmuch cofa stwora najbliżej bazy kawałek do tyłu. Ciężkich stworów nie przesunie – tylko je spowalnia.",
+    d: "Silny podmuch mocno rani całą grupę, a stwora najbliżej bazy cofa kawałek do tyłu. Ciężkich stworów nie przesunie – tylko je spowalnia.",
     lvMax: 4,
     cost: 75,
     up: [
@@ -106,7 +107,8 @@ const TD_TOWERS = {
       [85, 0],
       [130, TD_MASTER_EN],
     ],
-    dmg: [8, 12, 17, 24, 24],
+    dmg: [16, 24, 34, 48, 48],
+    area: [42, 42, 42, 42, 42], // rani wszystkich tak blisko celu (26.12.2026: Podmuch jest wieżą bijącą); cofa tylko cel
     rng: [108, 113, 119, 125, 125],
     rate: [2, 1.85, 1.7, 1.55, 1.55],
     kb: [60, 70, 80, 90, 90],
@@ -128,10 +130,10 @@ const TD_TOWERS = {
       [90, 0],
       [140, TD_MASTER_EN],
     ],
-    dmg: [6, 9, 13, 18, 22],
+    dmg: [9, 14, 20, 27, 33],
     rng: [112, 117, 122, 129, 129],
     rate: [1.3, 1.2, 1.1, 1, 1],
-    ogp: [8, 12, 17, 23, 42], // obrażenia od ognia na sekundę
+    ogp: [12, 18, 26, 35, 63], // obrażenia od ognia na sekundę
     ogs: [3, 3, 3.5, 4, 6], // ile s płonie
     skok: [0, 0, 0, 2, 0], // na ile stworów obok przeskakują iskry
     lv4: "iskry podpalają też 2 stwory obok",
@@ -243,6 +245,7 @@ function tdSkyFire(w) {
     const list = master ? TD.enemies.filter((o) => o.hp > 0 && Math.hypot(o.x - target.x, o.y - target.y) < TD_POD_NEAR) : [target],
       kb = tdStat(w, "kb"),
       pr = tdMoc(w, "przel"); // „Przelot” (24g)
+    for (const o of tdNear(target.x, target.y, tdStat(w, "area"))) if (!list.includes(o)) tdHit(o, dmg, false, false, w); // grupa wokół celu
     for (const e of list) {
       tdHit(e, dmg, false, false, w);
       if (e.hp <= 0) continue;
@@ -254,7 +257,7 @@ function tdSkyFire(w) {
       else tdKnock(e, kb, w);
       if (pr && e.d < d0) for (const o of TD.enemies) if (o !== e && o.hp > 0 && o.route === e.route && o.d >= e.d && o.d < d0) tdWtor(o, pr * dmg, w);
     }
-    TD.rings.push({ k: "gej", x: target.x, y: target.y, r: master ? TD_POD_NEAR : 18, t: 0, max: 0.6 });
+    TD.rings.push({ k: "gej", x: target.x, y: target.y, r: tdStat(w, "area"), t: 0, max: 0.6 });
     tdFx(target.x, target.y, "#E6F9FF", 8, true);
     tdSfx("pod");
   }
@@ -273,6 +276,7 @@ function tdSkyChips(k, lv, sen, rk) {
   if (k === "wia") {
     add("rng", "◎", tdRngTxt(v("rng")));
     add("slow", "🐌", "−" + pc(v("slow")) + "%");
+    add("pla", "⚔", tdPlatki(k, lv, rk) + "/s");
     add("last", "⌛", "+" + tdNum(tdWiaLast()) + " s");
     if (v("weak")) add("weak", "💢", "+" + Math.round(100 * v("weak")) + "%");
   } else if (k === "alt") {
@@ -286,7 +290,7 @@ function tdSkyChips(k, lv, sen, rk) {
     add("rng", "◎", tdRngTxt(v("rng")));
     if (v("ogp")) (add("ogp", "🔥", v("ogp") + "/s"), add("ogs", "⌛", tdNum(v("ogs")) + " s"));
     if (v("naj")) (add("naj", "☀", "×" + tdNum(v("naj"))), add("grz", "⌛", tdNum(v("grz")) + " s"));
-    if (v("pry")) add("pry", "✳", "+" + v("pry"));
+    if (v("pry")) add("pry", "✳", v("pry") + " po " + tdPct(v("prk")));
     if (v("zap")) add("zap", "🏮", v("zap"));
     if (v("rob") > 1) add("rob", "✚", "po " + v("rob"));
     if (v("cie")) (add("cie", "🥚", v("cie")), add("smd", "🐉", (v("smn") > 1 ? v("smn") + "×" : "") + v("smd")));

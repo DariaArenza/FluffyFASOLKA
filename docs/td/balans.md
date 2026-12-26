@@ -1,6 +1,6 @@
 # Little Bean Defense – balans
 
-Stan na lbd-0.9.123 (liczby z 0.9.122, później zmieniły się tylko opisy). **Opis stanu, nie historia:** nowy pomiar wpisz w miejsce starego.
+Stan na lbd-0.9.131. **Opis stanu, nie historia:** nowy pomiar wpisz w miejsce starego.
 
 ## Cel trudności
 Przeciętny gracz zwykle wygrywa 20 fal mieszaną obroną, początkujący nie zawsze. Jedna obrona nie może być jedyną dobrą. Gra ma stawiać opór: gdy przeciętny gracz przechodzi mapę bez straty życia, jest nudno (uwaga: „ładna gra, ale nudna, szybko się nudzi”).
@@ -8,10 +8,10 @@ Przeciętny gracz zwykle wygrywa 20 fal mieszaną obroną, początkujący nie za
 ## Liczby map
 | Mapa | `hpMul` | `hpq` | Monety | Droga (px) |
 |---|---|---|---|---|
-| Wietrzna łąka | 3,1 | 0,045 | 170 | 2938 |
-| Ogród dmuchawców | 2,3 | 0,035 | 310 | góra 1657, dół 1811 |
-| Burzowa przełęcz | 3,3 | 0,045 | 170 | 2394 |
-| Wełniana Dolina | 2,6 | 0,045 | 170 | 2450 |
+| Wietrzna łąka | 3,47 | 0,045 | 170 | 2938 |
+| Ogród dmuchawców | 2,58 | 0,035 | 310 | góra 1657, dół 1811 |
+| Burzowa przełęcz | 3,7 | 0,045 | 170 | 2394 |
+| Wełniana Dolina | 2,91 | 0,045 | 170 | 2450 |
 
 - **Wieże dochodzące po kolei** (pierwsza gra, lbd-0.9.115) nie zmieniają trudności łąki. Początkujący: mieszana z nowych 90 → 90% (20 gier), mieszana z dawnych 60 → 55% (40 gier, w granicach przypadku). Opcja `odk:1` w `lbd_symulacja.js`.
 - Do lbd-0.9.114 bot nie rozwiewał gęstej chmury (stawiał wieżę na zasłoniętym kręgu za darmo, a chmura dalej spowalniała stwory), więc starsze pomiary Wietrznej łąki i Wełnianej Doliny mogą być trochę zawyżone.
@@ -45,7 +45,7 @@ Burzowa przełęcz (bez nowego zjawiska): przeciętny, mieszana 60%. Do setnej f
 
 Różnice mieszczą się w przypadku: wiatr niczego nie psuje, ale też wyraźnie nie pomaga. Gdy testerzy uznają go za za słaby, podnieść `WI.dal`.
 
-## Zasięg łączenia 195 → 350 i sąsiad 85 → 145 (25.12.2026, przeciętny gracz, z łączeniem, 20 gier)
+## Zasięg łączenia 195 → 350 (od 0.9.131 zasada „przez jedno miejsce”, `wieze.md`) i sąsiad 85 → 145 (25.12.2026, przeciętny gracz, z łączeniem, 20 gier)
 | Mapa | Kryształowa + Gromu | Mieszana | Ze wsparciem |
 |---|---|---|---|
 | Wietrzna łąka | 90 → 85% | 100 → 100% | 65 → 70% |
@@ -217,33 +217,49 @@ Późna fala 45–60 s, mapa ok. 11–16 min przy ×1. Wszystkie stwory wychodz�
 ## Niesprawdzone
 Fale 61–100 z drzewkiem „Żywioły”; Wełniana Dolina po 20. fali z drzewkiem; trudność na prawdziwych graczach.
 
-## Ile bije każda wieża (lbd-0.9.129, 25.12.2026)
-Pięć takich samych wież na co drugim kręgu (pierwsze pięć), bez ulepszeń i kart; średnia z Wietrznej łąki i Burzowej przełęczy, po jednej grze. Liczba: jaki procent zdrowia całej fali zabrały. Najwyżej 100%, więc mocnych nie rozróżnia; wynik zależy też od żywiołu fali.
+## Ile bije każda wieża (lbd-0.9.131, 26.12.2026)
+Pięć takich samych wież, bez ulepszeń za gwiazdki i kart; cztery mapy, po trzy ustawienia. Ile procent zdrowia zabrały: tłumowi (średnia z fal 11, 14 i 18; poziomy 2–3) i bossowi (fale 19–20, poziom 3). „→” to zmiana z 0.9.130 przy zdrowiu stworów większym o 12%. Narzędzie: `lbd_ile_bije.js`.
 
-| Wieża | fala 6, poziom 1 | fala 14, poziom 3 |
+| Wieża | tłum | boss |
 |---|---|---|
-| Lodziarnia | 100% | 92% |
-| Dzwonki | 88% | 82% |
-| Sterowiec | 93% | 79% |
-| Muszla | 98% | 78% |
-| Śnieżna kula | 81% | 74% |
-| Smocze jajo | 70% | 73% |
-| Magnes | 74% | 65% |
-| Deszczowa | 84% | 64% |
-| Akwarium | 72% | 62% |
-| Cewki | 86% | 62% |
-| Moździerz | 76% | 59% |
-| Kret | 79% | 59% |
-| Bańki mydlane | 90% | 55% |
-| Kryształowa | 80% | 51% |
-| Lampiony | 68% | 50% |
-| Różana | 67% | 50% |
-| Muchomor | 88% | 50% |
-| Wiatraczek | 0% | 47% |
-| Gromu | 82% | 43% |
-| Piecyk | 78% | 34% |
-| Bałwanek | 80% | 29% |
-| Soczewka | 76% | 24% |
-| Słoik z piorunem | 23% | 15% |
-| Podmuch | 26% | 14% |
+| Lodziarnia | 85% | 32% |
+| Dzwonki | 77% | 57% |
+| Muszla | 67% | 26% |
+| Śnieżna kula | 67% | 33% |
+| Sterowiec | 66% | 50% |
+| Smocze jajo | 64% | 13% |
+| Magnes | 63% | 25% |
+| Wiatraczek | 28 → 58% | 20 → 34% |
+| Deszczowa | 57% | 16% |
+| Moździerz | 53% | 17% |
+| Akwarium | 52% | 18% |
+| Bańki mydlane | 51% | 17% |
+| Kret | 50% | 17% |
+| Podmuch | 11 → 50% | 13 → 36% |
+| Lampiony | 43 → 50% | 10 → 13% |
+| Cewki | 49% | 44% |
+| Muchomor | 48% | 46% |
+| Kryształowa | 46 → 48% | 64 → 67% |
+| Gromu | 41 → 46% | 36 → 41% |
+| Różana | 41 → 44% | 26 → 30% |
+| Piecyk | 31 → 40% | 20 → 28% |
+| Bałwanek | 33 → 39% | 33 → 42% |
+| Soczewka | 26 → 36% | 86 → 83% |
+| Słoik z piorunem | 14 → 17% | 28 → 32% |
 | Altana | 0% | 0% |
+
+Role wież i co wzmocniono: `wieze.md`.
+
+### Całe gry po wzmocnieniu wież (lbd-0.9.131, z łączeniem, 20 gier; łąka / Ogród / Wełniana / Burzowa)
+| Obrona | początkujący | przeciętny |
+|---|---|---|
+| Mieszana z dawnych (`mix`) | 85 / 55 / 65 / 80% | 100 / 95 / 90 / 100% |
+| Nowe z dawnymi (`nm`) | 70 / 95 / 75 / 50% | 90 / 100 / 95 / 95% |
+| Wszystkie żywioły (`wsz`) | 100 / 85 / 60 / 60% | 100 / 100 / 90 / 95% |
+| Kryształowa + Gromu (`gk`) | 50 / 25 / 20 / 20% | 95 / 85 / 85 / 75% |
+| Tylko ogień | – | 90 / 90 / 45 / 80% |
+
+- Z jednego żywiołu, przeciętny, po 10 gier: lód 90 / 90 / 80 / 90, grom 70 / 60 / 100 / 70, ziemia 40 / 20 / 20 / 60, powietrze 10 / 0 / 0 / 0, woda 0 / 10 / 10 / 0%. Woda i powietrze dalej za słabe same.
+- Bez dodatkowych 12% zdrowia początkujący wygrywał średnio 83–90%, za łatwo.
+- Do 70. fali (przeciętny, `mix` i `wsz` razem, po 5 gier): 62% dawniej, 55% teraz, w granicach przypadku.
+- **Soczewka jest czuła na siłę bocznych promieni:** same soczewki przy bocznych po 30% i głównym +20% wygrywały 80–100%, przy bocznych po 20% i dawnym głównym 5–20%.

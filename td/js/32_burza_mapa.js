@@ -232,7 +232,7 @@ TD_LEVELS.push(
     first: [2, 5, 3, 10],
     extra: { isk: 6, par: 8, zaj: 12 },
     themes: [2, 4, 1, 3], // fala 5 porywisty wiatr, 10 iskierki (z bossem), 15 kryształowa
-    hpMul: 3.3, // 2,45 przed kartami (0.9.88), 1,7 przed mocami wież (0.9.85), 1,6 przed nowymi kręgami (0.9.78); symulacja 24.12.2026: przy 1,5 wygrywa prawie każdy, przy 1,75 same Kryształowe nigdy; 1,6 – przeciętny gracz wygrywa, początkujący zależnie od obrony
+    hpMul: 3.7, // 3,3 przed mocniejszymi wieżami (0.9.131), 2,45 przed kartami (0.9.88), 1,7 przed mocami wież (0.9.85), 1,6 przed nowymi kręgami (0.9.78); symulacja 24.12.2026: przy 1,5 wygrywa prawie każdy, przy 1,75 same Kryształowe nigdy; 1,6 – przeciętny gracz wygrywa, początkujący zależnie od obrony
     A: buTrasa(),
     gate: [914, 420],
     base: [330, 290],

@@ -14,9 +14,9 @@ const tdPct = (f) => Math.round(100 * f) + "%";
 const TD_TSHORT = {
   kry: "Szybkie strzały w stwora, który jest najbliżej bazy.",
   grom: "Piorun przeskakuje na kolejne stwory obok.",
-  wia: "Spowalnia stwory w zasięgu, rani dopiero od 3. poziomu.",
+  wia: "Spowalnia stwory w zasięgu i lekko je rani.",
   pie: "Podpala stwory jednego po drugim. Ogień omija pancerz.",
-  soc: "Świeci w najsilniejszego stwora. Im dłużej, tym mocniej.",
+  soc: "Cztery promienie, główny w najsilniejszego. Im dłużej, tym mocniej.",
   lam: "Zbiera zapas i wypuszcza wszystkie naraz. Wybuchają w grupie.",
   jaj: "Grzeje stwory obok, a z ciepłego jaja wylatuje smoczek.",
   des: "Moczy stwory. Mokre mocniej dostają od gromu i lodu.",
@@ -36,7 +36,7 @@ const TD_TSHORT = {
   mag: "Ściąga stwory w jedną gromadę i zrywa im osłony.",
   slo: "Ładuje się od strzałów wież obok. Pełny uderza raz, za to mocno.",
   cew: "Dwie cewki łączy łuk prądu, który rani każdego pod nim.",
-  pod: "Cofa stwora do tyłu, ciężkie tylko spowalnia.",
+  pod: "Rani całą grupę, a jednego stwora cofa. Ciężkie spowalnia.",
 };
 // Strony „Jak grać”: t – tytuł, rows – linijki [ikonka, tekst]; ikonka to znak albo funkcja (x, y), która ją rysuje. Liczby biorą się ze stałych z 24.
 const TD_RULES_PAGES = [
@@ -56,7 +56,7 @@ const TD_RULES_PAGES = [
       ["+", "Dotknij kręgu z plusem, wybierz wieżę i dotknij „Zbuduj”. W pierwszej grze po każdej fali dochodzą nowe wieże, po 6. masz wszystkie."],
       ["⬆", `Dotknij wieży, a na jej karcie „Ulepsz”. Wieża ma 4 poziomy, a ostatni kosztuje też ${TD_MASTER_EN}◆. Każdy poziom daje nową moc, a na 4. wybierasz jedną z dwóch.`],
       [(x, y) => tdIco("coin", x, y, 1), "Sprzedaż (moneta przy wieży) oddaje 70% monet, a wieża postawiona w tej przerwie – wszystko. Budować i ulepszać możesz też w czasie fali."],
-      ["=", `Łączenie: dwie wieże na tym samym poziomie, nawet kilka kręgów od siebie, zamienisz w jedną nową za ${TD_MERGE}◆. Co z czego powstaje, zobaczysz w zakładce „Wieże”.`],
+      ["=", `Łączenie: dwie wieże na tym samym poziomie, sąsiednie albo z jednym kręgiem pomiędzy, zamienisz w jedną nową za ${TD_MERGE}◆. Co z czego powstaje, zobaczysz w zakładce „Wieże”.`],
       ["✥", "Karta wieży zasłania mapę? Przesuń ją palcem. Krótkie dotknięcie karty pokazuje pełny opis."],
       ["▲", "Na karcie widać, co wzmacnia wieżę i ile zadała obrażeń. Znaczek przy wieży: niebieski – strzela szybciej, różowy – bije mocniej."],
     ],

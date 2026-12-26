@@ -103,13 +103,15 @@ function prTick(dt) {
 const prLiczba = (n) =>
   n < 1e4 ? String(Math.round(n)).replace(/(\d)(\d{3})$/, "$1\u00a0$2") : n < 1e6 ? tdNum(Math.round(n / 100) / 10) + "\u00a0tys." : tdNum(Math.round(n / 1e4) / 100) + "\u00a0mln";
 const prSuma = (p) => TD.towers.reduce((s, w) => s + (w[p] || 0), 0);
+// Czy pokazać pomoc zamiast obrażeń: wieża nie bije albo to Wiatraczek, który rani lekko, a głównie pomaga
+const prPom = (w, o, p) => p >= 1 && (!(o >= 1) || (w.k === "wia" && p > o));
 // Po fali: liczba pod każdą wieżą (tdDynamic, 26c); zielona z plusem – ile pomogła
 function prMapa() {
   for (const w of TD.towers) prZnaki(w);
   if (TD.mode !== "build" || !(TD.obrT > 0) || TD.menu || TD.merge) return;
   ctx.globalAlpha = Math.min(1, TD.obrT);
   for (const w of TD.towers) {
-    const pom = !(w.obrF >= 1) && w.pomF >= 1;
+    const pom = prPom(w, w.obrF, w.pomF);
     if (!pom && !(w.obrF >= 1)) continue;
     const s = pom ? "+" + prLiczba(w.pomF) : prLiczba(w.obrF);
     ctx.font = TDF(900, 11);
@@ -213,7 +215,7 @@ function prOknoDraw() {
     const by = y + 68 + rh * i,
       bx = x + 158,
       bw = w - 296,
-      pom = !(t[po] >= 1) && t[pp] >= 1,
+      pom = prPom(t, t[po], t[pp]),
       v = pom ? t[pp] : t[po] || 0;
     tdDataText(`${TD_TOWERS[t.k].n}, poz. ${Math.min(3, t.lv) + 1 + (t.rk || 0)}`, x + 18, by + 11, TDF(800, 11.5), TDUI.text, "left", 134);
     ctx.fillStyle = "#E6DEF4";

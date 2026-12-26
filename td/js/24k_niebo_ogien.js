@@ -9,7 +9,7 @@
 Object.assign(TD_TOWERS, {
   soc: {
     n: "Słoneczna soczewka",
-    d: "Świeci ciągłym promieniem w najsilniejszego stwora w zasięgu. Im dłużej świeci w tego samego, tym mocniej bije, a w pełni rozgrzany promień go podpala. Najlepsza na bossów.",
+    d: "Świeci czterema promieniami: najmocniejszym w najsilniejszego stwora w zasięgu, a trzema słabszymi w inne. Im dłużej świeci w tego samego, tym mocniej bije, a w pełni rozgrzany główny promień go podpala. Najlepsza na bossów.",
     lvMax: 4,
     cost: 90,
     up: [
@@ -25,9 +25,10 @@ Object.assign(TD_TOWERS, {
     ogp: [5, 8, 11, 15, 15],
     ogs: [2, 2, 2, 2.5, 2.5],
     pam: [0, 0, 0, 1, 0], // ciepło przechodzi na następnego stwora
-    pry: [0, 0, 0, 0, 2], // promienie boczne
+    pry: [3, 3, 3, 3, 3], // promienie boczne: razem cztery, bo to słońce (użytkowniczka, 26.12.2026)
+    prk: [0.2, 0.2, 0.2, 0.2, 0.4], // część obrażeń w bocznym promieniu; przy 0,3 i mocniejszym głównym sama soczewka wygrywała 80–100% gier
     lv4: "rozgrzany promień nie stygnie przy zmianie stwora",
-    lv4b: "dwa boczne promienie świecą w inne stwory za połowę obrażeń",
+    lv4b: "boczne promienie biją dwa razy mocniej",
     way: ["Pamięć ciepła", "Pryzmat"],
     wayI: ["☀", "✳"],
   },
@@ -41,13 +42,13 @@ Object.assign(TD_TOWERS, {
       [100, 0],
       [150, TD_MASTER_EN],
     ],
-    dmg: [9, 13, 19, 22, 30],
+    dmg: [12, 17, 25, 29, 39],
     rng: [122, 127, 132, 139, 139],
     rate: [1.7, 1.6, 1.5, 1.4, 1.4],
     area: [30, 32, 34, 38, 38],
     zap: [4, 5, 6, 12, 7], // największy zapas
     rob: [1, 1, 1, 2, 1], // ile lampionów zapala naraz
-    ogp: [3, 5, 7, 9, 24],
+    ogp: [4, 7, 9, 12, 31],
     ogs: [2, 2, 2, 2, 4],
     lv4: "zapala po dwa lampiony i trzyma ich w zapasie 12",
     lv4b: "wybuch mocno i długo podpala całą grupę",
@@ -102,8 +103,7 @@ Object.assign(TD_MOCE, {
   },
 });
 const TD_OGN = ["pie", "soc", "lam", "jaj"]; // wieże ognia
-const PRY_K = 0.5, // boczny promień soczewki: część obrażeń
-  LAM_SP = 105, // szybkość lampionu
+const LAM_SP = 105, // szybkość lampionu
   LAM_S = 7, // po tylu s lampion bez celu gaśnie
   SMOK_SP = 250,
   SMOK_R = 30; // jak szeroko rani smoczek
@@ -137,7 +137,7 @@ const OGN_FIRE = {
       d = tdStat(w, "dmg") * socMnoz(w);
     w.prom = [e, ...list.filter((o) => o !== e).slice(0, tdStat(w, "pry"))];
     w.prom.forEach((o, i) => {
-      tdHit(o, d * (i ? PRY_K : 1), omija, true, w);
+      tdHit(o, d * (i ? tdStat(w, "prk") : 1), omija, true, w);
       if (pelny && !i) piePal(o, w, tdStat(w, "ogp"), pieCzas(w));
     });
     tdSfx("soc");
@@ -266,7 +266,7 @@ function smokTick(dt) {
 const OGN_TXT = {
   soc: (v) =>
     `Obrażenia ${v("dmg")} co ${tdNum(v("rate"))} s, po ${tdNum(v("grz"))} s świecenia w tego samego stwora ${tdNum(v("naj"))} razy więcej i ogień ${v("ogp")} na sekundę` +
-    (v("pry") ? ` · ${v("pry")} boczne promienie za ${tdPct(PRY_K)} obrażeń` : "") +
+    ` · ${v("pry")} boczne promienie za ${tdPct(v("prk"))} obrażeń` +
     ` · zasięg ${v("rng")}`,
   lam: (v) =>
     `Lampion co ${tdNum(v("rate"))} s${v("rob") > 1 ? " (po dwa)" : ""}, zapas do ${v("zap")} · wybuch ${v("dmg")} obrażeń w kręgu ${v("area")} i ogień ${v("ogp")} na sekundę przez ${tdNum(v("ogs"))} s · zasięg ${v("rng")}`,

@@ -155,7 +155,7 @@ function tdTowerRows(k) {
     out.push(
       row("Po rozgrzaniu", (i) => "×" + tdNum(t.naj[i])),
       row("Rozgrzewa się", (i) => tdNum(t.grz[i]) + " s"),
-      row("Boczne promienie", (i) => t.pry[i] || "–"),
+      row("Boczne promienie", (i) => t.pry[i] + " po " + tdPct(t.prk[i])),
     );
   if (t.zap)
     out.push(
@@ -195,6 +195,7 @@ function tdTowerRows(k) {
   }
   if (k === "pod")
     out.push(
+      row("Krąg rażenia", (i) => t.area[i]),
       row("Cofa o", (i) => t.kb[i]),
       row("Spowalnia ciężkie", (i) => (t.heavy[i] ? "bossa " : "") + pc(t.hslow[i])),
       row("Cofa ciężkie o", (i) => (t.heavy[i] ? t.kb[i] * t.heavy[i] : "–")),
@@ -203,6 +204,7 @@ function tdTowerRows(k) {
   if (k === "wia")
     out.push(
       row("Spowalnia", (i) => pc(t.slow[i])),
+      row("Rani na sekundę", (i) => tdPlatki(k, i)),
       row("Działa jeszcze po wyjściu", () => tdNum(tdWiaLast()) + " s"),
       row("Obrażenia innych wież", (i) => (t.weak[i] ? "+" + Math.round(100 * t.weak[i]) + "%" : "–")),
     );
@@ -419,6 +421,7 @@ const TD_TILE = {
   Obrażenia: ["⚔", "obrażenia", "#FFE3EA"],
   "Strzał co": ["⏱", "strzał co", "#DDF3F6"],
   "Obrażenia na sekundę": ["💥", "obrażeń na s", "#FFE3EA"],
+  "Rani na sekundę": ["⚔", "obrażeń na s", "#FFE3EA"],
   "Celów naraz": ["➶", "celów naraz", "#E4E6FA"],
   "Przebija pancerz": ["🛡", "przebija pancerz", "#E4E6FA"],
   "Ogień na sekundę": ["🔥", "ogień na s", "#FFE9DC"],

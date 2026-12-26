@@ -61,6 +61,7 @@ const TD_CHIP = {
   rng: ["zasięg", "#E3F5E1"],
   multi: ["cele naraz", "#E4E6FA"],
   slow: ["szybkość", "#DDF3F6"],
+  pla: ["obrażenia", "#FFE3EA"],
   last: ["po wyjściu", "#E4E6FA"],
   weak: ["obrażenia wież", "#FFE3EA"],
   haste: ["przerwa wież", "#DDF3F6"],
@@ -229,7 +230,8 @@ function tdInfoPanel(m, opt) {
     senH = senT ? senL.length * 12 + 10 : 0;
   const skillL = skill ? tdWrap("⭐ " + skill, cw - 12) : [],
     bodyM = () => (body.length ? body.length * 13 + body.filter((b) => b.gap).length * 4 + 4 : 0),
-    lvH = tower ? 20 : 0, // rząd z poziomem
+    rolaO = tower && !info.up && (info.kills !== undefined || TD.inf), // rola wieży (24j): obok poziomu, a gdy tam ciasno – w osobnym rzędzie
+    lvH = tower ? (rolaO ? 38 : 20) : 0, // rząd z poziomem
     zyP = tower && !info.up ? zyPasekTxt(info.k, m.kind === "tower" ? m.ref : null) : null; // „Na falę ognia: bije ×1,5” (28za)
   let bodyH = bodyM();
   const lacz = tower && !m.more && !info.up && !act && m.kind === "tower" ? tdMergeCzemu(m.ref) : null, // czemu nie da się połączyć (24e)
@@ -289,7 +291,7 @@ function tdInfoPanel(m, opt) {
     // poziom: fioletowa plakietka i kropki (złote – zdobyte), po prawej pokonane stwory
     const n = Math.min(3, info.lv) + 1 + (info.rk || 0),
       max = TD_TOWERS[info.k].lvMax + (TD.inf ? TD_RKM : 0), // po 20. fali 7 poziomów (33)
-      dk = max > 4 ? 7.5 : 10,
+      dk = max > 4 ? 7.5 : rolaO || info.up ? 10 : 7, // obok roli kropki stoją ciaśniej
       txt = info.up ? `Poziom ${n - 1} → ${n}` : `Poziom ${n} z ${max}`;
     ctx.font = TDF(800, 10);
     const lw = ctx.measureText(txt).width + 14;
@@ -300,8 +302,10 @@ function tdInfoPanel(m, opt) {
     ctx.fillText(txt, x0 + 7, y + 36);
     for (let i = 0; i < max; i++) {
       ctx.fillStyle = i < n ? "#F0B341" : "#DCD3EE";
-      circ(x0 + lw + 10 + dk * i, y + 32.5, max > 4 ? 2.8 : 3.4);
+      circ(x0 + lw + 10 + dk * i, y + 32.5, dk < 10 ? 2.8 : 3.4);
     }
+    if (rolaO) rolaPlak(info.k, x0, y + 43);
+    else if (!info.up) rolaPlak(info.k, x0 + cw - rolaPlak(info.k, 0, 0, 1), y + 25);
     if (hasKills) tdSkullTag(x0 + lw + (max > 4 ? 61 : 50), y + 25, killTxt, 1.3);
   }
   if (tower) {

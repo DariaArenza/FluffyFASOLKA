@@ -16,7 +16,7 @@ Object.assign(TD_TOWERS, {
       [85, 0],
       [135, TD_MASTER_EN],
     ],
-    dmg: [17, 25, 37, 48, 46],
+    dmg: [21, 31, 46, 60, 58],
     rng: [108, 113, 118, 125, 125],
     rate: [1.4, 1.3, 1.2, 1.4, 1.3],
     kln: [6, 7, 8, 16, 9], // ile kłębków najwyżej leży na drodze

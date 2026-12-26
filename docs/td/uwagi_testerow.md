@@ -3,7 +3,7 @@
 Tu wpisujemy uwagi testerów **na bieżąco** (prośba użytkowniczki, 25.12.2026), także z myślą o przyszłych mapach. Gdy uwaga jest załatwiona, ustalenie trafia do właściwej kartoteki, a tutaj zostaje tylko stan. **Przed nową mapą przeczytaj część „Na przyszłe mapy”.**
 
 ## Na przyszłe mapy
-- **Kręgi rozstawiaj z myślą o łączeniu wież.** Tester: na pętli nie da się połączyć wież, a gdy stawia się co drugą, nie ma już czego łączyć. Każdy krąg ma mieć co najmniej 3 inne w zasięgu łączenia (`TD_MERGE_D`), także po drugiej stronie pętli.
+- **Kręgi rozstawiaj z myślą o łączeniu wież.** Tester: na pętli nie da się połączyć wież, a gdy stawia się co drugą, nie ma już czego łączyć. Każdy krąg ma mieć co najmniej 3 inne w zasięgu łączenia (`tdMergeBlisko`; teraz tylko jeden krąg w rogu Wietrznej łąki ma 2), także po drugiej stronie pętli.
 - Gracz ma widzieć skutek tego, co robi: każda premia i każde obrażenia muszą mieć swoje miejsce na ekranie.
 - Każda mapa ma wymagać różnych wież (żywioły); jedna wieża nie może wystarczyć na wszystko.
 
@@ -17,10 +17,10 @@ Tu wpisujemy uwagi testerów **na bieżąco** (prośba użytkowniczki, 25.12.202
 | 25.12.2026 | Po fali ma być widać, ile obrażeń zadała każda wieża | zrobione, lbd-0.9.103 w main |
 | 25.12.2026 | Wiatr zagłuszał wieże; karta wieży zasłaniała mapę | zrobione, lbd-0.9.102 w main |
 | 25.12.2026 | Wybranej karty nie widać na mapie (np. lepka droga) | zrobione, lbd-0.9.129: miód na drodze, znaki przy bramie i bazie, „Z kart: …” na karcie wieży |
-| 25.12.2026 | Mało wież bijących, dużo wspierających | do decyzji użytkowniczki; pomiar w `balans.md`, „Ile bije każda wieża” |
+| 25.12.2026 | Mało wież bijących, dużo wspierających | zrobione w lbd-0.9.131: `wieze.md`, „Role wież”; pomiar w `balans.md` |
 
 ## Plan (25.12.2026)
-1. **Zrobione: zasięg łączenia 195 → 350.** Odległości kręgów zmierzone na czterech mapach: przy 195 krąg ma średnio 3–4 sąsiadów, przy 350 7–8, a najsłabiej położony co najmniej 3. Samych kręgów nie ruszamy: przestawienie psuje balans i wygląd map. Balans się nie zmienił (`balans.md`).
+1. **Zrobione: zasięg łączenia 195 → 350, potem zasada „sąsiednie albo przez jedno miejsce”** (`wieze.md`). Odległości kręgów zmierzone na czterech mapach: przy 195 krąg ma średnio 3–4 sąsiadów, przy 350 7–8, a najsłabiej położony co najmniej 3. Samych kręgów nie ruszamy: przestawienie psuje balans i wygląd map. Balans się nie zmienił (`balans.md`).
 2. **Zrobione: premie i obrażenia na widoku:** karta wieży – lista działających premii ze źródłem i liczbą (altana, karty, latarnia), obrażenia po premiach; znaczek premii przy wieży; po fali obrażenia każdej wieży i udział w całości, na karcie obrażenia z ostatniej fali i z całej gry.
 3. **Zrobione: żywioły i Kaflowy piecyk** (lbd-0.9.104 w main).
 4. **Zrobione: pozostałe wieże ognia**, menu budowy z pierścieniami, żywioł powietrza, wspólna gałąź Ulepszeń (lbd-0.9.105).
