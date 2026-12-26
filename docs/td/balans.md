@@ -241,7 +241,7 @@ Jedna wieża na 1. poziomie, fale 1–8, średnio z czterech map: ile procent zd
 - Studnia sama na wszystkich kręgach (przeciętny, 20 gier): 35 / 75 / 75 / 40 → 25 / 55 / 20 / 15%; dla porównania sama Kryształowa 60 / 5 / 20 / 25%.
 - Obrony mieszane (`m5`, `d5`, `wsz`, `nm`, `mix`, obaj gracze, 20 gier) bez wyraźnej zmiany. `nm` i `mix` oraz przeciętny gracz liczone na wariancie próbnym, minimalnie innym od gry.
 - Odrzucone: Studnia 32 co 1,2 s (dalej za mocna na starcie), Kogucik co 1,3 s (samo powietrze 76%), Akwarium 8 (sama woda 29%).
-- **Bez decyzji:** Lodziarnia jest najmocniejsza na starcie, a kosztuje tylko 70 monet.
+- Lodziarnia jest najmocniejsza na starcie, a kosztuje tylko 70 monet. **Na razie zostaje bez zmian** (użytkowniczka, 26.12.2026); najpierw odpowiedzi testerów.
 
 ## Ile bije każda wieża (lbd-0.9.131, 26.12.2026)
 Pięć takich samych wież, bez ulepszeń za gwiazdki i kart; cztery mapy, po trzy ustawienia. Ile procent zdrowia zabrały: tłumowi (średnia z fal 11, 14 i 18; poziomy 2–3) i bossowi (fale 19–20, poziom 3). „→” to zmiana z 0.9.130 przy zdrowiu stworów większym o 12%. Narzędzie: `lbd_ile_bije.js`.
