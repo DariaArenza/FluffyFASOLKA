@@ -1,6 +1,6 @@
 # Little Bean Defense – animacje, zjawiska i płynność
 
-Stan na lbd-0.9.123. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu.
+Stan na lbd-0.9.142. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu.
 
 ## Najważniejsza zasada: na mapie coś się wydarza
 Testerzy uznali Burzową przełęcz za najciekawszą („duża immersja”). Powód: jedno zjawisko obejmuje całą mapę, zmienia się w czasie, **widać je po wielu ozdobach naraz, wpływa na stwory lub wieże i je słychać**. Osobno ruszające się ozdoby tego nie dają. Dlatego **każda mapa ma własne zjawisko** (użytkowniczka: „zjawiska mi pasują, wszystko wcielmy”), a nowa nie powtarza cudzego.
@@ -41,6 +41,7 @@ Każda animacja musi je sprawdzać. Działanie gry zostaje takie samo; zamiast r
 ## Płynność
 - Granica klatki to 16 ms na komputerze pomiarowym; mapy mają ok. 7–11 ms, zjawisko dodaje 2–3 ms.
 - Nieruchome rzeczy rysuj raz do warstwy stałej (`skyTopStatic`), powtarzane i skomplikowane z pamięci (`dmSprite`). Włóczka Kota rysowana co klatkę kosztowała 6 ms.
+- **Duże przezroczyste obrazki kosztują najwięcej, gdy się je obraca lub powiększa.** Poświata 11 wież 7. poziomu zabierała tak ok. 8 ms na klatkę, teraz ok. 1 ms: wieże dzielą się na trzy grupy, a grupa ma jeden gotowy obrazek (`pozBlask`), składany 20 razy na sekundę i kładziony równo z pikselami. Osobny obrazek dla każdej wieży nadal kosztował 4 ms. Pyłki, liście i cień są tanie.
 - Rzadkie krycia grupuj (jedno `stroke` na wiele źdźbeł). Pomijanie rzeczy poza ekranem nic nie dawało.
 - **Rysunki mapy powstają przed wejściem** (26h, `przygTick`; zgoda użytkowniczki 26.12.2026): nieruchoma część mapy i chmury dookoła przy otwartej karcie mapy, a góry Burzowej przełęczy (ok. 0,6 s) po 5 ms na klatkę już w krainie. Pierwsza klatka po „Graj” trwa ok. 60 ms zamiast 260–860 ms. Po „Następna mapa” z ekranu wygranej rysunki nadal powstają od razu przy wejściu. Rysunek zostawiony w pamięci trzeba od razu skopiować na inne płótno, bo przeglądarka odkłada pracę do pierwszego użycia.
 - Płynność na prawdziwym telefonie sprawdzają testerzy.

@@ -149,14 +149,55 @@ function pozCien(w) {
   ctx.restore();
 }
 // ---------- poświata od 4. poziomu: rośnie z poziomem; na 6. i 7. miękkie promienie (woła tdDynamicRys, 26c) ----------
+// Blask i promienie to dwa duże, przezroczyste obrazki; obracane i powiększane przy każdej wieży co klatkę zabierały przy 11 wieżach 7. poziomu ok. 8 ms.
+// Dlatego wieże dzielą się na trzy grupy, które oddychają nierówno. Grupa ma jeden gotowy obrazek, składany 20 razy na sekundę (ruch między
+// odświeżeniami to mniej niż piksel), więc koszt prawie nie zależy od liczby wież.
+const POZ_PL = {}, // „poziom, grupa” → { c: płótno, id: z czego złożone }
+  POZ_HZ = 20;
 function pozPoswiata(w) {
   const rk = w.rk || 0,
-    t = CALM ? 0 : T + (w.x % 7),
+    gr = Math.abs(Math.round(w.x + w.y)) % 3,
+    t = CALM ? 0 : T + 2.3 * gr,
     k = tdTopK(),
-    r = [35, 39, 42, 46][rk];
+    r = [35, 39, 42, 46][rk],
+    R = rk > 1 ? 56 : r * 1.04, // pół boku obrazka
+    q = S * dpr * k,
+    n = Math.ceil(2 * R * q),
+    id = [q, MR_ON, CALM ? 0 : Math.floor(POZ_HZ * T + gr / 3)].join("|"), // każda grupa odświeża się w innej klatce
+    p = POZ_PL[rk + "," + gr] || (POZ_PL[rk + "," + gr] = { c: document.createElement("canvas") });
+  if (p.id !== id) {
+    p.id = id;
+    if (p.c.width !== n) p.c.width = p.c.height = n;
+    const main = ctx;
+    ctx = p.c.getContext("2d");
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, n, n);
+    ctx.setTransform(q, 0, 0, q, n / 2, n / 2);
+    try {
+      pozBlask(rk, r, t);
+    } finally {
+      ctx = main;
+    }
+  }
+  // równo z pikselami ekranu: szybciej i bez rozmycia
+  const M = ctx.getTransform(),
+    y = w.y - 26 * k,
+    b = (n / (S * dpr)) * M.a;
   ctx.save();
-  ctx.translate(w.x, w.y - 26 * k);
-  ctx.scale(k, k);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.drawImage(p.c, Math.round(M.a * w.x + M.e - b / 2), Math.round(M.d * y + M.f - b / 2), Math.round(b), Math.round(b));
+  ctx.restore();
+  if (rk === 3) {
+    ctx.save();
+    ctx.translate(w.x, w.y);
+    ctx.scale(k, k);
+    ctx.translate(-w.x, -w.y);
+    pozPylki(w.x, w.y - 26, 0, 24);
+    ctx.restore();
+  }
+}
+// Promienie i blask wokół punktu 0, 0
+function pozBlask(rk, r, t) {
   if (rk > 1) {
     // promienie z pamięci, obracają się powoli
     ctx.save();
@@ -192,15 +233,6 @@ function pozPoswiata(w) {
     ctx.fillStyle = g;
     circ(0, 0, r);
   });
-  ctx.restore();
-  if (rk === 3) {
-    ctx.save();
-    ctx.translate(w.x, w.y);
-    ctx.scale(k, k);
-    ctx.translate(-w.x, -w.y);
-    pozPylki(w.x, w.y - 26, 0, 24);
-    ctx.restore();
-  }
 }
 // Złote pyłki w świetle 7. poziomu, jak kurz w promieniu słońca (życzenie użytkowniczki 26.12.2026): płyną powoli w górę, kołyszą się i migocą.
 // x, y – środek poświaty, od–ile – które pyłki (część leci za wieżą, kilka przed nią)
