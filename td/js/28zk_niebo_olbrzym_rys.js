@@ -155,20 +155,36 @@ const golBransoleta = (x, y, kl) =>
     WZ.D(GOLZ.l, "M-5 -1.8L-2.4 -3.2L4 -3.2L5.2 -2.2L2.6 -0.6Z");
     if (kl) golKlejnot(-1.2, 0.7, 0.55);
   });
+// Podnosi głaz nad głowę, odchyla się, rzuca, a potem schyla się po następny
 SKY_TW.olb = wzWieza((lv, t, an, w) => {
   const P = GOLP,
     { D, L } = WZ,
     wl = w && w.lv === 4,
     dwie = lv >= 3 && !wl;
   const m = lv >= 3 ? (dwie ? 0.8 : 1.36) : 0.9 + 0.05 * lv,
-    jest = an > 0.3 ? 0 : 1 - an / 0.3, // po rzucie ręce są puste, potem wraca nowy głaz
+    r = ruch(w),
+    st = rStr(r),
+    gora = r.od < 0.1 ? Math.max(rE(r.zS), 0.6) : rE(r.z), // głaz nad głową
+    schyl = r.od < 0.95 ? Math.sin(Math.PI * rE((r.od - 0.22) / 0.73)) : 0, // schyla się po następny
+    jest = r.od < 0.5 ? 0 : rNowy(r, 0.5, 0.72),
     bok = dwie ? 14 : 9.4 * m + 1.6,
-    dy = -9 * an - 0.5 * Math.sin(1.4 * t);
+    rzut = r.od < 0.4 ? Math.sin(Math.PI * Math.min(1, r.od / 0.4)) : 0, // ręce lecą za głazem
+    dy = -36 * (r.od < 0.1 ? gora * (1 - r.od / 0.1) : gora) * (dwie ? 0.94 : 1) + 7 * schyl - 9 * rzut - 0.5 * Math.sin(1.4 * t),
+    dx = 7 * rzut * st - 2.4 * rE(r.z) * st,
+    pd = 3.4 * schyl; // tułów i głowa idą w dół
+  // odchylenie całego ciała: do tyłu przy zamachu, do przodu przy rzucie
+  const chyl = st * (rCios(r, -0.1, 0.16, 0.08, 0.5, 1) + 0.05 * schyl);
   golGlaz(P, "a", -7, -3.6, 6, 5);
   golGlaz(P, "c", 7, -3.6, 6, 5);
+  ctx.save();
+  ctx.translate(0, -4 + pd);
+  ctx.rotate(chyl);
+  ctx.translate(0, 4);
   golGlaz(P, "b", 0, -17, 14.4, 11, 0, { pek: "M-9 -1L-6 1.6L-7.4 5M-6 1.6L-3 2.4M8 -1L6 2L7.4 5" });
   golBark();
   // głowa: ciężka brew rzuca cień na wykutą szczelinę z oczami
+  ctx.save();
+  ctx.translate(0.8 * Math.sin(0.8 * t) * (1 - rE(r.z)) + 1.5 * rzut * st, 2.6 * schyl + 0.4 * Math.sin(1.4 * t));
   golGlaz(P, "c", -0.6, -31, 10.4, 9, 0, { gl: 1 });
   D(P.dd, "M-8.4 -33.6L6 -33.6L5.4 -27.6L-7.6 -27.6Z");
   for (const x of [-4.8, 2.6]) {
@@ -189,14 +205,21 @@ SKY_TW.olb = wzWieza((lv, t, an, w) => {
     D(GOLZ.l, "M-10.2 -39.2L4.6 -37L9 -39.4L9 -38.6L4.6 -36.1L-10.2 -38.3Z");
     golKlejnot(-2.6, -36.4, 0.95);
   }
+  ctx.restore();
   // ręce: barki, głaz przed brzuchem (czwarty poziom: dwa mniejsze albo jeden wielki), dłonie na głazie
-  for (const s of [-1, 1]) golGlaz(P, "b", 15.4 * s, -20.4 + 0.3 * dy, 4.8, 6, 0.15 * s);
-  if (jest > 0) for (const x of dwie ? [-9.4, 9.4] : [0]) bjO(x, -11.6 + dy, 0, m * jest, golRzut);
+  const wys = Math.max(0, -dy - 8) / 28; // jak wysoko są ręce
   for (const s of [-1, 1]) {
-    bjO(bok * s, -10 + dy, 0, 1, () => {
+    golGlaz(P, "b", 15.4 * s, -20.4 + 0.1 * dy, 4.8, 6, 0.15 * s);
+    // przedramię widać, gdy ręka jest w górze
+    if (wys > 0.05) golGlaz(P, "c", (15 * s + bok * s + 1.6 * s + dx) / 2 + 1.2 * s, -22 + 0.52 * (dy + 12) - 2, 4.2, 3 + 5.4 * Math.min(1, wys), 0.1 * s);
+  }
+  if (jest > 0) for (const x of dwie ? [-9.4, 9.4] : [0]) bjO(x + dx, -11.6 + dy + 6 * (1 - Math.min(1, jest)), 0.05 * rE(r.z) * Math.sin(30 * t), m * jest, golRzut);
+  for (const s of [-1, 1]) {
+    bjO(bok * s + dx, -10 + dy, 0, 1, () => {
       golGlaz(P, "c", 1.6 * s, 0, 4.6, 5.2);
       if (lv >= 1) golBransoleta(1.6 * s, -4.4, lv >= 2);
       for (const y of [-0.6, 2.2, 4.8]) golGlaz(P, "a", -2.6 * s, y, 2.5, 1.7, 0, { gl: 1 });
     });
   }
+  ctx.restore();
 }, 0);

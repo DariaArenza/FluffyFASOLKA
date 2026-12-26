@@ -24,13 +24,24 @@ function lacGwiazda(x, y, r, c) {
   ctx.fillStyle = c || LAC_G.g;
   tdStar(x, y, r);
 }
-// ---------- Śnieżna lawina: ośnieżony stok ze śnieżką, z tyłu szmaragdowa tuba Podmuchu ----------
+// ---------- Śnieżna lawina: ośnieżony stok ze śnieżką, z tyłu szmaragdowa tuba Podmuchu; śnieżka wtacza się do tuby, a ta wystrzeliwuje ją na drogę ----------
+const lawKat = (a) => -1.571 + 0.85 * Math.cos(a) + (Math.cos(a) < 0 ? 0.05 : 0.02); // kierunek tuby
+const lawWylot = (w, a) => rchPkt(w, 10 + 19 * Math.cos(lawKat(a)), -25.6 + 19 * Math.sin(lawKat(a)));
 SKY_TW.law = wzWieza(
-  (lv, t, an, w, charge) => {
+  (lv, t, an, w) => {
     const { D, E, L } = WZ,
       k = 0.9 * Math.sin(1.4 * t),
-      r = 11.4 + 0.5 * lv - 3.4 * an; // po wypuszczeniu śnieżki rośnie następna
+      m = ruch(w),
+      wt = rE(m.z), // śnieżka wtacza się do tuby
+      nw = rNowy(m, 0.5, 1.5), // po wystrzale rośnie następna
+      R0 = 11.4 + 0.5 * lv,
+      r = R0 * nw * (1 - 0.45 * wt),
+      odr = rCios(m, 1, -4.5, 0.05, 0.6, 1);
     lacPlyta("#E9F5FC", "#C2DDF0", "#8FB6D6", 15);
+    ctx.save();
+    ctx.translate(10, -25.6);
+    ctx.rotate(lawKat(m.kat) + 0.7);
+    ctx.translate(-10 + 0.77 * odr, 25.6 - 0.64 * odr);
     D("#178066", "M9 -30L22 -41C26 -37 27 -29 24 -24L11 -23Z");
     D("#35B08D", "M9 -30L22 -41C23.4 -39.6 24.4 -37.4 25 -35L10 -27Z");
     D("#8CE3C6", "M9 -30L22 -41L23.2 -39.4L9.4 -28.6Z");
@@ -41,6 +52,16 @@ SKY_TW.law = wzWieza(
     E(-0.4, 0, 2.6, 7.8, LAC_G.g);
     E(0.2, 0, 1.7, 5.8, "#0F5F4C");
     ctx.restore();
+    if (m.od < 0.55) bjO(26, -34.6, 0.87, 1, () => rchDym(0, -2, rTrwa(m, 0, 0.55), 1.5));
+    ctx.restore();
+    const kula = () => {
+      if (r < 0.4) return;
+      const x = -3.6 + 14.6 * wt,
+        y = -27 + R0 * (1 - Math.min(1, nw)) - 3.4 * Math.sin(Math.PI * wt) + 1.5 * wt;
+      lodKula(x, y, r);
+      ogL("#B9D8EC", 1.1, () => ctx.arc(x, y, 0.62 * r, 0.65 + 2.6 * wt, 2.35 + 2.6 * wt));
+    };
+    if (wt > 0.55) kula(); // już w tubie, za stokiem
     D("#8FB6D6", "M-15 -3C-9 -7 -3 -13 1 -21C4 -26 11 -27 13 -22L15 -3C8 1 -8 1 -15 -3");
     D("#D3E8F6", "M-15 -3C-9 -7 -3 -13 1 -21C3 -25 7 -26 9 -25C6 -18 6 -8 8 -0.6C0 0.6 -9 0 -15 -3");
     D("#FFFFFF", "M-14 -3.4C-8 -7 -2 -13 1.6 -21C2.6 -23 4 -24.4 6 -24.6C2 -18 -1 -9 -7 -2.6C-10 -2.4 -12 -2.8 -14 -3.4");
@@ -56,8 +77,7 @@ SKY_TW.law = wzWieza(
     choinka(12.4, 0, 1);
     if (lv >= 1) choinka(6.6, 2.4, 0.7);
     if (lv >= 2) choinka(17, 1.6, 0.62);
-    lodKula(-3.6 - 3 * charge, -27 + 2 * charge + 11.4 - r, r);
-    L("#B9D8EC", 1.1, "M-10.4 -23C-8 -18.6 -2 -17.4 2 -20.4");
+    if (wt <= 0.55) kula();
     lodKula(-18.6, -6, 3.4);
     lodKula(-22.4, -1.6, 2);
     if (lv >= 1) lodKula(-13.6, -14.4, 1.7);
@@ -365,9 +385,23 @@ SKY_TW.ltw = wzWieza(
 );
 // ---------- na mapie ----------
 // Śnieżki toczące się po drodze
-function lawRys() {
+// nad – te, które jeszcze lecą z tuby, rysowane nad wieżami
+function lawRys(nad) {
   for (const f of TD.lawy || []) {
-    const r = 11 + 1.5 * Math.min(LAW_MAX, f.n);
+    let r = 11 + 1.5 * Math.min(LAW_MAX, f.n);
+    // najpierw leci łukiem z tuby, potem toczy się po drodze
+    if (f.rt === undefined) ((f.rt = RCH_T), (f.x0 = f.x), (f.y0 = f.y));
+    const p = f.wyl && !CALM ? Math.min(1, (RCH_T - f.rt) / 0.32) : 1;
+    if (p < 1 !== !!nad) continue;
+    if (nad) {
+      const x = f.wyl[0] + (f.x - f.wyl[0]) * p,
+        y = f.wyl[1] + (f.y - f.wyl[1]) * p - 60 * p * (1 - p);
+      r *= 0.6 + 0.4 * p;
+      ogE(x, f.y + 0.75 * r, r * p, 0.36 * r * p, "rgba(40,50,110,.22)");
+      lodKula(x, y - 0.2 * r, r);
+      for (let i = 0; i < 3; i++) lodSniezka(x - (f.x - f.wyl[0]) * 0.12 * (i + 1), y + 3 * i, 3 - 0.6 * i, "#FFFFFF", 6 * p + i);
+      continue;
+    }
     ogE(f.x, f.y + 0.75 * r, r, 0.36 * r, "rgba(40,50,110,.22)");
     for (let i = 0; i < 3; i++) lodKula(f.x + (r + 2) * Math.cos(2.4 * i + f.a), f.y + 0.7 * r - (CALM ? 0 : 2 * Math.abs(Math.sin(2 * f.a + i))), 2.2);
     lodKula(f.x, f.y - 0.2 * r, r);

@@ -34,7 +34,7 @@ function wzWieza(rys, y, ob) {
     ctx.translate(x0, y0);
     ctx.scale(k, k);
     if (lv >= 3 && ob) ogKraza(y, 19, t, false, ob);
-    rys(lv, t, CALM ? 0 : Math.min(1, anim || 0), w, charge || 0);
+    rys(lv, t, CALM ? 0 : rAn(w, anim), w, charge || 0);
     if (lv >= 3 && ob) ogKraza(y, 19, t, true, ob);
     ctx.restore();
   };
@@ -56,7 +56,7 @@ function wzDol(k, lv, bok) {
 }
 // rys(lv, t, an) w barwach pal; krążące drobiazgi i skala SKY_TW_K jak u starszych wież
 function wzFilar(pal, rys, ob) {
-  return (x0, y0, lv, anim) => {
+  return (x0, y0, lv, anim, charge, w) => {
     const t = CALM ? 0 : T + (x0 % 7),
       old = SKY_TWC,
       y = -WZ_PH[lv] - 15;
@@ -65,7 +65,7 @@ function wzFilar(pal, rys, ob) {
     ctx.scale(SKY_TW_K, SKY_TW_K);
     SKY_TWC = WZ_PAL[pal];
     if (lv >= 3) ogKraza(y, 17, t, false, ob);
-    rys(lv, t, CALM ? 0 : Math.min(1, anim || 0));
+    rys(lv, t, CALM ? 0 : rAn(w, anim), w);
     if (lv >= 3) ogKraza(y, 17, t, true, ob);
     SKY_TWC = old;
     ctx.restore();
@@ -94,8 +94,10 @@ function wodBanka(x, y, r) {
 // ---------- Deszczowa: przechylona konewka, z sitka lecą krople; przy podlewaniu przechyla się mocniej ----------
 SKY_TW.des = wzFilar(
   "kobalt",
-  (lv, t, an) => {
+  (lv, t, an, w) => {
     const { R, C, E } = WZ,
+      m = ruch(w),
+      le = rCios(m, 0, 1, 0.14, 0.62), // jak mocno leje
       top = wzDol("des", lv, (x, y, s) => {
         R(x - 0.5 * s, y - 5 * s, s, 5 * s, 0.3, "#57B26A");
         for (let i = 0; i < 5; i++) C(x + 2 * s * Math.cos(i * 1.257), y - 6 * s + 2 * s * Math.sin(i * 1.257), 1.3 * s, "#FFFFFF");
@@ -105,7 +107,7 @@ SKY_TW.des = wzFilar(
     ctx.save();
     ctx.translate(-2, top - 7.5 * k);
     ctx.scale(k, k);
-    ctx.rotate(0.28 + 0.16 * an);
+    ctx.rotate(0.28 + 0.02 * Math.sin(1.3 * t) + rCios(m, -0.2, 0.36, 0.14, 0.62, 1));
     ogL("#D9A531", 1.8, () => ctx.ellipse(-6.5, 0, 4.5, 5, 0, 1.2, 5.1));
     skyEnPoly("#C9DDF5", [4, 3.5, 13, -5, 14.6, -3.2, 4, 7]);
     R(-6, -5.5, 12, 12.5, 2.4, "#DCEBFB");
@@ -125,16 +127,24 @@ SKY_TW.des = wzFilar(
       [12, 10, 0.8],
       [18, 14, 1],
     ])
-      wodKropla(x * k * 0.93, top - 7.5 * k + 2 + ((y + 9 * t) % 14), s * 0.9);
+      wodKropla(x * k * 0.93, top - 7.5 * k + 2 + ((y + 9 * t) % 14), s * 0.9 * (1 + 0.45 * le));
+    // przy podlaniu z sitka chlusta gęsta struga
+    for (let i = 0; i < 6 && le > 0.05; i++) {
+      const q = (i / 6 + 2.6 * t) % 1;
+      wodKropla((12.5 + 9 * q + 1.6 * (i % 3)) * k * 0.93, top - 6 * k + 20 * q * q, 1.15 * le);
+    }
   },
   (x, y) => wodKropla(x, y, 1.1),
 );
 // ---------- Muszla: przed falą perła jaśnieje ----------
 SKY_TW.mus = wzWieza(
-  (lv, t, an, w, charge) => {
+  (lv, t, an, w) => {
     const { R, C, E, D, L, W } = WZ,
-      { g: G } = OG;
-    const swit = Math.max(an, charge);
+      { g: G } = OG,
+      m0 = ruch(w),
+      swit = Math.max(rE(m0.z), rCios(m0, 0, 1, 0.05, 0.7)) + 0.12 + 0.12 * Math.sin(1.5 * t),
+      // muszla oddycha, przed falą się przymyka, a przy fali rozkłada szeroko
+      ot = 0.012 * Math.sin(1.5 * t) + rCios(m0, -0.2, 0.13, 0.08, 0.7, 1);
     E(0, -1.4, 13, 4.4, "#D9A56A");
     E(-0.6, -2.4, 12, 3.6, "#F6D79C");
     E(-3, -3, 6, 1.6, "#FFEBC4");
@@ -151,6 +161,10 @@ SKY_TW.mus = wzWieza(
     }
     C(9, -3.6, 1.7, "#FF8FA0");
     C(-10, -3.2, 1.3, "#7ADBD2"); // muszelki w piasku
+    ctx.save();
+    ctx.translate(0, -5);
+    ctx.scale(1 + 1.3 * ot, 1 + ot);
+    ctx.translate(0, 5);
     const m = "M0 -5C-9 -5 -17 -14 -15.5 -23C-14.5 -29 -10 -30.5 -7.5 -29C-5.5 -33 -2.5 -34.5 0 -33C2.5 -34.5 5.5 -33 7.5 -29C10 -30.5 14.5 -29 15.5 -23C17 -14 9 -5 0 -5";
     D("#E0607A", m);
     W(m, () => {
@@ -164,9 +178,10 @@ SKY_TW.mus = wzWieza(
       ])
         L("rgba(190,60,95,.55)", 1, `M0 -5Q${a * 0.9} ${b * 0.55} ${a} ${b - 3}`);
     });
+    ctx.restore();
     R(-5.4, -7.4, 10.8, 4, 1.8, "#E0607A");
     R(-5.4, -7.4, 7, 4, 1.8, "#FF9FA8");
-    if (swit > 0) C(0, -15, 5 + 4 * swit, `rgba(255,255,255,${0.55 * swit})`);
+    if (swit > 0) C(0, -15, 5 + 4.4 * swit, `rgba(255,255,255,${0.55 * Math.min(1, swit)})`);
     C(0, -14.5, 5, "#CFE6F2");
     C(-0.5, -15, 4.3, "#F4FBFF");
     C(-1.8, -16.6, 1.5, "#FFFFFF"); // perła
@@ -182,27 +197,32 @@ SKY_TW.mus = wzWieza(
   -20,
   (x, y) => (ogC(x, y, 2.4, "#CFE6F2"), ogC(x - 0.4, y - 0.4, 1.9, "#FFFFFF")),
 );
-// ---------- Akwarium: rybka pływa w kuli, na 4. poziomie są dwie ----------
+// ---------- Akwarium: rybka pływa w kuli, na 4. poziomie są dwie; przed strzałem nabiera wody i pluje nią przez rurkę ----------
+const akwRurka = (a) => [9 * Math.cos(a), -37 + 3.4 * Math.sin(a)]; // wylot rurki obróconej w stronę a
 SKY_TW.akw = wzWieza(
-  (lv, t, an) => {
+  (lv, t, an, w) => {
     const { R, C, E, D, L, W } = WZ,
-      { g: G, gD: GD } = OG;
-    const kropla = (x, y, s) => wodKropla(x, y, s),
-      ryba = (s, dx, dy) => {
-        ctx.save();
-        ctx.translate(dx + 1.2 * Math.sin(1.1 * t + dx), dy - 17 + 0.8 * Math.sin(1.7 * t + dx));
-        ctx.scale(s, s);
-        ctx.translate(0, 17);
-        D("#F0672E", "M-4.6 -17L-11 -21.6C-9.4 -18.6 -9.4 -15.6 -11 -12.6Z");
-        E(1, -17, 6.8, 4.8, "#F7812F");
-        E(0.6, -18, 5.4, 3.1, "#FFB04A");
-        D("#F0672E", "M-1 -21.4C0 -25 4 -24.6 4.6 -21Z");
-        C(4.3, -18, 1.5, "#FFFFFF");
-        C(4.7, -18, 0.85, "#3B3060");
-        D("#F0672E", "M-0.6 -16.4C-2.4 -13.6 0.4 -12.6 2 -14.8Z");
+      { g: G, gD: GD } = OG,
+      m = ruch(w),
+      st = rStr(m),
+      nab = rCios(m, 1, -0.5, 0.06, 0.5, 1), // rybka nabiera wody, a potem ją wypluwa
+      [rx, ry] = akwRurka(m.kat);
+    const ryba = (s, dx, dy) => {
+      ctx.save();
+      ctx.translate(dx + 1.2 * Math.sin(1.1 * t + dx), dy - 17 + 0.8 * Math.sin(1.7 * t + dx) - 3 * rE(m.z));
+      ctx.rotate(-0.5 * rE(m.z) * st);
+      ctx.scale(s * st * (1 + 0.1 * nab), s * (1 + 0.32 * nab));
+      ctx.translate(0, 17);
+      D("#F0672E", "M-4.6 -17L-11 -21.6C-9.4 -18.6 -9.4 -15.6 -11 -12.6Z");
+      E(1, -17, 6.8, 4.8, "#F7812F");
+      E(0.6, -18, 5.4, 3.1, "#FFB04A");
+      D("#F0672E", "M-1 -21.4C0 -25 4 -24.6 4.6 -21Z");
+      C(4.3, -18, 1.5, "#FFFFFF");
+      C(4.7, -18, 0.85, "#3B3060");
+      D("#F0672E", "M-0.6 -16.4C-2.4 -13.6 0.4 -12.6 2 -14.8Z");
 
-        ctx.restore();
-      };
+      ctx.restore();
+    };
     R(-9.5, -4, 19, 5, 2, "#C7642F");
     R(-9.5, -4, 19, 2.2, 1.1, "#F2A05C");
     R(-6.6, -7.4, 13.2, 4, 1.6, "#E58342");
@@ -229,20 +249,32 @@ SKY_TW.akw = wzWieza(
       C(-3, -28, 1, "#FFFFFF");
       C(3, -29.6, 0.8, "#FFFFFF");
     }
-    L("#3B9BE0", 3, `M2 -33.5C5 -${42 + 3 * an} 15 -${41 + 3 * an} 22 -30`);
-    L("#A8E4F8", 1.2, `M2 -34C5.4 -${41.6 + 3 * an} 14.6 -${40.6 + 3 * an} 21 -31`);
-    kropla(24.5, -24 + 3 * Math.sin(2 * t), 1.1);
-    kropla(19, -39, 0.8);
-    kropla(0, -39, 0.8);
+    // rurka obraca się do stwora; w spoczynku leci z niej łuk wody, przy zamachu woda wraca do rybki
+    const lej = m.od < 0.3 ? 0 : (1 - rE(m.z)) * rE((m.od - 0.3) / 0.25),
+      od = rCios(m, 0, -2.4, 0.05, 0.3);
+    if (lej > 0.02) {
+      const a = 14 * st * lej,
+        q = (u) => [rx + a * u, ry - 7 * u + (3 + 13 * lej) * u * u];
+      ogL("#3B9BE0", 3 * lej, () => [0, 0.25, 0.5, 0.75, 1].forEach((u) => ctx.lineTo(...q(u))));
+      ogL("#A8E4F8", 1.2 * lej, () => [0, 0.25, 0.5, 0.75, 1].forEach((u) => ctx.lineTo(...q(u))));
+      const [kx, ky] = q(1);
+      wodKropla(kx + 1.5 * st, ky + 4 + 3 * Math.sin(2 * t), 1.1 * lej);
+    }
+    const [dx, dy] = [rx * 0.12 * od, 0.12 * od * (ry + 31)];
+    ogL(GD, 3.6, () => (ctx.moveTo(0, -31.6), ctx.quadraticCurveTo(dx, -38, rx + dx, ry + dy)));
+    ogL("#FFE48A", 1.5, () => (ctx.moveTo(-0.5, -32.4), ctx.quadraticCurveTo(dx - 0.5, -38.8, rx + dx - 0.4 * st, ry + dy - 0.8)));
+    C(rx + dx, ry + dy, 2.5, G);
+    C(rx + dx, ry + dy, 1.3, "#3B9BE0");
   },
   -20,
   (x, y) => wodKropla(x, y, 1.2),
 );
 // ---------- Bańki mydlane: wiaderko z pianą i kółko do baniek ----------
 SKY_TW.ban = wzWieza(
-  (lv, t, an) => {
+  (lv, t, an, w) => {
     const { R, C, E, D, L } = WZ,
-      { g: G, gD: GD } = OG;
+      { g: G, gD: GD } = OG,
+      m = ruch(w);
     E(0, -1, 11, 3.8, "#1D7F7A");
     D("#2FB3A6", "M-10 -1.6L-8.4 -14L8.4 -14L10 -1.6C6 1.4 -6 1.4 -10 -1.6");
     D("#7FE0CF", "M-10 -1.6L-8.4 -14L-3.6 -14L-4.6 0.5C-7 0.2 -9 -0.6 -10 -1.6");
@@ -261,8 +293,17 @@ SKY_TW.ban = wzWieza(
     L("#E84C7F", 2.2, "M8.8 -29.4A5.6 5.6 0 1 1 9 -29.4");
     L("#FF9DBE", 0.8, "M4.6 -15.6L8.4 -27.8");
     if (lv >= 1) (R(-9.4, -13.4, 13, 1.8, 0.8, G), R(3.6, -13.4, 5.8, 1.8, 0.8, GD));
-    const f = (q) => 1.3 * Math.sin(1.5 * t + q);
-    wodBanka(-8.5, -29 + f(0), 7.6 * (1 - 0.6 * an));
+    const f = (q) => 1.3 * Math.sin(1.5 * t + q),
+      br = rE(m.z);
+    // w kółku rośnie bańka, drży i odrywa się w stronę stwora
+    ogC(8.9, -35, 5, "rgba(200,240,255,.35)");
+    if (br > 0.02)
+      bjO(8.9 + 5 * br * Math.cos(m.kat), -35 + 2 * br * Math.sin(m.kat), 0, 1, () => {
+        const d = 0.09 * br * Math.sin(24 * t);
+        ctx.scale(1 + d, 1 - d);
+        wodBanka(0, 0, 2 + 5 * br);
+      });
+    wodBanka(-8.5, -29 + f(0), 7.6);
     wodBanka(20, -26 + f(2), 5);
     wodBanka(-17.5, -18.5 + f(4), 3.4);
     wodBanka(1.5, -43 + f(1), 3.6);
@@ -288,7 +329,14 @@ function mokStwor(x, y, r, ph) {
   }
   ctx.globalAlpha = 1;
 }
-TD_LOT_RYS.ban = (s) => wodBanka(0, -4 + (CALM ? 0 : 1.5 * Math.sin(5 * T + s.ph)), 7);
+TD_LOT_RYS.ban = (s) => {
+  const [x, y] = rchLot(s),
+    d = CALM ? 0 : 0.07 * Math.sin(7 * T + s.ph);
+  bjO(x, y - 4 + (CALM ? 0 : 1.5 * Math.sin(5 * T + s.ph)), 0, 1, () => {
+    ctx.scale(1 + d, 1 - d);
+    wodBanka(0, 0, 8.4);
+  });
+};
 // Fala: niebieski grzbiet w poprzek drogi, z pianą; na końcu drogi blednie
 function falaRys() {
   for (const f of TD.fale || []) {
@@ -316,17 +364,27 @@ function falaRys() {
 Object.assign(SKY_RING, {
   // deszcz w zasięgu Deszczowej
   desz(g, p) {
-    ctx.globalAlpha = 0.22 * (1 - p);
+    ctx.globalAlpha = 0.24 * Math.min(1, 6 * p) * (1 - p);
     ogC(g.x, g.y, g.r, "#5FB3F0");
-    for (let i = 0; i < 22; i++) {
+    for (let i = 0; i < 26; i++) {
       const a = i * 2.4,
-        r = g.r * Math.sqrt((i + 0.5) / 22),
-        q = (p * 1.6 + i * 0.13) % 1,
+        r = g.r * Math.sqrt((i + 0.5) / 26),
+        q = 1.9 * p - 0.034 * i, // każda kropla spada raz i pluska
+        k = (q - 0.62) / 0.38,
         x = g.x + r * Math.cos(a),
         y = g.y + r * Math.sin(a);
-      ctx.globalAlpha = 0.85 * (1 - p);
-      if (CALM || q > 0.8) ogL("#BFE4FB", 1.3, () => ctx.ellipse(x, y, 4, 2, 0, 0, 6.283));
-      else wodKropla(x, y - 26 * (1 - q), 0.9);
+      if (q <= 0 || q >= 1) continue;
+      if (CALM || k > 0) {
+        const z = CALM ? 0.5 : k;
+        ctx.globalAlpha = 1 - z;
+        ogL("#E3F5FF", 1.7, () => ctx.ellipse(x, y, 2 + 6 * z, 1 + 3 * z, 0, 0, 6.283));
+        for (const s of [-1, 0, 1]) ogC(x + 6 * s * z, y - 9 * Math.sin(Math.PI * Math.min(1, z + 0.12)) * (s ? 0.7 : 1), 1.3, "#8FD3F7");
+      } else {
+        const h = 40 * (1 - q / 0.62);
+        ctx.globalAlpha = Math.min(0.95, 8 * q);
+        ogL("rgba(190,230,252,.8)", 1.4, () => (ctx.moveTo(x, y - h - 13), ctx.lineTo(x, y - h - 4)));
+        wodKropla(x, y - h, 1.25);
+      }
     }
     ctx.globalAlpha = 1;
   },

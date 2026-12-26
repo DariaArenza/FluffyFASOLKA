@@ -22,14 +22,14 @@ const bjKwiat = (x, y, s, c = "#FF9DBE") =>
     for (let i = 0; i < 5; i++) bjC(2 * Math.cos(1.257 * i), 2 * Math.sin(1.257 * i), 1.5, c);
     bjC(0, 0, 1.2, "#FFE07A");
   });
-const bjWiadro = (x, y, s, r = 0, zl = 0) =>
+const bjWiadro = (x, y, s, r = 0, zl = 0, woda = 1) =>
   bjO(x, y, r, s, () => {
     bjD("#8A4F2C", "M-5.4 -4.6L5.4 -4.6L4.2 5L-4.2 5Z");
     bjD("#D9985C", "M-5.4 -4.6L2 -4.6L1.6 5L-4.2 5Z");
     bjR(-5.4, -2.6, 10.8, 1.5, 0.4, zl ? OG.g : "#8896A8");
     bjR(-4.8, 1.8, 9.6, 1.5, 0.4, zl ? OG.g : "#8896A8");
     bjE(0, -4.6, 5.4, 1.7, "#5F3620");
-    bjE(0, -4.8, 4.5, 1.2, "#7CCBF5");
+    if (woda) bjE(0, -4.8, 4.5, 1.2, "#7CCBF5");
   });
 const bjPlyta = (a, b, c, w = 13) => {
   bjE(0, 0.8, w, 4.4, c);
@@ -42,10 +42,11 @@ const bjPlyta = (a, b, c, w = 13) => {
   bjE(-0.8, -3, w - 1.8, 3.2, a);
 };
 const bjZyg = (d, w = 1) => (bjL("#FFFFFF", 2.8 * w, d), bjL("#FFC928", 1.4 * w, d));
-// ---------- Studnia ----------
+// ---------- Studnia: wiadro zjeżdża po wodę, wraca pełne, bierze zamach i chlusta w stronę stwora ----------
 SKY_TW.stu = wzWieza(
   (lv, t, an, w) => {
-    const { R, C, E, D, L } = WZ,
+    const { R, C, E, D, L, W } = WZ,
+      m = ruch(w),
       { g: G, gD: GD, gL: GL } = OG;
     E(0, 0, 14.6, 4.8, "#6E7F96");
     D("#94A5BA", "M-13.6 -12L13.6 -12L14.4 0C8 5.6 -8 5.6 -14.4 0Z");
@@ -64,7 +65,6 @@ SKY_TW.stu = wzWieza(
     R(-11, -29, 22, 2.4, 1.1, "#8A4F2C");
     R(-11, -29, 22, 1, 0.5, "#C98648");
     for (const x of [-2.2, 0, 2.2]) R(x - 0.9, -29.6, 1.8, 3.6, 0.8, "#F1DDB0");
-    L("#F1DDB0", 1, "M2 -26.4L3 -22");
     D("#B34A22", "M0 -45L17.6 -31.4L15.4 -29.6L0 -40Z");
     D("#D9622F", "M-17.6 -31.4L0 -45L17.6 -31.4L11 -31.4L0 -34.6L-11 -31.4Z");
     D("#F58A55", "M-17.6 -31.4L0 -45L1.6 -34.4L-11 -31.4Z");
@@ -73,7 +73,24 @@ SKY_TW.stu = wzWieza(
     C(0, -45.4, 1.9, GD);
     C(-0.4, -45.8, 1.1, GL);
     const wl = w && w.lv === 4,
-      h = -0.9 * an; // przy chluśnięciu wiadro się przechyla
+      st = rStr(m),
+      // droga wiadra po strzale: 0 – wisi, 1 – w studni
+      dol = m.od > 0.24 && m.od < 0.7 ? Math.sin(Math.PI * rE((m.od - 0.24) / 0.46)) : 0,
+      zam = rCios(m, -1, 1, 0.07, 0.26), // -1 – odchylone do tyłu, 1 – chluśnięcie
+      woda = m.od > 0.02 && m.od < 0.47 ? 0 : 1,
+      kor = 5 * Math.sin(8 * t) * dol; // kołowrót się kręci
+    for (const x of [-7, 7]) L("rgba(110,60,30,.7)", 0.9, `M${x - 1.6} ${(-27.8 + 0.2 * kor).toFixed(2)}L${x + 1.6} ${(-27.8 - 0.2 * kor).toFixed(2)}`);
+    // x, s – miejsce i wielkość, r – pochylenie w spoczynku, k – strona
+    const wiad = (x, s, r, k, zl) => {
+      const q = Math.max(0, zam),
+        px = x * (1 - 0.75 * dol) + k * (9 * q - 6 * Math.max(0, -zam)),
+        py = -19.4 + 15 * dol - 4.4 * q - 1.6 * Math.max(0, -zam),
+        a = k * r * (1 - dol) * (1 - Math.max(0, -zam)) + k * (zam < 0 ? 0.75 * zam : 1.15 * q) + 0.05 * Math.sin(1.5 * t + x);
+      L("#F1DDB0", 1, `M${(0.5 * x).toFixed(2)} -26.4L${(px - 1.6 * k * (1 - dol)).toFixed(2)} ${(py - 3).toFixed(2)}`);
+      // w studni wiadro chowa się za przednim brzegiem
+      W("M-40 -70L40 -70L40 -12.6L11 -12.6C8 -8.4 -8 -8.4 -11 -12.6L-40 -12.6Z", () => bjWiadro(px, py, s, a, zl, woda));
+      if (dol > 0.75) E(px, -11.6, 4 + 9 * (dol - 0.75), 1.2 + 2 * (dol - 0.75), "rgba(230,249,255,.7)");
+    };
     if (lv >= 1) (L(G, 1.7, "M-17.4 -31.2L-11 -31.2L0 -34.4L11 -31.2L17.4 -31.2"), bjKwiat(-12.4, -1, 1), bjKwiat(-9, 2, 0.75, "#FFFFFF"));
     if (lv >= 2) {
       L(GD, 1.4, "M-14.2 -8.4C-8 -4.6 8 -4.6 14.2 -8.4");
@@ -82,9 +99,9 @@ SKY_TW.stu = wzWieza(
       R(-16.6, -27.4, 4, 5, 1.2, GD);
       R(-15.8, -26.6, 2.4, 3.4, 0.8, "#FFF6C9");
     }
-    if (lv < 3) bjWiadro(5, -19.4, 1, 0.95 - h + 0.05 * Math.sin(1.5 * t));
-    else if (wl) bjWiadro(2.4, -19.4, 1.62, 0.8 - h, 1);
-    else (bjWiadro(-5.2, -19, 0.95, -0.7 + h, 1), bjWiadro(5, -19.4, 1.02, 0.95 - h, 1));
+    if (lv < 3) wiad(5 * st, 1, 0.95, st);
+    else if (wl) wiad(2.4 * st, 1.62, 0.8, st, 1);
+    else (wiad(-5.2, 0.95, 0.7, -1, 1), wiad(5, 1.02, 0.95, 1, 1));
   },
   -24,
   (x, y) => wodKropla(x, y, 1.1),
@@ -116,19 +133,27 @@ SKY_TW.kog = wzWieza(
       C(12.6, 0.6, 2.4, "#3F9A5C");
       C(9.8, 1.8, 2, "#6CC77E");
     }
-    const lewo = w && w.aim !== undefined && w.x !== undefined && Math.cos(w.aim) < -0.05;
+    // obraca się jak na wietrze, wystrzeliwuje strzałę, na której stoi, podskakuje i ląduje na następnej
+    const m = ruch(w),
+      ns = m.od > 0.6 ? 1 : rE((m.od - 0.13) / 0.22), // nowa strzała wsuwa się od tyłu
+      sx = rCios(m, -4, 0, 0.02, 0.03) - 16 * (1 - ns),
+      hop = 7 * Math.sin(Math.PI * rTrwa(m, 0, 0.36));
     ctx.save();
-    ctx.scale(lewo ? -1 : 1, 1);
-    ctx.translate(2.4 * an, -35);
-    ctx.rotate(0.05 * Math.sin(1.7 * t));
+    ctx.scale(rStr(m), 1);
+    ctx.translate(0, -35);
+    ctx.rotate(0.05 * Math.sin(1.7 * t) + 0.3 * Math.sin(m.kat) * rE(2 * Math.abs(m.b) - 1));
     ctx.translate(0, 35);
     L("#8C5A24", 1.7, "M0 -30L0 -38");
+    ctx.save();
+    ctx.translate(sx, 0);
+    ctx.globalAlpha = ns;
     L("#8C5A24", 1.6, "M-15 -35L15 -35");
     D("#F2647F", "M21 -35L13.6 -39L15 -35L13.6 -31Z");
     D("#FFA3B4", "M21 -35L13.6 -39L15 -35Z");
     D("#C98A2E", "M-19 -39L-13 -35L-19 -31L-16 -35Z");
+    ctx.restore();
     C(0, -35, 1.8, G);
-    O(0, -40.6, 0, 1, () => {
+    O(0, -40.6 - hop, -0.02 * hop + rCios(m, -0.1, 0, 0.02, 0.03), 1, () => {
       for (const [d, c, e] of [
         ["M-5 0C-13 1 -18 -4 -17.6 -9C-14 -5.6 -10 -5 -5 -5", "#1B7F78", "#4CC5B6"],
         ["M-5 -1C-13 -3 -17 -9 -14.6 -14.6C-12 -9 -8 -6.6 -4 -6", "#C23F60", "#F2647F"],
@@ -144,6 +169,8 @@ SKY_TW.kog = wzWieza(
       C(5.6, -9.6, 0.8, "#3B3060");
     });
     if (lv >= 2) L("#FFFFFF", 1, "M-22 -44C-18 -47 -15 -43 -18 -41M20 -46C24 -48 26 -44 23 -43");
+    ctx.translate(sx, 0);
+    ctx.globalAlpha = ns;
     if (lv >= 3 && !(w && w.lv === 4)) {
       L("#8C5A24", 1.6, "M-15 -31.6L15 -31.6");
       D("#F2647F", "M21 -31.6L14 -34.8L15 -31.6L14 -28.4Z");
@@ -208,11 +235,19 @@ SKY_TW.wul = wzWieza(
   (x, y) => (bjC(x, y, 2.6, "#E2412C"), bjC(x - 0.4, y - 0.6, 1.5, "#FFC93C")),
 );
 SKY_TW.faj = wzWieza(
-  (lv, t, an) => {
-    const { R, C, D, L } = WZ,
+  (lv, t, an, w) => {
+    const { R, C, D, L, W } = WZ,
+      m = ruch(w),
+      pod = rCios(m, 0, 4, 0.05, 0.34) - 0.7 * rE(m.z), // skrzynka przysiada, a przy starcie rakiety podskakuje
+      nw = m.od > 0.85 ? 1 : rE((m.od - 0.45) / 0.4), // następna rakieta wysuwa się ze skrzynki
       O = bjO,
       { g: G, gD: GD, gL: GL } = OG;
     bjPlyta("#FFF0D0", "#F2B66A", "#B56F2E", 15);
+    ctx.save();
+    ctx.translate(0, -pod);
+    ctx.translate(0, -8);
+    ctx.rotate(0.09 * Math.sin(2 * Math.PI * rTrwa(m, 0, 0.36)) + 0.02 * rE(m.z) * Math.sin(40 * t));
+    ctx.translate(0, 8);
     const rak = (x, y, a, s, c, cl, cd) =>
       O(x, y, a, s, () => {
         L("#8A4F2C", 1.4, "M0 0L0 14");
@@ -224,37 +259,77 @@ SKY_TW.faj = wzWieza(
         D(GD, "M-5 -13.6L0 -22L5 -13.6Z");
         D(GL, "M-5 -13.6L0 -22L0.4 -13.6Z");
       });
-    rak(-7.4, -21, -0.3, 1, "#3E95E0", "#9AD0FF", "#2467A8");
-    rak(7.4, -21, 0.3, 1, "#3DB37A", "#A8EBC4", "#24784E");
-    rak(0, -22.6, 0, 1.18, "#F0683A", "#FFB489", "#B5421C");
+    const dr = 0.05 * rCios(m, 0.6, 1, 0.05, 0.5) * Math.sin(38 * t); // boczne drżą
+    rak(-7.4, -21, -0.3 + dr, 1, "#3E95E0", "#9AD0FF", "#2467A8");
+    rak(7.4, -21, 0.3 - dr, 1, "#3DB37A", "#A8EBC4", "#24784E");
+    if (m.od > 0.45)
+      W("M-30 -80L30 -80L30 -13L-30 -13Z", () => {
+        rak(0, -22.6 + 27 * (1 - nw) - 2 * rE(m.z), 0.1 * Math.cos(m.kat) * rE(m.z), 1.18, "#F0683A", "#FFB489", "#B5421C");
+      });
+    if (m.od < 0.2) (D(`rgba(255,154,61,${1 - 5 * m.od})`, "M-5 -14L0 -34L5 -14Z"), D(`rgba(255,240,168,${1 - 5 * m.od})`, "M-2.6 -14L0 -27L2.6 -14Z"));
+    rchDym(-8, -13, rTrwa(m, 0, 0.6), 1.2);
+    rchDym(8, -13, rTrwa(m, 0.04, 0.7), 1.2);
     R(-12, -14, 24, 12, 2, "#8E2B4A");
     R(-12, -14, 16, 12, 2, "#D9436B");
     R(-12, -14, 5, 12, 2, "#F98AA6");
     R(-13, -15.4, 26, 3, 1.3, G);
     R(4, -15.4, 9, 3, 1.3, GD);
     bjBlysk(0, -7.6, 0.72, "#FFE45C");
+    // lont: iskra pełga na końcu, a przed strzałem biegnie do skrzynki
+    const LO = [
+        [23, -9.4],
+        [17.6, -6.6],
+        [17, -11],
+        [12, -8],
+      ],
+      g = 3 * Math.max(rE(m.z), m.od < 0.12 ? 1 : 0),
+      i = Math.min(2, Math.floor(g)),
+      [lx, ly] = [0, 1].map((j) => LO[i][j] + (LO[i + 1][j] - LO[i][j]) * (g - i));
     bjZyg("M12 -8L17 -11L17.6 -6.6L22.4 -9");
-    C(23, -9.4, 1.6, "#FFF6C4");
+    C(lx, ly, 1.8, "#FFF6C4");
+    if (t)
+      for (let q = 0; q < 4; q++) {
+        const p = (2.6 * t + 0.25 * q) % 1,
+          a = 2.4 * q + 5 * Math.floor(2.6 * t + 0.25 * q);
+        C(lx + (2 + 6 * p) * Math.cos(a), ly + (2 + 6 * p) * Math.sin(a), 1.3 * (1 - p), q % 2 ? "#FFC928" : "#FF9A3D");
+      }
+    ctx.restore();
     bjStopien(lv, 14.6, -0.6, (x, y) => (R(x - 1.6, y - 8, 3.2, 8, 0.8, x < 0 ? "#3DB37A" : "#3E95E0"), D(GL, `M${x - 2.4} ${y - 8}L${x} ${y - 12}L${x + 2.4} ${y - 8}Z`)));
   },
   -20,
   (x, y, i) => lacGwiazda(x, y, 3, ["#F0587A", "#3E95E0", "#3DB37A"][i]),
 );
+// Lufa celuje wprost w stwora (z drugiej strony odbita); armKat – o ile obrócona od spoczynku, armWylot – skąd bije woda
+const armKat = (a) => rchOgr(Math.atan2(Math.sin(a), Math.abs(Math.cos(a))) + 0.5, -0.9, 1.75);
+const armWylot = (w, a) => {
+  const r = armKat(a) - 0.56;
+  return rchPkt(w, (Math.cos(a) < 0 ? -1 : 1) * (-3 + 31 * Math.cos(r)), -16 + 31 * Math.sin(r));
+};
 SKY_TW.arm = wzWieza(
   (lv, t, an, w) => {
-    if (w && w.aim !== undefined && w.x !== undefined && Math.cos(w.aim) < -0.05) ctx.scale(-1, 1); // lufa w stronę celu
-    ctx.translate(-2.4 * an, 0);
+    const m = ruch(w),
+      odr = rCios(m, 1.4, -7, 0.05, 0.7); // lufa cofa się i powoli wraca
+    ctx.scale(rStr(m), 1);
+    ctx.translate(0.3 * Math.min(0, odr), 0);
     const { R, C, E, D, L } = WZ,
       O = bjO,
       { g: G, gD: GD } = OG;
     bjPlyta("#E9F1F8", "#B8CADF", "#7F93AE", 16);
     // beczka z wodą, lufa, wiatraczek z tyłu
     for (let i = 0; i < 4; i++)
-      O(-15.4, -25, i * 1.571 + 0.4 + 1.6 * t, 1, () => {
+      O(-15.4, -25, i * 1.571 + 0.4 + (m.stoi ? 1.6 * t : m.obr), 1, () => {
         D(i % 2 ? "#1F9A8A" : "#4CC5B6", "M0 0C-5 -3 -5.6 -9 0 -11.6C2.6 -8 2.4 -3 0 0");
       });
     C(-15.4, -25, 2, G);
     L("#8A4F2C", 2.4, "M-14.6 -23L-10 -17");
+    ctx.save();
+    ctx.translate(-3, -16);
+    ctx.rotate((m.stoi ? 0 : armKat(m.kat)) + 0.012 * Math.sin(1.7 * t));
+    ctx.translate(3 + 0.87 * odr, 16 - 0.5 * odr);
+    const na = rCios(m, 0.09, -0.05, 0.05, 0.5, 1); // beczka pęcznieje od wody
+    ctx.translate(-4, -17);
+    ctx.scale(1 + 0.3 * na, 1 + na);
+    ctx.translate(4, 17);
     D("#24569E", "M-13 -12C-13 -20 -8 -24 -3 -24L20 -36.4L24.6 -25L4 -11C-1 -7 -12 -5 -13 -12");
     D("#3E8BE0", "M-13 -12C-13 -20 -8 -24 -3 -24L20 -36.4L22.8 -29.6L0 -14C-5 -11 -11 -9 -13 -12");
     D("#A5D4FF", "M-11.6 -15C-11 -20.6 -7 -23 -3 -23L20 -35.6L20.8 -33.6L-2 -20.4C-6 -19.4 -9 -18.4 -11.6 -15");
@@ -267,6 +342,10 @@ SKY_TW.arm = wzWieza(
       R(-1.6, -8, 3.4, 16, 1.4, GD);
       R(-1.6, -8, 3.4, 8, 1.4, G);
     });
+    // krople z wylotu; po strzale kapie mocniej
+    const kap = t ? (0.9 * t) % 1 : 0;
+    wodKropla(27 + 1.6 * kap, -28 + 9 * kap, 0.9 * (1 - kap * kap) + 0.7 * rCios(m, 0, 1, 0.05, 0.6));
+    ctx.restore();
     C(-1.6, -7, 7.6, "#8A4F2C");
     C(-2, -7.4, 6.6, "#D9985C");
     C(-2, -7.4, 4.6, "#8FA6C0");
@@ -275,7 +354,6 @@ SKY_TW.arm = wzWieza(
       L("#D9985C", 1.5, `M${-2 - 5 * Math.cos(a)} ${-7.4 - 5 * Math.sin(a)}L${-2 + 5 * Math.cos(a)} ${-7.4 + 5 * Math.sin(a)}`);
     }
     C(-2, -7.4, 1.8, G);
-    wodKropla(27.4, -28, 0.9);
     wodKropla(11.6, -4, 0.9);
     bjStopien(lv, 15.6, -0.6, (x, y) => (E(x, y, 3.4, 1.6, "#3E8BE0"), wodKropla(x, y - 4, 1.2)));
   },
@@ -283,8 +361,9 @@ SKY_TW.arm = wzWieza(
   (x, y) => wodKropla(x, y, 1.1),
 );
 SKY_TW.met = wzWieza(
-  (lv, t, an) => {
+  (lv, t, an, w) => {
     const { R, C, E, D, L } = WZ,
+      m = ruch(w),
       O = bjO,
       { gD: GD, gL: GL } = OG;
     E(0, 0.6, 18, 5.4, "#5F5148");
@@ -300,16 +379,34 @@ SKY_TW.met = wzWieza(
       C(s * 14, -18.6, 2.3, GD);
       C(s * 14 - 0.4, -19, 1.4, GL);
     }
-    const mu = 1.2 * Math.sin(1.3 * t),
-      mk = an > 0.05 ? 1 - Math.min(1, an) : 1;
-    C(0, -31 + mu, 14.6, "rgba(255,226,110,.35)");
-    O(0, -31 + mu, 0.2, 0.3 + 0.7 * mk, () => {
-      D("#3B3358", "M-10 3L-8.6 -6L-2 -10.4L6 -9L10.4 -2L8 7L0.6 10.4L-7 8.6Z");
-      D("#6A5F92", "M-10 3L-8.6 -6L-2 -10.4L6 -9L4 0L-3 6L-7 8.6Z");
-      D("#A79CCB", "M-9.4 1L-8.6 -6L-2 -10.4L1 -9.8L-3 -3Z");
-      L("#FFC928", 1.5, "M-5 -5L-1 -1L-2.6 4M-1 -1L5 -3.6M2.6 4L6 2");
-      L("#FFF6C4", 0.6, "M-5 -5L-1 -1L-2.6 4M-1 -1L5 -3.6");
-    });
+    // meteoryt przysiada, odlatuje w górę ze smugą, a nad kręgiem z okruchów zbiera się nowy
+    const mu = 1.2 * Math.sin(1.3 * t) + 4 * rE(m.z),
+      start = m.od < 0.13 ? m.od / 0.13 : 0,
+      mk = m.od < 0.13 ? 1 : rNowy(m, 0.75, 1.1),
+      wy = -120 * start * start;
+    C(0, -31 + mu, 14.6 * (m.od < 1.1 ? 0.55 + 0.45 * rE((m.od - 0.4) / 0.7) : 1), `rgba(255,226,110,${0.35 + 0.25 * rE(m.z)})`);
+    if (m.od > 0.32 && m.od < 0.95)
+      for (let i = 0; i < 7; i++) {
+        const q = 1 - rE((m.od - 0.32) / 0.55),
+          a = i * 0.9 + 3 * q;
+        bjGlaz(30 * q * Math.cos(a), -31 + mu + 22 * q * Math.sin(a), 3.4, 3, 6 * q + i);
+        C(30 * q * Math.cos(a) - 1, -32 + mu + 22 * q * Math.sin(a), 0.9, "#FFC928");
+      }
+    if (start) {
+      ctx.globalAlpha = 1 - 0.6 * start;
+      D("rgba(255,154,61,.75)", `M-9 ${-31 + wy}L0 ${-31 + wy + 14 + 62 * start}L9 ${-31 + wy}Z`);
+      D("rgba(255,226,110,.9)", `M-5.4 ${-31 + wy}L0 ${-31 + wy + 8 + 42 * start}L5.4 ${-31 + wy}Z`);
+      ctx.globalAlpha = start > 0.75 ? 4 * (1 - start) : 1;
+    }
+    if (mk > 0.02)
+      O(0, -31 + mu + wy, 0.2 + 1.5 * start, mk * (1 - 0.25 * start), () => {
+        D("#3B3358", "M-10 3L-8.6 -6L-2 -10.4L6 -9L10.4 -2L8 7L0.6 10.4L-7 8.6Z");
+        D("#6A5F92", "M-10 3L-8.6 -6L-2 -10.4L6 -9L4 0L-3 6L-7 8.6Z");
+        D("#A79CCB", "M-9.4 1L-8.6 -6L-2 -10.4L1 -9.8L-3 -3Z");
+        L("#FFC928", 1.5, "M-5 -5L-1 -1L-2.6 4M-1 -1L5 -3.6M2.6 4L6 2");
+        L("#FFF6C4", 0.6, "M-5 -5L-1 -1L-2.6 4M-1 -1L5 -3.6");
+      });
+    ctx.globalAlpha = 1;
     bjZyg("M-13 -20L-14.6 -25L-11 -25.6L-10.6 -29");
     bjZyg("M13 -20L15.4 -24.4L11.6 -26L11 -29.6");
     bjZyg("M-1 -19.6L1.6 -15L-1.4 -12.6L0.6 -7");
@@ -359,9 +456,9 @@ const CIO_RYS = {
     else (bjD("#F2647F", "M16 0L6 -5.4L8 0L6 5.4Z"), bjD("#FFA3B4", "M16 0L6 -5.4L8 0Z"));
   },
   olb(s, p) {
-    ctx.globalAlpha = Math.min(1, 4 * p);
-    bjO(0, -92 * (1 - p * p) - 12, 0, 1.5 * (s.m || 1), golRzut);
-    ctx.globalAlpha = 1;
+    // głaz leci łukiem z rąk olbrzyma i obraca się
+    const h = 34 + 0.22 * Math.hypot(s.x1 - s.x0, s.y1 - s.y0);
+    bjO(0, -4 * h * p * (1 - p) - 12 * p, 3.4 * p * (s.x1 < s.x0 ? -1 : 1), 1.4 * (s.m || 1), golRzut);
   },
   wul(s, p) {
     bjO(0, -200 * p * (1 - p), 0, 1, () => {
@@ -373,7 +470,7 @@ const CIO_RYS = {
   faj(s, p) {
     const dx = s.x1 - s.x0,
       dy = s.y1 - s.y0 - 200 * (1 - 2 * p) * 0.6;
-    bjO(0, -120 * p * (1 - p), Math.atan2(dy, dx) + 1.571, 1, () => {
+    bjO(0, -120 * p * (1 - p), Math.atan2(dy, dx) + 1.571, 1.55 - 0.35 * p, () => {
       bjD("#FF9A3D", "M-3 8Q0 24 3 8Z");
       bjD("#FFF0A8", "M-1.6 8Q0 16 1.6 8Z");
       bjR(-3.6, -7, 7.2, 15, 1, "#B5421C");
@@ -383,7 +480,10 @@ const CIO_RYS = {
     });
   },
   met(s, p) {
-    bjO(60 * (1 - p), -260 * (1 - p) - 6, 0, 1.7, () => {
+    // najpierw odlatuje znad kręgu (SKY_TW.met), dopiero potem spada
+    if (!CALM && p < 0.36) return;
+    const q = CALM ? 1 - p : 1.5625 * (1 - p);
+    bjO(70 * q, -300 * q - 6, 0, 1.7, () => {
       bjD("rgba(255,154,61,.75)", "M-9 -4L22 -80L10 2Z");
       bjD("rgba(255,226,110,.9)", "M-6 -4L20 -66L7 0Z");
       bjD("#3B3358", BJ_MET);

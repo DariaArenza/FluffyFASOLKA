@@ -175,7 +175,7 @@ SKY_TW.lam = (x0, y0, lv, anim, charge, w) => {
   ctx.save();
   ctx.translate(7, -33);
   ctx.rotate(0.07 * Math.sin(1.7 * t));
-  lamLampion(0, 11.5, 1.12 + 0.14 * anim, LAM_BARWY[0], 1);
+  lamLampion(0, 11.5, 1.12 * (1 + rCios(ruch(w), 0.12, -0.14, 0.1, 0.8, 1)), LAM_BARWY[0], 1); // rośnie przed wypuszczeniem, kurczy się i wraca
   ctx.restore();
   ctx.restore();
   if (lv >= 2) (skyPieKwiat(-7, -2.4, 1.3), skyPieKwiat(6.5, -1.6, 1.1));
@@ -207,6 +207,9 @@ SKY_TW.jaj = (x0, y0, lv, anim, charge, w) => {
     na = w && TD.towers && TD.towers.includes(w),
     c = na ? jajCieplo(w) : 0.4,
     k = [1, 1.06, 1.14, 1.18][lv],
+    m = ruch(w),
+    // wyklucie: skorupka unosi się jak czapeczka i po chwili wraca
+    ot = m.wyk > 1.5 ? 0 : rBack(m.wyk / 0.22) * (1 - rE((m.wyk - 0.95) / 0.5)),
     Y = -12;
   ctx.save();
   ctx.translate(x0, y0);
@@ -240,36 +243,50 @@ SKY_TW.jaj = (x0, y0, lv, anim, charge, w) => {
     ctx.bezierCurveTo(8, 2.4, -8, 2.4, -9, -6);
     ctx.bezierCurveTo(-9.6, -11, -7, -24, 0, -24);
   };
-  ctx.fillStyle = "#E0417A";
-  jajo();
-  ctx.fill();
-  ctx.save();
-  jajo();
-  ctx.clip();
-  ogE(-3, -13, 8.4, 13, "#F56D9B");
-  ogE(-4.4, -15, 4.6, 8.5, "#FF9DBE");
-  for (const [x, y, r] of [
-    [-4.6, -5, 1.7],
-    [5.8, -4.5, 1.6],
-    [6, -14, 1.3],
-    [-1, -1.6, 1.4],
-    [-5.6, -12.5, 1.2],
-  ])
-    ogC(x, y, r, OG.g);
-  ctx.restore();
-  // pęknięcia: im cieplej, tym dłuższe
-  const zyg = [
-      [-4.5, -20],
-      [-1.2, -16],
-      [-3.4, -12.6],
-      [1, -10],
-      [-0.4, -6],
-    ].slice(0, 2 + Math.round(3 * c)),
-    pek = () => zyg.forEach(([x, y]) => ctx.lineTo(x, y));
-  ogL("#FF7A2E", 2 + 0.8 * c, pek);
-  ogL("#FFE07A", 0.8 + 0.6 * c, pek);
-  if (c > 0.3) ogL("#FF7A2E", 1.3, () => (ctx.moveTo(-1.2, -16), ctx.lineTo(3, -18)));
-  if (c > 0.6) ogL("#FF7A2E", 1.3, () => (ctx.moveTo(1, -10), ctx.lineTo(5, -11.6), ctx.lineTo(6.4, -9)));
+  // całe jajo albo jego część: gdzie – ścieżka, w której wolno rysować
+  const skorupa = () => {
+    ctx.fillStyle = "#E0417A";
+    jajo();
+    ctx.fill();
+    ctx.save();
+    jajo();
+    ctx.clip();
+    ogE(-3, -13, 8.4, 13, "#F56D9B");
+    ogE(-4.4, -15, 4.6, 8.5, "#FF9DBE");
+    for (const [x, y, r] of [
+      [-4.6, -5, 1.7],
+      [5.8, -4.5, 1.6],
+      [6, -14, 1.3],
+      [-1, -1.6, 1.4],
+      [-5.6, -12.5, 1.2],
+    ])
+      ogC(x, y, r, OG.g);
+    ctx.restore();
+    // pęknięcia: im cieplej, tym dłuższe
+    const zyg = [
+        [-4.5, -20],
+        [-1.2, -16],
+        [-3.4, -12.6],
+        [1, -10],
+        [-0.4, -6],
+      ].slice(0, 2 + Math.round(3 * c)),
+      pek = () => zyg.forEach(([x, y]) => ctx.lineTo(x, y));
+    ogL("#FF7A2E", 2 + 0.8 * c, pek);
+    ogL("#FFE07A", 0.8 + 0.6 * c, pek);
+    if (c > 0.3) ogL("#FF7A2E", 1.3, () => (ctx.moveTo(-1.2, -16), ctx.lineTo(3, -18)));
+    if (c > 0.6) ogL("#FF7A2E", 1.3, () => (ctx.moveTo(1, -10), ctx.lineTo(5, -11.6), ctx.lineTo(6.4, -9)));
+  };
+  if (ot > 0.01) {
+    ogE(0, -11.4, 9, 3, "#8E2350");
+    ogE(0, -11.6, 7.4, 2.2, `rgba(255,236,150,${0.9 * Math.min(1, ot)})`);
+    WZ.W("M-14 6L-14 -12L-6 -9.4L-3 -12.4L0 -9.4L3 -12.4L6 -9.4L14 -12L14 6Z", skorupa);
+    ctx.save();
+    ctx.translate(-9 * ot, -13 * ot - 11);
+    ctx.rotate(-0.55 * ot);
+    ctx.translate(0, 11);
+    WZ.W("M-14 -30L-14 -12L-6 -9.4L-3 -12.4L0 -9.4L3 -12.4L6 -9.4L14 -12L14 -30Z", skorupa);
+    ctx.restore();
+  } else skorupa();
   ctx.restore();
   for (const a of [-7, 7]) (ogE(a, Y + 2.4, 5.4, 2, "#A3B63C"), ogE(a - 1, Y + 1.8, 3.6, 1.2, "#C9D85A"));
   if (lv >= 2) (skyPieKwiat(-9, Y + 1.6, 1.3), skyPieKwiat(9.4, Y + 1.4, 1.2));
@@ -292,13 +309,18 @@ SKY_TW.jaj = (x0, y0, lv, anim, charge, w) => {
 function smokRys() {
   for (const s of TD.smoki || []) {
     if (s.wait > 0) continue;
+    // przez pierwsze pół sekundy wylatuje z jaja i nabiera wysokości, potem jest już nad drogą
+    if (s.rt === undefined) ((s.rt = RCH_T), (s.dx = s.w.x - s.x), (s.dy = s.w.y - 14 * tdTopK() - s.y));
+    const wz = CALM ? 1 : rE((RCH_T - s.rt) / 0.7),
+      lx = s.x + s.dx * (1 - wz),
+      ly = s.y + s.dy * (1 - wz) - 46 * Math.sin(Math.PI * wz);
     const f = CALM ? 0.4 : Math.sin(14 * T),
-      k = tdTopK() * (s.big ? 1.7 : 1.15);
+      k = tdTopK() * (s.big ? 1.7 : 1.15) * (0.35 + 0.65 * Math.min(1, 2 * wz));
     ctx.fillStyle = "rgba(30,26,90,.2)";
-    ell(s.x, s.y + 5, 13 * k, 4 * k);
+    ell(lx, s.y + s.dy * (1 - wz) + 5, 13 * k, 4 * k);
     ctx.save();
-    ctx.translate(s.x, s.y - 17 * k + 1.5 * f);
-    ctx.scale(s.dir < 0 ? -k : k, k);
+    ctx.translate(lx, ly - 17 * k + 1.5 * f);
+    ctx.scale((wz < 0.8 ? s.dx > 0 : s.dir < 0) ? -k : k, k);
     // ogień na drogę
     ctx.save();
     ctx.translate(12, 3);

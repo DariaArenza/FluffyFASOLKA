@@ -22,19 +22,22 @@ function zieZarodnik(x, y, r) {
   ogC(x - r * 0.3, y - r * 0.3, r * 0.5, "#E3F59A");
 }
 // Kret bez kopca (wieża i wyskok na drodze)
-function zieKret() {
-  const { R, C, E, P, D, L, W } = WZ;
+// t – czas (rusza noskiem i mruga), gl – w którą stronę patrzy
+function zieKret(t = 0, gl = 0) {
+  const { R, C, E, P, D, L, W } = WZ,
+    n = 0.35 * Math.sin(11 * t) * (Math.sin(1.3 * t) > 0 ? 1 : 0),
+    g = 0.7 * gl;
   const k = "M-8 -11.6C-9.4 -24 -6 -34 0 -34C6 -34 9.4 -24 8 -11.6C4 -9.6 -4 -9.6 -8 -11.6";
   D("#36404F", k);
   W(k, () => {
     E(-2.4, -22, 8, 14, "#56657B");
     E(-4, -27, 4, 6.6, "#8194AD");
   });
-  E(0, -21.6, 5.2, 3.9, "#F3B9A0");
-  E(-0.7, -22.4, 3.8, 2.6, "#FFDCCB");
-  E(0, -24.4, 2.4, 1.8, "#E8567A");
-  C(-0.7, -25, 0.7, "#FFC0D0");
-  R(-1.4, -20.2, 2.6, 2.2, 0.5, "#FFFFFF");
+  E(g, -21.6, 5.2, 3.9, "#F3B9A0");
+  E(g - 0.7, -22.4, 3.8, 2.6, "#FFDCCB");
+  E(1.3 * g + n, -24.4 + 0.5 * n, 2.4, 1.8, "#E8567A");
+  C(1.3 * g - 0.7 + n, -25 + 0.5 * n, 0.7, "#FFC0D0");
+  R(g - 1.4, -20.2, 2.6, 2.2, 0.5, "#FFFFFF");
   for (const s of [-1, 1]) {
     E(s * 8.6, -13.4, 4, 2.9, "#D98A74");
     E(s * 8.6 - 0.4, -14, 3.2, 2, "#FFC4AE");
@@ -47,14 +50,16 @@ function zieKret() {
   C(0.6, -33.6, 3, "#6D7788");
   C(0.4, -33.8, 2.2, "#FFF6C9");
   P("rgba(255,246,190,.55)", [2, -35.6], [22, -42], [22, -28], [2, -31.8]);
-  C(-3.4, -27.4, 1, "#1F2630");
-  C(3.6, -27.4, 1, "#1F2630");
+  const ok = t && t % 3.4 < 0.13 ? 0.25 : 1; // mrugnięcie
+  E(-3.4 + g, -27.4, 1, ok, "#1F2630");
+  E(3.6 + g, -27.4, 1, ok, "#1F2630");
 }
 // ---------- Różana: donica z kolczastym krzewem ----------
 SKY_TW.roz = wzFilar(
   "miod",
-  (lv, t, an) => {
+  (lv, t, an, w) => {
     const { C, L } = WZ,
+      sk = rCios(ruch(w), -0.13, 0.2, 0.08, 0.6, 1), // krzak kuli się i rozwija z sypnięciem
       lis = (x, y, a, s) => {
         ctx.save();
         ctx.translate(x, y);
@@ -69,11 +74,11 @@ SKY_TW.roz = wzFilar(
         C(x - 0.6 * s, y - 0.7 * s, 1.1 * s, "#FFB3CB");
       },
       top = wzDol("roz", lv, (x, y, s) => zieKlebek(x, y - 3 * s, 0.75 * s)),
-      k = WZ_G[lv] * (1 + 0.08 * an);
+      k = WZ_G[lv];
     ctx.save();
     ctx.translate(0, top);
-    ctx.scale(k, k);
-    ctx.rotate(0.03 * Math.sin(1.4 * t));
+    ctx.scale(k * (1 + 0.7 * sk), k * (1 + sk));
+    ctx.rotate(0.03 * Math.sin(1.4 * t) + (sk < 0 && !CALM ? 0.25 * sk * Math.sin(26 * t) : 0));
     L("#2F7F4B", 1.7, "M0 -2Q-7 -4 -9 -9M0 -2Q7 -4 9 -10M0 -2Q-3 -4 0 -16M0 -2Q-6 -4 -5 -14M0 -2Q8 -4 6 -5");
     for (const q of [
       [-6, -5, 0.6, 1.1],
@@ -96,20 +101,33 @@ SKY_TW.roz = wzFilar(
   },
   (x, y) => zieKlebek(x, y, 0.7),
 );
-// ---------- Moździerz: gruba lufa, w wylocie bomba; przy strzale lufa się cofa ----------
+// ---------- Moździerz: gruba lufa obraca się do celu; przysiada, odskakuje i powoli wraca, a w wylocie pojawia się nowa bomba ----------
+const mozKat = (a) => 0.55 * Math.cos(a) + (Math.cos(a) < 0 ? -0.06 : 0);
+// wylot lufy na mapie
+const mozWylot = (w, a) => {
+  const lv = Math.min(3, w.lv),
+    k = WZ_G[lv],
+    r = mozKat(a);
+  return rchPktS(w, -1 + 14 * k * Math.sin(r), -6 - WZ_PH[lv] - 4.5 * k - 14 * k * Math.cos(r));
+};
 SKY_TW.moz = wzFilar(
   "limonka",
-  (lv, t, an) => {
+  (lv, t, an, w) => {
     const P = SKY_TWC,
+      m = ruch(w),
       top = wzDol("moz", lv, (x) => zieBomba(x * 0.26, 0.2, 2.3)) /* bomby między kołami */,
       k = WZ_G[lv],
       pol = (c, d) => WZ.D(c, d);
     ctx.save();
     ctx.translate(-1, top - 4.5 * k);
     ctx.scale(k, k);
-    ctx.rotate(0.55);
-    ctx.translate(0, 3 * an);
-    if (an < 0.5) zieBomba(0, -13, 4.1);
+    ctx.rotate(mozKat(m.kat) + 0.015 * Math.sin(1.6 * t) - 0.12 * m.b * rTrwa(m, 0.03, 0.6) * (1 - rTrwa(m, 0.03, 0.6)));
+    // zamach: lufa przysiada, strzał: odskakuje w dół i wraca
+    const sq = rCios(m, 0.1, -0.1, 0.05, 0.3);
+    ctx.translate(0, rCios(m, 1.6, 6, 0.05, 0.75));
+    ctx.scale(1 + sq, 1 - sq);
+    const bm = rNowy(m, 0.5, 0.8); // następna bomba wysuwa się z lufy
+    if (bm > 0) zieBomba(0, -13 + 9 * (1 - Math.min(1, bm)), 4.1);
     pol(P.s, "M-5 3L-6.6 -11L6.6 -11L5 3Q0 8 -5 3");
     pol(P.sL, "M-5 3L-6.6 -11L-3 -11L-2.3 5Z");
     pol(P.sD, "M5 3L6.6 -11L3 -11L2.3 5Z");
@@ -118,13 +136,8 @@ SKY_TW.moz = wzFilar(
       [-2, 6.2],
     ])
       (ogR(-r, y - 1.4, 2 * r, 2.8, 1.2, "#F4C74F"), ogR(r * 0.4, y - 1.4, r * 0.6, 2.8, 1.2, "#D9A531"));
-    if (an > 0.4)
-      for (const [x, y, r] of [
-        [-4, -17, 3.4],
-        [1, -20, 4.4],
-        [5, -16, 3],
-      ])
-        ogC(x, y - 5 * (1 - an), r, `rgba(255,255,255,${an})`);
+    if (m.od < 0.1) bjGwiazda(0, -17, 11 * (1 - 4 * m.od), "#FFD65C");
+    rchDym(0, -15, rTrwa(m, 0, 0.7), 1.5);
     ctx.restore();
     ogC(-0.6, top - 3.8 * k, 2.6 * k, "#D9A531");
     ogC(-1, top - 4.2 * k, 1.5 * k, "#FFE48A");
@@ -191,9 +204,10 @@ SKY_TW.muc = wzWieza(
 );
 // ---------- Kret w kopcu, z kaskiem i latarką ----------
 SKY_TW.kre = wzWieza(
-  (lv, t, an) => {
+  (lv, t, an, w) => {
     const { C, E, P, D, W } = WZ,
-      { g: G } = OG;
+      { g: G } = OG,
+      m = ruch(w);
     D("#6B4430", "M-16 1C-14 -8 -8 -13 0 -13C8 -13 14 -8 16 1C8 4 -8 4 -16 1");
     D("#96633F", "M-16 1C-14 -8 -8 -13 0 -13C3 -13 5 -12.4 5.6 -12C4 -6 5 0 6 3C-3 3.6 -11 3 -16 1");
     D("#BE8757", "M-14.4 -3C-12 -9 -7 -12.6 -1.6 -13C-6 -9.4 -8.6 -5 -9.6 -0.4Z");
@@ -218,12 +232,26 @@ SKY_TW.kre = wzWieza(
       P("#6FC3F5", [17.4, -4.6], [19, -8.4], [20.8, -4.6]);
       P("#E2F6FF", [17.4, -4.6], [19, -8.4], [18.8, -4.6]);
     }
-    // po wyskoku chowa się w kopcu, a po chwili wraca
-    const dol = 27 * Math.min(1, 1.8 * an);
+    // przed atakiem nurkuje w kopiec, pod ziemią biegnie do stworów, a potem wygląda i wraca
+    const wr = m.od < 0.62 ? 0 : m.od < 0.95 ? 0.45 * rE((m.od - 0.62) / 0.2) : 0.45 + 0.55 * rNowy(m, 0.95, 1.2),
+      nur = m.od < 0.62 ? Math.max(rE(m.zS), rE(m.od / 0.08)) : 1 - wr,
+      z = rE(m.z),
+      dol = 28.6 * Math.max(nur, z * z) - 3 * Math.sin(Math.PI * Math.min(1, 2 * m.z)) + 0.5 * Math.sin(2.2 * t),
+      gl = Math.sin(0.9 * t) + 0.5 * Math.sin(2.3 * t); // rozgląda się na boki
     W("M-40 -70L40 -70L40 -13L9.4 -13C8 -8.6 -8 -8.6 -9.4 -13L-40 -13Z", () => {
-      ctx.translate(0, dol);
-      zieKret();
+      ctx.translate(0.9 * gl, dol);
+      ctx.rotate(0.035 * gl);
+      zieKret(t, gl);
     });
+    // ziemia sypie się z kopca
+    const sy = m.z > 0.45 ? (m.z - 0.45) / 0.55 : m.od < 0.4 ? 0.5 + 1.25 * m.od : 0;
+    if (sy > 0 && sy < 1 && !m.stoi)
+      for (let i = 0; i < 9; i++) {
+        const b = -0.35 - i * 0.305,
+          v = 0.75 + 0.35 * Math.sin(5 * i),
+          q = Math.min(1, sy * 1.1);
+        ogC(34 * v * q * Math.cos(b), -13 + 74 * v * q * Math.sin(b) + 72 * q * q, 3.2 * (1 - 0.6 * q), i % 2 ? "#6B4430" : "#BE8757");
+      }
   },
   -20,
   (x, y) => (ogC(x, y, 2.5, OG.gD), ogC(x - 0.4, y - 0.5, 1.9, "#FFE48A")),
@@ -232,14 +260,18 @@ SKY_TW.kre = wzWieza(
 // ---------- na mapie ----------
 function klebRys() {
   for (const q of TD.klebki || []) {
-    if (q.lot > 0) {
-      // leci z wieży
-      const p = 1 - q.lot / 0.35;
-      zieKlebek(q.w.x + (q.x - q.w.x) * p, q.w.y - 30 + (q.y - q.w.y + 30) * p - 18 * Math.sin(Math.PI * p), 1);
-      continue;
-    }
+    if (q.lot > 0) continue; // leci z wieży (klebLot)
     ogE(q.x, q.y + 4, 6, 2.4, "rgba(30,26,90,.2)");
     zieKlebek(q.x, q.y, q.n > 1 ? 1.2 : 1);
+  }
+}
+// Kłębki w locie, nad wieżami
+function klebLot() {
+  for (const q of TD.klebki || []) {
+    if (!(q.lot > 0)) continue;
+    const p = 1 - q.lot / 0.35,
+      y0 = q.w.y - 42 * tdTopK();
+    bjO(q.w.x + (q.x - q.w.x) * p, y0 + (q.y - y0) * p - 26 * Math.sin(Math.PI * p), CALM ? 0 : 9 * p, 0.6 + 0.4 * p, () => zieKlebek(0, 0, 1));
   }
 }
 function truStwor(x, y, r, ph) {
@@ -253,7 +285,8 @@ function truStwor(x, y, r, ph) {
 TD_LOT_RYS.bom = (s) => {
   if (s.t < 0) return;
   const p = Math.min(1, s.t / MOZ_LOT);
-  ogE(0, 4, 5 + 3 * p, 2.4, "rgba(30,26,90,.22)");
+  // cień idzie po ziemi, a nie po lufie
+  if (p > 0.25) ogE(0, 4 + (s.src.y - s.y0) * (1 - p), 5 + 3 * p, 2.4, `rgba(30,26,90,${0.22 * Math.min(1, 4 * p - 1)})`);
   zieBomba(0, -95 * 4 * p * (1 - p), 6);
 };
 Object.assign(SKY_RING, {

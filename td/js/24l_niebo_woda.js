@@ -169,6 +169,8 @@ Object.assign(OGN_FIRE, {
     if (!e) return false;
     const d = Math.min(e.route.len, e.d + 30);
     (TD.fale = TD.fale || []).push({ w, route: e.route, d, kon: Math.max(0, d - tdStat(w, "dal")), x: e.x, y: e.y, a: 0, byly: new Set() });
+    const [mx, my] = rchPkt(w, 0, -13);
+    TD.rings.push({ k: "chlus", x: mx, y: my, x2: e.x, y2: e.y, t: 0, max: 0.4 });
     w.anim = 1;
     tdSfx("mus");
     return true;
@@ -184,7 +186,7 @@ Object.assign(OGN_FIRE, {
       if (!s) break;
       if (!i) w.aim = s.a;
       s.l.forEach((e, j) => (byly.add(e), tdHit(e, tdStat(w, "dmg") * (1 + Math.min(0.6, roz * j)), false, false, w)));
-      TD.rings.push({ k: "stru", x: tx, y: w.y - 34 * tdTopK(), x2: tx + zas * Math.cos(s.a), y2: ty + zas * Math.sin(s.a), t: 0, max: 0.4 });
+      TD.rings.push({ k: "stru", x: rchPkt(w, ...akwRurka(s.a))[0], y: rchPkt(w, ...akwRurka(s.a))[1], x2: tx + zas * Math.cos(s.a), y2: ty + zas * Math.sin(s.a), t: 0, max: 0.4 });
     }
     w.anim = 1;
     tdSfx("akw");
@@ -195,7 +197,8 @@ Object.assign(OGN_FIRE, {
     const wolny = (e) => (banUnosi(w, e) && !((e.pend || 0) >= e.hp) ? 0 : 1),
       list = wodKolej(TD.enemies.filter((e) => inR(e) && !(e.ban > 0))).sort((a, b) => wolny(a) - wolny(b));
     if (!list.length) return false;
-    for (const e of list.slice(0, tdStat(w, "bnk"))) tdShot({ k: "ban", x: tx + 6 * tdTopK(), y: w.y - 36 * tdTopK(), tgt: e, src: w, sp: BAN_SP, dmg: tdStat(w, "dmg"), ph: Math.random() * 6 });
+    for (const e of list.slice(0, tdStat(w, "bnk")))
+      tdShot({ k: "ban", x: tx + 6 * tdTopK(), y: w.y - 36 * tdTopK(), tgt: e, src: w, sp: BAN_SP, dmg: tdStat(w, "dmg"), ph: Math.random() * 6, wyl: rchPkt(w, 13, -32) });
     w.anim = 1;
     tdSfx("ban");
     return true;

@@ -132,7 +132,8 @@ Object.assign(OGN_FIRE, {
       if (e.jmp > 0 || e.pch > 0) continue;
       const p = tdZa(e, GAL_LOT, r * 0.7);
       if (P.some((q) => Math.hypot(q.x - p.x, q.y - p.y) < 1.5 * r)) continue;
-      P.push({ w, x: p.x, y: p.y + 4, x0: tx, y0: w.y - 34 * tdTopK(), r, lot: GAL_LOT, t: 0, max: tdStat(w, "pls"), byly: new Set(), sek: 0, c: P.length % 3 });
+      P.push({ w, x: p.x, y: p.y + 4, x0: rchPkt(w, 0, -36)[0], y0: rchPkt(w, 0, -36)[1], r, lot: GAL_LOT, t: 0, max: tdStat(w, "pls"), byly: new Set(), sek: 0, c: w.smak || 0 });
+      w.smak = ((w.smak || 0) + 1) % 3; // następna gałka na wierzchu ma inny smak
       if (!n) w.aim = Math.atan2(p.y - ty, p.x - tx);
       if (++n >= Math.min(brak, tdStat(w, "plr"))) break;
     }
@@ -151,7 +152,7 @@ Object.assign(OGN_FIRE, {
     if (!e) return false;
     w.cel = e;
     w.aim = Math.atan2(e.y - ty, e.x - tx);
-    tdShot({ k: "snk", x: tx + 12 * tdTopK(), y: w.y - 30 * tdTopK(), tgt: e, src: w, sp: SNI_SP, dmg: tdStat(w, "dmg") });
+    tdShot({ k: "snk", x: tx + 12 * tdTopK(), y: w.y - 30 * tdTopK(), tgt: e, src: w, sp: SNI_SP, dmg: tdStat(w, "dmg"), wyl: rchPkt(w, Math.cos(w.aim) < 0 ? -18 : 18, -28) });
     w.anim = 1;
     tdSfx("blw");
     return true;

@@ -191,19 +191,20 @@ const tdNear = (x, y, r) => TD.enemies.filter((o) => o.hp > 0 && Math.hypot(o.x 
 // Strzał połączonej wieży: w – wieża, e – cel, list – wszystkie stwory w zasięgu
 const TD_MIX_FIRE = {
   bur(w, e, tx, ty) {
-    tdShot({ k: "kr", big: 1, x: tx, y: ty - 10, tgt: e, src: w, sp: 340, dmg: tdStat(w, "dmg") * (TD_EN[e.t].boss ? TD_KRY_BOSS : 1), pc: true, arc: tdStat(w, "chain") });
+    tdShot({ k: "kr", big: 1, x: tx, y: ty - 10, tgt: e, src: w, wyl: rchMix(w, 0, -11), sp: 340, dmg: tdStat(w, "dmg") * (TD_EN[e.t].boss ? TD_KRY_BOSS : 1), pc: true, arc: tdStat(w, "chain") });
     tdSfx("kr");
   },
   tra(w, e, tx, ty, list) {
     if (tdMoc(w, "cis")) for (const o of list) o.cis = 0.8;
     for (const o of list) (tdSlow(o, tdStat(w, "slow"), 1.2), tdHit(o, tdStat(w, "dmg"), false, true, w));
+    TD.rings.push({ k: "wirk", x: tx, y: w.y - 26 * tdTopK(), x2: e.x, y2: e.y + 4, t: 0, max: 0.55 });
     tdSfx("wia");
   },
   lod(w, e, tx, ty) {
     const r = tdStat(w, "area");
     for (const o of tdNear(e.x, e.y, r)) tdHit(o, tdStat(w, "dmg") * (o === e ? 1 : TD_LOD_NEAR), false, false, w);
     if (e.hp > 0) tdStop(e, tdStat(w, "stop"));
-    TD.rings.push({ k: "ice", x0: tx, y0: ty - 14, x: e.x, y: e.y, r, t: 0, max: 0.55 });
+    TD.rings.push({ k: "ice", x0: tx, y0: rchMix(w, 0, -13)[1], x: e.x, y: e.y, r, t: 0, max: 0.7 });
     tdSfx("ice");
   },
   cyk(w, e, tx, ty, list) {
@@ -237,12 +238,13 @@ const TD_MIX_FIRE = {
       tdHit(o, tdStat(w, "dmg"), false, false, w);
       if (o.hp > 0) tdStop(o, tdStat(w, "stop"));
     }
-    TD.rings.push({ k: "beam", x: tx, y: w.y - 44 * tdTopK(), x2: e.x, y2: e.y, t: 0, max: 0.3, c: "grom" }, { k: "slam", x: e.x, y: e.y, r, t: 0, max: 0.5 });
+    TD.rings.push({ k: "beam", x: tx, y: rchMix(w, 0, -10)[1], x2: e.x, y2: e.y, t: 0, max: 0.3, c: "grom" }, { k: "slam", x: e.x, y: e.y, r, t: 0, max: 0.5 });
     tdSfx("slam");
   },
   mie(w, e, tx, ty) {
     for (const o of tdNear(e.x, e.y, tdStat(w, "area"))) (tdHit(o, tdStat(w, "dmg"), false, false, w), pieTraf(o, w));
-    TD.rings.push({ k: "zion", x: tx + 14 * Math.sign(e.x - tx || 1), y: w.y - 34 * tdTopK(), x2: e.x, y2: e.y, r: tdStat(w, "area"), t: 0, max: 0.45 });
+    const [px, py] = miePysk(w, w.aim);
+    TD.rings.push({ k: "zion", x: px, y: py, x2: e.x, y2: e.y, r: tdStat(w, "area"), t: 0, max: 0.5 });
     tdSfx("pie");
   },
   gej(w, e) {

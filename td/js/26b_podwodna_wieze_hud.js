@@ -12,6 +12,7 @@ function tdTower(w) {
     ctx.fillStyle = `rgba(247,170,225,${0.18 + 0.08 * Math.sin(3 * T + x)})`;
     ell(x, y, 17, 7);
   }
+  ruch(w); // zamach, obrót i powrót (28zn)
   SKY_TW[w.k](x, y, lv, w.anim, charge, w);
   // poziom: liście, korona, gwiazdki (28zl); mały obrazek wieży na 1. poziomie w menu jest bez nich
   if (lv || TW_MAPA) pozOdznaka(w);

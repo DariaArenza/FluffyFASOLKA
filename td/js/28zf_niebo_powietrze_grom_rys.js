@@ -241,7 +241,8 @@ SKY_TW.slo = wzWieza(
   (x, y) => groBlysk(x, y, 0.6),
 );
 // ---------- Cewki: na mapie jedna cewka na wieżę, w menu i na kartach dwie z łukiem ----------
-function groCewka(x, y, s, lv) {
+// ile – jak wysoko doszedł prąd 0…1, bl – błysk talerza 0…1
+function groCewka(x, y, s, lv, ile = 0, bl = 0) {
   const { R, E } = WZ,
     { g: G, gD: GD } = OG;
   ctx.save();
@@ -258,19 +259,25 @@ function groCewka(x, y, s, lv) {
     R(-w, yy, 2 * w, 2.7, 1.3, zl ? GD : "#A9521F");
     R(-w, yy, 1.35 * w, 2.7, 1.3, zl ? G : "#EE8A44");
     R(-w, yy, 0.6 * w, 1.4, 0.7, zl ? "#FFE9A8" : "#FFC596");
+    const sw = Math.max(rE(5.5 * ile - i), bl); // zwoje rozświetlają się od dołu
+    if (sw > 0.02) (R(-w - 1.4, yy - 1, 2 * w + 2.8, 4.7, 2.2, `rgba(255,214,80,${0.4 * sw})`), R(-w, yy, 2 * w, 2.7, 1.3, `rgba(255,248,205,${0.85 * sw})`));
   }
   R(-1.6, -25.6, 3.2, 5, 0.6, "#1F5C52");
   E(0, -27.6, 8, 3.9, "#8C99A8");
   E(-0.8, -28.4, 6.6, 2.9, "#D5DEE6");
   E(-2.4, -29.4, 3, 1.1, "#FFFFFF");
+  if (bl > 0.02) (E(0, -28, 8 + 6 * bl, 3.9 + 4 * bl, `rgba(255,226,110,${0.45 * bl})`), E(0, -28.2, 7.4, 3.4, `rgba(255,252,225,${0.9 * bl})`));
   ctx.restore();
 }
 SKY_TW.cew = wzWieza(
   (lv, t, an, w) => {
     if (naMapie(w)) {
-      groCewka(0, 0, 1.25, lv);
-      groBlysk(-13, -36, 0.5 + 0.25 * an);
-      groBlysk(13, -33, 0.42 + 0.25 * an);
+      const m = ruch(w),
+        bl = m.stoi ? 0 : Math.max(0, 1 - m.od / 0.35),
+        d = CALM ? 0 : 1; // w spoczynku iskra co chwilę wspina się po zwojach
+      groCewka(0, 0, 1.25, lv, Math.max(rE(m.z), d && m.z === 0 && m.od > 0.4 ? 0.3 * Math.sin(1.7 * t) : 0), bl);
+      groBlysk(-13 + 0.6 * d * Math.sin(9 * t), -36, 0.5 + 0.06 * Math.sin(5 * t) + 0.3 * bl);
+      groBlysk(13 + 0.6 * d * Math.sin(8 * t + 2), -33, 0.42 + 0.06 * Math.sin(4 * t + 1) + 0.3 * bl);
       return;
     }
     groCewka(-5, 0, 1.12, lv);
