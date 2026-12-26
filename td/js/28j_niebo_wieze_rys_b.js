@@ -122,7 +122,7 @@ function skyTwAltIn(x, y, lv, seed) {
   ctx.fillStyle = P.sD;
   for (const d of [-2.8, 2.8]) ctx.fillRect(x + d - 1, fy, 2, ch);
   // dzwonek
-  const sw = wave ? 0.35 * Math.sin(4 * t + seed) : 0;
+  const sw = wave ? 0.35 * Math.sin(4 * t + seed) : 0.2 * Math.sin(1.9 * t + seed); // w przerwie kołysze się spokojniej
   skyAltBell(x, fy, lv >= 2 ? 1.35 : 1.1, sw);
   // przednie kolumny z głowicą i bazą
   for (const d of [-cx, cx]) {
@@ -299,27 +299,45 @@ function skyTwPod(x0, y0, lv, anim, charge, w) {
   ctx.save();
   ctx.translate(x0, y0);
   ctx.scale(SKY_TW_K, SKY_TW_K);
-  skyTwPodIn(0, 0, lv, anim, charge, w && w.aim != null ? w.aim : 0, x0 * 5 + y0);
+  skyTwPodIn(0, 0, lv, anim, charge, ruch(w), x0 * 5 + y0);
   ctx.restore();
   SKY_TWC = old;
 }
-function skyTwPodIn(x, y, lv, anim, charge, aim, seed) {
+// nachylenie trąbki do stwora
+const podKat = (a) => Math.max(-0.45, Math.min(0.45, Math.sin(a) * 0.55));
+// wylot trąbki na mapie
+const podWylot = (w) => {
+  const lv = Math.min(3, w.lv),
+    s = Math.cos(w.aim) < 0 ? -1 : 1;
+  return rchPktS(w, s * SKY_POD_L[lv], -11 - SKY_POD_PH[lv] + SKY_POD_L[lv] * podKat(w.aim));
+};
+function skyTwPodIn(x, y, lv, anim, charge, m, seed) {
+  charge = m.stoi ? 0 : rE(m.z);
   const P = SKY_TWC,
+    sc = rCios(m, -0.07, 0.24, 0.07, 0.5, 1) + 0.012 * Math.sin(1.8 * (CALM ? 0 : T) + seed), // miech: wciąga powietrze, ściska się i wraca
     t = CALM ? 0 : T,
     ph = SKY_POD_PH[lv],
     rb = 6.5,
     rt = 4.5,
     base = y - 3,
     top = base - ph - 3,
-    dR = 5.4 * (1 + 0.1 * charge), // bęben nadyma się przy ładowaniu
+    dR = 5.4 * (1 + 0.16 * charge), // bęben nadyma się przy ładowaniu
     cy = top - 5,
-    dir = Math.cos(aim) < 0 ? -1 : 1,
-    tilt = Math.max(-0.35, Math.min(0.35, Math.sin(aim) * 0.5)),
-    L = SKY_POD_L[lv] - 1.5 * anim, // odrzut tuby przy strzale
-    hb = SKY_POD_B[lv],
+    dir = rStr(m),
+    tilt = podKat(m.kat),
+    L = SKY_POD_L[lv] + rCios(m, 0.8, -2.4, 0.05, 0.4), // odrzut tuby przy strzale
+    hb = SKY_POD_B[lv] * (1 + rCios(m, -0.08, 0.3, 0.06, 0.4)),
     bob = (i) => (CALM ? 0 : 0.6 * Math.sin(1.5 * t + i * 2 + seed));
   if (lv >= 2) skyPodPuff(x + 4.5, y - 4 + bob(2), 0.75); // trzeci obłoczek za filarem
+  ctx.save();
+  ctx.translate(x, y - 3.4);
+  ctx.scale(1 + 0.45 * sc, 1 - sc);
+  ctx.translate(-x, 3.4 - y);
   TW_BAZA.pod(lv, top); // miech (28zm)
+  ctx.restore();
+  // bęben z tubą jedzie w dół i w górę razem z miechem
+  ctx.save();
+  ctx.translate(0, sc * (ph + 2.6));
   if (lv >= 1) {
     const k = lv >= 2 ? 1 : 0.8;
     skyPodPuff(x - 9, y + 0.5 + bob(0), k);
@@ -344,7 +362,7 @@ function skyTwPodIn(x, y, lv, anim, charge, aim, seed) {
   ctx.save();
   ctx.translate(x, cy);
   ctx.scale(dir, 1);
-  ctx.rotate(dir * tilt);
+  ctx.rotate(tilt);
   skyPodHorn(0, 0, L, hb);
   // wiatr z wylotu po strzale
   if (anim > 0 && !CALM) {
@@ -390,6 +408,7 @@ function skyTwPodIn(x, y, lv, anim, charge, aim, seed) {
       ctx.stroke();
     }
   }
+  ctx.restore();
   if (lv >= 3) feathers(true);
 }
 // Rysunki wież (klucz wieży → funkcja), woła je tdTower w 26b

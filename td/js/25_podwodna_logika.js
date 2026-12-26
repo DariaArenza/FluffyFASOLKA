@@ -284,6 +284,7 @@ function tdUpdShots(dt) {
 
 // ---------- przebieg gry ----------
 function tdSim(dt) {
+  RCH_T += dt; // zegar ruchu wież (28zn)
   for (const w of TD.towers) w.anim = Math.max(0, w.anim - 3 * dt);
   tdAuras();
   oblSpadTick(dt); // spadający obłok myszki (34d)

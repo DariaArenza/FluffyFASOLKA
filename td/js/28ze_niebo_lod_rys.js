@@ -76,12 +76,20 @@ SKY_TW.kul = wzWieza(
 );
 // ---------- Lodziarnia: wielki rożek, przy rzucie górna gałka podskakuje ----------
 SKY_TW.gal = wzWieza(
-  (lv, t, an) => {
+  (lv, t, an, w) => {
     const { R, C, E, D, L, W } = WZ,
-      { g: G, gD: GD } = OG;
+      { g: G, gD: GD } = OG,
+      m = ruch(w),
+      st = rStr(m),
+      nw = rNowy(m, 0.3, 0.62); // nowa gałka nakłada się na wierzch
     R(-9, -3, 18, 4, 1.6, "#8A5530");
     R(-9, -3, 18, 1.8, 0.9, "#C98A55");
     if (lv >= 1) (R(-9, -0.9, 13, 1.6, 0.8, G), R(4, -0.9, 5, 1.6, 0.8, GD));
+    // cały rożek odchyla się od stwora i wyrzuca górną gałkę
+    ctx.save();
+    ctx.translate(0, -2);
+    ctx.rotate(0.02 * Math.sin(1.5 * t) + st * rCios(m, -0.2, 0.26, 0.07, 0.6, 1));
+    ctx.translate(0, 2);
     const k = "M-8.6 -22L0 -1.4L8.6 -22Z";
     D("#D98C3F", k);
     D("#F6B766", "M-8.6 -22L0 -1.4L3 -22Z");
@@ -95,14 +103,19 @@ SKY_TW.gal = wzWieza(
     lodGalka(5.2, -27.5, 6.4, 2);
     R(6.6, -42, 2.6, 12, 1, "#E8A657");
     R(6.6, -42, 1.2, 12, 0.6, "#FFD492");
-    ctx.save();
-    ctx.translate(0, -5 * Math.sin(Math.PI * an));
-    lodGalka(0, -35, 7, 0);
-    D("#7A4630", "M-6.4 -37.6C-5.6 -43.6 5.6 -43.6 6.4 -37.6C6.4 -34.4 4 -34.6 3.6 -37C2.6 -34 -0.4 -33.4 -1 -37C-2.4 -35 -6 -34.4 -6.4 -37.6");
-    L("#A9694B", 1, "M-4 -39.8C-3 -41.4 -1 -41.8 0.6 -41.6");
-    C(0.6, -44.6, 2.6, "#D9323F");
-    C(-0.2, -45.4, 0.9, "#FF9C9C");
-    L("#3F8F4F", 0.8, "M0.8 -47C1.4 -49 3 -50 4.6 -50");
+    if (nw > 0) {
+      ctx.save();
+      ctx.translate(0, -30 - 16 * (1 - Math.min(1, m.od > 0.62 ? 1 : (m.od - 0.3) / 0.32)) - 1.4 * rE(m.z));
+      ctx.scale(nw, nw);
+      ctx.translate(0, 30);
+      lodGalka(0, -35, 7, (w && w.smak) || 0);
+      D("#7A4630", "M-6.4 -37.6C-5.6 -43.6 5.6 -43.6 6.4 -37.6C6.4 -34.4 4 -34.6 3.6 -37C2.6 -34 -0.4 -33.4 -1 -37C-2.4 -35 -6 -34.4 -6.4 -37.6");
+      L("#A9694B", 1, "M-4 -39.8C-3 -41.4 -1 -41.8 0.6 -41.6");
+      C(0.6, -44.6, 2.6, "#D9323F");
+      C(-0.2, -45.4, 0.9, "#FF9C9C");
+      L("#3F8F4F", 0.8, "M0.8 -47C1.4 -49 3 -50 4.6 -50");
+      ctx.restore();
+    }
     ctx.restore();
     E(18, 2, 8, 3, "#E0688A");
     E(17.6, 1.4, 7.2, 2.4, "#FF9CB6");
@@ -113,39 +126,60 @@ SKY_TW.gal = wzWieza(
 );
 // ---------- Bałwanek: w cylindrze i szaliku, zamachuje się śnieżką ----------
 SKY_TW.blw = wzWieza(
-  (lv, t, an) => {
-    const { R, C, E, P, D, L } = WZ;
+  (lv, t, an, w) => {
+    const { R, C, E, P, D, L } = WZ,
+      m = ruch(w),
+      st = rStr(m),
+      kl = rNowy(m, 0.16, 0.5), // lepi następną śnieżkę
+      pr = rCios(m, -0.07, 0.12, 0.07, 0.42);
     E(0, -0.6, 13, 4, "#C3DDEF");
     E(-1, -1.4, 11.6, 3.2, "#FFFFFF");
     if (lv >= 1) (lodKula(-11.5, -2.4, 3.2), lodKula(-7.6, -0.4, 2.6));
     if (lv >= 2) (lodKula(11.6, -1.8, 3.2), lodKula(-10, -6.2, 2.7));
-    L("#7A4C33", 1.7, "M-8 -17L-15.5 -24M-13.4 -22L-16.8 -21.4");
+    // ręce po stronie stwora: tylna macha dla równowagi, przednia bierze zamach i rzuca
     ctx.save();
+    ctx.scale(st, 1);
+    ctx.save();
+    ctx.translate(-8, -17);
+    ctx.rotate(0.06 * Math.sin(1.6 * t) + rCios(m, 0.35, -0.5, 0.07, 0.45));
+    L("#7A4C33", 1.7, "M0 0L-7.5 -7M-5.4 -5L-8.8 -4.4");
+    ctx.restore();
     ctx.translate(8, -17);
-    ctx.rotate(-0.7 * Math.sin(Math.PI * an));
+    ctx.rotate(0.05 * Math.sin(1.6 * t + 1) + rCios(m, -0.5, 1.25, 0.07, 0.4));
     L("#7A4C33", 1.7, "M0 0L7 -9M5.4 -7L8.8 -7");
-    if (an < 0.5) lodKula(9, -13, 3.8);
+    if (kl > 0) lodKula(9, -13, 3.8 * kl);
     ctx.restore();
     lodKula(0, -8.6, 9.6);
+    ctx.save();
+    ctx.translate(0, -10);
+    ctx.rotate(st * pr);
+    ctx.translate(0, 10);
     lodKula(0, -21, 7.4);
-    const g = 0.4 * Math.sin(1.6 * t);
+    const g = 0.4 * Math.sin(1.6 * t),
+      f = 1.4 * st - 1.4; // twarz zwraca się do stwora
     ctx.save();
     ctx.translate(g, 0);
+    ctx.translate(0, -26);
+    ctx.rotate(0.5 * st * pr);
+    ctx.translate(0, 26);
     lodKula(0, -31.4, 6.2);
     D("#1E8E5A", "M-6.6 -27.4C-3 -24.4 3 -24.4 6.6 -27.4L6.8 -24.6C3 -21.6 -3 -21.6 -6.8 -24.6Z M2 -24L6.6 -24.6L7.8 -14.6L4 -14Z");
     D("#4CC58A", "M-6.6 -27.4C-4 -25.2 -1 -25 1 -25L1 -22.6C-2 -22.4 -5 -23.2 -6.8 -24.6Z");
     R(4, -17.6, 3.6, 1.4, 0.4, "#FFE07A");
-    C(-2.3, -32.6, 0.95, "#3B3060");
-    C(2.5, -32.6, 0.95, "#3B3060");
-    P("#F4802E", [-0.6, -31.8], [-0.4, -30], [5, -30.2]);
-    L("#3B3060", 0.7, "M-3.4 -29Q-0.4 -26.2 3 -28.4");
+    const ok = t && t % 3.7 < 0.13 ? 0.2 : 0.95; // mrugnięcie
+    E(-2.3 + f, -32.6, 0.95, ok, "#3B3060");
+    E(2.5 + f, -32.6, 0.95, ok, "#3B3060");
+    P("#F4802E", [-0.6 * st + 0.4 * f, -31.8], [-0.4 * st + 0.4 * f, -30], [5 * st, -30.2]);
+    bjO(f, 0, 0, 1, () => L("#3B3060", 0.7, "M-3.4 -29Q-0.4 -26.2 3 -28.4"));
     R(-7.6, -37.4, 15.2, 2.2, 1, "#A83228");
     R(-4.8, -45, 9.6, 8.4, 1.2, "#A83228");
     R(-4.8, -45, 6, 8.4, 1.2, "#DE5143");
     R(-4.8, -45, 2.4, 8.4, 1, "#F58D7C");
     R(-4.8, -39.4, 9.6, 2, 0.2, "#FFE07A");
     ctx.restore();
-    for (const y of [-20, -10.6, -5.8]) C(-0.4, y, 1.05, "#D9493F");
+    C(-0.4 + 0.6 * f, -20, 1.05, "#D9493F");
+    ctx.restore();
+    for (const y of [-10.6, -5.8]) C(-0.4 + 0.6 * f, y, 1.05, "#D9493F");
   },
   -22,
   (x, y) => lodKula(x, y, 2.5),
@@ -156,11 +190,7 @@ SKY_TW.blw = wzWieza(
 function plamyRys() {
   for (const q of TD.plamy || []) {
     const [c, cl, cd] = LODY[q.c];
-    if (q.lot > 0) {
-      const p = 1 - q.lot / GAL_LOT;
-      lodGalka(q.x0 + (q.x - q.x0) * p, q.y0 + (q.y - q.y0) * p - 26 * Math.sin(Math.PI * p), 6, q.c);
-      continue;
-    }
+    if (q.lot > 0) continue; // jeszcze leci (galLot)
     const k = Math.min(1, 6 * q.t) * Math.min(1, (q.max - q.t) / 1.2),
       r = q.r * (0.5 + 0.5 * k);
     ctx.globalAlpha = 0.9 * k;
@@ -184,6 +214,14 @@ function plamyRys() {
     ctx.globalAlpha = 1;
   }
 }
+// Gałki w locie, nad wieżami
+function galLot() {
+  for (const q of TD.plamy || []) {
+    if (!(q.lot > 0)) continue;
+    const p = 1 - q.lot / GAL_LOT;
+    lodGalka(q.x0 + (q.x - q.x0) * p, q.y0 + (q.y - q.y0) * p - 46 * Math.sin(Math.PI * p), 9.5 - 1.5 * p, q.c);
+  }
+}
 // Śnieg na stworze: tyle grudek, ile śnieżek trafiło
 function sniStwor(e, x, y, r) {
   for (let i = 0; i < Math.min(4, e.sni); i++) {
@@ -191,7 +229,12 @@ function sniStwor(e, x, y, r) {
     lodKula(x + 0.75 * r * Math.cos(a), y + 0.6 * r * Math.sin(a), 0.26 * r + 1.4);
   }
 }
-TD_LOT_RYS.snk = () => lodKula(0, 0, 4.4);
+TD_LOT_RYS.snk = (s) => {
+  const [x, y] = rchLot(s),
+    a = Math.atan2(s.tgt.y - s.y, s.tgt.x - s.x);
+  ogL("rgba(255,255,255,.6)", 3.4, () => (ctx.moveTo(x, y), ctx.lineTo(x - 15 * Math.cos(a), y - 15 * Math.sin(a))));
+  lodKula(x, y, 5.4);
+};
 Object.assign(SKY_RING, {
   // zamieć: biały krąg i płatki wirujące wokół wieży
   zamc(g, p) {

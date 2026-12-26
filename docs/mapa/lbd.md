@@ -110,6 +110,7 @@ Osobna gra: strona `td/index.html`, kod `td/js/`, obrazy `td/img/`, czcionka `td
 | `28zk_niebo_olbrzym_rys.js` | Kamienny olbrzym `olb`: barwy `GOLP`, głaz `golGlaz` (kształty `GOLF`), głaz w rękach `golRzut`, barwy `GOLK` (też pocisk w 28zi). Ładuje się po 28zi |
 | `28zl_niebo_poziomy_rys.js` | po czym poznać poziom: liście, korona i gwiazdki (`pozOdznaka`, z pamięci `dmSprite`), znaki dróg `ZNAKI`/`pozZnak`, cień `pozCien`, poświata `pozPoswiata` (oba pod wieżami, woła 26c; gotowy obrazek na grupę wież w `POZ_PL`, sam rysunek w `pozBlask`), iskierki. Przedrostek `wi…` jest zajęty przez wiatr |
 | `28zm_niebo_podstawy_rys.js` | podstawy kry, grom, pod, moz, des, roz (`TW_BAZA[k](lv, t)`); woła 28h, 28j i `wzDol` (28zc) |
+| `28zn_niebo_ruch_wiez.js` | wspólny ruch wież: `ruch(w)` (zamach, czas po strzale, kąt do celu; zegar `RCH_T` dodaje `tdSim`), pomocniki `rE`, `rBack`, `rNowy`, `rTrwa`, `rCios`, `rStr`, `rAn`, miejsce wylotu na mapie `rchPkt`/`rchPktS`/`rchMix`, przesunięcie obrazka pocisku `rchLot`, odłamek `krOdlamek`, iskierki Altany `rchAltana`; efekty alts, wirk, klab, smug, platk, chlus. Stan w `WeakMap`, nie w wieży (zapis gry) |
 | `28z_niebo_znikanie.js` | jak znika pokonany stwór (rings k: "pop", dodaje tdHit w 25, rysuje tdDrawShots w 26c). |
 
 ## Kraina Wiatru – ekran wyboru map i ramka

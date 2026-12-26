@@ -193,6 +193,7 @@ Object.assign(OGN_FIRE, {
     const d = Math.min(e.route.len, e.d + 30);
     (TD.lawy = TD.lawy || []).push({ w, route: e.route, d, kon: Math.max(0, d - tdStat(w, "toc")), x: e.x, y: e.y, a: 0, n: 0, byly: new Set() });
     w.aim = Math.atan2(e.y - ty, e.x - tx);
+    TD.lawy[TD.lawy.length - 1].wyl = lawWylot(w, w.aim); // skąd wylatuje (rysunek)
     w.anim = 1;
     tdSfx("law");
     return true;

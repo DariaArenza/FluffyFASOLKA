@@ -133,16 +133,17 @@ function skyTwShard(x, y, s, a) {
 // Kryształowa: kremowy filar na płycie, nad nim unosi się błękitny kryształ.
 // Poziomy: 1 – niski filar; 2 – wyższy, lawendowa opaska, dwa kryształki przy płycie; 3 – jeszcze wyższy, druga opaska,
 // większy kryształ; 4 (mistrz) – trzy okruchy krążące dookoła.
-function skyTwKry(x0, y0, lv, anim, charge) {
+function skyTwKry(x0, y0, lv, anim, charge, w) {
   // cała wieża 25% większa (rysowana wokół środka kręgu)
   ctx.save();
   ctx.translate(x0, y0);
   ctx.scale(SKY_TW_K, SKY_TW_K);
-  skyTwKryIn(0, 0, lv, anim, charge, x0);
+  skyTwKryIn(0, 0, lv, anim, charge, x0, ruch(w));
   ctx.restore();
 }
-function skyTwKryIn(x, y, lv, anim, charge, seed) {
+function skyTwKryIn(x, y, lv, anim, charge, seed, m) {
   const t = CALM ? 0 : T,
+    cof = rCios(m, -3.4, 5, 0.05, 0.42, 1), // kryształ cofa się i wypycha odłamek w stronę stwora
     ph = [9, 12, 15, 16][lv], // wysokość filara
     rb = 6.5,
     rt = 4.5,
@@ -180,7 +181,11 @@ function skyTwKryIn(x, y, lv, anim, charge, seed) {
       }
     };
   if (lv >= 3) shards(false);
-  skyTwGem(x, cy, gw, gh, anim);
+  ctx.save();
+  ctx.translate(x + cof * Math.cos(m.kat), cy + 0.7 * cof * Math.sin(m.kat));
+  ctx.rotate(0.045 * cof * Math.cos(m.kat));
+  skyTwGem(0, 0, gw, gh, m.stoi ? anim : Math.max(0.5 * rE(m.z), 1 - m.od / 0.3));
+  ctx.restore();
   if (lv >= 3) shards(true);
 }
 // ---------- Wieża gromu ----------

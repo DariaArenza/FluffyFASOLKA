@@ -215,6 +215,7 @@ Object.assign(OGN_FIRE, {
     const brak = tdStat(w, "kln") - klebMoje(w);
     if (brak <= 0) return false;
     for (let i = 0; i < Math.min(brak, tdStat(w, "klr")); i++) if (!klebNowy(w)) return false;
+    TD.rings.push({ k: "platk", x: w.x, y: w.y - 40 * tdTopK(), f: w.x, t: 0, max: 0.8 });
     w.anim = 1;
     tdSfx("roz");
     return true;
@@ -230,8 +231,7 @@ Object.assign(OGN_FIRE, {
         p = { t: e.t, route: e.route, d: Math.min(e.route.len, e.d + tdEnemySpeed(e) * MOZ_LOT), seg: 0 };
       tdPosAt(p);
       if (!i) w.aim = Math.atan2(p.y - ty, p.x - tx);
-      const x0 = tx + 5 * tdTopK(),
-        y0 = w.y - 36 * tdTopK();
+      const [x0, y0] = mozWylot(w, w.aim);
       TD.shots.push({ k: "bom", x: x0, y: y0, x0, y0, x1: p.x, y1: p.y, t: -0.12 * i, src: w, dmg: tdStat(w, "dmg"), r });
     }
     w.anim = 1;

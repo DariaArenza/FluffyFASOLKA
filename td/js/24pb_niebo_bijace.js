@@ -152,7 +152,7 @@ Object.assign(OGN_FIRE, {
     const d = tdStat(w, "dmg"),
       byly = new Set();
     l.slice(0, tdStat(w, "cel")).forEach((e, i) =>
-      cios(w, "stu", e, tx + 5 * tdTopK(), w.y - 24 * tdTopK(), 0.24, (x, y, q) => stuTraf(w, q || bijBlisko(x, y, 40, byly), d, d, i ? new Set(byly) : byly), {
+      cios(w, "stu", e, ...rchPkt(w, e.x < tx ? -13 : 13, -23), 0.24, (x, y, q) => stuTraf(w, q || bijBlisko(x, y, 40, byly), d, d, i ? new Set(byly) : byly), {
         t: -0.1 * i,
         m: w.lv === 4 ? 1.5 : 1,
       }),
@@ -176,8 +176,7 @@ Object.assign(OGN_FIRE, {
         w,
         "kog",
         e,
-        tx,
-        y0,
+        ...rchPkt(w, 0, -31.5),
         Math.max(0.08, Math.hypot(e.x - tx, e.y - y0) / 520),
         (x, y, q) => {
           const c = q || bijBlisko(x, y, 40);
@@ -206,8 +205,7 @@ Object.assign(OGN_FIRE, {
         w,
         "olb",
         e,
-        e.x,
-        e.y,
+        ...rchPkt(w, w.lv >= 3 && w.lv !== 4 ? (i ? 11 : -11) : 0, -47),
         0.22,
         (x, y, q) => {
           bijKrag(w, x, y, q, r, d, ob);

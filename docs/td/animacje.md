@@ -1,6 +1,6 @@
 # Little Bean Defense – animacje, zjawiska i płynność
 
-Stan na lbd-0.9.142. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu.
+Stan na lbd-0.9.143. **Opis stanu, nie historia:** zmianę wpisz w miejsce starego zapisu.
 
 ## Najważniejsza zasada: na mapie coś się wydarza
 Testerzy uznali Burzową przełęcz za najciekawszą („duża immersja”). Powód: jedno zjawisko obejmuje całą mapę, zmienia się w czasie, **widać je po wielu ozdobach naraz, wpływa na stwory lub wieże i je słychać**. Osobno ruszające się ozdoby tego nie dają. Dlatego **każda mapa ma własne zjawisko** (użytkowniczka: „zjawiska mi pasują, wszystko wcielmy”), a nowa nie powtarza cudzego.
@@ -25,6 +25,15 @@ Testerzy uznali Burzową przełęcz za najciekawszą („duża immersja”). Pow
 - Ma lekko przeszkadzać, nie rusza bossów, a gracz ma móc zareagować. Wpis w Poradniku: `TD_DROGA` i `DR_RYS` (29h).
 - Rzeczy lecące mają cienie na ziemi i są na tyle duże i gęste, by było je widać na telefonie (pierwsza wersja puchu była za drobna), ale nie zakrywają stworów.
 - Balans przed i po symulacją (`balans.md`).
+
+## Ruch wież (lbd-0.9.143)
+Użytkowniczka: ruch ma mieć **charakter wieży, „a nie tylko coś się kiwa”**, a atak to **zamach, strzał i powrót**; „nic nie przeskakuje, nie jest sztywne ani nudne”. Po obejrzeniu 51 wież klatka po klatce wybrała poprawę 29 oraz płynny duży lampion. Wygląd wież, liście, korony i poświata zostały.
+- **Wspólny mechanizm `ruch(w)`** (28zn): czas po strzale, zamach przed strzałem, płynny obrót w stronę celu. Każda nowa wieża z niego korzysta, bez własnych skoków stanu w jednej klatce. Czas zamachu: `RCH_ZAM`.
+- **Pocisk wychodzi z tego, co strzela**: z rąk olbrzyma, z wylotu lufy, z rurki akwarium, z pyska smoka. Rzecz, która odleciała, znika z wieży i odrasta (głaz, rakieta, gałka lodów, strzała, meteoryt).
+- Wieża obraca się naprawdę do swojego celu. Broń celująca linią albo w grupę liczy kąt tak samo jak strzał (`RCH_KAT`), inaczej lufa patrzy gdzie indziej niż woda.
+- **Rysunek nie zmienia balansu**: tor pocisku liczy się po staremu, a przesuwa się tylko obrazek (`rchLot`, pola `wyl` i `wylP`). Start żaru Piecyka przeniesiony naprawdę dawał mu do 2,7% obrażeń więcej, więc to odpadło.
+- To, co leci z wieży, rysuje się nad wieżami (`lawRys(1)`, `galLot`, `klebLot` w `tdDrawShots`), inaczej chowa się za tubą albo rożkiem.
+- W spoczynku wieża też żyje (kret rusza noskiem, dzwonek altany się kołysze). W menu, na kartach i przy „Mniej ruchu” stoi w pozie spoczynkowej.
 
 ## Stały ruch
 - Jeden wolny wiatr (`tpWiatr`), małe wychylenia. Najwięcej ruszają się woda, stwory i bohater mapy; krzewy i piwonie stoją.

@@ -117,9 +117,11 @@ Object.assign(SKY_TW, {
     ctx.restore();
   }),
   // kwietna altanka: łuk z pnączy, wielki kwiat i huśtawka pnączy po bokach
-  ogr: skyMixTw("ogr", (y, lv, anim, charge, t, sd) => {
+  ogr: skyMixTw("ogr", (y, lv, anim, charge, t, sd, w) => {
     const { E, D } = WZ,
-      k = 0.5 * Math.sin(1.6 * t + sd);
+      m = ruch(w),
+      ro = rCios(m, -0.3, 0.75, 0.1, 0.9, 1), // duży kwiat zamyka się i szeroko rozchyla płatki
+      k = 1.3 * Math.sin(1.6 * t + sd);
     E(0, y - 0.4, 12, 3.6, "#477F33");
     E(-1, y - 1.4, 11, 3.2, "#9BD66E");
     for (const s of [-1, 1]) {
@@ -129,7 +131,7 @@ Object.assign(SKY_TW, {
     const lisc = (x, yy, a, z, c, cl) => {
       ctx.save();
       ctx.translate(x, yy);
-      ctx.rotate(a);
+      ctx.rotate(a + 0.12 * Math.sin(1.8 * t + x + yy));
       ctx.scale(z, z);
       D(c, "M0 0C2 -4 7 -4 9 0C7 3.4 2 3.4 0 0Z");
       D(cl, "M0 0C2 -4 7 -4 9 0Z");
@@ -144,16 +146,20 @@ Object.assign(SKY_TW, {
       [7, -20, -1.1, 0.9],
     ])
       lisc(x, y + yy, a, z, "#3F8F4F", "#7CCB5F");
-    const kw = (x, yy, r, c, cl, sr) => {
-      for (let i = 0; i < 5; i++) ogC(x + r * Math.cos(i * 1.257 + 0.3), yy + r * Math.sin(i * 1.257 + 0.3), r * 0.78, c);
-      for (let i = 0; i < 5; i++) ogC(x + r * 0.85 * Math.cos(i * 1.257 + 0.3) - 0.3, yy + r * 0.85 * Math.sin(i * 1.257 + 0.3) - 0.4, r * 0.48, cl);
-      ogC(x, yy, r * 0.62, sr);
+    // o – jak szeroko rozchylone płatki; każdy kwiat kołysze się po swojemu
+    const kw = (x0, y0, r, c, cl, sr, o = 0) => {
+      const x = x0 + 0.7 * Math.sin(1.5 * t + y0),
+        yy = y0 + 0.4 * Math.sin(1.9 * t + x0),
+        b = 0.3 + 0.16 * Math.sin(1.2 * t + x0) + 0.5 * o;
+      for (let i = 0; i < 5; i++) ogC(x + r * (1 + o) * Math.cos(i * 1.257 + b), yy + r * (1 + o) * Math.sin(i * 1.257 + b), r * (0.78 + 0.12 * o), c);
+      for (let i = 0; i < 5; i++) ogC(x + r * (0.85 + o) * Math.cos(i * 1.257 + b) - 0.3, yy + r * (0.85 + o) * Math.sin(i * 1.257 + b) - 0.4, r * 0.48, cl);
+      ogC(x, yy, r * (0.62 + 0.25 * Math.max(0, o)), sr);
     };
     // wielki kwiat w środku i małe na łuku
     ogL("#3F8F4F", 2, () => (ctx.moveTo(0, y - 1), ctx.quadraticCurveTo(k * 2, y - 6, k, y - 11)));
     lisc(0.4, y - 4, -0.5, 0.7, "#3F8F4F", "#7CCB5F");
     lisc(-0.4, y - 4, 3.6, 0.7, "#3F8F4F", "#7CCB5F");
-    kw(k, y - 12, 4 + 0.3 * lv + 0.9 * Math.max(anim, charge), "#F2647F", "#FFB0BC", "#FFD45E");
+    kw(k, y - 12, 4 + 0.3 * lv, "#F2647F", "#FFB0BC", "#FFD45E", ro);
     kw(0, y - 25.6, 3.4, "#FFC23E", "#FFE9A0", "#E2553F");
     kw(-9.6, y - 16.6, 2.3, "#FFFFFF", "#FFFFFF", "#FFC23E");
     kw(9.8, y - 17, 2.3, "#FF9CB6", "#FFE3EA", "#FFC23E");

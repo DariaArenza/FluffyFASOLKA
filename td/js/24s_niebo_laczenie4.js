@@ -102,7 +102,7 @@ Object.assign(OGN_FIRE, {
     if (!c) return false;
     const d = tdStat(w, "dmg"),
       n = tdStat(w, "isk");
-    cios(w, "faj", c, tx, w.y - 44 * tdTopK(), 0.32, (x, y, e) => {
+    cios(w, "faj", c, ...rchPkt(w, 0, -33), 0.32, (x, y, e) => {
       const g = e || bijBlisko(x, y, 40),
         l = tdNear(x, y, FAJ_R)
           .filter((o) => o !== g)
@@ -123,7 +123,7 @@ Object.assign(OGN_FIRE, {
     const d = tdStat(w, "dmg");
     w.aim = s.a;
     for (const e of s.l) tdHit(e, d, true, false, w);
-    TD.rings.push({ k: "strz", x: tx + 20 * tdTopK() * (Math.cos(s.a) < 0 ? -1 : 1), y: w.y - 32 * tdTopK(), x2: tx + ARM_ZAS * Math.cos(s.a), y2: ty + ARM_ZAS * Math.sin(s.a), t: 0, max: 0.45 });
+    TD.rings.push({ k: "strz", x: armWylot(w, s.a)[0], y: armWylot(w, s.a)[1], x2: tx + ARM_ZAS * Math.cos(s.a), y2: ty + ARM_ZAS * Math.sin(s.a), t: 0, max: 0.45 });
     w.anim = 1;
     tdSfx("arm");
     return true;

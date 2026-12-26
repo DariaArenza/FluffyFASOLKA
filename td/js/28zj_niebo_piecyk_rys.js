@@ -28,8 +28,8 @@ function skyIskra(x, y, s) {
   ctx.fillStyle = "#FFF6CF";
   circ(x, y, s * 0.3);
 }
-// Okrągłe drzwiczki z żarem; g – jak mocno się żarzy 0…1
-function skyPieOkno(x, y, r, g, t) {
+// Okrągłe drzwiczki z żarem; g – jak mocno się żarzy 0…1, o – jak szeroko otwarte 0…1
+function skyPieOkno(x, y, r, g, t, o = 0) {
   const C = SKY_PIE_C;
   ctx.fillStyle = C.gD;
   circ(x, y, r + 1.6);
@@ -48,14 +48,21 @@ function skyPieOkno(x, y, r, g, t) {
   zyPlomien(x + r * 0.45, y + r, r * (1.2 + 0.5 * g) - f, "#FF9A3C");
   zyPlomien(x, y + r, r * (1.05 + 0.6 * g) + f, "#FFDC66");
   ctx.restore();
+  if (o > 0.02) ogC(x, y, r * 0.8, `rgba(255,236,150,${0.75 * Math.min(1, o)})`);
+  // krata na zawiasie z lewej
+  ctx.save();
+  ctx.translate(x - r, y);
+  ctx.scale(1 - 1.5 * o, 1 + 0.12 * o);
+  if (o > 0.02) ogL(C.g, 1.5, () => ctx.arc(r, 0, r, 0, 6.283));
   ctx.strokeStyle = C.gD;
   ctx.lineWidth = 0.9;
   ctx.beginPath();
-  ctx.moveTo(x - r, y);
-  ctx.lineTo(x + r, y);
-  ctx.moveTo(x, y - r);
-  ctx.lineTo(x, y + r);
+  ctx.moveTo(0, 0);
+  ctx.lineTo(2 * r, 0);
+  ctx.moveTo(r, -r);
+  ctx.lineTo(r, r);
   ctx.stroke();
+  ctx.restore();
 }
 // Zakręcony komin od (x, y) w górę o h; zwraca [x, y] wylotu
 function skyPieKomin(x, y, h, w) {
@@ -85,15 +92,17 @@ function skyPieKomin(x, y, h, w) {
 }
 // Piecyk: miętowe kafle w białe kwiatki, żar za okrągłym okienkiem, zakręcony komin pluje iskrami.
 // Poziomy: 1 – niski; 2 – wyższy, złota opaska i drewienka; 3 – większe okienko i drugi komin; 4 – krążące iskry. Ładowanie: żar jaśnieje.
-SKY_TW.pie = (x0, y0, lv, anim, charge) => {
+SKY_TW.pie = (x0, y0, lv, anim, charge, w) => {
   const C = SKY_PIE_C,
     t = CALM ? 0 : T + (x0 % 7),
     H = SKY_PIE_H[lv],
-    g = Math.max(anim, charge),
+    m = ruch(w),
+    g = m.stoi ? Math.max(anim, charge) : Math.max(rE(m.z), 1 - m.od / 0.5),
+    sq = rCios(m, 0.05, -0.09, 0.06, 0.5, 1), // piec wciąga powietrze, a przy strzale podskakuje
     W = 10 + 0.4 * lv;
   ctx.save();
   ctx.translate(x0, y0);
-  ctx.scale(SKY_TW_K, SKY_TW_K);
+  ctx.scale(SKY_TW_K * (1 + 0.8 * sq), SKY_TW_K * (1 - sq));
   for (const s of [-1, 1]) {
     ctx.fillStyle = s < 0 ? C.g : C.gD;
     rr(s * 6.8 - 1.6, -3, 3.2, 4, 1.2);
@@ -126,7 +135,7 @@ SKY_TW.pie = (x0, y0, lv, anim, charge) => {
     rr(W * 0.45, q - 1.6, W * 0.55 + 1.2, 2.8, 1.3);
     ctx.fill();
   }
-  skyPieOkno(0, -2.5 - H * 0.5, [5, 5.4, 6.4, 6.6][lv], g, t);
+  skyPieOkno(0, -2.5 - H * 0.5, [5, 5.4, 6.4, 6.6][lv], g, t, Math.max(0, rCios(m, 0.85, 1.15, 0.05, 0.42)));
   // drewienka przy piecu
   if (lv >= 1)
     for (const [x, y] of [[-13, 0], [-13, -3.4], ...(lv >= 2 ? [[-13, -6.8]] : [])]) {
@@ -137,8 +146,9 @@ SKY_TW.pie = (x0, y0, lv, anim, charge) => {
       ell(x + 2.6, y - 1.5, 1.2, 1.4);
     }
   // ogień z komina i iskry
-  zyPlomien(kx, ky + 1, 5 + 0.7 * lv + 6 * anim + 0.6 * Math.sin(8 * t), "#FF8F36");
-  zyPlomien(kx, ky + 1, 3 + 3 * anim, "#FFE07A");
+  zyPlomien(kx, ky + 1, 5 + 0.7 * lv + rCios(m, 2, 6, 0.05, 0.5) + 0.6 * Math.sin(8 * t), "#FF8F36");
+  zyPlomien(kx, ky + 1, 3 + rCios(m, 1, 3, 0.05, 0.5), "#FFE07A");
+  rchDym(kx, ky - 5, rTrwa(m, 0.02, 0.75), 1.1, "225,216,232");
   const ry = -H - 4,
     isk = (przod) => {
       for (let i = 0; i < 3; i++) {
@@ -171,15 +181,19 @@ SKY_TW.pie = (x0, y0, lv, anim, charge) => {
 SKY_MIX_P.mie = { sL: "#FFC2A6", s: "#F58A5E", sD: "#D3653F", sDD: "#A94A2C", b: "#F4C74F", bD: "#D9A531", c: "#FFE48A", cD: "#F6B93A", cDD: "#DB9220", cL: "#FFFBE2" };
 SKY_MIX_P.gej = { sL: "#CDEBFA", s: "#6FB7E6", sD: "#4A90C8", sDD: "#356F9F", b: "#FFFFFF", bD: "#DCEBF6", c: "#8FDDF9", cD: "#4FA8E6", cDD: "#2F7FC8", cL: "#F2FDFF" };
 // Smoczy miech: skórzany miech z rogiem jak smocza paszcza, z której bucha płomień
+const mieKat = (a) => 0.8 * Math.sin(a); // jak smok pochyla głowę do stwora
+// pysk na mapie: stąd zieje ogniem
+const miePysk = (w, a) => rchMix(w, (Math.cos(a) < 0 ? -1 : 1) * (-2 + 19 * Math.cos(mieKat(a))), -7 + 19 * Math.sin(mieKat(a)));
 SKY_TW.mie = skyMixTw("mie", (y, lv, anim, charge, t, sd, w) => {
-  const s = Math.cos(w.aim || 0) < 0 ? -1 : 1,
-    q = 1 + 0.12 * (charge - anim);
+  const m = ruch(w),
+    q = 1 + rCios(m, 0.26, -0.3, 0.09, 0.6, 1) + 0.02 * Math.sin(2 * t + sd); // miech się nadyma, a przy zionięciu ściska
   ctx.save();
-  ctx.scale(s, 1);
+  ctx.scale(rStr(m), 1);
   ctx.translate(-2, y - 9);
-  for (let i = 0; i < 4; i++) skyEl(i % 2 ? "#36917A" : "#86DDC4", -6 + 3.4 * i * q, 0, 3.2, 8.4 - i * 0.9);
-  skyEl("#D9A531", -9.4, 0, 2, 9);
-  skyEl("#F4C74F", -9.8, 0, 1.5, 8.6);
+  ctx.rotate(mieKat(m.kat) - rCios(m, 0.16, -0.06, 0.07, 0.5));
+  for (let i = 0; i < 4; i++) skyEl(i % 2 ? "#36917A" : "#86DDC4", 4.2 - 3.4 * (3 - i) * q, 0, 3.2 * q, (8.4 - i * 0.9) * (0.5 + 0.5 * q));
+  skyEl("#D9A531", 0.8 - 10.2 * q, 0, 2, 9);
+  skyEl("#F4C74F", 0.4 - 10.2 * q, 0, 1.5, 8.6);
   // głowa smoka: pysk, rogi, oko
   skyEnPoly("#F4C74F", [6, -5, 3, -12, 9, -6.5]);
   skyEnPoly("#D9A531", [9, -5.4, 8, -11.5, 12, -6]);
@@ -190,7 +204,8 @@ SKY_TW.mie = skyMixTw("mie", (y, lv, anim, charge, t, sd, w) => {
   rr(4.6, -6.6, 13, 8, 4);
   ctx.fill();
   ctx.fillStyle = "#8E2F2A";
-  rr(12.6, 0.2, 6.6, 3.4, 1.6);
+  const pa = Math.max(0, rCios(m, 0.3, 1, 0.05, 0.5)); // otwarta paszcza
+  rr(12.6, 0.2 - 0.8 * pa, 6.6, 3.4 + 2.6 * pa, 1.6);
   ctx.fill();
   ctx.fillStyle = "#FFFFFF";
   circ(10.4, -3, 1.9);
@@ -198,7 +213,7 @@ SKY_TW.mie = skyMixTw("mie", (y, lv, anim, charge, t, sd, w) => {
   circ(10.9, -2.9, 1);
   ctx.translate(18.5, 2.2);
   ctx.rotate(Math.PI / 2);
-  const f = 5 + 0.8 * lv + 11 * anim + 0.8 * Math.sin(9 * t + sd);
+  const f = (5 + 0.8 * lv) * (1 - 0.6 * rE(m.z)) + Math.max(0, rCios(m, 0, 13, 0.05, 0.5)) + 0.8 * Math.sin(9 * t + sd);
   zyPlomien(0, 0, f, "#FF8F36");
   zyPlomien(0, 0, f * 0.6, "#FFE07A");
   ctx.restore();
@@ -232,12 +247,17 @@ SKY_TW.gej = skyMixTw("gej", (y, lv, anim, charge, t, sd) => {
 });
 // Żar w locie (tdDrawShots, 26c)
 function skyZar(s) {
-  ctx.fillStyle = "rgba(255,160,70,.35)";
-  circ(0, 0, 6.5);
-  ctx.fillStyle = "#F9743C";
-  circ(0, 0, 3.8);
-  ctx.fillStyle = "#FFDC66";
-  circ(-0.6, -0.6, 2);
+  const [x, y] = rchLot(s),
+    a = Math.atan2(s.tgt.y - s.y, s.tgt.x - s.x),
+    k = CALM ? 0 : 1.6 * Math.sin(26 * T);
+  ctx.translate(x, y);
+  ctx.rotate(a);
+  // ognista kula z ogonem
+  WZ.D("rgba(255,143,54,.55)", `M2 -6.4Q-12 ${-6 + k} -25 ${k}Q-12 ${6 + k} 2 6.4Z`);
+  WZ.D("rgba(255,208,96,.8)", `M1 -4Q-9 ${-3.4 - k} -17 ${-k}Q-9 ${3.4 - k} 1 4Z`);
+  ogC(0, 0, 6.6, "#F9743C");
+  ogC(0.8, 0, 4.6, "#FFB23E");
+  ogC(1.4, 0, 2.7, "#FFF3B8");
 }
 // iskra przeskakująca z (x, y) do (x2, y2)
 function skyIskraLot(g) {
@@ -246,13 +266,15 @@ function skyIskraLot(g) {
 }
 // Smoczy miech: jęzor ognia od pyska do celu
 function skyZion(g, p) {
-  const q = Math.min(1, p * 2.2),
-    a = 1 - p;
-  for (let i = 1; i <= 6; i++) {
-    const f = (i / 6) * q,
-      r = 3 + g.r * 0.62 * f;
-    ctx.fillStyle = `rgba(${i % 2 ? "255,143,54" : "255,208,96"},${0.55 * a})`;
-    circ(g.x + (g.x2 - g.x) * f, g.y + (g.y2 - g.y) * f, r);
+  // kłęby ruszają jeden za drugim z pyska i rosną po drodze
+  for (let i = 0; i < 9; i++) {
+    const f = p * 1.9 - 0.085 * i;
+    if (f <= 0) continue;
+    const q = Math.min(1, f),
+      a = Math.min(1, 2.4 * (1.9 - 0.085 * i - f)) * (f > 1 ? Math.max(0, 1 - 1.5 * (f - 1)) : 1),
+      r = 3 + g.r * 0.5 * q * (1 - 0.04 * i),
+      b = 2 * Math.sin(3 * i + 9 * p) * q;
+    ogC(g.x + (g.x2 - g.x) * q + b, g.y + (g.y2 - g.y) * q - b, r, `rgba(${i % 3 === 0 ? "242,104,52" : i % 3 === 1 ? "255,150,58" : "255,214,104"},${0.62 * a})`);
   }
 }
 // Gejzer: słup pary i kłęby u góry

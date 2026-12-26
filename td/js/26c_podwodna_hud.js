@@ -93,8 +93,8 @@ function tdDrawRange() {
   }
 }
 function tdDrawShots() {
+  (lawRys(1), galLot(), klebLot()); // śnieżki, gałki lodów i kłębki w locie, nad wieżami
   for (const s of TD.shots) {
-    // kryształek Kryształowej wieży
     ctx.save();
     ctx.translate(s.x, s.y);
     if (s.k === "zar") {
@@ -107,15 +107,7 @@ function tdDrawShots() {
       ctx.restore();
       continue;
     }
-    ctx.rotate(8 * T);
-    if (s.big) ctx.scale(1.7, 1.7);
-    ctx.fillStyle = TDC.crysL;
-    ctx.beginPath();
-    ctx.moveTo(0, -4);
-    ctx.lineTo(2.5, 0);
-    ctx.lineTo(0, 4);
-    ctx.lineTo(-2.5, 0);
-    ctx.fill();
+    krOdlamek(s); // Kryształowa, Burzowy kryształ, Gwiezdny balon (28zn)
     ctx.restore();
   }
   for (const g of TD.rings) {

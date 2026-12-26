@@ -180,6 +180,8 @@ function tdSkyFire(w) {
     }
     tdMocWia(w, list);
     drzWia(w, list, (w.strz || 0) + 1); // drzewko Ulepszeń (33d)
+    // co drugi raz delikatne smugi wiatru do najwyżej trzech stworów
+    if (!CALM && (w.smg = !w.smg)) list.slice(0, 3).forEach((e, i) => TD.rings.push({ k: "smug", x: w.x, y: w.y - 34 * tdTopK(), x2: e.x, y2: e.y - 6, f: 2 * i, t: -0.08 * i, max: 0.55 }));
     w.anim = 1;
     tdSfx("wia");
     return true;
@@ -206,10 +208,12 @@ function tdSkyFire(w) {
     ); // połączona wieża (24e)
   if (w.k === "kry") {
     for (const [, o] of cand.slice(0, tdStat(w, "multi") || 1))
-      tdShot({ k: "kr", big: w.krM > 1, x: tx, y: ty - 6, tgt: o, src: w, sp: 320, dmg: dmg * (TD_EN[o.t].boss ? TD_KRY_BOSS : 1), pc: !!tdStat(w, "pierce") });
+      tdShot({ k: "kr", big: w.krM > 1, x: tx, y: ty - 6, tgt: o, src: w, wyl: rchPktS(w, 0, -34 - SKY_MIX_PH[0] * 0.2), sp: 320, dmg: dmg * (TD_EN[o.t].boss ? TD_KRY_BOSS : 1), pc: !!tdStat(w, "pierce") });
     tdSfx("kr");
   } else if (w.k === "pie") {
-    tdShot({ k: "zar", x: tx + 8 * tdTopK(), y: w.y + skyPieWylot(Math.min(3, w.lv)) * tdTopK(), tgt: target, src: w, sp: 260, dmg, pc: false });
+    // lot liczony od komina (balans), a rysowany prosto z drzwiczek (rchLot)
+    const lv = Math.min(3, w.lv);
+    tdShot({ k: "zar", x: tx + 8 * tdTopK(), y: w.y + skyPieWylot(lv) * tdTopK(), tgt: target, src: w, wyl: rchPktS(w, 0, -2.5 - SKY_PIE_H[lv] * 0.5), wylP: 1, sp: 260, dmg, pc: false });
     tdSfx("pie");
   } else if (w.k === "grom") {
     // Piorun: przeskakuje na najbliższego jeszcze nietrafionego stwora (do TD_GROM_HOP px)
@@ -257,7 +261,8 @@ function tdSkyFire(w) {
       else tdKnock(e, kb, w);
       if (pr && e.d < d0) for (const o of TD.enemies) if (o !== e && o.hp > 0 && o.route === e.route && o.d >= e.d && o.d < d0) tdWtor(o, pr * dmg, w);
     }
-    TD.rings.push({ k: "gej", x: target.x, y: target.y, r: tdStat(w, "area"), t: 0, max: 0.6 });
+    const [px, py] = podWylot(w);
+    TD.rings.push({ k: "gej", x: target.x, y: target.y, r: tdStat(w, "area"), t: 0, max: 0.6 }, { k: "klab", x: px, y: py, x2: target.x, y2: target.y - 6, t: 0, max: 0.38 });
     tdFx(target.x, target.y, "#E6F9FF", 8, true);
     tdSfx("pod");
   }
