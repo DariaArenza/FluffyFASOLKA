@@ -1,5 +1,5 @@
 // 29f_niebo_wejscie.js — Little Bean Defense: wejście bossa (24.12.2026). Przez mapę przesuwa się jego wielki cień, a na środku pojawia się
-// wstążka z imieniem. TD.bossIn = {t, k} ustawia tdSpawn (25) dla pełnego bossa; czas liczy updateTD (25b). Przy CALM sama wstążka.
+// wstążka z imieniem. TD.bossIn = {t, k} ustawia tdSpawn (25c) dla pełnego bossa; czas liczy updateTD (25b). Przy CALM sama wstążka.
 const TD_BOSS_T = 2.8,
   TD_BOSS_SUB = { boss: "Jego grzmot ogłusza wieże", kro: "Z jej nasionek wyrastają siewki", kot: "Dotknij oplątanej wieży!", smo: "Ma trzy etapy i woła pomocników" };
 function tdBossShadow() {

@@ -6,14 +6,15 @@ function tdDrawStatic(f) {
 // Nieruchoma część mapy rysowana raz do pamięci (cała mapa z zapasem TD_ST_M dookoła), potem tylko kopiowana z przesunięciem kamery.
 // Na czas rysowania VW/VH udają rozmiar tej pamięci, a f – mapę przesuniętą o zapas, więc „brzegi ekranu” to brzegi zapasu.
 const TD_ST_M = 120;
-function tdStatic(f) {
+// tdStaticRys – samo narysowanie do pamięci (też wcześniej, przy karcie mapy: 26h); zwraca wymiary
+function tdStaticRys() {
   const M = TD_ST_M,
     cw = TD_W + 2 * M,
     ch = TD_H + 2 * M,
     k = Math.min(S * dpr, 2.2, 4096 / cw, 4096 / ch),
     W2 = Math.round(cw * k),
     H2 = Math.round(ch * k),
-    key = [W2, H2, TD.lv].join("|");
+    key = [W2, H2, TD.lv, TD.chm].join("|");
   if (TDST.k !== key) {
     TDST.cv = TDST.cv || document.createElement("canvas");
     TDST.cv.width = W2;
@@ -37,7 +38,12 @@ function tdStatic(f) {
     VH = vh;
     ctx = main;
     TDST.k = key;
+    TDST.lv = TD.lv;
   }
+  return { M, cw, ch };
+}
+function tdStatic(f) {
+  const { M, cw, ch } = tdStaticRys();
   // kopiowanie z przesunięciem kamery, wyrównane do pikseli ekranu
   const px = Math.round((f.mx - M) * S * dpr) / dpr,
     py = Math.round((f.my - M) * S * dpr) / dpr;
@@ -49,11 +55,11 @@ function tdStatic(f) {
 
 // ---------- elementy ruchome ----------
 function tdGate(x, y) {
-  buKraina() ? buBrama(x, y) : tdSkyGate(x, y); // Kraina Wiatru – 32e, inne – 28d
+  buKraina() ? buBrama(x, y) : tdSkyGate(x, y); // Kraina Wiatru – 32e, inne – 28n
 }
 // Kryształ-serce twierdzy; pęka, gdy ubywa żyć
 function tdBase(x, y) {
-  buKraina() ? buBaza(x, y, buOkruchy()) : tdSkyBase(x, y); // okruch serca (32e) albo łuk z kryształem (28d)
+  buKraina() ? buBaza(x, y, buOkruchy()) : tdSkyBase(x, y); // okruch serca (32e) albo łuk z kryształem (28n)
 }
 // Myszka-strażniczka: rysowana tą samą funkcją co w platformówce (drawMouse), z chwilowo podmienionym stanem P.
 function tdGuard() {
@@ -70,19 +76,7 @@ function tdGuard() {
     P.sq = 0.25 + 0.1 * Math.sin(30 * T);
     P.face = Math.sin(9 * T) > 0 ? 1 : -1;
   }
-  // gotowa moc: pulsujący krąg i obłoczek nad głową
-  if (TD.mode === "wave" && TD.power) {
-    const p = 0.5 + 0.5 * Math.sin(4 * T);
-    ctx.fillStyle = `rgba(170,240,255,${0.16 + 0.12 * p})`;
-    circ(x, y - 10, 20 + 2 * p);
-    ctx.strokeStyle = `rgba(220,250,255,${0.5 + 0.4 * p})`;
-    ctx.lineWidth = 1.6;
-    ctx.beginPath();
-    ctx.arc(x, y - 10, 20 + 2 * p, 0, 6.283);
-    ctx.stroke();
-    const by = y - 38 - 2 * p;
-    skyEnPuff(x, by, 7, "#FFFFFF", "#D9E6FF"); // 28k
-  }
+  oblMysz(x, y); // moc: pasek ładowania i obłoczek (34d)
   ctx.save();
   ctx.translate(x + (scared ? 1.5 * Math.sin(40 * T) : 0), y + 2);
   P.scared = scared;

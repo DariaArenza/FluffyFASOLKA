@@ -37,6 +37,7 @@ function tdCamTo(x, y) {
   tdCamClamp();
 }
 function tdCamDrag(dx, dy) {
+  przejStop(); // 26h
   TDcam.x -= dx;
   TDcam.y -= dy;
   tdCamClamp();
@@ -55,7 +56,6 @@ function tdView() {
 function tdBG() {
   tdSkyBG(tdTf()); // niebo (28)
 }
-
 
 function tdChevron(x, y, ang, s, color) {
   ctx.save();

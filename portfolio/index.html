@@ -61,11 +61,11 @@ section{scroll-margin-top:20px}
 .okaz.boss{background:#F6D79A}
 .okaz.boss.ciemny{background:#B9A6E0}
 /* wieże */
-#wieze{max-width:none;padding-left:0;padding-right:0}
-#wieze h2,#wieze>p{margin-left:max(var(--bok),calc((100vw - 1360px)/2 + var(--bok)));margin-right:var(--bok)}
-.rzad{display:flex;gap:12px;overflow-x:auto;padding:4px max(var(--bok),calc((100vw - 1360px)/2 + var(--bok))) 18px;scroll-snap-type:x proximity}
-.rzad .okaz{flex:0 0 190px;background:#BFDDF2;scroll-snap-align:center}
-.rzad img{height:190px}
+#wieze .okaz{background:#BFDDF2}
+#wieze .okaz img{height:190px}
+#wieze .gablota{grid-template-columns:repeat(auto-fill,minmax(min(46%,190px),1fr))}
+#wieze .okaz.z-brak{background:#D9CCF2}#wieze .okaz.z-ogien{background:#F9C4CE}#wieze .okaz.z-woda{background:#B7D0F5}#wieze .okaz.z-ziemia{background:#E6CDB2}#wieze .okaz.z-lod{background:#BFE6F6}#wieze .okaz.z-wiatr{background:#BDE8DB}#wieze .okaz.z-grom{background:#F8DE94}
+#mapy small{display:block;font-weight:700;font-size:16px;color:var(--szary)}
 /* etapy */
 .etapy{list-style:none;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));margin:0 0 40px}
 .etapy li{background:var(--kartka);border-radius:22px;padding:18px}
@@ -87,7 +87,7 @@ dialog .pole img{max-height:min(48vh,360px);min-width:0;flex:0 1 auto;object-fit
 dialog.szeroki .pole img{max-height:70vh;border-radius:14px}
 dialog h3{font-size:26px}dialog p{color:var(--szary);margin-top:6px}
 dialog .zamknij{margin-top:16px;background:var(--fiolet);color:#fff;font-weight:900;padding:11px 24px;border-radius:14px}
-@media(max-width:560px){.gry button{flex:1;padding:10px 8px;font-size:16px}.kadry button{flex-basis:200px}nav{margin:14px 0 0;display:flex}.okaz img{height:92px}.rzad .okaz{flex-basis:156px}.rzad img{height:160px}}
+@media(max-width:560px){.gry button{flex:1;padding:10px 8px;font-size:16px}.kadry button{flex-basis:200px}nav{margin:14px 0 0;display:flex}.okaz img{height:92px}#wieze .okaz img{height:150px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -106,9 +106,9 @@ dialog .zamknij{margin-top:16px;background:var(--fiolet);color:#fff;font-weight:
     <nav aria-label="Części strony"><a href="#mapy">Mapy</a><a href="#stwory">Stwory</a><a href="#wieze">Wieże</a><a href="#proces">Jak powstają</a></nav>
   </div>
 </header>
-  <section id="mapy"><h2>Mapy</h2><p>Każda ma własną porę dnia, kolory i rośliny. Dotknij mapy, żeby ją powiększyć.</p><div class="siatka"></div></section>
+  <section id="mapy"><h2>Mapy</h2><p>Każda ma własną porę dnia, kolory i rośliny, a na każdej najlepiej sprawdza się inny żywioł. Dotknij mapy, żeby ją powiększyć.</p><div class="siatka"></div></section>
   <section id="stwory"><h2>Stwory</h2><p>Lecą, skaczą i pełzną do kryształu. Po dwudziestej fali wracają w mrocznych wersjach.</p><div class="filtry" role="group" aria-label="Pokaż"></div><div class="gablota"></div></section>
-  <section id="wieze"><h2>Wieże</h2><p>Pięć podstawowych, a siedem kolejnych powstaje z ich łączenia.</p><div class="rzad" tabindex="0" role="group" aria-label="Wieże, przewijane w bok"></div></section>
+  <section id="wieze"><h2>Wieże</h2><p id="ile-wiez"></p><div class="filtry" role="group" aria-label="Które wieże pokazać"></div><div class="gablota"></div></section>
   <section id="proces"><h2>Jak powstaje postać</h2><div id="etapy"></div></section>
 </div>
 <div id="fasolka" role="tabpanel" aria-labelledby="t-fasolka" hidden>
@@ -152,10 +152,11 @@ function okaz(plik, n, klasa, fn) {
   b.onclick = () => fn(getComputedStyle(b).backgroundColor);
   return b;
 }
+const MOCNE = { wiatr: "powietrza", ogien: "ognia", grom: "gromu", lod: "lodu i wody" };
 for (const m of GRA.mapy) {
   const b = el("button");
-  b.append(el("img", "", { src: G(m.plik), alt: "", loading: "lazy" }), el("span", "", { textContent: m.n }));
-  b.onclick = () => pokaz([m.plik], m.n);
+  b.append(el("img", "", { src: G(m.plik), alt: "", loading: "lazy" }), el("span", "", { textContent: m.n }), el("small", "", { textContent: "Mocne wieże: " + MOCNE[m.zyw] }));
+  b.onclick = () => pokaz([m.plik], m.n, "Mocne wieże: " + MOCNE[m.zyw]);
   $("#mapy .siatka").append(b);
 }
 // przyciski filtrów nad gablotą: opcje = [[napis, () => lista kart]]
@@ -196,7 +197,12 @@ function zAdresu() {
 gra("lbd");
 zAdresu();
 addEventListener("hashchange", zAdresu);
-for (const w of GRA.wieze) $(".rzad").append(okaz("wieza_" + w.id, w.n, "", (k) => pokaz(["wieza_" + w.id], w.n, w.o, k)));
+// wieże: kolor karty = pierwszy żywioł, w powiększeniu przepis na połączenie
+const ZYW = { ogien: "Ogień", woda: "Woda", ziemia: "Ziemia", lod: "Lód", wiatr: "Powietrze", grom: "Grom" },
+  zlaczone = GRA.wieze.filter((w) => w.l),
+  wieze = (f) => () => GRA.wieze.filter(f).map((w) => okaz("wieza_" + w.id, w.n, "z-" + (w.z[0] || "brak"), (k) => pokaz(["wieza_" + w.id], w.n, w.o + (w.l ? " Powstaje z: " + w.l.join(" + ") + "." : ""), k)));
+$("#ile-wiez").textContent = `Podstawowych: ${GRA.wieze.length - zlaczone.length}. Kolejne ${zlaczone.length} powstają z ich łączenia. Kolor karty to żywioł wieży.`;
+gablota("#wieze", [["Podstawowe", wieze((w) => !w.l)], ["Z łączenia", wieze((w) => w.l)], ...Object.keys(ZYW).map((z) => [ZYW[z], wieze((w) => w.z.includes(z))])]);
 for (const p of PROCES) {
   const ol = el("ol", "etapy");
   p.e.forEach((e, i) => {

@@ -10,14 +10,27 @@ function mrKol(c) {
   if (typeof c !== "string") return c;
   let o = MR_KOL.get(c);
   if (o) return o;
-  let r, g, b, a = 1;
-  if (c.toUpperCase() === SKY_EN_INK) return MR_KOL.set(c, MR_OCZY), MR_OCZY;
+  let r,
+    g,
+    b,
+    a = 1;
+  if (c.toUpperCase() === SKY_EN_INK) return (MR_KOL.set(c, MR_OCZY), MR_OCZY);
   if (c[0] === "#") {
-    const q = c.length < 7 ? c.slice(1).split("").map((x) => x + x).join("") : c.slice(1);
+    const q =
+      c.length < 7
+        ? c
+            .slice(1)
+            .split("")
+            .map((x) => x + x)
+            .join("")
+        : c.slice(1);
     [r, g, b] = [0, 2, 4].map((i) => parseInt(q.slice(i, i + 2), 16));
   } else [r, g, b, a = 1] = (c.match(/[\d.]+/g) || [0, 0, 0]).map(Number);
-  (r /= 255), (g /= 255), (b /= 255);
-  const hi = Math.max(r, g, b), lo = Math.min(r, g, b), d = hi - lo, l = (hi + lo) / 2,
+  ((r /= 255), (g /= 255), (b /= 255));
+  const hi = Math.max(r, g, b),
+    lo = Math.min(r, g, b),
+    d = hi - lo,
+    l = (hi + lo) / 2,
     s = d ? (d / (1 - Math.abs(2 * l - 1))) * (l > 0.85 ? 0.2 : 1) : 0, // bardzo jasne barwy (twarze, brzuszki) nie mogą wyjść niebieskie
     h = !d ? 260 : 60 * (hi === r ? ((g - b) / d + 6) % 6 : hi === g ? (b - r) / d + 2 : (r - g) / d + 4),
     warm = s > 0.55 && l < 0.88 && (h < 70 || h > 320); // żółcie, pomarańcze, czerwienie, róże
@@ -25,13 +38,21 @@ function mrKol(c) {
     ? `hsla(${h < 70 && h > 35 ? 318 : 332},${Math.round(62 + 14 * s)}%,${Math.round(18 + 46 * l)}%,${a})`
     : `hsla(${Math.round(262 + 0.1 * (h - 230))},${Math.round(26 + 22 * s)}%,${Math.round(11 + 40 * l * l + 8 * l)}%,${a})`;
   if (MR_KOL.size > 1500) MR_KOL.clear(); // barwy z płynną przezroczystością
-  return MR_KOL.set(c, o), o;
+  return (MR_KOL.set(c, o), o);
 }
 // Płótno, które samo zamienia każdą ustawianą barwę
 function mrCtx(q) {
   for (const k of ["fillStyle", "strokeStyle"]) {
     const D = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, k);
-    Object.defineProperty(q, k, { configurable: true, get() { return D.get.call(this); }, set(v) { D.set.call(this, mrKol(v)); } });
+    Object.defineProperty(q, k, {
+      configurable: true,
+      get() {
+        return D.get.call(this);
+      },
+      set(v) {
+        D.set.call(this, mrKol(v));
+      },
+    });
   }
   return q;
 }

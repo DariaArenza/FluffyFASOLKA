@@ -79,7 +79,7 @@ function skyAltStar(x, y, r, a) {
 // Altana: płyta, schodek, cztery kolumny (dwie przednie, dwie tylne w cieniu), fryz, kopuła z kulą; w środku złoty dzwonek.
 // W czasie fali dzwonek się kołysze, a od podstawy co chwilę rozchodzi się złoty krąg (przy CALM – nic się nie rusza).
 // Poziomy: 1 – niska, gładka kopuła; 2 – wyższa, złota opaska na fryzie, dwie latarenki przy płycie, żebra kopuły;
-// 3 – jeszcze wyższa, żebra złote, latarenka na szczycie kopuły, większy dzwonek, trzecia latarenka z tyłu; 4 (mistrz) – złota obręcz i trzy krążące gwiazdki.
+// 3 – jeszcze wyższa, żebra złote, latarenka na szczycie kopuły, większy dzwonek, trzecia latarenka z tyłu; 4 (mistrz) – trzy krążące gwiazdki.
 function skyTwAlt(x0, y0, lv, anim, charge) {
   const old = SKY_TWC;
   SKY_TWC = SKY_ALT_P[SKY_ALT_PAL];
@@ -122,7 +122,7 @@ function skyTwAltIn(x, y, lv, seed) {
   ctx.fillStyle = P.sD;
   for (const d of [-2.8, 2.8]) ctx.fillRect(x + d - 1, fy, 2, ch);
   // dzwonek
-  const sw = wave ? 0.35 * Math.sin(4 * t + seed) : 0;
+  const sw = wave ? 0.35 * Math.sin(4 * t + seed) : 0.2 * Math.sin(1.9 * t + seed); // w przerwie kołysze się spokojniej
   skyAltBell(x, fy, lv >= 2 ? 1.35 : 1.1, sw);
   // przednie kolumny z głowicą i bazą
   for (const d of [-cx, cx]) {
@@ -157,7 +157,7 @@ function skyTwAltIn(x, y, lv, seed) {
     skyAltLamp(x - 10, y - 0.5, k, gl);
     skyAltLamp(x + 10, y - 0.5, k * 0.9, gl);
   }
-  // mistrz: tylna połowa obręczy i gwiazdki
+  // mistrz: krążące gwiazdki
   const ringR = R + 5,
     ringY = ftop - 0.4 * R,
     stars = (front) => {
@@ -166,14 +166,7 @@ function skyTwAltIn(x, y, lv, seed) {
         if (Math.sin(b) >= 0 === front) skyAltStar(x + ringR * Math.cos(b), ringY + ringR * 0.32 * Math.sin(b), 2.4, 2 * t + i);
       }
     };
-  if (lv >= 3) {
-    ctx.strokeStyle = "#F4C74F";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.ellipse(x, ringY, ringR, ringR * 0.32, 0, Math.PI, 0);
-    ctx.stroke();
-    stars(false);
-  }
+  if (lv >= 3) stars(false);
   // kopuła
   const Ry = 0.85 * R,
     dome = () => {
@@ -231,16 +224,7 @@ function skyTwAltIn(x, y, lv, seed) {
   circ(x - 0.3, ty - 3.5, 1.2);
   ctx.fillStyle = "#FFF3C4";
   circ(x - 0.7, ty - 3.9, 0.45);
-  if (lv >= 3) {
-    ctx.strokeStyle = "#D9A531";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.ellipse(x, ringY, ringR, ringR * 0.32, 0, 0, Math.PI);
-    ctx.stroke();
-    ctx.fillStyle = "#FFE9A8";
-    circ(x - ringR * 0.55, ringY + ringR * 0.26, 1.1);
-    stars(true);
-  }
+  if (lv >= 3) stars(true);
 }
 // ---------- Podmuch ----------
 // Palety Podmuchu (wybrany szmaragd): s* – filar i płyty, b* – opaski, d* – bęben na głowicy; tuba zawsze złota
@@ -308,44 +292,56 @@ function skyPodHorn(x, cy, L, hb) {
 // Podmuch: szmaragdowy filar (paleta SKY_POD_PAL), na głowicy jasny bęben ze złotą tubą zwróconą w stronę ostatniego celu.
 // Ładowanie – bęben się nadyma; strzał – tuba odskakuje, z wylotu wylatuje obłoczek i białe łuki wiatru.
 // Poziomy: 1 – niski filar, krótka tuba; 2 – wyższy, złota opaska, dwa obłoczki przy płycie; 3 – jeszcze wyższy,
-// druga opaska, dłuższa tuba z szerszym wylotem, trzeci obłoczek z tyłu; 4 (mistrz) – złota obręcz i trzy krążące piórka.
+// druga opaska, dłuższa tuba z szerszym wylotem, trzeci obłoczek z tyłu; 4 (mistrz) – trzy krążące piórka.
 function skyTwPod(x0, y0, lv, anim, charge, w) {
   const old = SKY_TWC;
   SKY_TWC = SKY_POD_P[SKY_POD_PAL];
   ctx.save();
   ctx.translate(x0, y0);
   ctx.scale(SKY_TW_K, SKY_TW_K);
-  skyTwPodIn(0, 0, lv, anim, charge, w && w.aim != null ? w.aim : 0, x0 * 5 + y0);
+  skyTwPodIn(0, 0, lv, anim, charge, ruch(w), x0 * 5 + y0);
   ctx.restore();
   SKY_TWC = old;
 }
-function skyTwPodIn(x, y, lv, anim, charge, aim, seed) {
+// nachylenie trąbki do stwora
+const podKat = (a) => Math.max(-0.45, Math.min(0.45, Math.sin(a) * 0.55));
+// wylot trąbki na mapie
+const podWylot = (w) => {
+  const lv = Math.min(3, w.lv),
+    s = Math.cos(w.aim) < 0 ? -1 : 1;
+  return rchPktS(w, s * SKY_POD_L[lv], -11 - SKY_POD_PH[lv] + SKY_POD_L[lv] * podKat(w.aim));
+};
+function skyTwPodIn(x, y, lv, anim, charge, m, seed) {
+  charge = m.stoi ? 0 : rE(m.z);
   const P = SKY_TWC,
+    sc = rCios(m, -0.07, 0.24, 0.07, 0.5, 1) + 0.012 * Math.sin(1.8 * (CALM ? 0 : T) + seed), // miech: wciąga powietrze, ściska się i wraca
     t = CALM ? 0 : T,
     ph = SKY_POD_PH[lv],
-    rb = 6.5,
-    rt = 4.5,
     base = y - 3,
     top = base - ph - 3,
-    dR = 5.4 * (1 + 0.1 * charge), // bęben nadyma się przy ładowaniu
+    dR = 5.4 * (1 + 0.16 * charge), // bęben nadyma się przy ładowaniu
     cy = top - 5,
-    dir = Math.cos(aim) < 0 ? -1 : 1,
-    tilt = Math.max(-0.35, Math.min(0.35, Math.sin(aim) * 0.5)),
-    L = SKY_POD_L[lv] - 1.5 * anim, // odrzut tuby przy strzale
-    hb = SKY_POD_B[lv],
+    dir = rStr(m),
+    tilt = podKat(m.kat),
+    L = SKY_POD_L[lv] + rCios(m, 0.8, -2.4, 0.05, 0.4), // odrzut tuby przy strzale
+    hb = SKY_POD_B[lv] * (1 + rCios(m, -0.08, 0.3, 0.06, 0.4)),
     bob = (i) => (CALM ? 0 : 0.6 * Math.sin(1.5 * t + i * 2 + seed));
-  skyTwSlab(x, y + 1, 10, 4, 1.8);
   if (lv >= 2) skyPodPuff(x + 4.5, y - 4 + bob(2), 0.75); // trzeci obłoczek za filarem
-  skyTwPillar(x, base, rb, rt, ph);
-  if (lv >= 1) skyTwBand(x, base - 2, rb - 0.4, 2);
-  if (lv >= 2) skyTwBand(x, base - ph + 3, rt + 0.6, 1.6);
-  skyTwSlab(x, base - ph + 0.5, 6.5, 3.5, 1.5);
+  ctx.save();
+  ctx.translate(x, y - 3.4);
+  ctx.scale(1 + 0.45 * sc, 1 - sc);
+  ctx.translate(-x, 3.4 - y);
+  TW_BAZA.pod(lv, top); // miech (28zm)
+  ctx.restore();
+  // bęben z tubą jedzie w dół i w górę razem z miechem
+  ctx.save();
+  ctx.translate(0, sc * (ph + 2.6));
   if (lv >= 1) {
     const k = lv >= 2 ? 1 : 0.8;
     skyPodPuff(x - 9, y + 0.5 + bob(0), k);
     skyPodPuff(x + 9.5, y + 0.5 + bob(1), k * 0.85);
   }
-  // mistrz: tylna połowa obręczy i piórka
+  // mistrz: krążące piórka
   const ringR = 14,
     ringY = cy + 2,
     feathers = (front) => {
@@ -354,14 +350,7 @@ function skyTwPodIn(x, y, lv, anim, charge, aim, seed) {
         if (Math.sin(b) >= 0 === front) skyPodFeather(x + ringR * Math.cos(b), ringY + ringR * 0.32 * Math.sin(b), b + 1.6 + 0.4 * Math.sin(3 * t + i));
       }
     };
-  if (lv >= 3) {
-    ctx.strokeStyle = "#F4C74F";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.ellipse(x, ringY, ringR, ringR * 0.32, 0, Math.PI, 0);
-    ctx.stroke();
-    feathers(false);
-  }
+  if (lv >= 3) feathers(false);
   // złota podpórka bębna
   ctx.fillStyle = "#D9A531";
   ctx.fillRect(x - 2.2, top - 1, 4.4, 2);
@@ -371,7 +360,7 @@ function skyTwPodIn(x, y, lv, anim, charge, aim, seed) {
   ctx.save();
   ctx.translate(x, cy);
   ctx.scale(dir, 1);
-  ctx.rotate(dir * tilt);
+  ctx.rotate(tilt);
   skyPodHorn(0, 0, L, hb);
   // wiatr z wylotu po strzale
   if (anim > 0 && !CALM) {
@@ -417,16 +406,8 @@ function skyTwPodIn(x, y, lv, anim, charge, aim, seed) {
       ctx.stroke();
     }
   }
-  if (lv >= 3) {
-    ctx.strokeStyle = "#D9A531";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.ellipse(x, ringY, ringR, ringR * 0.32, 0, 0, Math.PI);
-    ctx.stroke();
-    ctx.fillStyle = "#FFE9A8";
-    circ(x - ringR * 0.55, ringY + ringR * 0.26, 1.1);
-    feathers(true);
-  }
+  ctx.restore();
+  if (lv >= 3) feathers(true);
 }
 // Rysunki wież (klucz wieży → funkcja), woła je tdTower w 26b
 const SKY_TW_K = 1.25; // powiększenie wież lokacji

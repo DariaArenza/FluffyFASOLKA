@@ -7,6 +7,8 @@
     <style>
       @font-face{font-family:Nunito;src:url(font/nunito-latin-ext.woff2) format("woff2");font-weight:200 1000;unicode-range:U+0100-02FF,U+1E00-1EFF,U+20A0-20CF}
       @font-face{font-family:Nunito;src:url(font/nunito-latin.woff2) format("woff2");font-weight:200 1000;unicode-range:U+0000-00FF,U+2000-206F,U+2122,U+2212}
+      @font-face{font-family:"Baloo 2";src:url(font/baloo2-latin-ext.woff2) format("woff2");font-weight:400 800;unicode-range:U+0100-02FF}
+      @font-face{font-family:"Baloo 2";src:url(font/baloo2-latin.woff2) format("woff2");font-weight:400 800;unicode-range:U+0000-00FF,U+2000-206F}
       html,body{margin:0;height:100%;overflow:hidden;background:#2E2A55;touch-action:none;-webkit-user-select:none;user-select:none}
       canvas{display:block}
       /* telefon w pionie (ROT w 00_baza): obraz obrócony o 90° w prawo */
@@ -27,23 +29,39 @@
     <!-- Kolejność ma znaczenie: zwykłe skrypty, wszystko globalne (jak w Fasolce). 24–27 to kopia silnika Podwodnej twierdzy. -->
     <script src="js/00_baza.js"></script>
     <script src="js/01_pomocnicze.js"></script>
-    <script src="js/02_karty.js"></script>
     <script src="js/24_podwodna_dane.js"></script>
     <script src="js/24a_niebo_trasa.js"></script>
     <script src="js/24c_niebo_wieze.js"></script>
     <script src="js/24e_niebo_laczenie.js"></script>
     <script src="js/24d_niebo_mapa2.js"></script>
     <script src="js/24b_podwodna_mapy.js"></script>
+    <script src="js/24h_niebo_fale.js"></script>
+    <script src="js/24i_niebo_postep.js"></script>
     <script src="js/24f_niebo_mapa3.js"></script>
+    <script src="js/24g_niebo_moce.js"></script>
+    <script src="js/24j_niebo_zywioly.js"></script>
+    <script src="js/24k_niebo_ogien.js"></script>
+    <script src="js/24l_niebo_woda.js"></script>
+    <script src="js/24m_niebo_ziemia.js"></script>
+    <script src="js/24n_niebo_lod.js"></script>
+    <script src="js/24o_niebo_powietrze.js"></script>
+    <script src="js/24p_niebo_grom.js"></script>
+    <script src="js/24pb_niebo_bijace.js"></script>
+    <script src="js/24q_niebo_laczenie2.js"></script>
+    <script src="js/24r_niebo_laczenie3.js"></script>
+    <script src="js/24s_niebo_laczenie4.js"></script>
     <script src="js/33_fale100.js"></script>
     <script src="js/25_podwodna_logika.js"></script>
+    <script src="js/25c_niebo_stwory_ruch.js"></script>
     <script src="js/25b_podwodna_akcje.js"></script>
     <script src="js/26_podwodna_wyglad.js"></script>
     <script src="js/26a_podwodna_dekoracje.js"></script>
     <script src="js/26b_podwodna_wieze_hud.js"></script>
     <script src="js/26c_podwodna_hud.js"></script>
     <script src="js/26f_niebo_ui.js"></script>
+    <script src="js/26fb_niebo_ramka.js"></script>
     <script src="js/26g_niebo_pasek.js"></script>
+    <script src="js/26h_niebo_wejscie_mapy.js"></script>
     <script src="js/26e_podwodna_ekrany.js"></script>
     <script src="js/26d_podwodna_panel.js"></script>
     <script src="js/27_podwodna_sterowanie.js"></script>
@@ -51,6 +69,7 @@
     <script src="js/28b_niebo_wyspy.js"></script>
     <script src="js/28c_niebo_droga.js"></script>
     <script src="js/28d_niebo_obiekty.js"></script>
+    <script src="js/28n_niebo_brama_baza.js"></script>
     <script src="js/28e_niebo_ozdoby.js"></script>
     <script src="js/28f_niebo_ozdoby_b.js"></script>
     <script src="js/28m_niebo_ozdoby2.js"></script>
@@ -64,6 +83,7 @@
     <script src="js/28y_niebo_zwierzaki.js"></script>
     <script src="js/28v_niebo_mapa1.js"></script>
     <script src="js/28w_niebo_ozdoby5.js"></script>
+    <script src="js/28wb_niebo_ozdoby5b.js"></script>
     <script src="js/30_welna_owce.js"></script>
     <script src="js/30b_welna_domek.js"></script>
     <script src="js/30e_welna_ozdoby.js"></script>
@@ -74,12 +94,27 @@
     <script src="js/32_burza_mapa.js"></script>
     <script src="js/32b_burza_gory.js"></script>
     <script src="js/32c_burza_ozdoby.js"></script>
+    <script src="js/32f_burza_ozdoby2.js"></script>
     <script src="js/32d_burza_ruch.js"></script>
     <script src="js/32e_kraina_brama.js"></script>
     <script src="js/28g_niebo_zycie.js"></script>
     <script src="js/28h_niebo_wieze_rys.js"></script>
     <script src="js/28j_niebo_wieze_rys_b.js"></script>
     <script src="js/28p_niebo_laczenie_rys.js"></script>
+    <script src="js/28za_niebo_zywioly_rys.js"></script>
+    <script src="js/28zj_niebo_piecyk_rys.js"></script>
+    <script src="js/28zb_niebo_ogien_rys.js"></script>
+    <script src="js/28zc_niebo_woda_rys.js"></script>
+    <script src="js/28zd_niebo_ziemia_rys.js"></script>
+    <script src="js/28ze_niebo_lod_rys.js"></script>
+    <script src="js/28zf_niebo_powietrze_grom_rys.js"></script>
+    <script src="js/28zg_niebo_laczenie2_rys.js"></script>
+    <script src="js/28zh_niebo_laczenie3_rys.js"></script>
+    <script src="js/28zi_niebo_bijace_rys.js"></script>
+    <script src="js/28zk_niebo_olbrzym_rys.js"></script>
+    <script src="js/28zl_niebo_poziomy_rys.js"></script>
+    <script src="js/28zm_niebo_podstawy_rys.js"></script>
+    <script src="js/28zn_niebo_ruch_wiez.js"></script>
     <script src="js/28k_niebo_stwory.js"></script>
     <script src="js/28z_niebo_znikanie.js"></script>
     <script src="js/28l_niebo_stwory2.js"></script>
@@ -87,6 +122,7 @@
     <script src="js/33b_mroczne.js"></script>
     <script src="js/33c_nowe_stwory.js"></script>
     <script src="js/31_kraina_rysunek.js"></script>
+    <script src="js/31e_kraina_budowle.js"></script>
     <script src="js/31b_kraina_wiatru.js"></script>
     <script src="js/31c_kraina_ekran.js"></script>
     <script src="js/31d_kraina_ramka.js"></script>
@@ -101,6 +137,19 @@
     <script src="js/29g_niebo_przeloty.js"></script>
     <script src="js/33d_gwiazdki.js"></script>
     <script src="js/33e_zapis.js"></script>
+    <script src="js/33f_ulepszenia_ikony.js"></script>
+    <script src="js/34_tempo.js"></script>
+    <script src="js/34b_karty.js"></script>
+    <script src="js/34c_karty_ikony.js"></script>
+    <script src="js/34d_moc_myszki.js"></script>
+    <script src="js/34e_karty_mapa.js"></script>
+    <script src="js/35_zjawiska.js"></script>
+    <script src="js/35b_zlap_wiatr.js"></script>
+    <script src="js/36_uczenie.js"></script>
+    <script src="js/37_premie.js"></script>
+    <script src="js/38_kupiec.js"></script>
+    <script src="js/38b_kupiec_rys.js"></script>
+    <script src="js/38c_kupiec_okno.js"></script>
     <script src="js/99_start.js"></script>
   </body>
 </html>

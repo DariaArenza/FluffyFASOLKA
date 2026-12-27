@@ -9,7 +9,7 @@ const tdFarMax = () => (TD.inf ? (tdFarOn() ? TD_FAR : 0) : TD.L.waves);
 
 // ---------- stwory ----------
 // Pola nowych mocy: base – z którego stwora jest wersja mroczna (rysunek, dźwięk), far – od której fali, noKb – nie da się go cofnąć,
-// noSlow – nie da się go spowolnić ani zatrzymać (działa tylko obłok myszki), tar – [co ile s, zasięg, część zdrowia sąsiada] tarcza dla innych,
+// noSlow – nie da się go spowolnić ani zatrzymać (działa tylko obłok myszki, 34d), tar – [co ile s, zasięg, część zdrowia sąsiada] tarcza dla innych,
 // lecz – [co ile s, zasięg, część zdrowia] leczenie innych, pek – [poniżej jakiej części zdrowia, mnożnik szybkości] pancerz pęka,
 // fazy – boss w trzech etapach (tdFaza), twinHp – z jaką częścią zdrowia wraca iskierka
 const TD_MROK = {
@@ -47,30 +47,71 @@ const tdFarFoe = (t) => TD_EN[t].far || 0;
 // ---------- zdrowie i szybkość ----------
 // Po fali 20: zdrowie × (1 + a·s + b·s²), s – ile fal po ostatniej fali mapy; po setnej fali każda dokłada jeszcze 6%.
 // Kształt wspólny dla map, a mapa może mieć własny mnożnik (pole farMul).
-let TD_FAR_HP = [0.03, 0.0007]; // symulacja 24.12.2026: patrz dziennik
+let TD_FAR_HP = [0.08, 0.006]; // [0.05, 0.0012] przed kartami (34b); symulacja 24.12.2026: docs/td/balans.md
 function tdInfHp(L, n) {
   const s = Math.max(0, n + 1 - L.waves),
     q = Math.min(s, TD_FAR - L.waves);
   return s ? 1 + (L.farMul || 1) * (TD_FAR_HP[0] * q + TD_FAR_HP[1] * q * q) * (1 + 0.06 * (s - q)) : 1;
 }
-// Szybkość: do 20. fali +2,5% na falę, potem tylko +0,3% – inaczej w setnej fali stwory byłyby ponad 3 razy szybsze
-const tdSpMul = (L, n) => 1 + 0.025 * Math.min(n, L.waves - 1) + 0.003 * Math.max(0, n + 1 - L.waves);
+// Szybkość: do 20. fali +1,8% na falę, potem tylko +0,3% – inaczej w setnej fali stwory byłyby ponad 3 razy szybsze
+const TD_SPW = [0.018, 0.003]; // przyrost na falę: do 20. i po niej
+const tdSpMul = (L, n) => 1 + TD_SPW[0] * Math.min(n, L.waves - 1) + TD_SPW[1] * Math.max(0, n + 1 - L.waves);
 
 // ---------- skład późnych fal ----------
 const TD_FAR_G = {
   lat: (m) => Array.from({ length: 7 }, (_, i) => [m + "lat", i ? 0.28 : 1.1]),
-  chm: (m) => [[m + "chm", 1], [m + "chm", 0.7]],
-  kpt: (m) => [[m + "kpt", 1.1], [m + "kpt", 0.6], [m + "kpt", 0.6]],
-  por: (m) => [[m + "chm", 1.1], [m + "por", 0.5], [m + "lat", 0.35], [m + "lat", 0.3], [m + "lat", 0.3]],
+  chm: (m) => [
+    [m + "chm", 1],
+    [m + "chm", 0.7],
+  ],
+  kpt: (m) => [
+    [m + "kpt", 1.1],
+    [m + "kpt", 0.6],
+    [m + "kpt", 0.6],
+  ],
+  por: (m) => [
+    [m + "chm", 1.1],
+    [m + "por", 0.5],
+    [m + "lat", 0.35],
+    [m + "lat", 0.3],
+    [m + "lat", 0.3],
+  ],
   duch: (m) => [[m + "duch", 1.6]],
-  bal: (m) => [[m + "bal", 1.2], [m + "bal", 0.8]],
-  zaj: (m) => [[m + "zaj", 1.1], [m + "zaj", 0.6]],
-  par: (m) => [[m + "par", 1.2], [m + "chm", 0.5], [m + "chm", 0.8]],
-  sli: (m) => [[m + "sli", 1.5], [m + "chm", 0.9]],
-  isk: (m) => [[m + "isk", 1.1], [m + "isk", 0.35]],
-  kom: () => [["kom", 1.1], ["kom", 0.5]],
-  zol: (m) => [["zol", 1.3], [m + "kpt", 0.6], [m + "chm", 0.5]],
-  cma: (m) => [["cma", 1.2], [m + "chm", 0.5], [m + "zaj", 0.5]],
+  bal: (m) => [
+    [m + "bal", 1.2],
+    [m + "bal", 0.8],
+  ],
+  zaj: (m) => [
+    [m + "zaj", 1.1],
+    [m + "zaj", 0.6],
+  ],
+  par: (m) => [
+    [m + "par", 1.2],
+    [m + "chm", 0.5],
+    [m + "chm", 0.8],
+  ],
+  sli: (m) => [
+    [m + "sli", 1.5],
+    [m + "chm", 0.9],
+  ],
+  isk: (m) => [
+    [m + "isk", 1.1],
+    [m + "isk", 0.35],
+  ],
+  kom: () => [
+    ["kom", 1.1],
+    ["kom", 0.5],
+  ],
+  zol: (m) => [
+    ["zol", 1.3],
+    [m + "kpt", 0.6],
+    [m + "chm", 0.5],
+  ],
+  cma: (m) => [
+    ["cma", 1.2],
+    [m + "chm", 0.5],
+    [m + "zaj", 0.5],
+  ],
   zuk: () => [["zuk", 1.4]],
 };
 const TD_FAR_POOL = ["lat", "chm", "lat", "kpt", "por", "duch", "bal", "zaj", "par", "sli", "isk", "chm"];
@@ -86,17 +127,26 @@ function tdWaveFar(L, w) {
     pool = TD_FAR_POOL.concat(...TD_NOWE.filter((t) => w >= TD_EN[t].far).map((t) => [t, t])),
     nowy = TD_EORD.find((t) => TD_EN[t].far === w && !TD_EN[t].boss), // debiut stwora
     groups = [],
+    // żywioł mapy (24h): rodzaj z L.ile trafia się tyle razy częściej, a zamiast Chmuraka obok innych idzie L.obok
+    ile = L.ile || {},
+    waga = pool.map((k) => (ile[k] === undefined ? 1 : ile[k])),
+    suma = waga.reduce((a, b) => a + b, 0),
+    los = () => {
+      let q = r() * suma;
+      const i = waga.findIndex((u) => (q -= u) < 0);
+      return pool[i < 0 ? 0 : i];
+    },
     // przedrostek „m” tylko tam, gdzie wszystkie stwory grupy mają już wersję mroczną
     add = (k, m) => {
-      const g = TD_FAR_G[k](m);
+      const g = TD_FAR_G[k](m).map((q) => (L.obok && k !== "chm" && q[0] === m + "chm" ? [m + L.obok, q[1]] : q));
       groups.push(g.map(([t, a]) => [w >= tdFarFoe(t) ? t : tdRodz(t), a]));
     };
   if (nowy) for (let i = 0; i < 3; i++) add(tdRodz(nowy), "m");
   // w każdej fali kończącej się na 3 i 8 połowa grup to jeden rodzaj
-  const th = w % 5 === 3 && !nowy ? pool[Math.floor(r() * pool.length)] : "",
+  const th = w % 5 === 3 && !nowy ? los() : "",
     N = Math.round(12 + 0.13 * Math.min(s, 100));
   while (groups.length < N) {
-    const k = th && groups.length < N / 2 ? th : pool[Math.floor(r() * pool.length)];
+    const k = th && groups.length < N / 2 ? th : los();
     add(k, mrok(k));
   }
   for (let t = groups.length - 1; t > 0; t--) {
@@ -119,12 +169,17 @@ function tdWaveFar(L, w) {
   for (const e of out) e[1] *= tight;
   out[0][1] = 0.6;
   out.theme =
-    w === TD_FAR ? "Setna fala: Nocny Smok!"
-    : bn > 1 ? `Bossowie: ${bn}!`
-    : bn ? "Boss: " + TD_EN[w >= 50 ? "m" + B : B].n + "!"
-    : nowy ? "Nowość: " + TD_EN[nowy].n + "!"
-    : th ? "Dużo jednego: " + TD_EN[th].n + "!"
-    : "";
+    w === TD_FAR
+      ? "Setna fala: Nocny Smok!"
+      : bn > 1
+        ? `Bossowie: ${bn}!`
+        : bn
+          ? "Boss: " + TD_EN[w >= 50 ? "m" + B : B].n + "!"
+          : nowy
+            ? "Nowość: " + TD_EN[nowy].n + "!"
+            : th
+              ? "Dużo jednego: " + TD_EN[th].n + "!"
+              : "";
   return out;
 }
 
@@ -155,7 +210,7 @@ function tdFaza(e) {
   e.faza = f;
   for (let i = 0; i < 6; i++) tdFoeChild(i % 3 ? "mlat" : "kom", e.route, e.d + 60 - 22 * i, 1, { gold: 1, off: 6 * ((i % 3) - 1) });
   for (const o of tdObok(e, 160)) o.tarS = o.tarM = Math.max(o.tarS || 0, 0.3 * o.max);
-  if (f === 2) (e.sp *= TD_SMO_SP), (e.stunCd = Math.min(e.stunCd, 1));
+  if (f === 2) ((e.sp *= TD_SMO_SP), (e.stunCd = Math.min(e.stunCd, 1)));
   TD.rings.push({ k: "tarcza", x: e.x, y: e.y, r: 160, t: 0, max: 1 });
   tdMsg(f === 1 ? "Nocny Smok woła pomocników!" : "Nocny Smok się rozpędza!", 3);
   tdSfx("boss2");
@@ -174,6 +229,8 @@ function tdTarHit(e, dmg) {
 const TD_RKM = 3;
 const TD_RK = {
   dmg: [1, 1.7, 2.7, 4.2],
+  ogp: [1, 1.7, 2.7, 4.2],
+  smd: [1, 1.7, 2.7, 4.2],
   rate: [1, 0.94, 0.88, 0.82],
   rng: [1, 1.04, 1.08, 1.12],
   slow: [1, 0.94, 0.88, 0.82],
@@ -182,17 +239,25 @@ const TD_RK = {
   kb: [1, 1.08, 1.16, 1.24],
 };
 const TD_RKP = { haste: 0.04, amp: 0.1, weak: 0.08, stop: 0.1, chain: 1 };
-let TD_RK_COST = [[400, 1], [800, 2], [1500, 3]]; // [monety, ◆] za poziom 5, 6 i 7; połączone wieże płacą TD_RK_MIX razy więcej monet
+let TD_RK_COST = [
+  [400, 1],
+  [800, 2],
+  [1500, 3],
+]; // [monety, ◆] za poziom 5, 6 i 7; połączone wieże płacą TD_RK_MIX razy więcej monet
 const TD_RK_MIX = 1.5;
 // Wartość statystyki key wieży k na poziomie lv i randze rk
 function tdLvV(k, key, lv, rk) {
   const a = TD_TOWERS[k][key];
-  let v = a ? a[lv] : 0;
+  let v = a ? tdObie(k, key, a, lv, rk) : 0; // 7. poziom łączy obie drogi (24g)
+  if (key === "chain" && v && tdDrz("grom2")) v += 1; // drzewko Ulepszeń (33d)
+  if (key === "heavy" && k === "pod" && tdDrz("pod3")) v = Math.max(v, 0.25);
+  if (key === "stop" && v && tdDrz("mro3") && drzZyw(k, "mro")) v += 0.3;
+  if (key === "rng" && v < TD_ALL && tdDrz("pow1") && drzZyw(k, "pow")) v = Math.round(1.15 * v);
   if (!rk || !v) return v || 0;
   if (key === "rate" && k === "wia") return v;
   if (TD_RK[key]) v = v >= TD_ALL ? v : v * TD_RK[key][rk];
   else if (TD_RKP[key]) v += TD_RKP[key] * rk;
-  return key === "dmg" || key === "rng" || key === "area" || key === "kb" ? Math.round(v) : Math.round(v * 100) / 100;
+  return key === "dmg" || key === "ogp" || key === "smd" || key === "rng" || key === "area" || key === "kb" ? Math.round(v) : Math.round(v * 100) / 100;
 }
 const tdRkN = (w) => Math.min(3, w.lv) + 1 + (w.rk || 0); // poziom do pokazania: 1–7
 function tdRkUp(w) {
@@ -209,6 +274,7 @@ function tdRkBuy(w) {
     w.freshEn = (w.freshEn || 0) + up[1];
   }
   w.rk = (w.rk || 0) + 1;
+  tdMocMsg(w);
   tdFx(w.x, w.y - 14, "#E7C9FF", 14, true);
   TD.rings.push({ k: "up4", x: w.x, y: w.y, b: 1, t: 0, max: 1.1 });
   tdSfx("master");
@@ -218,8 +284,9 @@ function tdRkBuy(w) {
 const TD_FAR_STARS = 3; // tyle gwiazdek do Ulepszeń daje pierwsze pokonanie setnej fali na mapie
 function tdFarWin() {
   const i = TD.lv,
-    first = !TDS.w100[i];
-  TDS.w100[i] = 1;
+    W = tdWyn(),
+    first = !W.w100[i];
+  W.w100[i] = 1;
   tdInfSave();
   TD.res = { win: true, far: 1, first, cleared: TD.wave, ch: 0, hats: [], stars: 3, shown: false, t: 0 };
   TD.mode = "win";
@@ -232,3 +299,13 @@ function tdFarWin() {
   TD.joy = 99;
   tdSfx("win");
 }
+
+// Złapany wiatr (35b): o tyle najwyżej cofa stwora; tutaj, bo używa tego Poradnik (29c)
+const WI_DAL = 130;
+
+// ---------- stwory się uczą (36) ----------
+// od – po której fali pierwszy raz, co – co ile fal, k – o ile mniej zadaje znana wieża po pierwszej nauce, kr – o ile więcej po każdej następnej, max – najwięcej,
+// zap – ile fal wcześniej zapowiedź
+const UCZ = { od: 30, co: 10, k: 0.2, kr: 0.07, max: 0.6, zap: 3 };
+// O ile mniej zadaje znana wieża po nauce w fali n
+const uczIle = (n) => Math.min(UCZ.max, UCZ.k + UCZ.kr * Math.max(0, Math.round((n - UCZ.od) / UCZ.co)));

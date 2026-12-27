@@ -8,14 +8,24 @@ try {
   else {
     // kto już grał przed albumem, zna stwory z fal, które przeszedł
     const b = Math.max(...TDS.best);
-    for (const [k, w] of [["lat", 1], ["chm", 3], ["kpt", 5], ["por", 8], ["boss", 10], ["duch", 11]]) if (b >= w) TD_ALBUM.seen[k] = 1;
+    for (const [k, w] of [
+      ["lat", 1],
+      ["chm", 3],
+      ["kpt", 5],
+      ["por", 8],
+      ["boss", 10],
+      ["duch", 11],
+    ])
+      if (b >= w) TD_ALBUM.seen[k] = 1;
   }
 } catch (err) {}
+// Stwory bez mocy: zamiast okienka krótki komunikat, żeby pierwsza gra nie stawała co chwilę
+const TD_PROSTE = { lat: "szybki, ale słaby. Bij go gromem albo ziemią", chm: "powolny, ale wytrzymały. Bij go wieżami powietrza" };
 function tdAlbumMeet(t) {
   const A = TD_ALBUM;
   if (A.seen[t]) return;
   A.seen[t] = 1;
-  if (TD_TIPS) A.q.push(t);
+  if (TD_TIPS) TD_PROSTE[t] ? tdMsg(`Nowy stwór: ${TD_EN[t].n} – ${TD_PROSTE[t]}`, 4) : A.q.push(t);
   try {
     localStorage.setItem("lbd_album", JSON.stringify(A.seen));
   } catch (err) {}
@@ -23,6 +33,7 @@ function tdAlbumMeet(t) {
 // Woła updateTD: otwiera kartę nowego stwora, gdy nic innego nie jest na ekranie (boss najpierw robi swoje wejście)
 function tdAlbumTick() {
   const A = TD_ALBUM;
+  tdDrogaPo(); // 29h
   if (A.open || !A.q.length || TD.bossIn || TD.menu || TD.merge) return;
   A.foe = A.q.shift();
   A.open = A.foe === "droga" ? "droga" : "foe";
@@ -37,7 +48,7 @@ function tdAlbumClose() {
 function tdAlbumMute() {
   tdAlbumClose();
   if (TD_TIPS) tdTipsSet();
-  tdMsg("Podpowiedzi wyłączone. Włączysz je w Menu", 3);
+  tdMsg("Podpowiedzi wyłączone. Włączysz je w Ustawieniach", 3);
 }
 // „Co robić” na zielonej ramce; zwraca wysokość
 function tdRada(s, x, y, w) {
@@ -88,23 +99,33 @@ function tdAlbumDraw() {
   ctx.fillRect(0, 0, VW, VH);
   (A.open === "droga" ? tdDrogaNowe : tdAlbumFoe)(A);
 }
-// Trzy strony (A.pg): zwykłe stwory, mroczne i nowe z fal 21–100 (33)
-const TD_ALB_PG = [["Fale 1–20", (t) => !tdFarFoe(t)], ["Mroczne", (t) => !!TD_EN[t].base], ["Nowe z późnych fal", (t) => tdFarFoe(t) && !TD_EN[t].base]];
+// Strony (A.pg): zwykłe stwory, mroczne i nowe z fal 21–100 (33), a na końcu tabela wrażliwości na żywioły (zyTabelaStw, 28za)
+const TD_ALB_PG = [
+  ["Fale 1–20", (t) => !tdFarFoe(t)],
+  ["Mroczne", (t) => !!TD_EN[t].base],
+  ["Nowe z późnych fal", (t) => tdFarFoe(t) && !TD_EN[t].base],
+];
+const TD_ALB_ZYW = 3;
 function tdAlbumAll(x, y, w, bot) {
   const A = TD_ALBUM,
-    all = TD_EORD.filter(TD_ALB_PG[A.pg || 0][1]),
+    zyw = A.pg === TD_ALB_ZYW,
+    all = TD_EORD.filter(TD_ALB_PG[zyw ? 0 : A.pg || 0][1]),
     n = all.length,
     cols = Math.min(7, n),
     cw = Math.min(100, w / cols),
     top = y + 28,
     ch = Math.min(130, (bot - top) / Math.ceil(n / cols));
   let bx = x;
-  TD_ALB_PG.forEach(([s], i) => {
-    const bw = [86, 76, 138][i];
+  [...TD_ALB_PG, ["Na co podatne"]].forEach(([s], i) => {
+    const bw = [80, 72, 132, 112][i];
     tdBtn(bx, y - 3, bw, 23, s, () => ((A.pg = i), tdSfx("tap")), { violet: (A.pg || 0) === i, soft: 1, fs: 11 });
     bx += bw + 6;
   });
-  tdDataText(`Dotknij stwora. Poznane: ${TD_EORD.filter((t) => A.seen[t]).length}/${TD_EORD.length}`, x + w, y + 12, TDF(700, 11.5), TDUI.sub, "right", w - (bx - x) - 6);
+  if (zyw) {
+    zyTabelaStw(x, y + 26, w);
+    return void tdRulesHint("Każdy stwór ma stały żywioł, mroczny taki sam jak zwykły. Dotknij stwora, aby poznać szczegóły.", x, bot - 20, w);
+  }
+  tdDataText(`Poznane: ${TD_EORD.filter((t) => A.seen[t]).length}/${TD_EORD.length}`, x + w, y + 12, TDF(700, 11.5), TDUI.sub, "right", w - (bx - x) - 6);
   all.forEach((t, i) => {
     const row = Math.floor(i / cols),
       inRow = Math.min(cols, n - row * cols), // ostatni, niepełny rząd stoi na środku
@@ -115,8 +136,8 @@ function tdAlbumAll(x, y, w, bot) {
     ctx.fillStyle = ok ? (b ? "#FFE9C7" : "#EFE8FA") : "#EDEAF3";
     rr(cx - cw / 2 + 2.5, cy, cw - 5, ch - 7, 13);
     ctx.fill();
-    const my = cy + (ch - 34) / 2 + 3;
-    if (ok) tdFoeIcon(t, cx, my + ({ kro: 7, par: 3, bal: 3, smo: 12 }[tdRodz(t)] || 0), t === "smo" ? 0.72 : b ? 0.8 : 1.5);
+    const my = cy + (ch - 7 - ZY_DOM - 24) / 2 + 3;
+    if (ok) tdFoeIcon(t, cx, my + ({ kro: 7, par: 3, bal: 3, smo: 12 }[tdRodz(t)] || 0), t === "smo" ? 0.68 : tdRodz(t) === "kro" ? 0.62 : b ? 0.74 : tdRodz(t) === "par" ? 1.25 : 1.4);
     else {
       const k = b ? 64 : 120;
       ctx.drawImage(tdSil(t, "#C9C1DB"), cx - k / 2, my - k * 0.575 + ({ kro: 7, smo: 12 }[tdRodz(t)] || 0), k, k);
@@ -125,7 +146,8 @@ function tdAlbumAll(x, y, w, bot) {
     ctx.font = TDF(800, 10.5);
     ctx.textAlign = "center";
     const L = tdWrap(ok ? TD_EN[t].n : "?", cw - 10);
-    L.forEach((l, j) => ctx.fillText(l, cx, cy + ch - 15 - 11 * (L.length - 1 - j), cw - 8));
+    L.forEach((l, j) => ctx.fillText(l, cx, cy + ch - ZY_DOM - 17 - 11 * (L.length - 1 - j), cw - 8));
+    if (ok) zyDomena(t, cx - cw / 2 + 6, cy + ch - ZY_DOM - 11, cw - 12);
     if (ok) TDui.push({ x: cx - cw / 2, y: cy, w: cw, h: ch - 6, fn: () => tdRulesCard(t) });
   });
 }
@@ -146,6 +168,7 @@ function tdAlbumFoe(A) {
   ctx.fillStyle = "rgba(255,255,255,.6)";
   circ(x + 74, y + 90, 40);
   tdFoeIcon(t, x + 80, y + 100 + ({ kro: 10, par: 8, smo: 16 }[tdRodz(t)] || 3), t === "smo" ? 1.15 : d.boss ? 1.45 : tdFarFoe(t) && !d.base ? 2.4 : 3);
+  zyWrazlTxt(t, x + 16, y + 170, 132); // pod obrazkiem
   ctx.textAlign = "left";
   ctx.fillStyle = TDUI.title;
   ctx.font = TDF(900, 18);

@@ -38,7 +38,9 @@ const zapisz = (n, url) => fs.writeFileSync(OUT + n + ".webp", Buffer.from(url.s
     });
     const wieze = Object.keys(TD_TOWERS).filter((k) => TD_TOWERS[k].d && TD_TOWERS[k].rng).map((k) => {
       wez("wieza_" + k, 9, () => tdTower({ k, x: 0, y: 0, lv: 3, rk: 0, anim: 0, cd: 1, stun: 0, aim: -1.57 }));
-      return { id: k, n: TD_TOWERS[k].n, o: TD_TOWERS[k].s || TD_TOWERS[k].d };
+      // l – z czego powstaje (tylko połączone), z – żywioły
+      const l = TD_MIXORD.includes(k) ? tdMixFrom(k) : null;
+      return { id: k, n: TD_TOWERS[k].n, o: TD_TOWERS[k].s || TD_TOWERS[k].d, z: zyWM({ k }), l: l && l.map((q) => (k === "dal" && q === "alt" ? "Altana na 4. poziomie z „Dalekim wzrokiem”" : lacNazwa(q, k))) };
     });
     ctx = main; S = zS; dpr = zD;
     return { obr, stwory, wieze };
@@ -49,16 +51,19 @@ const zapisz = (n, url) => fs.writeFileSync(OUT + n + ".webp", Buffer.from(url.s
   for (const [lv, plik] of [[0, "laka"], [1, "ogrod"], [3, "burza"], [2, "welna"]]) {
     mapy.push(await p.evaluate((lv) => {
       tdStart(lv);
+      // wieże pasujące do żywiołu mapy; kartN – bez okienka wyboru karty na obrazku
+      const WZ = { wiatr: ["wia", "ste", "dzw", "alt", "kog"], ogien: ["lam", "soc", "alt", "pie", "jaj"], grom: ["grom", "mag", "cew", "alt", "slo"], lod: ["blw", "akw", "gal", "alt", "ban"] }[TD.L.zyw];
+      TD.kartN = 99; TD.kup = null;
       TD.msg = null; TD.coins = 9e4; TD_ALBUM.q = []; TD_ALBUM.open = "";
-      tdPads().forEach((q, i) => i % 2 || (tdBuild(q.x, q.y, ["kry", "grom", "wia", "alt", "pod"][(i / 2 + lv) % 5]), (TD.towers[TD.towers.length - 1].lv = 3)));
+      tdPads().forEach((q, i) => i % 2 || (tdBuild(q.x, q.y, WZ[(i / 2) % WZ.length]), (TD.towers[TD.towers.length - 1].lv = 3)));
       TD.fx = []; TD.txt = []; TD.rings = []; TD.wave = 12; TD.mode = "wave"; TD.menu = null;
       ["lat", "chm", "kpt", "zaj", "par", "bal"].forEach((t, i) => { const e = tdFoeNew(t); e.d = 130 + i * 95; tdPosAt(e); TD.enemies.push(e); });
       TD_ALBUM.q = []; TD_ALBUM.open = "";
-      return { n: TD_LEVELS[lv].name };
+      return { n: TD_LEVELS[lv].name, zyw: TD_LEVELS[lv].zyw };
     }, lv));
     // cała mapa naraz: 960×540 zamiast widoku z telefonu
     zapisz("mapa_" + plik, await p.evaluate(() => {
-      tdHUD = () => {};
+      tdHUD = tdDrawChm = () => {}; // bez pasków i napisów „Rozwiej”
       cv.width = 1600; cv.height = 900;
       VW = TD_W; VH = TD_H; GX = 0; dpr = 1; S = 1600 / TD_W;
       TDST.k = "";

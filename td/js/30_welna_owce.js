@@ -281,8 +281,12 @@ const WE_OWCE = {
 };
 const weNogi = (X) => {
   for (const x of X) {
-    ctx.fillStyle = "#C79AA0"; rr(x - 2.3, -10, 4.8, 11, 2); ctx.fill();
-    ctx.fillStyle = "#8C6088"; rr(x - 2.3, -2, 4.8, 3.4, 1.4); ctx.fill();
+    ctx.fillStyle = "#C79AA0";
+    rr(x - 2.3, -10, 4.8, 11, 2);
+    ctx.fill();
+    ctx.fillStyle = "#8C6088";
+    rr(x - 2.3, -2, 4.8, 3.4, 1.4);
+    ctx.fill();
   }
 };
 const weRuno = (R, C) => {
@@ -293,7 +297,17 @@ const weRuno = (R, C) => {
 function weTulow(o) {
   const d = o.stoi ? -6 : 0;
   if (o.stoi) weNogi([-10, -3, 8, 14]);
-  weRuno([[-12, -18 + d, 9], [2, -23 + d, 10.5], [15, -17 + d, 9], [-11, -7 + d, 8], [4, -10 + d, 10], [17, -7 + d, 8]], WELNA[o.w]);
+  weRuno(
+    [
+      [-12, -18 + d, 9],
+      [2, -23 + d, 10.5],
+      [15, -17 + d, 9],
+      [-11, -7 + d, 8],
+      [4, -10 + d, 10],
+      [17, -7 + d, 8],
+    ],
+    WELNA[o.w],
+  );
 }
 // głowa wokół (0,0) = środek pyszczka; miejsce na tułowiu – weGlowaXY
 function weGlowa(spi) {
@@ -302,7 +316,10 @@ function weGlowa(spi) {
   weKwiat(0, -17.5, 3, "#F7A98C");
 }
 const weGlowaXY = (o) => [-14, o.stoi ? -20 : -14];
-const weCien = (x, w) => { ctx.fillStyle = TS.sh; ell(x, 1, w, 6); };
+const weCien = (x, w) => {
+  ctx.fillStyle = TS.sh;
+  ell(x, 1, w, 6);
+};
 // Oczko w barwach świtu; brzeg z obłoczków, w wodzie obłoczki-lilie; błyski i kręgi rysuje warstwa ruchoma (30d)
 SKY_DECO.oczko = () => {
   ctx.fillStyle = "#9C88C8";
@@ -321,13 +338,24 @@ SKY_DECO.oczko = () => {
   ctx.fillStyle = G;
   ell(0, 1.2, 31.5, 8);
   // jaśniejsza woda bliżej środka i odbite obłoczki
-  ctx.fillStyle = "rgba(255,240,232,.4)"; ell(3, 2.4, 21, 4.6);
+  ctx.fillStyle = "rgba(255,240,232,.4)";
+  ell(3, 2.4, 21, 4.6);
   ctx.fillStyle = "rgba(255,255,255,.55)";
-  for (const [x, y, r] of [[-20, 0.4, 2.4], [-16, -0.6, 3], [-11, 0.2, 2.4]]) ell(x, y, r * 1.5, r * 0.5);
+  for (const [x, y, r] of [
+    [-20, 0.4, 2.4],
+    [-16, -0.6, 3],
+    [-11, 0.2, 2.4],
+  ])
+    ell(x, y, r * 1.5, r * 0.5);
   // lilie: listek i kwiat
-  for (const [x, y, r, c] of [[-17, 5, 4.6, "#fff"], [19, 5.4, 3.8, "#F7A98C"]]) {
-    ctx.fillStyle = "#8C79CF"; ell(x, y + 0.7, r, r * 0.42);
-    ctx.fillStyle = "#B3A2E8"; ell(x, y, r * 0.92, r * 0.38);
+  for (const [x, y, r, c] of [
+    [-17, 5, 4.6, "#fff"],
+    [19, 5.4, 3.8, "#F7A98C"],
+  ]) {
+    ctx.fillStyle = "#8C79CF";
+    ell(x, y + 0.7, r, r * 0.42);
+    ctx.fillStyle = "#B3A2E8";
+    ell(x, y, r * 0.92, r * 0.38);
     weKwiat(x + 0.6, y - 1.2, r * 0.46, c);
   }
   weKwiat(-36, 5, 3.8);
@@ -338,7 +366,17 @@ SKY_DECO.oczko = () => {
 // Owca na pastwisku: tułów i głowa przy trawie
 function wePasieTulow() {
   weNogi([-6, 1, 12, 18]);
-  weRuno([[-7, -22, 9], [6, -28, 10.5], [19, -23, 9], [-7, -12, 8], [8, -15, 10], [21, -12, 8]], WELNA.dol);
+  weRuno(
+    [
+      [-7, -22, 9],
+      [6, -28, 10.5],
+      [19, -23, 9],
+      [-7, -12, 8],
+      [8, -15, 10],
+      [21, -12, 8],
+    ],
+    WELNA.dol,
+  );
 }
 function wePasieGlowa() {
   weBuzia(0.66, 1, 0);

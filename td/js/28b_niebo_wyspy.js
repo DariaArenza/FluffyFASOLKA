@@ -79,7 +79,7 @@ function skyIsles() {
         g = [["e", x, y + 1, rx, 12.5 + 3 * r()]],
         side = r() < 0.5 ? -1 : 1;
       if (r() < 0.5) g.push(["e", x + side * (rx - 4), y + 3 + 3 * r(), 9 + 5 * r(), 7 + 2 * r()]);
-      list.push({ g, face: 9 + 5 * r(), cone: 24 + 14 * r(), small: 1, pal: r() < 0.5 ? 1 : 0, });
+      list.push({ g, face: 9 + 5 * r(), cone: 24 + 14 * r(), small: 1, pal: r() < 0.5 ? 1 : 0 });
     }
   for (const G of list) {
     G.x0 = Math.min(...G.g.map((sh) => (sh[0] === "e" ? sh[1] - sh[3] : sh[1])));
@@ -112,7 +112,10 @@ function skyIsles() {
       }
       // głębokość skały w x (między wierzchołkami spodu)
       const dep = (x) => {
-        const i = Math.max(1, G.bot.findIndex((b) => b.x >= x)),
+        const i = Math.max(
+            1,
+            G.bot.findIndex((b) => b.x >= x),
+          ),
           a = G.bot[i - 1],
           b = G.bot[i];
         return a.d + ((b.d - a.d) * (x - a.x)) / (b.x - a.x || 1);

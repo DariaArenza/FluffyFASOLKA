@@ -17,7 +17,7 @@ function przUpd(dt) {
   if (p.k) {
     p.t += dt;
     p.z = Math.max(0, Math.min(1, p.z + (boss ? -dt : dt)));
-    if (p.t >= PRZ_CZAS[p.k] || (boss && !p.z)) (p.k = null), (p.w = przOdstep());
+    if (p.t >= PRZ_CZAS[p.k] || (boss && !p.z)) ((p.k = null), (p.w = przOdstep()));
     return;
   }
   if (boss || (p.w -= dt) > 0) return;
@@ -32,7 +32,9 @@ function przUpd(dt) {
 }
 // miejsce ptaka nr j w kluczu
 function przPtak(p, j) {
-  const u = p.t / PRZ_CZAS.ptaki, r = Math.ceil(j / 2), s = j % 2 ? -1 : 1;
+  const u = p.t / PRZ_CZAS.ptaki,
+    r = Math.ceil(j / 2),
+    s = j % 2 ? -1 : 1;
   return [480 - p.m * (640 - 1280 * u) - p.m * r * 31, p.y + 210 * u + s * r * 20 + 4 * Math.sin(1.3 * p.t + j * 1.7)];
 }
 // sylwetka ptaka z góry, lecącego w prawo; f – wychylenie skrzydeł
@@ -61,10 +63,17 @@ function przZiemia() {
   if (!p || !p.k || CALM || !skyIsTop()) return;
   ctx.save();
   if (p.k === "cien") {
-    const u = p.t / PRZ_CZAS.cien, x = 480 - p.m * (760 - 1520 * u), y = 230 + 70 * Math.sin(p.y) + 60 * u;
+    const u = p.t / PRZ_CZAS.cien,
+      x = 480 - p.m * (760 - 1520 * u),
+      y = 230 + 70 * Math.sin(p.y) + 60 * u;
     ctx.globalAlpha = p.z;
     // miękkie plamy zlewają się w jeden cień chmury
-    for (const [a, b, r] of [[-105, 14, 95], [-20, -22, 135], [85, 6, 110], [20, 40, 110]]) {
+    for (const [a, b, r] of [
+      [-105, 14, 95],
+      [-20, -22, 135],
+      [85, 6, 110],
+      [20, 40, 110],
+    ]) {
       ctx.save();
       ctx.translate(x + a, y + b);
       ctx.scale(1, 0.62);
@@ -92,9 +101,21 @@ function przZiemia() {
   ctx.restore();
 }
 // chmurka; owca – obłok, który przypomina śpiącą owieczkę (cały w barwach chmury, żeby różnił się od Chmuraka)
-const PRZ_KLEBY = [[-34, 4, 15], [-16, -8, 20], [8, -12, 22], [30, -2, 17], [46, 7, 11], [0, 7, 20], [-46, 9, 9]];
+const PRZ_KLEBY = [
+  [-34, 4, 15],
+  [-16, -8, 20],
+  [8, -12, 22],
+  [30, -2, 17],
+  [46, 7, 11],
+  [0, 7, 20],
+  [-46, 9, 9],
+];
 function przChmurka(owca) {
-  for (const [c, dy, k, o] of [["#C9C4EE", 3, 1, 0], ["#EFEDFC", 0, 0.96, 0], ["#FFFFFF", -3, 0.68, 0.16]]) {
+  for (const [c, dy, k, o] of [
+    ["#C9C4EE", 3, 1, 0],
+    ["#EFEDFC", 0, 0.96, 0],
+    ["#FFFFFF", -3, 0.68, 0.16],
+  ]) {
     ctx.fillStyle = c;
     for (const [x, y, r] of PRZ_KLEBY) circ(x - o * r, y + dy - o * r, r * k);
     if (owca) {
@@ -108,7 +129,11 @@ function przChmurka(owca) {
   ctx.strokeStyle = "#A9A2DC";
   ctx.lineWidth = 1.5;
   ctx.lineCap = "round";
-  for (const x of [-57, -47]) { ctx.beginPath(); ctx.arc(x, -7, 2.8, 0.3, 2.84); ctx.stroke(); }
+  for (const x of [-57, -47]) {
+    ctx.beginPath();
+    ctx.arc(x, -7, 2.8, 0.3, 2.84);
+    ctx.stroke();
+  }
 }
 // wysoko, nad wszystkim (woła tdDynamic, 26c)
 function przGora() {
@@ -118,13 +143,17 @@ function przGora() {
   if (p.k === "ptaki") {
     ctx.globalAlpha = 0.92 * p.z;
     for (let j = 0; j < p.n; j++) {
-      const [x, y] = przPtak(p, j), f = przSkrzydla(p.t, j);
+      const [x, y] = przPtak(p, j),
+        f = przSkrzydla(p.t, j);
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(przKat(p));
       ctx.scale(1.25, 1.25);
       ctx.fillStyle = "#8E88CC";
-      ctx.save(); ctx.translate(-0.6, 1.3); przSylwetka(f); ctx.restore();
+      ctx.save();
+      ctx.translate(-0.6, 1.3);
+      przSylwetka(f);
+      ctx.restore();
       ctx.fillStyle = "#FFFFFF";
       przSylwetka(f);
       ctx.restore();

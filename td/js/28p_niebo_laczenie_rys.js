@@ -1,5 +1,5 @@
 // 28p_niebo_laczenie_rys.js — Little Bean Defense: rysunki połączonych wież (SKY_TW: bur, tra, lod, cyk, swi, mlo, dal – dane w 24e),
-// ozdoba 4. poziomu (skyMasterGlow, skyCrown), nowe efekty na mapie (SKY_RING, woła tdDrawShots w 26c) i ikonka „Połącz” (uiMixIco).
+// nowe efekty na mapie (SKY_RING, woła tdDrawShots w 26c) i ikonka „Połącz” (uiMixIco).
 // Każda połączona wieża ma szerszy filar w barwach obu wież, z których powstała, i czubek złożony z ich części (28h, 28j).
 const SKY_MIX_P = {
   bur: { sL: "#C6B6F5", s: "#9C84E3", sD: "#7A62C4", sDD: "#5F4AA3", b: "#F4C74F", bD: "#D9A531", c: "#FF9FD0", cD: "#E76BB0", cDD: "#CC4F96", cL: "#FFE3F2" },
@@ -22,8 +22,7 @@ function skyMixBase(lv) {
   if (lv >= 2) skyTwBand(0, -ph - 1.4, 5.8, 1.8);
   skyTwSlab(0, -ph - 3, 8, 3.8, 1.6);
   // dwie złote kule na płycie od 2. poziomu
-  if (lv >= 1)
-    for (const s of [-1, 1]) (ctx.fillStyle = "#D9A531"), circ(s * 11, -3, 2.1), (ctx.fillStyle = "#FFD45E"), circ(s * 11 - 0.4, -3.5, 1.6);
+  if (lv >= 1) for (const s of [-1, 1]) ((ctx.fillStyle = "#D9A531"), circ(s * 11, -3, 2.1), (ctx.fillStyle = "#FFD45E"), circ(s * 11 - 0.4, -3.5, 1.6));
   return -ph - 6.8;
 }
 function skyMixTw(k, top) {
@@ -34,7 +33,7 @@ function skyMixTw(k, top) {
     ctx.translate(x0, y0);
     ctx.scale(SKY_TW_K, SKY_TW_K);
     const y = skyMixBase(lv);
-    top(y, lv, anim, charge, CALM ? 0 : T, x0 * 5 + y0, w || {});
+    top(y, lv, rAn(w, anim), charge, CALM ? 0 : T, x0 * 5 + y0, w || {});
     ctx.restore();
     SKY_TWC = old;
   };
@@ -47,22 +46,31 @@ function skyIceBlade(l, w) {
 }
 Object.assign(SKY_TW, {
   // kryształ z chmurą burzową nad czubkiem i piorunami po bokach
-  bur: skyMixTw("bur", (y, lv, anim, charge, t, sd) => {
+  bur: skyMixTw("bur", (y, lv, anim, charge, t, sd, w) => {
     const b = 0.8 * Math.sin(2 * t + sd),
-      h = 17 + 1.6 * lv;
-    skyTwGem(0, y - h * 0.5 - 1 + b, 7 + 0.4 * lv, h, Math.max(anim, 0.6 * charge));
-    skyStormCloud(0, y - h - 5 + b, 10 + lv, Math.max(anim, charge));
+      h = 17 + 1.6 * lv,
+      m = ruch(w),
+      cof = rCios(m, -2.6, 4.6, 0.05, 0.4, 1), // piorun z chmury uderza w kryształ, a ten wypycha odłamek
+      bl = m.stoi ? 0 : Math.max(0.7 * rE(m.z), 1 - m.od / 0.35);
+    ctx.save();
+    ctx.translate(cof * Math.cos(m.kat), 0.6 * cof * Math.sin(m.kat));
+    skyTwGem(0, y - h * 0.5 - 1 + b, 7 + 0.4 * lv, h, bl);
+    ctx.restore();
+    if (bl > 0.25) for (const s of [-1, 1]) skyBolt(s * 3, y - h - 1 + b, s * 0.8, y - h * 0.45 + b, 1.5, bl, 2 + s + Math.floor(9 * t));
+    skyStormCloud(0, y - h - 5 + b + 1.2 * rE(m.z), 10 + lv, bl);
     const a = 0.55 + 0.45 * Math.sin(5 * t + sd);
-    if (!CALM) skyBolt(-7, y - h - 2 + b, -8.6, y - 3, 1.1, a, 1), skyBolt(7, y - h - 2 + b, 8.6, y - 3, 1.1, 1.1 - a, 4);
+    if (!CALM) (skyBolt(-7, y - h - 2 + b, -8.6, y - 3, 1.1, a, 1), skyBolt(7, y - h - 2 + b, 8.6, y - 3, 1.1, 1.1 - a, 4));
   }),
   // trąba powietrzna: lejek z obręczy, w środku iskry, u góry chmurka
-  tra: skyMixTw("tra", (y, lv, anim, charge, t, sd) => {
+  tra: skyMixTw("tra", (y, lv, anim, charge, t, sd, w) => {
     const n = 6,
-      H = 20 + 1.5 * lv;
+      H = 20 + 1.5 * lv,
+      m = ruch(w),
+      sz = 1 + rCios(m, -0.14, 0.42, 0.07, 0.42, 1); // lejek zwęża się, a potem rozszerza i wypuszcza mały wir
     for (let i = 0; i < n; i++) {
       const f = i / (n - 1),
-        r = 3 + (7.5 + 0.7 * lv) * f,
-        x = 1.6 * Math.sin(5 * t + i * 0.9 + sd) * (1 - 0.4 * f),
+        r = (3 + (7.5 + 0.7 * lv) * f) * (1 + (sz - 1) * Math.max(0, Math.sin(Math.PI * (0.25 + 0.75 * f)))),
+        x = 1.6 * Math.sin(5 * t + i * 0.9 + sd) * (1 - 0.4 * f) + 7 * (sz - 1) * (1 - f) * Math.cos(m.kat),
         yy = y - 1 - H * f;
       skyEl(i % 2 ? "#8FB6E8" : "#6E8FD6", x, yy + 1.2, r, 2.7);
       skyEl(i % 2 ? "#E6F6FF" : "#BFE0FA", x, yy, r, 2.4);
@@ -71,7 +79,8 @@ Object.assign(SKY_TW, {
     skyStormCloud(0, y - H - 5, 11 + lv, anim);
   }),
   // wiatrak z lodowymi łopatkami
-  lod: skyMixTw("lod", (y, lv, anim, charge, t, sd) => {
+  lod: skyMixTw("lod", (y, lv, anim, charge, t, sd, w) => {
+    const m = ruch(w);
     const l = 13 + 1.2 * lv,
       cy = y - l + 1,
       n = lv >= 2 ? 8 : 6;
@@ -79,13 +88,21 @@ Object.assign(SKY_TW, {
     ctx.fillRect(-1.2, cy, 2.4, l);
     ctx.save();
     ctx.translate(0, cy);
-    ctx.rotate(0.9 * t + 2 * anim);
-    for (let i = 0; i < n; i++) ctx.rotate(6.283 / n), skyIceBlade(l * (n === 8 && i % 2 ? 0.7 : 1), 3.4);
+    ctx.rotate(m.stoi ? 0.9 * t : m.obr); // przed strzałem przyspiesza (28zn)
+    for (let i = 0; i < n; i++) (ctx.rotate(6.283 / n), skyIceBlade(l * (n === 8 && i % 2 ? 0.7 : 1), 3.4));
     ctx.restore();
     ctx.fillStyle = "#D9A531";
     circ(0, cy, 3.4);
     ctx.fillStyle = "#FFF3C4";
     circ(-0.6, cy - 0.7, 2.2);
+    // z rozpędzonych łopatek sypie szronem
+    const sz = m.stoi ? 0 : Math.max(rE(m.z), 1 - 1.6 * m.od);
+    for (let i = 0; i < 9 && sz > 0.05; i++) {
+      const q = (1.7 * t + i * 0.37) % 1,
+        a = i * 2.4 + 2.2 * q,
+        r = l * (0.75 + 0.7 * q);
+      lodSniezka(r * Math.cos(a), cy + r * Math.sin(a), 2.8 * Math.min(1, 4 * (1 - q)) * sz, "#FFFFFF", 5 * q);
+    }
   }),
   // trzy wiatraczki-obręcze jeden nad drugim, na szczycie złoty kogut wiatru
   cyk: skyMixTw("cyk", (y, lv, anim, charge, t, sd) => {
@@ -140,7 +157,7 @@ Object.assign(SKY_TW, {
     ctx.translate(0, cy);
     ctx.rotate(0.4 * t);
     ctx.fillStyle = `rgba(255,214,94,${0.5 + 0.4 * g})`;
-    for (let i = 0; i < 8; i++) ctx.rotate(0.7854), skyEnPoly(ctx.fillStyle, [-1.3, -8, 0, -13 - lv, 1.3, -8]);
+    for (let i = 0; i < 8; i++) (ctx.rotate(0.7854), skyEnPoly(ctx.fillStyle, [-1.3, -8, 0, -13 - lv, 1.3, -8]));
     ctx.restore();
     skyTwGem(0, cy, 4.6 + 0.3 * lv, 13 + lv, anim);
   }),
@@ -182,14 +199,19 @@ Object.assign(SKY_TW, {
     tdStar(0, top - 24.5, 3.4);
   }),
   // wielki złoty młot z chmurką w głowicy, przy ładowaniu się unosi, po strzale opada
-  mlo: skyMixTw("mlo", (y, lv, anim, charge, t, sd) => {
-    const up = 5 * charge - 5 * anim + 0.7 * Math.sin(2 * t + sd),
+  mlo: skyMixTw("mlo", (y, lv, anim, charge, t, sd, w) => {
+    // odchyla się w górę, spada z rozpędem, odbija się i wraca
+    const m = ruch(w),
+      ud = m.stoi ? 0 : Math.max(0, 1 - m.od / 0.22),
+      up = rCios(m, 11, -7, 0.08, 0.7, 1) + 0.7 * Math.sin(2 * t + sd),
       cy = y - 13 - up,
       s = 1 + 0.06 * lv;
-    skyEl("rgba(80,30,40,.25)", 0, y - 1, 9, 2.4);
+    skyEl("rgba(80,30,40,.25)", 0, y - 1, 9 - 0.25 * up, 2.4);
+    if (ud > 0 && m.od > 0.06) (skyEl(`rgba(255,240,170,${0.8 * ud})`, 0, y - 1, 12 + 14 * (1 - ud), 3.4 + 4 * (1 - ud)), rchDym(-11, y - 1, 1 - ud, 0.8), rchDym(11, y - 1, 1 - ud, 0.8));
     ctx.save();
     ctx.translate(0, cy);
-    ctx.scale(s, s);
+    ctx.rotate(-rStr(m) * rCios(m, 0.42, -0.1, 0.08, 0.6, 1));
+    ctx.scale(s * (1 + 0.12 * (m.od > 0.07 ? ud : 0)), s * (1 - 0.14 * (m.od > 0.07 ? ud : 0)));
     // trzonek w górę i głowica
     ctx.fillStyle = "#8A5A3C";
     rr(-1.8, -20, 3.6, 16, 1.6);
@@ -213,64 +235,19 @@ Object.assign(SKY_TW, {
     ctx.fillRect(6.8, -7.6, 2.6, 13.8);
     skyEnPoly("#6A55C0", [1.6, -4.6, -4, 1.4, -0.6, 1.4, -1.6, 5.6, 4, -0.8, 0.8, -0.8]);
     ctx.restore();
-    if (!CALM && (charge > 0.3 || anim > 0)) skyBolt(-10, cy + 4, -7, y, 1.2, Math.max(charge, anim), 1), skyBolt(10, cy + 4, 7, y, 1.2, Math.max(charge, anim), 3);
+    const pr = m.stoi ? 0 : Math.max(rE(m.z), ud);
+    if (pr > 0.2) (skyBolt(-10, cy + 4, -7, y, 1.2, pr, 1 + Math.floor(8 * t)), skyBolt(10, cy + 4, 7, y, 1.2, pr, 3 + Math.floor(8 * t)));
   }),
 });
-// ---------- 4. poziom ----------
-// poświata za wieżą: jasny krąg i powoli obracające się promienie; b – druga droga (fioletowa zamiast złotej)
-function skyMasterGlow(x, y, b) {
-  const t = CALM ? 0 : T,
-    c = b ? "190,150,255" : "255,214,94",
-    cy = y - 26;
-  // poświata z pamięci (gradient liczony raz)
-  ctx.save();
-  ctx.translate(x, cy);
-  dmSprite("mistrz" + (b ? 1 : 0), 1, [-34, -34, 34, 34], () => {
-    const g = ctx.createRadialGradient(0, 0, 4, 0, 0, 34);
-    g.addColorStop(0, `rgba(${c},.5)`);
-    g.addColorStop(1, `rgba(${c},0)`);
-    ctx.fillStyle = g;
-    circ(0, 0, 34);
-  });
-  ctx.restore();
-  ctx.fillStyle = `rgba(${c},.28)`;
-  for (let i = 0; i < 6; i++) {
-    const a = 0.25 * t + i * 1.047;
-    ctx.beginPath();
-    ctx.moveTo(x, cy);
-    ctx.lineTo(x + 36 * Math.cos(a - 0.12), cy + 36 * Math.sin(a - 0.12));
-    ctx.lineTo(x + 36 * Math.cos(a + 0.12), cy + 36 * Math.sin(a + 0.12));
-    ctx.fill();
-  }
-}
-// korona u podstawy: złota z rubinem albo fioletowa z turkusem, po bokach wstążeczki, dookoła migoczą gwiazdki
-function skyCrown(x, y, b, w) {
-  const [c, cD, cL, gem] = b ? ["#B79BF5", "#8362CE", "#E9DEFF", "#5FE0D2"] : ["#FFD45E", "#D99B26", "#FFF3C4", "#FF6F9C"];
-  skyEnPoly(b ? "#6B4CB8" : "#C0568A", [x - 9, y + 4, x - 17, y + 3, x - 14, y + 6.5, x - 17, y + 10, x - 9, y + 9]);
-  skyEnPoly(b ? "#6B4CB8" : "#C0568A", [x + 9, y + 4, x + 17, y + 3, x + 14, y + 6.5, x + 17, y + 10, x + 9, y + 9]);
-  const p = (d) => [x - 10, y + 10 + d, x - 11, y - 1 + d, x - 5.4, y + 3 + d, x, y - 4 + d, x + 5.4, y + 3 + d, x + 11, y - 1 + d, x + 10, y + 10 + d];
-  skyEnPoly(cD, p(1.4));
-  skyEnPoly(c, p(0));
-  ctx.fillStyle = cD;
-  ctx.fillRect(x - 10, y + 7.4, 20, 1.4);
-  ctx.fillStyle = cL;
-  for (const [a, d] of [[-11, -1], [0, -4], [11, -1]]) circ(x + a, y + d, 1.6);
-  ctx.fillStyle = gem;
-  circ(x, y + 4, 2.1);
-  ctx.fillStyle = "#fff";
-  circ(x - 0.6, y + 3.4, 0.7);
-  const t = CALM ? 1 : T;
-  ctx.fillStyle = cL;
-  for (let i = 0; i < 3; i++) {
-    const f = (0.5 * t + i / 3) % 1;
-    tdStar(x + [-15, 14, -4][i], y - 14 - 26 * f, 2.8 * Math.sin(Math.PI * f));
-  }
-}
 // ---------- efekty ----------
 const SKY_RING = {
+  // Piecyk (28zj): przeskakująca iskra; Smoczy miech: jęzor ognia; Gejzer: słup pary
+  iskra: (g) => skyIskraLot(g),
+  zion: (g, p) => skyZion(g, p),
+  para: (g, p) => skyPara(g, p),
   // awans na 4. poziom: słup światła, dwa pierścienie i gwiazdki
   up4(g, p) {
-    const c = g.b ? "190,150,255" : "255,222,110",
+    const c = "255,222,110",
       a = 1 - p,
       o = popOut(p);
     if (!CALM) {
@@ -332,16 +309,23 @@ const SKY_RING = {
     ctx.save();
     if (f < 1) {
       ctx.translate(g.x0 + (g.x - g.x0) * f, g.y0 + (g.y - g.y0) * f);
+      ctx.scale(1.7, 1.7);
       ctx.rotate(9 * f);
-      skyIceBlade(9, 3), ctx.rotate(Math.PI), skyIceBlade(9, 3);
+      (skyIceBlade(9, 3), ctx.rotate(Math.PI), skyIceBlade(9, 3));
     } else {
-      const a = 1 - (p - 0.25) / 0.75;
+      // lodowy kwiat wyrasta na drodze: sześć grubych płatków, między nimi drobne, w środku jasny kryształ
+      const v = (p - 0.25) / 0.75,
+        a = Math.min(1, 2.2 * (1 - v)),
+        k = rBack(v / 0.3) * g.r;
       ctx.translate(g.x, g.y);
-      ctx.fillStyle = `rgba(200,238,255,${0.5 * a})`;
+      ctx.fillStyle = `rgba(200,238,255,${0.6 * a})`;
       ell(0, 2, g.r, g.r * 0.7);
       ctx.globalAlpha = a;
       ctx.scale(1, 0.75);
-      for (let i = 0; i < 6; i++) ctx.rotate(1.047), ctx.save(), ctx.translate(0, -g.r * 0.35), skyIceBlade(g.r * 0.6, 3), ctx.restore();
+      for (let i = 0; i < 6; i++) (ctx.rotate(1.047), ctx.save(), ctx.rotate(0.52), skyIceBlade(0.62 * k, 0.1 * k), ctx.restore());
+      for (let i = 0; i < 6; i++) (ctx.rotate(1.047), skyIceBlade(k, 0.17 * k));
+      ogC(0, 0, 0.2 * k, "#4FA8E6");
+      ogC(-0.03 * k, -0.03 * k, 0.14 * k, "#FFFFFF");
     }
     ctx.restore();
   },
@@ -361,7 +345,10 @@ const SKY_RING = {
   // promień światła
   ray(g, p) {
     ctx.lineCap = "round";
-    for (const [c, w] of [["rgba(255,205,80,", 7], ["rgba(255,252,225,", 3]]) {
+    for (const [c, w] of [
+      ["rgba(255,205,80,", 7],
+      ["rgba(255,252,225,", 3],
+    ]) {
       ctx.strokeStyle = c + (1 - p) * 0.9 + ")";
       ctx.lineWidth = w * (1 - 0.6 * p);
       ctx.beginPath();

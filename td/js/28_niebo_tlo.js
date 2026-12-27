@@ -93,7 +93,9 @@ const SKY_FAR = (() => {
 // Tło przeskalowane raz do rozmiaru ekranu – skalowanie dużego obrazu co klatkę było najdroższą częścią rysowania
 const SKY_BGC = { k: "", im: null, cv: null };
 function skyBgScaled(im, w, h) {
-  const W = Math.round(w * S * dpr), H = Math.round(h * S * dpr), k = W + "|" + H;
+  const W = Math.round(w * S * dpr),
+    H = Math.round(h * S * dpr),
+    k = W + "|" + H;
   if (SKY_BGC.k !== k || SKY_BGC.im !== im) {
     SKY_BGC.cv = SKY_BGC.cv || document.createElement("canvas");
     SKY_BGC.cv.width = W;
@@ -129,7 +131,8 @@ function tdSkyBG(f) {
       h = ih * k;
     // obraz tła na 70% krycia (7.12.2026, wybór użytkowniczki) – przez niebo prześwituje, tło cofa się, a mapa wychodzi do przodu
     ctx.globalAlpha = SKY.bgA;
-    const q = S * dpr, bg = skyBgScaled(im, w, h); // piksel w piksel, więc obraz zostaje ostry
+    const q = S * dpr,
+      bg = skyBgScaled(im, w, h); // piksel w piksel, więc obraz zostaje ostry
     ctx.drawImage(bg, -Math.round((w - VW) * px * q) / q, -Math.round((h - VH) * py * q) / q, bg.width / q, bg.height / q);
     ctx.globalAlpha = 1;
   }

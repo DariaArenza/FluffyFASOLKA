@@ -1,5 +1,5 @@
 // 33e_zapis.js — Little Bean Defense: zapis trwającej gry (decyzja użytkowniczki, 24.12.2026: wyjście w trakcie wyzwania 100 fal kasowało postęp).
-// Każda mapa ma jeden zapis: localStorage lbd_gra = {numer mapy: stan przerwy między falami}. Zapisuje się sam w przerwie (tdGraTick, co 0,3 s,
+// Każda mapa ma jeden zapis na poziom trudności: localStorage lbd_gra = {numer mapy, a na trudnym poziomie numer z „t”: stan przerwy między falami}. Zapisuje się sam w przerwie (tdGraTick, co 0,3 s,
 // gdy coś się zmieniło), na początku fali, po wygranej i przy wyjściu. Wyjście w środku fali = powrót do przerwy przed nią. Porażka usuwa zapis.
 // Nowa gra nadpisuje stary zapis dopiero po postawieniu pierwszej wieży. Przyciski „Graj dalej” i „Od nowa” – karta mapy (krKarta, 31c).
 let TD_GRA = {};
@@ -10,9 +10,38 @@ function tdGraCzyt() {
   } catch (err) {}
 }
 tdGraCzyt();
-const TD_GRA_POLA = ["wave", "lives", "coins", "en", "lost", "swapN", "inf", "infOld", "speed", "welN"];
+const TD_GRA_POLA = [
+  "wave",
+  "lives",
+  "coins",
+  "en",
+  "lost",
+  "swapN",
+  "inf",
+  "infOld",
+  "speed",
+  "welN",
+  "chm",
+  "gratis",
+  "napiw",
+  "karty",
+  "kartN",
+  "kartS",
+  "kartR",
+  "obl",
+  "ucz",
+  "szk",
+  "kup",
+  "kocD",
+  "kocN",
+  "bocD",
+  "mglaD",
+  "drogW",
+  "drogZ",
+];
 let tdGraS = "", // ostatnio zapisany stan, żeby nie pisać tego samego
   tdGraT = 0;
+const tdGraK = (lv, tru) => lv + (tru ? "t" : "");
 function tdGraPisz() {
   try {
     localStorage.setItem("lbd_gra", JSON.stringify(TD_GRA));
@@ -25,17 +54,18 @@ function tdGraSave(win) {
   for (const k of TD_GRA_POLA) if (TD[k] !== undefined) o[k] = TD[k];
   for (const w of TD.towers) {
     const t = {};
-    for (const k in w) if (["number", "string", "boolean"].includes(typeof w[k]) && !["anim", "cd", "stun", "wel", "aim"].includes(k)) t[k] = w[k];
+    for (const k in w) if (["number", "string", "boolean"].includes(typeof w[k]) && !["anim", "cd", "stun", "wel", "aim", "krM", "strz", "grzS", "promT", "tl", "tlT", "mrN"].includes(k)) t[k] = w[k];
     o.w.push(t);
   }
-  const s = TD.lv + JSON.stringify(o);
+  const k = tdGraK(TD.lv, TD.tru),
+    s = k + JSON.stringify(o);
   if (s === tdGraS) return;
   tdGraS = s;
-  TD_GRA[TD.lv] = o;
+  TD_GRA[k] = o;
   tdGraPisz();
 }
 function tdGraDel() {
-  delete TD_GRA[TD.lv];
+  delete TD_GRA[tdGraK(TD.lv, TD.tru)];
   tdGraS = "";
   tdGraPisz();
 }
@@ -47,12 +77,19 @@ function tdGraTick() {
   tdGraSave();
 }
 // zapis mapy lv albo undefined (nazwa pilnuje, że to ta sama mapa)
-const tdGra = (lv) => (TD_GRA[lv] && TD_LEVELS[lv] && TD_GRA[lv].n === TD_LEVELS[lv].name ? TD_GRA[lv] : undefined);
-function tdGraGo(lv) {
-  const o = tdGra(lv);
-  if (!o) return tdStart(lv);
-  tdStart(lv);
+const tdGra = (lv, tru) => {
+  const o = TD_GRA[tdGraK(lv, tru)];
+  return o && TD_LEVELS[lv] && o.n === TD_LEVELS[lv].name ? o : undefined;
+};
+function tdGraGo(lv, tru) {
+  const o = tdGra(lv, tru);
+  tdStart(lv, tru);
+  if (!o) return;
+  przejStop(); // wczytana gra: mapa jest znana
   for (const k of TD_GRA_POLA) if (o[k] !== undefined) TD[k] = o[k];
+  if (o.kartN === undefined) TD.kartN = Math.max(0, kartNal(TD.wave) - 1); // zapis sprzed kart: od razu jeden wybór
+  if (o.chm === undefined && TD.chm && o.w.some((t) => t.x === TD.L.chmura[0] && t.y === TD.L.chmura[1])) TD.chm = 0; // zapis sprzed chmury na kręgu
+  if (!TD.chm) TD.skyR = null;
   for (const t of o.w) {
     // krąg zniknął po aktualizacji mapy – monety za wieżę wracają
     if (!TD_TOWERS[t.k] || !TD.L.pads.some(([x, y]) => x === t.x && y === t.y)) TD.coins += t.spent || 0;

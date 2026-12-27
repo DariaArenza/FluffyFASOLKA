@@ -219,7 +219,12 @@ const wePompon = (x, y, r, C) => {
     }
   }
 };
-const WE_POM = { k: ["#D8BFAE", "#F6E6D4", "#FFF6EA", "#FFFFFF"], b: ["#D07C68", "#F0A080", "#FAC5A6", "#FFE6D2"], n: ["#5F94D0", "#8FC0F0", "#BFDEFA", "#EAF5FF"], l: ["#8E6FB8", "#B79BDD", "#D2BFF0", "#F0E8FD"] };
+const WE_POM = {
+  k: ["#D8BFAE", "#F6E6D4", "#FFF6EA", "#FFFFFF"],
+  b: ["#D07C68", "#F0A080", "#FAC5A6", "#FFE6D2"],
+  n: ["#5F94D0", "#8FC0F0", "#BFDEFA", "#EAF5FF"],
+  l: ["#8E6FB8", "#B79BDD", "#D2BFF0", "#F0E8FD"],
+};
 SKY_DECO.plotW = (v) => {
   const n = v % 10,
     u = v > 9,
