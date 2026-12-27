@@ -6,14 +6,13 @@ try {
   t && t.best && (TDS = Object.assign(TDS, t));
 } catch (t) {}
 // ---------- trudny poziom (zgoda użytkowniczki, 26.12.2026) ----------
-// Otwiera się po wygraniu mapy, wybór na karcie mapy (31c). Trwająca gra: TD.tru = 1. Osobne wyniki i gwiazdki (TDS.tru) oraz osobny zapis gry (33e).
+// Dostępny od razu na każdej otwartej mapie (użytkowniczka, 27.12.2026; dawniej po wygranej), wybór na karcie mapy (31c). Wygrana zalicza też zwykły poziom (tdEnd, 25b). Trwająca gra: TD.tru = 1. Osobne wyniki i gwiazdki (TDS.tru) oraz osobny zapis gry (33e).
 // hp – razy tyle zdrowia mają wszystkie stwory od fali od (wcześniej dodatek rośnie od zera, bo pełny kończył gry w 4.–7. fali), karty – co ile fal wybór karty: do 20. fali i po niej (zwykle 3 i 5; 34b)
 const TRU = { hp: 1.3, od: 10, karty: [5, 8] };
 const tdTruHp = (n) => (tdTru() ? 1 + (TRU.hp - 1) * Math.min(1, (n + 1) / TRU.od) : 1); // n – indeks fali
 const tdTru = () => (TD && TD.tru ? 1 : 0);
 // Wyniki poziomu: zwykłego (TDS) albo trudnego (TDS.tru)
 const tdWyn = (t = tdTru()) => (t ? TDS.tru : TDS);
-const tdTruOtw = (lv) => !!TDS.won[lv];
 TDS.won.forEach((w, i) => (TDS.stars[i] = Math.max(TDS.stars[i] || 0, w ? (TDS.perf[i] ? 3 : 1) : 0))); // wygrane sprzed gwiazdek
 // Wygrana mapa odblokowuje następną – także mapy dodane później (np. Las wodorostów po starej wygranej Głębinie)
 // Mapa dopisana do TD_LEVELS w późniejszym pliku (24f) musi wywołać tdUnlFix() jeszcze raz.
@@ -47,9 +46,9 @@ const TD_ODK = [
 const odkOd = (k) => Math.max(0, TD_ODK.findIndex((l) => l.includes(k))); // po której fali dochodzi wieża k
 const odkTrwa = () => TD.lv === 0 && !!TD.L && !TDS.won.some(Boolean);
 // Ile fal gracz ma za sobą: w tej grze albo w najlepszej
-const odkFal = () => Math.max(TDS.best[0] || 0, TD.mode === "wave" ? TD.wave - 1 : TD.wave);
+const odkFal = () => Math.max(TDS.best[0] || 0, TDS.tru.best[0] || 0, TD.mode === "wave" ? TD.wave - 1 : TD.wave);
 const odkZamk = (k) => odkTrwa() && odkOd(k) > odkFal();
-const odkNowa = (k) => odkTrwa() && TD.wave > 0 && odkOd(k) === odkFal() && odkFal() > (TDS.best[0] || 0); // doszła po ostatniej fali
+const odkNowa = (k) => odkTrwa() && TD.wave > 0 && odkOd(k) === odkFal() && odkFal() > Math.max(TDS.best[0] || 0, TDS.tru.best[0] || 0); // doszła po ostatniej fali
 // Po fali: „Nowe wieże: …” (woła updateTD, 25b)
 function odkTick() {
   const n = TD.mode === "wave" ? TD.wave - 1 : TD.wave; // także gdy gracz od razu puścił następną falę

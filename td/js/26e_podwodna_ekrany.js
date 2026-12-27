@@ -133,7 +133,7 @@ function tdDrawEnd() {
           ? `+${TD_FAR_STARS} gwiazdki! Wydasz je w „Ulepszeniach”`
           : "Nocny Smok znów śpi spokojnie"
         : R.stars === 3
-          ? "Bez straty życia!" + (R.nowy ? " Otwarty trudny poziom." : "")
+          ? "Bez straty życia!"
           : R.stars === 2
             ? "Druga gwiazdka! Trzecia jest za brak strat."
             : `Druga gwiazdka: strać najwyżej ${TD_STAR2} żyć.`,

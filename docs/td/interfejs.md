@@ -43,7 +43,7 @@ Stan na lbd-0.9.134. **Opis stanu, nie historia:** zmianę wpisz w miejsce stare
 - Kram kupca: dotknięcie kramu, przycisk „Kupiec” albo klawisz E. Działające towary to małe znaczki z liczbą fal; szczegóły w `kupiec.md`.
 - „Fale ruszają same”: następna fala po 8 s, a gdy stoi kupiec i nic jeszcze nie kupiono, po 20 s.
 - Napisy „+monety” blisko siebie sumują się w jeden.
-- Zapowiedź fali: korona = boss, gwiazdka = fala specjalna. Trudność mapy pokazują chmurki, gwiazdki są tylko nagrodą: złote za zwykły, różowe za trudny poziom. Na karcie wygranej mapy są przyciski „Zwykły” i „Trudny”, a na każdej karcie wiersz „Mocne wieże”.
+- Zapowiedź fali: korona = boss, gwiazdka = fala specjalna. Trudność mapy pokazują chmurki, gwiazdki są tylko nagrodą: złote za zwykły, różowe za trudny poziom. Na karcie każdej otwartej mapy są od razu przyciski „Zwykły” i „Trudny”, a na każdej karcie wiersz „Mocne wieże”.
 
 ## Telefon
 - Gra jest pozioma (640×360 logicznie). Telefon w pionie: obraz i dotyk obrócone o 90°, prośba „Połóż telefon bokiem”.

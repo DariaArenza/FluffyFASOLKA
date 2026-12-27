@@ -44,16 +44,17 @@ function tdEnd(win) {
     perf = win && TD.lost === 0,
     cheese = cleared * L.perWave + (win ? L.winBonus : 0),
     hats = [],
-    W = tdWyn(), // wyniki zwykłego albo trudnego poziomu (24i)
-    nowy = win && !TDS.won[i]; // pierwsza wygrana otwiera trudny poziom
-  W.best[i] = Math.max(W.best[i] || 0, cleared);
+    stars = win ? tdStars(TD.lost) : 0;
+  // wyniki zwykłego albo trudnego poziomu (24i); wygrana na trudnym zalicza też zwykły, więc otwiera następną mapę
+  for (const W of TD.tru ? (win ? [TDS.tru, TDS] : [TDS.tru]) : [TDS]) {
+    W.best[i] = Math.max(W.best[i] || 0, cleared);
+    if (win) W.won[i] = 1;
+    if (perf) W.perf[i] = 1;
+    W.stars[i] = Math.max(W.stars[i] || 0, stars);
+  }
   if (win) {
-    W.won[i] = 1;
     TDS.unl = Math.max(TDS.unl, Math.min(TD_LEVELS.length, i + 2));
   }
-  if (perf) W.perf[i] = 1;
-  const stars = win ? tdStars(TD.lost) : 0;
-  W.stars[i] = Math.max(W.stars[i] || 0, stars);
   for (const h of TD_HATS)
     if (h.lv === i && (h.k === "win" ? win : perf) && HD[h.id] && !HS.disc[h.id]) {
       giveHat(h.id);
@@ -62,7 +63,7 @@ function tdEnd(win) {
   if (cheese > 0) addCheese(cheese);
   tdSave();
   rapTd("end", win);
-  TD.res = { win, cleared, ch: cheese, hats, perf, stars, nowy, shown: false, t: 0 };
+  TD.res = { win, cleared, ch: cheese, hats, perf, stars, shown: false, t: 0 };
   TD.mode = win ? "win" : "lose";
   win ? tdGraSave(1) : tdGraDel(); // po wygranej można wrócić do wyzwania 100 fal (33e)
   TD.menu = TD.merge = null;
