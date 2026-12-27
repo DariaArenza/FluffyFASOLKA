@@ -30,6 +30,7 @@ Użytkowniczka: „pierwsze 20 fal też było za łatwe”, „robimy trudniejsz
 | Wełniana | 80/60/85/65 → 75/45/70/35 | 73 → 56% | 100/100/95/90 → 100/100/85/95 | 96 → 95% |
 | Burzowa | 55/85/80/80 → 35/35/50/30 | 75 → 38% | 90/95/100/100 → 90/100/100/95 | 96 → 96% |
 
+- **Zwykły poziom zostaje, jak jest** (użytkowniczka, 27.12.2026: „jak na łatwym będą płakać, to się cofniemy, jeśli do 20 fali dają radę, to zostaw”). Złagodzić dopiero, gdy testerzy nie będą dochodzić do 20. fali: zmniejszyć `hpq` mapy, zaczynając od Burzowej i Ogrodu. Odrzucone na teraz: łagodniejszy zwykły poziom oraz trudny z większą liczbą bossów i wcześniejszymi mrocznymi stworami.
 - Trudniej jest od ok. 12. fali (`hpq`), nie na początku. Przeciętny gracz dalej zwykle wygrywa, dla niego oporem jest trudny poziom.
 - **Sprawdzone i odrzucone:** `hpq` 0,1 na wszystkich mapach (początkujący 30–45%) i 0,15 (0–20%, przeciętny ok. 60%).
 - Z jednego żywiołu, przeciętny, 10 gier (ogień / woda / ziemia / lód / powietrze / grom): łąka 50/50/0/60/**60**/0, Ogród **100**/50/50/70/60/40, Wełniana 0/20/70/**90**/80/90, Burzowa 0/0/90/10/20/**90**%. Żywioł mapy wygrywa najczęściej albo na równi z najlepszym; samo powietrze na łące wygrywało przedtem 0–10%.
