@@ -19,7 +19,7 @@ Tu wpisujemy uwagi testerów **na bieżąco** (prośba użytkowniczki, 25.12.202
 | 25.12.2026 | Wybranej karty nie widać na mapie (np. lepka droga) | zrobione, lbd-0.9.129: miód na drodze, znaki przy bramie i bazie, „Z kart: …” na karcie wieży |
 | 25.12.2026 | Mało wież bijących, dużo wspierających | zrobione w lbd-0.9.131: `wieze.md`, „Role wież”; pomiar w `balans.md` |
 | 26.12.2026 | „Pomylone nazwy – szukane było co z czym połączyć i nazwy są niewłaściwe” | zrobione (lbd-0.9.147): jedna zasada nazw składników i wynik łączenia na karcie wieży, `wieze.md`. Same łączenia działały zgodnie z tabelą, mylące były napisy („Wieża gromu” znaczyła raz jedną wieżę, raz cały żywioł) |
-| 26.12.2026 | „Jest za łatwo” (zrzut: Wietrzna łąka, fala 107, 20 żyć, 35 851 monet, 20/20◆, 22 karty); użytkowniczka: „pierwsze 20 fal też było za łatwe” | zrobione (lbd-0.9.147): trudniejsza druga połowa każdej mapy i trudny poziom do wyboru po wygranej, `balans.md` |
+| 26.12.2026 | „Jest za łatwo” (zrzut: Wietrzna łąka, fala 107, 20 żyć, 35 851 monet, 20/20◆, 22 karty); użytkowniczka: „pierwsze 20 fal też było za łatwe” | zrobione (lbd-0.9.147): trudniejsza druga połowa każdej mapy i trudny poziom do wyboru na każdej mapie, `balans.md` |
 | 26.12.2026 | „Może przygotować mapy stricte pod same żywioły” | zrobione na istniejących mapach (wybór użytkowniczki, lbd-0.9.147): na każdej mocny jest inny żywioł wież, `mapy.md` |
 
 ## Plan (25.12.2026)

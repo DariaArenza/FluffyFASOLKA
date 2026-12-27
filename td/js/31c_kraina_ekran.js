@@ -347,7 +347,7 @@ function krKarta() {
     L = TD_LEVELS[lv],
     open = L && tdLvOpen(lv),
     m = KR_M[KR.karta],
-    tru = L && open && tdTruOtw(lv), // można wybrać trudny poziom
+    tru = L && open, // można wybrać trudny poziom
     W = tdWyn(tru && KR.tru),
     dol = L && L.zyw ? 28 : 0, // wiersz „Najlepsze wieże”
     w = 360,
@@ -449,8 +449,16 @@ function krKarta() {
   // zwykły i trudny poziom (24i): osobne gwiazdki i osobne zapisy
   if (tru)
     [["Zwykły", 0], ["Trudny", 1]].forEach(([s, t]) => {
-      tdBtn(bx + t * (bw / 2 + 4), by - 34, bw / 2 - 4, 26, s, () => ((KR.tru = t), (KR.ask = 0), (PRZYG.lv = -1), tdSfx("tap")), { violet: KR.tru === t, soft: 1, fs: 13, pole: 2 });
-      for (let i = 0; i < 3; i++) krGwiazda(bx + t * (bw / 2 + 4) + bw / 2 - 50 + 14 * i, by - 21, 5, i < (tdWyn(t).stars[lv] || 0) ? 1 + t : 0);
+      const kx = bx + t * (bw / 2 + 4),
+        kw = bw / 2 - 4,
+        on = KR.tru === t;
+      tdBtn(kx, by - 34, kw, 26, "", () => ((KR.tru = t), (KR.ask = 0), (PRZYG.lv = -1), tdSfx("tap")), { violet: on, soft: 1, pole: 2 });
+      // napis razem z gwiazdkami na środku przycisku
+      ctx.font = TDF(800, 13);
+      const nw = ctx.measureText(s).width,
+        nx = kx + (kw - nw - 47) / 2;
+      tdDataText(s, nx, by - 16.5, TDF(800, 13), UI_KOL[on ? "violet" : "soft"][2]);
+      for (let i = 0; i < 3; i++) krGwiazda(nx + nw + 13 + 14 * i, by - 21.5, 5, i < (tdWyn(t).stars[lv] || 0) ? 1 + t : 0);
     });
   const gra = open && tdGra(lv, KR.tru);
   if (gra) {
