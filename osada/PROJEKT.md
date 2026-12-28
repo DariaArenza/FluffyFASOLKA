@@ -1,11 +1,11 @@
 # Osada w ogrodzie (nazwa robocza) – ustalenia
 
-Spokojny city builder 3D na komputer. Osobna gra, niezwiązana z Fasolką ani Little Bean Defense. Folder leży tu tymczasowo: użytkowniczka utworzy później osobne repozytorium albo folder na komputerze i wtedy przenosimy całość. Nie scalać z main bez jej zgody (Render wystawia w internecie całe repo).
+Spokojny city builder 3D na komputer. Osobna gra, niezwiązana z Fasolką ani Little Bean Defense. Folder leży tu tymczasowo: użytkowniczka utworzy później osobne repozytorium albo folder na komputerze i wtedy przenosimy całość. Bez PR-ów i bez scalania z main: ta gra nie będzie na Fasolce (użytkowniczka, 28.12.2026).
 
 ## Ustalone
 - **Świat:** ludzie dawno odeszli, został zarośnięty ogród ze starym domem. Prawdziwa skala, bez olbrzymów.
 - **Mieszkańcy (28.12.2026): trzy kosmiczne ludy, a nie zwierzęta ani ludziki.** Wzorem jakości, uroku i proporcji są stworki z Alien Nations (Pimmoni, Sajkisi), ale ich nie kopiujemy. Zaakceptowane wszystkie trzy szkice:
-  - **A, zielony:** oczy na szypułkach, guzki na grzbiecie, dwie dziurki nosowe. Bez trąbki (odrzucona); co zamiast niej, do wyboru.
+  - **A, zielony:** oczy na szypułkach, guzki na grzbiecie, dwie dziurki nosowe, dwa wąsiki-macki jak u suma i po dwie listkowate płetewki po bokach głowy (pokazują nastrój: uniesione = ciekawy, opadnięte = senny). Trąbka odrzucona. Wygląd wąsów i płetewek czeka na akceptację.
   - **B, fioletowo-różowy:** świecące czułki, skrzela po bokach głowy, pelerynka. Dwoje dużych czarnych, błyszczących oczu.
   - **C, bursztynowy:** troje oczu, grzebień na grzbiecie, ogon.
 - **Wygląd stworków:** okrągłe, gładkie i matowe, bez futra i splotów tkanin, duże błyszczące oczy, **bez ust**, gałka oczna wychodzi gładko z główki, bez zapadnięcia i obrączki dookoła, ziemiste kolory, proste ubrania robocze. Mają być urocze, ale poważne.
@@ -20,7 +20,7 @@ Spokojny city builder 3D na komputer. Osobna gra, niezwiązana z Fasolką ani Li
 - Domy w wielkiej filiżance i książkach: duże gładkie powierzchnie i złe proporcje.
 
 ## Do uzgodnienia
-- Co zielony (A) ma zamiast trąbki; nazwy ludów; który lud mieszka na ziemi, pod ziemią i w górze.
+- Nazwy ludów; który lud mieszka na ziemi, pod ziemią i w górze.
 - Silnik: polecony Godot 4, czeka na decyzję.
 - Zima, w której lud naziemny śpi, a osadę prowadzą pozostałe dwa.
 - Duże ludzkie znaleziska: zamieszkać, naprawić albo rozebrać na materiał.

@@ -18,11 +18,18 @@ def glowa(p, t):
     if t == "b":
         d = ell(p, (0,.0,1.66), (.60,.50,.45)); d = smin(d, ell(p, (0,-.10,1.42), (.42,.36,.24)), .2); return smin(d, ell(p, (0,-.42,1.50), (.10,.07,.05)), .10)
     d = smin(ell(p, (0,-.18,1.64), (.50,.45,.37)), ell(p, (0,-.42,1.46), (.33,.25,.19)), .18); return smax(d, -ell(odb(p), (.060,-.675,1.505), (.017,.03,.028)), .015)
+def pletwa(q, o, k, L, W, fz):
+    """listkowata płetewka: cienka, pofalowana, z żyłką i karbowanym brzegiem"""
+    k = norm(A(*k)); n = norm(np.cross(k, A(0,.35,1))); n = -n if n[1] > 0 else n; b = np.cross(n, k); v = q-A(*o); l, w, h = v@k/L, v@b, v@n; u = np.clip(l, 0, 1); sz = W*(.30*(1-u)+np.sin(np.pi*u**1.25)**.62*.92)*np.sqrt(np.clip((1-u)/.12,0,1)*(2-np.clip((1-u)/.12,0,1)))*(1+.05*np.sin(u*17+fz)*gl(.2,.4,u))
+    f = .016*np.sin(u*7+fz)*(w/W)+.05*u*u*L+.10*(w/W)**2*W; gr = .030-.008*u+.014*np.exp(-(w/.022)**2)*(1-u); return smax(np.abs(h-f)-gr, np.maximum(np.abs(w)-sz, np.maximum(l-1, -l-.2)*L), .030)*.8
+_W = krzywa([(.105,-.56,1.355),(.19,-.70,1.30),(.33,-.745,1.17),(.46,-.70,1.10),(.55,-.66,1.135)], 25)
+def wasy(q): return lancuch(q, [tuple(v) for v in _W], np.linspace(.042,.017,25), .02)
 def dodatki(p, t):
     q = odb(p); d = 9+0*p[:,0]
     if t == "a":        # guzki na grzbiecie
         for z, y, r in ((1.72,.20,.10),(1.55,.40,.12),(1.30,.50,.13)): d = np.minimum(d, kul(p, (0,y,z), r))
-        return d
+        for o, k, L, W, fz in (((.44,.03,1.56),(.80,.22,.46),.52,.175,0.),((.47,.02,1.36),(.95,.20,-.10),.38,.125,1.)): d = np.minimum(d, pletwa(q, o, k, L, W, fz))
+        return np.minimum(d, wasy(q))
     if t == "b":        # pierzaste skrzela po bokach i czułki
         for i, (dz, L, h) in enumerate(((.20,.36,.24),(.02,.42,.05),(-.15,.34,-.12))): c = krzywa([(.50,.10,1.66+dz),(.50+L*.55,.17,1.68+dz+h*.4),(.50+L,.20,1.66+dz+h)], 17); d = np.minimum(d, lancuch(q, [tuple(v) for v in c], np.linspace(.085,.055,17), .05))
         c = krzywa([(.16,-.04,2.05),(.21,-.10,2.24),(.33,-.20,2.35),(.45,-.28,2.31)], 21); return np.minimum(d, lancuch(q, [tuple(v) for v in c], np.linspace(.045,.024,21), .03))
@@ -43,7 +50,7 @@ def kol(p, t):
     from scipy.spatial import cKDTree
     r = np.random.default_rng(3); s = r.uniform((-.9,-.6,.2),(.9,1.2,2.4),(520,3)); m = r.uniform(.02,.062,520); D, I = cKDTree(s).query(p); pl = gl(1.05,.85,D/m[I])*(1-b)*gl(.9,1.3,z+.5*y); q = q+(c-q)*(pl*.75)[:,None]
     kon = np.clip(gl(.03,-.01,dodatki(p, t))*(tul(p,t) > .02)*(glowa(p,t) > .01), 0, 1)
-    if t == "a": w = 0*x
+    if t == "a": f = (z > 1.18)*(y > -.42); w = kon*f*gl(.62,.98,np.abs(x))*.85; m = gl(.012,-.002,wasy(odb(p)))*gl(.16,.40,np.abs(x))*.8; q = q+(c-q)*m[:,None]
     elif t == "b": w = kon*np.where(z > 2.08, gl(.30,.46,np.abs(x)), gl(.52,.85,np.abs(x)))
     else: w = kon*.0; q = q+(c-q)*(kon*(y < .7)*.85)[:,None]
     w = np.maximum(w, .6*gl(.10,.02,z)*(y < -.2)); w = np.maximum(w, .5*gl(.03,-.02,rece(p,t))*gl(-.30,-.55,y)*(z < 1.1)); return q+(r_-q)*np.clip(w,0,1)[:,None]
