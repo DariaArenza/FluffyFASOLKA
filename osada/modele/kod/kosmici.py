@@ -5,12 +5,17 @@ RP = dict(a=[(.40,-.02,1.02),(.62,-.08,.80),(.50,-.40,.72)], b=[(.28,-.02,1.02),
 OCZY = dict(a=[(A(.33,-.185,2.12),.195,A(.10,-1,.05))], b=[(A(.285,-.300,1.64),.215,A(.42,-1,.02))], c=[(A(.255,-.505,1.665),.135,A(.45,-1,.10)),(A(0,-.500,1.850),.145,A(0,-1,.25))])
 BARWY = dict(a=("5E8C7C","CFCB9E","3C6A64","D08A5A"), b=("8C7298","DCC0B4","66507A","D98E7A"), c=("BC8A48","E6CF9A","4E7F7A","A85A3A"))
 UB = dict(a=("B5763A","D29A58"), b=("4E6A5C","6E8A74"), c=("7A4A44","A06A58"))
+# nowe wersje zielonego: 1 = senne oczy na głowie, 2 = jedno oko, 3 = szeroka głowa z oczami po bokach
+WA = [""]
+OA = {"1": [(A(.250,-.325,1.74),.190,A(.30,-1,.02))], "2": [(A(0,-.285,1.84),.275,A(0,-1,.05))], "3": [(A(.640,-.150,1.80),.180,A(.35,-1,.02))]}
 def tul(p, t):
     if t == "a": return smin(ell(p, (0,.0,.68), (.545,.51,.47)), ell(p, (0,-.02,1.36), (.545,.48,.40)), .42)
     if t == "b": return smin(ell(p, (0,.0,.66), (.42,.39,.40)), ell(p, (0,.0,1.02), (.27,.25,.30)), .25)
     return smin(ell(p, (0,.06,.88), (.60,.60,.66)), ell(p, (0,-.10,1.32), (.46,.45,.42)), .3)
 def glowa(p, t):
     q = odb(p)
+    if t == "a" and WA[0]:
+        d = smin(tul(p, t), ell(p, (0,.0,1.66), (.535,.485,.44)) if WA[0] != "3" else smin(con(p, (-.56,.0,1.74), (.56,.0,1.74), .215), ell(p, (0,.0,1.62), (.42,.42,.36)), .2), .25); return smax(d, -ell(q, (.062,-.535,1.445), (.019,.09,.030), rot("y",18)), .018)
     if t == "a":
         d = tul(p, t); d = smin(d, lancuch(q, [(.24,-.08,1.58),(.31,-.10,1.86),(.33,-.10,2.12)], (.15,.095,.185), .05), .16)
         d = smin(d, ell(p, (0,-.46,1.42), (.21,.13,.13)), .20)
@@ -23,7 +28,7 @@ def wasy(q): return lancuch(q, [tuple(v) for v in _W], np.linspace(.042,.017,25)
 def dodatki(p, t):
     q = odb(p); d = 9+0*p[:,0]
     if t == "a":        # guzki na grzbiecie
-        for z, y, r in ((1.72,.20,.10),(1.55,.40,.12),(1.30,.50,.13)): d = np.minimum(d, kul(p, (0,y,z), r))
+        for z, y, r in ((1.72,.20,.10),(1.55,.40,.12),(1.30,.50,.13)): d = np.minimum(d, kul(p, (0,y+(.10 if WA[0] else 0)*(z > 1.5)+(.04 if WA[0] else 0),z+(.16 if WA[0] else 0)*(z > 1.5)), r))
         return np.minimum(d, wasy(q))
     if t == "b":        # pierzaste skrzela po bokach i czułki
         for i, (dz, L, h) in enumerate(((.20,.36,.24),(.02,.42,.05),(-.15,.34,-.12))): c = krzywa([(.50,.10,1.66+dz),(.50+L*.55,.17,1.68+dz+h*.4),(.50+L,.20,1.66+dz+h)], 17); d = np.minimum(d, lancuch(q, [tuple(v) for v in c], np.linspace(.085,.055,17), .05))
@@ -62,9 +67,11 @@ def powieka(c, R, k, s, sk, ko, skos, kat):
     pr += [(m*math.sin(th)+g*(math.sin(th)*math.cos(b)+math.cos(th)*math.sin(b)), m*math.cos(th)+g*(math.cos(th)*math.cos(b)-math.sin(th)*math.sin(b))) for b in np.linspace(0, math.pi, 12)[1:]]
     al = np.linspace(0, 2*np.pi, 97); V = np.concatenate([np.array([c*A(s,1,1)+os*z+(e*math.cos(x)+f*math.sin(x))*q for x in al]) for q, z in pr]); n = len(pr); F = [(i*97+j_, (i+1)*97+j_, (i+1)*97+j_+1, i*97+j_+1) for i in range(n-1) for j_ in range(96)]; obiekt("powieka", V, F, sk, kol=ko(V))
 def buduj(t="a"):
-    mech = t == "am"; t = t[0]; nowa("kosmita_"+t); L, H = (-1.15,-1.05,-.02), (1.15,1.3,2.55); k1, k2 = UB[t]
+    WA[0] = t[1:]; t = t[0]
+    if WA[0]: OCZY["a"] = OA[WA[0]]
+    nowa("kosmita_"+t); L, H = (-1.15,-1.05,-.02), (1.15,1.3,2.55); k1, k2 = UB[t]
     def b(n, f, m, h=.011, lo=L, hi=H): return bryla(n, f, lo, hi, h, m)
-    VC = bryla("cialo", lambda p: cialo(p, t), L, H, .0115, m_mat("skora_"+t, None, .48, .35, .06), kol=lambda p: kol(p, t))
+    bryla("cialo", lambda p: cialo(p, t), L, H, .0115, m_mat("skora_"+t, None, .48, .35, .06), kol=lambda p: kol(p, t))
     m1, m2 = m_mat("ubranie_"+t, k1), m_mat("lamowka_"+t, k2); mos = m_mat("mosiadz_mat", "A9854C", .4); skr = m_mat("skora_pasa", "4A2E1E", .55); nit = m_mat("nitka", "C9B78E")
     def sz(p): e, m = ubranie(p, t); return smax(np.abs(e)-.017, m, .02)
     def lam(p): e, m = ubranie(p, t); return smax(np.abs(e-.006)-.024, np.abs(m+.03)-.026, .016)
@@ -81,14 +88,7 @@ def buduj(t="a"):
             k_ = norm(k*A(s,1,1)*A(.6,1,1)); e = norm(np.cross(A(0,0,1), k_)); R3 = np.stack([e, -k_, np.cross(e, -k_)], 1); mt = Mt("oko_"+t); uv = mt.w("TexCoord"); sx = mt.w("SeparateXYZ"); mt.l(uv.outputs["UV"], sx.inputs[0]); rr = mt.w("ValToRGB"); mt.l(sx.outputs[1], rr.inputs[0]); el = rr.color_ramp.elements; ir = dict(a=("0A0705","B8822E"), b=("050308","150D1C"), c=("0A0705","7FA25A"))[t]
             el[0].position = 0; el[0].color = hx(ir[0])+(1,); el[1].position = 1; el[1].color = hx("0C0908")+(1,)
             for ps, cc in ((.205,ir[0]),(.245,ir[1]),(.31,ir[1]),(.40,"0C0908")): x = el.new(ps); x.color = hx(cc)+(1,)
-            mt.set(Base_Color=rr.outputs[0], Roughness=.08, Coat_Weight=1., Coat_Roughness=.02); kulka("oko", c*A(s,1,1), R, mt.m, R3); powieka(c, R, norm(k*A(s,1,1)), s, bpy.data.materials['skora_'+t], lambda v: kol(v, t), *dict(a=(.0,70), b=(.14,68), c=(-.40,64))[t])
-    if mech:        # mech i grzybki na grzbiecie
-        gr = lambda p: (p[:,1]-.10-.30*np.abs(p[:,0])**1.5-.10*szum(p,1.6,3))*1.; P, N = punkty(*VC, 300000, lambda p: gl(.0,.10,gr(p))*(p[:,2] > .90)*gl(1.86,1.72,p[:,2]+.10*szum(p,2,2)), 3); r = np.random.default_rng(3)
-        futro("mech", P, N, r.normal(0,1,(len(P),3)), .050+.022*szum(P,3,2), .0062, lambda p: (A(*hx("6B7734"))+(A(*hx("99A04C"))-A(*hx("6B7734")))*gl(-.4,.5,szum(p,2.4,2))[:,None]), m_kolce(), 4, 1.1, .35, .5)
-        trz, kap = m_mat("trzonek", "D9CBA8"), m_mat("kapelusz", "A5502F", .5, .2)
-        for (x, y, z), h, R in (((.10,.40,1.62),.17,.105),((-.10,.43,1.60),.11,.070),((.30,.36,1.50),.12,.078),((-.26,.42,1.42),.15,.092),((.04,.50,1.36),.10,.062)):
-            q = na([(x,y,z)], lambda p: cialo(p, t))[0]; n = grad(lambda p: cialo(p, t), q[None])[0]; o = norm(n*.55+A(0,0,1)); rura("trzonek", krzywa([q-n*.02, q+n*.35*h+o*.25*h, q+n*.3*h+o*h], 12), np.linspace(.36,.24,12)*R, trz, 12)
-            e = norm(np.cross(o, A(1,0,0))); f = np.cross(o, e); c = q+n*.3*h+o*h*.92; pr = [(1e-4,.62),(.30,.58),(.62,.42),(.88,.16),(1.0,-.10),(.93,-.20),(.70,-.12),(.25,-.05),(1e-4,-.04)]; pr = krzywa(pr, 40); al = np.linspace(0, 6.28319, 41); V = np.concatenate([np.array([c+o*v*R+(e*math.cos(u)+f*math.sin(u))*w*R for u in al]) for w, v in pr]); obiekt("kapelusz", V, [(i*41+k, (i+1)*41+k, (i+1)*41+k+1, i*41+k+1) for i in range(39) for k in range(40)], kap)
+            mt.set(Base_Color=rr.outputs[0], Roughness=.08, Coat_Weight=1., Coat_Roughness=.02); kulka("oko", c*A(s,1,1), R, mt.m, R3); powieka(c, R, norm(k*A(s,1,1)), s, bpy.data.materials['skora_'+t], lambda v: kol(v, t), *dict(a=(.0,70), b=(-.12,58), c=(-.40,64))[t])
     if t == "b":
         g = Mt("swiatelko"); g.set(Base_Color="F2C98A", Emission_Color="FFB860", Emission_Strength=2.2, Roughness=.4)
         for s in (-1, 1): kulka("swiatelko", (s*.47,-.285,2.295), .066, g.m)
