@@ -5,7 +5,7 @@ Spokojny city builder 3D na komputer. Osobna gra, niezwiązana z Fasolką ani Li
 ## Ustalone
 - **Świat:** ludzie dawno odeszli, został zarośnięty ogród ze starym domem. Prawdziwa skala, bez olbrzymów.
 - **Mieszkańcy (28.12.2026): trzy kosmiczne ludy, a nie zwierzęta ani ludziki.** Wzorem jakości, uroku i proporcji są stworki z Alien Nations (Pimmoni, Sajkisi), ale ich nie kopiujemy. Zaakceptowane wszystkie trzy szkice:
-  - **A, zielony:** oczy na szypułkach, guzki na grzbiecie, dwie dziurki nosowe, dwa wąsiki-macki jak u suma i po dwie listkowate płetewki po bokach głowy (pokazują nastrój: uniesione = ciekawy, opadnięte = senny). Trąbka odrzucona. Wygląd wąsów i płetewek czeka na akceptację.
+  - **A, zielony:** oczy na szypułkach, guzki na grzbiecie, dwie dziurki nosowe, dwa wąsiki-macki jak u suma. Do wyboru: guzki na grzbiecie (`a`) albo mech z grzybkami (`am`). Odrzucone: trąbka oraz płetewki przy głowie (za podobny do fioletowego). Każdy lud ma mieć własną, niepowtarzalną cechę.
   - **B, fioletowo-różowy:** świecące czułki, skrzela po bokach głowy, pelerynka. Dwoje dużych czarnych, błyszczących oczu.
   - **C, bursztynowy:** troje oczu, grzebień na grzbiecie, ogon.
 - **Wygląd stworków:** okrągłe, gładkie i matowe, bez futra i splotów tkanin, duże błyszczące oczy, **bez ust**, gałka oczna wychodzi gładko z główki, bez zapadnięcia i obrączki dookoła, ziemiste kolory, proste ubrania robocze. Mają być urocze, ale poważne.
