@@ -5,8 +5,8 @@ Spokojny city builder 3D na komputer. Osobna gra, niezwiązana z Fasolką ani Li
 ## Ustalone
 - **Świat:** ludzie dawno odeszli, został zarośnięty ogród ze starym domem. Prawdziwa skala, bez olbrzymów.
 - **Mieszkańcy (28.12.2026): trzy kosmiczne ludy, a nie zwierzęta ani ludziki.** Wzorem jakości, uroku i proporcji są stworki z Alien Nations (Pimmoni, Sajkisi), ale ich nie kopiujemy. Zaakceptowane wszystkie trzy szkice:
-  - **A, zielony:** oczy na szypułkach, guzki na grzbiecie, dwie dziurki nosowe, dwa wąsiki-macki jak u suma. Odrzucone: trąbka, mech z grzybkami na plecach oraz płetewki przy głowie (za podobny do fioletowego). Każdy lud ma mieć własną, niepowtarzalną cechę.
-  - **B, fioletowo-różowy:** świecące czułki, skrzela po bokach głowy, pelerynka. Dwoje dużych czarnych, błyszczących oczu.
+  - **A, zielony:** wąsy zaakceptowane („super”), ale reszta z oczami na szypułkach nie pasowała. Do wyboru nowe wersje: `a1` senne oczy na głowie, `a2` jedno wielkie oko, `a3` szeroka głowa z oczami po bokach. Guzki na grzbiecie, dwie dziurki nosowe, dwa wąsiki-macki jak u suma. Odrzucone: trąbka, mech z grzybkami na plecach oraz płetewki przy głowie (za podobny do fioletowego). Każdy lud ma mieć własną, niepowtarzalną cechę.
+  - **B, fioletowo-różowy:** świecące czułki, skrzela po bokach głowy, pelerynka. Dwoje dużych czarnych, błyszczących oczu, spojrzenie łagodne (skośne powieki odrzucone, bo wyglądała na wściekłą).
   - **C, bursztynowy:** troje oczu, grzebień na grzbiecie, ogon.
 - **Wygląd stworków:** okrągłe, gładkie i matowe, bez futra i splotów tkanin, duże błyszczące oczy, **bez ust**, gałka oczna wychodzi gładko z główki, bez zapadnięcia i obrączki dookoła, ziemiste kolory, proste ubrania robocze. Mają być urocze, ale poważne.
 - **Skala:** mieszkaniec ma ok. 25 cm. Naparstek = kubek, filiżanka sięga do brzucha, książka jest wysoka jak on, wiadro trochę wyższe, but z cholewą = prawie 2 mieszkańców (może być domkiem), walizka = duży dom, zegar stojący (2 m) = wieża. Drobiazgi są narzędziami i ozdobami. Ludzkich rzeczy ma być mało. Trawa sięga do pasa lub wyżej, drzewo to ogromny pień.
@@ -36,5 +36,6 @@ Spokojny city builder 3D na komputer. Osobna gra, niezwiązana z Fasolką ani Li
 Blender w Pythonie (`pip install bpy==5.3.1 scikit-image scipy pillow`, Python 3.13). Jednostka 1 = 10 cm, przód = -Y.
 - `python podglad.py kosmici:a wynik.png 10,50,140 500 20 1.2 2.75 6` – podgląd (stworek, plik, kąty, szerokość, próbki, wysokość celu, wysokość kadru, kąt kamery w górę).
 - `kosmici.py` – trzy stworki `a`, `b`, `c`; `lib.py` – wspólne narzędzia, `swiatlo.py` – światło.
+- `scena.py wynik.png 1500 14` – cała trójka z butem i filiżanką w trawie.
 - `but.py`, `filizanka.py` – rekwizyty do skali, jeszcze niepokazane jako gotowe. `jez.py`, `kret.py`, `pojdzka.py`, `bulwiak.py` – odrzucone próby.
 - To modele poglądowe. Wersje do gry (lżejsza siatka, tekstury, szkielet do animacji) powstaną po wyborze silnika.
