@@ -1,0 +1,40 @@
+# Osada w ogrodzie (nazwa robocza) – ustalenia
+
+Spokojny city builder 3D na komputer. Osobna gra, niezwiązana z Fasolką ani Little Bean Defense. Folder leży tu tymczasowo: użytkowniczka utworzy później osobne repozytorium albo folder na komputerze i wtedy przenosimy całość. Nie scalać z main bez jej zgody (Render wystawia w internecie całe repo).
+
+## Ustalone
+- **Świat:** ludzie dawno odeszli, został zarośnięty ogród ze starym domem. Prawdziwa skala, bez olbrzymów.
+- **Mieszkańcy (28.12.2026): trzy kosmiczne ludy, a nie zwierzęta ani ludziki.** Wzorem jakości, uroku i proporcji są stworki z Alien Nations (Pimmoni, Sajkisi), ale ich nie kopiujemy. Zaakceptowane wszystkie trzy szkice:
+  - **A, zielony:** oczy na szypułkach, trąbka, guzki na grzbiecie.
+  - **B, fioletowo-różowy:** świecące czułki, skrzela po bokach głowy, pelerynka. Oczy do zmiany (trwa wybór).
+  - **C, bursztynowy:** troje oczu, grzebień na grzbiecie, ogon.
+- **Wygląd stworków:** okrągłe, gładkie i matowe, bez futra i splotów tkanin, duże błyszczące oczy, **bez ust**, ziemiste kolory, proste ubrania robocze. Mają być urocze, ale poważne.
+- **Skala:** mieszkaniec ma ok. 25 cm. Naparstek = kubek, filiżanka sięga do brzucha, książka jest wysoka jak on, wiadro trochę wyższe, but z cholewą = prawie 2 mieszkańców (może być domkiem), walizka = duży dom, zegar stojący (2 m) = wieża. Drobiazgi są narzędziami i ozdobami. Ludzkich rzeczy ma być mało. Trawa sięga do pasa lub wyżej, drzewo to ogromny pień.
+- **Oryginalność:** nie może przypominać żadnej innej gry. Nie w stylu Anno. Bez myszy, kotów, podatków, taśmociągów i podboju.
+- **Grafika otoczenia:** realistyczna i dopracowana: gęsta trawa, gonty, belki, skały, ciepłe światło, bez konturów. Bez dużych gładkich powierzchni.
+
+## Odrzucone
+- Realistyczny jeż z sierścią („straszny, łysy, jak z horroru”), jeż w pełnym ubraniu z kolcami wyrastającymi przez materiał, uśmiech na pyszczku.
+- Kret („dziwny i łysy”) i cały pomysł jeże / krety / pójdźki.
+- Bulwiak: ludzik z nosem, uszami i włosami („mają być bardziej kosmiczni, nie jak ludzie”).
+- Domy w wielkiej filiżance i książkach: duże gładkie powierzchnie i złe proporcje.
+
+## Do uzgodnienia
+- Oczy stworka B; nazwy ludów; który lud mieszka na ziemi, pod ziemią i w górze.
+- Silnik: polecony Godot 4, czeka na decyzję.
+- Zima, w której lud naziemny śpi, a osadę prowadzą pozostałe dwa.
+- Duże ludzkie znaleziska: zamieszkać, naprawić albo rozebrać na materiał.
+- Spory bez wojny: tunele osłabiają grunt, dym leci w górę, hałas nocą; trzeba dobrze ułożyć dzielnice.
+- Nastrój: spokojny, zima bywa trudna, ale nie kończy gry.
+
+## Jak pracujemy
+- Najpierw uzgadniamy, potem robimy. Modele po jednym, z kilku stron i w zbliżeniu; następny po akceptacji.
+- Przed pokazaniem obejrzeć obrazek i poprawić błędy.
+- Kolejne modele: domek z gontem, domek w bucie, warsztat stolarza, pole dyń, spiżarnia na zimę, studnia, zegar stojący.
+
+## Kod modeli (`modele/kod/`)
+Blender w Pythonie (`pip install bpy==5.3.1 scikit-image scipy pillow`, Python 3.13). Jednostka 1 = 10 cm, przód = -Y.
+- `python podglad.py kosmici:a wynik.png 10,50,140 500 20 1.2 2.75 6` – podgląd (stworek, plik, kąty, szerokość, próbki, wysokość celu, wysokość kadru, kąt kamery w górę).
+- `kosmici.py` – trzy stworki `a`, `b`, `c`; `b1`–`b3` to wersje oczu. `lib.py` – wspólne narzędzia, `swiatlo.py` – światło.
+- `but.py`, `filizanka.py` – rekwizyty do skali, jeszcze niepokazane jako gotowe. `jez.py`, `kret.py`, `pojdzka.py`, `bulwiak.py` – odrzucone próby.
+- To modele poglądowe. Wersje do gry (lżejsza siatka, tekstury, szkielet do animacji) powstaną po wyborze silnika.
