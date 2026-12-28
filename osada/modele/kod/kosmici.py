@@ -73,7 +73,7 @@ def stroj_b(b):
     P = RP["b"]; w = norm(A(*P[2])-A(*P[1]))
     def tun(p): a = np.arctan2(p[:,0], -p[:,1]); z = p[:,2]; return smin(tul(p,"b"), np.maximum(np.hypot(p[:,0], p[:,1])-(.35+.09*gl(.8,.36,z)), z-.80), .08)-.030-.016*np.sin(a*10)*gl(.75,.36,z)
     def rek(p): q = odb(p); return smax(lancuch(q, P, (.115,.112,.100), .06)-.006*szum(q,4,2), (q-A(*P[2]))@w+.045, .025)
-    b("tunika", lambda p: smax(smax(smin(tun(p), rek(p), .04), -(tun(p)+.034), .006), np.maximum(p[:,2]-1.12, .335-p[:,2]), .02), jas, .009, (-.85,-.75,.25), (.85,.65,1.25))
+    b("tunika", lambda p: smax(smax(smin(tun(p), rek(p), .04), -(tun(p)+.034), .006), np.maximum(p[:,2]-1.075, .335-p[:,2]), .02), jas, .009, (-.85,-.75,.25), (.85,.65,1.25))
     b("lam", lambda p: smax(np.abs(tun(p)+.004)-.020, np.abs(p[:,2]-.375)-.020, .012), zl, .007, (-.7,-.65,.3), (.7,.65,.45)); b("lam", lambda p: smax(np.abs(tun(p)+.004)-.012, np.abs(p[:,2]-.430)-.007, .006), zl, .006, (-.7,-.65,.38), (.7,.65,.48))
     def mank(p): q = odb(p); c = A(*P[2])-w*.065; v = q-c; l = v@w; return smax(np.abs(np.linalg.norm(v-l[:,None]*w, axis=1)-.100)-.022, np.abs(l)-.030, .018)
     b("mankiet", mank, zl, .007, (-.65,-.6,.6), (.65,.1,1.))
@@ -83,7 +83,7 @@ def stroj_b(b):
     def pel0(p): a = np.arctan2(p[:,0]*.93, -p[:,1]); z = p[:,2]; t = np.clip(1.15-z, 0, 1); return (np.hypot(p[:,0]*.93, p[:,1])-(.262+.50*t**.62*(1-.15*t))-.020*np.sin(a*9+.6)*gl(.05,.5,t))*.78
     def mp(p): a = np.abs(np.arctan2(p[:,0]*.93, -p[:,1])); z = p[:,2]; dol = .63-.17*gl(1.1,2.9,a)+.030*np.abs(np.sin(a*4.5)); otw = (.05+1.18*gl(1.10,.72,z)-a)*.40; return np.maximum.reduce([smax(dol-z, otw, .08), z-1.13])
     L, H = (-.95,-.8,.35), (.95,.8,1.35); V = b("pelerynka", lambda p: smax(np.abs(pel(p))-.016, mp(p), .018), gran, .009, L, H); b("lam", lambda p: smax(np.abs(pel(p))-.023, np.abs(mp(p)+.022)-.016, .012), zl, .008, L, H)
-    def kol_(p): z = p[:,2]; a = np.abs(np.arctan2(p[:,0], -p[:,1])); return np.hypot(p[:,0], p[:,1])-(.262+.33*np.clip(z-1.10,0,1)), np.maximum(np.maximum(1.085-z, z-1.235-.03*np.cos(a)*-1), (.20+.9*np.clip(z-1.10,0,1)-a)*.3)
+    def kol_(p): z = p[:,2]; a = np.abs(np.arctan2(p[:,0], -p[:,1])); return np.hypot(p[:,0], p[:,1])-(.292+.33*np.clip(z-1.10,0,1)), np.maximum(np.maximum(1.105-z, z-1.235-.03*np.cos(a)*-1), (.20+.9*np.clip(z-1.10,0,1)-a)*.3)
     b("kolnierz", lambda p: smax(np.abs(kol_(p)[0])-.017, kol_(p)[1], .018), gran, .008, (-.45,-.45,1.0), (.45,.45,1.32)); b("lam", lambda p: smax(np.abs(kol_(p)[0])-.023, np.abs(kol_(p)[1]+.014)-.011, .010), zl, .007, (-.45,-.45,1.0), (.45,.45,1.32))
     q = na([(0,-.4,1.085)], pel, .02)[0]; klejnot(q, grad(pel, q[None])[0], .070, "D98A2E", zl)
     P_, N = punkty(*V, 2600, lambda p: 1.*(pel(p) > .008)*(mp(p) < -.075), 9); ok = rzadko(P_, .115); P_, N = P_[ok], N[ok]; F, W = [], []

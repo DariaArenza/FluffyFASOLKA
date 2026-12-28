@@ -6,7 +6,7 @@ Spokojny city builder 3D na komputer. Osobna gra, niezwiązana z Fasolką ani Li
 - **Świat:** ludzie dawno odeszli, został zarośnięty ogród ze starym domem. Prawdziwa skala, bez olbrzymów.
 - **Mieszkańcy (28.12.2026): trzy kosmiczne ludy, a nie zwierzęta ani ludziki.** Wzorem jakości, uroku i proporcji są stworki z Alien Nations (Pimmoni, Sajkisi), ale ich nie kopiujemy. Zaakceptowane wszystkie trzy szkice:
   - **A, mędrzec z długą szyją** (`wasacze.py`, `d`; użytkowniczka mówi też „zielony”): wybrany, bo „wygląda mądrze”. Niebieskozielony, długie wąsy, dwoje żółtych oczu. Zamiast włosów płetwa grzbietowa jak u ryby, od czoła po kark, nonszalancka jak odrzucona grzywka: przód wysoko podniesiony nad czołem, dopiero czubek opada miękko na bok, brzeg nierówny (jej pomysł; równy, niski grzebień odrzucony). Strój: kremowa szata, pomarańczowy płaszcz ze złotą lamówką, szal, zwój i księga. Odrzucone: poprzedni krępy zielony (oczy na szypułkach, jedno oko, szeroka głowa), trąbka, mech z grzybkami, płetewki po bokach głowy (za podobny do fioletowego).
-  - **B, fioletowo-różowy:** świecące czułki, skrzela po bokach głowy, jasna tunika i granatowa pelerynka w złote gwiazdki (poprzednie ubranie wyglądało „jak ze śmietnika”). Pelerynka ma leżeć na ręce, a nie być przebita przez rękaw; ta poprawka jest jeszcze niesprawdzona. Dwoje dużych czarnych, błyszczących oczu, spojrzenie łagodne (skośne powieki odrzucone, bo wyglądała na wściekłą).
+  - **B, fioletowo-różowy:** świecące czułki, skrzela po bokach głowy, jasna tunika i granatowa pelerynka w złote gwiazdki (poprzednie ubranie wyglądało „jak ze śmietnika”). Pelerynka ma leżeć na ręce, a nie być przebita przez rękaw (poprawione i sprawdzone). Dwoje dużych czarnych, błyszczących oczu, spojrzenie łagodne (skośne powieki odrzucone, bo wyglądała na wściekłą).
   - **C, bursztynowy:** troje oczu, grzebień z tyłu głowy, ogon. Charakter **ciepłej kluski**: gruby dziergany komin ze spinką, szelki, szerokie spodnie, brzuszek na wierzchu. Odrzucone: kamizelka, naramienniki i łańcuszek (zabierały mu ten charakter, a łańcuszek znikał w ciele).
   - Każdy lud ma mieć własną, niepowtarzalną cechę.
 - **Postacie flagowe i mieszkańcy** (użytkowniczka, 28.12.2026): ta trójka to postacie reprezentatywne, najładniejsze i z najlepszymi strojami. Zwykli mieszkańcy różnią się niuansami (jak w Alien Nations) i są losowani.
@@ -40,6 +40,6 @@ Blender w Pythonie (`pip install bpy==5.3.1 scikit-image scipy pillow`, Python 3
 - `python podglad.py kosmici:a wynik.png 10,50,140 500 20 1.2 2.75 6` – podgląd (stworek, plik, kąty, szerokość, próbki, wysokość celu, wysokość kadru, kąt kamery w górę).
 - `kosmici.py` – trzy stworki `a`, `b`, `c`; `lib.py` – wspólne narzędzia, `swiatlo.py` – światło.
 - `wasacze.py` – mędrzec `d` (oraz odrzucone `k`, `p`); `sprawdz.py` – test przenikania ubrań.
-- `scena.py wynik.png 1500 14` – cała trójka z butem i filiżanką w trawie. Ma jeszcze starego zielonego.
+- `scena.py wynik.png 1500 14` – cała trójka z butem i filiżanką w trawie.
 - `but.py`, `filizanka.py` – rekwizyty do skali, jeszcze niepokazane jako gotowe. `jez.py`, `kret.py`, `pojdzka.py`, `bulwiak.py` – odrzucone próby.
 - To modele poglądowe. Wersje do gry (lżejsza siatka, tekstury, szkielet do animacji) powstaną po wyborze silnika.
