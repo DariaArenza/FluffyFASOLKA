@@ -5,10 +5,13 @@ Spokojny city builder 3D na komputer. Osobna gra, niezwiązana z Fasolką ani Li
 ## Ustalone
 - **Świat:** ludzie dawno odeszli, został zarośnięty ogród ze starym domem. Prawdziwa skala, bez olbrzymów.
 - **Mieszkańcy (28.12.2026): trzy kosmiczne ludy, a nie zwierzęta ani ludziki.** Wzorem jakości, uroku i proporcji są stworki z Alien Nations (Pimmoni, Sajkisi), ale ich nie kopiujemy. Zaakceptowane wszystkie trzy szkice:
-  - **A, zielony:** wąsy zaakceptowane („super”), ale reszta z oczami na szypułkach nie pasowała. Do wyboru nowe wersje: `a1` senne oczy na głowie, `a2` jedno wielkie oko, `a3` szeroka głowa z oczami po bokach. Guzki na grzbiecie, dwie dziurki nosowe, dwa wąsiki-macki jak u suma. Odrzucone: trąbka, mech z grzybkami na plecach oraz płetewki przy głowie (za podobny do fioletowego). Każdy lud ma mieć własną, niepowtarzalną cechę.
-  - **B, fioletowo-różowy:** świecące czułki, skrzela po bokach głowy, pelerynka. Dwoje dużych czarnych, błyszczących oczu, spojrzenie łagodne (skośne powieki odrzucone, bo wyglądała na wściekłą).
-  - **C, bursztynowy:** troje oczu, grzebień na grzbiecie, ogon.
-- **Wygląd stworków:** okrągłe, gładkie i matowe, bez futra i splotów tkanin, duże błyszczące oczy, **bez ust**, gałka oczna wychodzi gładko z główki, bez zapadnięcia i obrączki dookoła, ziemiste kolory, proste ubrania robocze. Mają być urocze, ale poważne.
+  - **A, mędrzec z długą szyją** (`wasacze.py`, `d`; użytkowniczka mówi też „zielony”): wybrany, bo „wygląda mądrze”. Niebieskozielony, długie wąsy, dwoje żółtych oczu. Zamiast włosów płetwa grzbietowa jak u ryby, od czoła po kark, z samym koniuszkiem zawiniętym na bok (jej pomysł). Strój: kremowa szata, pomarańczowy płaszcz ze złotą lamówką, szal, zwój i księga. Odrzucone: poprzedni krępy zielony (oczy na szypułkach, jedno oko, szeroka głowa), trąbka, mech z grzybkami, płetewki po bokach głowy (za podobny do fioletowego).
+  - **B, fioletowo-różowy:** świecące czułki, skrzela po bokach głowy, jasna tunika i granatowa pelerynka w złote gwiazdki (poprzednie ubranie wyglądało „jak ze śmietnika”). Pelerynka ma leżeć na ręce, a nie być przebita przez rękaw; ta poprawka jest jeszcze niesprawdzona. Dwoje dużych czarnych, błyszczących oczu, spojrzenie łagodne (skośne powieki odrzucone, bo wyglądała na wściekłą).
+  - **C, bursztynowy:** troje oczu, grzebień z tyłu głowy, ogon. Charakter **ciepłej kluski**: gruby dziergany komin ze spinką, szelki, szerokie spodnie, brzuszek na wierzchu. Odrzucone: kamizelka, naramienniki i łańcuszek (zabierały mu ten charakter, a łańcuszek znikał w ciele).
+  - Każdy lud ma mieć własną, niepowtarzalną cechę.
+- **Postacie flagowe i mieszkańcy** (użytkowniczka, 28.12.2026): ta trójka to postacie reprezentatywne, najładniejsze i z najlepszymi strojami. Zwykli mieszkańcy różnią się niuansami (jak w Alien Nations) i są losowani.
+- **Fizyka ubrań:** tkaniny i ozdoby nie mogą przechodzić przez ciało ani przez siebie, mają leżeć, zwisać i gdzieś się kończyć. Przed pokazaniem uruchom `sprawdz.py moduł:postać` (np. `kosmici:c`, `wasacze:d`) i obejrzyj zbliżenia.
+- **Wygląd stworków:** okrągłe, gładkie i matowe, bez futra (wyjątek: dziergany komin bursztynowego), duże błyszczące oczy, **bez ust**, gałka oczna wychodzi gładko z główki, bez zapadnięcia i obrączki dookoła, ziemiste kolory, proste ubrania robocze. Mają być urocze, ale poważne.
 - **Skala:** mieszkaniec ma ok. 25 cm. Naparstek = kubek, filiżanka sięga do brzucha, książka jest wysoka jak on, wiadro trochę wyższe, but z cholewą = prawie 2 mieszkańców (może być domkiem), walizka = duży dom, zegar stojący (2 m) = wieża. Drobiazgi są narzędziami i ozdobami. Ludzkich rzeczy ma być mało. Trawa sięga do pasa lub wyżej, drzewo to ogromny pień.
 - **Oryginalność:** nie może przypominać żadnej innej gry. Nie w stylu Anno. Bez myszy, kotów, podatków, taśmociągów i podboju.
 - **Grafika otoczenia:** realistyczna i dopracowana: gęsta trawa, gonty, belki, skały, ciepłe światło, bez konturów. Bez dużych gładkich powierzchni.
@@ -36,6 +39,7 @@ Spokojny city builder 3D na komputer. Osobna gra, niezwiązana z Fasolką ani Li
 Blender w Pythonie (`pip install bpy==5.3.1 scikit-image scipy pillow`, Python 3.13). Jednostka 1 = 10 cm, przód = -Y.
 - `python podglad.py kosmici:a wynik.png 10,50,140 500 20 1.2 2.75 6` – podgląd (stworek, plik, kąty, szerokość, próbki, wysokość celu, wysokość kadru, kąt kamery w górę).
 - `kosmici.py` – trzy stworki `a`, `b`, `c`; `lib.py` – wspólne narzędzia, `swiatlo.py` – światło.
-- `scena.py wynik.png 1500 14` – cała trójka z butem i filiżanką w trawie.
+- `wasacze.py` – mędrzec `d` (oraz odrzucone `k`, `p`); `sprawdz.py` – test przenikania ubrań.
+- `scena.py wynik.png 1500 14` – cała trójka z butem i filiżanką w trawie. Ma jeszcze starego zielonego.
 - `but.py`, `filizanka.py` – rekwizyty do skali, jeszcze niepokazane jako gotowe. `jez.py`, `kret.py`, `pojdzka.py`, `bulwiak.py` – odrzucone próby.
 - To modele poglądowe. Wersje do gry (lżejsza siatka, tekstury, szkielet do animacji) powstaną po wyborze silnika.
