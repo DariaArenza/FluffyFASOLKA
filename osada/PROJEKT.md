@@ -23,7 +23,7 @@ Spokojny city builder 3D na komputer. Osobna gra, niezwiązana z Fasolką ani Li
 - Domy w wielkiej filiżance i książkach: duże gładkie powierzchnie i złe proporcje.
 
 ## Do uzgodnienia
-- **ŚWIAT OD NOWA (28.12.2026):** użytkowniczce przestał pasować ogród z ludzkimi przedmiotami, bo boi się, że będą wyglądać okropnie jak but. Podobają jej się domki z obrazka wioski jeży (gont, belki), dopracowane i dostosowane do każdego ludu. Do jej wyboru zapisy o ludzkich rzeczach (Świat, Skala, znaleziska, domek w bucie, zegar) są zawieszone.
+- **ŚWIAT OD NOWA (28.12.2026):** ogród z ludzkimi przedmiotami przestał pasować (przedmioty wyglądałyby okropnie jak but), więc zapisy o ludzkich rzeczach (Świat, Skala, znaleziska, domek w bucie, zegar) są zawieszone. Kierunek użytkowniczki: **nowa planeta z własną roślinnością i stworami**, kosmiczny city builder, ale bez kopiowania Alien Nations. Domki jak z obrazka wioski jeży (gont, belki), dopracowane i inne dla każdego ludu. Propozycje do zatwierdzenia: planeta z pierścieniem, Pora Cienia zamiast zimy, miękka organiczna roślinność bez neonów i metalu, łagodne zwierzęta; mędrzec nad wodą, bursztynowy w zboczu, różowofioletowa wysoko.
 - Nazwy ludów; który lud mieszka na ziemi, pod ziemią i w górze.
 - Silnik: polecony Godot 4, czeka na decyzję.
 - Zima, w której lud naziemny śpi, a osadę prowadzą pozostałe dwa.
