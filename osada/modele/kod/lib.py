@@ -129,13 +129,6 @@ def rura(n, pts, r, mat, seg=10, spl=1, zam=False):
 def krzywa(pts, n=40):
     from scipy.interpolate import CubicSpline
     P = np.array(pts, float); t = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; return CubicSpline(t, P)(np.linspace(0, t[-1], n))
-def szwy(n, pts, dl, gr, mat, m=None, odst=.45):
-    """przeszycie: krótkie nitki wzdłuż linii"""
-    P = np.array(pts); L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; s = np.arange(dl/2, L[-1]-dl, dl)
-    g = lambda q: np.stack([np.interp(q, L, P[:,i]) for i in range(3)], 1); a, b = g(s), g(s+dl*(1-odst)); c = (a+b)/2
-    if m is not None: c = c+m(c)*gr*.8
-    Q = np.stack([a, a*.6+c*.4, c, b*.6+c*.4, b], 1); return wlosy(n, Q, np.full((len(a),5), gr), np.full((len(a),5,3), .6), mat)
-
 # ---------- materiały ----------
 def hx(h): return tuple((lambda c: c/12.92 if c <= .04045 else ((c+.055)/1.055)**2.4)(int(h[i:i+2],16)/255) for i in (0,2,4))
 class Mt:
@@ -180,32 +173,10 @@ class Mt:
         i = s.b.inputs["Normal"]
         if i.is_linked: s.l(i.links[0].from_socket, b.inputs["Normal"])
         s.l(b.outputs[0], i); return s
-def m_futro(n="futro", ro=.45):
-    m = Mt(n); h = m.w("BsdfHairPrincipled", model="CHIANG", parametrization="COLOR"); h.inputs["Roughness"].default_value = ro; h.inputs["Radial Roughness"].default_value = .55; h.inputs["Random Roughness"].default_value = .3
-    m.l(m.at(), h.inputs["Color"]); o = [x for x in m.nt.nodes if x.type == "OUTPUT_MATERIAL"][0]; m.l(h.outputs[0], o.inputs[0]); return m.m
-def m_kolce():
-    m = Mt("kolce"); m.set(Base_Color=m.at(), Roughness=.38, Specular_IOR_Level=.5); return m.m
-def m_skora(n, kol, r=.45, sss=.25, mapa=False):
-    m = Mt(n); c = m.mix(m.szum(9, .0, .55), kol, m.at() if mapa else kol); c = m.mix(m.szum(26, .0, .35), m.at() if mapa else kol, "7A4A40"); m.set(Base_Color=c, Roughness=r, Subsurface_Weight=sss, Subsurface_Radius=(.08,.03,.02), Subsurface_Scale=.6)
-    m.bump(m.voro(34, 0, 1, 0, .25), .35, .008).bump(m.szum(70, 0, 1), .3, .004); return m.m
-def m_tkanina(n, a, b, skala=46, brud="3A3022", r=.95, spl=.9):
-    """tkanina: skos nitek, przetarcia i brud"""
-    m = Mt(n); c = m.mix(m.szum(3, 0, 1), a, b); c = m.mix(m.szum(24, 0, .4), c, brud); c = m.mix(m.szum(1.7, 0, .55, lo=.52, hi=.75), c, brud)
-    w1 = m.w("TexWave", bands_direction="Z"); w1.inputs["Scale"].default_value = skala*.85; w1.inputs["Distortion"].default_value = .6; m.l(m.poz(), w1.inputs["Vector"])
-    w2 = m.w("TexWave", bands_direction="DIAGONAL"); w2.inputs["Scale"].default_value = skala*.85; w2.inputs["Distortion"].default_value = .6; m.l(m.poz((1,1,.05)), w2.inputs["Vector"])
-    h = m.mat("MULTIPLY", w1.outputs[1], w2.outputs[1]); c = m.mix(m.mat("MULTIPLY", m.mat("SUBTRACT", 1, h), .38), c, brud)
-    m.set(Base_Color=c, Roughness=r, Sheen_Weight=.35, Sheen_Roughness=.5); m.bump(h, spl*.6, .004).bump(m.szum(14, 0, 1), .35, .02); return m.m
-def m_rzemien(n, a, b, r=.55, stary=.5):
-    m = Mt(n); c = m.mix(m.szum(2.2, 0, 1), a, b); c = m.mix(m.szum(17, 0, stary), c, "2A1B12"); p = m.voro(9, .55*stary, 0, 0, .05); c = m.mix(p, c, "1D130D")
-    c = m.mix(m.szum(5, 0, .5*stary, lo=.56, hi=.72), c, "A98A62"); m.set(Base_Color=c, Roughness=m.szum(8, r-.12, r+.2)); m.bump(m.voro(48, 0, 1, 0, .3), .3, .006).bump(m.voro(9, 0, 1, 0, .04), .5*stary, .01).bump(m.szum(6, 0, 1), .3, .02); return m.m
 def m_drewno(n, a, b, os=2, r=.7):
     m = Mt(n); sk = [9,9,9]; sk[os] = .8; f = m.szum(2.4, 0, 1, 9, tuple(sk)); c = m.mix(f, a, b); c = m.mix(m.szum(30, 0, .45, 4, tuple(q/9 for q in sk)), c, "2B1C11"); m.set(Base_Color=c, Roughness=r); m.bump(f, .6, .012); return m.m
 def m_metal(n, a, b, r=.35):
     m = Mt(n); f = m.szum(11, 0, 1); m.set(Base_Color=m.mix(f, a, b), Metallic=m.szum(13, 1, .55), Roughness=m.szum(18, r, r+.3)); m.bump(m.szum(30, 0, 1), .25, .006); return m.m
-def m_oko(n="oko", kol="060403"):
-    return Mt(n).set(Base_Color=kol, Roughness=.12, Coat_Weight=1., Coat_Roughness=.02, Specular_IOR_Level=.6).m
-def m_pazur(n="pazur", a="B79A7C", b="6A4C3A"):
-    m = Mt(n); m.set(Base_Color=m.mix(m.szum(8, 0, 1), a, b), Roughness=.35, Subsurface_Weight=.2, Subsurface_Radius=(.04,.02,.01)); return m.m
 def kula(n, c, r, mat, ob=None):
     a = np.linspace(0, np.pi, 33); prof = [(max(1e-5, math.sin(t)), -math.cos(t)) for t in a]; o = obrot(n, prof, mat, 48, uv=True); v = np.empty(len(o.data.vertices)*3, np.float32); return o
 def kulka(n, c, r, mat, R=None):
@@ -213,16 +184,6 @@ def kulka(n, c, r, mat, R=None):
     a = np.linspace(0, np.pi, 41); t = np.linspace(0, 2*np.pi, 65); V = np.array([(math.sin(i)*math.cos(j), -math.cos(i), math.sin(i)*math.sin(j)) for i in a for j in t]); U = np.array([(j/6.2832, i/math.pi) for i in a for j in t])
     V = V*A(*np.broadcast_to(r, 3)); V = V @ R.T if R is not None else V; V = V+A(*c); F = [(i*65+j, (i+1)*65+j, (i+1)*65+j+1, i*65+j+1) for i in range(40) for j in range(64)]
     return obiekt(n, POZA[-1](V), F, mat, uv=U)
-def dlon(p, w, f, n, s, sk=1, zgi=(.3,.3,.3,.3), rozst=.33, palce=4, kciuk=1, gr=.036, dl=.13):
-    """dłoń: w nadgarstek, f kierunek palców, n strona wewnętrzna, s bok kciuka; zwraca odległość i pazury"""
-    f, n, s = norm(A(*f)), norm(A(*n)), norm(A(*s)); w = A(*w); c = w+f*.10*sk; B = np.stack([s, n, f], 1)
-    d = ell(p, c, (.105*sk, .055*sk, .13*sk), B); paz = []
-    for i in range(palce):
-        o = (i/(palce-1)-.5)*2; b = w+f*.17*sk-s*o*.075*sk; g = zgi[i % 4]; k = norm(f-s*o*rozst); L = dl*sk*(1-.16*o*o); a = b+(k*math.cos(g)+n*math.sin(g))*L*.6; e = a+(k*math.cos(g*2.4)+n*math.sin(g*2.4))*L*.5
-        d = smin(d, lancuch(p, (b, a, e), (gr*sk, gr*.92*sk, gr*.8*sk)), .02*sk); q = norm(e-a); paz.append((e+q*gr*.3*sk, q, n))
-    if kciuk:
-        b = w+f*.07*sk+s*.07*sk; a = b+(s*.8+f*.6+n*.35)*.075*sk; e = a+(f*.9+n*.6)*.06*sk; d = smin(d, lancuch(p, (b, a, e), (gr*sk, gr*.9*sk, gr*.75*sk)), .02*sk); q = norm(e-a); paz.append((e+q*gr*.3*sk, q, n))
-    return d, paz
 def pazury(n, paz, L, r, mat, zak=.5):
     for i, (e, q, m) in enumerate(paz):
         t = np.linspace(0, 1, 9)[:,None]; P = e-q*r+q*t*L+m*zak*L*t*t; rura(f"{n}{i}", P, r*(1-t[:,0]**1.6)+.002, mat, 10)
@@ -242,13 +203,6 @@ def kolce(n, p, m, kier, dl, gr, mat, wzn=.7, jas="E2CDA4", cie="4A3426", ziarno
     r = np.random.default_rng(ziarno); N = len(p); dl = np.broadcast_to(dl, N)*(.85+.3*r.random(N)); t = norm(kier-(kier*m).sum(1)[:,None]*m+r.normal(0, roz, (N,3))); D = norm(t+m*np.broadcast_to(wzn, N)[:,None]*(.85+.3*r.random((N,1))))
     s = np.linspace(0, 1, 10); P = p[:,None]-m[:,None]*.035+D[:,None]*(dl[:,None,None]*s[None,:,None])-m[:,None]*(dl[:,None,None]*.08*(s**2)[None,:,None])
     R = np.interp(s, [0,.15,.55,.85,1], [.45,1,.92,.5,.10])[None]*gr*(.9+.2*r.random((N,1))); w = np.clip(np.interp(s, [0,.15,.34,.50,.68,.84,1], [.5,.62,.12,.02,.40,.95,.9])[None,:,None]+r.normal(0,.07,(N,1,1)), 0, 1); C = A(*hx(cie))+(A(*hx(jas))-A(*hx(cie)))*w; C = C*(.85+.3*r.random((N,1,1))); return wlosy(n, P, R, np.clip(C, 0, 1), mat)
-def piora(n, p, m, kier, dl, sz, kol, mat, wzn=.12, wyp=.18, ziarno=1, roz=.06, ost=.0):
-    """gładkie, lekko wypukłe piórka-dachówki; kol(u,v,i) daje kolor: u -1..1 wszerz, v 0..1 wzdłuż"""
-    r = np.random.default_rng(ziarno); N = len(p); dl = np.broadcast_to(dl, N)*(.92+.16*r.random(N)); sz = np.broadcast_to(sz, N); t = norm(kier-(kier*m).sum(1)[:,None]*m+r.normal(0, roz, (N,3))); b = np.cross(t, m); d = norm(t+m*np.broadcast_to(wzn, N)[:,None]); g = np.cross(b, d)
-    v = np.linspace(0, 1, 13); u = np.linspace(-1, 1, 9); U, W = np.meshgrid(u, v); szer = np.where(W < .55, .62+.38*np.sin(np.clip(W/.55,0,1)*1.57), np.sqrt(np.maximum(1-((W-.55)/.45)**2, .0))**(1-ost*.4)*(1-ost*(W-.55)/.45)); szer = np.maximum(szer, .02)
-    P = p[:,None,None]+d[:,None,None]*(dl[:,None,None]*W)[...,None]+b[:,None,None]*(sz[:,None,None]*U*szer)[...,None]+g[:,None,None]*(sz[:,None,None]*(-wyp*(U*szer)**2)-dl[:,None,None]*.10*W**2)[...,None]; P = P.reshape(-1,3)
-    F = np.array([(i*9+j, i*9+j+1, (i+1)*9+j+1, (i+1)*9+j) for i in range(12) for j in range(8)]); F = (F[None]+np.arange(N)[:,None,None]*117).reshape(-1,4); C = np.concatenate([np.repeat(kol(U*szer, W, i)[None], 1, 0).reshape(-1,3) for i in range(N)]); o = obiekt(n, POZA[-1](P), F, mat, kol=C)
-    s = o.modifiers.new("g", "SOLIDIFY"); s.thickness = .010; s.offset = 0; return o
 def lapka(p, w, f, n, s, r=.09, palce=3, dl=.085):
     """prosta łapka: miękka kulka, krótkie okrągłe paluszki i kciuk"""
     w, f, n, s = A(*w), norm(A(*f)), norm(A(*n)), norm(A(*s)); B = np.stack([s, n, f], 1); d = ell(p, w+f*r*.6, (r, r*.78, r*1.1), B)

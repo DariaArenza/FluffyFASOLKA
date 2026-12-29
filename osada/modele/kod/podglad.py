@@ -1,4 +1,4 @@
-"""python podglad.py jez|kret|pojdzka|but|filizanka wynik.png kąt szerokość próbki [cel_z wysokość_kadru [wys_kamery]]"""
+"""python podglad.py kosmici:b|kosmici:c|wasacze:d wynik.png kąt szerokość próbki [cel_z wysokość_kadru [wys_kamery]]"""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode = True
 import bpy; bpy.ops.wm.read_factory_settings(use_empty=True)
 from lib import *; import importlib, time

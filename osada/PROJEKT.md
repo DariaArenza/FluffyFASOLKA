@@ -23,7 +23,7 @@ Stan: 29.12.2026. Gra jest osobna, nie będzie na Fasolce, bez PR-ów. Folder `o
 ## 3. Trzy ludy i ich królowie
 ✅ Trzy postacie flagowe są **zablokowane** i są „królami królestwa”. Mają najpiękniejsze stroje, a ich wygląd się nie losuje.
 ✅ **Najpierw gra się jednym ludem, później następnym.**
-💬 Kolejność: bursztynowy (najcieplejszy, uczy podstaw) → mędrzec → różowofioletowa → wspólny finał wszystkich trzech. Spory: bursztynowy chce zejść głębiej, mędrzec porozmawiać z ludźmi, różowofioletowa psuć maszyny.
+✅ Zaczynamy bursztynowym. 💬 Dalej: mędrzec → różowofioletowa → wspólny finał wszystkich trzech. Spory: bursztynowy chce zejść głębiej, mędrzec porozmawiać z ludźmi, różowofioletowa psuć maszyny.
 
 | | Bursztynowy ✅ | Mędrzec ✅ | Różowofioletowa ✅ |
 |---|---|---|---|
@@ -31,9 +31,9 @@ Stan: 29.12.2026. Gra jest osobna, nie będzie na Fasolce, bez PR-ów. Folder `o
 | Znak rozpoznawczy | troje oczu, grzebień, ogon | długa szyja, wąsy, płetwa zamiast włosów | wielkie czarne oczy, świecące czułki, skrzela |
 | Skóra | bursztynowa, jasny brzuszek, zielone oczy | niebieskozielona, żółte oczy | fioletowa, jasny pyszczek, różowe skrzela |
 | Strój | dziergany morski komin ze spinką, szelki, bordowe spodnie, sakiewka | kremowa szata, pomarańczowy płaszcz ze złotą lamówką, szal, zwój, księga | jasna tunika, granatowa pelerynka w złote gwiazdki |
-| Gdzie mieszka 💬 | w zboczu | nad wodą | wysoko, na skałach i drzewach |
+| Gdzie mieszka | 💬 kanion z gorącymi źródłami | ✅ tarasowe rozlewiska | ✅ wysokie skały i korony drzew |
 | Zajęcia 💬 | kopanie, kuchnia, ciepło | woda, uprawy, księgi | światło, gwiazdy, nocna praca |
-| Dom 💬 | niski i okrągły, kamień i glina, trawa na dachu, gruby komin | smukły, na palach, gont jak łuski, dach jak płetwa | lekka wieżyczka, granatowy dach z gwiazdkami, lampiony |
+| Dom | do uzgodnienia, bez hobbitów | ✅ smukły, na palach, dach z gontu jak łuski, turkus i rdza, wygięty w płetwę | ✅ wieżyczka, granatowy dach ze złotymi gwiazdkami, zakończony lampami na czułkach |
 | Imię króla, nazwa ludu | do ustalenia | do ustalenia | do ustalenia |
 
 ## 4. Zablokowane proporcje ✅
@@ -67,10 +67,14 @@ Zasada: z samej sylwetki, z daleka i od góry, ma być widać, który to lud.
 
 ## 6. Świat
 - ✅ Nowa planeta z własną roślinnością i stworami. Tego w city builderach prawie nie ma: znane kosmiczne to metalowe bazy.
-- ✅ Domki w klimacie wioski z gontem i belkami, dopracowane i inne dla każdego ludu.
+- ✅ Domki dopracowane i inne dla każdego ludu. **Nie mogą być hobbitowe** (użytkowniczka, 29.12.2026, o concept arcie bursztynowych: okrągłe drzwi, trawiaste dachy, pękate kamienne kominy). Baśniowa wioska z gontem i belkami sama ciągnie w tę stronę, więc styl budowli jest do ponownego uzgodnienia: ma wyrastać z budowy ciała ludu i z tej planety.
 - 💬 Wielki pierścień na niebie. **Pora Cienia** zamiast zimy: pierścień zasłania słońce, jest zimno i ciemno, trzeba mieć zapasy. Bywa trudno, ale to nie kończy gry.
 - 💬 Miodowe światło, trawa od szałwii po miedź, drzewa jak wachlarze i spirale, wielkie strąki, świecące latarniowce. Zwierzęta: wełniak, dryfiki, pancerniczek wodny.
 - ✅ Bez podatków, taśmociągów i podboju, nie w stylu Anno. Nie może przypominać żadnej istniejącej gry.
+
+- ✅ **Zaakceptowane concept arty (29.12.2026)**, wzór dla modeli: `koncepty/medrzec_rozlewiska.jpg` (dzień, pierścień i dwa księżyce, tarasy z wodą, pomosty, koła wodne, zwinięte pędy, lilie, żółwie zwierzęta w pancerzach, kryształy pod wodą) i `koncepty/rozowofioletowa_skaly.jpg` (**tak wygląda Pora Cienia**: ciemny pierścień ze złotą krawędzią, wiszące mosty z lampionami, lunety, drzewa z wachlarzy, rośliny-lampiony, unoszące się dmuchawce, jasne kryształy).
+- ✅ Dlaczego działają: **dach domu powtarza głowę swojego ludu**. Tę zasadę stosujemy też u bursztynowych.
+- 💬 Bursztynowi: ciepły kanion z parującymi źródłami i tarasami zamiast zielonego zbocza; domy jak wypalone z gliny piece, z grzebieniem z ceramicznych płytek na grzbiecie, trzema okrągłymi oknami i dzierganym wzorem pod dachem.
 
 ## 7. Styl grafiki
 - ✅ **Środek między surowym a przesłodzonym:** ani zimny realizm, ani cukierkowa bajka. Uroczo, ale poważnie.
@@ -91,7 +95,7 @@ Zasada: z samej sylwetki, z daleka i od góry, ma być widać, który to lud.
 💬 Pliki dzielić według tematów: `dane/` (liczby i nazwy), `swiat/`, `mieszkancy/`, `budynki/`, `ludzie/`, `interfejs/`, `zapis/`. Liczby balansu trzymać tylko w `dane/`. Duże modele i tekstury osobno od kodu.
 
 ## 9. Kolejność prac 💬
-1. Akcept karty trzech królów i tego pliku.
+1. Świat i dom bursztynowych: uzgodnić opis, potem concept art (dwa pozostałe światy są zaakceptowane). Recraft: darmowe kredyty wyczerpane 29.12.2026 (obrazek = 10 kredytów, model `gpt_image_2p5_sunburst`); bez kupowania.
 2. Kilku losowych mieszkańców każdego ludu, do akceptu.
 3. Kawałek planety: ziemia, trawa, drzewo, niebo z pierścieniem.
 4. Pierwszy domek bursztynowego, potem po jednym domku pozostałych ludów.
@@ -102,7 +106,7 @@ Zasada: z samej sylwetki, z daleka i od góry, ma być widać, który to lud.
 ## 10. Do uzgodnienia
 - Tytuł gry, nazwy ludów, imiona trzech królów.
 - Silnik: Claude poleca Godot 4 (darmowy, pliki tekstowe wygodne dla czatu).
-- Kolejność ludów i to, czy po przejściu na następny zostaje poprzednie miasto.
+- To, czy po przejściu na następny zostaje poprzednie miasto.
 - Czy oprócz fabuły ma być tryb swobodny, bez ludzi.
 - Czego gracz potrzebuje na co dzień: jakie surowce i ile (💬 mało: jedzenie, drewno, kamień, światło).
 - Co widać po porażce i czy w ogóle można przegrać (💬 nie, najwyżej traci się kawałek osady).
@@ -113,6 +117,7 @@ Zasada: z samej sylwetki, z daleka i od góry, ma być widać, który to lud.
 ## 11. Odrzucone (nie wracać)
 - **Postacie:** realistyczny jeż („łysy, jak z horroru”), kret, pójdźka, ludzik Bulwiak (za ludzki), krępy zielony z oczami na szypułkach, z jednym okiem lub szeroką głową, trąbka, mech z grzybkami, płetewki po bokach głowy, usta i uśmiech.
 - **Stroje:** kamizelka, naramienniki i łańcuszek bursztynowego (zabierały charakter kluski), stare ubranie różowofioletowej („jak ze śmietnika”), jej skośne powieki (wściekła). Niski, równy grzebień mędrca.
+- **Budowle:** hobbitowe norki z okrągłymi drzwiami i trawą na dachu.
 - **Świat:** ogród i dom po ludziach, but, filiżanka i zegar jako domy (wyglądałyby okropnie).
 - **Pomysły na grę:** wyścig trzech osad; ktoś z góry patrzy, a osada się ukrywa (Ogrodnicy, planeta na sprzedaż, muzeum, mapa); trzy ludy na trzy zmiany; planeta, która naśladuje; miasto goniące zachód; „Głos”, czyli słowa lub znaki zamiast budowania; wspomnienia; gotowe miasto; Liczmistrz (zastąpił go człowiek).
 
@@ -121,6 +126,5 @@ Blender w Pythonie (`pip install bpy==5.3.1 scikit-image scipy pillow`, Python 3
 - `karta.py wynik.png 1800 24 [obrót]` – trzej królowie na jasnoszarym tle.
 - `podglad.py kosmici:c wynik.png 12,60,150 480 8 1.2 2.75 8` – jedna postać (plik, kąty, szerokość, próbki, wysokość celu, kadr, kamera w górę).
 - `sprawdz.py kosmici:c` – test przenikania ubrań, ma być „RAZEM ZLE: 0”.
-- `lib.py` narzędzia, `swiatlo.py` światło, `scena.py` trójka w trawie z butem i filiżanką.
-- Nieużywane: `but.py`, `filizanka.py`, `jez.py`, `kret.py`, `pojdzka.py`, `bulwiak.py`, warianty `a*` w `kosmici.py`, `k` i `p` w `wasacze.py`.
+- `lib.py` narzędzia, `swiatlo.py` światło. Odrzucone modele usunięte 29.12.2026, są w historii gita (przed tym commitem).
 - Uruchamiać najwyżej dwa zadania naraz (`OMP_NUM_THREADS=2`), bo inaczej się blokują.

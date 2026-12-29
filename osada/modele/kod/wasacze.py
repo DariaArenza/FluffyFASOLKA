@@ -1,17 +1,15 @@
-"""Nowe pomysły na lud z wąsami: k = pękata kluska z zawiniętym czubkiem, d = długa szyja, p = pancerz z płytek (zimą zwija się w kulkę)."""
+"""Król mędrzec `d`: długa szyja, wąsy, płetwa zamiast włosów, szata z płaszczem."""
 from lib import *
 import lib
 from kosmici import powieka, zloto, klejnot
-BARWA = dict(k=("A3944A","E2D6A4","6F6A34"), d=("4F7D8E","C6D0BE","33596B"), p=("8E9A78","D3D3A8","66724F"))
-OKO = dict(k=(A(.185,-.600,1.255),.130,A(.22,-1,.10),68), d=(A(.225,-.265,2.10),.150,A(.35,-1,.03),66), p=(A(.205,-.420,1.575),.155,A(.30,-1,.03),64))
-RECE = dict(k=[(.72,-.06,.92),(.95,-.20,.70),(.74,-.60,.68)], d=[(.28,.0,1.00),(.64,-.07,.80),(.47,-.60,.77)], p=[(.46,-.10,1.05),(.70,-.20,.80),(.48,-.52,.76)])
-GR = dict(k=(.140,.115,.092), d=(.105,.080,.068), p=(.120,.100,.080)); NOGA = dict(k=(.34,.17), d=(.21,.13), p=(.25,.15))
-WAS = dict(k=[(.09,-.70,1.02),(.24,-.86,.98),(.50,-.88,.88),(.74,-.78,.92),(.82,-.72,1.04)], d=[(.08,-.44,1.90),(.17,-.58,1.80),(.24,-.60,1.52),(.32,-.56,1.28),(.42,-.54,1.24)], p=[(.09,-.51,1.36),(.19,-.67,1.32),(.38,-.72,1.20),(.54,-.66,1.17),(.62,-.62,1.24)])
-WAS = {t: krzywa(v, 29) for t, v in WAS.items()}; GW = dict(k=.055, d=.040, p=.040)
+BARWA = dict(d=("4F7D8E","C6D0BE","33596B"))
+OKO = dict(d=(A(.225,-.265,2.10),.150,A(.35,-1,.03),66))
+RECE = dict(d=[(.28,.0,1.00),(.64,-.07,.80),(.47,-.60,.77)])
+GR = dict(d=(.105,.080,.068)); NOGA = dict(d=(.21,.13))
+WAS = dict(d=[(.08,-.44,1.90),(.17,-.58,1.80),(.24,-.60,1.52),(.32,-.56,1.28),(.42,-.54,1.24)])
+WAS = {t: krzywa(v, 29) for t, v in WAS.items()}; GW = dict(d=.040)
 def bryl(p, t):
-    if t == "k": d = smin(ell(p, (0,.0,.80), (.84,.74,.64)), ell(p, (0,.0,1.22), (.58,.55,.45)), .35); return smin(d, lancuch(p, [tuple(v) for v in krzywa([(0,.02,1.50),(.02,.06,1.78),(.12,.10,1.98),(.30,.10,2.06),(.43,.06,1.97)], 21)], np.linspace(.27,.075,21), .05), .22)
-    if t == "d": d = smin(ell(p, (0,.0,.62), (.47,.45,.42)), lancuch(p, [tuple(v) for v in krzywa([(0,.0,.90),(0,.06,1.30),(0,.02,1.65),(0,-.06,1.95)], 15)], np.interp(np.linspace(0,1,15),[0,.5,1],[.30,.18,.20]), .05), .22); return smin(d, smin(ell(p, (0,-.10,2.07), (.36,.35,.27)), ell(p, (0,-.30,1.98), (.24,.20,.16)), .12), .14)
-    return smin(ell(p, (0,.0,.80), (.53,.50,.52)), ell(p, (0,-.12,1.50), (.44,.42,.38)), .28)
+    d = smin(ell(p, (0,.0,.62), (.47,.45,.42)), lancuch(p, [tuple(v) for v in krzywa([(0,.0,.90),(0,.06,1.30),(0,.02,1.65),(0,-.06,1.95)], 15)], np.interp(np.linspace(0,1,15),[0,.5,1],[.30,.18,.20]), .05), .22); return smin(d, smin(ell(p, (0,-.10,2.07), (.36,.35,.27)), ell(p, (0,-.30,1.98), (.24,.20,.16)), .12), .14)
 def wasy(p, t): return lancuch(odb(p), [tuple(v) for v in WAS[t]], np.interp(np.linspace(0,1,29),[0,.7,1],[GW[t],GW[t]*.62,GW[t]*.36]), .02)
 def rece(p, t): q = odb(p); P, r = RECE[t], GR[t]; return smin(lancuch(q, P, r, .06), lapka(q, P[2], (-.55,-.8,.1), (-.5,.6,.3), (0,.1,1), r[2]*1.22, 3, .085), .04)
 def nogi(p, t):
@@ -19,21 +17,13 @@ def nogi(p, t):
     for i in (-1, 1): d = smin(d, ell(q, (x+.03+i*r*.52,-.27,.07), (.57*r,.10,.070)), .03)
     return smax(d, .002-p[:,2], .02)
 def cialo(p, t): return smin(smin(smin(bryl(p, t), rece(p, t), .07), nogi(p, t), .07), wasy(p, t), .05)
-def segm(p):        # kąt wzdłuż pancerza: 0 = nad czołem, 1 = dół pleców
-    return (math.radians(128)-np.arctan2(p[:,2]-1.10, p[:,1]+.12))/math.radians(196)
-def pancerz(p):
-    n = 8; s = np.clip(segm(p), -.2, 1.2); u = s*n; f = u-np.floor(u); e = ell(p, (0,.08,1.08), (.590,.545,.905)); grub = .050*(f**.8)*gl(0,.08,1-f)
-    g = np.maximum(-s, s-1)*1.9; bok = .13-.40*gl(1.45,1.95,p[:,2])-p[:,1]+.018*np.cos(u*2*np.pi); return smax(np.abs(e-grub+.010)-.032, np.maximum(g, bok), .022)*.8
-def kolp(p):
-    n = 8; u = np.clip(segm(p), 0, 1)*n; f = u-np.floor(u); a, b, c = A(*hx("4F6A70")), A(*hx("86A09C")), A(*hx("37494F")); k = a+(c-a)*(gl(.30,.0,f)*.8)[:,None]; k = k+(b-k)*(gl(.70,.95,f)*.75)[:,None]; return k*(1+.10*szum(p,2,2))[:,None]
 def kol(p, t):
     x, y, z = p.T; a, j, c = (A(*hx(h)) for h in BARWA[t]); q = np.tile(a, (len(p),1)); X = np.abs(x)
-    zg = dict(k=(1.22,.95), d=(1.0,.7), p=(1.52,1.30))[t]; b = gl(-.10,-.42,y+.30*X)*gl(*zg,z); 
+    zg = dict(d=(1.0,.7))[t]; b = gl(-.10,-.42,y+.30*X)*gl(*zg,z); 
     if t == "d": b = np.maximum(b, gl(-.18,-.36,y)*gl(2.06,1.92,z)*gl(1.45,1.80,z))
     q = q+(j-q)*(b*.85)[:,None]
     from scipy.spatial import cKDTree
-    r = np.random.default_rng(5); s = r.uniform((-1,-.8,.2),(1,.9,2.4),(420,3)); m = r.uniform(.02,.07,420); D, I = cKDTree(s).query(p); q = q+(c-q)*(gl(1.05,.8,D/m[I])*(1-b)*(.75 if t != "p" else .3))[:,None]
-    if t == "k": q = q+(c-q)*(gl(1.70,2.02,z)*.7)[:,None]
+    r = np.random.default_rng(5); s = r.uniform((-1,-.8,.2),(1,.9,2.4),(420,3)); m = r.uniform(.02,.07,420); D, I = cKDTree(s).query(p); q = q+(c-q)*(gl(1.05,.8,D/m[I])*(1-b)*.75)[:,None]
     if t == "d": q = q+(c-q)*(np.clip((np.sin(z*22)-.35)*2.2,0,1)*gl(1.0,1.15,z)*gl(1.8,1.6,z)*gl(-.12,.0,y)*.8)[:,None]
     m = gl(.012,-.004,wasy(p,t)); q = q+(j*.95-q)*(m*.75)[:,None]; q = q+(c-q)*(m*gl(.35,.75,X/WAS[t][-1][0])*.8)[:,None]; return q
 def stroj_d(b):
@@ -77,25 +67,15 @@ def grzywa():
     F = [(i*m+k_, (i+1)*m+k_, (i+1)*m+k_+1, i*m+k_+1) for i in range(n-1) for k_ in range(m-1)]; F += [tuple(x+o for x in q[::-1]) for q in F]
     F += [(i*m+m-1, (i+1)*m+m-1, o+(i+1)*m+m-1, o+i*m+m-1) for i in range(n-1)]; F += [(e*m+k_, e*m+k_+1, o+e*m+k_+1, o+e*m+k_) for e in (0, n-1) for k_ in range(m-1)]
     obiekt("grzywa", V, F, m_mat("grzywa", None, .5, .4, .05), kol=C)
-def buduj(t="k"):
+def buduj(t="d"):
     nowa("wasacz_"+t); L, H = (-1.2,-1.1,-.02), (1.2,1.,2.5); sk = m_mat("skora_w"+t, None, .5, .35, .06)
     def b(n, f, m, h=.010, lo=L, hi=H): return bryla(n, f, lo, hi, h, m)
     bryla("cialo", lambda p: cialo(p, t), L, H, .0115, sk, kol=lambda p: kol(p, t))
-    if t == "d": grzywa()
-    if t == "p": bryla("pancerz", pancerz, (-.85,-.8,.05), (.85,.9,2.25), .010, m_mat("pancerz", None, .42, .1, .06), kol=kolp)
-    skr = m_mat("skora_pasa", "4A2E1E", .55); mos = m_mat("mosiadz_mat", "A9854C", .4); c1, c2 = dict(k=("5E4A3A","7C6450"), d=("A8653C","C98A5A"), p=("8A5A34","B07E50"))[t]; m1, m2 = m_mat("ub1"+t, c1), m_mat("ub2"+t, c2); f = lambda p: bryl(p, t)-.012*szum(p,2.2,2)
-    if t in "kp":      # fartuch na pasie
-        zp, W, dol = dict(k=(.80,.40,.24), p=(.74,.33,.24))[t]; sp = lambda p: smin(f(p), np.maximum(np.hypot(p[:,0]*(.87 if t == "k" else 1), p[:,1])-(.71 if t == "k" else .50), p[:,2]-zp+.05), .04)-.045
-        def mk(p): a = np.abs(np.arctan2(p[:,0], -p[:,1]))*W*2.2; return np.maximum(np.maximum(smax(a-W, dol-p[:,2], .12), p[:,2]-zp), p[:,1])
-        b("fartuch", lambda p: smax(np.abs(sp(p))-.016, mk(p), .02), m1); b("lamowka", lambda p: smax(np.abs(sp(p)-.006)-.022, np.abs(mk(p)+.03)-.024, .015), m2)
-        maska = (lambda p: -(pancerz(p)-.02)) if t == "p" else (lambda p: -9+0*p[:,0]); b("pas", lambda p: smax(np.abs(f(p)-.065)-.022, np.maximum(np.abs(p[:,2]-zp)-.046, maska(p)), .015), skr)
-        y = na([(0,-.9,zp)], f, .09)[0][1]; b("klamra", lambda p: smax(np.abs(kul(p*A(1,0,1), (0,0,zp), .066))-.014, np.abs(p[:,1]-y+.006)-.015, .010), mos, .006, (-.1,y-.06,zp-.1), (.1,y+.06,zp+.1))
-        q = na([(dict(k=.58,p=.36)[t],-.6,zp-.12)], f, .08)[0]; b("sakiewka", lambda p: smin(ell(p, q-A(0,0,.03), (.105,.075,.115)), con(p, q+A(0,0,.06), q+A(0,0,.13), .040, .055), .04), m_mat("sakiewka", "7E5B3A"), .008, q-.2, q+.22)
-    else:               # tunika i szalik na długiej szyi
-        stroj_d(b)
+    grzywa()
+    stroj_d(b)
     c, R, k, kat = OKO[t]
     for s in (-1, 1):
-        k_ = norm(k*A(s*.6,1,1)); e = norm(np.cross(A(0,0,1), k_)); R3 = np.stack([e, -k_, np.cross(e, -k_)], 1); mt = Mt("oko_w"); uv = mt.w("TexCoord"); sx = mt.w("SeparateXYZ"); mt.l(uv.outputs["UV"], sx.inputs[0]); rr = mt.w("ValToRGB"); mt.l(sx.outputs[1], rr.inputs[0]); el = rr.color_ramp.elements; ir = dict(k="9A5A2A", d="D8A63E", p="4E8A86")[t]
+        k_ = norm(k*A(s*.6,1,1)); e = norm(np.cross(A(0,0,1), k_)); R3 = np.stack([e, -k_, np.cross(e, -k_)], 1); mt = Mt("oko_w"); uv = mt.w("TexCoord"); sx = mt.w("SeparateXYZ"); mt.l(uv.outputs["UV"], sx.inputs[0]); rr = mt.w("ValToRGB"); mt.l(sx.outputs[1], rr.inputs[0]); el = rr.color_ramp.elements; ir = "D8A63E"
         el[0].position = 0; el[0].color = hx("080605")+(1,); el[1].position = 1; el[1].color = hx("0C0908")+(1,)
         for ps, cc in ((.215,"080605"),(.25,ir),(.32,ir),(.40,"0C0908")): x = el.new(ps); x.color = hx(cc)+(1,)
         mt.set(Base_Color=rr.outputs[0], Roughness=.08, Coat_Weight=1., Coat_Roughness=.02); kulka("oko", c*A(s,1,1), R, mt.m, R3); powieka(c, R, norm(k*A(s,1,1)), s, sk, lambda v: kol(v, t), -.12, kat)
